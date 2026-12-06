@@ -37,6 +37,7 @@ def test_autosuggest_and_keyboard(page, base_url):
 
 def test_filters_ui(page, base_url):
     page.goto(base_url + "/?w=cat"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    page.locator("#filters summary").click()
     page.select_option("#syl", "1"); page.select_option("#tiers", "perfect")
     expect(page.locator(".group h3")).to_have_count(1); expect(page.locator(".group h3")).to_have_text("1 syllable")
     assert page.locator(".tier").count() == 1
@@ -52,7 +53,7 @@ def test_loading_state(page, base_url):
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=10000)
 
 def test_empty_state(page, base_url):
-    page.goto(base_url); page.fill("#maxl", "2"); page.fill("#q", "orange"); page.click("#go")
+    page.goto(base_url); page.locator("#filters summary").click(); page.fill("#maxl", "2"); page.fill("#q", "orange"); page.click("#go")
     expect(page.locator("#empty")).to_be_visible(); shot(page, "empty")
 
 def test_error_states(page, base_url):
@@ -155,6 +156,7 @@ def test_lyrics_pad(page, base_url):
 
 def test_word_bank_suno_scheme_and_multis(page, base_url):
     page.goto(base_url + "/?w=nation"); expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.locator("#filters summary").click()
     page.select_option("#match", "2")
     expect(page.locator("#status")).to_contain_text("multi-syllable ×2+")
     sups = page.locator('#results > .tier .w sup').all_inner_texts()
@@ -296,3 +298,45 @@ def test_ai_lyrics_pad(page, base_url):
     expect(page.locator("#pad")).to_have_value("Cold wind across the frozen lake\nwalking through the falling snow\nThe world is hushed and white below")
     expect(page.locator("#scheme")).to_contain_text("ABB"); expect(page.locator("#density")).to_contain_text("Rhyme density")
     page.wait_for_timeout(300); shot(page, "ai-pad")
+
+
+def test_brand_and_keyboard_access(page, base_url):
+    page.goto(base_url)
+    brand = "Words That Kind of Sound Similar. Com"
+    expect(page).to_have_title(brand)
+    expect(page.get_by_role("heading", level=1)).to_have_text(brand)
+    assert page.evaluate("document.documentElement.scrollWidth") <= SIZES[page.size_name][0]
+    page.locator("#t-rhymes").focus()
+    page.keyboard.press("ArrowRight")
+    expect(page.locator("#t-line")).to_be_focused()
+    expect(page.locator("#tab-line")).to_be_visible()
+    page.keyboard.press("End")
+    expect(page.locator("#t-pad")).to_be_focused()
+    expect(page.locator("#tab-pad")).to_be_visible()
+    page.keyboard.press("Home")
+    expect(page.locator("#tab-rhymes")).to_be_visible()
+    field = page.get_by_role("combobox", name="Word", exact=True)
+    field.fill("oran")
+    expect(field).to_have_attribute("aria-expanded", "true")
+    field.press("ArrowDown")
+    selected = page.locator("#sug [aria-selected=true]")
+    name = selected.inner_text()
+    assert field.input_value() == "oran"
+    field.press("Enter")
+    expect(field).to_have_value(name)
+    expect(field).to_have_attribute("aria-expanded", "false")
+    expect(page.locator("#status")).to_have_attribute("data-state", re.compile("done|empty"))
+
+
+def test_existing_lyrics_and_word_bank_survive_brand_change(page, base_url):
+    page.goto(base_url)
+    page.evaluate("""() => {
+        localStorage.setItem('rhymer-pad', 'A lyric saved in the old app');
+        localStorage.setItem('rhymer-bank', JSON.stringify([{text: 'old favorite', kind: 'word'}]));
+    }""")
+    page.goto(base_url + "/#pad")
+    page.reload()
+    expect(page.locator("#pad")).to_have_value("A lyric saved in the old app")
+    expect(page.locator("#padBankCount")).to_have_text("1")
+    page.locator("#padBankBox summary").click()
+    expect(page.locator("#padBank").get_by_text("old favorite", exact=True)).to_be_visible()

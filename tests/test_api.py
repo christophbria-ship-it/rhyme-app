@@ -18,7 +18,7 @@ def test_suggest(base_url):
 def test_errors(base_url, q, code):
     c, b, _ = get(base_url, q); assert c == code
 def test_static(base_url):
-    c, b, h = get(base_url, "/"); assert c == 200 and b"Rhymer" in b and "text/html" in h["Content-Type"]
+    c, b, h = get(base_url, "/"); assert c == 200 and b"Words That Kind of Sound Similar. Com" in b and "text/html" in h["Content-Type"]
     assert get(base_url, "/app.js")[0] == 200 and get(base_url, "/app.css")[0] == 200
 def test_oov_api(base_url):
     d = json.loads(get(base_url, "/api/rhymes?word=snorkelbiscuit")[1]); assert d["known"] is False

@@ -1,7 +1,7 @@
 {
-  "name": "Rhymer",
-  "short_name": "Rhymer",
-  "description": "Perfect, near & slant rhymes for 250k words — works offline.",
+  "name": "Words That Kind of Sound Similar. Com",
+  "short_name": "Sound Similar",
+  "description": "Rhymes by sound, a line helper, and an offline-ready lyrics pad.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

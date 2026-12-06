@@ -1,4 +1,6 @@
-# Rhymer — rhyming dictionary
+# Words That Kind of Sound Similar. Com
+
+A sound-first rhyming dictionary and songwriting workspace, formerly Rhymer. The existing URL, installed-app identity, and on-device storage keys remain unchanged so the rename does not strand saved lyrics, settings, or favorites.
 Perfect, near, slant and multi-syllable rhymes for 251,317 words (125,938 CMUdict + 20,876 rule-derived inflections + 104,503 g2p_en-generated), with syllable / part-of-speech / popularity / length filters.
 Data: CMU Pronouncing Dictionary, wordfreq 'large' English list + zipf frequencies, g2p_en (neural grapheme-to-phoneme), WordNet 3.0 (POS; inflected forms mapped to base forms).
 Generated pronunciations are lower confidence (`conf`: dict > derived > g2p), ranked after dictionary words, and shown in italics.

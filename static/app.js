@@ -1,30 +1,41 @@
 const $=s=>document.querySelector(s),q=$('#q'),sug=$('#sug'),status=$('#status'),results=$('#results');
-let sugIdx=-1,sugTimer,ctrl;
+let sugIdx=-1,sugTimer,sugSeq=0,ctrl;
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-q.addEventListener('input',()=>{clearTimeout(sugTimer);sugTimer=setTimeout(loadSug,120)});
-async function loadSug(){const v=q.value.trim();if(document.activeElement!==q){sug.hidden=true;return}if(!v){sug.hidden=true;return}
+function closeSug(){sugSeq++;clearTimeout(sugTimer);sug.hidden=true;sugIdx=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
+q.addEventListener('input',()=>{closeSug();const v=q.value.trim();if(v)sugTimer=setTimeout(()=>loadSug(v,sugSeq),120)});
+async function loadSug(v,seq){
+  if(document.activeElement!==q)return;
   try{const r=await fetch('api/suggest?q='+encodeURIComponent(v));const d=await r.json();
-    sugIdx=-1;sug.innerHTML=d.suggestions.map((w,i)=>`<li role="option" data-w="${esc(w)}">${esc(w)}</li>`).join('');sug.hidden=!d.suggestions.length}catch(e){sug.hidden=true}}
-sug.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){q.value=li.dataset.w;sug.hidden=true;search()}});
-q.addEventListener('keydown',e=>{const items=[...sug.querySelectorAll('li')];if(sug.hidden||!items.length)return;
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sugIdx=(sugIdx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
-    items.forEach((li,i)=>li.setAttribute('aria-selected',i===sugIdx));q.value=items[sugIdx].dataset.w}
-  else if(e.key==='Escape')sug.hidden=true});
-q.addEventListener('blur',()=>setTimeout(()=>sug.hidden=true,150));
-$('#f').addEventListener('submit',e=>{e.preventDefault();sug.hidden=true;search()});
+    if(seq!==sugSeq||document.activeElement!==q||v!==q.value.trim())return;
+    if(!r.ok||!Array.isArray(d.suggestions)||!d.suggestions.length){closeSug();return}
+    sugIdx=-1;sug.innerHTML=d.suggestions.map((w,i)=>`<li id="word-suggestion-${i}" role="option" aria-selected="false" data-w="${esc(w)}">${esc(w)}</li>`).join('');
+    sug.hidden=false;q.setAttribute('aria-expanded','true');
+  }catch(e){if(seq===sugSeq)closeSug()}}
+function chooseSug(li){q.value=li.dataset.w;closeSug();search()}
+sug.addEventListener('mousedown',e=>{const li=e.target.closest('[role=option]');if(li){e.preventDefault();chooseSug(li)}});
+sug.addEventListener('click',e=>{const li=e.target.closest('[role=option]');if(li&&!sug.hidden)chooseSug(li)});
+q.addEventListener('keydown',e=>{const items=[...sug.querySelectorAll('[role=option]')];if(sug.hidden||!items.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+    sugIdx=sugIdx<0?(e.key==='ArrowDown'?0:items.length-1):(sugIdx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+    items.forEach((li,i)=>li.setAttribute('aria-selected',i===sugIdx));q.setAttribute('aria-activedescendant',items[sugIdx].id);items[sugIdx].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&sugIdx>=0){e.preventDefault();chooseSug(items[sugIdx])}
+  else if(e.key==='Escape'){e.preventDefault();closeSug()}});
+q.addEventListener('blur',()=>{sugSeq++;clearTimeout(sugTimer);const marker=sugSeq;setTimeout(()=>{if(marker===sugSeq)closeSug()},150)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();search()});
 ['#syl','#pos','#freq','#minl','#maxl','#sort','#tiers','#match'].forEach(s=>$(s).addEventListener('change',()=>q.value.trim()&&search()));
 results.addEventListener('click',e=>{const w=e.target.closest('.w');if(w){q.value=w.dataset.w;search();scrollTo(0,0)}});
-async function search(){clearTimeout(sugTimer);sug.hidden=true;
+async function search(){closeSug();ctrl?.abort();
+  const request=new AbortController();ctrl=request;
   const w=q.value.trim();if(!w){showErr('Please enter a word.');return}
   const p=themeParams(new URLSearchParams({word:w,sort:$('#sort').value,limit:'1000'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
   history.replaceState(null,'','?'+new URLSearchParams({w})+location.hash);
-  ctrl&&ctrl.abort();ctrl=new AbortController();
   status.innerHTML='<span class="spinner"></span>Finding rhymes…';status.dataset.state='loading';
   results.innerHTML='<div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:85%"></div>';
-  try{const r=await fetch('api/rhymes?'+p,{signal:ctrl.signal});const d=await r.json();
+  try{const r=await fetch('api/rhymes?'+p,{signal:request.signal});const d=await r.json();
+    if(request!==ctrl)return;
     if(!r.ok)throw new Error(d.error||('HTTP '+r.status));render(d)}
-  catch(e){if(e.name!=='AbortError')showErr('Something went wrong: '+e.message)}}
+  catch(e){if(request===ctrl&&e.name!=='AbortError')showErr('Something went wrong: '+e.message)}}
 function showErr(m){status.dataset.state='error';status.innerHTML=`<div class="err" role="alert">${esc(m)}</div>`;results.innerHTML=''}
 function render(d){
   const show=$('#tiers').value,tiers=[['perfect','Perfect','Same ending sound. ×2 or more is a multi-syllable rhyme.'],['near','Near','Close consonants, same stressed vowel.'],['slant','Slant','Shared vowel or consonant skeleton.']].filter(t=>show==='all'||show===t[0]);
@@ -38,14 +49,20 @@ function render(d){
     const groups={};items.forEach(it=>(groups[it.syllables]=groups[it.syllables]||[]).push(it));
     return `<section class="tier" data-tier="${k}"><h2>${title}<span class="badge b-${k}">${d[k+'_total']}</span> <small>${desc}</small></h2>`+
       Object.keys(groups).sort((a,b)=>a-b).map(s=>`<div class="group"><h3>${s} syllable${s==1?'':'s'}</h3><div class="words">`+
-        groups[s].map(it=>`<span class="chip"><span class="w ${it.freq>=4?'common':it.freq<1?'rare':''}${it.conf&&it.conf!=='dict'?' gen':''}${it.themed?' on':''}${it.matched_syllables>1?' multi':''}" data-w="${esc(it.word)}" title="${esc((it.pos.join(', ')||'—')+' · zipf '+it.freq+(it.conf&&it.conf!=='dict'?' · generated pronunciation ('+it.conf+')':'')+(it.themed?' · on theme':'')+(it.matched_syllables>1?' · multi-syllable ×'+it.matched_syllables:''))}">${esc(it.word)}${it.matched_syllables>1?`<sup>×${it.matched_syllables}</sup>`:''}</span>${starBtn(it.word,'word')}</span>`).join('')+'</div></div>').join('')+'</section>'}).join('')}
+        groups[s].map(it=>`<span class="chip"><button type="button" class="w ${it.freq>=4?'common':it.freq<1?'rare':''}${it.conf&&it.conf!=='dict'?' gen':''}${it.themed?' on':''}${it.matched_syllables>1?' multi':''}" data-w="${esc(it.word)}" title="${esc((it.pos.join(', ')||'—')+' · zipf '+it.freq+(it.conf&&it.conf!=='dict'?' · generated pronunciation ('+it.conf+')':'')+(it.themed?' · on theme':'')+(it.matched_syllables>1?' · multi-syllable ×'+it.matched_syllables:''))}">${esc(it.word)}${it.matched_syllables>1?`<sup>×${it.matched_syllables}</sup>`:''}</button>${starBtn(it.word,'word')}</span>`).join('')+'</div></div>').join('')+'</section>'}).join('')}
 const init=new URLSearchParams(location.search).get('w');
 
 // ---------------- tabs ----------------
 const TABS=['rhymes','line','pad'];
-function showTab(t){if(!TABS.includes(t))t='rhymes';TABS.forEach(x=>{$('#tab-'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-selected',x===t)});
+function showTab(t){if(!TABS.includes(t))t='rhymes';TABS.forEach(x=>{const tab=$('#t-'+x),selected=x===t;$('#tab-'+x).hidden=!selected;tab.setAttribute('aria-selected',selected);tab.tabIndex=selected?0:-1});
   document.body.dataset.tab=t;if(t==='pad')padAnalyze()}
 addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+$('.tabs').addEventListener('keydown',e=>{
+  const at=TABS.indexOf(e.target.id.slice(2));if(at<0)return;
+  const next={ArrowLeft:(at+2)%3,ArrowRight:(at+1)%3,Home:0,End:2}[e.key];
+  if(next===undefined)return;e.preventDefault();const id=TABS[next];showTab(id);location.hash=id;$('#t-'+id).focus();
+});
+$('.skip-link').addEventListener('click',e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView({block:'start'})});
 // ---------------- themed rhymes toggle ----------------
 const tToggle=$('#themeToggle'),tSel=$('#theme'),tOnly=$('#themeOnly');let themesLoaded=false;
 let THEMES=[];

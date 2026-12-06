@@ -52,6 +52,7 @@ def test_static_ui(browser, site_url, size):
     expect(pg.locator("#status")).to_have_attribute("data-state", "done", timeout=20000)
     expect(pg.locator('.tier[data-tier="slant"] .w[data-w="porridge"]')).to_be_visible()
     pg.screenshot(path=os.path.join(SHOTS, f"static-{size}-results.png"), full_page=True)
+    pg.locator("#filters summary").click()
     pg.fill("#maxl", "2"); pg.locator("#maxl").dispatch_event("change"); expect(pg.locator("#empty")).to_be_visible()
     pg.fill("#maxl", ""); pg.fill("#q", ""); pg.click("#go"); expect(pg.locator(".err")).to_be_visible()
     assert pg.evaluate("document.documentElement.scrollWidth") <= w
@@ -69,7 +70,7 @@ def test_manifest_valid(browser, site_url):
     assert href == site_url + "manifest.webmanifest"
     m = pg.evaluate("async h => { const r = await fetch(h); return {ct: r.headers.get('content-type'), j: await r.json()} }", href)
     j = m["j"]
-    assert j["name"] == "Rhymer" and j["short_name"] and j["display"] == "standalone"
+    assert j["name"] == "Words That Kind of Sound Similar. Com" and j["short_name"] and j["display"] == "standalone"
     assert j["background_color"].upper() == "#000000" and j["theme_color"].upper() == "#000000"
     assert j["start_url"] == "./" and j["scope"] == "./"
     sizes = {(i["sizes"], i["purpose"]) for i in j["icons"]}
@@ -81,7 +82,7 @@ def test_manifest_valid(browser, site_url):
     apple = pg.evaluate("""async () => { const l = document.querySelector('link[rel=apple-touch-icon]'); const r = await fetch(l.href);
         const img = await createImageBitmap(await r.blob()); return [r.status, img.width] }""")
     assert apple == [200, 180]
-    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Rhymer"), ("theme-color", "#000000")]:
+    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Words That Kind of Sound Similar. Com"), ("theme-color", "#000000")]:
         assert pg.evaluate(f"document.querySelector('meta[name=\"{name}\"]').content") == val
     pg.close()
 

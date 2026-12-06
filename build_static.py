@@ -27,8 +27,8 @@ html = html.replace('<meta name="theme-color" content="#000000">', """<meta name
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Rhymer">
-<meta name="application-name" content="Rhymer">""")
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Words That Kind of Sound Similar. Com">
+<meta name="application-name" content="Words That Kind of Sound Similar. Com">""")
 html = html.replace('<script src="/app.js"></script>', '<script src="/app.js"></script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).then(r=>window.SW_REG=r).catch(e=>console.warn("SW failed",e)));</script>')
 html = html.replace('href="/app.css"', 'href="app.css"')
 # AI worker endpoint for the static site (no secrets: the worker holds the Workers AI binding)
