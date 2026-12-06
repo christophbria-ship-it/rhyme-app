@@ -155,10 +155,13 @@ async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=p
       if(!l.words.length)return '<li class="blank"></li>';
       const tip=l.plan==='hit'?'matches the target scheme':l.plan==='miss'?'does not match the target scheme':l.plan==='need'?'still needs a rhyme':(l.match?l.match+' rhyme':'new rhyme sound');
       return `<li data-n="${i+1}"><span class="syl" title="syllables">${l.syllables}</span><span class="let${l.match?' m-'+l.match:''}${l.plan?' plan-'+l.plan:''}" style="--c:${LCOL[(l.letter.charCodeAt(0)-65)%LCOL.length]}" title="${esc(tip)}">${l.letter}</span><button type="button" class="endw" data-w="${esc(l.end)}">${esc(l.end)}</button>${starBtn(l.end,'word')}</li>`}).join('');
+    const internal=d.lines.flatMap((l,i)=>(l.internal||[]).map(x=>({...x,line:i+1})));
+    $('#internalCount').textContent=String(internal.length);
+    $('#internalList').innerHTML=internal.length?internal.slice(0,120).map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join('')+(internal.length>120?'<li>Showing the first 120 pairs.</li>':''):'<li>No internal rhymes found yet.</li>';
     const words=d.lines.reduce((a,l)=>a+l.words.length,0);
     const notes=[note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
-  }catch(e){if(seq===padSeq)$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}
+  }catch(e){if(seq===padSeq){$('#internalCount').textContent='0';$('#internalList').replaceChildren();$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}}
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});
 $('#padClear').addEventListener('click',()=>{if(!pad.value||confirm('Clear the lyrics pad?')){pad.value='';localStorage.removeItem('rhymer-pad');padAnalyze()}});
 function copyPad(label){const text=pad.value;const done=()=>{$('#padSaved').textContent=label};

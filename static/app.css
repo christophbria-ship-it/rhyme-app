@@ -201,3 +201,9 @@ button.aibtn:hover{background:#5F2F15}
 #historyBox #historyClear{margin:.15rem 0 .7rem}
 #historyBox .recent-word{padding:.35rem .7rem;border-radius:999px;overflow-wrap:anywhere;max-width:100%;white-space:normal}
 #historyBox .hint{margin-bottom:.25rem}
+
+#internalList{list-style:none;padding:0;margin:.5rem 0}
+#internalList li{display:flex;flex-wrap:wrap;gap:.35rem .7rem;align-items:baseline;padding:.35rem 0}
+#internalList li strong{color:var(--ink);overflow-wrap:anywhere}
+#internalList li span{font-size:.82rem;color:var(--muted)}
+.internal-line{min-width:3.7rem}

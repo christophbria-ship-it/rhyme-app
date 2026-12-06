@@ -397,3 +397,15 @@ def test_recent_searches_persist_and_clear_without_touching_lyrics(page, base_ur
     box.get_by_role("button", name="Clear recent searches").click()
     expect(page.locator("#historyCount")).to_have_text("0")
     assert page.evaluate("localStorage.getItem('rhymer-pad')") == "Keep this line"
+
+
+def test_inside_line_reports_perfect_and_near_pairs(page, base_url):
+    page.goto(base_url + "/#pad")
+    page.locator("#pad").fill("[Chorus]\nBright light cuts the night\nThe month comes once\nCat cat sleeps")
+    expect(page.locator("#internalCount")).to_have_text("4")
+    page.locator("#internalBox summary").click()
+    rows=page.locator("#internalList li")
+    expect(rows).to_have_count(4)
+    expect(rows.filter(has_text="bright / light")).to_contain_text("Perfect")
+    expect(rows.filter(has_text="month / once")).to_contain_text("Near")
+    expect(rows.filter(has_text="cat / cat")).to_have_count(0)

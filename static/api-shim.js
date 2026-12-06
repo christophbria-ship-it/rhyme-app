@@ -99,6 +99,18 @@ function planMarks(lines,plan){const notes=[],marks=new Map(),stanzas=[];let cur
     for(const[slot,idxs]of slots)if(plan.split("").filter(c=>c===slot).length>=2&&idxs.length===1&&marks.get(idxs[0])==="anchor"){
       marks.set(idxs[0],"need");notes.push('"'+lines[idxs[0]].end+'" still needs a rhyme.')}}
   return[notes,marks]}
+function internalPairs(words){
+  const picks=words.slice(0,40).map((w,i)=>({w,i})).filter(({w})=>w.known&&w.stress.includes("/")&&w.norm.length>1&&!LX().stop.has(w.norm)&&W.info.get(w.norm).conf!=="g2p");
+  const pairs=[],seen=new Set(),out=[];
+  for(let a=0;a<picks.length;a++) for(let b=a+1;b<picks.length;b++){
+    const {w:l,i}=picks[a],{w:r,i:j}=picks[b];if(j-i>14)break;if(l.norm===r.norm)continue;
+    const tier=l.keys.some(k=>r.keys.includes(k))?"perfect":l.fkeys.some(k=>r.fkeys.includes(k))?"near":null;
+    if(tier)pairs.push({left:l.norm,right:r.norm,tier,start:i,end:j});
+  }
+  pairs.sort((a,b)=>(a.tier!=="perfect")-(b.tier!=="perfect")||(a.end-a.start)-(b.end-b.start)||a.start-b.start||a.end-b.end);
+  for(const p of pairs){const key=[p.left,p.right].sort().join(":");if(seen.has(key))continue;seen.add(key);out.push(p);if(out.length===8)break}
+  return out;
+}
 function analyzeText(text,plan){if(text==null)throw new RangeError("missing text");if(text.length>10000)throw new RangeError("text too long");
   if(plan===""||plan==="free"||plan==null)plan=null;if(plan!=null){plan=String(plan).toUpperCase();if(!PLAN.test(plan))throw new RangeError("invalid plan")}
   const lines=[],parts=[];let stanza=[],groups=[];const letter=i=>i<26?String.fromCharCode(65+i):"Z";
@@ -113,7 +125,7 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
     if(let_===null){let_=letter(groups.length);groups.push({l:let_,pk,fk,end:end.norm})}
     else{const g=groups.find(g=>g.l===let_);g.pk=new Set([...g.pk,...pk]);g.fk=new Set([...g.fk,...fk])}
     stanza.push(let_);
-    lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match})}
+    lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match,internal:internalPairs(ws)})}
   if(stanza.length)parts.push(stanza.join(""));
   const lyric=text.split("\n").map(raw=>SECTION.test(raw)?"":raw).join("\n");
   const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric.slice(0,10000)),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};

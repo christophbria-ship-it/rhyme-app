@@ -121,7 +121,7 @@ def test_service_worker_update_replaces_old_cache(browser, site_url):
 def test_songwriting_parity(browser, site_url, engine):
     pg = browser.new_page(); pg.goto(site_url); pg.evaluate("window.RHYME_READY")
     texts = ["I walked along the lonely shore\nThe waves were crashing at my feet\nI couldn't take it anymore\nMy heart was skipping every beat",
-             "my love\nthe sky above\nthe month\nonce\nmy love", "one two\nred shoe\n\nbig tree\nsee me", "glorbify the zzyzx!!\n\n\n", "", "Rock'n'roll — well-known don't"]
+             "my love\nthe sky above\nthe month\nonce\nmy love", "[Chorus]\nBright light cuts the night\nThe month comes once\nCat cat sleeps", "one two\nred shoe\n\nbig tree\nsee me", "glorbify the zzyzx!!\n\n\n", "", "Rock'n'roll — well-known don't"]
     for t in texts:
         js = pg.evaluate("async t => (await (await fetch('api/analyze', {method:'POST', body: JSON.stringify({text:t})})).json())", t)
         assert js == engine.analyze(t), t

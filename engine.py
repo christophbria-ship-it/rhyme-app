@@ -136,6 +136,35 @@ class Engine:
         return {"word": raw, "norm": w, "syllables": len(stress), "stress": stress, "known": not guessed,
                 "keys": sorted({keys(p)[0] for p in prons}), "fkeys": sorted({keys(p)[1] for p in prons})}
 
+    def internal_pairs(self, words):
+        """Conservative suggestions: distinct, known content words in one line."""
+        picks = [
+            (i, w, set(w["keys"]), set(w["fkeys"]))
+            for i, w in enumerate(words[:40])
+            if w["known"] and "/" in w["stress"] and len(w["norm"]) > 1
+            and w["norm"] not in STOPWORDS and self.info[w["norm"]]["conf"] != "g2p"
+        ]
+        found = []
+        for a, (i, left, exact, family) in enumerate(picks):
+            for j, right, other_exact, other_family in picks[a + 1:]:
+                if j - i > 14:
+                    break
+                if left["norm"] == right["norm"]:
+                    continue
+                tier = "perfect" if exact & other_exact else "near" if family & other_family else None
+                if tier:
+                    found.append((tier != "perfect", j - i, i, j, left["norm"], right["norm"], tier))
+        unique, seen = [], set()
+        for _, _, i, j, left, right, tier in sorted(found):
+            pair = tuple(sorted((left, right)))
+            if pair in seen:
+                continue
+            seen.add(pair)
+            unique.append({"left": left, "right": right, "tier": tier, "start": i, "end": j})
+            if len(unique) == 8:
+                break
+        return unique
+
     def analyze(self, text, plan=None):
         """Per-line syllable counts, stress patterns and a rhyme scheme (letters restart at each blank-line stanza).
 
@@ -179,7 +208,7 @@ class Engine:
             stanza.append(let)
             lines.append({"text": raw, "words": [{k: v for k, v in x.items() if k not in ("keys", "fkeys")} for x in ws],
                           "syllables": sum(x["syllables"] for x in ws), "stress": " ".join(x["stress"] for x in ws),
-                          "end": end["norm"], "letter": let, "match": match})
+                          "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
         if stanza: scheme_parts.append("".join(stanza))
         out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)[:10000]),
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}

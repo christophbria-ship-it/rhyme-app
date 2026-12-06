@@ -37,3 +37,15 @@ def test_recognizable_rhymes(engine, query, expected, tier):
 def test_no_false_perfect_claim(engine, query, not_perfect):
     result = engine.rhymes(query, limit=5000)
     assert not_perfect not in {item["word"] for item in result["perfect"]}
+
+
+def test_internal_pairs_are_sound_based_and_stay_inside_the_line(engine):
+    verse="[Chorus]\nBright light cuts the night\nThe month comes once\nCat cat sleeps\nFight the fyte in the sky"
+    data=engine.analyze(verse)
+    tag, bright, month, repeat, guessed=data["lines"]
+    assert tag["section"] == "Chorus" and not tag.get("internal")
+    pairs={(p["left"],p["right"],p["tier"]) for p in bright["internal"]}
+    assert ("bright","light","perfect") in pairs and ("light","night","perfect") in pairs
+    assert [(p["left"],p["right"],p["tier"]) for p in month["internal"]] == [("month","once","near")]
+    assert repeat["internal"] == [] and guessed["internal"] == []
+    assert all(p["start"] < p["end"] < len(bright["words"]) for p in bright["internal"])
