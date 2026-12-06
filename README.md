@@ -6,6 +6,9 @@ Data: CMU Pronouncing Dictionary, wordfreq 'large' English list + zipf frequenci
 Generated pronunciations are lower confidence (`conf`: dict > derived > g2p), ranked after dictionary words, and shown in italics.
 `prepare_words.py` (needs `pip install wordfreq g2p_en`) regenerates `data/extra_words.tsv` and `data/zipf.tsv`; set `TARGET` for vocabulary size.
 
+## Sound-alikes
+Turn on **Sound-alikes** to see nonstandard or coined spellings next to the words they’re intended to sound like. This creative layer runs on-device, doesn’t change rhyme rankings, and keeps guesses out of the dictionary results. Tap a spelling to copy it, or star it to keep it in the Word bank.
+
 ## Rhyme tiers
 - **perfect**: identical sounds from the last stressed vowel; `matched_syllables` counts how far the match extends (multi-syllable).
 - **near**: same vowels, consonants in the same family (voicing/manner), e.g. month → once.

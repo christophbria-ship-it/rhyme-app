@@ -184,3 +184,15 @@ button.aibtn:hover{background:#5F2F15}
 .words button.w{background:var(--chip);border:1px solid transparent;padding:4px 12px}
 .words button.w:hover{background:#3A3028;border-color:var(--copper2);color:var(--copper)}
 .words button.w.gen{background:transparent;border:1px dashed var(--copper2)}
+
+.sound-mode{min-height:44px;display:inline-flex;gap:.6rem;align-items:center;margin-top:.55rem;padding:.1rem .45rem;color:var(--ink);cursor:pointer}
+.sound-mode input{inline-size:1.1rem;block-size:1.1rem;accent-color:var(--copper)}
+.sound-mode span{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem}
+.sound-mode small,.sound-list li span{color:var(--muted);font-size:.85rem}
+.sound-card{border-color:var(--copper2)}
+.sound-list{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:.4rem}
+.sound-list li{display:flex;align-items:center;gap:.55rem;min-width:0;overflow-wrap:anywhere}
+.sound-copy{padding:.4rem .6rem;min-height:42px}
+.sound-list .star{margin-left:auto;min-height:42px;min-width:34px}
+#soundFeedback:empty{display:none}
+#soundFeedback{margin-top:.5rem}

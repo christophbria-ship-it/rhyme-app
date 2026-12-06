@@ -18,7 +18,7 @@ json.dump({"stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": 
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
 json.dump({"shards": SHARDS, "words": len(rows)}, open(os.path.join(OUT, "data", "manifest.json"), "w"))
-for f in ("app.css", "app.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
+for f in ("app.css", "app.js", "sound-alikes.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
 shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
 html = open(os.path.join(ROOT, "static", "index.html")).read()

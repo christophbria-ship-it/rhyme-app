@@ -213,3 +213,21 @@ def test_static_ai_mocked_worker(browser, site_url):
     pg.unroute("https://rhymer-ai.mock.invalid/**"); pg.route("https://rhymer-ai.mock.invalid/**", lambda r: r.abort())
     pg.select_option("#aiLine .aimood", "dark"); expect(pg.locator("#aiLine")).to_have_attribute("data-state", "fallback", timeout=30000)
     ctx.close()
+
+
+def test_sound_alikes_reload_offline(browser, site_url):
+    ctx = browser.new_context(viewport={"width": 375, "height": 812})
+    pg = ctx.new_page()
+    pg.goto(site_url)
+    pg.evaluate("navigator.serviceWorker.ready")
+    pg.reload()
+    pg.wait_for_function("navigator.serviceWorker.controller !== null")
+    ctx.set_offline(True)
+    pg.goto(site_url + "?w=night")
+    expect(pg.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    pg.locator("#soundMode").check()
+    expect(pg.get_by_role("button", name="Copy nyte", exact=True)).to_be_visible()
+    pg.reload()
+    expect(pg.locator("#soundMode")).to_be_checked()
+    expect(pg.get_by_role("button", name="Copy nyte", exact=True)).to_be_visible(timeout=30000)
+    ctx.close()

@@ -340,3 +340,36 @@ def test_existing_lyrics_and_word_bank_survive_brand_change(page, base_url):
     expect(page.locator("#padBankCount")).to_have_text("1")
     page.locator("#padBankBox summary").click()
     expect(page.locator("#padBank").get_by_text("old favorite", exact=True)).to_be_visible()
+
+
+def test_sound_alikes_are_optional_and_preserve_ranked_results(page, base_url):
+    page.goto(base_url + "/?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    before = page.locator(".tier .w").all_inner_texts()
+    expect(page.locator("#soundCard")).to_have_count(0)
+    page.locator("#soundMode").check()
+    card = page.locator("#soundCard")
+    expect(card).to_be_visible()
+    expect(card.get_by_role("button", name="Copy nyte", exact=True)).to_be_visible()
+    expect(card.get_by_text("like night", exact=False).first).to_be_visible()
+    assert page.locator(".tier .w").all_inner_texts() == before
+    row = card.locator("li").filter(has=page.get_by_role("button", name="Copy nyte", exact=True))
+    row.get_by_role("button", name="Save to word bank").click()
+    expect(page.locator("#bankCount")).to_have_text("1")
+    page.locator("#soundMode").uncheck()
+    expect(card).to_have_count(0)
+    assert page.locator(".tier .w").all_inner_texts() == before
+
+
+def test_small_phone_rebrand_does_not_overflow(page, base_url):
+    if page.size_name != "mobile":
+        return
+    page.set_viewport_size({"width": 320, "height": 700})
+    page.goto(base_url)
+    expect(page.get_by_role("heading", level=1)).to_have_text("Words That Kind of Sound Similar. Com")
+    assert page.evaluate("document.documentElement.scrollWidth") <= 320
+    page.locator("#soundMode").check()
+    page.locator("#q").fill("night")
+    page.locator("#go").click()
+    expect(page.locator("#soundCard")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 320
