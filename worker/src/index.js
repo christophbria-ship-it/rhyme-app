@@ -225,9 +225,9 @@ export default {
     let b; try { b = JSON.parse(raw); } catch (e) { return json(400, { error: "invalid JSON" }, h); }
     const err = kind === "lines" ? validate(b) : validateBrainstorm(b); if (err) return json(400, { error: err }, h);
     const key = kind + ":" + JSON.stringify(b);
-    const cacheable = req.method === "GET";
+    const cacheable = kind === "brainstorm" && req.method === "GET";
     const okHeaders = cacheable ? { ...h, "Cache-Control": `public, max-age=${CACHE_TTL}` } : h;
-    if (memo.has(key)) { const v = memo.get(key); memo.delete(key); memo.set(key, v); return json(200, { ...v, cached: true }, okHeaders); }
+    if (cacheable && memo.has(key)) { const v = memo.get(key); memo.delete(key); memo.set(key, v); return json(200, { ...v, cached: true }, okHeaders); }
     const ip = req.headers.get("CF-Connecting-IP") || "anon";
     if (env.RATE_LIMITER) { const { success } = await env.RATE_LIMITER.limit({ key: ip }); if (!success) return json(429, { error: "rate limited, try again in a minute" }, h); }
     if (!rateLimit(ip)) return json(429, { error: "rate limited, try again in a minute" }, h);
@@ -265,7 +265,7 @@ export default {
         if (!Object.values(r).some(a => a.length)) return json(502, { error: "model returned no usable rhymes" }, h);
         body = { ...r, model };
       }
-      memo.set(key, body); if (memo.size > 300) memo.delete(memo.keys().next().value);
+      if (cacheable) { memo.set(key, body); if (memo.size > 300) memo.delete(memo.keys().next().value); }
       return json(200, { ...body, ms: Date.now() - t0 }, okHeaders);
     } catch (e) {
       const quota = /quota|limit|neurons|4006|3036/i.test(String(e && e.message));

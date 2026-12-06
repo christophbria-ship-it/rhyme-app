@@ -238,6 +238,8 @@ def mock_ai(page, lines=AI_LINES, status=200, seen=None, bs=BRAINSTORM):
 def test_related_card(page, base_url):
     mock_ai(page)
     page.goto(base_url + "/?w=snow"); expect(page.locator("#relCard")).to_be_visible()
+    expect(page.locator("#relCard")).to_have_attribute("data-bs", "off")
+    page.check("#bsToggle")
     expect(page.locator("#relCard")).to_have_attribute("data-bs", "done")
     rel = page.locator("#relCard .w.rel").evaluate_all("e => e.map(x => x.dataset.w)")
     assert len(rel) >= 100 and "cold" in rel and {"blow", "below", "low", "glow"} & set(rel), len(rel)
@@ -259,7 +261,8 @@ def test_related_card(page, base_url):
 
 def test_related_brainstorm_unavailable(page, base_url):
     mock_ai(page, bs=None)
-    page.goto(base_url + "/?w=night"); expect(page.locator("#relCard")).to_have_attribute("data-bs", "error")
+    page.goto(base_url + "/?w=night"); page.check("#bsToggle")
+    expect(page.locator("#relCard")).to_have_attribute("data-bs", "error")
     assert page.locator("#relCard .w.rel").count() >= 100
 
 def test_ai_line_writer(page, base_url):
@@ -373,3 +376,24 @@ def test_small_phone_rebrand_does_not_overflow(page, base_url):
     page.locator("#go").click()
     expect(page.locator("#soundCard")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth") <= 320
+
+
+def test_recent_searches_persist_and_clear_without_touching_lyrics(page, base_url):
+    page.goto(base_url)
+    box=page.locator("#historyBox")
+    expect(page.locator("#historyCount")).to_have_text("0")
+    for word in ("orange", "silver", "orange"):
+        page.locator("#q").fill(word)
+        page.locator("#go").click()
+        expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    page.evaluate("localStorage.setItem('rhymer-pad', 'Keep this line')")
+    page.reload()
+    expect(page.locator("#historyCount")).to_have_text("2")
+    box.locator("summary").click()
+    expect(box.locator("[data-history]")).to_have_text(["orange", "silver"])
+    box.get_by_role("button", name="silver", exact=True).click()
+    expect(page.locator("#q")).to_have_value("silver")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    box.get_by_role("button", name="Clear recent searches").click()
+    expect(page.locator("#historyCount")).to_have_text("0")
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == "Keep this line"

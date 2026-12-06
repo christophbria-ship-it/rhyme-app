@@ -25,12 +25,12 @@ test("happy path returns cleaned, deduped lines with CORS for the Pages origin; 
   assert.deepEqual(d.sense, [9, 8, 7, 6]); assert.equal(e.calls, 2);   // editor pass scores every candidate
   const e2 = env(LINES); await worker.fetch(req({ line: "walking through snow again", judge: false }), e2); assert.equal(e2.calls, 1);
 });
-test("GET ?q= is cacheable (Workers Cache) and repeats are served from the in-isolate memo without calling the model", async () => {
+test("lyric lines are never cached, including legacy GET calls", async () => {
   _resetRate(); const e = env(LINES);
   const r1 = await worker.fetch(get("/lines", { line: "walking through the falling snow", count: 12 }), e);
-  assert.equal(r1.status, 200); assert.match(r1.headers.get("Cache-Control"), /public, max-age=604800/);
+  assert.equal(r1.status, 200); assert.equal(r1.headers.get("Cache-Control"), "no-store");
   const r2 = await worker.fetch(get("/lines", { line: "walking through the falling snow", count: 12 }), e);
-  assert.equal((await r2.json()).cached, true); assert.equal(e.calls, 2);
+  assert.equal((await r2.json()).cached, undefined); assert.equal(e.calls, 4);
   assert.equal((await worker.fetch(req(null, { method: "GET" }), e)).status, 405);
   const bad = await worker.fetch(get("/lines", { line: "" }), e); assert.equal(bad.status, 400); assert.equal(bad.headers.get("Cache-Control"), "no-store");
 });

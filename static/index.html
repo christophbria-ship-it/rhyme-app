@@ -21,7 +21,7 @@
 </div>
 <section id="tab-rhymes" class="panel" role="tabpanel" aria-labelledby="t-rhymes">
 <form id="f" autocomplete="off" role="search">
-  <div class="sbox"><input id="q" type="search" placeholder="Type a word… (e.g. orange)" aria-label="Word" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sug">
+  <div class="sbox"><input id="q" type="search" placeholder="Try orange…" aria-label="Word" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sug">
   <ul id="sug" role="listbox" hidden></ul></div>
   <button type="submit" id="go">Find rhymes</button>
 </form>
@@ -39,13 +39,17 @@
 <p class="tierlegend">Perfect matches the ending sound. Near keeps that vowel with close consonants. Slant shares the vowel. ×2 is a multi-syllable match.</p>
 </details>
 <details id="bankBox"><summary>Word bank <span id="bankCount">0</span></summary><div id="bankList" class="bank"></div><p class="hint">Saved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.</p></details>
+<details id="historyBox"><summary>Recent searches <span id="historyCount">0</span></summary>
+  <div id="historyList" class="words history-list"></div><button id="historyClear" class="ghost" type="button" hidden>Clear recent searches</button>
+  <p class="hint">Saved on this device only. Clearing these won't touch your lyrics or Word bank.</p>
+</details>
 <section id="status" aria-live="polite"></section>
 <section id="results"></section>
 </section>
 <section id="tab-line" class="panel" role="tabpanel" aria-labelledby="t-line" hidden>
   <div class="card">
     <h2 class="ptitle">Line helper</h2>
-    <p class="hint">Write the line you need to rhyme with, then start your next line. The line helper counts syllables and suggests endings that rhyme <em>and</em> fit the meter.</p>
+    <p class="hint">Write the line you need to rhyme with, then start your next line. The line helper counts syllables and suggests endings that rhyme <em>and</em> fit the meter. AI writing sends the selected line to the cloud only when you request it.</p>
     <label class="fl">Line to rhyme with<input id="prevLine" type="text" placeholder="e.g. The waves were crashing at my feet" autocomplete="off"></label>
     <label class="fl">Your next line, so far<input id="curLine" type="text" placeholder="e.g. My heart was skipping" autocomplete="off"></label>
     <div class="row"><button type="button" id="lineGo">Suggest endings</button><button type="button" class="aibtn" id="aiGo">✨ AI write lines</button><button type="button" class="ghost" id="lineSample">Try an example</button></div>
@@ -58,7 +62,7 @@
   <div class="card padcard">
     <div class="padhead"><h2 class="ptitle">Lyrics pad</h2>
       <div class="padtools"><span id="padSaved" class="saved" aria-live="polite"></span><button type="button" class="aibtn" id="padAI">✨ AI next line</button><button type="button" class="ghost" id="padCopy">Copy</button><button type="button" class="ghost" id="padSuno">Copy for Suno</button><button type="button" class="ghost" id="padSunoDl">Suno file</button><button type="button" class="ghost" id="padDownload">Download</button><button type="button" class="ghost" id="padClear">Clear</button></div></div>
-    <p class="hint">Write freely — syllables per line and the rhyme scheme update as you type. Saved on this device. Click an end word to find its rhymes. Section tags stay in the text and are not counted as lyric lines.</p>
+    <p class="hint">Write freely — syllables per line and the rhyme scheme update as you type. Saved on this device. Click an end word to find its rhymes. Section tags don’t count as lyric lines. AI Next Line sends the selected lyric and up to four preceding lines to the cloud when you request it.</p>
     <div class="row tagrow" id="tagRow"></div>
     <label class="planlab">Target scheme <input id="padPlan" list="schemeList" maxlength="8" placeholder="Free" aria-label="Target rhyme scheme" autocomplete="off"></label>
     <datalist id="schemeList"><option value="AABB"><option value="ABAB"><option value="ABCB"><option value="AAAA"><option value="ABBA"></datalist>

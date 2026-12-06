@@ -6,6 +6,9 @@ Data: CMU Pronouncing Dictionary, wordfreq 'large' English list + zipf frequenci
 Generated pronunciations are lower confidence (`conf`: dict > derived > g2p), ranked after dictionary words, and shown in italics.
 `prepare_words.py` (needs `pip install wordfreq g2p_en`) regenerates `data/extra_words.tsv` and `data/zipf.tsv`; set `TARGET` for vocabulary size.
 
+## Recent searches
+The most recent 12 searches stay on this device. Select one to run it again, or clear the list without touching saved lyrics or the Word bank.
+
 ## Sound-alikes
 Turn on **Sound-alikes** to see nonstandard or coined spellings next to the words they’re intended to sound like. This creative layer runs on-device, doesn’t change rhyme rankings, and keeps guesses out of the dictionary results. Tap a spelling to copy it, or star it to keep it in the Word bank.
 
@@ -52,7 +55,7 @@ The default theme mode is **"Related to my word"**. A search for *snow* now retu
 - **Slant & vowel**: cold, home, alone…
 - **Phrases**: "where the cold winds blow", "let the tears flow", "many moons ago", "high and low"…
 
-When you're online, **✨ AI brainstorm** is on by default. Workers AI suggests about 90 themed rhymes and phrases. The local engine checks each one (`POST /api/verify`) and adds only those that really rhyme. The toggle is remembered in localStorage.
+When you're online, you can turn on **✨ Cloud brainstorm** to send your search word for additional themed rhymes and phrases. The local engine checks each one (`POST /api/verify`) and adds only those that really rhyme. The toggle is remembered in localStorage.
 
 How it works:
 
@@ -104,7 +107,7 @@ How a request is processed:
 
 Quota and caching:
 - Free Workers AI is 10,000 neurons a day. A fresh lines call costs about 120–150 neurons, and a brainstorm about 80.
-- Requests are `GET ?q=…`, and the Worker has `[cache] enabled = true`. Identical requests are therefore served from Cloudflare's edge cache for 7 days, from the in-isolate memo, or from localStorage on the device, all at zero cost.
+- Opt-in word brainstorms may use the seven-day edge cache and a device cache. Lyric suggestions use a POST body, not a URL query, and are not saved in the app’s AI response cache. The Worker in this repo does not cache lyric requests; this server-side change takes effect when that Worker is separately deployed.
 - The worker restricts CORS to the Pages origin, rate-limits each IP to 20 a minute and 400 a day, and caps input sizes.
 - A live opt-in quality check: `python tests/live_quality.py "walking through the falling snow"`.
 

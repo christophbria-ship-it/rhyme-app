@@ -196,19 +196,24 @@ def test_static_ai_mocked_worker(browser, site_url):
     from urllib.parse import urlparse, parse_qs
     ctx = browser.new_context(viewport={"width": 390, "height": 844}); pg = ctx.new_page(); seen = []
     def h(route):
-        if route.request.method == "OPTIONS": return route.fulfill(status=204)
-        assert route.request.method == "GET"   # GET ?q= so Workers Cache can serve repeats
-        body = J.loads(parse_qs(urlparse(route.request.url).query)["q"][0])
+        if route.request.method == "OPTIONS":
+            return route.fulfill(status=204, headers={"Access-Control-Allow-Origin":"*", "Access-Control-Allow-Methods":"POST", "Access-Control-Allow-Headers":"Content-Type"})
         if "/brainstorm" in route.request.url:
+            assert route.request.method == "GET"
+            body = J.loads(parse_qs(urlparse(route.request.url).query)["q"][0])
             return route.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"},
                 body=J.dumps({"perfect": ["tableau", "glow"], "multi": ["let it go"], "slant": [], "phrases": ["white glow"], "model": "m"}))
+        assert route.request.method == "POST" and not urlparse(route.request.url).query
+        body = J.loads(route.request.post_data)
         seen.append(body); route.fulfill(status=200, content_type="application/json",
             headers={"Access-Control-Allow-Origin": "*"}, body=J.dumps({"lines": ["Our footprints fading as we go", "The night is cold", "The city sleeps in frozen light"], "model": "m"}))
     pg.route("https://rhymer-ai.mock.invalid/**", h)
-    pg.goto(site_url + "?w=snow"); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "done", timeout=30000)
+    pg.goto(site_url + "?w=snow"); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "off")
+    pg.check("#bsToggle"); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "done", timeout=30000)
     assert "tableau" in " ".join(pg.locator("#relCard .ai").all_inner_texts()) and pg.locator("#relCard .w.rel").count() >= 100
     pg.goto(site_url + "#line"); pg.fill("#prevLine", "walking through the falling snow"); pg.click("#aiGo")
     expect(pg.locator("#aiLine")).to_have_attribute("data-state", "done", timeout=30000)
+    assert not pg.evaluate("""Object.keys(localStorage).some(k => k.includes('walking through the falling snow'))""")
     assert [t.lower() for t in pg.locator("#aiLine .ail .tb:not(.tx)").all_inner_texts()] == ["perfect", "vowel"] and seen[0]["end_word"] == "snow"
     pg.unroute("https://rhymer-ai.mock.invalid/**"); pg.route("https://rhymer-ai.mock.invalid/**", lambda r: r.abort())
     pg.select_option("#aiLine .aimood", "dark"); expect(pg.locator("#aiLine")).to_have_attribute("data-state", "fallback", timeout=30000)

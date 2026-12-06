@@ -45,6 +45,23 @@ q.addEventListener('blur',()=>{sugSeq++;clearTimeout(sugTimer);const marker=sugS
 $('#f').addEventListener('submit',e=>{e.preventDefault();search()});
 ['#syl','#pos','#freq','#minl','#maxl','#sort','#tiers','#match'].forEach(s=>$(s).addEventListener('change',()=>q.value.trim()&&search()));
 results.addEventListener('click',e=>{const w=e.target.closest('.w');if(w){q.value=w.dataset.w;search();scrollTo(0,0)}});
+const HISTORY_KEY='rhymer-recent-searches';
+function recentSearches(){
+  try{const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x.length>0&&x.length<=80).slice(0,12):[]}
+  catch(e){return[]}
+}
+function displayRecent(){
+  const prior=recentSearches(), box=$('#historyList');
+  box.innerHTML=prior.length?prior.map(w=>`<button type="button" class="ghost recent-word" data-history="${esc(w)}">${esc(w)}</button>`).join(''):'<p class="hint">Search for a word to start a list.</p>';
+  $('#historyCount').textContent=String(prior.length);$('#historyClear').hidden=!prior.length;
+}
+function rememberSearch(w){
+  if(!w||w.length>80)return;
+  try{localStorage.setItem(HISTORY_KEY,JSON.stringify([w,...recentSearches().filter(x=>x.toLowerCase()!==w.toLowerCase())].slice(0,12)));displayRecent()}catch(e){}
+}
+$('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
+$('#historyClear').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
+displayRecent();
 async function search(){closeSug();ctrl?.abort();lastRhymes=undefined;
   const request=new AbortController();ctrl=request;
   const w=q.value.trim();if(!w){showErr('Please enter a word.');return}
@@ -55,7 +72,7 @@ async function search(){closeSug();ctrl?.abort();lastRhymes=undefined;
   results.innerHTML='<div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:85%"></div>';
   try{const r=await fetch('api/rhymes?'+p,{signal:request.signal});const d=await r.json();
     if(request!==ctrl)return;
-    if(!r.ok)throw new Error(d.error||('HTTP '+r.status));render(d)}
+    if(!r.ok)throw new Error(d.error||('HTTP '+r.status));rememberSearch(d.word);render(d)}
   catch(e){if(request===ctrl&&e.name!=='AbortError')showErr('Something went wrong: '+e.message)}}
 function showErr(m){status.dataset.state='error';status.innerHTML=`<div class="err" role="alert">${esc(m)}</div>`;results.innerHTML=''}
 function render(d){
@@ -192,14 +209,14 @@ renderBank();
 const TIERNAME={perfect:'perfect',near:'near',slant:'slant',assonant:'vowel match'};
 const AI_V='6f';const AI_BASE=window.RHYMER_AI_BASE||(window.RHYMER_AI_URL?window.RHYMER_AI_URL.replace(/lines$/,''):'api/ai/');
 const GROUPS=[['perfect','Perfect & near','Same ending sound'],['multi','Multi-syllable','Longer words and multi-syllable matches'],['slant','Slant & vowel','Shared vowel, close consonants'],['phrase','Phrases','Multi-word & compound rhymes — tap to copy']];
-const bsOn=()=>localStorage.getItem('rhymer-bs')!=='0';
+const bsOn=()=>localStorage.getItem('rhymer-bs')==='1';
 function lsGet(k,maxAge){try{const v=JSON.parse(localStorage.getItem(k));if(v&&Date.now()-v.t<maxAge)return v.d}catch(e){}return null}
 function lsSet(k,d){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){try{Object.keys(localStorage).filter(x=>x.startsWith('rhymer-c:')).slice(0,50).forEach(x=>localStorage.removeItem(x))}catch(_){}}}
-async function aiGet(kind,body,timeout=30000){const key='rhymer-c:'+AI_V+kind+':'+JSON.stringify(body),hit=lsGet(key,30*864e5);if(hit)return{...hit,cached:true};
+async function aiGet(kind,body,timeout=30000){const privateLine=kind==='lines',key=privateLine?null:'rhymer-c:'+AI_V+kind+':'+JSON.stringify(body),hit=key&&lsGet(key,30*864e5);if(hit)return{...hit,cached:true};
   if(navigator.onLine===false)throw new Error('offline');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),timeout);
-  try{const q=JSON.stringify(body);const r=AI_BASE.startsWith('http')&&q.length<6000?await fetch(AI_BASE+kind+'?v='+AI_V+'&q='+encodeURIComponent(q),{signal:ac.signal}):
-      await fetch(AI_BASE+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:q,signal:ac.signal});
-    let d;try{d=await r.json()}catch(e){d={}}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));lsSet(key,d);return d}
+  try{const q=JSON.stringify(body);const r=!privateLine&&AI_BASE.startsWith('http')&&q.length<6000?await fetch(AI_BASE+kind+'?v='+AI_V+'&q='+encodeURIComponent(q),{signal:ac.signal}):
+      await fetch(AI_BASE+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:q,signal:ac.signal,cache:privateLine?'no-store':'default'});
+    let d;try{d=await r.json()}catch(e){d={}}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));if(key)lsSet(key,d);return d}
   catch(e){throw e.name==='AbortError'?new Error('timed out'):e}finally{clearTimeout(to)}}
 function chip(x,ai){const t=x.tier,sym=t==='perfect'?'●':t==='near'?'◐':'○';
   return `<span class="chip"><span class="w rel t-${t}${x.conf&&x.conf!=='dict'?' gen':''}${ai?' ai':''}" data-w="${esc(x.word)}" title="${esc(TIERNAME[t]+(x.assoc!=null?' · association '+x.assoc:'')+(x.matched>1?' · '+x.matched+' syllables match':'')+(ai?' · AI brainstorm, verified':''))}">${esc(x.word)}<sup>${ai?'✨':sym}${x.matched>1?'×'+x.matched:''}</sup></span>${starBtn(x.word,'word')}</span>`}
@@ -213,7 +230,7 @@ function renderRel(slot,d,bs){const g={perfect:[],multi:[],slant:[],phrase:[]},s
   const total=Object.values(g).reduce((a,x)=>a+x.length,0);
   const bsState=!bsOn()?'off':bs===undefined?'loading':bs&&bs.error?'error':bs?'done':'off';
   slot.innerHTML=`<section class="card relcard" id="relCard" data-bs="${bsState}"><div class="relhead"><h2 class="ptitle">Related to “${esc(d.word)}” <span class="badge b-perfect" id="relTotal">${total}</span></h2>
-    <label class="chk bschk"><input type="checkbox" id="bsToggle"${bsOn()?' checked':''}> ✨ AI brainstorm</label></div>
+    <label class="chk bschk"><input type="checkbox" id="bsToggle"${bsOn()?' checked':''}> ✨ Cloud brainstorm</label></div>
     <p class="hint">Rhymes connected to your word's meaning, strongest first · ● perfect ◐ near ○ slant/vowel · ×2 = multi-syllable match${bsState==='done'?` · <span class="bsnote">✨ ${added} more from AI${bs.model?' ('+esc(bs.model.split('/').pop())+')':''}, verified by the rhyme engine</span>`:bsState==='loading'?' · <span class="bsnote"><span class="spinner"></span>AI brainstorming…</span>':bsState==='error'?` · <span class="bsnote">AI brainstorm unavailable (${esc(bs.error)})</span>`:''}</p>
     ${GROUPS.map(([k,t,desc])=>{const n=g[k].length,cap=REL_CAP[k];if(!n)return'';const open=relOpen.has(k);
       return `<div class="relgroup${open?' open':''}" data-group="${k}"><h3 class="subh">${t} <span class="cnt">${n}</span> <small>${desc}</small></h3><div class="words${k==='phrase'?' phrases':''}">${g[k].map((h,i)=>i<cap?h:h.replace(/^<(span|button) class="/,'<$1 class="xtra ')).join('')}</div>${n>cap?`<button type="button" class="ghost relmore" data-g="${k}" aria-expanded="${open}">${open?'Show fewer':`Show all ${n}`}</button>`:''}</div>`}).join('')}</section>`;
