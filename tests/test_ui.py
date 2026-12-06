@@ -64,7 +64,7 @@ def test_error_states(page, base_url):
     page.unroute("**/api/rhymes*"); page.route("**/api/rhymes*", lambda r: r.abort())
     page.fill("#q", "dog"); page.click("#go"); expect(page.locator(".err")).to_be_visible(); shot(page, "error-network")
 
-def test_black_contrast_at_360(page, base_url):
+def test_forest_contrast_at_360(page, base_url):
     if page.size_name != "mobile": return
     page.set_viewport_size({"width": 360, "height": 740})
     page.goto(base_url + "/?w=snow")
@@ -73,16 +73,22 @@ def test_black_contrast_at_360(page, base_url):
       const L = css => { const [r,g,b] = css.match(/\\d+/g).map(Number).slice(0,3).map(v => { v/=255; return v<=0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*r+0.7152*g+0.0722*b; };
       const ratio = (fg, bg) => { const a=L(fg), b=L(bg); return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05); };
       const cs = el => getComputedStyle(el);
+      const bg = cs(document.body).getPropertyValue("--back-sheen").trim();
+      const brightest = "rgb(" + bg.slice(1).match(/../g).map(x => parseInt(x,16)).join(",") + ")";
+      const word = cs(document.querySelector(".tier .w"));
       const body = cs(document.body), h1 = cs(document.querySelector('h1')), sub = cs(document.querySelector('.sub')), go = cs(document.querySelector('#go'));
       return {
-        text: ratio(body.color, body.backgroundColor),
-        title: ratio(h1.color, body.backgroundColor),
-        muted: ratio(sub.color, body.backgroundColor),
+        text: ratio(body.color, brightest),
+        title: ratio(h1.color, brightest),
+        muted: ratio(sub.color, brightest),
         button: ratio(go.color, go.backgroundColor),
+        wordOutline: ratio(word.borderTopColor, "rgb(36,59,48)"),
+        wordText: ratio(word.color, "rgb(36,59,48)"),
         width: document.documentElement.scrollWidth
       };
     }""")
     assert ratios["text"] >= 4.5 and ratios["title"] >= 4.5 and ratios["muted"] >= 4.5 and ratios["button"] >= 4.5, ratios
+    assert ratios["wordOutline"] >= 3 and ratios["wordText"] >= 4.5, ratios
     assert ratios["width"] <= 360
     page.goto(base_url + "/#pad")
     verse = "saved on this device\nstill here"
@@ -92,9 +98,41 @@ def test_black_contrast_at_360(page, base_url):
     expect(page.locator("#pad")).to_have_value(verse)
     assert page.evaluate("document.documentElement.scrollWidth") <= 360
 
+def assert_word_outline(loc):
+    assert loc.is_visible()
+    styles = loc.evaluate("""el => {
+      const s = getComputedStyle(el);
+      return [s.borderTopStyle, parseFloat(s.borderTopWidth), s.borderTopColor];
+    }""")
+    assert styles[0] in ("solid", "dashed") and styles[1] >= 1
+    assert styles[2] not in ("transparent", "rgba(0, 0, 0, 0)")
+
+
+def test_forest_word_outlines(page, base_url):
+    page.goto(base_url)
+    assert "linear-gradient" in page.locator("body").evaluate("el => getComputedStyle(el).backgroundImage")
+    page.fill("#q", "nigh")
+    suggestion = page.locator('#sug li[data-w="night"]')
+    expect(suggestion).to_be_visible()
+    assert_word_outline(suggestion)
+    page.keyboard.press("ArrowDown")
+    assert_word_outline(suggestion)
+    page.fill("#q", "night")
+    page.click("#go")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    assert_word_outline(page.locator('.tier .w[data-w="light"]').first)
+    page.locator("#soundMode").check()
+    sound = page.get_by_role("button", name="Copy nyte", exact=True)
+    expect(sound).to_be_visible()
+    assert_word_outline(sound)
+    page.locator("#historyBox summary").click()
+    assert_word_outline(page.get_by_role("button", name="night", exact=True).and_(page.locator(".recent-word")))
+    assert page.evaluate("document.documentElement.scrollWidth") <= SIZES[page.size_name][0]
+
+
 def test_theme(page, base_url):
     page.goto(base_url + "/?w=cat"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
-    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(0, 0, 0)"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(13, 29, 21)"
     assert page.evaluate("getComputedStyle(document.querySelector('h1')).color") == "rgb(232, 181, 106)"
     assert page.evaluate("getComputedStyle(document.body).color") == "rgb(251, 247, 239)"
     assert "Fraunces" in page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily")

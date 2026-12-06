@@ -71,7 +71,7 @@ def test_manifest_valid(browser, site_url):
     m = pg.evaluate("async h => { const r = await fetch(h); return {ct: r.headers.get('content-type'), j: await r.json()} }", href)
     j = m["j"]
     assert j["name"] == "Words That Kind of Sound Similar. Com" and j["short_name"] and j["display"] == "standalone"
-    assert j["background_color"].upper() == "#000000" and j["theme_color"].upper() == "#000000"
+    assert j["background_color"].upper() == "#0D1D15" and j["theme_color"].upper() == "#0D1D15"
     assert j["start_url"] == "./" and j["scope"] == "./"
     sizes = {(i["sizes"], i["purpose"]) for i in j["icons"]}
     assert {("192x192", "any"), ("512x512", "any"), ("512x512", "maskable")} <= sizes
@@ -82,7 +82,7 @@ def test_manifest_valid(browser, site_url):
     apple = pg.evaluate("""async () => { const l = document.querySelector('link[rel=apple-touch-icon]'); const r = await fetch(l.href);
         const img = await createImageBitmap(await r.blob()); return [r.status, img.width] }""")
     assert apple == [200, 180]
-    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Words That Kind of Sound Similar. Com"), ("theme-color", "#000000")]:
+    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Words That Kind of Sound Similar. Com"), ("theme-color", "#0D1D15")]:
         assert pg.evaluate(f"document.querySelector('meta[name=\"{name}\"]').content") == val
     pg.close()
 

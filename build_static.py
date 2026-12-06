@@ -22,8 +22,10 @@ for f in ("app.css", "app.js", "sound-alikes.js", "manifest.webmanifest"): shuti
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
 shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
 html = open(os.path.join(ROOT, "static", "index.html")).read()
-html = html.replace('<meta name="theme-color" content="#000000">', """<meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.webmanifest">
+install_slot = "<!-- static-install-metadata -->"
+if html.count(install_slot) != 1:
+    raise ValueError("Expected one static install metadata slot in index.html")
+html = html.replace(install_slot, """<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
