@@ -206,3 +206,11 @@ button.aibtn:hover{background:#5F2F15}
 #internalList li strong{color:var(--ink);overflow-wrap:anywhere;border:1px solid var(--word-line);border-radius:8px;padding:.12rem .45rem;background:var(--chip)}
 #internalList li span{font-size:.82rem;color:var(--muted)}
 .internal-line{min-width:3.7rem}
+.meaning-panel:not([hidden]){margin:.5rem 0 .3rem;overflow-wrap:anywhere}
+.meaning-panel h2{font-family:Fraunces,Georgia,serif;color:var(--copper);font-size:1.16rem;margin:0 0 .25rem}
+.meaning-panel h3{color:var(--muted);font-size:.88rem;margin:.2rem 0}
+.meaning-panel ul{margin:.2rem 0 .65rem;padding-inline-start:1.25rem}
+.meaning-panel li+li{margin-top:.35rem}
+.meaning-panel details{margin:.5rem 0;padding:.4rem .6rem;box-shadow:none}
+.meaning-panel p{margin:.25rem 0}
+.meaning-panel a{color:var(--copper)}

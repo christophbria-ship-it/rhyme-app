@@ -221,8 +221,9 @@ const agroup=v=>Array.isArray(AG[v])?AG[v]:[],aphr=v=>Array.isArray(AP[v])?AP[v]
 function alookup(v,w){if(!Array.isArray(AG[v]))return null;if(!AGM[v])AGM[v]=new Map(AG[v].map(([c,vec,n])=>[c,[vec,n]]));return AGM[v].get(w)||null}
 function cos(a,na,b,nb){if(!na||!nb)return 0;let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s/(na*nb)}
 const r4=x=>Math.round(x*1e4)/1e4,r3=x=>Math.round(x*1e3)/1e3;
-function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_vocab:!!q,related:[],phrases:[],related_total:0,phrase_total:0,groups:{perfect:0,multi:0,slant:0}};
+function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_vocab:!!q,associations:[],related:[],phrases:[],related_total:0,phrase_total:0,groups:{perfect:0,multi:0,slant:0}};
   if(!q)return res;const[qv,qn,gen]=q,P=LX().params,cd=candidates(w),tierOf=new Map();
+  res.associations=[...new Set(gen)].filter(c=>c!==w&&!stemClash(w,c)&&!LX().relStop.has(c)&&W.info.has(c)&&(minFreq==null||W.info.get(c).freq>=minFreq));
   for(const t of["slant","near","perfect"])for(const[c,m]of cd[t])tierOf.set(c,[t,m]);
   const qph=cd.prons.length?cd.prons[0]:[],qtail=qph.length?tailVowels(qph):1,qcoda=qph.length?coda(qph):null,items=[],seen=new Set([w]);
   for(const v of svowelsPh(cd.prons))for(const[c,vec,n]of agroup(v)){
@@ -328,7 +329,7 @@ function rhymeDensity(text){const seq=[],ends=[];for(const raw of(text||"").matc
   return Math.round(tot/(ends.length-1)*1000)/1000}
 const realFetch=window.fetch.bind(window);
 window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input:input.url,location.href);
-  const p=url.pathname.replace(/.*\/api\//,"/api/");if(!url.pathname.includes("/api/"))return realFetch(input,init);
+  const p=url.pathname.replace(/.*\/api\//,"/api/");if(url.origin!==location.origin||!url.pathname.includes("/api/"))return realFetch(input,init);
   await ready;
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
     const tk=p==="/api/line"?((url.searchParams.get("prev")||"").trim().match(TOKEN)||[]):[];

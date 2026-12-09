@@ -119,3 +119,11 @@ echo "https://rhymer-ai.<subdomain>.workers.dev" > URL   # build_static.py write
 ```
 
 Until the worker URL is configured, or whenever the worker or the network is down, the "✨ AI" buttons fall back to offline rhyme suggestions. The Python server can proxy `/api/ai/lines` when `RHYMER_AI_URL` / `RHYMER_AI_KEY` are set. Worker tests: `cd worker && node --test test/`.
+
+
+### Dictionary meanings
+
+Enable **Show meanings** once to display a first definition directly beneath submitted word searches. Expand other senses or languages as needed. Meanings come from the [English Wiktionary dictionary endpoint](https://www.mediawiki.org/wiki/Wikimedia_REST_API#Wiktionary), attributed to the source entry and [CC BY-SA 4.0](https://en.wiktionary.org/wiki/Wiktionary:Copyrights); the app displays them as plain text rather than importing markup. Only a submitted headword goes to Wiktionary, not keystrokes, pasted lines, lyrics, or search history; recent definitions are cached in memory for the open page. Missing entries and unavailable service are distinguished. Rhyming still uses mainly U.S. English pronunciation data and works offline; dictionary coverage should not be interpreted as rhyme or accent coverage.
+
+
+Enable **Themed rhymes** and leave **Related to my word** selected to see related-by-meaning words automatically, separately from related rhymes and phrases. With Theme enabled, **Rhymes only** hides words related solely by meaning and retains matches that fit the chosen rhyme tiers. The Theme switch starts off on a new device; a saved setting is kept. Data gaps are shown instead of inventing associations.

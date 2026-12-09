@@ -18,7 +18,7 @@
 <div class="themebar" id="themebar">
   <label class="switch"><input type="checkbox" id="themeToggle" role="switch" aria-checked="false"><span class="track"><span class="knob"></span></span><span class="swlabel">Themed rhymes</span></label>
   <select id="theme" aria-label="Theme" disabled><option value="">Choose a theme…</option></select>
-  <label class="chk"><input type="checkbox" id="themeOnly" disabled> Only related / on-theme</label>
+  <label class="chk"><input type="checkbox" id="themeOnly" disabled> Rhymes only</label>
 </div>
 <section id="tab-rhymes" class="panel" role="tabpanel" aria-labelledby="t-rhymes">
 <form id="f" autocomplete="off" role="search">
@@ -26,6 +26,8 @@
   <ul id="sug" role="listbox" hidden></ul></div>
   <button type="submit" id="go">Find rhymes</button>
 </form>
+<label class="sound-mode"><input type="checkbox" id="meaningMode" aria-describedby="meaningPrivacy"> <span><strong>Show meanings</strong> <small id="meaningPrivacy">Online. Sends only the searched word to Wiktionary.</small></span></label>
+<section id="meaningPanel" class="card meaning-panel" aria-label="Dictionary meaning" aria-live="polite" hidden></section>
 <label class="sound-mode"><input type="checkbox" id="soundMode"> <span><strong>Sound-alikes</strong> <small>Try alternate or coined spellings</small></span></label>
 <details id="filters"><summary>Filters &amp; sort</summary><div class="fgrid">
   <label>Word syllables <select id="syl"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5,6,7,8,9,10">5+</option></select></label>
@@ -79,5 +81,5 @@
   <div class="aibox" id="aiPad" hidden></div>
 </section>
 </main>
-<footer>Data: CMU Pronouncing Dictionary · wordfreq · g2p_en (generated, <i>italic</i>) · WordNet 3.0 (POS)</footer>
-<script src="sound-alikes.js"></script><script src="/app.js"></script></body></html>
+<footer>Rhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary · wordfreq · g2p_en (generated, <i>italic</i>) · WordNet 3.0 (POS)</footer>
+<script src="sound-alikes.js"></script><script src="meanings.js"></script><script src="/app.js"></script></body></html>

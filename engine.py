@@ -512,10 +512,13 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
     if not hasattr(self, "assoc"): self.assoc = Assoc()
     A = self.assoc
     q = A.query(w) if A.available() else None
-    res = {"word": w, "in_vocab": q is not None, "related": [], "phrases": [], "related_total": 0, "phrase_total": 0,
+    res = {"word": w, "in_vocab": q is not None, "associations": [], "related": [], "phrases": [], "related_total": 0, "phrase_total": 0,
            "groups": {g: 0 for g in GROUP_ORDER}}
     if q is None: return res
     qv, qn_, gen = q
+    res["associations"] = [c for c in dict.fromkeys(gen)
+                           if c != w and not _stem_clash(w, c) and c not in REL_STOP and c in self.info
+                           and (min_freq is None or self.info[c]["freq"] >= min_freq)]
     cd = self._candidates(w)
     tier_of = {}
     for t in ("slant", "near", "perfect"):

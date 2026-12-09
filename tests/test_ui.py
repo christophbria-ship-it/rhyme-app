@@ -153,10 +153,18 @@ def test_tabs(page, base_url):
 
 def test_theme_toggle(page, base_url):
     page.goto(base_url + "/?w=night"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
-    # default: switch on, "Related to my word"
+    expect(page.locator("#themeToggle")).not_to_be_checked()
+    expect(page.locator("#relCard")).to_have_count(0)
+    page.locator(".switch").click()
     expect(page.locator("#themeToggle")).to_be_checked(); expect(page.locator("#theme")).to_have_value("related")
-    page.locator("#relatedExtras summary").click()
     expect(page.locator("#relCard")).to_be_visible()
+    expect(page.locator(".theme-words .w").first).to_be_visible()
+    page.get_by_role("checkbox", name="Rhymes only").check()
+    expect(page.locator("#relCard")).to_be_visible()
+    expect(page.locator(".theme-words")).to_have_count(0)
+    expect(page.locator('#relCard .t-assonant, #relCard .t-slant')).to_have_count(0)
+    page.get_by_role("checkbox", name="Rhymes only").uncheck()
+    expect(page.locator(".theme-words .w").first).to_be_visible()
     page.locator(".switch").click(); expect(page.locator("#theme")).to_be_disabled(); expect(page.locator("#relCard")).to_have_count(0)
     assert page.locator(".w.on").count() == 0
     page.locator(".switch").click(); expect(page.locator("#theme")).to_be_enabled()
@@ -276,13 +284,13 @@ def mock_ai(page, lines=AI_LINES, status=200, seen=None, bs=BRAINSTORM):
 
 def test_related_card(page, base_url):
     mock_ai(page)
-    page.goto(base_url + "/?w=snow"); page.locator("#relatedExtras summary").click(); expect(page.locator("#relCard")).to_be_visible()
+    page.goto(base_url + "/?w=snow"); page.locator(".switch").click(); expect(page.locator("#relCard")).to_be_visible()
     expect(page.locator("#relCard")).to_have_attribute("data-bs", "off")
     page.check("#bsToggle")
     expect(page.locator("#relCard")).to_have_attribute("data-bs", "done")
     rel = page.locator("#relCard .w.rel").evaluate_all("e => e.map(x => x.dataset.w)")
     assert len(rel) >= 100 and "cold" in rel and {"blow", "below", "low", "glow"} & set(rel), len(rel)
-    groups = page.locator("#relCard .relgroup").evaluate_all("e => e.map(x => x.dataset.group)")
+    groups = page.locator("#relCard .relgroup[data-group]").evaluate_all("e => e.map(x => x.dataset.group)")
     assert groups == ["perfect", "multi", "slant", "phrase"], groups
     ai = page.locator("#relCard .ai").all_inner_texts(); joined = " ".join(ai)
     assert "tableau" in joined and "banana" not in joined and "zzqx" not in joined, ai
@@ -300,7 +308,7 @@ def test_related_card(page, base_url):
 
 def test_related_brainstorm_unavailable(page, base_url):
     mock_ai(page, bs=None)
-    page.goto(base_url + "/?w=night"); page.locator("#relatedExtras summary").click(); page.check("#bsToggle")
+    page.goto(base_url + "/?w=night"); page.locator(".switch").click(); page.check("#bsToggle")
     expect(page.locator("#relCard")).to_have_attribute("data-bs", "error")
     assert page.locator("#relCard .w.rel").count() >= 100
 
@@ -456,9 +464,22 @@ def test_fields_defaults_to_close_rhymes_with_opt_in_for_slants(page, base_url):
         expect(page.locator(f'#results > .tier[data-tier="perfect"] [data-w="{word}"]')).to_be_visible()
     expect(page.locator('#results > .tier[data-tier="near"] [data-w="feels"]')).to_be_visible()
     expect(page.locator('#results > .tier[data-tier="slant"]')).to_have_count(0)
-    expect(page.locator('#relatedExtras')).not_to_have_attribute('open', '')
+    expect(page.locator('#relCard')).to_have_count(0)
     page.check("#soundMode")
     expect(page.get_by_role("button", name="Copy shieldz")).to_be_visible()
     page.get_by_role("button", name="Show looser rhymes").click()
     expect(page.locator('#results > .tier[data-tier="slant"] [data-w="please"]')).to_be_visible()
     expect(page.locator('#results > .tier[data-tier="slant"] h2')).to_be_focused()
+
+
+def test_theme_related_words_and_rhymes_only_are_independent(page, base_url):
+    page.goto(base_url + "/?w=fields")
+    expect(page.locator('#results .w[data-w="shields"]')).to_be_visible()
+    expect(page.locator("#relCard")).to_have_count(0)
+    page.locator(".switch").click()
+    expect(page.locator('.theme-words [data-w="farmland"]')).to_be_visible()
+    page.get_by_role("checkbox", name="Rhymes only").check()
+    expect(page.locator('#relCard .t-perfect[data-w="shields"]')).to_be_visible()
+    expect(page.locator('.theme-words [data-w="farmland"]')).to_have_count(0)
+    page.get_by_role("checkbox", name="Rhymes only").uncheck()
+    expect(page.locator('.theme-words [data-w="farmland"]')).to_be_visible()

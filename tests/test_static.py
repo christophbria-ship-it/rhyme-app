@@ -162,6 +162,7 @@ def test_related_and_rank_parity(browser, site_url, engine):
     for w in ["snow", "night", "love", "heart", "orange", "glorbify", "rain", "city", "fire", "frozen", "money"]:
         js = pg.evaluate("async w => (await (await fetch('api/related?limit=1000&phrases=300&word=' + w)).json())", w)
         py = engine.related(w, limit=1000, phrases=300)
+        assert js["associations"] == py["associations"], w
         assert [x["word"] for x in js["related"]] == [x["word"] for x in py["related"]], w
         assert [(x["tier"], x["group"], x["matched"]) for x in js["related"]] == [(x["tier"], x["group"], x["matched"]) for x in py["related"]]
         assert all(abs(a["score"] - b["score"]) < 1e-3 for a, b in zip(js["related"], py["related"]))
@@ -210,7 +211,7 @@ def test_static_ai_mocked_worker(browser, site_url):
         seen.append(body); route.fulfill(status=200, content_type="application/json",
             headers={"Access-Control-Allow-Origin": "*"}, body=J.dumps({"lines": ["Our footprints fading as we go", "The night is cold", "The city sleeps in frozen light"], "model": "m"}))
     pg.route("https://rhymer-ai.mock.invalid/**", h)
-    pg.goto(site_url + "?w=snow"); pg.locator("#relatedExtras summary").click(); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "off")
+    pg.goto(site_url + "?w=snow"); pg.locator(".switch").click(); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "off")
     pg.check("#bsToggle"); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "done", timeout=30000)
     assert "tableau" in " ".join(pg.locator("#relCard .ai").all_inner_texts()) and pg.locator("#relCard .w.rel").count() >= 100
     pg.goto(site_url + "#line"); pg.fill("#prevLine", "walking through the falling snow"); pg.click("#aiGo")
@@ -237,4 +238,53 @@ def test_sound_alikes_reload_offline(browser, site_url):
     pg.reload()
     expect(pg.locator("#soundMode")).to_be_checked()
     expect(pg.get_by_role("button", name="Copy nyte", exact=True)).to_be_visible(timeout=30000)
+    ctx.close()
+
+
+def test_dictionary_meanings_are_opt_in_multilingual_and_safe(browser, site_url):
+    import urllib.parse
+    ctx = browser.new_context(viewport={"width": 360, "height": 800})
+    page = ctx.new_page()
+    calls = []
+    def define(route):
+        word = urllib.parse.unquote(route.request.url.rsplit("/", 1)[-1])
+        calls.append(word)
+        code, data = {
+            "chat": (200, {
+                "en": [{"language": "English", "partOfSpeech": "Noun", "definitions": [
+                    {"definition": '<a href="/wiki/conversation">Conversation</a>.'},
+                    {"definition": 'Another sense<script>DO NOT DISPLAY</script>'}
+                ]}],
+                "fr": [{"language": "French", "partOfSpeech": "Noun", "definitions": [{"definition": "Cat"}]}],
+            }),
+            "mañana": (200, {"es": [{"language": "Spanish", "partOfSpeech": "Adverb",
+                                    "definitions": [{"definition": "Tomorrow"}]}]}),
+            "犬": (200, {"ja": [{"language": "Japanese", "partOfSpeech": "Noun",
+                               "definitions": [{"definition": "Dog"}]}]}),
+            "noentry": (404, {}), "fault": (503, {}),
+        }[word]
+        route.fulfill(status=code, headers={"access-control-allow-origin": "*"}, json=data)
+    page.route("https://en.wiktionary.org/api/rest_v1/page/definition/**", define)
+    page.goto(site_url + "?w=chat")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=20000)
+    expect(page.locator("#meaningPanel")).to_be_hidden()
+    assert not calls
+    page.check("#meaningMode")
+    meaning = page.locator("#meaningPanel")
+    expect(meaning).to_contain_text("Conversation.")
+    assert meaning.locator("script").count() == 0
+    assert "DO NOT DISPLAY" not in meaning.inner_text()
+    assert meaning.get_by_role("link", name="Wiktionary").get_attribute("href") == "https://en.wiktionary.org/wiki/chat"
+    meaning.get_by_text("Other languages (1)", exact=True).click()
+    meaning.get_by_text("French", exact=True).click()
+    expect(meaning.get_by_text("Noun: Cat", exact=True)).to_be_visible()
+    for word, expected in [("mañana", "Tomorrow"), ("犬", "Dog"), ("noentry", "No dictionary entry found"), ("fault", "Online dictionary unavailable")]:
+        page.fill("#q", word)
+        page.keyboard.press("Enter")
+        expect(meaning).to_contain_text(expected)
+    page.fill("#q", "a private lyric stays here")
+    page.keyboard.press("Enter")
+    expect(meaning).to_be_hidden()
+    assert calls == ["chat", "mañana", "犬", "noentry", "fault"]
+    assert page.evaluate("document.documentElement.scrollWidth") <= 360
     ctx.close()

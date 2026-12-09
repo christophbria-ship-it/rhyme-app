@@ -191,3 +191,11 @@ def test_verify_rejects_junk(engine):
     assert keep == {"plight", "upright", "gonna be the delight", "gonna be the right", "with all my might", "in plain sight"}, keep
     keep = {x["text"] for x in engine.verify("heart", ["vart", "shart", "kart", "airt", "cart", "impart", "falling apart"])["items"]}
     assert keep == {"cart", "impart", "falling apart"}, keep
+
+
+def test_related_words_can_be_connected_by_meaning_without_rhyming(engine):
+    for word, concept in [("fields", "farmland"), ("snow", "blizzard"), ("grief", "heartache")]:
+        result = engine.related(word)
+        assert concept in result["associations"]
+        assert concept not in {x["word"] for x in result["related"]}
+    assert engine.related("glorbify")["associations"] == []
