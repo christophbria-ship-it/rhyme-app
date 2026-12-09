@@ -251,14 +251,15 @@ function renderRel(slot,d,bs){const g={perfect:[],multi:[],slant:[],phrase:[]},s
   const include=t=>!only||(t!=='assonant'&&(show===t||show==='all'||(show==='close'&&(t==='perfect'||t==='near'))));
   d.related.filter(x=>include(x.tier)).forEach(x=>{g[x.group].push(chip(x,false));seen.add(x.word)});
   d.phrases.filter(p=>include(p.tier)).forEach(p=>{g.phrase.push(phraseBtn(p,false));seen.add(p.text)});
-  let added=0;const ai={};if(bs&&bs.items)bs.items.forEach(x=>{if(seen.has(x.text)||!include(x.tier))return;seen.add(x.text);added++;
+  let added=0;const ai={};if(!only&&bs&&bs.items)bs.items.forEach(x=>{if(seen.has(x.text)||!include(x.tier))return;seen.add(x.text);added++;
     const k=x.group==='phrase'?'phrase':x.group;(ai[k]=ai[k]||[]).push(k==='phrase'?phraseBtn({text:x.text,tier:x.tier},true):chip({word:x.text,tier:x.tier,matched:x.matched},true))});
   for(const k in ai)g[k].splice(Math.min(10,g[k].length),0,...ai[k]);
   const words=only?[]:(d.associations||[]).filter(w=>!seen.has(w));
   const total=Object.values(g).reduce((a,x)=>a+x.length,0);
-  const bsState=!bsOn()?'off':bs===undefined?'loading':bs&&bs.error?'error':bs?'done':'off';
+  const bsState=only?'paused':!bsOn()?'off':bs===undefined?'loading':bs&&bs.error?'error':bs?'done':'off';
   slot.innerHTML=`<section class="card relcard" id="relCard" data-bs="${bsState}"><div class="relhead"><h2 class="ptitle">Related to “${esc(d.word)}” <span class="badge b-perfect" id="relTotal">${total}</span></h2>
-    <label class="chk bschk"><input type="checkbox" id="bsToggle"${bsOn()?' checked':''}> ✨ Cloud brainstorm</label></div>
+    <label class="chk bschk"><input type="checkbox" id="bsToggle"${bsOn()?' checked':''}${only?' disabled aria-describedby="bsPaused"':''}> ✨ Cloud brainstorm</label></div>
+    ${only?'<p id="bsPaused" class="hint">Cloud brainstorm is paused in Rhymes only so every result stays on theme.</p>':''}
     ${words.length?`<div class="relgroup theme-words"><h3 class="subh">Related words <span class="cnt">${words.length}</span></h3><p class="hint">Connected by meaning, not necessarily by sound.</p><div class="words">${words.map(w=>`<span class="chip"><button type="button" class="w" data-w="${esc(w)}">${esc(w)}</button>${starBtn(w,'word')}</span>`).join('')}</div></div>`:''}
     <p class="hint">Rhymes connected to your word's meaning, strongest first · ● perfect ◐ near ○ slant/vowel · ×2 = multi-syllable match${bsState==='done'?` · <span class="bsnote">✨ ${added} more from AI${bs.model?' ('+esc(bs.model.split('/').pop())+')':''}, verified by the rhyme engine</span>`:bsState==='loading'?' · <span class="bsnote"><span class="spinner"></span>AI brainstorming…</span>':bsState==='error'?` · <span class="bsnote">AI brainstorm unavailable (${esc(bs.error)})</span>`:''}</p>
     ${only&&!total?'<p class="hint">No related rhymes match these filters. Turn off Rhymes only to explore related words.</p>':''}
@@ -277,7 +278,7 @@ async function loadRelated(word){const slot=$('#relSlot');if(!slot)return;
   try{const r=await fetch('api/related?'+new URLSearchParams({word,limit:'300',phrases:'120'}));const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);
     if($('#q').value.trim().toLowerCase()!==d.word||$('#relSlot')!==slot)return;
     if(!d.in_vocab||!(d.associations?.length||d.related.length||d.phrases.length)){slot.innerHTML=`<div class="card relcard" id="relCard"><h2 class="ptitle">Related to “${esc(d.word)}”</h2><p class="hint">No associations for this word yet.</p></div>`;return}
-    const on=bsOn()&&navigator.onLine!==false;renderRel(slot,d,on?undefined:null);
+    const on=!tOnly.checked&&bsOn()&&navigator.onLine!==false;renderRel(slot,d,on?undefined:null);
     if(on){let bs;try{bs=await brainstorm(d.word)}catch(e){bs={error:e.message}}
       if($('#q').value.trim().toLowerCase()===d.word&&$('#relSlot')===slot)renderRel(slot,d,bs)}}
   catch(e){slot.innerHTML=`<div class="card relcard"><div class="err" role="alert">Related words unavailable: ${esc(e.message)}</div></div>`}}

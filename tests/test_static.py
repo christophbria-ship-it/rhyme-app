@@ -288,3 +288,26 @@ def test_dictionary_meanings_are_opt_in_multilingual_and_safe(browser, site_url)
     assert calls == ["chat", "mañana", "犬", "noentry", "fault"]
     assert page.evaluate("document.documentElement.scrollWidth") <= 360
     ctx.close()
+
+@pytest.mark.parametrize("width", [360, 1280])
+def test_theme_filter_intersects_sound_and_meaning(browser, site_url, width):
+    ctx = browser.new_context(viewport={"width": width, "height": 900})
+    pg = ctx.new_page()
+    pg.goto(site_url + "?w=night")
+    perfect = pg.locator('#results > .tier[data-tier="perfect"]')
+    expect(perfect.locator('[data-w="cite"]')).to_be_visible(timeout=30000)
+    pg.locator(".switch").click()
+    expect(pg.locator('.theme-words [data-w="evening"]')).to_be_visible()
+    expect(perfect.locator('[data-w="cite"]')).to_be_visible()
+    expect(perfect.locator('[data-w="light"]')).to_be_visible()
+    pg.get_by_role("checkbox", name="Rhymes only").check()
+    expect(pg.locator("#relCard")).to_have_attribute("data-bs", "paused")
+    expect(pg.locator(".theme-words")).to_have_count(0)
+    expect(pg.locator('#results [data-w="cite"], #results [data-w="evening"]')).to_have_count(0)
+    expect(perfect.locator('[data-w="light"].on')).to_be_visible()
+    expect(pg.locator("#results > .tier .w:not(.on)")).to_have_count(0)
+    pg.get_by_role("checkbox", name="Rhymes only").uncheck()
+    expect(pg.locator('.theme-words [data-w="evening"]')).to_be_visible()
+    expect(perfect.locator('[data-w="cite"]')).to_be_visible()
+    assert pg.evaluate("document.documentElement.scrollWidth") <= width
+    ctx.close()

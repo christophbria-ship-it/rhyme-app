@@ -483,3 +483,19 @@ def test_theme_related_words_and_rhymes_only_are_independent(page, base_url):
     expect(page.locator('.theme-words [data-w="farmland"]')).to_have_count(0)
     page.get_by_role("checkbox", name="Rhymes only").uncheck()
     expect(page.locator('.theme-words [data-w="farmland"]')).to_be_visible()
+
+
+def test_theme_rhymes_only_pauses_cloud_suggestions_without_losing_preference(page, base_url):
+    mock_ai(page, bs={"perfect": ["cite"]})
+    page.goto(base_url + "/?w=night")
+    page.locator(".switch").click()
+    page.check("#bsToggle")
+    expect(page.locator('#relCard .ai[data-w="cite"]')).to_be_visible()
+    with page.expect_request("**/api/related?**"):
+        page.get_by_role("checkbox", name="Rhymes only").check()
+    expect(page.locator("#relCard")).to_have_attribute("data-bs", "paused")
+    expect(page.locator("#bsToggle")).to_be_disabled()
+    expect(page.locator("#bsToggle")).to_be_checked()
+    expect(page.locator("#relCard .ai")).to_have_count(0)
+    page.get_by_role("checkbox", name="Rhymes only").uncheck()
+    expect(page.locator('#relCard .ai[data-w="cite"]')).to_be_visible()
