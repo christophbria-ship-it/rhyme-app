@@ -44,7 +44,15 @@ q.addEventListener('keydown',e=>{const items=[...sug.querySelectorAll('[role=opt
 q.addEventListener('blur',()=>{sugSeq++;clearTimeout(sugTimer);const marker=sugSeq;setTimeout(()=>{if(marker===sugSeq)closeSug()},150)});
 $('#f').addEventListener('submit',e=>{e.preventDefault();search()});
 ['#syl','#pos','#freq','#minl','#maxl','#sort','#tiers','#match'].forEach(s=>$(s).addEventListener('change',()=>q.value.trim()&&search()));
-results.addEventListener('click',e=>{const w=e.target.closest('.w');if(w){q.value=w.dataset.w;search();scrollTo(0,0)}});
+results.addEventListener('click',e=>{
+  if(e.target.closest('#showSlant')&&lastRhymes){
+    $('#tiers').value='all';
+    render(lastRhymes);
+    const heading=results.querySelector('[data-tier="slant"] h2');
+    if(heading){heading.tabIndex=-1;heading.focus()}
+    return
+  }
+  const w=e.target.closest('.w');if(w){q.value=w.dataset.w;search();scrollTo(0,0)}});
 const HISTORY_KEY='rhymer-recent-searches';
 function recentSearches(){
   try{const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x.length>0&&x.length<=80).slice(0,12):[]}
@@ -77,18 +85,22 @@ async function search(){closeSug();ctrl?.abort();lastRhymes=undefined;
 function showErr(m){status.dataset.state='error';status.innerHTML=`<div class="err" role="alert">${esc(m)}</div>`;results.innerHTML=''}
 function render(d){
   lastRhymes=d;
-  const show=$('#tiers').value,tiers=[['perfect','Perfect','Same ending sound. ×2 or more is a multi-syllable rhyme.'],['near','Near','Close consonants, same stressed vowel.'],['slant','Slant','Shared vowel or consonant skeleton.']].filter(t=>show==='all'||show===t[0]);
+  const show=$('#tiers').value,tiers=[['perfect','Perfect','Same ending sound. ×2 or more is a multi-syllable rhyme.'],['near','Near','Close consonants, same stressed vowel.'],['slant','Slant','Looser matches that share some sounds, not necessarily the ending.']].filter(t=>show==='all'||show===t[0]||(show==='close'&&t[0]!=='slant'));
   const total=tiers.reduce((a,t)=>a+(d[t[0]+'_total']||0),0);
   const mm=$('#match').value;
   let meta=`<span class="meta">${esc(d.word)}${d.pronunciations.length?' · /'+esc(d.pronunciations[0])+'/':''}${d.guessed_from?` · not in dictionary, pronunciation guessed from “${esc(d.guessed_from)}”`:''} · ${total} results in ${d.elapsed_ms} ms${mm?` · multi-syllable ×${esc(mm)}+`:''}${d.theme?` · <span class="ontheme">✦ ${d.themed_total} on theme</span>`:''}</span>`;
-  if(!total){status.dataset.state='empty';status.innerHTML=meta;results.innerHTML=`<div class="empty" id="empty">No rhymes found for “${esc(d.word)}”. Try loosening the filters or another word.</div>`;renderSoundAlikes();return}
-  status.dataset.state='done';status.innerHTML=meta;
-  if(d.theme==='related')setTimeout(()=>loadRelated(d.word));
-  results.innerHTML='<div id="relSlot"></div>'+tiers.map(([k,title,desc])=>{const items=d[k];if(!items.length)return'';
+  const more=show==='close'&&d.slant?.length
+    ? '<p><button type="button" id="showSlant" class="ghost">Show looser rhymes</button></p>' : '';
+  const empty=total?'':`<div class="empty" id="empty">No ${show==='close'?'perfect or near ':''}rhymes found for “${esc(d.word)}”. ${more?'Try looser rhymes below.':'Try loosening the filters or another word.'}</div>`;
+  status.dataset.state=total?'done':'empty';status.innerHTML=meta;
+  const related=d.theme==='related'?'<details id="relatedExtras"><summary>Explore related words and phrases</summary><div id="relSlot"></div></details>':'';
+  results.innerHTML=empty+tiers.map(([k,title,desc])=>{const items=d[k];if(!items.length)return'';
     const groups={};items.forEach(it=>(groups[it.syllables]=groups[it.syllables]||[]).push(it));
     return `<section class="tier" data-tier="${k}"><h2>${title}<span class="badge b-${k}">${d[k+'_total']}</span> <small>${desc}</small></h2>`+
       Object.keys(groups).sort((a,b)=>a-b).map(s=>`<div class="group"><h3>${s} syllable${s==1?'':'s'}</h3><div class="words">`+
-        groups[s].map(it=>`<span class="chip"><button type="button" class="w ${it.freq>=4?'common':it.freq<1?'rare':''}${it.conf&&it.conf!=='dict'?' gen':''}${it.themed?' on':''}${it.matched_syllables>1?' multi':''}" data-w="${esc(it.word)}" title="${esc((it.pos.join(', ')||'—')+' · zipf '+it.freq+(it.conf&&it.conf!=='dict'?' · generated pronunciation ('+it.conf+')':'')+(it.themed?' · on theme':'')+(it.matched_syllables>1?' · multi-syllable ×'+it.matched_syllables:''))}">${esc(it.word)}${it.matched_syllables>1?`<sup>×${it.matched_syllables}</sup>`:''}</button>${starBtn(it.word,'word')}</span>`).join('')+'</div></div>').join('')+'</section>'}).join('');renderSoundAlikes()}
+        groups[s].map(it=>`<span class="chip"><button type="button" class="w ${it.freq>=4?'common':it.freq<1?'rare':''}${it.conf&&it.conf!=='dict'?' gen':''}${it.themed?' on':''}${it.matched_syllables>1?' multi':''}" data-w="${esc(it.word)}" title="${esc((it.pos.join(', ')||'—')+' · zipf '+it.freq+(it.conf&&it.conf!=='dict'?' · generated pronunciation ('+it.conf+')':'')+(it.themed?' · on theme':'')+(it.matched_syllables>1?' · multi-syllable ×'+it.matched_syllables:''))}">${esc(it.word)}${it.matched_syllables>1?`<sup>×${it.matched_syllables}</sup>`:''}</button>${starBtn(it.word,'word')}</span>`).join('')+'</div></div>').join('')+'</section>'}).join('')+more+related;
+  $('#relatedExtras')?.addEventListener('toggle',e=>{if(e.target.open)loadRelated(d.word)});
+  renderSoundAlikes()}
 const init=new URLSearchParams(location.search).get('w');
 
 // ---------------- tabs ----------------
@@ -248,8 +260,8 @@ async function brainstorm(word){
 async function loadRelated(word){const slot=$('#relSlot');if(!slot)return;
   slot.innerHTML='<div class="card relcard"><div class="skel" style="width:60%"></div></div>';
   try{const r=await fetch('api/related?'+new URLSearchParams({word,limit:'300',phrases:'120'}));const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);
-    if($('#q').value.trim().toLowerCase()!==d.word||!$('#relSlot'))return;
-    if(!d.in_vocab||!(d.related.length||d.phrases.length)){slot.innerHTML=`<div class="card relcard" id="relCard"><h2 class="ptitle">Related to “${esc(d.word)}”</h2><p class="hint">No associations for this word yet — showing plain rhymes below.</p></div>`;return}
+    if($('#q').value.trim().toLowerCase()!==d.word||$('#relSlot')!==slot)return;
+    if(!d.in_vocab||!(d.related.length||d.phrases.length)){slot.innerHTML=`<div class="card relcard" id="relCard"><h2 class="ptitle">Related to “${esc(d.word)}”</h2><p class="hint">No associations for this word yet.</p></div>`;return}
     const on=bsOn()&&navigator.onLine!==false;renderRel(slot,d,on?undefined:null);
     if(on){let bs;try{bs=await brainstorm(d.word)}catch(e){bs={error:e.message}}
       if($('#q').value.trim().toLowerCase()===d.word&&$('#relSlot')===slot)renderRel(slot,d,bs)}}

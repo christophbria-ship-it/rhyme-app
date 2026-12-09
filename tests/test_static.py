@@ -24,7 +24,7 @@ def browser():
 def test_parity_with_python_engine(browser, site_url, engine):
     pg = browser.new_page(); pg.goto(site_url); pg.evaluate("window.RHYME_READY")
     cases = ["cat", "orange", "silver", "month", "purple", "colonel", "phlegm", "love", "it", "glorbify", "nation", "day",
-             "Computer", "dog", "rhythm", "x", "don't", "well-known"]
+             "Computer", "dog", "rhythm", "x", "don't", "well-known", "fields", "feels"]
     for w in cases:
         js = pg.evaluate("async w => (await (await fetch('api/rhymes?limit=5000&word='+encodeURIComponent(w))).json())", w)
         py = engine.rhymes(w, limit=5000)
@@ -49,7 +49,9 @@ def test_static_ui(browser, site_url, size):
     pg.screenshot(path=os.path.join(SHOTS, f"static-{size}-loading.png"), full_page=True)
     for r in held: r.continue_()
     pg.unroute("**/data/words-*.json")
-    expect(pg.locator("#status")).to_have_attribute("data-state", "done", timeout=20000)
+    expect(pg.locator("#showSlant")).to_be_visible(timeout=20000)
+    expect(pg.locator('#results > .tier[data-tier="slant"]')).to_have_count(0)
+    pg.get_by_role("button", name="Show looser rhymes").click()
     expect(pg.locator('.tier[data-tier="slant"] .w[data-w="porridge"]')).to_be_visible()
     pg.screenshot(path=os.path.join(SHOTS, f"static-{size}-results.png"), full_page=True)
     pg.locator("#filters summary").click()
@@ -208,7 +210,7 @@ def test_static_ai_mocked_worker(browser, site_url):
         seen.append(body); route.fulfill(status=200, content_type="application/json",
             headers={"Access-Control-Allow-Origin": "*"}, body=J.dumps({"lines": ["Our footprints fading as we go", "The night is cold", "The city sleeps in frozen light"], "model": "m"}))
     pg.route("https://rhymer-ai.mock.invalid/**", h)
-    pg.goto(site_url + "?w=snow"); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "off")
+    pg.goto(site_url + "?w=snow"); pg.locator("#relatedExtras summary").click(); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "off")
     pg.check("#bsToggle"); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "done", timeout=30000)
     assert "tableau" in " ".join(pg.locator("#relCard .ai").all_inner_texts()) and pg.locator("#relCard .w.rel").count() >= 100
     pg.goto(site_url + "#line"); pg.fill("#prevLine", "walking through the falling snow"); pg.click("#aiGo")

@@ -10,7 +10,7 @@
     do:['doo'], done:['dun'], dove:['duv'], dream:['dreem'], enough:['enuff'],
     everything:['evrything'], ever:['evah'], feelings:['feelins'], fire:['fyre'],
     flame:['flaym'], flower:['flowr'], flow:['flo','floh'], fly:['flai'],
-    for:['fer'], free:['freee'], friend:['frend'], from:['frum'], frown:['froun'],
+    for:['fer'], free:['freee'], friend:['frend'], fields:['fieldz'], from:['frum'], frown:['froun'],
     give:['giv'], glow:['glo','gloh'], glove:['gluv'], going:["goin'"], gold:['gohld'],
     good:['gud'], gone:['gon'], got:['gaht'], great:['grayt'], hear:['heer'],
     heart:['hart'], heaven:['hevvin'], heavy:['hevy'], hey:['hai'], high:['hye'],
@@ -24,7 +24,7 @@
     red:['redd'], remember:['rememba'], rhyme:['ryme'], ride:['ryde'],
     right:['rite','ryte'], river:['rivuh'], rock:['rok'], room:['ruum'], rough:['ruff'],
     run:['runn'], said:['sed'], say:['sey'], shadow:['shadoh'],
-    shake:['shayk'], show:['shoh'], sky:['skai'], slow:['slo','sloh'],
+    shake:['shayk'], shields:['shieldz'], show:['shoh'], sky:['skai'], slow:['slo','sloh'],
     snow:['snoh'], some:['sum'], sound:['sownd'], space:['spays'], stay:['stey'],
     stop:['stahp'], street:['streat'], sun:['sunn'], take:['tayk'], talk:['tawk'],
     tell:['tel'], that:['thatt'], the:['thuh'], thing:['thang'], through:['thru'],
@@ -33,7 +33,7 @@
     wait:['wayt'], walk:['wawk'], want:['wahnt'], was:['wuz'], water:['watah'],
     way:['wey'], were:['wur'], what:['whut'], white:['whyte'], whole:['hohl'],
     will:['wil'], wind:['wynnd'], words:['wurdz'], world:['wurld'], write:['ryte'],
-    yeah:['yeh'], year:['yeer'], you:['ya'], your:['yer']
+    yeah:['yeh'], year:['yeer'], yields:['yieldz'], you:['ya'], your:['yer']
   };
   const suffixes = [
     [/ight$/, ['yte','iyt']],
@@ -60,7 +60,7 @@
     const querySyllables = (reply.pronunciations?.[0]||'').split(' ').filter(x=>/\d$/.test(x)).length;
     const anchors = reply.known ? [{word:w,syllables:querySyllables,tier:'query'}] : [];
     for (const t of buckets) {
-      if (tier !== 'all' && t !== tier) continue;
+      if (tier !== 'all' && t !== tier && !(tier === 'close' && t !== 'slant')) continue;
       anchors.push(...(reply[t]||[]).filter(x=>x.conf==='dict' && x.freq>=2).slice(0,36).map(x=>({...x,tier:t})));
     }
     const output=[];

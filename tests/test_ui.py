@@ -155,6 +155,7 @@ def test_theme_toggle(page, base_url):
     page.goto(base_url + "/?w=night"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
     # default: switch on, "Related to my word"
     expect(page.locator("#themeToggle")).to_be_checked(); expect(page.locator("#theme")).to_have_value("related")
+    page.locator("#relatedExtras summary").click()
     expect(page.locator("#relCard")).to_be_visible()
     page.locator(".switch").click(); expect(page.locator("#theme")).to_be_disabled(); expect(page.locator("#relCard")).to_have_count(0)
     assert page.locator(".w.on").count() == 0
@@ -275,7 +276,7 @@ def mock_ai(page, lines=AI_LINES, status=200, seen=None, bs=BRAINSTORM):
 
 def test_related_card(page, base_url):
     mock_ai(page)
-    page.goto(base_url + "/?w=snow"); expect(page.locator("#relCard")).to_be_visible()
+    page.goto(base_url + "/?w=snow"); page.locator("#relatedExtras summary").click(); expect(page.locator("#relCard")).to_be_visible()
     expect(page.locator("#relCard")).to_have_attribute("data-bs", "off")
     page.check("#bsToggle")
     expect(page.locator("#relCard")).to_have_attribute("data-bs", "done")
@@ -299,7 +300,7 @@ def test_related_card(page, base_url):
 
 def test_related_brainstorm_unavailable(page, base_url):
     mock_ai(page, bs=None)
-    page.goto(base_url + "/?w=night"); page.check("#bsToggle")
+    page.goto(base_url + "/?w=night"); page.locator("#relatedExtras summary").click(); page.check("#bsToggle")
     expect(page.locator("#relCard")).to_have_attribute("data-bs", "error")
     assert page.locator("#relCard .w.rel").count() >= 100
 
@@ -447,3 +448,17 @@ def test_inside_line_reports_perfect_and_near_pairs(page, base_url):
     expect(rows.filter(has_text="bright / light")).to_contain_text("Perfect")
     expect(rows.filter(has_text="month / once")).to_contain_text("Near")
     expect(rows.filter(has_text="cat / cat")).to_have_count(0)
+
+
+def test_fields_defaults_to_close_rhymes_with_opt_in_for_slants(page, base_url):
+    page.goto(base_url + "/?w=fields")
+    for word in ("shields", "yields", "wields"):
+        expect(page.locator(f'#results > .tier[data-tier="perfect"] [data-w="{word}"]')).to_be_visible()
+    expect(page.locator('#results > .tier[data-tier="near"] [data-w="feels"]')).to_be_visible()
+    expect(page.locator('#results > .tier[data-tier="slant"]')).to_have_count(0)
+    expect(page.locator('#relatedExtras')).not_to_have_attribute('open', '')
+    page.check("#soundMode")
+    expect(page.get_by_role("button", name="Copy shieldz")).to_be_visible()
+    page.get_by_role("button", name="Show looser rhymes").click()
+    expect(page.locator('#results > .tier[data-tier="slant"] [data-w="please"]')).to_be_visible()
+    expect(page.locator('#results > .tier[data-tier="slant"] h2')).to_be_focused()

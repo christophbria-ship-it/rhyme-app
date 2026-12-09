@@ -10,6 +10,11 @@ function keys(ph){const raw=tail(ph),t=raw.map(strip),stressed=raw.some(p=>/[12]
   return{perfect:t.join(" "),family:t.map(p=>VOWELS.has(p)?p:(FAM[p]||p)).join(" "),
     asson:(stressed?"":"u:")+t.filter(p=>VOWELS.has(p)).join(" "),conson:t.map(p=>VOWELS.has(p)?"*":p).join(" ")}}
 function segments(ph){const s=[];for(const p of tail(ph).map(strip)){if(VOWELS.has(p))s.push([]);else if(s.length)s[s.length-1].push(p)}return s}
+// Called only for matching vowel sequences.
+function oneInnerCodaChange(a,b){if(!a.length||a.length!==b.length||a.slice(0,-1).some((x,i)=>x.join(' ')!==b[i].join(' ')))return false;
+  const [short,long]=[a.at(-1),b.at(-1)].sort((x,y)=>x.length-y.length);
+  return short.length>=2&&long.length===short.length+1&&short.at(-1)===long.at(-1)&&
+    long.slice(0,-1).some((_,i)=>[...long.slice(0,i),...long.slice(i+1)].every((p,j)=>p===short[j]))}
 function consSim(a,b){if(a.length!==b.length||!a.length)return 0;let tot=0;
   for(let i=0;i<a.length;i++){const x=a[i],y=b[i];let sc;
     if(!x.length&&!y.length)sc=1;else if(!x.length||!y.length)sc=0;
@@ -44,7 +49,12 @@ function candidates(w){if(cache.has(w))return cache.get(w);const[pl,guessed,src]
   for(const[tier,name]of[["perfect","perfect"],["near","family"]])pl.forEach((ph,j)=>{for(const i of W.idx[name].get(ks[j][name])||[]){const c=W.words[i];
     if(seen.has(c))continue;seen.add(c);const m=tier==="perfect"?Math.max(...W.info.get(c).prons.map(q=>matched(ph,q))):0;out[tier].push([c,m,1])}});
   const slant=new Map();pl.forEach((ph,j)=>{const k=ks[j];if(k.asson.startsWith("u:"))return;
-    for(const{sig,ids}of(W.assonsig.get(k.asson)||new Map()).values()){const sc=consSim(sg[j],sig);if(sc<SLANT_MIN)continue;
+    for(const{sig,ids}of(W.assonsig.get(k.asson)||new Map()).values()){
+      if(oneInnerCodaChange(sg[j],sig)){
+        for(const i of ids){const c=W.words[i];if(seen.has(c))continue;seen.add(c);slant.delete(c);out.near.push([c,0,0.9])}
+        continue
+      }
+      const sc=consSim(sg[j],sig);if(sc<SLANT_MIN)continue;
       for(const i of ids){const c=W.words[i];if(!seen.has(c)&&sc>(slant.get(c)||0))slant.set(c,sc)}}
     if(sg[j].reduce((a,x)=>a+x.length,0)>=2)for(const i of W.idx.conson.get(k.conson)||[]){const c=W.words[i];if(!seen.has(c)&&!slant.has(c))slant.set(c,SLANT_MIN)}});
   out.slant=[...slant].map(([c,sc])=>[c,0,Math.round(sc*1000)/1000]);if(cache.size>2000)cache.clear();cache.set(w,out);return out}

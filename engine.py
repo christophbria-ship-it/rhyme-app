@@ -7,6 +7,14 @@ SLANT_MIN = 0.6
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 WORD_RE = re.compile(r"^[a-z][a-z'.\-]{0,44}$")
 
+def one_inner_coda_change(a, b):
+    """With matching vowels, allow one added/dropped consonant before the last sound."""
+    if len(a) != len(b) or not a or a[:-1] != b[:-1]: return False
+    short, long = sorted((a[-1], b[-1]), key=len)
+    if len(short) < 2 or len(long) != len(short) + 1 or short[-1] != long[-1]: return False
+    return any(long[:i] + long[i+1:] == short for i in range(len(long) - 1))
+
+
 class Engine:
     def __init__(self, path=os.path.join(D, "index.pkl")):
         d = pickle.load(open(path, "rb"))
@@ -58,7 +66,7 @@ class Engine:
         out = {"prons": prons, "guessed": guessed, "src": src, "perfect": [], "near": [], "slant": []}
         seen = {w}
         ks = [dict(zip(("perfect", "family", "asson", "conson"), keys(ph))) for ph in prons]
-        segs = [segments(ph) for ph in prons]
+        segs = [tuple(tuple(coda) for coda in segments(ph)) for ph in prons]
         for tier, name in (("perfect", "perfect"), ("near", "family")):
             for ph, k in zip(prons, ks):
                 for i in self.idx[name].get(k[name], ()):
@@ -71,6 +79,14 @@ class Engine:
         for sg, k in zip(segs, ks):
             if k["asson"].startswith("u:"): continue  # no stressed vowel: assonance is meaningless
             for sig, ids in self.assonsig.get(k["asson"], {}).items():
+                if one_inner_coda_change(sg, sig):
+                    for i in ids:
+                        c = self.words[i]
+                        if c in seen: continue
+                        seen.add(c)
+                        slant.pop(c, None)
+                        out["near"].append((c, 0, 0.9))
+                    continue
                 sc = cons_sim(sg, sig)
                 if sc < SLANT_MIN: continue
                 for i in ids:

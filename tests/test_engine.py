@@ -145,3 +145,13 @@ def test_popularity_filter_hides_obscure(engine):
 
 def test_api_limit_raised(engine):
     r = engine.rhymes("cat", limit=5000); assert len(r["slant"]) == r["slant_total"] > 400  # old UI cap was 400
+
+
+def test_near_keeps_a_shared_ending_cluster(engine):
+    for word, close in [("fields", "feels"), ("feels", "fields"), ("worlds", "whirls")]:
+        d = engine.rhymes(word, limit=5000)
+        assert close in {x["word"] for x in d["near"]}
+        assert close not in {x["word"] for t in ("perfect", "slant") for x in d[t]}
+    d = engine.rhymes("fields", limit=5000)
+    assert {"shields", "yields", "wields"} <= {x["word"] for x in d["perfect"]}
+    assert "please" not in {x["word"] for t in ("perfect", "near") for x in d[t]}
