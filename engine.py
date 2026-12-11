@@ -33,21 +33,46 @@ def verified_inner_change(a, b):
     return any(long[:j] + long[j+1:] == short for j in range(first, len(long) - 1))
 
 
-# Only one same-place voicing change, or one inner consonant insertion, in the
-# verified list. The wider engine tiers remain available to songwriting tools.
+# A shared vowel pattern is mandatory. Score one articulatory change without
+# resorting to spelling, unrelated consonance, or the legacy loose tiers.
 VOICING_PAIRS = {frozenset(pair.split()) for pair in ("P B", "T D", "K G", "F V", "TH DH", "S Z", "SH ZH", "CH JH")}
+PLACE_GROUPS = [set(group.split()) for group in ("M N NG", "P T K", "B D G", "F TH", "S SH", "Z ZH", "V DH")]
+NASAL_CLUSTERS = {("M", "B"), ("N", "D"), ("N", "JH"), ("NG", "G")}
 
 
-def verified_near(a, b):
-    if keys(a)[2] != keys(b)[2]:
-        return False
-    if verified_inner_change(segments(a), segments(b)):
-        return True
-    a, b = [strip(p) for p in rhyme_tail(a)], [strip(p) for p in rhyme_tail(b)]
-    if len(a) != len(b):
-        return False
-    changes = [frozenset((x, y)) for x, y in zip(a, b) if x != y]
-    return len(changes) == 1 and changes[0] in VOICING_PAIRS
+def close_coda_score(a, b):
+    if not a or len(a) != len(b):
+        return 0
+    changes = [(i, x, y) for i, (x, y) in enumerate(zip(a, b)) if x != y]
+    if len(changes) != 1:
+        return 0
+    i, x, y = changes[0]
+    if len(x) == len(y):
+        edits = [(p, q) for p, q in zip(x, y) if p != q]
+        if len(edits) == 1:
+            p, q = edits[0]
+            if frozenset((p, q)) in VOICING_PAIRS:
+                return 1
+            pair = {p, q}
+            if (pair <= PLACE_GROUPS[0] or
+                (i < len(a) - 1 and (any(pair <= g for g in PLACE_GROUPS) or pair == {"DH", "Z"})) or
+                (len(x) == 2 and x[0] == y[0] and x[0] in PLACE_GROUPS[0] and pair == {"S", "TH"})):
+                return .82
+        if i < len(a) - 1 and x in NASAL_CLUSTERS and y in NASAL_CLUSTERS:
+            return .72
+        return 0
+    if verified_inner_change(a, b):
+        return .9
+    short, long = sorted((x, y), key=len)
+    if len(short) != 1 or len(long) != 2 or short[-1] != long[-1]:
+        return 0
+    # The lighter cluster edit keeps an audible anchor, such as depth/death
+    # or world/word. It does not give every -st or -nt word a bare -t rhyme.
+    if len(a) > 1 or (long[0] in {"L", "R"} and short[0] in {"B", "D", "G", "P", "T", "K"}) or (
+        long[0] in {"B", "D", "G", "P", "T", "K"} and short[0] in {"F", "V", "TH", "DH", "SH", "ZH", "CH", "JH"}
+    ):
+        return .76
+    return 0
 
 
 class Engine:
@@ -143,6 +168,23 @@ class Engine:
         self._cache[w] = out
         return out
 
+    def verified_close_candidates(self, cd, word):
+        seen = {word, *(c for c, _, _ in cd["perfect"])}
+        scores = {}
+        for phones in cd["prons"]:
+            asson = keys(phones)[2]
+            if asson.startswith("u:"):
+                continue
+            coda = tuple(tuple(part) for part in segments(phones))
+            for sig, ids in self.assonsig.get(asson, {}).items():
+                score = close_coda_score(coda, sig)
+                if score:
+                    for idx in ids:
+                        c = self.words[idx]
+                        if c not in seen and score > scores.get(c, 0):
+                            scores[c] = score
+        return [(c, 0, score) for c, score in scores.items()]
+
     def rhymes(self, word, syllables=None, pos=None, min_len=None, max_len=None,
                min_freq=None, sort="score", limit=200, include=("perfect", "near", "slant"), theme=None, theme_only=False,
                min_match=None, verified_words=False):
@@ -166,13 +208,10 @@ class Engine:
                 res[tier + "_total"] = 0
                 continue
             items = []
-            candidates = cd["near"] + cd["slant"] if verified_words and tier == "near" else cd[tier]
+            candidates = self.verified_close_candidates(cd, w) if verified_words and tier == "near" else cd[tier]
             for c, m, sc in candidates:
                 inf = self.info[c]
-                if verified_words:
-                    if not self.verified_result_word(c): continue
-                    if tier == "near" and not any(verified_near(a, b.split()) for a in cd["prons"] for b in inf["prons"]):
-                        continue
+                if verified_words and not self.verified_result_word(c): continue
                 if syllables and inf["syl"] not in syllables: continue
                 if pos and not (pos & set(inf["pos"])): continue
                 if min_len and inf["len"] < min_len: continue

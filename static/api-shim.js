@@ -23,13 +23,32 @@ function verifiedInnerChange(a,b){
   return short.length>=1+first&&long.length===short.length+1&&short.at(-1)===long.at(-1)&&
     long.slice(0,-1).some((_,i)=>i>=first&&[...long.slice(0,i),...long.slice(i+1)].every((p,k)=>p===short[k]))}
 const VOICING_PAIRS=new Set(["B P","D T","G K","F V","DH TH","S Z","SH ZH","CH JH"]);
-function verifiedNear(a,b){
-  if(keys(a).asson!==keys(b).asson)return false;
-  if(verifiedInnerChange(segments(a),segments(b)))return true;
-  a=tail(a).map(strip);b=tail(b).map(strip);
-  if(a.length!==b.length)return false;
-  const changes=a.flatMap((p,i)=>p===b[i]?[]:[[p,b[i]].sort().join(" ")]);
-  return changes.length===1&&VOICING_PAIRS.has(changes[0]);
+const PLACE_GROUPS=["M N NG","P T K","B D G","F TH","S SH","Z ZH","V DH"].map(g=>new Set(g.split(" ")));
+const STOP_END=new Set(["B","D","G","P","T","K"]), NARROW_END=new Set(["F","V","TH","DH","SH","ZH","CH","JH"]);
+const NASAL_CLUSTERS=new Set(["M B","N D","N JH","NG G"]);
+function closeCodaScore(a,b){
+  if(!a.length||a.length!==b.length)return 0;
+  const changes=a.map((x,i)=>x.join(" ")===b[i].join(" ")?-1:i).filter(i=>i>=0);
+  if(changes.length!==1)return 0;
+  const i=changes[0],x=a[i],y=b[i];
+  if(x.length===y.length){
+    const edits=x.flatMap((p,j)=>p===y[j]?[]:[[p,y[j]]]);
+    if(edits.length===1){
+      const [p,q]=edits[0];
+      if(VOICING_PAIRS.has([p,q].sort().join(" ")))return 1;
+      const nasal=PLACE_GROUPS[0].has(p)&&PLACE_GROUPS[0].has(q);
+      const pair=[p,q].sort().join(" ");
+      if(nasal||(i<a.length-1&&(PLACE_GROUPS.some(g=>g.has(p)&&g.has(q))||pair==="DH Z"))||
+        (x.length===2&&x[0]===y[0]&&PLACE_GROUPS[0].has(x[0])&&pair==="S TH"))return .82;
+    }
+    if(i<a.length-1&&NASAL_CLUSTERS.has(x.join(" "))&&NASAL_CLUSTERS.has(y.join(" ")))return .72;
+    return 0;
+  }
+  if(verifiedInnerChange(a,b))return .9;
+  const [short,long]=[x,y].sort((p,q)=>p.length-q.length);
+  if(short.length!==1||long.length!==2||short[0]!==long[1])return 0;
+  return a.length>1||(["L","R"].includes(long[0])&&STOP_END.has(short[0]))||
+    (STOP_END.has(long[0])&&NARROW_END.has(short[0])) ? .76 : 0;
 }
 
 function consSim(a,b){if(a.length!==b.length||!a.length)return 0;let tot=0;
@@ -80,6 +99,20 @@ const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllabl
   freq:(a,b)=>b.freq-a.freq||cmp(a.word,b.word),alpha:(a,b)=>cmp(a.word,b.word),length:(a,b)=>a.len-b.len||cmp(a.word,b.word),
   syllables:(a,b)=>a.syllables-b.syllables||b.freq-a.freq};
 const verifiedResultWord=w=>{const inf=W.info.get(w);return inf.pos.length>0&&["dict","derived"].includes(inf.conf)&&!W.lex.caseOnly.has(w)};
+function verifiedCloseCandidates(cd,w){
+  const seen=new Set([w,...cd.perfect.map(c=>c[0])]),scores=new Map();
+  for(const phones of cd.prons){
+    const {asson}=keys(phones);
+    if(asson.startsWith("u:"))continue;
+    const coda=segments(phones);
+    for(const {sig,ids} of (W.assonsig.get(asson)||new Map()).values()){
+      const score=closeCodaScore(coda,sig);
+      if(!score)continue;
+      for(const i of ids){const c=W.words[i];if(!seen.has(c)&&score>(scores.get(c)||0))scores.set(c,score)}
+    }
+  }
+  return [...scores].map(([c,score])=>[c,0,score]);
+}
 function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];
   const sort=q.get("sort")||"score";if(!SORTS[sort])return[400,{error:"invalid sort"}];
   const pos=q.get("pos")?q.get("pos").split(","):null;if(pos&&!pos.every(p=>["n","v","adj","adv"].includes(p)))return[400,{error:"invalid pos"}];
@@ -95,9 +128,9 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
   const verified=["1","true"].includes(q.get("verified_words"));
   for(const tier of["perfect","near","slant"]){const items=[];
     if(verified&&(tier==="slant"||!["dict","derived"].includes(res.confidence))){res[tier+"_total"]=0;continue}
-    const pool=verified&&tier==="near"?[...cd.near,...cd.slant]:cd[tier];
+    const pool=verified&&tier==="near"?verifiedCloseCandidates(cd,w):cd[tier];
     for(const[c,m,sc]of pool){const inf=W.info.get(c);
-      if(verified&&(!verifiedResultWord(c)||(tier==="near"&&!cd.prons.some(a=>inf.prons.some(b=>verifiedNear(a,b))))))continue;
+      if(verified&&!verifiedResultWord(c))continue;
       if(syl&&syl.length&&!syl.includes(inf.syl))continue;if(pos&&!inf.pos.some(p=>pos.includes(p)))continue;
       if(minl&&inf.len<minl)continue;if(maxl&&inf.len>maxl)continue;if(minf!=null&&inf.freq<minf)continue;if(minM&&m<minM)continue;
       items.push({word:c,syllables:inf.syl,freq:inf.freq,pos:inf.pos,len:inf.len,matched_syllables:m,score:sc,conf:inf.conf,themed:!!tset&&tset.has(c)})}

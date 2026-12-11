@@ -81,15 +81,15 @@ async function search({lookupMeaning=true}={}){closeSug();ctrl?.abort();lastRhym
   catch(e){if(request===ctrl&&e.name!=='AbortError')showErr('Something went wrong: '+e.message)}}
 function showErr(m){status.dataset.state='error';status.innerHTML=`<div class="err" role="alert">${esc(m)}</div>`;results.innerHTML=''}
 // The engine has already limited this list to verified words and close sounds.
-function commonRhymes(items,limit){
-  return items.filter(it=>it.freq>=2).sort((a,b)=>b.freq-a.freq||a.word.localeCompare(b.word,'en')).slice(0,limit);
+function commonRhymes(items,limit,close){
+  return items.filter(it=>it.freq>=2).sort((a,b)=>(close?b.score-a.score:0)||b.freq-a.freq||a.word.localeCompare(b.word,'en')).slice(0,limit);
 }
 function render(d){
   lastRhymes=d;
   const brief=rhymeView==='common';
   let left=30;
-  const tiers=[['perfect','Perfect','Same ending sound. ×2 or more is a multi-syllable rhyme.'],['near','Close','Matching vowels and a small consonant change.']].map(([k,title,desc])=>{
-    const items=brief?commonRhymes(d[k],left):d[k];
+  const tiers=[['perfect','Perfect','Same ending sound. ×2 or more is a multi-syllable rhyme.'],['near','Close','Matching vowels with a similar consonant pattern.']].map(([k,title,desc])=>{
+    const items=brief?commonRhymes(d[k],left,k==='near'):d[k];
     if(brief)left-=items.length;
     return {k,title,desc,items,count:brief?items.length:d[k+'_total']||0};
   });

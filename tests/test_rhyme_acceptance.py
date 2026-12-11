@@ -66,3 +66,32 @@ def test_verified_rhymes_keep_tight_ends_and_dictionary_words(engine):
     assert not engine.rhymes("glorbify", verified_words=True)["perfect"]
     suggestions = engine.suggest("nigh", verified_words=True)
     assert "night" in suggestions and all(engine.verified_result_word(w) for w in suggestions)
+
+
+@pytest.mark.parametrize("query,near,unrelated", [
+    ("banjo", {"tango", "mango", "fandango"}, {"window", "banjos", "bongo"}),
+    ("orange", {"porridge"}, {"sponge", "arrange"}),
+    ("rhythm", {"prism", "schism"}, {"ribbon", "rhythms", "random"}),
+    ("depth", {"death", "breath"}, {"steps", "reps", "debt"}),
+    ("purple", {"circle", "turtle"}, {"people", "apple"}),
+    ("time", {"line"}, {"trim", "tame"}),
+    ("world", {"word", "heard"}, {"would", "weld"}),
+    ("month", {"once"}, {"mouth", "moth"}),
+    ("tickets", {"biscuits"}, {"pickups", "pockets"}),
+])
+def test_expanded_close_rhymes_keep_shared_vowels_and_consonant_anchors(engine, query, near, unrelated):
+    result = engine.rhymes(query, verified_words=True, limit=1000)
+    close = [item["word"] for item in result["near"]]
+    perfect = {item["word"] for item in result["perfect"]}
+    assert near <= set(close)
+    assert not unrelated & (set(close) | perfect)
+    assert not set(close) & perfect
+    assert len(set(close)) == len(close)
+    assert not result["slant"]
+    assert all(engine.verified_result_word(w) for w in set(close) | perfect)
+
+
+def test_expanded_rhymes_do_not_pad_an_already_rich_perfect_list(engine):
+    result = engine.rhymes("forget", verified_words=True, limit=1000)
+    assert result["perfect_total"] >= 30
+    assert result["near_total"] < result["perfect_total"]

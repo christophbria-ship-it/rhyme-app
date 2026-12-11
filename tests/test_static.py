@@ -32,7 +32,7 @@ def test_parity_with_python_engine(browser, site_url, engine):
             assert [x["word"] for x in js[t]] == [x["word"] for x in py[t]], (w, t)
             assert [x["score"] for x in js[t]] == [x["score"] for x in py[t]] and [x["matched_syllables"] for x in js[t]] == [x["matched_syllables"] for x in py[t]]
         assert js["guessed_from"] == py["guessed_from"]
-    for w in ["forget", "tickets", "biscuits", "fields", "glorbify"]:
+    for w in ["forget", "tickets", "biscuits", "fields", "glorbify", "banjo", "orange", "rhythm", "depth", "world", "month", "purple", "time"]:
         js = pg.evaluate("async w => (await (await fetch('api/rhymes?limit=5000&verified_words=1&word='+encodeURIComponent(w))).json())", w)
         py = engine.rhymes(w, limit=5000, verified_words=True)
         for t in ("perfect", "near", "slant"):
@@ -54,8 +54,10 @@ def test_static_ui(browser, site_url, size):
     pg.screenshot(path=os.path.join(SHOTS, f"static-{size}-loading.png"), full_page=True)
     for r in held: r.continue_()
     pg.unroute("**/data/words-*.json")
-    expect(pg.locator("#empty")).to_be_visible(timeout=20000)
-    expect(pg.locator('#results [data-w="porridge"], #showSlant')).to_have_count(0)
+    expect(pg.locator('#results .tier[data-tier="near"] [data-w="porridge"]')).to_be_visible(timeout=20000)
+    expect(pg.locator('#results .tier[data-tier="perfect"], #showSlant')).to_have_count(0)
+    pg.fill("#q", "banjo"); pg.click("#go")
+    expect(pg.locator('#results .tier[data-tier="near"] [data-w="tango"]')).to_be_visible()
     pg.fill("#q", "tickets"); pg.click("#go")
     expect(pg.locator('.tier[data-tier="near"] .w[data-w="biscuits"]')).to_be_visible()
     pg.screenshot(path=os.path.join(SHOTS, f"static-{size}-results.png"), full_page=True)

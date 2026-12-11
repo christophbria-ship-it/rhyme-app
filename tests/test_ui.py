@@ -396,7 +396,7 @@ def test_recent_searches_persist_and_clear_without_touching_lyrics(page, base_ur
     for word in ("orange", "silver", "orange"):
         page.locator("#q").fill(word)
         page.locator("#go").click()
-        expect(page.locator("#status")).to_have_attribute("data-state", "empty" if word == "orange" else "done")
+        expect(page.locator("#status")).to_have_attribute("data-state", "done")
     page.evaluate("localStorage.setItem('rhymer-pad', 'Keep this line')")
     page.reload()
     expect(page.locator("#historyCount")).to_have_text("2")
