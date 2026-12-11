@@ -38,15 +38,15 @@ def test_autosuggest_and_keyboard(page, base_url):
 def test_filters_ui(page, base_url):
     page.goto(base_url + "/?w=cat"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
     page.locator("#filters summary").click()
-    page.select_option("#syl", "1"); page.select_option("#tiers", "perfect")
-    expect(page.locator(".group h3")).to_have_count(1); expect(page.locator(".group h3")).to_have_text("1 syllable")
-    assert page.locator(".tier").count() == 1
+    page.select_option("#syl", "1")
+    expect(page.locator(".tier[data-tier=perfect] .group h3")).to_have_text("1 syllable")
+    expect(page.locator(".tier[data-tier=slant]")).to_have_count(0)
     page.click(".w >> nth=0"); expect(page.locator("#status")).to_have_attribute("data-state", re.compile("done|empty"))
 
 def test_loading_state(page, base_url):
     held = []
     page.route("**/api/rhymes*", lambda r: held.append(r))  # hold the request open
-    page.goto(base_url); page.fill("#q", "orange"); page.click("#go")
+    page.goto(base_url); page.fill("#q", "night"); page.click("#go")
     expect(page.locator("#status")).to_have_attribute("data-state", "loading")
     expect(page.locator(".skel").first).to_be_visible(); shot(page, "loading")
     page.wait_for_function("true"); assert held; held[0].continue_()
@@ -64,7 +64,7 @@ def test_error_states(page, base_url):
     page.unroute("**/api/rhymes*"); page.route("**/api/rhymes*", lambda r: r.abort())
     page.fill("#q", "dog"); page.click("#go"); expect(page.locator(".err")).to_be_visible(); shot(page, "error-network")
 
-def test_forest_contrast_at_360(page, base_url):
+def test_yellow_contrast_at_360(page, base_url):
     if page.size_name != "mobile": return
     page.set_viewport_size({"width": 360, "height": 740})
     page.goto(base_url + "/?w=snow")
@@ -76,14 +76,15 @@ def test_forest_contrast_at_360(page, base_url):
       const bg = cs(document.body).getPropertyValue("--back-sheen").trim();
       const brightest = "rgb(" + bg.slice(1).match(/../g).map(x => parseInt(x,16)).join(",") + ")";
       const word = cs(document.querySelector(".tier .w"));
+      const outline = cs(document.querySelector(".tier .rhyme-row"));
       const body = cs(document.body), h1 = cs(document.querySelector('h1')), sub = cs(document.querySelector('.sub')), go = cs(document.querySelector('#go'));
       return {
         text: ratio(body.color, brightest),
         title: ratio(h1.color, brightest),
         muted: ratio(sub.color, brightest),
         button: ratio(go.color, go.backgroundColor),
-        wordOutline: ratio(word.borderTopColor, "rgb(36,59,48)"),
-        wordText: ratio(word.color, "rgb(36,59,48)"),
+        wordOutline: ratio(outline.borderTopColor, outline.backgroundColor),
+        wordText: ratio(word.color, outline.backgroundColor),
         width: document.documentElement.scrollWidth
       };
     }""")
@@ -108,7 +109,7 @@ def assert_word_outline(loc):
     assert styles[2] not in ("transparent", "rgba(0, 0, 0, 0)")
 
 
-def test_forest_word_outlines(page, base_url):
+def test_yellow_word_outlines(page, base_url):
     page.goto(base_url)
     assert "linear-gradient" in page.locator("body").evaluate("el => getComputedStyle(el).backgroundImage")
     page.fill("#q", "nigh")
@@ -120,11 +121,7 @@ def test_forest_word_outlines(page, base_url):
     page.fill("#q", "night")
     page.click("#go")
     expect(page.locator("#status")).to_have_attribute("data-state", "done")
-    assert_word_outline(page.locator('.tier .w[data-w="light"]').first)
-    page.locator("#soundMode").check()
-    sound = page.get_by_role("button", name="Copy nyte", exact=True)
-    expect(sound).to_be_visible()
-    assert_word_outline(sound)
+    assert_word_outline(page.locator('.tier .rhyme-row').filter(has=page.locator('.w[data-w="light"]')).first)
     page.locator("#historyBox summary").click()
     assert_word_outline(page.get_by_role("button", name="night", exact=True).and_(page.locator(".recent-word")))
     assert page.evaluate("document.documentElement.scrollWidth") <= SIZES[page.size_name][0]
@@ -132,12 +129,12 @@ def test_forest_word_outlines(page, base_url):
 
 def test_theme(page, base_url):
     page.goto(base_url + "/?w=cat"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
-    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(13, 29, 21)"
-    assert page.evaluate("getComputedStyle(document.querySelector('h1')).color") == "rgb(232, 181, 106)"
-    assert page.evaluate("getComputedStyle(document.body).color") == "rgb(251, 247, 239)"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 223, 119)"
+    assert page.evaluate("getComputedStyle(document.querySelector('h1')).color") == "rgb(37, 32, 19)"
+    assert page.evaluate("getComputedStyle(document.body).color") == "rgb(21, 19, 13)"
     assert "Fraunces" in page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily")
     assert page.locator(".logo").is_visible()
-    r = page.evaluate("getComputedStyle(document.querySelector('.w')).borderRadius"); assert float(r.rstrip("px")) >= 20
+    r = page.evaluate("getComputedStyle(document.querySelector('.rhyme-row')).borderRadius"); assert float(r.rstrip("px")) >= 8
     assert page.evaluate("getComputedStyle(document.querySelector('.tier')).boxShadow") != "none"
 
 # ---- songwriting UI ----
@@ -152,29 +149,24 @@ def test_tabs(page, base_url):
     page.goto(base_url + "/#pad"); expect(page.locator("#tab-pad")).to_be_visible()
 
 def test_theme_toggle(page, base_url):
-    page.goto(base_url + "/?w=night"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    page.goto(base_url + "/?w=night")
+    expect(page.locator("#results .w[data-w=light]")).to_be_visible()
     expect(page.locator("#themeToggle")).not_to_be_checked()
-    expect(page.locator("#relCard")).to_have_count(0)
     page.locator(".switch").click()
-    expect(page.locator("#themeToggle")).to_be_checked(); expect(page.locator("#theme")).to_have_value("related")
-    expect(page.locator("#relCard")).to_be_visible()
-    expect(page.locator(".theme-words .w").first).to_be_visible()
-    page.get_by_role("checkbox", name="Rhymes only").check()
-    expect(page.locator("#relCard")).to_be_visible()
-    expect(page.locator(".theme-words")).to_have_count(0)
-    expect(page.locator('#relCard .t-assonant, #relCard .t-slant')).to_have_count(0)
-    page.get_by_role("checkbox", name="Rhymes only").uncheck()
-    expect(page.locator(".theme-words .w").first).to_be_visible()
-    page.locator(".switch").click(); expect(page.locator("#theme")).to_be_disabled(); expect(page.locator("#relCard")).to_have_count(0)
-    assert page.locator(".w.on").count() == 0
-    page.locator(".switch").click(); expect(page.locator("#theme")).to_be_enabled()
-    page.select_option("#theme", "night"); expect(page.locator(".ontheme")).to_be_visible()
-    expect(page.locator('.tier[data-tier="perfect"] .w').first).to_have_class(re.compile(r"\bon\b"))
-    assert page.locator('.tier[data-tier="perfect"] .w.on[data-w="light"]').count() == 1
-    page.wait_for_timeout(350); shot(page, "theme-on")
-    page.check("#themeOnly"); expect(page.locator(".tier .w:not(.on)")).to_have_count(0)
-    page.reload(); expect(page.locator("#themeToggle")).to_be_checked(); expect(page.locator("#theme")).to_have_value("night")
-    page.locator(".switch").click(); expect(page.locator(".ontheme")).to_have_count(0)
+    expect(page.locator("#themeToggle")).to_be_checked()
+    expect(page.locator("#theme")).to_have_value("related")
+    expect(page.locator("#results .w[data-w=light].on")).to_be_visible()
+    expect(page.locator("#results .w[data-w=evening], #relCard, #bsToggle")).to_have_count(0)
+    page.select_option("#theme", "night")
+    expect(page.locator(".tier .w.on[data-w=light]")).to_be_visible()
+    page.check("#themeOnly")
+    expect(page.locator(".tier .w:not(.on)")).to_have_count(0)
+    page.reload()
+    expect(page.locator("#themeToggle")).to_be_checked()
+    expect(page.locator("#theme")).to_have_value("night")
+    page.locator(".switch").click()
+    expect(page.locator("#theme")).to_be_disabled()
+    expect(page.locator(".tier .w.on")).to_have_count(0)
 
 def test_line_helper(page, base_url):
     page.goto(base_url + "/#line"); page.click("#lineGo"); expect(page.locator("#lineStatus .err")).to_be_visible()
@@ -282,35 +274,17 @@ def mock_ai(page, lines=AI_LINES, status=200, seen=None, bs=BRAINSTORM):
         route.fulfill(status=200, content_type="application/json", body=_json.dumps({"lines": out[:30], "model": "@cf/meta/mock", "ms": 5}))
     page.route("**/api/ai/**", h)
 
-def test_related_card(page, base_url):
-    mock_ai(page)
-    page.goto(base_url + "/?w=snow"); page.locator(".switch").click(); expect(page.locator("#relCard")).to_be_visible()
-    expect(page.locator("#relCard")).to_have_attribute("data-bs", "off")
-    page.check("#bsToggle")
-    expect(page.locator("#relCard")).to_have_attribute("data-bs", "done")
-    rel = page.locator("#relCard .w.rel").evaluate_all("e => e.map(x => x.dataset.w)")
-    assert len(rel) >= 100 and "cold" in rel and {"blow", "below", "low", "glow"} & set(rel), len(rel)
-    groups = page.locator("#relCard .relgroup[data-group]").evaluate_all("e => e.map(x => x.dataset.group)")
-    assert groups == ["perfect", "multi", "slant", "phrase"], groups
-    ai = page.locator("#relCard .ai").all_inner_texts(); joined = " ".join(ai)
-    assert "tableau" in joined and "banana" not in joined and "zzqx" not in joined, ai
-    expect(page.locator("#relCard .bsnote")).to_contain_text("more from AI")
-    expect(page.locator("#relCard .phrase").first).to_be_visible()
-    page.wait_for_timeout(350); shot(page, "related")
-    xtra = page.locator('#relCard .relgroup[data-group="slant"] .xtra').first; expect(xtra).to_be_hidden()
-    page.click('#relCard .relgroup[data-group="slant"] .relmore'); expect(xtra).to_be_visible()
-    expect(page.locator('#relCard .relgroup[data-group="slant"] .relmore')).to_have_text("Show fewer")
-    ph = page.locator("#relCard .phrase").first; ph.click(); expect(ph).to_have_text("Copied ✓")
-    page.uncheck("#bsToggle"); expect(page.locator("#relCard")).to_have_attribute("data-bs", "off")
-    assert page.evaluate("localStorage.getItem('rhymer-bs')") == "0"; expect(page.locator("#relCard .ai")).to_have_count(0)
-    page.check("#bsToggle"); expect(page.locator("#relCard")).to_have_attribute("data-bs", "done")
-    page.locator('#relCard .w.rel[data-w="cold"]').first.click(); expect(page.locator("#q")).to_have_value("cold")
+def test_themed_search_does_not_call_cloud_brainstorm(page, base_url):
+    page.add_init_script("localStorage.setItem('rhymer-bs', '1')")
+    seen = []
+    page.on("request", lambda request: seen.append(request.url))
+    page.goto(base_url + "/?w=snow")
+    page.locator(".switch").click()
+    expect(page.locator("#results .w[data-w=glow].on")).to_be_visible()
+    expect(page.locator("#relCard, #bsToggle, #results [data-w=cold]")).to_have_count(0)
+    assert not any("api/related" in url or "/brainstorm" in url for url in seen)
 
-def test_related_brainstorm_unavailable(page, base_url):
-    mock_ai(page, bs=None)
-    page.goto(base_url + "/?w=night"); page.locator(".switch").click(); page.check("#bsToggle")
-    expect(page.locator("#relCard")).to_have_attribute("data-bs", "error")
-    assert page.locator("#relCard .w.rel").count() >= 100
+
 
 def test_ai_line_writer(page, base_url):
     seen = []; mock_ai(page, seen=seen)
@@ -392,24 +366,11 @@ def test_existing_lyrics_and_word_bank_survive_brand_change(page, base_url):
     expect(page.locator("#padBank").get_by_text("old favorite", exact=True)).to_be_visible()
 
 
-def test_sound_alikes_are_optional_and_preserve_ranked_results(page, base_url):
+def test_old_sound_alikes_preference_cannot_add_coined_spellings(page, base_url):
+    page.add_init_script("localStorage.setItem('rhymer-sound-alikes', '1')")
     page.goto(base_url + "/?w=night")
-    expect(page.locator("#status")).to_have_attribute("data-state", "done")
-    before = page.locator(".tier .w").all_inner_texts()
-    expect(page.locator("#soundCard")).to_have_count(0)
-    page.locator("#soundMode").check()
-    card = page.locator("#soundCard")
-    expect(card).to_be_visible()
-    expect(card.get_by_role("button", name="Copy nyte", exact=True)).to_be_visible()
-    expect(card.get_by_text("like night", exact=False).first).to_be_visible()
-    assert page.locator(".tier .w").all_inner_texts() == before
-    row = card.locator("li").filter(has=page.get_by_role("button", name="Copy nyte", exact=True))
-    row.get_by_role("button", name="Save to word bank").click()
-    expect(page.locator("#bankCount")).to_have_text("1")
-    page.locator("#soundMode").uncheck()
-    expect(card).to_have_count(0)
-    assert page.locator(".tier .w").all_inner_texts() == before
-
+    expect(page.locator("#results [data-w=light]")).to_be_visible()
+    expect(page.locator("#soundCard, #soundMode, #results [data-w=nyte]")).to_have_count(0)
 
 def test_small_phone_rebrand_does_not_overflow(page, base_url):
     if page.size_name != "mobile":
@@ -418,10 +379,9 @@ def test_small_phone_rebrand_does_not_overflow(page, base_url):
     page.goto(base_url)
     expect(page.get_by_role("heading", level=1)).to_have_text("Words That Kind of Sound Similar. Com")
     assert page.evaluate("document.documentElement.scrollWidth") <= 320
-    page.locator("#soundMode").check()
     page.locator("#q").fill("night")
     page.locator("#go").click()
-    expect(page.locator("#soundCard")).to_be_visible()
+    expect(page.locator("#results .rhyme-list").first).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth") <= 320
 
 
@@ -432,7 +392,7 @@ def test_recent_searches_persist_and_clear_without_touching_lyrics(page, base_ur
     for word in ("orange", "silver", "orange"):
         page.locator("#q").fill(word)
         page.locator("#go").click()
-        expect(page.locator("#status")).to_have_attribute("data-state", "done")
+        expect(page.locator("#status")).to_have_attribute("data-state", "empty" if word == "orange" else "done")
     page.evaluate("localStorage.setItem('rhymer-pad', 'Keep this line')")
     page.reload()
     expect(page.locator("#historyCount")).to_have_text("2")
@@ -458,44 +418,83 @@ def test_inside_line_reports_perfect_and_near_pairs(page, base_url):
     expect(rows.filter(has_text="cat / cat")).to_have_count(0)
 
 
-def test_fields_defaults_to_close_rhymes_with_opt_in_for_slants(page, base_url):
+def test_fields_and_tickets_keep_close_but_not_loose_rhymes(page, base_url):
     page.goto(base_url + "/?w=fields")
     for word in ("shields", "yields", "wields"):
         expect(page.locator(f'#results > .tier[data-tier="perfect"] [data-w="{word}"]')).to_be_visible()
     expect(page.locator('#results > .tier[data-tier="near"] [data-w="feels"]')).to_be_visible()
-    expect(page.locator('#results > .tier[data-tier="slant"]')).to_have_count(0)
-    expect(page.locator('#relCard')).to_have_count(0)
-    page.check("#soundMode")
-    expect(page.get_by_role("button", name="Copy shieldz")).to_be_visible()
-    page.get_by_role("button", name="Show looser rhymes").click()
-    expect(page.locator('#results > .tier[data-tier="slant"] [data-w="please"]')).to_be_visible()
-    expect(page.locator('#results > .tier[data-tier="slant"] h2')).to_be_focused()
+    expect(page.locator('#results [data-w=please], #results [data-w=shieldz], #showSlant')).to_have_count(0)
+    page.get_by_role("combobox", name="Word").fill("tickets")
+    page.get_by_role("button", name="Find rhymes").click()
+    expect(page.locator("#results .tier[data-tier=perfect] [data-w=crickets]")).to_be_visible()
+    expect(page.locator("#results .tier[data-tier=near] [data-w=biscuits]")).to_be_visible()
+    expect(page.locator("#results .tier[data-tier=slant]")).to_have_count(0)
+
+def test_unknown_words_do_not_get_guessed_rhymes(page, base_url):
+    page.goto(base_url + "/?w=glorbify")
+    expect(page.locator("#empty")).to_contain_text("No verified pronunciation")
+    expect(page.locator("#results .rhyme-row")).to_have_count(0)
 
 
-def test_theme_related_words_and_rhymes_only_are_independent(page, base_url):
-    page.goto(base_url + "/?w=fields")
-    expect(page.locator('#results .w[data-w="shields"]')).to_be_visible()
-    expect(page.locator("#relCard")).to_have_count(0)
-    page.locator(".switch").click()
-    expect(page.locator('.theme-words [data-w="farmland"]')).to_be_visible()
-    page.get_by_role("checkbox", name="Rhymes only").check()
-    expect(page.locator('#relCard .t-perfect[data-w="shields"]')).to_be_visible()
-    expect(page.locator('.theme-words [data-w="farmland"]')).to_have_count(0)
-    page.get_by_role("checkbox", name="Rhymes only").uncheck()
-    expect(page.locator('.theme-words [data-w="farmland"]')).to_be_visible()
+
+def test_numbered_rhyme_rows_and_common_shortlist(page, base_url):
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(base_url + "/?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    results = page.locator("#results")
+    ranks = results.locator(".rhyme-rank")
+    assert list(map(int, ranks.all_text_contents())) == list(range(1, ranks.count() + 1))
+    assert results.locator(".rhyme-row .w").count() > 30
+
+    common = page.get_by_role("button", name="30 common rhymes")
+    common.click()
+    expect(common).to_have_attribute("aria-pressed", "true")
+    expect(results.locator(".tier[data-tier=perfect] h2")).to_contain_text("Perfect")
+    expect(results.locator(".rhyme-row")).to_have_count(30)
+    assert list(map(int, ranks.all_text_contents())) == list(range(1, 31))
+    words = results.locator(".rhyme-row .w").evaluate_all("(els) => els.map(el => el.dataset.w)")
+    assert len(words) == len(set(words)) and {"get", "debt", "regret", "silhouette"} <= set(words)
+    assert not {"et", "non-jet", "brett", "annette", "tibet", "burnett", "gillette"}.intersection(words)
+
+    # Read order matches the ranking: left-to-right on desktop, top-to-bottom on phone.
+    rows = results.locator(".rhyme-row")
+    first, second = rows.nth(0).bounding_box(), rows.nth(1).bounding_box()
+    assert first["height"] >= 48
+    if page.size_name == "mobile":
+        assert first["x"] == second["x"] and second["y"] >= first["y"] + first["height"] + 6
+    else:
+        assert abs(first["y"] - second["y"]) < 1 and second["x"] > first["x"]
+    assert page.evaluate("document.documentElement.scrollWidth") <= SIZES[page.size_name][0]
+
+    first_save = rows.first.get_by_role("button", name="Save to word bank")
+    first_save.click()
+    expect(rows.first.get_by_role("button", name="Remove from word bank")).to_have_attribute("aria-pressed", "true")
+    page.get_by_role("button", name="Full results").click()
+    assert rows.count() > 30
+
+    # Switching view with text still in the search box searches the new word.
+    page.get_by_role("combobox", name="Word").fill("orange")
+    common.click()
+    expect(page.locator("#status")).to_contain_text("orange")
+    expect(page.locator("#empty")).to_contain_text("Full results")
 
 
-def test_theme_rhymes_only_pauses_cloud_suggestions_without_losing_preference(page, base_url):
-    mock_ai(page, bs={"perfect": ["cite"]})
-    page.goto(base_url + "/?w=night")
-    page.locator(".switch").click()
-    page.check("#bsToggle")
-    expect(page.locator('#relCard .ai[data-w="cite"]')).to_be_visible()
-    with page.expect_request("**/api/related?**"):
-        page.get_by_role("checkbox", name="Rhymes only").check()
-    expect(page.locator("#relCard")).to_have_attribute("data-bs", "paused")
-    expect(page.locator("#bsToggle")).to_be_disabled()
-    expect(page.locator("#bsToggle")).to_be_checked()
-    expect(page.locator("#relCard .ai")).to_have_count(0)
-    page.get_by_role("checkbox", name="Rhymes only").uncheck()
-    expect(page.locator('#relCard .ai[data-w="cite"]')).to_be_visible()
+def test_opening_home_restores_last_word_and_shortlist(page, base_url):
+    page.goto(base_url)
+    page.get_by_role("button", name="30 common rhymes").click()
+    page.get_by_role("combobox", name="Word").fill("forget")
+    page.get_by_role("button", name="Find rhymes").click()
+    expect(page.locator("#results .rhyme-row")).to_have_count(30)
+    fresh = page.context.new_page()
+    fresh.goto(base_url)
+    expect(fresh.get_by_role("combobox", name="Word")).to_have_value("forget")
+    expect(fresh.get_by_role("button", name="30 common rhymes")).to_have_attribute("aria-pressed", "true")
+    expect(fresh.locator("#results .rhyme-row")).to_have_count(30)
+    fresh.goto(base_url + "/?w=tickets")
+    expect(fresh.get_by_role("combobox", name="Word")).to_have_value("tickets")
+    expect(fresh.locator("#results .tier[data-tier=near] [data-w=biscuits]")).to_be_visible()
+    fresh.locator("#historyBox summary").click()
+    fresh.get_by_role("button", name="Clear recent searches").click()
+    fresh.goto(base_url)
+    expect(fresh.get_by_role("combobox", name="Word")).to_have_value("")
+    fresh.close()

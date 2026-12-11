@@ -3,12 +3,12 @@
 <meta name="description" content="Find rhymes by sound, shape a line, and keep your lyrics in a private, offline-ready songwriting workspace.">
 <meta property="og:title" content="Words That Kind of Sound Similar. Com">
 <meta property="og:description" content="Find rhymes by sound, shape a line, and keep your lyrics in a private, offline-ready songwriting workspace.">
-<meta name="theme-color" content="#0D1D15">
+<meta name="theme-color" content="#F7DF77">
 <!-- static-install-metadata -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/app.css"></head><body>
 <a class="skip-link" href="#main">Skip to tools</a>
-<header class="hero"><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#E8B56A" stroke-width="2"/><path d="M12 25c3-8 6-11 8-11s3 3 2 6-4 5-4 5 6-1 10-9" fill="none" stroke="#B87333" stroke-width="2.4" stroke-linecap="round"/></svg><h1>Words That Kind of Sound Similar. Com</h1></div><p class="sub">Find the sound. Finish the line.</p></header>
+<header class="hero"><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 25c3-8 6-11 8-11s3 3 2 6-4 5-4 5 6-1 10-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>Words That Kind of Sound Similar. Com</h1></div><p class="sub">Find the sound. Finish the line.</p></header>
 <nav class="tabs" role="tablist" aria-label="Sections">
   <a role="tab" id="t-rhymes" href="#rhymes" aria-controls="tab-rhymes" aria-selected="true">Rhymes</a>
   <a role="tab" id="t-line" href="#line" aria-controls="tab-line" aria-selected="false" tabindex="-1">Line helper</a>
@@ -26,9 +26,12 @@
   <ul id="sug" role="listbox" hidden></ul></div>
   <button type="submit" id="go">Find rhymes</button>
 </form>
+<div class="result-views" role="group" aria-label="Rhyme results view">
+  <button type="button" class="ghost" data-rhyme-view="all" aria-pressed="true">Full results</button>
+  <button type="button" class="ghost" data-rhyme-view="common" aria-pressed="false">30 common rhymes</button>
+</div>
 <label class="sound-mode"><input type="checkbox" id="meaningMode" aria-describedby="meaningPrivacy"> <span><strong>Show meanings</strong> <small id="meaningPrivacy">Online. Sends only the searched word to Wiktionary.</small></span></label>
 <section id="meaningPanel" class="card meaning-panel" aria-label="Dictionary meaning" aria-live="polite" hidden></section>
-<label class="sound-mode"><input type="checkbox" id="soundMode"> <span><strong>Sound-alikes</strong> <small>Try alternate or coined spellings</small></span></label>
 <details id="filters"><summary>Filters &amp; sort</summary><div class="fgrid">
   <label>Word syllables <select id="syl"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5,6,7,8,9,10">5+</option></select></label>
   <label>Part of speech <select id="pos"><option value="">Any</option><option value="n">Noun</option><option value="v">Verb</option><option value="adj">Adjective</option><option value="adv">Adverb</option></select></label>
@@ -36,10 +39,9 @@
   <label>Letters min <input id="minl" type="number" min="1" max="45"></label>
   <label>Letters max <input id="maxl" type="number" min="1" max="45"></label>
   <label>Sort <select id="sort"><option value="score">Best match</option><option value="freq">Popularity</option><option value="alpha">A–Z</option><option value="length">Length</option></select></label>
-  <label>Rhyme tier <select id="tiers" aria-label="Rhyme tier"><option value="close" selected>Perfect &amp; near</option><option value="all">All, including slant</option><option value="perfect">Perfect</option><option value="near">Near</option><option value="slant">Slant</option></select></label>
   <label>Multi-syllable <select id="match" aria-label="Matched syllables"><option value="">Any match</option><option value="2">×2 or more</option><option value="3">×3 or more</option></select></label>
 </div>
-<p class="tierlegend">Perfect matches the ending sound. Near keeps that vowel with close consonants. Slant shares the vowel. ×2 is a multi-syllable match.</p>
+<p class="tierlegend">Perfect matches the ending sound. Close keeps the vowel pattern with a small consonant change. ×2 is a multi-syllable match.</p>
 </details>
 <details id="bankBox"><summary>Word bank <span id="bankCount">0</span></summary><div id="bankList" class="bank"></div><p class="hint">Saved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.</p></details>
 <details id="historyBox"><summary>Recent searches <span id="historyCount">0</span></summary>
@@ -82,4 +84,4 @@
 </section>
 </main>
 <footer>Rhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary · wordfreq · g2p_en (generated, <i>italic</i>) · WordNet 3.0 (POS)</footer>
-<script src="sound-alikes.js"></script><script src="meanings.js"></script><script src="/app.js"></script></body></html>
+<script src="meanings.js"></script><script src="/app.js"></script></body></html>

@@ -5,14 +5,49 @@ import functools, copy
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+def case_only_words():
+    path = os.path.join(D, "wordnet", "case_only.txt")
+    with open(path, encoding="ascii") as source:
+        return {line.strip() for line in source if line.strip() and not line.startswith("#")}
+
+
 WORD_RE = re.compile(r"^[a-z][a-z'.\-]{0,44}$")
 
 def one_inner_coda_change(a, b):
     """With matching vowels, allow one added/dropped consonant before the last sound."""
     if len(a) != len(b) or not a or a[:-1] != b[:-1]: return False
     short, long = sorted((a[-1], b[-1]), key=len)
-    if len(short) < 2 or len(long) != len(short) + 1 or short[-1] != long[-1]: return False
+    if len(short) < 2 or len(short) + 1 != len(long) or short[-1] != long[-1]: return False
     return any(long[:i] + long[i+1:] == short for i in range(len(long) - 1))
+
+
+def verified_inner_change(a, b):
+    if not a or len(a) != len(b): return False
+    changes = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+    if len(changes) != 1: return False
+    i = changes[0]
+    short, long = sorted((a[i], b[i]), key=len)
+    first = 1 if i == len(a) - 1 else 0
+    if len(short) < 1 + first or len(short) + 1 != len(long) or short[-1] != long[-1]:
+        return False
+    return any(long[:j] + long[j+1:] == short for j in range(first, len(long) - 1))
+
+
+# Only one same-place voicing change, or one inner consonant insertion, in the
+# verified list. The wider engine tiers remain available to songwriting tools.
+VOICING_PAIRS = {frozenset(pair.split()) for pair in ("P B", "T D", "K G", "F V", "TH DH", "S Z", "SH ZH", "CH JH")}
+
+
+def verified_near(a, b):
+    if keys(a)[2] != keys(b)[2]:
+        return False
+    if verified_inner_change(segments(a), segments(b)):
+        return True
+    a, b = [strip(p) for p in rhyme_tail(a)], [strip(p) for p in rhyme_tail(b)]
+    if len(a) != len(b):
+        return False
+    changes = [frozenset((x, y)) for x, y in zip(a, b) if x != y]
+    return len(changes) == 1 and changes[0] in VOICING_PAIRS
 
 
 class Engine:
@@ -20,6 +55,7 @@ class Engine:
         d = pickle.load(open(path, "rb"))
         self.words, self.info, self.idx, self.suffix = d["words"], d["info"], d["idx"], d["suffix"]
         self.assonsig = d["assonsig"]
+        self.case_only = case_only_words()
         self.sorted_words = sorted(self.words)
         self._cache = {}
         tp = os.path.join(D, "themes.json")
@@ -49,12 +85,18 @@ class Engine:
             n += x in VOWELS
         return n
 
-    def suggest(self, q, limit=8):
+    def verified_result_word(self, word):
+        info = self.info[word]
+        return bool(info["pos"] and info["conf"] in ("dict", "derived") and word not in self.case_only)
+
+    def suggest(self, q, limit=8, verified_words=False):
         q = self.normalize(q)
         if not q: return []
         i = bisect.bisect_left(self.sorted_words, q); out = []
         while i < len(self.sorted_words) and self.sorted_words[i].startswith(q) and len(out) < 400:
-            out.append(self.sorted_words[i]); i += 1
+            w = self.sorted_words[i]
+            if not verified_words or self.verified_result_word(w): out.append(w)
+            i += 1
         out.sort(key=lambda w: (-self.info[w]["freq"], len(w)))
         return out[:limit]
 
@@ -103,7 +145,7 @@ class Engine:
 
     def rhymes(self, word, syllables=None, pos=None, min_len=None, max_len=None,
                min_freq=None, sort="score", limit=200, include=("perfect", "near", "slant"), theme=None, theme_only=False,
-               min_match=None):
+               min_match=None, verified_words=False):
         w = self.normalize(word)
         if not WORD_RE.match(w): raise ValueError("invalid word")
         if min_match is not None and not (isinstance(min_match, int) and not isinstance(min_match, bool) and 1 <= min_match <= 8):
@@ -113,15 +155,24 @@ class Engine:
         cd = self._candidates(w)
         res = {"word": w, "known": not cd["guessed"], "confidence": self.info[w]["conf"] if w in self.info else "guess", "guessed_from": cd["src"] if cd["guessed"] else None,
                "pronunciations": [" ".join(p) for p in cd["prons"]], "perfect": [], "near": [], "slant": []}
+        if verified_words:
+            include = ("perfect", "near") if res["confidence"] in ("dict", "derived") else ()
         pos = set(pos) if pos else None
         key = {"score": lambda x: (x["conf"] != "dict", -x["matched_syllables"], -x["score"], -x["freq"], x["word"]),
                "freq": lambda x: (-x["freq"], x["word"]), "alpha": lambda x: x["word"],
                "length": lambda x: (x["len"], x["word"]), "syllables": lambda x: (x["syllables"], -x["freq"])}
         for tier in ("perfect", "near", "slant"):
-            if tier not in include: continue
+            if tier not in include:
+                res[tier + "_total"] = 0
+                continue
             items = []
-            for c, m, sc in cd[tier]:
+            candidates = cd["near"] + cd["slant"] if verified_words and tier == "near" else cd[tier]
+            for c, m, sc in candidates:
                 inf = self.info[c]
+                if verified_words:
+                    if not self.verified_result_word(c): continue
+                    if tier == "near" and not any(verified_near(a, b.split()) for a in cd["prons"] for b in inf["prons"]):
+                        continue
                 if syllables and inf["syl"] not in syllables: continue
                 if pos and not (pos & set(inf["pos"])): continue
                 if min_len and inf["len"] < min_len: continue

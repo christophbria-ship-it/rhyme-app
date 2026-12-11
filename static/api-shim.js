@@ -15,6 +15,23 @@ function oneInnerCodaChange(a,b){if(!a.length||a.length!==b.length||a.slice(0,-1
   const [short,long]=[a.at(-1),b.at(-1)].sort((x,y)=>x.length-y.length);
   return short.length>=2&&long.length===short.length+1&&short.at(-1)===long.at(-1)&&
     long.slice(0,-1).some((_,i)=>[...long.slice(0,i),...long.slice(i+1)].every((p,j)=>p===short[j]))}
+function verifiedInnerChange(a,b){
+  if(!a.length||a.length!==b.length)return false;
+  const changes=a.map((x,i)=>x.join(' ')===b[i].join(' ')?-1:i).filter(i=>i>=0);
+  if(changes.length!==1)return false;
+  const j=changes[0],[short,long]=[a[j],b[j]].sort((x,y)=>x.length-y.length),first=j===a.length-1?1:0;
+  return short.length>=1+first&&long.length===short.length+1&&short.at(-1)===long.at(-1)&&
+    long.slice(0,-1).some((_,i)=>i>=first&&[...long.slice(0,i),...long.slice(i+1)].every((p,k)=>p===short[k]))}
+const VOICING_PAIRS=new Set(["B P","D T","G K","F V","DH TH","S Z","SH ZH","CH JH"]);
+function verifiedNear(a,b){
+  if(keys(a).asson!==keys(b).asson)return false;
+  if(verifiedInnerChange(segments(a),segments(b)))return true;
+  a=tail(a).map(strip);b=tail(b).map(strip);
+  if(a.length!==b.length)return false;
+  const changes=a.flatMap((p,i)=>p===b[i]?[]:[[p,b[i]].sort().join(" ")]);
+  return changes.length===1&&VOICING_PAIRS.has(changes[0]);
+}
+
 function consSim(a,b){if(a.length!==b.length||!a.length)return 0;let tot=0;
   for(let i=0;i<a.length;i++){const x=a[i],y=b[i];let sc;
     if(!x.length&&!y.length)sc=1;else if(!x.length||!y.length)sc=0;
@@ -38,7 +55,7 @@ let W=null;const ready=(async()=>{
   let themes={};try{const tr=await fetch(new URL('themes.json',base));if(tr.ok)themes=await tr.json()}catch(e){}
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
   const lx=await(await fetch(new URL('lex.json',base))).json();
-  const lex={stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params};
+  const lex={stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
   W={words,info,idx,suffix,sorted,assonsig,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
@@ -62,6 +79,7 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllables-a.matched_syllables||b.score-a.score||b.freq-a.freq||cmp(a.word,b.word),
   freq:(a,b)=>b.freq-a.freq||cmp(a.word,b.word),alpha:(a,b)=>cmp(a.word,b.word),length:(a,b)=>a.len-b.len||cmp(a.word,b.word),
   syllables:(a,b)=>a.syllables-b.syllables||b.freq-a.freq};
+const verifiedResultWord=w=>{const inf=W.info.get(w);return inf.pos.length>0&&["dict","derived"].includes(inf.conf)&&!W.lex.caseOnly.has(w)};
 function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];
   const sort=q.get("sort")||"score";if(!SORTS[sort])return[400,{error:"invalid sort"}];
   const pos=q.get("pos")?q.get("pos").split(","):null;if(pos&&!pos.every(p=>["n","v","adj","adv"].includes(p)))return[400,{error:"invalid pos"}];
@@ -74,7 +92,12 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
   const tset=theme?(theme==="related"?relatedSet(w):W.tsets[theme]):null;
   const t0=performance.now(),cd=candidates(w),limit=Math.min(parseInt(q.get("limit")||"300",10),5000);
   const res={word:w,known:!cd.guessed,confidence:W.info.has(w)?W.info.get(w).conf:"guess",guessed_from:cd.guessed?cd.src:null,pronunciations:cd.prons.map(p=>p.join(" ")),perfect:[],near:[],slant:[]};
-  for(const tier of["perfect","near","slant"]){const items=[];for(const[c,m,sc]of cd[tier]){const inf=W.info.get(c);
+  const verified=["1","true"].includes(q.get("verified_words"));
+  for(const tier of["perfect","near","slant"]){const items=[];
+    if(verified&&(tier==="slant"||!["dict","derived"].includes(res.confidence))){res[tier+"_total"]=0;continue}
+    const pool=verified&&tier==="near"?[...cd.near,...cd.slant]:cd[tier];
+    for(const[c,m,sc]of pool){const inf=W.info.get(c);
+      if(verified&&(!verifiedResultWord(c)||(tier==="near"&&!cd.prons.some(a=>inf.prons.some(b=>verifiedNear(a,b))))))continue;
       if(syl&&syl.length&&!syl.includes(inf.syl))continue;if(pos&&!inf.pos.some(p=>pos.includes(p)))continue;
       if(minl&&inf.len<minl)continue;if(maxl&&inf.len>maxl)continue;if(minf!=null&&inf.freq<minf)continue;if(minM&&m<minM)continue;
       items.push({word:c,syllables:inf.syl,freq:inf.freq,pos:inf.pos,len:inf.len,matched_syllables:m,score:sc,conf:inf.conf,themed:!!tset&&tset.has(c)})}
@@ -84,7 +107,7 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
   res.elapsed_ms=Math.round((performance.now()-t0)*100)/100;return[200,res]}
 function suggest(q){const v=(q.get("q")||"").trim().toLowerCase(),lim=parseInt(q.get("limit")||"8",10);if(!v)return[200,{suggestions:[]}];
   let lo=0,hi=W.sorted.length;while(lo<hi){const m=(lo+hi)>>1;if(W.sorted[m]<v)lo=m+1;else hi=m}
-  const out=[];for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)out.push(W.sorted[i]);
+  const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i]))out.push(W.sorted[i]);
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
 // ---- songwriting: lyrics analysis & line helper (port of Engine.analyze / Engine.line_help) ----
 const TOKEN=/[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*/g;

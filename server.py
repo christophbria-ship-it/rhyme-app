@@ -62,7 +62,7 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/api/health":
                 return self.send(200, {"ok": True, "words": len(ENGINE.words)})
             if u.path == "/api/suggest":
-                return self.send(200, {"suggestions": ENGINE.suggest(q.get("q", ""), int(q.get("limit", 8)))})
+                return self.send(200, {"suggestions": ENGINE.suggest(q.get("q", ""), int(q.get("limit", 8)), verified_words=q.get("verified_words") in ("1", "true"))})
             if u.path == "/api/rhymes":
                 if not q.get("word", "").strip(): return self.send(400, {"error": "missing 'word' parameter"})
                 sort = q.get("sort", "score")
@@ -77,7 +77,7 @@ class H(BaseHTTPRequestHandler):
                                   min_freq=float(q["min_freq"]) if q.get("min_freq") else None,
                                   sort=sort, limit=min(int(q.get("limit", 300)), 5000),
                                   theme=q.get("theme") or None, theme_only=q.get("theme_only") in ("1", "true"),
-                                  min_match=mm)
+                                  min_match=mm, verified_words=q.get("verified_words") in ("1", "true"))
                 r["elapsed_ms"] = round((time.perf_counter() - t) * 1000, 2)
                 return self.send(200, r)
             if u.path == "/api/themes":

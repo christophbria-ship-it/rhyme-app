@@ -32,6 +32,11 @@ def test_parity_with_python_engine(browser, site_url, engine):
             assert [x["word"] for x in js[t]] == [x["word"] for x in py[t]], (w, t)
             assert [x["score"] for x in js[t]] == [x["score"] for x in py[t]] and [x["matched_syllables"] for x in js[t]] == [x["matched_syllables"] for x in py[t]]
         assert js["guessed_from"] == py["guessed_from"]
+    for w in ["forget", "tickets", "biscuits", "fields", "glorbify"]:
+        js = pg.evaluate("async w => (await (await fetch('api/rhymes?limit=5000&verified_words=1&word='+encodeURIComponent(w))).json())", w)
+        py = engine.rhymes(w, limit=5000, verified_words=True)
+        for t in ("perfect", "near", "slant"):
+            assert js[t] == py[t] and js[t+"_total"] == py[t+"_total"]
     for q in ["rhy", "ora", "zzzq"]:
         js = pg.evaluate("async q => (await (await fetch('api/suggest?q='+q)).json()).suggestions", q)
         assert js == engine.suggest(q)
@@ -49,10 +54,10 @@ def test_static_ui(browser, site_url, size):
     pg.screenshot(path=os.path.join(SHOTS, f"static-{size}-loading.png"), full_page=True)
     for r in held: r.continue_()
     pg.unroute("**/data/words-*.json")
-    expect(pg.locator("#showSlant")).to_be_visible(timeout=20000)
-    expect(pg.locator('#results > .tier[data-tier="slant"]')).to_have_count(0)
-    pg.get_by_role("button", name="Show looser rhymes").click()
-    expect(pg.locator('.tier[data-tier="slant"] .w[data-w="porridge"]')).to_be_visible()
+    expect(pg.locator("#empty")).to_be_visible(timeout=20000)
+    expect(pg.locator('#results [data-w="porridge"], #showSlant')).to_have_count(0)
+    pg.fill("#q", "tickets"); pg.click("#go")
+    expect(pg.locator('.tier[data-tier="near"] .w[data-w="biscuits"]')).to_be_visible()
     pg.screenshot(path=os.path.join(SHOTS, f"static-{size}-results.png"), full_page=True)
     pg.locator("#filters summary").click()
     pg.fill("#maxl", "2"); pg.locator("#maxl").dispatch_event("change"); expect(pg.locator("#empty")).to_be_visible()
@@ -73,7 +78,7 @@ def test_manifest_valid(browser, site_url):
     m = pg.evaluate("async h => { const r = await fetch(h); return {ct: r.headers.get('content-type'), j: await r.json()} }", href)
     j = m["j"]
     assert j["name"] == "Words That Kind of Sound Similar. Com" and j["short_name"] and j["display"] == "standalone"
-    assert j["background_color"].upper() == "#0D1D15" and j["theme_color"].upper() == "#0D1D15"
+    assert j["background_color"].upper() == "#F7DF77" and j["theme_color"].upper() == "#F7DF77"
     assert j["start_url"] == "./" and j["scope"] == "./"
     sizes = {(i["sizes"], i["purpose"]) for i in j["icons"]}
     assert {("192x192", "any"), ("512x512", "any"), ("512x512", "maskable")} <= sizes
@@ -84,7 +89,7 @@ def test_manifest_valid(browser, site_url):
     apple = pg.evaluate("""async () => { const l = document.querySelector('link[rel=apple-touch-icon]'); const r = await fetch(l.href);
         const img = await createImageBitmap(await r.blob()); return [r.status, img.width] }""")
     assert apple == [200, 180]
-    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Words That Kind of Sound Similar. Com"), ("theme-color", "#0D1D15")]:
+    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Words That Kind of Sound Similar. Com"), ("theme-color", "#F7DF77")]:
         assert pg.evaluate(f"document.querySelector('meta[name=\"{name}\"]').content") == val
     pg.close()
 
@@ -201,19 +206,11 @@ def test_static_ai_mocked_worker(browser, site_url):
     def h(route):
         if route.request.method == "OPTIONS":
             return route.fulfill(status=204, headers={"Access-Control-Allow-Origin":"*", "Access-Control-Allow-Methods":"POST", "Access-Control-Allow-Headers":"Content-Type"})
-        if "/brainstorm" in route.request.url:
-            assert route.request.method == "GET"
-            body = J.loads(parse_qs(urlparse(route.request.url).query)["q"][0])
-            return route.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"},
-                body=J.dumps({"perfect": ["tableau", "glow"], "multi": ["let it go"], "slant": [], "phrases": ["white glow"], "model": "m"}))
         assert route.request.method == "POST" and not urlparse(route.request.url).query
         body = J.loads(route.request.post_data)
         seen.append(body); route.fulfill(status=200, content_type="application/json",
             headers={"Access-Control-Allow-Origin": "*"}, body=J.dumps({"lines": ["Our footprints fading as we go", "The night is cold", "The city sleeps in frozen light"], "model": "m"}))
     pg.route("https://rhymer-ai.mock.invalid/**", h)
-    pg.goto(site_url + "?w=snow"); pg.locator(".switch").click(); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "off")
-    pg.check("#bsToggle"); expect(pg.locator("#relCard")).to_have_attribute("data-bs", "done", timeout=30000)
-    assert "tableau" in " ".join(pg.locator("#relCard .ai").all_inner_texts()) and pg.locator("#relCard .w.rel").count() >= 100
     pg.goto(site_url + "#line"); pg.fill("#prevLine", "walking through the falling snow"); pg.click("#aiGo")
     expect(pg.locator("#aiLine")).to_have_attribute("data-state", "done", timeout=30000)
     assert not pg.evaluate("""Object.keys(localStorage).some(k => k.includes('walking through the falling snow'))""")
@@ -223,7 +220,7 @@ def test_static_ai_mocked_worker(browser, site_url):
     ctx.close()
 
 
-def test_sound_alikes_reload_offline(browser, site_url):
+def test_numbered_verified_rhymes_work_offline(browser, site_url):
     ctx = browser.new_context(viewport={"width": 375, "height": 812})
     pg = ctx.new_page()
     pg.goto(site_url)
@@ -231,15 +228,13 @@ def test_sound_alikes_reload_offline(browser, site_url):
     pg.reload()
     pg.wait_for_function("navigator.serviceWorker.controller !== null")
     ctx.set_offline(True)
-    pg.goto(site_url + "?w=night")
-    expect(pg.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
-    pg.locator("#soundMode").check()
-    expect(pg.get_by_role("button", name="Copy nyte", exact=True)).to_be_visible()
-    pg.reload()
-    expect(pg.locator("#soundMode")).to_be_checked()
-    expect(pg.get_by_role("button", name="Copy nyte", exact=True)).to_be_visible(timeout=30000)
+    pg.goto(site_url + "?w=forget")
+    pg.get_by_role("button", name="30 common rhymes").click()
+    ranks = pg.locator("#results .rhyme-rank")
+    expect(ranks).to_have_count(30, timeout=30000)
+    assert list(map(int, ranks.all_text_contents())) == list(range(1, 31))
+    expect(pg.locator("#results [data-w=burnett], #results [data-w=tibet]")).to_have_count(0)
     ctx.close()
-
 
 def test_dictionary_meanings_are_opt_in_multilingual_and_safe(browser, site_url):
     import urllib.parse
@@ -297,17 +292,13 @@ def test_theme_filter_intersects_sound_and_meaning(browser, site_url, width):
     perfect = pg.locator('#results > .tier[data-tier="perfect"]')
     expect(perfect.locator('[data-w="cite"]')).to_be_visible(timeout=30000)
     pg.locator(".switch").click()
-    expect(pg.locator('.theme-words [data-w="evening"]')).to_be_visible()
-    expect(perfect.locator('[data-w="cite"]')).to_be_visible()
-    expect(perfect.locator('[data-w="light"]')).to_be_visible()
+    expect(perfect.locator('[data-w="light"].on')).to_be_visible()
+    expect(pg.locator('#results [data-w="evening"], #relCard, #bsToggle')).to_have_count(0)
     pg.get_by_role("checkbox", name="Rhymes only").check()
-    expect(pg.locator("#relCard")).to_have_attribute("data-bs", "paused")
-    expect(pg.locator(".theme-words")).to_have_count(0)
-    expect(pg.locator('#results [data-w="cite"], #results [data-w="evening"]')).to_have_count(0)
+    expect(perfect.locator('[data-w="cite"]')).to_have_count(0)
     expect(perfect.locator('[data-w="light"].on')).to_be_visible()
     expect(pg.locator("#results > .tier .w:not(.on)")).to_have_count(0)
     pg.get_by_role("checkbox", name="Rhymes only").uncheck()
-    expect(pg.locator('.theme-words [data-w="evening"]')).to_be_visible()
     expect(perfect.locator('[data-w="cite"]')).to_be_visible()
     assert pg.evaluate("document.documentElement.scrollWidth") <= width
     ctx.close()

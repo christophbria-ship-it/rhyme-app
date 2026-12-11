@@ -14,11 +14,11 @@ import engine as E
 shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "assoc"))
 # word lists + tuning constants shared with engine.py, so the in-browser port can't drift from the Python engine
 json.dump({"stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
-           "filler": sorted(E.FILLER), "cliches": E.CLICHES,
+           "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
 json.dump({"shards": SHARDS, "words": len(rows)}, open(os.path.join(OUT, "data", "manifest.json"), "w"))
-for f in ("app.css", "app.js", "sound-alikes.js", "meanings.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
+for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
 shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
 html = open(os.path.join(ROOT, "static", "index.html")).read()

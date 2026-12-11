@@ -6,16 +6,15 @@ Data: CMU Pronouncing Dictionary, wordfreq 'large' English list + zipf frequenci
 Generated pronunciations are lower confidence (`conf`: dict > derived > g2p), ranked after dictionary words, and shown in italics.
 `prepare_words.py` (needs `pip install wordfreq g2p_en`) regenerates `data/extra_words.tsv` and `data/zipf.tsv`; set `TARGET` for vocabulary size.
 
+## Reading rhyme results
+Main search results use numbered, outlined rows. Numbers continue across syllable groups and rhyme tiers. Phone screens show one word per row; wider screens use two or three columns in left-to-right reading order. **30 common rhymes** shows up to 30 frequency-ranked matches, with perfect rhymes before genuinely close rhymes. **Full results** restores the wider list without clearing the search or changing other filters.
+
+The Rhymes tab uses the verified-word filter: it does not show guessed pronunciations, known case-only proper names or abbreviations, loose slants, or coined spellings. Standard dictionary-backed forms, including supported inflections, are allowed. Perfect results match the sounds from the last stressed vowel. Close results match the vowel pattern with small consonant differences (for example, *tickets* and *biscuits*). Theme can prioritize matching words or restrict matches to the theme; it does not add unrelated words to search. Pronunciation coverage is primarily U.S. English and not exhaustive.
+
+The case-only list is derived from Princeton WordNet 3.0's database, with the license in `data/wordnet/LICENSE`. Rebuild with `python tools/build_case_lexicon.py /path/to/WordNet-3.0/dict > data/wordnet/case_only.txt`; upstream archive SHA-256: `640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52`.
+
 ## Recent searches
-The most recent 12 searches stay on this device. Select one to run it again, or clear the list without touching saved lyrics or the Word bank.
-
-## Sound-alikes
-Turn on **Sound-alikes** to see nonstandard or coined spellings next to the words they’re intended to sound like. This creative layer runs on-device, doesn’t change rhyme rankings, and keeps guesses out of the dictionary results. Tap a spelling to copy it, or star it to keep it in the Word bank.
-
-## Rhyme tiers
-- **perfect**: identical sounds from the last stressed vowel; `matched_syllables` counts how far the match extends (multi-syllable).
-- **near**: same vowels, consonants in the same family (voicing/manner), e.g. month → once.
-- **slant**: same stressed vowel sequence with consonant similarity score ≥ 0.6 (last consonant per syllable: same=1, family=0.8, manner=0.6), or exact consonant skeleton (≥2 consonants). Unstressed-only tails are excluded.
+The most recent 12 searches stay on this device. Opening the app without a word in the link restores the last search and the selected results view. Select a recent search to run it again, or clear the list without touching saved lyrics or the Word bank.
 
 ## Run (server)
     python3 -m venv .venv && . .venv/bin/activate
@@ -42,20 +41,13 @@ The service worker precaches the app shell + all data shards (works offline); it
 - **Lyrics pad**: a notebook-style editor with live per-line syllable counts, rhyme-scheme letters (solid = perfect/repeat, dashed = near rhyme; letters restart each stanza), internal rhyme pairs, autosave to localStorage (`rhymer-pad`), copy/download/clear, and click-an-end-word to look up rhymes. API: `GET /api/analyze?text=` or `POST /api/analyze {"text": ...}`.
 - **Word bank**: tap ★ on a rhyme, phrase, or AI line to save it on this device (`rhymer-bank`, separate from the lyrics). View, copy, remove, or insert it into the pad. Clearing the pad does not clear the bank.
 - **Suno export**: **Copy for Suno** and **Suno file** copy or download the pad text unchanged, including tags you already wrote. Buttons insert `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Bridge]`, and `[Outro]` on their own lines. A line that is only a section tag is not a lyric line, so it does not get a scheme letter.
-- **Rhyme tier and multi-syllable**: the rhyme list can show perfect, near, slant, or all three. **Multi-syllable** filters to perfect rhymes whose match is ×2 or ×3 or more (`matched_syllables`). Word syllables (how long the word is) stays a separate filter. API: `/api/rhymes?word=nation&min_match=2`.
+- **Multi-syllable** filters to perfect rhymes whose match is ×2 or ×3 or more (`matched_syllables`). Word syllables (how long the word is) stays a separate filter. API: `/api/rhymes?word=nation&min_match=2`.
 - **Target scheme**: type or pick AABB, ABAB, ABCB, and so on (letters A–H, 2–8). The existing scheme letters stay. A line that fits its partner is marked; a mismatch says which end word should rhyme with which; an unpaired end word “still needs a rhyme.” API: `POST /api/analyze {"text","plan":"ABAB"}`.
 All of these work in the static/offline PWA build too (same logic ported to `api-shim.js`, parity-tested).
 
-## Related rhymes (v6)
+## Related-rhyme API and data
 
-The default theme mode is **"Related to my word"**. A search for *snow* now returns about 200 rhyming words related to it, plus about 50 phrases. Common words such as night, heart and rain return 300 words and up to 80 phrases. The results are grouped:
-
-- **Perfect & near**: below, low, slow, glow, flow, blow…
-- **Multi-syllable**: tomorrow, overflow, plateau…, and *frozen → chosen* with ×2 syllables matched.
-- **Slant & vowel**: cold, home, alone…
-- **Phrases**: "where the cold winds blow", "let the tears flow", "many moons ago", "high and low"…
-
-When you're online, you can turn on **✨ Cloud brainstorm** to send your search word for additional themed rhymes and phrases. The local engine checks each one (`POST /api/verify`) and adds only those that really rhyme. The toggle is remembered in localStorage.
+The association tools are retained for the theme engine and developer APIs. The main Rhymes tab shows only perfect and close words.
 
 How it works:
 
@@ -126,4 +118,4 @@ Until the worker URL is configured, or whenever the worker or the network is dow
 Enable **Show meanings** once to display a first definition directly beneath submitted word searches. Expand other senses or languages as needed. Meanings come from the [English Wiktionary dictionary endpoint](https://www.mediawiki.org/wiki/Wikimedia_REST_API#Wiktionary), attributed to the source entry and [CC BY-SA 4.0](https://en.wiktionary.org/wiki/Wiktionary:Copyrights); the app displays them as plain text rather than importing markup. Only a submitted headword goes to Wiktionary, not keystrokes, pasted lines, lyrics, or search history; recent definitions are cached in memory for the open page. Missing entries and unavailable service are distinguished. Rhyming still uses mainly U.S. English pronunciation data and works offline; dictionary coverage should not be interpreted as rhyme or accent coverage.
 
 
-Enable **Themed rhymes** and leave **Related to my word** selected to see related-by-meaning words automatically, separately from related rhymes and phrases. With Theme enabled, **Rhymes only** hides words related solely by meaning and keeps only matches that are both on-theme and in the chosen rhyme tiers. Cloud brainstorm pauses in this view because its suggestions are checked for sound, not for theme. The Theme switch starts off on a new device; a saved setting is kept. Data gaps are shown instead of inventing associations.
+Use **Themed rhymes** to put related perfect and close rhymes first. Enable **Rhymes only** in that bar to narrow the list to words that also match the theme. Search never adds meaning-only associations or AI brainstorm words to the numbered results. The Theme switch starts off on a new device; a saved setting is kept.
