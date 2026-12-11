@@ -21,15 +21,15 @@
   <label class="chk"><input type="checkbox" id="themeOnly" disabled> Rhymes only</label>
 </div>
 <section id="tab-rhymes" class="panel" role="tabpanel" aria-labelledby="t-rhymes">
+<div class="result-views" role="group" aria-label="Rhyme results view">
+  <button type="button" class="ghost" data-rhyme-view="all" aria-pressed="true">Full results</button>
+  <button type="button" class="ghost" data-rhyme-view="common" aria-pressed="false">30 common rhymes</button>
+</div>
 <form id="f" autocomplete="off" role="search">
   <div class="sbox"><input id="q" type="search" placeholder="Try orange…" aria-label="Word" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sug">
   <ul id="sug" role="listbox" hidden></ul></div>
   <button type="submit" id="go">Find rhymes</button>
 </form>
-<div class="result-views" role="group" aria-label="Rhyme results view">
-  <button type="button" class="ghost" data-rhyme-view="all" aria-pressed="true">Full results</button>
-  <button type="button" class="ghost" data-rhyme-view="common" aria-pressed="false">30 common rhymes</button>
-</div>
 <label class="sound-mode"><input type="checkbox" id="meaningMode" aria-describedby="meaningPrivacy"> <span><strong>Show meanings</strong> <small id="meaningPrivacy">Online. Sends only the searched word to Wiktionary.</small></span></label>
 <section id="meaningPanel" class="card meaning-panel" aria-label="Dictionary meaning" aria-live="polite" hidden></section>
 <details id="filters"><summary>Filters &amp; sort</summary><div class="fgrid">
