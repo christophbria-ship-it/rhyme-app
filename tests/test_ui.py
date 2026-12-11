@@ -480,7 +480,8 @@ def test_numbered_rhyme_rows_and_common_shortlist(page, base_url):
     page.get_by_role("combobox", name="Word").fill("orange")
     common.click()
     expect(page.locator("#status")).to_contain_text("orange")
-    expect(page.locator("#empty")).to_contain_text("Full results")
+    expect(results.locator('.tier[data-tier="near"] [data-w="porridge"]')).to_be_visible()
+    expect(results.locator('.tier[data-tier="perfect"]')).to_have_count(0)
 
 
 def test_opening_home_restores_last_word_and_shortlist(page, base_url):
