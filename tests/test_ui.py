@@ -64,7 +64,7 @@ def test_error_states(page, base_url):
     page.unroute("**/api/rhymes*"); page.route("**/api/rhymes*", lambda r: r.abort())
     page.fill("#q", "dog"); page.click("#go"); expect(page.locator(".err")).to_be_visible(); shot(page, "error-network")
 
-def test_yellow_contrast_at_360(page, base_url):
+def test_beige_contrast_at_360(page, base_url):
     if page.size_name != "mobile": return
     page.set_viewport_size({"width": 360, "height": 740})
     page.goto(base_url + "/?w=snow")
@@ -76,20 +76,24 @@ def test_yellow_contrast_at_360(page, base_url):
       const bg = cs(document.body).getPropertyValue("--back-sheen").trim();
       const brightest = "rgb(" + bg.slice(1).match(/../g).map(x => parseInt(x,16)).join(",") + ")";
       const word = cs(document.querySelector(".tier .w"));
-      const outline = cs(document.querySelector(".tier .rhyme-row"));
+      const rows = [...document.querySelectorAll(".tier .rhyme-row")].slice(0, 2);
+      const outlines = rows.map(cs), ordinalColors = rows.map(r => cs(r.querySelector(".rhyme-rank")).color);
       const body = cs(document.body), h1 = cs(document.querySelector('h1')), sub = cs(document.querySelector('.sub')), go = cs(document.querySelector('#go'));
       return {
         text: ratio(body.color, brightest),
         title: ratio(h1.color, brightest),
         muted: ratio(sub.color, brightest),
         button: ratio(go.color, go.backgroundColor),
-        wordOutline: ratio(outline.borderTopColor, outline.backgroundColor),
-        wordText: ratio(word.color, outline.backgroundColor),
+        wordOutline: Math.min(...outlines.map(r => ratio(r.borderTopColor, r.backgroundColor))),
+        wordText: Math.min(...outlines.map(r => ratio(word.color, r.backgroundColor))),
+        ordinal: Math.min(...outlines.map((r, i) => ratio(ordinalColors[i], r.backgroundColor))),
+        differentRows: outlines.length === 2 && outlines[0].backgroundColor !== outlines[1].backgroundColor,
         width: document.documentElement.scrollWidth
       };
     }""")
     assert ratios["text"] >= 4.5 and ratios["title"] >= 4.5 and ratios["muted"] >= 4.5 and ratios["button"] >= 4.5, ratios
-    assert ratios["wordOutline"] >= 3 and ratios["wordText"] >= 4.5, ratios
+    assert ratios["wordOutline"] >= 3 and ratios["wordText"] >= 4.5 and ratios["ordinal"] >= 4.5, ratios
+    assert ratios["differentRows"], ratios
     assert ratios["width"] <= 360
     page.goto(base_url + "/#pad")
     verse = "saved on this device\nstill here"
@@ -109,7 +113,7 @@ def assert_word_outline(loc):
     assert styles[2] not in ("transparent", "rgba(0, 0, 0, 0)")
 
 
-def test_yellow_word_outlines(page, base_url):
+def test_beige_word_outlines(page, base_url):
     page.goto(base_url)
     assert "linear-gradient" in page.locator("body").evaluate("el => getComputedStyle(el).backgroundImage")
     page.fill("#q", "nigh")
@@ -129,9 +133,9 @@ def test_yellow_word_outlines(page, base_url):
 
 def test_theme(page, base_url):
     page.goto(base_url + "/?w=cat"); expect(page.locator("#status")).to_have_attribute("data-state", "done")
-    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 223, 119)"
-    assert page.evaluate("getComputedStyle(document.querySelector('h1')).color") == "rgb(37, 32, 19)"
-    assert page.evaluate("getComputedStyle(document.body).color") == "rgb(21, 19, 13)"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(216, 198, 171)"
+    assert page.evaluate("getComputedStyle(document.querySelector('h1')).color") == "rgb(43, 32, 22)"
+    assert page.evaluate("getComputedStyle(document.body).color") == "rgb(33, 25, 16)"
     assert "Fraunces" in page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily")
     assert page.locator(".logo").is_visible()
     r = page.evaluate("getComputedStyle(document.querySelector('.rhyme-row')).borderRadius"); assert float(r.rstrip("px")) >= 8
