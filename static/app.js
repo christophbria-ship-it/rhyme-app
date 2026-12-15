@@ -281,7 +281,7 @@ function insertIntoPad(text,kind){const el=pad;const i=el.selectionStart??el.val
 document.addEventListener('click',e=>{const s=e.target.closest('.star');if(!s)return;e.preventDefault();e.stopPropagation();bankToggle(s.dataset.save,s.dataset.kind)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.bins');if(!b)return;e.preventDefault();insertIntoPad(b.dataset.insert,b.dataset.kind||'word')});
 document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)return;e.preventDefault();
-  copyText(b.dataset.copy,b.parentElement.querySelector('.banktxt'))});
+  copyText(b.dataset.copy,b.parentElement.querySelector('.banktxt'),b)});
 renderBank();
 // restore theme toggle + initial tab
 (async()=>{const on=deviceStore.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
@@ -308,10 +308,19 @@ copyStatus.id = 'copyStatus';
 copyStatus.setAttribute('role', 'status');
 document.body.append(copyStatus);
 let copyRequest = 0, copyTimer;
-async function copyText(text, source) {
+let confirmedButton = null;
+function resetCopyFeedback() {
+  if (confirmedButton) {
+    confirmedButton.textContent = 'Copy';
+    confirmedButton.classList.remove('copied');
+    confirmedButton = null;
+  }
+  copyStatus.textContent = '';
+}
+async function copyText(text, source, button) {
   const request = ++copyRequest;
   clearTimeout(copyTimer);
-  copyStatus.textContent = '';
+  resetCopyFeedback();
   let copied = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -337,7 +346,12 @@ async function copyText(text, source) {
   }
   if (request !== copyRequest) return;
   copyStatus.textContent = copied ? 'Copied' : 'Copy blocked. Touch and hold the text to copy it.';
-  copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, copied ? 1400 : 5000);
+  if (copied && button) {
+    confirmedButton = button;
+    button.classList.add('copied');
+    button.textContent = button.classList.contains('cp') ? 'Copied ✓' : 'Copied';
+  }
+  copyTimer = setTimeout(resetCopyFeedback, copied ? 1400 : 5000);
 }
 
 // ---------------- AI line writer (Cloudflare Worker): many candidates, scored by the rhyme engine, best 8 shown ----------------
@@ -401,7 +415,7 @@ function makeAI(box,{getInput,onInsert}){
   function status(extra=''){const s=[...list.querySelectorAll('.sc')].map(x=>+x.textContent),avg=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0;
     st.innerHTML=`<span class="meta">Best ${list.children.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${esc(extra)}</span>`;more.hidden=false}
   more.addEventListener('click',()=>run(true));mood.addEventListener('change',()=>{if(cur)run(false)});
-  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c.parentElement.querySelector('.txt'):c);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
+  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c.parentElement.querySelector('.txt'):c,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
   return{run}}
 const aiLine=makeAI($('#aiLine'),{getInput:()=>({line:$('#prevLine').value})});
 $('#aiGo').addEventListener('click',()=>aiLine.run(false));
