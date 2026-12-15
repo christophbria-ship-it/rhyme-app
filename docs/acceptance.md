@@ -69,3 +69,11 @@ In separate local Chromium runs on the same sample, warm search time excluding r
 Within the current page, each submitted search has its own filter, pronunciation, view, drawer, expanded results and scroll snapshot. Clearing a submitted query leaves a Back entry. Browser history state contains just an identifier, while the URL retains the submitted query as before. Search navigation leaves current lyrics, line helper drafts, text size and night mode alone.
 
 The prior implementation returned to “forget” with the “Phrases” filter from “night” and lost the expanded “regret” row. Tests cover mobile Back and Forward, clearing before a new search and restoring an expanded result beyond the first 32 rows while offline. Older visit snapshots are held in page memory. Reload or browser process eviction can discard them. The current session still uses device storage when available. Physical Android Back gestures and keyboard interactions require device checks.
+
+### Accent search performance
+
+The development engine uses the existing vowel index for default accent searches and filters impossible final sounds before applying pronunciation rules. Very loose searches, consonance and other broad modes can still scan the vocabulary. No extra dictionary download is required.
+
+Two local Chromium comparisons against 05fd805 each returned the same ordered words, rhyme strengths, types, scores and candidate pronunciations across 168 searches (40,745 rows per run). Timings cover the 119 default-range cases per run, after loading the dictionary and excluding rendering. Median engine times changed from 393.8 to 40.8 ms and from 348.3 to 42.1 ms. The 95th percentiles changed from 672.6 to 110.9 ms and from 682.3 to 132.7 ms. The 100 ms target remains open for slower searches and physical handsets.
+
+For each of Merged, Nonrhotic, Flap, North, PinPen, Cluster and Sung, the timed terms were night, caught, singing, forget, love, beautiful, better yet, world, month, orange, pin, letter, you, lost, water, internet and rhythm. The remaining comparisons per accent used her at range 0, below in Assonance, silver at 46, running in Phrases, shh at 24, yesterday at 26 and right with names included. The previous algorithm ran first for each pair. Agreement demonstrates consistency with that version, not the authenticity of a regional accent.

@@ -204,6 +204,54 @@ window.SoundSearch = (() => {
         i === p.length - 1 && x === "NG" && p[i - 1] === "IH0" ? "N" : x,
       ),
   };
+  // Search existing vowel buckets before applying context-sensitive rules.
+  // Keep both possible source vowels. The scoring pass checks stress,
+  // neighbouring consonants and the actual adjusted pronunciation.
+  const vowelSources = {
+    Nonrhotic: ["AH", "ER"],
+    North: ["UH", "AH"],
+    PinPen: ["IH", "EH"],
+    Merged: ["AA", "AO"],
+  };
+  function vowelCandidates(accent, first, secondary, final, size) {
+    const source = vowelSources[accent];
+    const possible = (raw, adjusted) =>
+      raw === adjusted || (source && adjusted === source[0] && raw === source[1]);
+    return (key) => {
+      const vowels = key.startsWith("u:") ? key.slice(2) : key;
+      // Weak-vowel shifts may change the final vowel but keep the first
+      // stressed sound and syllable count. Other matches agree at the end.
+      if (size > 1 && vowels.length === size * 3 - 1 &&
+          possible(vowels.slice(0, 2), first)) return true;
+      if (!possible(vowels.slice(-2), final)) return false;
+      // A stress shift can move the candidate's primary stress later,
+      // leaving only part of the matching ending in its index key.
+      if (vowels.length < size * 3 - 1) return true;
+      const extra = source && (source[0] === first || source[0] === secondary)
+        ? source[1] : null;
+      return vowels.includes(first) || (secondary && vowels.includes(secondary)) ||
+        (extra && vowels.includes(extra));
+    };
+  }
+  // Strict and close rhymes finish on a vowel, the same consonant, or
+  // a permitted coda change. Keep possible reductions for full scoring.
+  function finalCandidates(accent, sig, closeCodaScore) {
+    const last = sig.at(-1).at(-1);
+    const allowed = new Set([last]);
+    if (last) {
+      for (const c of "B P D T G K V F DH TH Z S ZH SH JH CH M N NG".split(" "))
+        if (closeCodaScore([[last]], [[c]])) allowed.add(c);
+      if (last === "S") allowed.add("TH");
+      if (last === "TH") allowed.add("S");
+    }
+    if (accent === "Nonrhotic") allowed.add("R");
+    if (accent === "Cluster") { allowed.add("D"); allowed.add("T"); }
+    if (accent === "Sung") allowed.add("NG");
+    return (raw) => {
+      const phone = raw.at(-1);
+      return /[012]$/.test(phone) ? !last : allowed.has(phone);
+    };
+  }
   // Diversify nearby results without burying a good phrase behind a long
   // list of weaker suggestions. Each rank keeps its original rhyme strength.
   function spreadEndings(rows) {
@@ -349,12 +397,25 @@ window.SoundSearch = (() => {
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
         secondary > 0 ? end.slice(secondary).map(strip).join(" ") : "";
+      // Half rhymes and consonance can have unrelated vowels. A vowel
+      // prefilter is safe only when neither can pass the strength cutoff.
+      const eligibleVowels = o.accent && beat &&
+        (focus === "Assonance" || (focus === "End rhyme" && wide < 52))
+        ? vowelCandidates(o.accent, strip(end[0]), landing && strip(end[secondary]),
+            k.asson.slice(-2), sig.length)
+        : null;
+      const eligibleFinal = eligibleVowels && focus === "End rhyme" && wide < 27
+        ? finalCandidates(o.accent, sig, closeCodaScore) : null;
       const pool = new Map();
       function collect(ids) {
         if (ids)
           for (const id of ids) {
             const w = W.words[id];
-            if (!pool.has(w)) pool.set(w, W.info.get(w));
+            if (pool.has(w)) continue;
+            const record = W.info.get(w);
+            if (eligibleVowels && record.conf === "g2p") continue;
+            if (eligibleFinal && !record.prons.some(eligibleFinal)) continue;
+            pool.set(w, record);
           }
       }
       if (mode !== "Related words only") {
@@ -383,6 +444,11 @@ window.SoundSearch = (() => {
               tokens: chunk.tokens,
             });
           }
+        } else if (o.kind === "Phrases") {
+          // Only the expression index can supply these results.
+        } else if (eligibleVowels) {
+          for (const [vowels, ids] of W.idx.asson)
+            if (eligibleVowels(vowels)) collect(ids);
         } else if (
           focus === "Beginning" ||
           focus === "Alliteration" ||
@@ -437,6 +503,7 @@ window.SoundSearch = (() => {
         if (phrases)
           for (const [v, items] of phrases)
             if (
+              eligibleVowels ? eligibleVowels(v) :
               v === k.asson ||
               (wide >= 18 && v === strip(end[secondary] || "")) ||
               o.accent ||

@@ -706,3 +706,41 @@ def test_back_recovers_deep_result_offline(browser, site_url):
     expect(result).to_have_attribute("aria-expanded", "true")
     page.wait_for_function("Math.abs(scrollY - 2200) < 4", timeout=5000)
     page.close()
+
+
+def test_accent_search_uses_index_and_keeps_variants(browser, site_url):
+    page = browser.new_page()
+    page.goto(site_url)
+    page.evaluate("""async () => {
+      await RHYME_READY;
+      const { W } = soundData();
+      const cases = [
+        ["Merged", "thought", "cot"],
+        ["North", "luck", "book"],
+        ["Flap", "writer", "rider"],
+        ["PinPen", "pen", "pin"],
+        ["Nonrhotic", "car", "la"],
+        ["Cluster", "cold", "goal"],
+        ["Sung", "singing", "bring in"],
+      ];
+      // Count dictionary lookups instead of enforcing a machine-specific timer.
+      await SoundSearch.run("love");
+      const get = W.info.get;
+      let reads = 0;
+      W.info.get = function(key) { reads++; return get.call(this, key); };
+      try {
+        for (const [accent, query, word] of cases) {
+          reads = 0;
+          const {rows} = await SoundSearch.run(query, {accent});
+          if (!rows.some(r => r.word === word && r.regional))
+            throw Error(accent + " lost " + word);
+          if (reads >= W.words.length) throw Error(accent + " scanned entire dictionary");
+        }
+        const {rows} = await SoundSearch.run("singing", {accent:"Sung",kind:"Phrases"});
+        if (!rows.some(r => r.word==="bring in") || rows.some(r=>r.record.conf!=="phrase"))
+          throw Error("Phrase-only accent search");
+      } finally {
+        W.info.get = get;
+      }
+    }""")
+    page.close()
