@@ -556,3 +556,41 @@ def test_storage_failure_preserves_editor(browser, site_url, fault):
     expect(page.locator("#padSaved")).to_contain_text("Not saved" if fault == "blocked" else "Saved")
     assert not errors
     page.close()
+
+
+@pytest.mark.parametrize("fault", ["timeout", "http", "malformed"])
+def test_phrase_recovery_without_reload(browser, site_url, fault):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, service_workers="block")
+    page.add_init_script("""
+        const originalFetch = window.fetch.bind(window);
+        window.attempts = 0;
+        window.fetch = (url, options) => {
+          if (String(url).endsWith("data/expressions.json")) {
+            if (++window.attempts === 1) {
+              if (FAULT === 'timeout') return new Promise((resolve, reject) => {
+                options.signal.addEventListener('abort', () => reject(options.signal.reason));
+              });
+              if (FAULT === 'http') return Promise.resolve(new Response('{}', {status:503}));
+              return Promise.resolve(new Response('{"bad":false}'));
+            }
+            window.retryCache = options.cache;
+          }
+          return originalFetch(url, options);
+        };
+    """.replace("FAULT", json.dumps(fault)))
+    page.goto(site_url, wait_until="domcontentloaded")
+    page.evaluate("""async () => {
+      await RHYME_READY;
+      const words = await SoundSearch.run('forget', {kind:'Words'});
+      if (words.phraseError || !words.rows.some(r=>r.word==='regret'))
+        throw Error('Word-only results depend on phrases');
+      const initial = await Promise.all([SoundSearch.run('forget'), SoundSearch.run('night')]);
+      if (!initial.every(r=>r.phraseError) || attempts!==1 ||
+          !initial[0].rows.some(r=>r.word==='regret')) throw Error('No fallback');
+      const retry = await Promise.all([SoundSearch.run('forget'), SoundSearch.run('forget',{kind:'Phrases'})]);
+      if (!retry.every(r=>!r.phraseError && r.rows.some(x=>x.word==='never met')))
+        throw Error('Missing phrases after recovery');
+      await SoundSearch.run('forget');
+      if (attempts!==2 || retryCache!=='reload') throw Error('Unexpected download behavior');
+    }""")
+    page.close()

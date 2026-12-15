@@ -360,6 +360,7 @@ window.songSheet = (() => {
     try {
       const data = await SoundSearch.run(word, {
         ...filter,
+        kind: rhymeView === "common" ? "Words" : filter.kind,
         lyrics: pad.value,
         focus: filter.focusSound,
         theme: tToggle.checked ? tSel.value : "",
@@ -425,7 +426,7 @@ window.songSheet = (() => {
         missing.length ? "Unknown words: " + missing.join(", ") : "",
         filter.accent ? "Adjusted sounds" : "",
         offline ? "Related data unavailable. Reconnect to retry." : "",
-        phraseError ? "Phrases unavailable. Reload to retry." : "",
+        phraseError ? "Phrases unavailable. Search again to retry." : "",
       ].filter(Boolean);
       status.dataset.state = rows.length ? "done" : "empty";
       status.innerHTML =
@@ -444,7 +445,9 @@ window.songSheet = (() => {
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
-          (!variants.length
+          (phraseError && filter.kind === "Phrases"
+            ? "Phrase download failed. Check your connection and search again."
+            : !variants.length
             ? "No pronunciation found. Check spelling."
             : filter.mode === "Related words only"
               ? "No associations available for this word."
@@ -462,6 +465,7 @@ window.songSheet = (() => {
             .join("");
       let explore;
       if (
+        !(phraseError && filter.kind === "Phrases") &&
         rows.length < 5 &&
         variants.length &&
         filter.mode !== "Related words only" &&

@@ -1,11 +1,66 @@
 // Search the static dictionary by sound. Keep the original API for line and pad tools.
 window.SoundSearch = (() => {
-  const expressions = fetch("data/expressions.json")
-    .then((r) => r.json())
-    .catch((e) => {
-      console.error("Phrase index", e);
+  // Share a download across overlapping searches. Only publish a complete index.
+  let phraseRequest;
+  function requestPhrases(cache = "default") {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    const data = fetch("data/expressions.json", { signal: controller.signal, cache })
+      .then(async (response) => {
+        if (!response.ok) throw Error("Phrase index HTTP " + response.status);
+        const entries = await response.json();
+        if (!entries || typeof entries !== "object" || Array.isArray(entries))
+          throw Error("Invalid phrase index");
+        return entries;
+      })
+      .catch((error) => {
+        window.deviceHealth?.log("Phrase download", error);
+        console.warn("Phrase download failed", error.name);
+        return null;
+      })
+      .finally(() => clearTimeout(timeout));
+    return { data, controller };
+  }
+  // Overlap the small phrase download with dictionary startup.
+  phraseRequest = requestPhrases();
+  async function phraseIndex(W, keys) {
+    if (extras) return extras;
+    const request = (phraseRequest ??= requestPhrases("reload"));
+    const timer = setTimeout(() => request.controller.abort(), 4000);
+    try {
+      const data = await request.data;
+      if (extras) return extras;
+      if (!data) return null;
+      const index = new Map();
+      for (const [word, raw] of Object.entries(data)) {
+        if (typeof raw !== "string" || !raw.trim())
+          throw Error("Invalid phrase pronunciation");
+        const ph = raw.split(" "),
+          tokens = word.split(" ");
+        if (tokens.some((t) => !W.info.has(t) || W.info.get(t).conf === "g2p"))
+          continue;
+        add(index, keys(ph).asson, [
+          word,
+          {
+            prons: [ph],
+            freq: Math.min(...tokens.map((t) => W.info.get(t).freq)),
+            pos: [],
+            conf: "phrase",
+          },
+        ]);
+      }
+      if (!index.size) throw Error("Empty phrase index");
+      extras = index;
+      return extras;
+    } catch (error) {
+      window.deviceHealth?.log("Phrase index", error);
+      console.warn("Phrase index unavailable", error.name);
       return null;
-    });
+    } finally {
+      clearTimeout(timer);
+      if (phraseRequest === request) phraseRequest = null;
+    }
+  }
   let moodData;
   async function emotionalWords(name) {
     if (!name) return null;
@@ -19,9 +74,7 @@ window.SoundSearch = (() => {
     }
     return moodData.get(name);
   }
-  let extras,
-    alternate,
-    phraseError = false;
+  let extras;
   const add = (map, k, v) => {
     if (!map.has(k)) map.set(k, []);
     map.get(k).push(v);
@@ -168,27 +221,7 @@ window.SoundSearch = (() => {
       relatedCore,
       tail,
     } = window.soundData();
-    if (!extras) {
-      const data = await expressions;
-      phraseError = !data;
-      extras = new Map();
-      alternate = W.alternate;
-      for (const [word, raw] of Object.entries(data || {})) {
-        const ph = raw.split(" "),
-          tokens = word.split(" ");
-        if (tokens.some((t) => !W.info.has(t) || W.info.get(t).conf === "g2p"))
-          continue;
-        add(extras, keys(ph).asson, [
-          word,
-          {
-            prons: [ph],
-            freq: Math.min(...tokens.map((t) => W.info.get(t).freq)),
-            pos: [],
-            conf: "phrase",
-          },
-        ]);
-      }
-    }
+    const alternate = W.alternate;
     const connected = (input) =>
       input
         .replace(/\bgoing to\b/gi, "gonna")
@@ -222,7 +255,7 @@ window.SoundSearch = (() => {
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
-    const result = { ...query, rows: [], phraseError };
+    const result = { ...query, rows: [], phraseError: false };
     if (!last || !variants.length) {
       if (last.length > 2)
         result.spelling = W.words
@@ -236,6 +269,12 @@ window.SoundSearch = (() => {
           .slice(0, 5);
       return result;
     }
+    const wantsPhrases =
+      mode !== "Related words only" &&
+      o.kind !== "Words" &&
+      o.kind !== "My lyric lines";
+    const phrases = wantsPhrases ? await phraseIndex(W, keys) : null;
+    result.phraseError = wantsPhrases && !phrases;
     let themed = W.tsets[o.theme],
       related = new Set();
     if (mode !== "Rhymes only" || o.theme === "related") {
@@ -349,8 +388,8 @@ window.SoundSearch = (() => {
               pool.set(w, W.info.get(w));
           }
         }
-        if (o.kind !== "Words" && o.kind !== "My lyric lines")
-          for (const [v, items] of extras)
+        if (phrases)
+          for (const [v, items] of phrases)
             if (
               v === k.asson ||
               (wide >= 18 && v === strip(end[secondary] || "")) ||

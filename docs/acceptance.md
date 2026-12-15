@@ -49,3 +49,9 @@ The next development changes group repeated multisyllabic endings by sound withi
 Development handles denied reads and quota failures in the editor, history, preferences, collections and word bank. A warning explains when changes exist only in the active tab. Download lyrics before leaving that tab. If a key was unreadable when opened, writes to that key stay in memory for the rest of the session to avoid replacing an unseen saved draft. A quota failure can recover on the next successful edit.
 
 The two storage tests simulate browser exceptions, confirm that search and scheme analysis still run, check the exact downloaded text and force both clipboard methods to fail. They also verify that a restored storage permission cannot overwrite an unseen draft, while a subsequent edit after a quota failure persists. Actual Android storage eviction and process termination still require device testing.
+
+### Interrupted phrase downloads
+
+The static development app starts the phrase download alongside dictionary loading. Words, 30 common rhymes, personal lyric lines and related-only searches can proceed independently. A search that needs phrases waits up to four seconds for the pending fetch before falling back to available words. The background request also has a 30-second timeout. These limits apply to the download, not total startup time. Slow networks can still require a retry.
+
+Search again after an error to fetch a fresh copy. Simulated timeouts, HTTP 503 responses and malformed data exercise the retry path in tests/test_static.py. Two concurrent searches should share a single download. The tests require “regret” to remain available and “never met” to reappear after recovery without reloading the page.
