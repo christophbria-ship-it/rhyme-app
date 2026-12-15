@@ -1001,3 +1001,42 @@ def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine):
         assert line["text"] == digits
         assert dict(line, text=spoken) == engine.analyze(spoken)["lines"][0]
     page.close()
+
+
+def test_held_notes_and_alternate_words_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.fill("#q", "goooo")
+    page.press("#q", "Enter")
+    expect(page.locator("#status")).to_contain_text("Read as go")
+    page.get_by_role("button", name="Read as goo", exact=True).tap(timeout=5000)
+    expect(page.locator("#readAs")).to_have_value("goo")
+    expect(page.locator("#q")).to_have_value("goooo")
+    page.get_by_role("button", name="Read as go", exact=True).tap(timeout=5000)
+    expect(page.locator("#readAs")).to_have_value("go")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const read = s => SoundSearch.resolve(s, soundData().W)
+      const rows = async (s,o) => JSON.stringify((await SoundSearch.run(s,o)).rows.map(
+        x => [x.word, x.type, x.strength, x.score]))
+      for (const [held, plain] of Object.entries({
+        goooo:"go", soooo:"so", kiiiiss:"kiss", stiiiill:"still", baaaack:"back",
+        faaaall:"fall", freedoooom:"freedom", goooodbyeee:"goodbye", feeeel:"feel",
+        "I will faaaall":"I will fall", "kiiiiss meeee":"kiss me"
+      })) {
+        const r = read(held)
+        if (!r.informal || r.reading !== plain || !r.variants.length ||
+            JSON.stringify(r.variants) !== JSON.stringify(read(plain).variants) ||
+            await rows(held) !== await rows(plain)) throw Error("Held note: "+held)
+      }
+      for (const [held, choice] of [["goooo","goo"], ["meeeet","met"], ["looose","loose"]]) {
+        if (!read(held).heldChoices?.includes(choice) ||
+            await rows(held,{readAs:choice}) !== await rows(choice)) throw Error("Choice: "+held)
+      }
+      if (read("aaa").last !== "aaa" || read("loooove zzzxxzz").variants.length)
+        throw Error("Changed dictionary spelling or invented a reading")
+      if (read("aaabbb".repeat(5000)).variants.length) throw Error("Unknown long word")
+    }""")
+    page.close()

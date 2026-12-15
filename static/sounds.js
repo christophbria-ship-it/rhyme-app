@@ -109,21 +109,58 @@ window.SoundSearch = (() => {
   }
   const coarse =
     /\b(?:fuck\w*|motherfuck\w*|shit\w*|cunts?|assholes?|bitch\w*|dicks?|piss\w*|bullshit|cock|pussy|bastard\w*)\b/;
-  function resolve(text, W) {
-    const stretched = /([a-z])\1{2,}/i.test(text);
-    const tokens = lyricTokens(
-      text.replace(/([a-z])\1{2,}/gi, (seq, c) => c + c), W,
-    );
-    for (let i = 0; i < tokens.length; i++) {
-      const t = tokens[i];
-      if (
-        stretched &&
-        (!W.info.has(t) || W.info.get(t).conf === "g2p") &&
-        /(.)\1/.test(t) &&
-        W.info.has(t.replace(/(.)\1/g, "$1"))
-      )
-        tokens[i] = t.replace(/(.)\1/g, "$1");
+  // Only runs of three or more letters signal a held sound. Keep ordinary
+  // doubles intact and prune impossible spellings before extending a prefix.
+  function hasPrefix(sorted, prefix) {
+    let lo = 0, hi = sorted.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (sorted[mid] < prefix) lo = mid + 1;
+      else hi = mid;
     }
+    return sorted[lo]?.startsWith(prefix);
+  }
+
+  function heldWord(raw, W, choices) {
+    const word = raw.toLowerCase();
+    if (W.info.get(word)?.conf === "dict") return raw;
+    let prefixes = [""], start = 0;
+    for (const run of word.matchAll(/([a-z])\1{2,}/g)) {
+      const fixed = word.slice(start, run.index);
+      start = run.index + run[0].length;
+      const next = [];
+      for (const prefix of prefixes) {
+        const single = prefix + fixed + run[1];
+        if (!hasPrefix(W.sorted, single)) continue;
+        next.push(single);
+        if (hasPrefix(W.sorted, single + run[1])) next.push(single + run[1]);
+      }
+      if (!next.length) return raw;
+      prefixes = next;
+    }
+    let best = raw, frequency = -1;
+    for (const prefix of prefixes) {
+      const candidate = prefix + word.slice(start);
+      const info = W.info.get(candidate);
+      if (!info || info.conf === "g2p") continue;
+      if (choices && !W.lex.caseOnly.has(candidate) && (info.pos.length || info.freq >= 4.5))
+        choices.push(candidate);
+      if (info.freq > frequency) {
+        best = candidate;
+        frequency = info.freq;
+      }
+    }
+    return best;
+  }
+
+  function resolve(text, W) {
+    const held = /([a-z])\1{2,}/i;
+    const choices = [];
+    const readingText = !held.test(text) ? text
+      : /^[a-z]+$/i.test(text) ? heldWord(text, W, choices)
+      : text.replace(/[a-z]+/gi, word => held.test(word) ? heldWord(word, W) : word);
+    const stretched = readingText !== text;
+    const tokens = lyricTokens(readingText, W);
     const last = tokens.at(-1) || "";
     if (!last) return { tokens, last, variants: [], missing: [text] };
     const prefix = [];
@@ -151,7 +188,10 @@ window.SoundSearch = (() => {
         variants = record.prons.map((raw) => prefix.concat(reading(raw)));
       else prefix.push(...reading(record.prons[0]));
     }
-    return { tokens, last, variants, missing, informal, estimated };
+    const result = { tokens, last, variants, missing, informal, estimated };
+    if (stretched) result.reading = readingText;
+    if (choices.length > 1) result.heldChoices = choices;
+    return result;
   }
   const stress = (p) =>
     p
@@ -325,12 +365,17 @@ window.SoundSearch = (() => {
     const query = resolve(reading, W);
     if (reading !== text) {
       query.informal = true;
-      query.reading = reading;
+      query.reading ??= reading;
     }
     if (o.readAs?.trim()) {
       const alt = resolve(o.readAs, W);
       if (alt.missing.length || alt.estimated || !alt.variants.length)
         throw Error("Use known words in the Read as field or clear it.");
+      if (alt.tokens.length === 1 && query.heldChoices?.includes(alt.last)) {
+        query.last = alt.last;
+        query.tokens = alt.tokens;
+        query.reading = alt.last;
+      }
       query.variants = alt.variants;
       query.estimated = false;
       query.informal = true;

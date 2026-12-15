@@ -508,6 +508,18 @@ window.songSheet = (() => {
             " syll."
           : "") +
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
+      for (const choice of data.heldChoices || []) {
+        if (choice === (filter.readAs || data.reading)) continue;
+        const button = document.createElement("button");
+        button.className = "ghost";
+        button.textContent = "Read as " + choice;
+        button.onclick = () => {
+          $("#readAs").value = choice;
+          $("#readAs").dispatchEvent(new Event("input"));
+          search({ lookupMeaning: false });
+        };
+        status.append(" ", button);
+      }
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
