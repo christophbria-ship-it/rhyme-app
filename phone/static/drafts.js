@@ -12,14 +12,17 @@
   let versions = [],
     timer,
     available = true;
-  try {
+  function readHistory() {
     const stored = JSON.parse(localStorage.getItem(key) || "[]");
     if (
       !Array.isArray(stored) ||
       stored.some((v) => typeof v?.text !== "string" || !Number.isFinite(v.at))
     )
       throw Error("Invalid saved versions");
-    versions = stored;
+    return stored;
+  }
+  try {
+    versions = readHistory();
   } catch (e) {
     available = false;
     status.textContent =
@@ -28,14 +31,23 @@
   }
   function save(text, manual = false) {
     if (!available) return false;
-    if (!text.trim() || versions[0]?.text === text) {
+    // Other tabs may have saved versions since the pad opened.
+    try {
+      versions = readHistory();
+    } catch (e) {
+      status.textContent = "Cannot read history. Download your lyrics.";
+      window.deviceHealth.log("Refresh history", e);
+      return false;
+    }
+    const same = versions[0]?.text === text;
+    if (!text.trim() || (same && (!manual || versions[0].manual))) {
       if (manual)
         status.textContent = text.trim()
           ? "Already saved."
           : "Write some lyrics first.";
       return true;
     }
-    const next = [{ at: Date.now(), text, manual }, ...versions];
+    const next = [{ at: Date.now(), text, manual }, ...versions.slice(same ? 1 : 0)];
     let automatic = 0;
     const kept = next.filter((v) => v.manual || ++automatic <= 20);
     try {

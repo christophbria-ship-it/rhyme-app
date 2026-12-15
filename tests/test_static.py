@@ -411,7 +411,10 @@ def test_isolated_phone_preview(browser, site_url):
     expect(pg.locator("#pad")).to_have_value("")
     pg.fill("#pad","A song of my own\nI walked home alone")
     pg.tap("#versions summary")
+    pg.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    expect(pg.locator("#versions details summary")).to_contain_text("Auto")
     pg.tap("#snapshot")
+    expect(pg.locator("#versions details summary")).to_contain_text("Saved")
     pg.on("dialog",lambda dialog:dialog.accept())
     pg.set_input_files("#importLyrics",{"name":"test.txt","mimeType":"text/plain","buffer":b"Another song"})
     expect(pg.locator("#pad")).to_have_value("Another song")
@@ -423,5 +426,15 @@ def test_isolated_phone_preview(browser, site_url):
     expect(pg.locator("#pad")).to_have_value("A song of my own\nI walked home alone",timeout=30000)
     pg.goto(site_url+"#pad")
     expect(pg.locator("#pad")).to_have_value("Original song",timeout=30000)
+    pg.goto(site_url+"phone/#pad")
+    pg.evaluate("""() => {
+      for(let i=0;i<22;i++) {
+        document.querySelector('#pad').value='Song '+i;
+        window.dispatchEvent(new Event('pagehide'));
+      }
+    }""")
+    pg.tap("#versions summary")
+    expect(pg.locator("#versions")).to_contain_text("A song of my own")
+    expect(pg.locator("#versions details summary").filter(has_text="Auto ·")).to_have_count(20)
     assert not errors,errors
     ctx.close()
