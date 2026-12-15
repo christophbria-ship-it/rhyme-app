@@ -235,7 +235,7 @@ function planMarks(lines,plan){const notes=[],marks=new Map(),stanzas=[];let cur
       marks.set(idxs[0],"need");notes.push('"'+lines[idxs[0]].end+'" still needs a rhyme.')}}
   return[notes,marks]}
 function internalPairs(words){
-  const picks=words.slice(0,40).map((w,i)=>({w,i})).filter(({w})=>w.known&&w.stress.includes("/")&&w.norm.length>1&&!LX().stop.has(w.norm)&&W.info.get(w.norm).conf!=="g2p");
+  const picks=words.map((w,i)=>({w,i})).filter(({w})=>w.known&&w.stress.includes("/")&&w.norm.length>1&&!LX().stop.has(w.norm)&&W.info.get(w.norm).conf!=="g2p");
   const pairs=[],seen=new Set(),out=[];
   for(let a=0;a<picks.length;a++) for(let b=a+1;b<picks.length;b++){
     const {w:l,i}=picks[a],{w:r,i:j}=picks[b];if(j-i>14)break;if(l.norm===r.norm)continue;
@@ -243,13 +243,13 @@ function internalPairs(words){
     if(tier)pairs.push({left:l.norm,right:r.norm,tier,start:i,end:j});
   }
   pairs.sort((a,b)=>(a.tier!=="perfect")-(b.tier!=="perfect")||(a.end-a.start)-(b.end-b.start)||a.start-b.start||a.end-b.end);
-  for(const p of pairs){const key=[p.left,p.right].sort().join(":");if(seen.has(key))continue;seen.add(key);out.push(p);if(out.length===8)break}
+  for(const p of pairs){const key=[p.left,p.right].sort().join(":");if(seen.has(key))continue;seen.add(key);out.push(p)}
   return out;
 }
 function analyzeText(text,plan){if(text==null)throw new RangeError("missing text");if(text.length>10000)throw new RangeError("text too long");
   if(plan===""||plan==="free"||plan==null)plan=null;if(plan!=null){plan=String(plan).toUpperCase();if(!PLAN.test(plan))throw new RangeError("invalid plan")}
   const lines=[],parts=[];let stanza=[],groups=[];const letter=i=>i<26?String.fromCharCode(65+i):"Z";
-  for(const raw of text.split("\n").slice(0,400)){const sec=SECTION.exec(raw);
+  for(const raw of text.split("\n")){const sec=SECTION.exec(raw);
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
     const toks=raw.match(TOKEN)||[];
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(stanza.join(""));stanza=[];groups=[]}continue}

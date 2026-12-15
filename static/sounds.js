@@ -6,6 +6,19 @@ window.SoundSearch = (() => {
       console.error("Phrase index", e);
       return null;
     });
+  let moodData;
+  async function emotionalWords(name) {
+    if (!name) return null;
+    if (!moodData) {
+      const response = await fetch("data/feelings.json");
+      if (!response.ok) throw Error("Emotion vocabulary unavailable");
+      const data = await response.json();
+      moodData = new Map(
+        Object.entries(data).map(([name, words]) => [name, new Set(words)]),
+      );
+    }
+    return moodData.get(name);
+  }
   let extras,
     alternate,
     phraseError = false;
@@ -115,6 +128,23 @@ window.SoundSearch = (() => {
         )
         .map((x) => x.replace(/^ER0/, "AH0")),
     North: (p) => p.map((x) => x.replace(/^AH1/, "UH1")),
+    Flap: (p) =>
+      p.map((x, i) =>
+        x === "T" && /[12]$/.test(p[i - 1]) && /0$/.test(p[i + 1]) ? "D" : x,
+      ),
+    PinPen: (p) =>
+      p.map((x, i) =>
+        /^(M|N|NG)$/.test(p[i + 1]) ? x.replace(/^EH/, "IH") : x,
+      ),
+    Cluster: (p) =>
+      p.filter(
+        (x, i) =>
+          !(
+            i === p.length - 1 &&
+            /^(T|D)$/.test(x) &&
+            /^(S|Z|N|F|K|L)$/.test(p[i - 1])
+          ),
+      ),
     Merged: (p) => p.map((x) => x.replace(/^AO/, "AA")),
     Sung: (p) =>
       p.map((x, i) =>
@@ -158,13 +188,39 @@ window.SoundSearch = (() => {
         ]);
       }
     }
-    const query = resolve(text, W),
-      { variants, last } = query,
+    const connected = (input) =>
+      input
+        .replace(/\bgoing to\b/gi, "gonna")
+        .replace(/\bwant to\b/gi, "wanna")
+        .replace(/\bgot to\b/gi, "gotta")
+        .replace(/\bdo not\b/gi, "don't")
+        .replace(/\bi am\b/gi, "I'm")
+        .replace(/\bi will\b/gi, "I'll")
+        .replace(/\bwe are\b/gi, "we're")
+        .replace(/\bit is\b/gi, "it's");
+    const reading = o.connected ? connected(text) : text;
+    const query = resolve(reading, W);
+    if (reading !== text) {
+      query.informal = true;
+      query.reading = reading;
+    }
+    if (o.readAs?.trim()) {
+      const alt = resolve(o.readAs, W);
+      if (alt.missing.length || alt.estimated || !alt.variants.length)
+        throw Error("Use known words in the Read as field or clear it.");
+      query.variants = alt.variants;
+      query.estimated = false;
+      query.informal = true;
+      query.missing = [];
+    }
+    const { variants, last } = query,
       rows = new Map(),
       mode = o.mode || "Rhymes only",
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
-    const adapt = accents[o.accent] || ((p) => p);
+    const adapt = Object.hasOwn(accents, o.accent)
+      ? accents[o.accent]
+      : (p) => p;
     const result = { ...query, rows: [], phraseError };
     if (!last || !variants.length) {
       if (last.length > 2)
@@ -194,6 +250,7 @@ window.SoundSearch = (() => {
         console.warn("Associations unavailable", e);
       }
     }
+    const mood = await emotionalWords(o.emotion);
     const genre = new Set((genres[o.genre] || "").split(" "));
     const active =
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
@@ -216,21 +273,52 @@ window.SoundSearch = (() => {
           }
       }
       if (mode !== "Related words only") {
-        if (focus === "Beginning" || focus === "Embedded" || o.accent) {
+        if (o.kind === "My lyric lines") {
+          for (const line of (o.lyrics || "").split(/\r?\n/)) {
+            const word = line.trim();
+            if (
+              !word ||
+              /^\[.*\]$/.test(word) ||
+              word.toLowerCase() === text.toLowerCase().trim()
+            )
+              continue;
+            const chunk = resolve(o.connected ? connected(word) : word, W);
+            if (
+              !chunk.variants.length ||
+              chunk.estimated ||
+              chunk.missing.length ||
+              chunk.last === last
+            )
+              continue;
+            pool.set(word, {
+              prons: chunk.variants,
+              pos: [],
+              freq: 0,
+              conf: "line",
+              tokens: chunk.tokens,
+            });
+          }
+        } else if (
+          focus === "Beginning" ||
+          focus === "Alliteration" ||
+          focus === "Embedded" ||
+          o.accent
+        ) {
           for (const w of W.words) {
             const record = W.info.get(w);
             if (
               record.conf !== "g2p" &&
               record.prons.some((p) =>
-                focus === "Beginning"
+                focus === "Beginning" || focus === "Alliteration"
                   ? strip(p[0]) === strip(target[0])
                   : focus === "Embedded"
-                    ? p.includes(end[0])
-                    : p.some(
+                    ? p.some((x) => strip(x) === strip(end[0]))
+                    : wide >= 60 ||
+                      focus === "Consonance" ||
+                      adapt(p).some(
                         (x) =>
-                          x === end[0] ||
                           strip(x) === strip(end[0]) ||
-                          /^(AA|AO|AH|ER)/.test(x),
+                          (landing && strip(x) === strip(end[secondary])),
                       ),
               )
             )
@@ -261,7 +349,7 @@ window.SoundSearch = (() => {
               pool.set(w, W.info.get(w));
           }
         }
-        if (o.kind !== "Words")
+        if (o.kind !== "Words" && o.kind !== "My lyric lines")
           for (const [v, items] of extras)
             if (
               v === k.asson ||
@@ -274,7 +362,9 @@ window.SoundSearch = (() => {
       }
       for (const w of related) pool.set(w, W.info.get(w));
       for (const [word, record] of pool) {
-        const phrase = record.conf === "phrase";
+        const phrase = record.conf === "phrase" || record.conf === "line";
+        if (o.kind === "My lyric lines" && record.conf !== "line") continue;
+        const parts = record.tokens || word.split(" ");
         if (
           !phrase &&
           !verifiedResultWord(word) &&
@@ -287,16 +377,20 @@ window.SoundSearch = (() => {
         )
           continue;
         if (
+          (!o.names &&
+            !phrase &&
+            word.length === 1 &&
+            !["a", "i"].includes(word)) ||
           (word.startsWith("'") && !o.names) ||
           word === query.tokens.join(" ") ||
-          word.split(" ").at(-1) === last ||
-          (o.clean && coarse.test(word))
+          parts.at(-1) === last ||
+          (o.clean && coarse.test(word.toLowerCase()))
         )
           continue;
         if (
           (o.kind === "Phrases" && !phrase) ||
           (o.kind === "Words" && phrase) ||
-          (o.count && word.split(" ").length !== +o.count)
+          (o.count && parts.length !== +o.count)
         )
           continue;
         if (
@@ -307,7 +401,8 @@ window.SoundSearch = (() => {
           (o.rare && record.freq >= 3)
         )
           continue;
-        const on = !!themed && word.split(" ").some((t) => themed.has(t));
+        if (mood && !parts.some((t) => mood.has(t))) continue;
+        const on = !!themed && parts.some((t) => themed.has(t));
         if (o.only && o.theme && !on) continue;
         for (const raw of record.prons) {
           const ph = adapt(raw),
@@ -332,10 +427,18 @@ window.SoundSearch = (() => {
             cons = k.conson === ck.conson && /[^* ]/.test(k.conson),
             exact = same && pattern(ct) === pattern(end);
           if (o.match && m < +o.match) continue;
+          if (o.endingSize && ct.filter(isV).length !== Number(o.endingSize))
+            continue;
           let type = "",
             strength = 0;
           if (mode !== "Related words only") {
-            if (focus === "Beginning") {
+            if (focus === "Alliteration") {
+              const onset = (p) => p.slice(0, p.findIndex(isV)).join(" ");
+              if (onset(target) && onset(ph) === onset(target)) {
+                strength = 86;
+                type = "Alliteration";
+              }
+            } else if (focus === "Beginning") {
               if (strip(target[0]) === strip(ph[0])) {
                 type = "Beginning";
                 strength =
@@ -360,6 +463,11 @@ window.SoundSearch = (() => {
               if (asson) {
                 type = "Assonance";
                 strength = same ? 100 : 70;
+              }
+            } else if (!meter || !beat) {
+              if (same) {
+                type = "Identical consonant sound";
+                strength = 86;
               }
             } else if (exact) {
               strength = 100;
@@ -435,12 +543,14 @@ window.SoundSearch = (() => {
           if (
             phrase &&
             m >= 2 &&
-            m > stress(W.info.get(word.split(" ").at(-1)).prons[0]).length &&
+            m > stress(W.info.get(parts.at(-1))?.prons[0] || raw).length &&
             type === "Perfect"
           )
             type = "Mosaic";
           if (xword(original, raw, query.tokens, W, m) && type === "Perfect")
             type = "Cross-word";
+          if (strength && o.classification && type !== o.classification)
+            continue;
           const backing = target.filter(isV).map(strip),
             other = ph.filter(isV).map(strip);
           let shared = 0;
@@ -458,9 +568,14 @@ window.SoundSearch = (() => {
             Math.min(5, record.freq) * 1.35 +
             (beat === meter ? 3 : 0) +
             (on ? 1.25 : 0) +
-            (word.split(" ").some((w) => genre.has(w)) ? 3 : 0) -
+            (parts.some((w) => genre.has(w)) ? 3 : 0) -
             (phrase ? 1 : 0);
-          if (!rows.has(word) || rows.get(word).score < score)
+          if (
+            !rows.has(word) ||
+            rows.get(word).strength < strength ||
+            (rows.get(word).strength === strength &&
+              rows.get(word).score < score)
+          )
             rows.set(word, {
               word,
               record,
@@ -472,9 +587,11 @@ window.SoundSearch = (() => {
               type,
               strength,
               score,
+              adjustedQuery: target,
+              adjustedWord: ph,
               regional:
-                ck.perfect !== keys(raw).perfect ||
-                k.perfect !== keys(original).perfect,
+                ph.join(" ") !== raw.join(" ") ||
+                target.join(" ") !== original.join(" "),
             });
         }
       }
@@ -490,7 +607,9 @@ window.SoundSearch = (() => {
       (a, b) =>
         Number(!a.strength) - Number(!b.strength) ||
         by[o.sort]?.(a, b) ||
-        0 ||
+        (o.sort === "score" || !o.sort
+          ? Number(b.strength === 100) - Number(a.strength === 100)
+          : 0) ||
         b.score - a.score ||
         a.word.localeCompare(b.word),
     );

@@ -43,17 +43,44 @@ window.songSheet = (() => {
     select("focusSound", "Match", [
       "End rhyme",
       "Beginning",
+      "Alliteration",
       "Assonance",
       "Consonance",
       "Embedded",
     ]) +
-      select("kind", "Results", ["All", "Words", "Phrases"]) +
+      select("kind", "Results", ["All", "Words", "Phrases", "My lyric lines"]) +
+      '<label>Read as<input id="readAs" placeholder="Words as performed" autocomplete="off"></label>' +
+      select("classification", "Match type", [
+        ["", "Any"],
+        "Perfect",
+        "Identical",
+        "Mosaic",
+        "Cross-word",
+        "Close",
+        "Secondary stress",
+        "Stress shift",
+        "Weak vowel shift",
+        "Family",
+        "Additive",
+        "Subtractive",
+        "Slant",
+        "Half rhyme",
+      ]) +
+      select("endingSize", "Ending length", [
+        ["", "Any"],
+        ["1", "Single"],
+        ["2", "Double"],
+        ["3", "Triple"],
+      ]) +
       select("pron", "Pronunciation", [["", "All readings"]]) +
       select("accent", "Sound adjustment", [
         ["", "US dictionary"],
         ["Nonrhotic", "Drop post-vowel R · London / Australia"],
         ["North", "STRUT → FOOT · Northern England"],
         ["Merged", "Cot = caught · Canada / US"],
+        ["PinPen", "Pin / pen merger · before nasals"],
+        ["Flap", "Intervocalic T ≈ D · North America"],
+        ["Cluster", "Drop final T or D after a consonant"],
         ["Sung", "Sing or rap · -ing → -in’"],
       ]) +
       select("stress", "Ending stress", [
@@ -63,6 +90,16 @@ window.songSheet = (() => {
         ["100", "Strong–weak–weak"],
         ["0", "Unstressed"],
       ]) +
+      select("emotion", "Emotion words", [
+        ["", "Any"],
+        "Joy",
+        "Grief",
+        "Anger",
+        "Fear",
+        "Love",
+        "Hope",
+        "Calm",
+      ]) +
       select("genre", "Favor vocabulary", [
         "Any",
         "Rap",
@@ -71,6 +108,7 @@ window.songSheet = (() => {
         "Folk",
       ]) +
       '<label>Word count<input id="count" type="number" min="1"></label><label>Starts with sound<input id="start" placeholder="SH" maxlength="2"></label><label>Ends with sound<input id="end" placeholder="T" maxlength="2"></label>' +
+      check("connected", "Compress common phrases in input and lyrics") +
       check("cadence", "Same stress pattern") +
       check("names", "Include names") +
       check("clean", "Hide common profanity") +
@@ -116,6 +154,11 @@ window.songSheet = (() => {
   $(".drawer").append($("#filters"), $("#bankBox"), $("#historyBox"));
   $("#historyBox summary").firstChild.textContent = "Recent ";
   $("#bankBox summary").firstChild.textContent = "Saved ";
+  const filtersGuide = document.createElement("p");
+  filtersGuide.className = "hint";
+  filtersGuide.textContent =
+    "Read as uses known words for a custom sound. My lyric lines compares endings in your Lyrics pad. Emotion filters use word associations. Move toward Creative to include looser types.";
+  fields.after(filtersGuide);
   const controls = [
     ...document.querySelectorAll(
       "#filters select,#filters input:not(#meaningMode),.modes select,.modes input,#themeOnly",
@@ -136,6 +179,7 @@ window.songSheet = (() => {
     document.documentElement.style.fontSize = $("#large").checked ? "118%" : "";
   }
   apply(saved.filters || {});
+  if (init && init !== saved.query) $("#readAs").value = "";
   let prior = init || saved.query || "",
     index = 0,
     expanded = new Set(),
@@ -214,6 +258,13 @@ window.songSheet = (() => {
   });
   for (const n of controls)
     n.addEventListener("change", () => {
+      if (n.id === "classification" && n.value) {
+        $("#focusSound").value = "End rhyme";
+        if (!["Perfect", "Mosaic", "Identical", "Cross-word"].includes(n.value))
+          $("#range").value = "100";
+      }
+      if (n.id === "focusSound" && n.value !== "End rhyme")
+        $("#classification").value = "";
       apply(prefs());
       persist();
       if (
@@ -233,6 +284,11 @@ window.songSheet = (() => {
       )
         search({ lookupMeaning: false });
     });
+  let readingEdited = false;
+  $("#readAs").addEventListener("input", () => {
+    readingEdited = true;
+    $("#pron").value = "";
+  });
   $("#resetSound").onclick = () => {
     apply({
       ...defaults,
@@ -263,21 +319,33 @@ window.songSheet = (() => {
     scrollTo(0, 0);
   }
   async function find(word, signal) {
+    const started = performance.now();
     const restoring = restoreFirst && saved.query === word;
     if (!restoring) draft = null;
     if (document.activeElement === q) q.blur();
     const changed = word !== prior;
-    if (changed) $("#pron").value = "";
+    if (changed) {
+      $("#pron").value = "";
+      if (!restoring && prior && !readingEdited) $("#readAs").value = "";
+    }
     if (
       rhymeView === "common" &&
       (value("mode") !== "Rhymes only" ||
-        value("kind") === "Phrases" ||
+        ["Phrases", "My lyric lines"].includes(value("kind")) ||
         value("focusSound") !== "End rhyme")
     ) {
       setRhymeView("all");
       saveView();
     }
+    readingEdited = false;
     const filter = prefs();
+    if (
+      filter.mode === "Related words only" &&
+      filter.kind === "My lyric lines"
+    ) {
+      showErr("Choose Rhymes only or change Results from My lyric lines.");
+      return;
+    }
     if (restoring) filter.pron = saved.filters?.pron || "";
     if (changed || (!init && restoreFirst)) {
       const url = "?" + new URLSearchParams({ w: word }) + location.hash;
@@ -292,6 +360,7 @@ window.songSheet = (() => {
     try {
       const data = await SoundSearch.run(word, {
         ...filter,
+        lyrics: pad.value,
         focus: filter.focusSound,
         theme: tToggle.checked ? tSel.value : "",
         only: tOnly.checked,
@@ -328,7 +397,7 @@ window.songSheet = (() => {
           .slice(0, 30);
       $(".result-views").hidden =
         filter.mode !== "Rhymes only" ||
-        filter.kind === "Phrases" ||
+        ["Phrases", "My lyric lines"].includes(filter.kind) ||
         filter.focusSound !== "End rhyme";
       if (filter.mode === "Related words only") rows = data.rows;
       if (variants.length) rememberSearch(word);
@@ -339,6 +408,17 @@ window.songSheet = (() => {
         rows.length < 4 &&
         filter.range < 50
           ? "Try moving toward Creative for more sounds."
+          : "",
+        filter.kind === "My lyric lines"
+          ? "From Lyrics pad · lines with dictionary readings only"
+          : "",
+        filter.readAs
+          ? "Read as " + filter.readAs
+          : data.reading
+            ? "Read as " + data.reading
+            : "",
+        variants.length && !SoundSearch.stress(variants[0])
+          ? "No vowel in this reading"
           : "",
         estimated ? "Estimated pronunciation" : "",
         informal ? "Informal reading" : "",
@@ -433,11 +513,11 @@ window.songSheet = (() => {
             w +
             (label ? "<small>" + label + "</small>" : "") +
             "</span><small>" +
-            x.syl +
-            ' syll.</small></button><button class="duplicate" aria-label="Copy ' +
+            (x.syl ? x.syl + " syll." : "No vowel") +
+            '</small></button><button class="duplicate" aria-label="Copy ' +
             w +
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
-            starBtn(x.word, "word");
+            starBtn(x.word, x.record.conf === "line" ? "line" : "word");
           list.append(li);
           if (expanded.has(x.word)) open(li, x);
         }
@@ -482,6 +562,7 @@ window.songSheet = (() => {
       more.onclick = () => append();
       append(restoring ? Math.max(32, saved.index || 0) : 32);
       if (more.isConnected) listener.observe(more);
+      window.deviceHealth?.measure(performance.now() - started);
       if (restoring) {
         if (draft !== null) {
           q.value = draft;
@@ -492,6 +573,7 @@ window.songSheet = (() => {
       if (!restoring) persist();
     } catch (e) {
       if (!signal.aborted) {
+        window.deviceHealth?.log("Search", e);
         console.error(new Date().toISOString(), e);
         showErr("Search unavailable. Reload to retry. " + e.message);
       }
@@ -555,9 +637,9 @@ window.songSheet = (() => {
         " · " +
         x.strength +
         "/100 · " +
-        (x.type === "Beginning"
+        (["Beginning", "Alliteration"].includes(x.type)
           ? x.original[0] + " → " + x.raw[0]
-          : ending(x.original) + " → " + ending(x.raw))
+          : ending(x.adjustedQuery) + " → " + ending(x.adjustedWord))
       : "Meaning association only";
     const meter = SoundSearch.stress(x.raw)
       .split("")
@@ -567,6 +649,9 @@ window.songSheet = (() => {
       "<strong>" +
       esc(why) +
       "</strong><br>" +
+      (x.regional
+        ? "Adjusted · " + phones(x.adjustedWord) + "<br>Dictionary · "
+        : "") +
       x.record.prons.map(phones).join("<br>") +
       "<br>" +
       meter +
@@ -576,11 +661,13 @@ window.songSheet = (() => {
       esc(x.record.pos.join(", ")) +
       " · " +
       esc(
-        x.record.conf === "phrase"
-          ? "Phrase · combined reading"
-          : x.record.conf === "dict"
-            ? "CMUdict"
-            : "Derived reading",
+        x.record.conf === "line"
+          ? "Lyric line · combined reading"
+          : x.record.conf === "phrase"
+            ? "Phrase · combined reading"
+            : x.record.conf === "dict"
+              ? "CMUdict"
+              : "Derived reading",
       ) +
       '<div class="actions"><button class="ghost" data-search="' +
       esc(x.word) +
@@ -601,6 +688,10 @@ window.songSheet = (() => {
       info.querySelector(".actions").append(audio);
     }
     const box = info.lastChild;
+    if (x.record.conf === "line") {
+      box.textContent = "From your lyrics";
+      return;
+    }
     try {
       const senses = await sensesFor(x.word);
       box.innerHTML = senses.length

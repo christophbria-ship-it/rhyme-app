@@ -392,3 +392,75 @@ def test_drafts_and_synonyms(browser, site_url):
     pg.reload()
     expect(pg.locator('#prevLine')).to_have_value('last line')
     pg.close()
+
+
+def test_offline_pack_and_diagnostics(browser, site_url):
+    ctx = browser.new_context(viewport={"width": 375, "height": 812})
+    pg = ctx.new_page()
+    pg.goto(site_url + "?w=forget")
+    pg.evaluate("navigator.serviceWorker.ready")
+    pg.wait_for_function("!!navigator.serviceWorker.controller")
+    pg.click('#devicePanel summary')
+    expect(pg.locator('#packState')).to_contain_text('files left')
+    pg.click('#pack')
+    expect(pg.locator('#packState')).to_contain_text('Saved for offline', timeout=60000)
+    ctx.set_offline(True)
+    pg.reload()
+    expect(pg.locator('#status')).to_have_attribute("data-state", "done", timeout=30000)
+    pg.click('[data-w=regret]')
+    expect(pg.locator('.senses')).to_contain_text('WordNet')
+    pg.select_option('#mode','Related words only')
+    expect(pg.locator('#results h2').first).to_have_text('Related words')
+    pg.click('#devicePanel summary')
+    pg.click('#diagnose')
+    report = pg.locator('#devicePanel pre').inner_text()
+    assert 'forget' not in report and not json.loads(report)['online']
+    ctx.close()
+
+
+def test_performance_readings_and_own_lines(browser, site_url):
+    pg = browser.new_page()
+    pg.goto(site_url)
+    pg.evaluate("""async()=>{
+      const run=SoundSearch.run
+      const cases=[
+        ['eye',{readAs:'night'},'light'],
+        ['school',{focus:'Alliteration'},'sky'],
+        ['pen',{accent:'PinPen'},'pin'],
+        ['cat',{range:100,classification:'Additive'},'cats'],
+        ['cats',{range:100,classification:'Subtractive'},'cat'],
+        ['night',{kind:'My lyric lines',lyrics:'I can see the light\\nThe sky looks bright\\nLove me now'},'I can see the light']
+      ]
+      for(const [query,options,target] of cases){
+        const {rows}=await run(query,options)
+        if(!rows.some(x=>x.word===target))throw Error(query+' missing '+target)
+        if(options.classification&&rows.some(x=>x.type!==options.classification))throw Error('classification')
+        if(options.kind&&rows.length!==2)throw Error('line leak')
+      }
+      const compressed=await run('I am going to sing',{connected:true})
+      if(compressed.reading!=="I'm gonna sing")throw Error("failed compression")
+      const longText=Array.from({length:405},()=> 'love').join('\\n')
+      const data=await (await fetch('api/analyze',{method:'POST',body:JSON.stringify({text:longText})})).json()
+      if(data.lines.length!==405)throw Error('truncated lyric')
+    }""")
+    pg.close()
+
+
+def test_mood_and_unusual_phones(browser, site_url):
+    pg=browser.new_page()
+    pg.goto(site_url)
+    pg.evaluate("""async()=>{
+      const grief=await SoundSearch.run("forget",{emotion:"Grief"})
+      if(!grief.rows.some(x=>x.word==="regret")||grief.rows.some(x=>x.word==="jet"))throw Error("emotion")
+      const data=soundData()
+      for(const w of ["hm","hmm","shh","ths"]){
+        const phones=data.W.info.get(w).prons[0]
+        if(!data.W.idx.perfect.get(phones.join(" ")).includes(data.W.words.indexOf(w)))throw Error("vowelless key")
+        const query=await SoundSearch.run(w)
+        if(query.rows.some(x=>x.strength===100))throw Error("claimed vowel rhyme without a vowel")
+      }
+      const input="the ".repeat(45)+"night light"
+      const result=await (await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:input})})).json()
+      if(!result.lines[0].internal.some(pair=>pair.left==="night"&&pair.right==="light"))throw Error("late internal rhyme")
+    }""")
+    pg.close()
