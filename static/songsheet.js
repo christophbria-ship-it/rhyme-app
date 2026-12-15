@@ -141,9 +141,19 @@ window.songSheet = (() => {
     expanded = new Set(),
     restoreFirst = true,
     listener;
+  // Keep drafts separate from submitted searches so reload never submits typed lyrics.
+  let draft = null;
+  const lineFields = ["prevLine", "curLine", "padPlan"];
+  for (const id of lineFields) {
+    const input = document.getElementById(id);
+    if (typeof saved.lines?.[id] === "string") input.value = saved.lines[id];
+    input.addEventListener("input", () => persist());
+  }
   function persist() {
     save(key, {
-      query: q.value,
+      query: prior,
+      draft: q.value !== prior ? q.value : null,
+      lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
       filters: prefs(),
       y: scrollY,
       expanded: [...expanded],
@@ -164,9 +174,19 @@ window.songSheet = (() => {
         const el = document.getElementById(id);
         if (el?.tagName === "DETAILS") el.open = true;
       }
+    if ((!init || saved.query === init) && saved.draft) {
+      draft = saved.draft;
+      if (!init && !saved.query) {
+        q.value = draft;
+        draft = null;
+        return "";
+      }
+    }
     return init ?? saved.query ?? recentSearches()[0];
   }
   q.addEventListener("input", () => {
+    draft = null;
+    if (!q.value) prior = "";
     persist();
     if (!q.value) {
       ctrl?.abort();
@@ -244,6 +264,8 @@ window.songSheet = (() => {
   }
   async function find(word, signal) {
     const restoring = restoreFirst && saved.query === word;
+    if (!restoring) draft = null;
+    if (document.activeElement === q) q.blur();
     const changed = word !== prior;
     if (changed) $("#pron").value = "";
     if (
@@ -460,7 +482,13 @@ window.songSheet = (() => {
       more.onclick = () => append();
       append(restoring ? Math.max(80, saved.index || 0) : 80);
       if (more.isConnected) listener.observe(more);
-      if (restoring) requestAnimationFrame(() => scrollTo(0, saved.y || 0));
+      if (restoring) {
+        if (draft !== null) {
+          q.value = draft;
+          draft = null;
+        }
+        requestAnimationFrame(() => scrollTo(0, saved.y || 0));
+      }
       if (!restoring) persist();
     } catch (e) {
       if (!signal.aborted) {
@@ -488,6 +516,28 @@ window.songSheet = (() => {
       .join(" · ");
   }
   const dict = new Map();
+  async function sensesFor(word) {
+    if (!/^[a-z]/.test(word)) return [];
+    try {
+      const letter = word[0];
+      if (!dict.has(letter)) {
+        if (dict.size >= 3) dict.delete(dict.keys().next().value);
+        dict.set(
+          letter,
+          fetch("data/definitions/" + letter + ".json").then((r) => {
+            if (!r.ok) throw Error(r.status);
+            return r.json();
+          }),
+        );
+      }
+      const entries = await dict.get(letter);
+      const senses = Object.hasOwn(entries, word) ? entries[word] : [];
+      return senses;
+    } catch (e) {
+      dict.delete(word[0]);
+      throw e;
+    }
+  }
   async function open(li, x) {
     expanded.add(x.word);
     li.querySelector(".w").setAttribute("aria-expanded", "true");
@@ -552,19 +602,7 @@ window.songSheet = (() => {
     }
     const box = info.lastChild;
     try {
-      const letter = x.word[0];
-      if (!dict.has(letter)) {
-        if (dict.size >= 3) dict.delete(dict.keys().next().value);
-        dict.set(
-          letter,
-          fetch("data/definitions/" + letter + ".json").then((r) => {
-            if (!r.ok) throw Error(r.status);
-            return r.json();
-          }),
-        );
-      }
-      const entries = await dict.get(letter);
-      const senses = Object.hasOwn(entries, x.word) ? entries[x.word] : [];
+      const senses = await sensesFor(x.word);
       box.innerHTML = senses.length
         ? senses
             .map(
@@ -641,6 +679,110 @@ window.songSheet = (() => {
     "afterend",
     '<details id="beats"><summary>Cadence & repeated words</summary><div></div></details>',
   );
+  // Suggest only documented synonyms. Keep the lyric untouched and let the
+  // writer choose a sense and save words to the bank.
+  const toolsBox = document.createElement("details");
+  toolsBox.id = "swapWords";
+  toolsBox.innerHTML =
+    '<summary>Alternatives for a lyric</summary><label>Word in your lyrics <select id="swapPick"></select></label><div aria-live="polite" id="swapResults"></div>';
+  $("#beats").after(toolsBox);
+  let pickRequest = 0;
+  async function showAlternatives() {
+    const id = ++pickRequest,
+      word = value("swapPick"),
+      box = $("#swapResults");
+    if (!word || !toolsBox.open) return;
+    box.textContent = "Looking up synonyms…";
+    try {
+      const senses = await sensesFor(word);
+      if (id !== pickRequest) return;
+      const { W, keys } = soundData(),
+        source = W.info.get(word)?.prons[0];
+      const blocks = senses
+        .map(([pos, gloss, syn]) => {
+          const options = syn
+            .map((text) => {
+              const ph = SoundSearch.resolve(text, W);
+              if (ph.missing.length || ph.estimated || !ph.variants.length)
+                return null;
+              const p = ph.variants[0];
+              const meter =
+                source && SoundSearch.stress(p) === SoundSearch.stress(source);
+              const rhymes = source && keys(p).perfect === keys(source).perfect;
+              return {
+                text,
+                score: 2 * Number(!!rhymes) + Number(!!meter),
+                label: [
+                  SoundSearch.stress(p).length + " syll.",
+                  meter ? "same stress" : "",
+                  rhymes ? "same ending" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · "),
+              };
+            })
+            .filter(Boolean)
+            .sort((a, b) => b.score - a.score);
+          return options.length
+            ? "<p><b>" +
+                esc(pos) +
+                "</b> · " +
+                esc(gloss) +
+                "</p>" +
+                options
+                  .map(
+                    (x) =>
+                      '<div class="bankitem"><span class="banktxt">' +
+                      esc(x.text) +
+                      " · " +
+                      x.label +
+                      "</span>" +
+                      starBtn(x.text, "word") +
+                      "</div>",
+                  )
+                  .join("")
+            : "";
+        })
+        .join("");
+      box.innerHTML = blocks
+        ? blocks +
+          '<p><a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a></p>'
+        : "No synonyms with known pronunciations for this form.";
+    } catch (err) {
+      if (id === pickRequest)
+        box.textContent = "Dictionary unavailable. Reconnect and retry.";
+      console.warn("Synonyms", err);
+    }
+  }
+  toolsBox.ontoggle = showAlternatives;
+  $("#swapPick").onchange = showAlternatives;
+  const undoPad = document.createElement("button");
+  undoPad.className = "ghost";
+  undoPad.textContent = "Undo edit";
+  undoPad.disabled = true;
+  $("#padClear").before(undoPad);
+  let lastPad = pad.value,
+    previous = null;
+  function rememberPad() {
+    if (lastPad !== pad.value) {
+      previous = lastPad;
+      lastPad = pad.value;
+      undoPad.disabled = false;
+    }
+  }
+  pad.addEventListener("input", rememberPad);
+  $("#padClear").addEventListener("click", rememberPad);
+  undoPad.onclick = () => {
+    if (previous === null) return;
+    pad.value = previous;
+    pad.dispatchEvent(new Event("input"));
+    undoPad.textContent =
+      undoPad.textContent === "Undo edit" ? "Redo edit" : "Undo edit";
+  };
+  pad.addEventListener(
+    "beforeinput",
+    () => (undoPad.textContent = "Undo edit"),
+  );
   function scan(lines) {
     const prior = [];
     const links = [];
@@ -651,6 +793,23 @@ window.songSheet = (() => {
         continue;
       }
       const last = line.words.at(-1).norm;
+      const next = lines[i + 1]?.words?.[0]?.norm;
+      if (
+        next &&
+        /-\s*$/.test(line.text) &&
+        W.info.get(last + next)?.conf === "dict"
+      ) {
+        links.push(
+          "Broken word on lines " +
+            (i + 1) +
+            "–" +
+            (i + 2) +
+            " · " +
+            last +
+            "-" +
+            next,
+        );
+      }
       const ph = line.words
         .slice(-5)
         .flatMap((w) => W.info.get(w.norm)?.prons[0] || []);
@@ -692,6 +851,16 @@ window.songSheet = (() => {
             "</p>"
         : "";
     });
+    const current = value("swapPick");
+    $("#swapPick").innerHTML = [...counts.keys()]
+      .filter((w) => /^[a-z]/.test(w))
+      .map((w) => "<option>" + esc(w) + "</option>")
+      .join("");
+    if (counts.has(current)) $("#swapPick").value = current;
+    if (!value("swapPick")) {
+      $("#swapResults").textContent = "Type a lyric first.";
+      pickRequest++;
+    } else if (value("swapPick") !== current) showAlternatives();
     $("#beats div").innerHTML =
       "● Strong · ○ Weak · dictionary estimate<p>" +
       [...counts]

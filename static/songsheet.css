@@ -449,3 +449,24 @@ body.night .result-views [aria-pressed="true"] {
 #q:focus {
   font-size: 1rem;
 }
+#swapWords {
+  overflow-wrap: anywhere;
+}
+#swapWords summary {
+  cursor: pointer;
+  padding-block: 12px;
+  font-weight: 600;
+}
+#swapPick {
+  max-width: 100%;
+  min-height: 44px;
+}
+#swapResults .bankitem {
+  display: flex;
+  justify-content: space-between;
+  margin-block: 5px;
+}
+#swapResults .star {
+  min-width: 44px;
+  min-height: 44px;
+}
