@@ -805,3 +805,43 @@ def test_phone_lyric_punctuation(browser, site_url, engine):
     assert line["end_word"] == "can't" and line["target_syllables"] == 4
     assert smart == plain and smart["variants"]
     page.close()
+
+
+def test_phone_contraction_lookup(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, is_mobile=True, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    for smart, plain in [("can’t", "can't"), ("weʼll", "we'll"), ("well‑known", "well-known")]:
+        assert engine.rhymes(smart) == engine.rhymes(plain)
+        page.evaluate("""async ([smart,plain]) => {
+          for (const api of ['rhymes','related','verify']) {
+            async function lookup(word) {
+              const response = api === 'verify'
+                ? await fetch('api/verify',{method:'POST',body:JSON.stringify({word,items:['chant','plant']})})
+                : await fetch('api/'+api+'?limit=10&word='+encodeURIComponent(word))
+              if(!response.ok) throw Error(api+' rejected '+word)
+              const data=await response.json()
+              delete data.elapsed_ms
+              return JSON.stringify(data)
+            }
+            if(await lookup(smart)!==await lookup(plain)) throw Error(api+' mismatch for '+smart)
+          }
+        }""", [smart, plain])
+    page.context.set_offline(True)
+    for prefix, expected in [("don’", "don't"), ("weʼ", "we'll"), ("they‘", "they're"),
+                             ("well‑k", "well-known"), ("y'", "y'all")]:
+        items = page.evaluate("""async q => (await (await fetch(
+            'api/suggest?verified_words=1&q='+encodeURIComponent(q))).json()).suggestions""", prefix)
+        assert expected in items and items == engine.suggest(prefix, verified_words=True)
+    assert "dogs'" not in engine.suggest("dogs’", verified_words=True)
+    page.fill("#q", "don’")
+    page.locator("#sug [role=option]", has_text="don't").tap(timeout=5000)
+    expect(page.locator("#q")).to_have_value("don't")
+    expect(page.locator("#q")).to_have_attribute("aria-expanded", "false")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=15000)
+    page.fill("#q", "can’")
+    expect(page.locator("#q")).to_have_attribute("aria-expanded", "true")
+    page.press("#q", "ArrowDown")
+    page.press("#q", "Enter")
+    expect(page.locator("#q")).to_have_value("can't")
+    page.close()

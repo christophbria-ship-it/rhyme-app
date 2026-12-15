@@ -188,7 +188,7 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
   const num=k=>{const v=q.get(k);if(!v)return null;const n=Number(v);if(isNaN(n))throw 0;return n};
   let syl,minl,maxl,minf;try{syl=q.get("syllables")?q.get("syllables").split(",").filter(x=>x.trim()).map(x=>{const n=parseInt(x,10);if(isNaN(n)||!/^\s*-?\d+\s*$/.test(x))throw 0;return n}):null;
     minl=num("min_len");maxl=num("max_len");minf=num("min_freq")}catch(e){return[400,{error:"invalid number"}]}
-  const w=raw.toLowerCase();if(!WORD_RE.test(w))return[400,{error:"invalid word"}];
+  const w=lookupText(raw).toLowerCase();if(!WORD_RE.test(w))return[400,{error:"invalid word"}];
   const mm=q.get("min_match");let minM=0;if(mm){if(!/^\d+$/.test(mm))return[400,{error:"invalid min_match"}];minM=parseInt(mm,10);if(minM<1||minM>8)return[400,{error:"invalid min_match"}]}
   const theme=q.get("theme")||null,themeOnly=["1","true"].includes(q.get("theme_only"));if(theme&&theme!=="related"&&!W.tsets[theme])return[400,{error:"unknown theme"}];
   const tset=theme?(theme==="related"?relatedSet(w):W.tsets[theme]):null;
@@ -207,9 +207,15 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
     res[tier+"_total"]=its.length;res[tier]=its.slice(0,limit)}
   res.theme=theme;res.themed_total=tset?["perfect","near","slant"].reduce((a,t)=>a+res[t].filter(x=>x.themed).length,0):0;
   res.elapsed_ms=Math.round((performance.now()-t0)*100)/100;return[200,res]}
-function suggest(q){const v=(q.get("q")||"").trim().toLowerCase(),lim=parseInt(q.get("limit")||"8",10);if(!v)return[200,{suggestions:[]}];
+// Match Engine.common_contraction without admitting names or trailing possessives.
+function commonContraction(w){
+  if(!/^(?:[a-z]+(?:n't|'(?:ll|re|ve|m|d)|'all)|(?:he|she|it|that|here|there|what|who|let)'s)$/.test(w))return false;
+  const info=W.info.get(w);
+  return info.conf==="dict"&&info.freq>=4.5&&!W.lex.caseOnly.has(w);
+}
+function suggest(q){const v=lookupText(q.get("q")||"").trim().toLowerCase(),lim=parseInt(q.get("limit")||"8",10);if(!v)return[200,{suggestions:[]}];
   let lo=0,hi=W.sorted.length;while(lo<hi){const m=(lo+hi)>>1;if(W.sorted[m]<v)lo=m+1;else hi=m}
-  const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i]))out.push(W.sorted[i]);
+  const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i])||(v.includes("'")&&commonContraction(W.sorted[i])))out.push(W.sorted[i]);
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
 // ---- songwriting: lyrics analysis & line helper (port of Engine.analyze / Engine.line_help) ----
 // Retain original words for the meter. Only dictionary keys use ASCII punctuation.
@@ -390,11 +396,11 @@ function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_voca
   for(const x of items)res.groups[x.group]++;return res}
 function relatedSet(w){const r=relatedCore(w,1e9,null,0),s=new Set(r.related.map(x=>x.word));const q=r.in_vocab?aquery(w):null;
   if(q)for(const c of q[2])if(!stemClash(w,c))s.add(c);return s}
-function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];const w=raw.toLowerCase();
+function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];const w=lookupText(raw).toLowerCase();
   if(!WORD_RE.test(w))return[400,{error:"invalid word"}];const mf=q.get("min_freq");
   return[200,relatedCore(w,Math.min(parseInt(q.get("limit")||"300",10),1000),mf?Number(mf):null,Math.min(parseInt(q.get("phrases")||"80",10),300))]}
 // ---- verify AI brainstorm items (port of Engine.verify) ----
-function verify(word,items){const w=String(word||"").trim().toLowerCase();if(!WORD_RE.test(w))throw new RangeError("invalid word");
+function verify(word,items){const w=lookupText(String(word||"")).trim().toLowerCase();if(!WORD_RE.test(w))throw new RangeError("invalid word");
   if(!Array.isArray(items)||items.length>200||!items.every(x=>typeof x==="string"&&x.length>0&&x.length<=60))throw new RangeError("invalid items");
   const cd=candidates(w),qph=cd.prons.length?cd.prons[0]:[],tierOf=new Map();for(const t of["slant","near","perfect"])for(const[c]of cd[t])tierOf.set(c,t);
   const qtail=qph.length?tailVowels(qph):1,out=[],seen=new Set(),pre=new Map(),ends=new Map();
@@ -469,7 +475,7 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   await ready;
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
     const tk=p==="/api/line"?lookupTokens(url.searchParams.get("prev")||""):[];
-    const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):(url.searchParams.get("word")||"").trim().toLowerCase();
+    const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):lookupText(url.searchParams.get("word")||"").trim().toLowerCase();
     try{if(WORD_RE.test(ww))await assocEnsure(ww)}catch(e){if(p==="/api/related")return new Response(JSON.stringify({error:navigator.onLine===false?"offline — association data not cached yet":e.message}),{status:503,headers:{"Content-Type":"application/json"}});
       url.searchParams.delete("theme");url.searchParams.delete("theme_only")}}  // rhymes still work without association data
   if(init&&init.signal&&init.signal.aborted)throw new DOMException("aborted","AbortError");

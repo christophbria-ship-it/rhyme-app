@@ -108,10 +108,11 @@ async function search({lookupMeaning=true}={}){closeSug();ctrl?.abort();lastRhym
   if(lookupMeaning)dictionary?.lookup(w);
   if(!w){showErr('Please enter a word.');return}
   if(window.songSheet)return window.songSheet.find(w,request.signal);
-  const p=themeParams(new URLSearchParams({word:w,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
+  const key=w.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
+  const p=themeParams(new URLSearchParams({word:key,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
   history.replaceState(null,'','?'+new URLSearchParams({w})+location.hash);
-  if(dictionary?.headword(w)&&!/^[a-z][a-z'.-]{0,44}$/i.test(w)){
+  if(dictionary?.headword(w)&&!/^[a-z][a-z'.-]{0,44}$/i.test(key)){
     status.dataset.state='empty';
     status.textContent='Rhymes for this spelling aren’t supported yet. Show meanings can look it up separately.';
     results.replaceChildren();

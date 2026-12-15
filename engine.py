@@ -88,9 +88,9 @@ class Engine:
         self.themes = {k: set(v["words"]) for k, v in t.items()}
         self.theme_labels = {k: v["label"] for k, v in t.items()}
 
-    @staticmethod
-    def normalize(w):
-        return (w or "").strip().lower()
+    @classmethod
+    def normalize(cls, w):
+        return (w or "").strip().translate(cls._PUNCT).lower()
 
     def pronunciations(self, w):
         """returns (list of phone lists, guessed: bool, source word)"""
@@ -114,13 +114,21 @@ class Engine:
         info = self.info[word]
         return bool(info["pos"] and info["conf"] in ("dict", "derived") and word not in self.case_only)
 
+    def common_contraction(self, word):
+        # WordNet often omits contractions. Require a common dictionary reading.
+        if not re.fullmatch(r"[a-z]+(?:n't|'(?:ll|re|ve|m|d)|'all)|(?:he|she|it|that|here|there|what|who|let)'s", word):
+            return False
+        info = self.info[word]
+        return info["conf"] == "dict" and info["freq"] >= 4.5 and word not in self.case_only
+
     def suggest(self, q, limit=8, verified_words=False):
         q = self.normalize(q)
         if not q: return []
         i = bisect.bisect_left(self.sorted_words, q); out = []
         while i < len(self.sorted_words) and self.sorted_words[i].startswith(q) and len(out) < 400:
             w = self.sorted_words[i]
-            if not verified_words or self.verified_result_word(w): out.append(w)
+            if not verified_words or self.verified_result_word(w) or ("'" in q and self.common_contraction(w)):
+                out.append(w)
             i += 1
         out.sort(key=lambda w: (-self.info[w]["freq"], len(w)))
         return out[:limit]

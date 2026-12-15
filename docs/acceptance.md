@@ -91,3 +91,9 @@ The browser test checks both sides of each boundary, comparing returned words an
 The pad used to count “I’m sure we can’t” as six syllables and rhyme on “t”. The static and Python analyzers now recognize curly and modifier apostrophes and typographic or nonbreaking hyphens. They retain the original words for display and use ASCII punctuation for dictionary lookups. Em dashes still separate words.
 
 The 360 × 800 Chromium regression goes offline after loading, checks four syllables and the ending “can't”, verifies the AABB scheme across mixed punctuation and compares saved lyrics with the original. Two local passes of 14 tests succeeded. Both 5,000-query audits matched the prior 4,592 nonempty searches and 160,927 exact matches with no duplicates or exact-key mismatches. Actual Galaxy keyboard input and dialect accuracy remain unverified.
+
+### Phone autocomplete and direct lookups · 2026-12-15
+
+Both don’ and don' used to produce an empty verified suggestion list. When the prefix contains an apostrophe, autocomplete now also accepts common contractions with dictionary pronunciations, frequency of at least 4.5 and no case-only flag. The ordinary result filter is unchanged. Rhyme, related, verification and suggestion lookups fold the same mobile punctuation as lyric analysis. This covers the server UI and static API. The static sound search already understood curly apostrophes.
+
+Two local passes each covered 127 Python tests and nine Chromium tests including offline tap and keyboard acceptance at 360 × 800. Two separate server UI passes found 69 results for can’t, 90 for weʼll and 65 for well‑known under default filters. Counts measure retrieval only. Physical keyboard and screen reader behavior still need handset testing.
