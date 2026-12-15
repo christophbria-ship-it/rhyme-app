@@ -8,6 +8,9 @@
     eligible: words.length,
     queries: 0,
     nonempty: 0,
+    tenOrMore: 0,
+    distinctLastWordsInTopTen: 0,
+    allTenDifferent: 0,
     exact: 0,
     duplicates: 0,
     mismatch: 0,
@@ -34,6 +37,15 @@
     const { rows } = await SoundSearch.run(q);
     stats.queries++;
     if (rows.length) stats.nonempty++;
+    // Count final words, not sounds. This measures repetition, not quality.
+    if (rows.length >= 10) {
+      const endings = new Set(
+        rows.slice(0, 10).map(({ word }) => word.split(" ").at(-1)),
+      );
+      stats.tenOrMore++;
+      stats.distinctLastWordsInTopTen += endings.size;
+      if (endings.size === 10) stats.allTenDifferent++;
+    }
     stats.duplicates += rows.length - new Set(rows.map((x) => x.word)).size;
     for (const x of rows)
       if (x.strength === 100) {

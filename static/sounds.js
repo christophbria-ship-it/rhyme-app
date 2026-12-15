@@ -204,6 +204,52 @@ window.SoundSearch = (() => {
         i === p.length - 1 && x === "NG" && p[i - 1] === "IH0" ? "N" : x,
       ),
   };
+  // Diversify nearby results without burying a good phrase behind a long
+  // list of weaker suggestions. Each rank keeps its original rhyme strength.
+  function spreadEndings(rows) {
+    const windowSize = 20;
+    for (let start = 0; start < rows.length; start += windowSize) {
+      const stop = Math.min(start + windowSize, rows.length);
+      let firstPhrase = start;
+      while (firstPhrase < stop && rows[firstPhrase].record.conf !== "phrase")
+        firstPhrase++;
+      if (firstPhrase === stop) continue;
+
+      const tiers = new Map();
+      for (let pos = start; pos < stop; pos++) {
+        const x = rows[pos];
+        if (!x.strength) continue;
+        let tier = tiers.get(x.strength);
+        if (!tier) {
+          tier = { slots: [], groups: new Map() };
+          tiers.set(x.strength, tier);
+        }
+        tier.slots.push(pos);
+        const ending = x.word.slice(x.word.lastIndexOf(" ") + 1);
+        let group = tier.groups.get(ending);
+        if (!group) {
+          group = [];
+          tier.groups.set(ending, group);
+        }
+        // Keep a phrase in front if it matches more sounds or fits the
+        // query's meter better than the standalone word.
+        if (group.length && x.word === ending && x.m >= group[0].m &&
+            (pattern(group[0].raw) !== pattern(group[0].original) ||
+             pattern(x.raw) === pattern(x.original)))
+          group.unshift(x);
+        else group.push(x);
+      }
+      for (const { slots, groups } of tiers.values()) {
+        if (slots.length === groups.size) continue;
+        const rounds = [];
+        for (const group of groups.values())
+          group.forEach((item, i) => (rounds[i] ??= []).push(item));
+        let cursor = 0;
+        for (const round of rounds)
+          for (const item of round) rows[slots[cursor++]] = item;
+      }
+    }
+  }
   async function run(text, o = {}) {
     await window.RHYME_READY;
     const {
@@ -605,8 +651,14 @@ window.SoundSearch = (() => {
             shared++;
           const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
           const variant = last.length >= 4 && root(last) === root(parts.at(-1));
+          // Frequency alone overvalues short fragments and abbreviations
+          // whose dictionary entries lack a part of speech.
+          const shortForm =
+            !phrase && word.length <= 2 && !record.pos.length &&
+            !W.lex.stop.has(word) && !word.includes("'");
           const score =
             strength -
+            (shortForm || (!phrase && word.endsWith("'") && !word.endsWith("in'")) ? 10 : 0) -
             (variant ? 16 : 0) +
             Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3) -
             (W.lex.stop.has(word) ? 6 : 0) -
@@ -661,6 +713,8 @@ window.SoundSearch = (() => {
         b.score - a.score ||
         a.word.localeCompare(b.word),
     );
+    if ((!o.sort || o.sort === "score") && focus === "End rhyme")
+      spreadEndings(result.rows);
     return result;
   }
   function xword(original, raw, tokens, W, m) {

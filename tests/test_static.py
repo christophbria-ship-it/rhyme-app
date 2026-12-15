@@ -594,3 +594,40 @@ def test_phrase_recovery_without_reload(browser, site_url, fault):
       if (attempts!==2 || retryCache!=='reload') throw Error('Unexpected download behavior');
     }""")
     page.close()
+
+
+def test_best_match_ending_diversity(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=understand")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    first = page.locator("#results .w").evaluate_all(
+        "nodes => nodes.slice(0,10).map(n=>n.dataset.w)"
+    )
+    assert len(first) == 10
+    assert len({word.split()[-1] for word in first}) >= 7
+    page.evaluate("""async () => {
+      const run = async (word, opts) => (await SoundSearch.run(word, opts)).rows;
+      const verify = (value, message) => {if (!value) throw Error(message)};
+      const love = await run('love', {sort:'score'});
+      verify(love.slice(0,6).some(x=>x.word==='above'), 'standalone ending buried');
+      verify(love.some(x=>x.word==='rise above'), 'phrase dropped');
+      const phrase = await run('never met');
+      verify(phrase[0].word==='better yet', 'cadence lost');
+      for (const word of ["ain't", "beat"]) {
+        const matches = await run(word);
+        verify(matches[0].word!=='st' && matches.some(x=>x.word==='st'), 'abbreviation ranking');
+      }
+      for (const word of ['love','forget','understand','everything']) {
+        const best = await run(word);
+        const alpha = await run(word, {sort:'alpha'});
+        const byStrength = await run(word, {sort:'strength'});
+        const inventory = new Map(best.map(x=>[x.word,x.strength]));
+        verify(best.length===inventory.size && alpha.length===best.length &&
+               alpha.every(x=>inventory.get(x.word)===x.strength), 'changed result set');
+        verify(alpha.every((x,i)=>!i||alpha[i-1].word.localeCompare(x.word)<=0), 'alphabetical order');
+        verify(byStrength.every((x,i)=>!i||byStrength[i-1].strength>=x.strength), 'strength order');
+        const firstLoose = best.findIndex(x=>x.strength<100);
+        verify(firstLoose<0 || !best.slice(firstLoose).some(x=>x.strength===100), 'exact order');
+      }
+    }""")
+    page.close()
