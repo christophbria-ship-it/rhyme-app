@@ -476,3 +476,35 @@ def test_empty_result_exploration_is_manual(browser, site_url):
     assert pg.locator("#range").input_value()=="100"
     assert pg.locator(".tier[data-tier=perfect]").count()==0
     pg.close()
+
+
+def test_long_lyrics_and_leading_typo(browser, site_url):
+    pg = browser.new_page(viewport={"width": 360, "height": 800})
+    pg.goto(site_url + "#pad")
+    song = "I keep on looking for the light\nI keep on running through the night\n" * 170
+    pg.fill("#pad", song + "motion\nocean")
+    expect(pg.locator("#padStats")).to_contain_text("342 lines", timeout=30000)
+    expect(pg.locator("#beats .links")).to_contain_text("341, 342")
+    expect(pg.locator("#pad")).to_have_value(song + "motion\nocean")
+    assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    pg.evaluate("""async () => {
+        const result=await SoundSearch.run("xorget")
+        if (!result.spelling?.includes("forget")) throw Error("missing leading correction")
+        const data = await (await fetch("api/analyze",{method:"POST", body: JSON.stringify({
+          text: " ".repeat(10005)+"night light"
+        })})).json()
+        if (!(data.rhyme_density>0)) throw Error("late density lost")
+    }""")
+    pg.close()
+
+
+def test_sparse_result_widens_in_steps(browser, site_url):
+    pg=browser.new_page()
+    pg.goto(site_url+"?w=wolf")
+    expect(pg.locator("#exploreSounds")).to_be_visible(timeout=30000)
+    expect(pg.locator("[data-w=wool]")).to_have_count(0)
+    pg.click("#exploreSounds")
+    expect(pg.locator("[data-w=wool]")).to_be_visible()
+    expect(pg.locator("#range")).to_have_value("46")
+    expect(pg.locator("[data-w=werewolf]")).to_be_visible()
+    pg.close()

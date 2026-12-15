@@ -246,13 +246,21 @@ function internalPairs(words){
   for(const p of pairs){const key=[p.left,p.right].sort().join(":");if(seen.has(key))continue;seen.add(key);out.push(p)}
   return out;
 }
-function analyzeText(text,plan){if(text==null)throw new RangeError("missing text");if(text.length>10000)throw new RangeError("text too long");
+function analyzeText(text,plan){if(text==null)throw new RangeError("missing text");
+  // Bound DOM work separately from text size, including blank lines.
+  if(text.length>60000 || text.split("\n").length>2000)
+    throw new RangeError("For analysis, use up to 60,000 characters and 2,000 lines. Your pad text is unchanged.");
   if(plan===""||plan==="free"||plan==null)plan=null;if(plan!=null){plan=String(plan).toUpperCase();if(!PLAN.test(plan))throw new RangeError("invalid plan")}
-  const lines=[],parts=[];let stanza=[],groups=[];const letter=i=>i<26?String.fromCharCode(65+i):"Z";
+  const lines=[],parts=[];let stanza=[],groups=[];const letter=i=>{
+    let label="";
+    do {label=String.fromCharCode(65+i%26)+label;i=Math.floor(i/26)-1} while(i>=0);
+    return label;
+  };
+  const formatScheme=labels=>labels.join(labels.some(l=>l.length>1)?"·":"");
   for(const raw of text.split("\n")){const sec=SECTION.exec(raw);
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
     const toks=raw.match(TOKEN)||[];
-    if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(stanza.join(""));stanza=[];groups=[]}continue}
+    if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(formatScheme(stanza));stanza=[];groups=[]}continue}
     const ws=toks.map(wordInfo),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     const inter=(a,b)=>[...a].some(x=>b.has(x));
     for(const g of groups){if(end.norm===g.end){let_=g.l;match="repeat";break}if(inter(pk,g.pk)){let_=g.l;match="perfect";break}}
@@ -261,9 +269,9 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
     else{const g=groups.find(g=>g.l===let_);g.pk=new Set([...g.pk,...pk]);g.fk=new Set([...g.fk,...fk])}
     stanza.push(let_);
     lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match,internal:internalPairs(ws)})}
-  if(stanza.length)parts.push(stanza.join(""));
+  if(stanza.length)parts.push(formatScheme(stanza));
   const lyric=text.split("\n").map(raw=>SECTION.test(raw)?"":raw).join("\n");
-  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric.slice(0,10000)),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
+  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
   if(plan){const[notes,marks]=planMarks(lines,plan);out.plan=plan;out.plan_notes=notes;marks.forEach((mark,i)=>{lines[i].plan=mark})}
   return out}
 function analyze(q){if(!q.has("text"))return[400,{error:"missing 'text' parameter"}];try{return[200,analyzeText(q.get("text"),q.get("plan"))]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];throw e}}

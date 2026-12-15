@@ -460,23 +460,24 @@ window.songSheet = (() => {
                 "</button>",
             )
             .join("");
+      let explore;
       if (
-        !rows.length &&
+        rows.length < 5 &&
         variants.length &&
         filter.mode !== "Related words only" &&
         filter.focusSound === "End rhyme" &&
         +filter.range < 100 &&
         rhymeView === "all"
       ) {
-        const explore = document.createElement("button");
+        explore = document.createElement("button");
         explore.id = "exploreSounds";
         explore.className = "ghost";
         explore.textContent = "Explore looser matches";
         explore.onclick = () => {
-          $("#range").value = "100";
+          $("#range").value = rows.length && +filter.range < 46 ? "46" : "100";
           $("#range").dispatchEvent(new Event("change"));
         };
-        results.append(explore);
+
       }
       expanded = new Set(restoring ? saved.expanded : []);
       index = 0;
@@ -581,6 +582,7 @@ window.songSheet = (() => {
       );
       more.onclick = () => append();
       append(restoring ? Math.max(32, saved.index || 0) : 32);
+      if (explore) results.append(explore);
       if (more.isConnected) listener.observe(more);
       window.deviceHealth?.measure(performance.now() - started);
       if (restoring) {
@@ -895,12 +897,25 @@ window.songSheet = (() => {
     () => (undoPad.textContent = "Undo edit"),
   );
   function scan(lines) {
-    const prior = [];
+    // Group by the last two or more vowels and all intervening phones.
+    // A repeated hook should yield a line list instead of every pair.
+    const groups = new Map();
     const links = [];
-    const { W, matched } = soundData();
+    const { W, isV, strip } = soundData();
+    function flushGroups() {
+      const seen = new Set();
+      for (const group of [...groups.values()].reverse()) {
+        if (!group.distinct) continue;
+        const ids = group.lines.join(", ");
+        if (seen.has(ids)) continue;
+        seen.add(ids);
+        links.push("Lines " + ids + " · " + group.count + " matching syllables");
+      }
+      groups.clear();
+    }
     for (const [i, line] of lines.entries()) {
       if (!line.words.length) {
-        prior.length = 0;
+        flushGroups();
         continue;
       }
       const last = line.words.at(-1).norm;
@@ -924,21 +939,18 @@ window.songSheet = (() => {
       const ph = line.words
         .slice(-5)
         .flatMap((w) => W.info.get(w.norm)?.prons[0] || []);
-      for (const entry of prior) {
-        const count = matched(entry.ph, ph);
-        if (count >= 2 && last !== entry.last)
-          links.push(
-            "Lines " +
-              (entry.i + 1) +
-              " & " +
-              (i + 1) +
-              " · " +
-              count +
-              " matching syllables",
-          );
+      let count = 0;
+      for (let j = ph.length - 1; j >= 0; j--) {
+        if (!isV(ph[j]) || ++count < 2) continue;
+        const key = ph.slice(j).map(strip).join(" ");
+        if (!groups.has(key))
+          groups.set(key, { count, last, lines: [], distinct: false });
+        const group = groups.get(key);
+        group.lines.push(i + 1);
+        if (last !== group.last) group.distinct = true;
       }
-      prior.push({ last, i, ph });
     }
+    flushGroups();
     $("#beats").querySelector(".links")?.remove();
     const linksBox = document.createElement("p");
     linksBox.className = "links";

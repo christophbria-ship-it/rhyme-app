@@ -491,3 +491,5 @@ body.night .result-views [aria-pressed="true"] {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+#padStats, #beats, #padLines { overflow-wrap: anywhere; }

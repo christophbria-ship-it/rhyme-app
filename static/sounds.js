@@ -229,9 +229,8 @@ window.SoundSearch = (() => {
           .filter(
             (w) =>
               Math.abs(w.length - last.length) <= 1 &&
-              w[0] === last[0] &&
-              verifiedResultWord(w) &&
-              typo(w, last),
+              typo(w, last) &&
+              verifiedResultWord(w),
           )
           .sort((a, b) => W.info.get(b).freq - W.info.get(a).freq)
           .slice(0, 5);
