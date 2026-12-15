@@ -228,9 +228,45 @@ function suggest(q){const v=lookupText(q.get("q")||"").trim().toLowerCase(),lim=
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
 // ---- songwriting: lyrics analysis & line helper (port of Engine.analyze / Engine.line_help) ----
 // Retain original words for the meter. Only dictionary keys use ASCII punctuation.
+const small =
+  "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(
+    " ",
+  );
+function number(n) {
+  if (n < 20) return small[n];
+  if (n < 100)
+    return (
+      "x x twenty thirty forty fifty sixty seventy eighty ninety".split(" ")[
+        Math.floor(n / 10)
+      ] + (n % 10 ? " " + small[n % 10] : "")
+    );
+  for (const [unit, name] of [
+    [1e9, "billion"],
+    [1e6, "million"],
+    [1000, "thousand"],
+    [100, "hundred"],
+  ])
+    if (n >= unit)
+      return (
+        number(Math.floor(n / unit)) +
+        " " +
+        name +
+        (n % unit ? " " + number(n % unit) : "")
+      );
+}
+// Match engine.expand_numbers. Read codes digit by digit without rounding.
+const digits = s => Array.from(s, d => small[d]).join(" ");
+function expandNumbers(text) {
+  return text.replace(/\b(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\b/g,
+    (_, whole, fraction) => {
+      const n = whole.replaceAll(",", "");
+      const spoken = n.length > 12 || n.startsWith("0") ? digits(n) : number(+n);
+      return fraction ? spoken + " point " + digits(fraction) : spoken;
+    });
+}
 const TOKEN=/[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
 const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
-const lookupTokens=text=>lookupText(text).match(TOKEN)||[];
+const lookupTokens=text=>expandNumbers(lookupText(text)).match(TOKEN)||[];
 function wordInfo(raw){const w=lookupText(raw).toLowerCase().replace(/^'+|'+$/g,"");const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
   let stress=ph.filter(p=>VOWELS.has(strip(p))).map(p=>/[12]$/.test(p)?"/":"u").join("");
   if(!ph.length)stress="u".repeat(Math.max(1,(w.match(/[aeiouy]+/g)||[]).length));
@@ -277,7 +313,7 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
   const formatScheme=labels=>labels.join(labels.some(l=>l.length>1)?"·":"");
   for(const raw of text.split("\n")){const sec=SECTION.exec(raw);
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
-    const toks=raw.match(TOKEN)||[];
+    const toks=expandNumbers(raw).match(TOKEN)||[];
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(formatScheme(stanza));stanza=[];groups=[]}continue}
     const ws=toks.map(wordInfo),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     const inter=(a,b)=>[...a].some(x=>b.has(x));
@@ -502,5 +538,5 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,expandNumbers,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

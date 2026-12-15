@@ -11,6 +11,39 @@ def case_only_words():
         return {line.strip() for line in source if line.strip() and not line.startswith("#")}
 
 
+_SMALL = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+          "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+_UNITS = ((10**9, "billion"), (10**6, "million"), (1000, "thousand"), (100, "hundred"))
+_NUMBER = re.compile(r"\b(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\b", re.ASCII)
+
+
+def _cardinal(n):
+    if n < 20:
+        return _SMALL[n]
+    if n < 100:
+        tens, rest = divmod(n, 10)
+        return _TENS[tens] + (" " + _SMALL[rest] if rest else "")
+    for unit, name in _UNITS:
+        if n >= unit:
+            count, rest = divmod(n, unit)
+            return _cardinal(count) + " " + name + (" " + _cardinal(rest) if rest else "")
+
+
+def expand_numbers(text):
+    """Mirror the browser's spoken reading without editing the source line."""
+    def digits(s):
+        return " ".join(_SMALL[int(d)] for d in s)
+
+    def spoken(match):
+        whole, fraction = match.groups()
+        n = whole.replace(",", "")
+        reading = digits(n) if len(n) > 12 or n.startswith("0") else _cardinal(int(n))
+        return reading + " point " + digits(fraction) if fraction else reading
+
+    return _NUMBER.sub(spoken, text)
+
+
 WORD_RE = re.compile(r"^[a-z][a-z'.\-]{0,44}$")
 
 def one_inner_coda_change(a, b):
@@ -244,7 +277,7 @@ class Engine:
     _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
 
     def lookup_tokens(self, text):
-        return self.TOKEN.findall(text.translate(self._PUNCT))
+        return self.TOKEN.findall(expand_numbers(text.translate(self._PUNCT)))
 
     def word_info(self, raw):
         w = raw.translate(self._PUNCT).lower().strip("'")
@@ -305,7 +338,7 @@ class Engine:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None,
                               "section": sec.group(1).strip()})
                 continue
-            toks = self.TOKEN.findall(raw)
+            toks = self.TOKEN.findall(expand_numbers(raw))
             if not toks:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None})
                 if stanza: scheme_parts.append("".join(stanza)); stanza = []; groups = []

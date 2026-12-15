@@ -958,3 +958,46 @@ def test_quoted_rhymes_and_lyric_elisions_offline(browser, site_url):
       if (!lines.rows.some(x => x.word === "I said ‘light’")) throw Error("Lost original line")
     }""")
     page.close()
+
+
+def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.click("#t-pad")
+    song = "[Verse 2]\nWait till 8\nI am late\n21\nThe sun\n007\nHeaven"
+    page.fill("#pad", song)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABBCC", timeout=10000)
+    expect(page.locator("#padLines .syl")).to_have_text(["3", "3", "3", "2", "6", "2"])
+    expect(page.locator("#pad")).to_have_value(song)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+
+    examples = {
+        "0": "zero", "007": "zero zero seven", "21": "twenty one",
+        "1,008": "one thousand eight", "3.05": "three point zero five",
+        "1,200.50": "one thousand two hundred point five zero",
+        "1002003004": "one billion two million three thousand four",
+        "1234567890123": "one two three four five six seven eight nine zero one two three",
+    }
+    result = page.evaluate("""async ([song, examples]) => {
+      const analyze = async text => (await fetch('api/analyze',
+        {method:'POST', body:JSON.stringify({text})})).json()
+      const {W} = soundData()
+      const resolve = s => SoundSearch.resolve(s, W)
+      for (const [input, spoken] of Object.entries(examples)) {
+        const line = (await analyze(input)).lines[0]
+        const reference = (await analyze(spoken)).lines[0]
+        if (line.text !== input || JSON.stringify({...line, text: spoken}) !== JSON.stringify(reference)
+            || JSON.stringify(resolve(input)) !== JSON.stringify(resolve(spoken)))
+          throw Error('Reading mismatch for ' + input)
+      }
+      const helper = await (await fetch('api/line?prev=Wait+till+8')).json()
+      return [await analyze(song), helper.end_word, helper.target_syllables]
+    }""", [song, examples])
+    assert result == [engine.analyze(song), "eight", 3]
+    for digits, spoken in examples.items():
+        line = engine.analyze(digits)["lines"][0]
+        assert line["text"] == digits
+        assert dict(line, text=spoken) == engine.analyze(spoken)["lines"][0]
+    page.close()
