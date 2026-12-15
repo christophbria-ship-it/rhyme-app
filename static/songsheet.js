@@ -193,19 +193,55 @@ window.songSheet = (() => {
     if (typeof saved.lines?.[id] === "string") input.value = saved.lines[id];
     input.addEventListener("input", () => persist());
   }
-  function persist() {
-    save(key, {
+  // Only store an opaque key in browser history. Keep search details in
+  // this page, separate from the live lyric pad and unsent line drafts.
+  const visits = new Map();
+  let serial = 0;
+  const nextVisit = () => performance.timeOrigin + "-" + ++serial;
+  let visit = history.state?.visit || nextVisit();
+  let returning = null;
+  function tagVisit() {
+    if (history.state?.visit !== visit)
+      history.replaceState({ visit }, "");
+  }
+  function snapshot() {
+    return {
       query: prior,
-      draft: q.value !== prior ? q.value : null,
-      lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
       filters: prefs(),
+      view: rhymeView,
+      theme: tSel.value,
+      themed: tToggle.checked,
       y: scrollY,
       expanded: [...expanded],
       index,
-      tab: location.hash,
       open: [...document.querySelectorAll(".drawer details[open]")].map(
         (n) => n.id,
       ),
+    };
+  }
+  function rememberVisit() {
+    if (prior && status.dataset.state !== "loading")
+      visits.set(visit, snapshot());
+  }
+  function applyVisit(state) {
+    // Text size and night mode are device preferences, not search filters.
+    apply({ ...state.filters, large: $("#large").checked, night: $("#night").checked });
+    setRhymeView(state.view);
+    saveView();
+    tSel.value = state.theme;
+    tToggle.checked = state.themed;
+    tToggle.setAttribute("aria-checked", String(state.themed));
+    tSel.disabled = tOnly.disabled = !state.themed;
+    document.body.classList.toggle("themed", state.themed && !!state.theme);
+    for (const el of document.querySelectorAll(".drawer > details"))
+      el.open = state.open.includes(el.id);
+  }
+  function persist() {
+    save(key, {
+      ...snapshot(),
+      draft: q.value !== prior ? q.value : null,
+      lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
+      tab: location.hash,
     });
   }
   function restore() {
@@ -213,6 +249,8 @@ window.songSheet = (() => {
       history.replaceState(null, "", saved.tab);
       showTab(saved.tab.slice(1));
     }
+    tagVisit();
+    if ((!init || init === saved.query) && saved.view) applyVisit(saved);
     if (!init || init === saved.query)
       for (const id of saved.open || []) {
         const el = document.getElementById(id);
@@ -230,22 +268,46 @@ window.songSheet = (() => {
   }
   q.addEventListener("input", () => {
     draft = null;
-    if (!q.value) prior = "";
+    const clearing = prior && !q.value;
+    if (clearing) {
+      rememberVisit();
+      visit = nextVisit();
+      prior = "";
+      index = 0;
+      expanded.clear();
+      $("#readAs").value = "";
+      $("#pron").value = "";
+    }
     persist();
     if (!q.value) {
       ctrl?.abort();
       results.replaceChildren();
       status.replaceChildren();
-      history.replaceState(null, "", location.pathname + location.hash);
+      if (clearing)
+        history.pushState({ visit }, "", location.pathname + location.hash);
     }
   });
   addEventListener("pagehide", persist);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) persist();
   });
-  addEventListener("popstate", () => {
+  addEventListener("popstate", (event) => {
     const word = new URLSearchParams(location.search).get("w") || "";
-    if (word !== prior) {
+    if (word === prior && !event.state?.visit) {
+      tagVisit();
+      return;
+    }
+    if (word !== prior || event.state?.visit !== visit) {
+      rememberVisit();
+      visit = event.state?.visit || nextVisit();
+      tagVisit();
+      returning = visits.get(visit);
+      if (returning?.query === word) applyVisit(returning);
+      else {
+        returning = null;
+        $("#readAs").value = "";
+        $("#pron").value = "";
+      }
       prior = word;
       q.value = word;
       if (word) search({ lookupMeaning: false });
@@ -320,7 +382,10 @@ window.songSheet = (() => {
   }
   async function find(word, signal) {
     const started = performance.now();
-    const restoring = restoreFirst && saved.query === word;
+    const resume = returning || (restoreFirst && saved.query === word ? saved : null);
+    returning = null;
+    const restoring = !!resume;
+    if (word !== prior) rememberVisit();
     if (!restoring) draft = null;
     if (document.activeElement === q) q.blur();
     const changed = word !== prior;
@@ -346,10 +411,11 @@ window.songSheet = (() => {
       showErr("Choose Rhymes only or change Results from My lyric lines.");
       return;
     }
-    if (restoring) filter.pron = saved.filters?.pron || "";
+    if (restoring) filter.pron = resume.filters?.pron || "";
     if (changed || (!init && restoreFirst)) {
       const url = "?" + new URLSearchParams({ w: word }) + location.hash;
-      history[prior && changed ? "pushState" : "replaceState"](null, "", url);
+      if (prior && changed) visit = nextVisit();
+      history[prior && changed ? "pushState" : "replaceState"]({ visit }, "", url);
     }
     prior = word;
     restoreFirst = false;
@@ -483,7 +549,7 @@ window.songSheet = (() => {
         };
 
       }
-      expanded = new Set(restoring ? saved.expanded : []);
+      expanded = new Set(restoring ? resume.expanded : []);
       index = 0;
       const more = document.createElement("button");
       more.className = "ghost next";
@@ -585,7 +651,7 @@ window.songSheet = (() => {
         { rootMargin: "400px" },
       );
       more.onclick = () => append();
-      append(restoring ? Math.max(32, saved.index || 0) : 32);
+      append(restoring ? Math.max(32, resume.index || 0) : 32);
       if (explore) results.append(explore);
       if (more.isConnected) listener.observe(more);
       window.deviceHealth?.measure(performance.now() - started);
@@ -594,7 +660,11 @@ window.songSheet = (() => {
           q.value = draft;
           draft = null;
         }
-        requestAnimationFrame(() => scrollTo(0, saved.y || 0));
+        requestAnimationFrame(() => {
+          if (signal.aborted) return;
+          scrollTo({ top: resume.y || 0, behavior: "instant" });
+          persist();
+        });
       }
       if (!restoring) persist();
     } catch (e) {

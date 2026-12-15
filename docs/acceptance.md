@@ -63,3 +63,9 @@ Best match now varies the final words of equally strong results within each bloc
 Compared with a622499 on the same deterministic 5,000 searches, all result strings and their strengths were retained. Among 3,439 searches with at least ten results, 631 showed more distinct final words in the first ten and none showed fewer. The number with ten distinct final words went from 2,593 to 3,145. The audit counts the final space-delimited word, so hyphenated words count as single terms. This measures repetition, not musical quality or the diversity of sounds.
 
 In separate local Chromium runs on the same sample, warm search time excluding rendering went from 2.1 to 2.2 ms at the median and 8.1 to 8.5 ms at the 95th percentile. Timing varies by environment. This is not a physical handset benchmark. Use tools/audit-sounds.js to reproduce the counts.
+
+### Browser Back and Forward
+
+Within the current page, each submitted search has its own filter, pronunciation, view, drawer, expanded results and scroll snapshot. Clearing a submitted query leaves a Back entry. Browser history state contains just an identifier, while the URL retains the submitted query as before. Search navigation leaves current lyrics, line helper drafts, text size and night mode alone.
+
+The prior implementation returned to “forget” with the “Phrases” filter from “night” and lost the expanded “regret” row. Tests cover mobile Back and Forward, clearing before a new search and restoring an expanded result beyond the first 32 rows while offline. Older visit snapshots are held in page memory. Reload or browser process eviction can discard them. The current session still uses device storage when available. Physical Android Back gestures and keyboard interactions require device checks.

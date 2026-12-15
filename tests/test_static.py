@@ -631,3 +631,78 @@ def test_best_match_ending_diversity(browser, site_url):
       }
     }""")
     page.close()
+
+
+@pytest.mark.parametrize("clear_first", [True, False])
+def test_phone_search_visits(browser, site_url, clear_first):
+    page = browser.new_page(viewport={"width":360,"height":800}, is_mobile=True, has_touch=True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(site_url + "?w=forget")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.tap("#filters summary")
+    page.select_option("#kind", "Words")
+    expect(status).to_have_attribute("data-state", "done")
+    page.select_option("#pron", "0")
+    expect(status).to_have_attribute("data-state", "done")
+    page.tap("#filters summary")
+    page.tap("[data-w=regret]")
+    expect(page.locator(".senses")).to_contain_text("WordNet")
+    page.evaluate("scrollTo({top:600,behavior:'instant'})")
+    if clear_first:
+        page.fill("#q", "")
+    page.fill("#q", "night")
+    page.press("#q", "Enter")
+    expect(status).to_contain_text("night")
+    page.tap("#filters summary")
+    page.select_option("#kind", "Phrases")
+    expect(status).to_have_attribute("data-state", "done")
+    page.tap("#filters summary")
+    page.evaluate("""() => {
+        const field=document.querySelector('#prevLine');
+        field.value='private line';
+        field.dispatchEvent(new Event('input'));
+    }""")
+    page.go_back()
+    expect(status).to_contain_text("forget")
+    expect(page.locator("#kind")).to_have_value("Words")
+    expect(page.locator("#pron")).to_have_value("0")
+    expect(page.locator("[data-w=regret]")).to_have_attribute("aria-expanded","true")
+    expect(page.locator("#prevLine")).to_have_value("private line")
+    assert page.evaluate("Object.keys(history.state)") == ["visit"]
+    page.go_forward()
+    expect(status).to_contain_text("night")
+    expect(page.locator("#kind")).to_have_value("Phrases")
+    expect(page.locator("#pron")).to_have_value("")
+    page.go_back()
+    expect(page.locator("[data-w=regret]")).to_have_attribute("aria-expanded","true")
+    assert not errors
+    page.close()
+
+
+def test_back_recovers_deep_result_offline(browser, site_url):
+    page = browser.new_page(viewport={"width":375,"height":812})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.evaluate("document.querySelector('#results .next').click()")
+    result = page.locator("#results .w").nth(45)
+    result.click()
+    expect(result).to_have_attribute("aria-expanded", "true")
+    word = result.get_attribute("data-w")
+    page.evaluate("window.scrollTo({top:2200,behavior:'instant'})")
+    page.context.set_offline(True)
+    # Submit without moving focus to the top of the list.
+    page.evaluate("""() => {
+        document.querySelector('#q').value='night';
+        document.querySelector('#go').click();
+    }""")
+    expect(page.locator("#status")).to_contain_text("night")
+    page.go_back()
+    expect(page.locator("#status")).to_contain_text("forget")
+    expect(result).to_have_attribute("data-w", word)
+    expect(result).to_have_attribute("aria-expanded", "true")
+    page.wait_for_function("Math.abs(scrollY - 2200) < 4", timeout=5000)
+    page.close()
