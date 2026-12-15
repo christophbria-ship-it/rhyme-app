@@ -1102,3 +1102,52 @@ def test_repeated_endings_beyond_first_window(browser, site_url):
         throw Error('Promoted a weaker rhyme');
     }""")
     page.close()
+
+
+def test_offline_copy_retries_and_denial(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.goto(site_url + "?w=forget")
+    button = page.locator('#results .w[data-w="regret"] + .duplicate')
+    expect(button).to_be_visible(timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""() => {
+      window.copies = [];
+      Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{
+        writeText: async text => window.copies.push(text)
+      }});
+    }""")
+    button.tap()
+    button.tap()
+    notice = page.locator("#copyStatus")
+    expect(notice).to_have_attribute("role", "status")
+    expect(notice).to_have_text("Copied")
+    expect(notice).to_be_empty()
+    expect(button.locator("svg")).to_be_visible()
+    assert page.evaluate("copies") == ["regret", "regret"]
+
+    page.evaluate("""() => {
+      navigator.clipboard.writeText = async () => {throw new DOMException('Denied','NotAllowedError')};
+      document.execCommand = cmd => {
+        if (cmd !== 'copy') return false;
+        copies.push(getSelection().toString());
+        return true;
+      };
+    }""")
+    button.tap()
+    expect(notice).to_have_text("Copied")
+    assert page.evaluate("copies.at(2)") == "regret"
+    assert page.evaluate("getSelection().toString()") == ""
+
+    page.locator('#results .star[data-save="regret"]').tap()
+    page.locator("#t-pad").tap()
+    page.fill("#pad", "Original lyrics")
+    page.locator("#padBankBox summary").tap()
+    page.evaluate("() => {Object.defineProperty(navigator,'clipboard',{value:undefined}); document.execCommand = () => false}")
+    page.locator("#padBank .bcopy").tap()
+    expect(notice).to_contain_text("Copy blocked")
+    assert page.evaluate("getSelection().toString()") == "regret"
+    expect(page.locator("#pad")).to_have_value("Original lyrics")
+    assert not errors
+    page.close()

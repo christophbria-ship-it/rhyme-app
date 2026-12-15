@@ -139,3 +139,11 @@ Two local passes each covered 182 Python tests and 19 Chromium tests. On the pri
 On 4ac290e the first 65 best matches for “underground” all ended in “around”. The new 360 × 800 regression failed there. The revised static search keeps “come around” first and includes “common ground” and “safe and sound” among ten distinct endings. For repeated phrases in the first ten, best-match end rhyme can now look beyond the local window for an unseen ending with equal strength, at least as many matched syllables and a score within six points below the original. Displaced phrases remain available in order. Explicit alternative sorts are unchanged.
 
 Two Chromium passes each passed 13 focused tests. Two comparisons against 4ac290e on the same 5,000 default searches retained every result, every word's strength and each rank's strength. Of 3,453 searches with ten or more results, 67 gained distinct final words in the first ten and none lost any. Searches with ten different endings increased from 3,140 to 3,178. Both audits reported 160,927 exact matches with zero exact-key mismatches and zero duplicates. These counts measure variety and consistency, not artistic preference or physical handset performance.
+
+### 2026-12-15 — Offline copy and repeated taps
+
+On 228d43b, tapping Copy twice 150 ms apart left a checkmark in place of the icon after both timers expired. Missing clipboard access produced “Error” without selecting the rhyme. Saved words could fail silently and suggested lines could report success after a failed fallback.
+
+Static results, saved items and line suggestions now share one status region and keep their controls intact. When the modern API fails, the fallback selects the exact text without badges or syllable counts and checks the copy command's return value. On failure the selection remains available with manual copy guidance. The lyrics editor retains its separate selection handling.
+
+Two local passes each passed ten Chromium cases including offline touch retries at 360 × 800, blocked and full storage, search, navigation, and mocked line suggestions. Separate clipboard readbacks twice confirmed result, saved word, mocked line and fallback word contents. Manual selection was checked with both APIs blocked. Physical Android clipboard menus and TalkBack announcements remain unverified.

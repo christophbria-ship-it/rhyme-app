@@ -207,3 +207,18 @@ button.aibtn:hover{background:#B99572}
 .rhyme-row>.star.on,.rhyme-row>.star:hover{color:var(--ink);background:var(--chip-hover)}
 @media(max-width:850px){.rhyme-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.rhyme-list{grid-template-columns:minmax(0,1fr);gap:7px}}
+
+#copyStatus:not(:empty) {
+  position: fixed;
+  z-index: 100;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  padding: .6rem 1rem;
+  border-radius: .6rem;
+  background: var(--ink);
+  color: var(--card);
+  pointer-events: none;
+}

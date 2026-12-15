@@ -281,7 +281,7 @@ function insertIntoPad(text,kind){const el=pad;const i=el.selectionStart??el.val
 document.addEventListener('click',e=>{const s=e.target.closest('.star');if(!s)return;e.preventDefault();e.stopPropagation();bankToggle(s.dataset.save,s.dataset.kind)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.bins');if(!b)return;e.preventDefault();insertIntoPad(b.dataset.insert,b.dataset.kind||'word')});
 document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)return;e.preventDefault();
-  navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied'}).catch(()=>{});setTimeout(()=>{b.textContent='Copy'},900)});
+  copyText(b.dataset.copy,b.parentElement.querySelector('.banktxt'))});
 renderBank();
 // restore theme toggle + initial tab
 (async()=>{const on=deviceStore.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
@@ -301,8 +301,44 @@ async function aiGet(kind,body,timeout=30000){
     let d;try{d=await r.json()}catch(e){d={}}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d
   }catch(e){throw e.name==='AbortError'?new Error('timed out'):e}finally{clearTimeout(to)}
 }
-async function copyText(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
-  if(btn){const o=btn.textContent;btn.classList.add('copied');btn.dataset.label=o;btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('copied')},1200)}}
+// Keep the button intact across rapid taps. Only the latest request
+// may change selection or announce its outcome.
+const copyStatus = document.createElement('div');
+copyStatus.id = 'copyStatus';
+copyStatus.setAttribute('role', 'status');
+document.body.append(copyStatus);
+let copyRequest = 0, copyTimer;
+async function copyText(text, source) {
+  const request = ++copyRequest;
+  clearTimeout(copyTimer);
+  copyStatus.textContent = '';
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch (error) {
+    if (request !== copyRequest || !source?.isConnected) return;
+    try {
+      // Select just the word or line, excluding syllable counts and badges.
+      const node = source.firstChild;
+      if (node?.nodeType !== Node.TEXT_NODE || node.data !== text) throw error;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      if (selection.toString() !== text) throw error;
+      copied = document.execCommand('copy');
+      if (copied) selection.removeAllRanges();
+      else window.deviceHealth?.log('Copy text', error);
+    } catch (failure) {
+      window.deviceHealth?.log('Copy text', failure);
+    }
+  }
+  if (request !== copyRequest) return;
+  copyStatus.textContent = copied ? 'Copied' : 'Copy blocked. Touch and hold the text to copy it.';
+  copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, copied ? 1400 : 5000);
+}
 
 // ---------------- AI line writer (Cloudflare Worker): many candidates, scored by the rhyme engine, best 8 shown ----------------
 const MOODS=[['any','Any mood'],['related','Related to the line'],['hopeful','Hopeful'],['dark','Dark'],['nostalgic','Nostalgic'],['angry','Angry'],['dreamy','Dreamy']];
@@ -365,7 +401,7 @@ function makeAI(box,{getInput,onInsert}){
   function status(extra=''){const s=[...list.querySelectorAll('.sc')].map(x=>+x.textContent),avg=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0;
     st.innerHTML=`<span class="meta">Best ${list.children.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${esc(extra)}</span>`;more.hidden=false}
   more.addEventListener('click',()=>run(true));mood.addEventListener('change',()=>{if(cur)run(false)});
-  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
+  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c.parentElement.querySelector('.txt'):c);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
   return{run}}
 const aiLine=makeAI($('#aiLine'),{getInput:()=>({line:$('#prevLine').value})});
 $('#aiGo').addEventListener('click',()=>aiLine.run(false));
