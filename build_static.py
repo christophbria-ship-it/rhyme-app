@@ -56,3 +56,7 @@ sw = open(os.path.join(ROOT, "static", "sw.js")).read().replace("__VERSION__", h
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 print("sw version", h.hexdigest()[:12], "precache", len(assets), "files")
 print("site built:", sum(os.path.getsize(os.path.join(OUT, "data", f)) for f in os.listdir(os.path.join(OUT, "data"))) // 1024, "KB data")
+
+# Keep the preview outside the production precache and storage namespace.
+from build_phone import build as build_phone
+build_phone(ROOT, OUT)
