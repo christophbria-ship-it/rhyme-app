@@ -921,3 +921,40 @@ def test_long_search_preserves_readings_and_bounds_phone_work(browser, site_url)
       }
     }""")
     page.close()
+
+
+def test_quoted_rhymes_and_lyric_elisions_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.fill("#q", "‘forget’")
+    page.press("#q", "Enter")
+    expect(page.locator("#status")).to_contain_text("‘forget’")
+    expect(page.locator('[data-w="regret"]')).to_be_visible()
+    expect(page.locator("#q")).to_have_value("‘forget’")
+    page.evaluate("""async () => {
+      const {W} = soundData()
+      const read = s => SoundSearch.resolve(s, W)
+      const summary = r => JSON.stringify(r.rows.map(x => [x.word, x.type, x.strength, x.score]))
+      const words = "orange purple silver month wolf rhythm world love forget memory beautiful everything yesterday impossible butterfly underground"
+      for (const word of [...words.split(" "), "don't", "read", "my friends", "cause and effect", "all in"]) {
+        const quoted = "‘" + word + "’"
+        if (JSON.stringify(read(quoted)) !== JSON.stringify(read(word)))
+          throw Error("Changed pronunciation for " + quoted)
+        if (summary(await SoundSearch.run(quoted)) !== summary(await SoundSearch.run(word)))
+          throw Error("Changed ranking for " + quoted)
+      }
+      for (const [input, token] of [["'night'", "night"], ["he said ‘don’t’", "don't"],
+          ["’cause", "'cause"], ["tell ’em", "'em"], ["’til", "'til"],
+          ["walkin’", "walkin'"], ["‘singin’", "singin'"], ["dogs’", "dogs'"]]) {
+        const r = read(input)
+        if (r.last !== token || r.missing.length || !r.variants.length)
+          throw Error("Lost lyric pronunciation for " + input)
+      }
+      const rock = read("rock ’n’ roll")
+      if (rock.missing.length || rock.tokens[1] !== "'n") throw Error("Missing middle syllable")
+      const lines = await SoundSearch.run("night", {kind:"My lyric lines", lyrics:"I said ‘light’"})
+      if (!lines.rows.some(x => x.word === "I said ‘light’")) throw Error("Lost original line")
+    }""")
+    page.close()

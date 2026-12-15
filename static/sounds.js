@@ -108,21 +108,43 @@ window.SoundSearch = (() => {
   const normalize = (s) =>
     s
       .toLowerCase()
-      .replace(/[’‘ʼ]/g, "'")
       .replace(/[‐‑]/g, "-")
       .replace(/\b\d+\b/g, (x) =>
         x.length > 12 || x.startsWith("0")
           ? Array.from(x, (d) => small[d]).join(" ")
           : number(+x),
       )
-      .match(/[a-z]+(?:['-][a-z]+)*'?/g) || [];
+      .match(/['‘’ʼ]?[a-z]+(?:['‘’ʼ-][a-z]+)*['‘’ʼ]?/g) || [];
+
+  // Keep dictionary elisions (’em, ’cause) and dropped endings (walkin’).
+  // A closing quote alone must not turn a known ending into an unknown word.
+  function lyricTokens(text, W) {
+    let quoted = false;
+    return normalize(text).flatMap((raw) => {
+      let word = raw.replace(/[’‘ʼ]/g, "'");
+      if (word === "'n'") return "'n";
+      if (word.startsWith("'") && (raw.startsWith("‘") ||
+          (!quoted && !W.info.has(word)))) {
+        quoted = true;
+        word = word.slice(1);
+      }
+      if (word.endsWith("'")) {
+        const bare = word.slice(0, -1);
+        const dropped = word.endsWith("in'") && W.info.get(bare)?.conf !== "dict" &&
+          (W.info.has(word) || W.info.has(bare + "g"));
+        if (!dropped && (quoted || !W.info.has(word))) word = bare;
+        quoted = false;
+      }
+      return W.info.has(word) ? [word] : word.split("-");
+    });
+  }
   const coarse =
     /\b(?:fuck\w*|motherfuck\w*|shit\w*|cunts?|assholes?|bitch\w*|dicks?|piss\w*|bullshit|cock|pussy|bastard\w*)\b/;
   function resolve(text, W) {
     const stretched = /([a-z])\1{2,}/i.test(text);
-    const tokens = normalize(
-      text.replace(/([a-z])\1{2,}/gi, (seq, c) => c + c),
-    ).flatMap((t) => (W.info.has(t) ? [t] : t.split("-")));
+    const tokens = lyricTokens(
+      text.replace(/([a-z])\1{2,}/gi, (seq, c) => c + c), W,
+    );
     for (let i = 0; i < tokens.length; i++) {
       const t = tokens[i];
       if (
