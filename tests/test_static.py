@@ -120,10 +120,39 @@ def test_service_worker_update_replaces_old_cache(browser, site_url):
     old = orig.split('const VERSION = "')[1].split('"')[0]
     ctx = browser.new_context(); pg = ctx.new_page(); pg.goto(site_url)
     pg.evaluate("navigator.serviceWorker.ready"); pg.reload(); pg.wait_for_function("navigator.serviceWorker.controller !== null")
+    # Use the actual pack, including an incomplete download and a same-size bad file.
+    pg.click('#devicePanel summary')
+    pg.click('#pack')
+    expect(pg.locator('#packState')).to_contain_text('Saved for offline', timeout=60000)
+    pg.evaluate("""async old => {
+        const cache = await caches.open("rhymer-"+old)
+        const bad = "data/definitions/z.json"
+        const body = new Uint8Array(await (await cache.match(bad)).arrayBuffer())
+        body[0] ^= 1
+        await cache.put(bad, new Response(body))
+        await cache.delete("data/definitions/x.json")
+        const other = await caches.open("rhymer-abcdef123456")
+        await other.put("/other/offline-files.json", new Response("[]"))
+    }""", old)
     try:
         open(path, "w").write(orig.replace(old, "test-update1"))
         pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
-        pg.wait_for_function("caches.keys().then(k => window._k = k), (window._k||[]).includes('rhymer-test-update1') && !(window._k||[]).includes('rhymer-%s')" % old, timeout=20000, polling=300)
+        pg.wait_for_function("caches.keys().then(k => window._k = k), (window._k||[]).includes('rhymer-test-update1') && !(window._k||[]).includes('rhymer-%s')" % old, timeout=60000, polling=300)
+        assert pg.evaluate("caches.has('rhymer-abcdef123456')")
+        missing = pg.evaluate("""async () => {
+            const cache = await caches.open("rhymer-test-update1")
+            const manifest = await (await cache.match("offline-files.json")).json()
+            const saved = new Set((await cache.keys()).map(r => r.url))
+            return manifest.map(([path]) => path).filter(path => !saved.has(new URL(path, document.baseURI).href))
+        }""")
+        assert sorted(missing) == ["data/definitions/x.json", "data/definitions/z.json"]
+        ctx.set_offline(True)
+        pg.goto(site_url + "?w=forget")
+        expect(pg.locator('#status')).to_have_attribute("data-state", "done", timeout=30000)
+        pg.click('[data-w=regret]')
+        expect(pg.locator('.senses')).to_contain_text('WordNet')
+        pg.select_option('#mode','Related words only')
+        expect(pg.locator('#results h2').first).to_have_text('Related words')
     finally:
         open(path, "w").write(orig); ctx.close()
 
