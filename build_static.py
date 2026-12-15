@@ -43,15 +43,23 @@ open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 import build_lexicon
 build_lexicon.build(OUT, d["info"])
-for asset in ("sounds.js","songsheet.js","songsheet.css"):
+for asset in ("sounds.js","songsheet.js","songsheet.css","device.js"):
     shutil.copy(os.path.join(ROOT,"static",asset),OUT)
 # service worker: precache list + content-hash version
 import hashlib
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
 # association shards are fetched lazily and cached at runtime by the service worker (not precached)
 assets = ["./"] + [a for a in allfiles if not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
-h = hashlib.sha256(b"rhymer-v6")
+optional = [[a,os.path.getsize(os.path.join(OUT,a)),hashlib.sha256(open(os.path.join(OUT,a),"rb").read()).hexdigest()] for a in allfiles if a not in assets]
+with open(os.path.join(OUT,"offline-files.json"),"w") as f:
+    json.dump(optional,f)
+assets.append("offline-files.json")
+h = hashlib.sha256(b"rhymer-v7")
+h.update(open(os.path.join(ROOT,"static","sw.js"),"rb").read())
+h.update(open(os.path.join(OUT,"offline-files.json"),"rb").read())
 for a in allfiles: h.update(a.encode()); h.update(open(os.path.join(OUT, a), "rb").read())
+html = html.replace('<script src="meanings.js">',f'<script src="device.js" data-build="{h.hexdigest()[:12]}"></script><script src="meanings.js">')
+open(os.path.join(OUT,"index.html"),"w").write(html)
 sw = open(os.path.join(ROOT, "static", "sw.js")).read().replace("__VERSION__", h.hexdigest()[:12]).replace("__ASSETS__", json.dumps(assets))
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 print("sw version", h.hexdigest()[:12], "precache", len(assets), "files")
