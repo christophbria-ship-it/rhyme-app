@@ -1077,3 +1077,28 @@ def test_held_notes_in_lyrics_offline(browser, site_url, engine):
     assert helper["target_syllables"] == 3 and helper["end_word"] == "goodbye"
     assert helper["prev"]["text"] == "Say goooodbyeee"
     page.close()
+
+
+def test_repeated_endings_beyond_first_window(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=underground")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    first = page.locator("#results .w").evaluate_all(
+        "nodes => nodes.slice(0,10).map(n=>n.dataset.w)"
+    )
+    assert first[0] == "come around"
+    assert {"common ground", "safe and sound"} <= set(first)
+    assert len({word.split()[-1] for word in first}) >= 7
+    page.evaluate("""async () => {
+      const run = async sort => (await SoundSearch.run('underground', {sort})).rows;
+      const best = await run('score'), ranked = await run('strength');
+      const inventory = new Map(best.map(x => [x.word, x.strength]));
+      if (inventory.size !== best.length || best.length !== ranked.length ||
+          ranked.some(x => inventory.get(x.word) !== x.strength))
+        throw Error('Lost, duplicated or rescored a match');
+      if (ranked[1].word !== best[10].word || ranked[2].word !== best[11].word)
+        throw Error('Displaced phrases lost their relative order');
+      if (best.slice(0,10).some(x => x.strength !== ranked[0].strength || x.m < ranked[0].m))
+        throw Error('Promoted a weaker rhyme');
+    }""")
+    page.close()

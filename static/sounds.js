@@ -283,6 +283,44 @@ window.SoundSearch = (() => {
           for (const item of round) rows[slots[cursor++]] = item;
       }
     }
+    varyOpening(rows);
+  }
+
+  // A single ending can fill several consecutive windows. For repeated
+  // phrases only, look farther for a comparable alternative. Allow up to
+  // two meter bonuses in score, never fewer matched syllables or less strength.
+  function varyOpening(rows) {
+    const size = 10, margin = 6;
+    if (rows.length <= size) return;
+    const ending = x => x.word.slice(x.word.lastIndexOf(" ") + 1);
+    const shown = new Set(rows.slice(0, size).map(ending));
+    if (shown.size === size) return;
+    const seen = new Set(), next = new Map();
+    for (let i = 0; i < size; i++) {
+      const x = rows[i], key = ending(x);
+      if (!seen.has(key)) {
+        seen.add(key);
+        continue;
+      }
+      if (!x.strength || x.record.conf !== "phrase") continue;
+      const start = next.get(x.strength) ?? size;
+      for (let j = start; j < rows.length; j++) {
+        const y = rows[j];
+        if (y.strength !== x.strength || y.m < x.m || y.variant ||
+            y.score < x.score - margin || shown.has(ending(y))) continue;
+        shown.add(ending(y));
+        rows[i] = y;
+        // Insert displaced phrases just below the opening, in their original
+        // order. Rotate only equal-strength slots so other tiers stay put.
+        let carry = x;
+        for (let k = start; k <= j; k++) {
+          if (rows[k].strength !== x.strength) continue;
+          if (carry === x) next.set(x.strength, k + 1);
+          [rows[k], carry] = [carry, rows[k]];
+        }
+        break;
+      }
+    }
   }
   // Candidate selection and scoring must agree at slider boundaries.
   const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
