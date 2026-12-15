@@ -6,19 +6,25 @@ The published Pages build uses the static browser search. Run the Python index a
 
 | Check | Outcome |
 |---|---|
-| Default lookup after warmup, 2,500 dictionary terms | 2.5 ms median, 9.1 ms p95, 37.6 ms maximum |
+| Default lookup after warmup, 2,500 dictionary terms | 2.2 ms median, 8.9 ms p95, 42.2 ms maximum |
 | Terms with at least one default result | 2,289 of 2,500 |
 | Terms with at least one exact result | 1,631 of 2,500 |
 | Strict results checked independently against the suffix from the last primary stressed vowel | 82,988 matching suffixes, zero disagreements, zero duplicate strings per query |
-| Search and initial layout for the 16 requested words | 2–34 ms after warmup |
-| Cold navigation to first results, local HTTP | About 3 seconds |
-| Browser-reported JavaScript heap sample after warm lookup loop | About 225 MB |
+| Search and initial layout for the 16 requested words | 2–26 ms after warmup |
+| Cold navigation to first results, local HTTP | About 1.7 seconds |
+| Browser-reported JavaScript heap sample after warm lookup loop | About 199 MB |
 | Viewport widths, enlarged type with dark theme and filters open | No horizontal overflow at 320, 360, 375, 412, 768 and 1,280 pixels |
 | Automated axe WCAG A and AA checks on results and expanded dark settings | No reported violations in the two snapshots |
 | Offline phrase search after service worker activation | 272 results for “never met” |
 | WordNet definitions shipped as on-demand files | 55,140 entries and 109,137 senses |
 
 These are development measurements. Browser timing omits network delay for cached data. The suffix check uses the same underlying pronunciations. It checks mechanical consistency, not listener judgments or accent accuracy. Nonempty results measure coverage, not relevance. Physical Galaxy A16 performance, assistive technology, battery use and production mobile data costs were not measured.
+
+## Throttled phone simulation
+
+A separate Chromium run used a 384 × 832 touch viewport with a device scale factor of 2, fourfold CPU throttling, gzip, 80 ms latency and 10 Mbps download. On the same setup, single-pass index construction and smaller display batches reduced time to first results from 16.64 to 10.06 seconds. The DOM was ready at 0.34 seconds. The simulated device had a warm median search and layout time of 60.5 ms over the 16 requested words. Three exceeded 100 ms, with the slowest at 111 ms. These are single-run observations, not a phone hardware benchmark.
+
+A separate 3,491-result search for “night” at maximum flexibility loaded 992 rows using continuous scroll. Reload restored the original 62,984-pixel scroll offset and sequential numbering. Clipboard, collection save and reload, and undo passed.
 
 ## Comparison notes
 

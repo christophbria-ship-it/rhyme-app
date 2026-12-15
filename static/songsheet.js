@@ -386,7 +386,7 @@ window.songSheet = (() => {
       more.className = "ghost next";
       more.textContent = "Show more";
       let list, tier;
-      function append(limit = 80) {
+      function append(limit = 40) {
         const until = Math.min(rows.length, index + limit);
         while (index < until) {
           const x = rows[index],
@@ -480,7 +480,7 @@ window.songSheet = (() => {
         { rootMargin: "400px" },
       );
       more.onclick = () => append();
-      append(restoring ? Math.max(80, saved.index || 0) : 80);
+      append(restoring ? Math.max(32, saved.index || 0) : 32);
       if (more.isConnected) listener.observe(more);
       if (restoring) {
         if (draft !== null) {

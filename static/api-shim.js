@@ -59,25 +59,92 @@ function consSim(a,b){if(a.length!==b.length||!a.length)return 0;let tot=0;
 function matched(a,b){a=a.map(strip);b=b.map(strip);let n=0;for(let i=1;i<=Math.min(a.length,b.length);i++){if(a[a.length-i]!==b[b.length-i])break;if(VOWELS.has(a[a.length-i]))n++}return n}
 let W=null;const ready=(async()=>{
   const base=new URL('data/',document.baseURI),man=await(await fetch(new URL('manifest.json',base))).json();
+  const themeData=fetch(new URL('themes.json',base)).then(r=>r.ok?r.json():{}).catch(e=>{console.warn('Themes unavailable',e);return {}});
+  const lexData=fetch(new URL('lex.json',base)).then(r=>r.json());
   const parts=await Promise.all([...Array(man.shards).keys()].map(async i=>{const r=await fetch(new URL(`words-${i}.json`,base));if(!r.ok)throw new Error('data load failed');return r.json()}));
-  const phones=new Map()
-  const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)}
-  const rows=parts.flat(),info=new Map(),idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()},words=[],assonsig=new Map();
-  rows.forEach(([w,syl,freq,pos,prons,cf],i)=>{words.push(w);const pl=prons.split("|").map(p=>p.split(" ").map(intern));
-    info.set(w,{syl,freq,pos:pos?pos.split(","):[],len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});const seen=new Set();
-    for(const ph of pl){const k=keys(ph);for(const n in idx){const sk=n+"\u0000"+k[n];if(seen.has(sk))continue;seen.add(sk);
-      let l=idx[n].get(k[n]);if(!l)idx[n].set(k[n],l=[]);l.push(i)}
-      const sig=segments(ph),sk=JSON.stringify(sig),ss=k.asson+"\u0001"+sk;if(!seen.has(ss)){seen.add(ss);
-        let m=assonsig.get(k.asson);if(!m)assonsig.set(k.asson,m=new Map());
-        let e=m.get(sk);if(!e)m.set(sk,e={sig,ids:[]});e.ids.push(i)}}});
-  const suffix=new Map();words.forEach(w=>{if(!/^[a-z]+$/.test(w)||info.get(w).conf!=="dict")return;
-    for(let n=2;n<=Math.min(w.length,6);n++){const s=w.slice(-n);if(!suffix.has(s)||info.get(suffix.get(s)).freq<info.get(w).freq)suffix.set(s,w)}});
-  const sorted=[...words].sort((a,b)=>a<b?-1:a>b?1:0);
-  let themes={};try{const tr=await fetch(new URL('themes.json',base));if(tr.ok)themes=await tr.json()}catch(e){}
+  const words=[],info=new Map(),alternate=new Map();
+  const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
+  const groups=new Map(),phones=new Map(),positions=new Map();
+  const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)};
+  function add(map,key,id){
+    const ids=map.get(key);
+    if(!ids)map.set(key,[id]);
+    else if(ids.at(-1)!==id)ids.push(id)
+  }
+  // Build the four suffix keys and the coda groups in one pass over the phones.
+  // Intern repeated phones and parts of speech instead of duplicating strings.
+  for(const part of parts)for(const [w,syl,freq,pos,raw,cf] of part){
+    const id=words.length;
+    words.push(w);
+    if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
+    const pl=raw.split("|").map(p=>p.split(" ").map(intern));
+    info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
+    for(const ph of pl){
+      let primary=-1,secondary=-1,weak=-1;
+      for(let i=0;i<ph.length;i++){
+        switch(ph[i].at(-1)){
+          case "1":primary=i;break;
+          case "2":secondary=i;break;
+          case "0":weak=i;break;
+        }
+      }
+      if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
+      const start=primary>=0?primary:secondary>=0?secondary:weak;
+      let perfect="",family="",asson="",conson="",gap="";
+      for(let i=Math.max(0,start);i<ph.length;i++){
+        const phone=ph[i],last=phone.at(-1);
+        const v=last==="0"||last==="1"||last==="2";
+        const sound=v?phone.slice(0,-1):phone;
+        perfect+=gap+sound;
+        family+=gap+(v?sound:FAM[sound]||sound);
+        conson+=gap+(v?"*":sound);
+        if(v)asson+=(asson?" ":"")+sound;
+        gap=" ";
+      }
+      if(primary<0&&secondary<0)asson="u:"+asson;
+      add(idx.perfect,perfect,id);
+      add(idx.family,family,id);
+      add(idx.asson,asson,id);
+      add(idx.conson,conson,id);
+      let bucket=groups.get(asson);
+      if(!bucket)groups.set(asson,bucket=new Map());
+      // A vowel sequence and consonant mask fully determine the coda.
+      add(bucket,conson,id);
+    }
+  }
+  const assonsig=new Map();
+  function getSegments(key){
+    if(assonsig.has(key))return assonsig.get(key);
+    const bucket=groups.get(key);
+    if(!bucket)return;
+    const result=new Map();
+    for(const [mask,ids] of bucket){
+      const sig=[];
+      for(const c of mask.split(" "))if(c==="*")sig.push([]);else if(sig.length)sig.at(-1).push(c);
+      result.set(mask,{sig,ids})
+    }
+    assonsig.set(key,result);
+    return result;
+  }
+  let suffix;
+  function suffixIndex(){
+    if(suffix)return suffix;
+    suffix=new Map();
+    words.forEach(w=>{
+      if(!/^[a-z]+$/.test(w)||info.get(w).conf!=="dict")return;
+      for(let n=2;n<=Math.min(w.length,6);n++){
+        const s=w.slice(-n);
+        if(!suffix.has(s)||info.get(suffix.get(s)).freq<info.get(w).freq)suffix.set(s,w);
+      }
+    });
+    return suffix;
+  }
+  const sorted=words.slice().sort();
+  const themes=await themeData;
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
-  const lx=await(await fetch(new URL('lex.json',base))).json();
+  const lx=await lexData;
   const lex={stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
-  W={words,info,idx,suffix,sorted,assonsig,themes,tsets,lex};})();
+  W={words,info,idx,get suffix(){return suffixIndex()},sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
   for(let n=Math.min(w.length,6);n>1;n--){const s=W.suffix.get(w.slice(-n));if(s)return[W.info.get(s).prons,true,s]}return[[],true,null]}

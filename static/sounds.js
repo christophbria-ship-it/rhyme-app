@@ -141,7 +141,7 @@ window.SoundSearch = (() => {
       const data = await expressions;
       phraseError = !data;
       extras = new Map();
-      alternate = new Map();
+      alternate = W.alternate;
       for (const [word, raw] of Object.entries(data || {})) {
         const ph = raw.split(" "),
           tokens = word.split(" ");
@@ -156,15 +156,6 @@ window.SoundSearch = (() => {
             conf: "phrase",
           },
         ]);
-      }
-      for (const word of W.words) {
-        const inf = W.info.get(word);
-        if (inf.conf === "g2p") continue;
-        for (const ph of inf.prons) {
-          const i = ph.findLastIndex((x) => x.endsWith("2"));
-          if (i >= 0 && ph.slice(0, i).some((x) => x.endsWith("1")))
-            add(alternate, ph.slice(i).map(strip).join(" "), word);
-        }
       }
     }
     const query = resolve(text, W),
