@@ -330,7 +330,7 @@ def test_ai_lyrics_pad(page, base_url):
 
 def test_brand_and_keyboard_access(page, base_url):
     page.goto(base_url)
-    brand = "Words That Kind of Sound Similar. Com"
+    brand = "Words That Kind of Sound Similar . Com"
     expect(page).to_have_title(brand)
     expect(page.get_by_role("heading", level=1)).to_have_text(brand)
     assert page.evaluate("document.documentElement.scrollWidth") <= SIZES[page.size_name][0]
@@ -381,7 +381,7 @@ def test_small_phone_rebrand_does_not_overflow(page, base_url):
         return
     page.set_viewport_size({"width": 320, "height": 700})
     page.goto(base_url)
-    expect(page.get_by_role("heading", level=1)).to_have_text("Words That Kind of Sound Similar. Com")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Words That Kind of Sound Similar . Com")
     assert page.evaluate("document.documentElement.scrollWidth") <= 320
     page.locator("#q").fill("night")
     page.locator("#go").click()

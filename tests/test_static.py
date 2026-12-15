@@ -79,7 +79,7 @@ def test_manifest_valid(browser, site_url):
     assert href == site_url + "manifest.webmanifest"
     m = pg.evaluate("async h => { const r = await fetch(h); return {ct: r.headers.get('content-type'), j: await r.json()} }", href)
     j = m["j"]
-    assert j["name"] == "Words That Kind of Sound Similar. Com" and j["short_name"] and j["display"] == "standalone"
+    assert j["name"] == "Words That Kind of Sound Similar . Com" and j["short_name"] and j["display"] == "standalone"
     assert j["background_color"].upper() == "#D8C6AB" and j["theme_color"].upper() == "#D8C6AB"
     assert j["start_url"] == "./" and j["scope"] == "./"
     sizes = {(i["sizes"], i["purpose"]) for i in j["icons"]}
@@ -91,7 +91,7 @@ def test_manifest_valid(browser, site_url):
     apple = pg.evaluate("""async () => { const l = document.querySelector('link[rel=apple-touch-icon]'); const r = await fetch(l.href);
         const img = await createImageBitmap(await r.blob()); return [r.status, img.width] }""")
     assert apple == [200, 180]
-    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Words That Kind of Sound Similar. Com"), ("theme-color", "#D8C6AB")]:
+    for name, val in [("apple-mobile-web-app-capable", "yes"), ("apple-mobile-web-app-title", "Words That Kind of Sound Similar . Com"), ("theme-color", "#D8C6AB")]:
         assert pg.evaluate(f"document.querySelector('meta[name=\"{name}\"]').content") == val
     pg.close()
 
@@ -266,6 +266,7 @@ def test_dictionary_meanings_are_opt_in_multilingual_and_safe(browser, site_url)
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=20000)
     expect(page.locator("#meaningPanel")).to_be_hidden()
     assert not calls
+    page.locator("#filters summary").click()
     page.check("#meaningMode")
     meaning = page.locator("#meaningPanel")
     expect(meaning).to_contain_text("Conversation.")
@@ -304,3 +305,66 @@ def test_theme_filter_intersects_sound_and_meaning(browser, site_url, width):
     expect(perfect.locator('[data-w="cite"]')).to_be_visible()
     assert pg.evaluate("document.documentElement.scrollWidth") <= width
     ctx.close()
+
+
+def test_sound_sheet(browser, site_url):
+    session = browser.new_context(viewport={"width": 360, "height": 800})
+    page = session.new_page()
+    page.goto(site_url + "?w=forget")
+    expect(page.locator('[data-w="regret"]')).to_be_visible(timeout=30000)
+    page.click('[data-w="regret"]')
+    expect(page.locator('.senses')).to_contain_text("WordNet")
+    page.click('[data-w="regret"] + button + .star')
+    page.reload()
+    expect(page.locator('[data-w="regret"]')).to_have_attribute("aria-expanded", "true", timeout=30000)
+    expect(page.locator('#bankCount')).to_have_text("1")
+    page.fill("#q", "never met")
+    page.click("#go")
+    expect(page.locator('#status')).to_contain_text("3 syll.")
+    page.go_back()
+    expect(page.locator('#q')).to_have_value("forget")
+    page.click("#filters summary")
+    page.check("#large")
+    page.check("#night")
+    for width in [320, 360, 375, 412, 768, 1280]:
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+    session.close()
+
+
+def test_sound_search(browser, site_url):
+    page = browser.new_page()
+    page.goto(site_url)
+    page.evaluate("window.RHYME_READY")
+    page.evaluate("""async () => {
+      const run = SoundSearch.run
+      const verify = (v,msg) => {if(!v) throw Error(msg)}
+      const tests = {
+        forget:['regret','upset','cigarette','silhouette','internet','better yet','never met',
+                'place your bet','heavy debt','breaking a sweat','something i said'],
+        'never met':['regret'],orange:['porridge'], purple:['circle'], silver:['quicksilver'],
+        month:['once'],wolf:['werewolf'],rhythm:['prism'],world:['curled'],love:['glove'],
+        memory:['emery'],beautiful:['dutiful'],everything:['thing'],yesterday:['day'],
+        impossible:['possible'],butterfly:['fly'],underground:['ground'],wind:['mind','pinned'],
+        '42':['blue'], 'loooove':['glove']
+      }
+      for(const [q, expected] of Object.entries(tests)){
+        const {rows}=await run(q)
+        const words=new Set(rows.map(x=>x.word))
+        verify(rows.length===words.size,q+' duplicate')
+        for(const w of expected)verify(words.has(w),q+' missing '+w)
+        verify(!rows.some(x=>x.word.split(' ').at(-1)===q),q+' repeated')
+      }
+      const strict=await run('forget',{range:0})
+      verify(strict.rows.length>20&&strict.rows.every(x=>x.strength===100),'strict')
+      const phrases=await run('forget',{kind:'Phrases',count:'2'})
+      verify(phrases.rows.length&&phrases.rows.every(x=>x.word.split(' ').length===2),'length')
+      const related=await run('night',{mode:'Related words only'})
+      verify(related.rows.length&&related.rows.every(x=>!x.strength),'association leak')
+      const mixed=await run('night',{mode:'Rhymes and related words'})
+      verify(mixed.rows.some(x=>x.strength)&&mixed.rows.some(x=>!x.strength),'combined')
+      verify((await run('fogret')).spelling.includes('forget'),'spelling')
+      verify((await run('cat',{focus:'Beginning'})).rows.some(x=>x.word==='king'),'sound')
+      verify((await run('caught',{accent:'Merged'})).rows.some(x=>x.word==='cot'),'merger')
+    }""")
+    page.close()

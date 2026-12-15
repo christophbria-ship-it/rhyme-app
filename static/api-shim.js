@@ -60,16 +60,18 @@ function matched(a,b){a=a.map(strip);b=b.map(strip);let n=0;for(let i=1;i<=Math.
 let W=null;const ready=(async()=>{
   const base=new URL('data/',document.baseURI),man=await(await fetch(new URL('manifest.json',base))).json();
   const parts=await Promise.all([...Array(man.shards).keys()].map(async i=>{const r=await fetch(new URL(`words-${i}.json`,base));if(!r.ok)throw new Error('data load failed');return r.json()}));
+  const phones=new Map()
+  const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)}
   const rows=parts.flat(),info=new Map(),idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()},words=[],assonsig=new Map();
-  rows.forEach(([w,syl,freq,pos,prons,cf],i)=>{words.push(w);const pl=prons.split("|").map(p=>p.split(" "));
+  rows.forEach(([w,syl,freq,pos,prons,cf],i)=>{words.push(w);const pl=prons.split("|").map(p=>p.split(" ").map(intern));
     info.set(w,{syl,freq,pos:pos?pos.split(","):[],len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});const seen=new Set();
     for(const ph of pl){const k=keys(ph);for(const n in idx){const sk=n+"\u0000"+k[n];if(seen.has(sk))continue;seen.add(sk);
       let l=idx[n].get(k[n]);if(!l)idx[n].set(k[n],l=[]);l.push(i)}
-      const sig=segments(ph),ss=k.asson+"\u0001"+JSON.stringify(sig);if(!seen.has(ss)){seen.add(ss);
-        let m=assonsig.get(k.asson);if(!m)assonsig.set(k.asson,m=new Map());const sk=JSON.stringify(sig);
+      const sig=segments(ph),sk=JSON.stringify(sig),ss=k.asson+"\u0001"+sk;if(!seen.has(ss)){seen.add(ss);
+        let m=assonsig.get(k.asson);if(!m)assonsig.set(k.asson,m=new Map());
         let e=m.get(sk);if(!e)m.set(sk,e={sig,ids:[]});e.ids.push(i)}}});
-  const suffix=new Map();[...words].sort((a,b)=>info.get(b).freq-info.get(a).freq).forEach(w=>{if(!/^[a-z]+$/.test(w)||info.get(w).conf!=="dict")return;
-    for(let n=2;n<=Math.min(w.length,6);n++){const s=w.slice(-n);if(!suffix.has(s))suffix.set(s,w)}});
+  const suffix=new Map();words.forEach(w=>{if(!/^[a-z]+$/.test(w)||info.get(w).conf!=="dict")return;
+    for(let n=2;n<=Math.min(w.length,6);n++){const s=w.slice(-n);if(!suffix.has(s)||info.get(suffix.get(s)).freq<info.get(w).freq)suffix.set(s,w)}});
   const sorted=[...words].sort((a,b)=>a<b?-1:a>b?1:0);
   let themes={};try{const tr=await fetch(new URL('themes.json',base));if(tr.ok)themes=await tr.json()}catch(e){}
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
@@ -93,7 +95,7 @@ function candidates(w){if(cache.has(w))return cache.get(w);const[pl,guessed,src]
       const sc=consSim(sg[j],sig);if(sc<SLANT_MIN)continue;
       for(const i of ids){const c=W.words[i];if(!seen.has(c)&&sc>(slant.get(c)||0))slant.set(c,sc)}}
     if(sg[j].reduce((a,x)=>a+x.length,0)>=2)for(const i of W.idx.conson.get(k.conson)||[]){const c=W.words[i];if(!seen.has(c)&&!slant.has(c))slant.set(c,SLANT_MIN)}});
-  out.slant=[...slant].map(([c,sc])=>[c,0,Math.round(sc*1000)/1000]);if(cache.size>2000)cache.clear();cache.set(w,out);return out}
+  out.slant=[...slant].map(([c,sc])=>[c,0,Math.round(sc*1000)/1000]);if(cache.size>64)cache.clear();cache.set(w,out);return out}
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllables-a.matched_syllables||b.score-a.score||b.freq-a.freq||cmp(a.word,b.word),
   freq:(a,b)=>b.freq-a.freq||cmp(a.word,b.word),alpha:(a,b)=>cmp(a.word,b.word),length:(a,b)=>a.len-b.len||cmp(a.word,b.word),
@@ -407,4 +409,5 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
+window.soundData=()=>({W,keys,strip,isV,segments,closeCodaScore,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

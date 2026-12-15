@@ -1,0 +1,706 @@
+window.songSheet = (() => {
+  const key = "sound-sheet-1",
+    value = (id) => document.getElementById(id).value;
+  function read(k, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(k)) ?? fallback;
+    } catch (e) {
+      console.warn(k, e);
+      return fallback;
+    }
+  }
+  const saved = read(key, {});
+  function save(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {
+      console.error(k, e);
+      $("#saveWarning").hidden = false;
+    }
+  }
+  const select = (id, label, choices) =>
+    "<label>" +
+    label +
+    '<select id="' +
+    id +
+    '">' +
+    choices
+      .map((x) => {
+        let [v, l] = Array.isArray(x) ? x : [x, x];
+        return '<option value="' + v + '">' + l + "</option>";
+      })
+      .join("") +
+    "</select></label>";
+  const check = (id, label) =>
+    '<label class="tick"><input type="checkbox" id="' +
+    id +
+    '">' +
+    label +
+    "</label>";
+  const fields = $("#filters .fgrid");
+  fields.insertAdjacentHTML(
+    "afterbegin",
+    select("focusSound", "Match", [
+      "End rhyme",
+      "Beginning",
+      "Assonance",
+      "Consonance",
+      "Embedded",
+    ]) +
+      select("kind", "Results", ["All", "Words", "Phrases"]) +
+      select("pron", "Pronunciation", [["", "All readings"]]) +
+      select("accent", "Sound adjustment", [
+        ["", "US dictionary"],
+        ["Nonrhotic", "Drop post-vowel R · London / Australia"],
+        ["North", "STRUT → FOOT · Northern England"],
+        ["Merged", "Cot = caught · Canada / US"],
+        ["Sung", "Sing or rap · -ing → -in’"],
+      ]) +
+      select("stress", "Ending stress", [
+        ["", "Any"],
+        ["1", "Strong · masculine"],
+        ["10", "Strong–weak · feminine"],
+        ["100", "Strong–weak–weak"],
+        ["0", "Unstressed"],
+      ]) +
+      select("genre", "Favor vocabulary", [
+        "Any",
+        "Rap",
+        "Country",
+        "Rock",
+        "Folk",
+      ]) +
+      '<label>Word count<input id="count" type="number" min="1"></label><label>Starts with sound<input id="start" placeholder="SH" maxlength="2"></label><label>Ends with sound<input id="end" placeholder="T" maxlength="2"></label>' +
+      check("cadence", "Same stress pattern") +
+      check("names", "Include names") +
+      check("clean", "Hide common profanity") +
+      check("rare", "Rare words only"),
+  );
+  $("#sort").insertAdjacentHTML(
+    "beforeend",
+    '<option value="strength">Rhyme strength</option><option value="syllables">Syllables</option>',
+  );
+  $("#filters").append($(".sound-mode"));
+  $("#filters").insertAdjacentHTML(
+    "beforeend",
+    '<p class="hint">Sound codes use CMU phones. Regional adjustments approximate one feature at a time. Genre favors a small set of associated words.</p><div class="prefs">' +
+      check("night", "Dark mode") +
+      check("large", "Larger text") +
+      '<button class="ghost" id="resetSound">Reset filters</button></div>',
+  );
+  const panel = $("#tab-rhymes");
+  panel.prepend($("#f"));
+  q.placeholder = "Word, phrase or line";
+  q.setAttribute("aria-label", "Word");
+  $("#f").insertAdjacentHTML(
+    "afterend",
+    '<div class="modes">' +
+      select("mode", "Search", [
+        "Rhymes only",
+        "Related words only",
+        "Rhymes and related words",
+      ]) +
+      '<label class="range">Exact <input aria-label="Rhyme flexibility" type="range" id="range" value="24" min="0" max="100"> Creative</label></div><p id="saveWarning" role="alert" hidden>Device storage is full or blocked. Changes may not persist.</p>',
+  );
+  $(".result-views").after($("#themebar"));
+  const moveTheme = () => {
+    if (document.body.dataset.tab === "line")
+      $("#main").prepend($("#themebar"));
+    else $(".result-views").after($("#themebar"));
+  };
+  new MutationObserver(moveTheme).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["data-tab"],
+  });
+  $("#filters").insertAdjacentHTML("beforebegin", '<div class="drawer"></div>');
+  $(".drawer").append($("#filters"), $("#bankBox"), $("#historyBox"));
+  $("#historyBox summary").firstChild.textContent = "Recent ";
+  $("#bankBox summary").firstChild.textContent = "Saved ";
+  const controls = [
+    ...document.querySelectorAll(
+      "#filters select,#filters input:not(#meaningMode),.modes select,.modes input,#themeOnly",
+    ),
+  ];
+  const prefs = () =>
+    Object.fromEntries(
+      controls.map((n) => [n.id, n.type === "checkbox" ? n.checked : n.value]),
+    );
+  const defaults = prefs();
+  function apply(settings) {
+    for (const n of controls)
+      if (Object.hasOwn(settings, n.id) && n.id !== "pron") {
+        if (n.type === "checkbox") n.checked = settings[n.id];
+        else n.value = settings[n.id];
+      }
+    document.body.classList.toggle("night", $("#night").checked);
+    document.documentElement.style.fontSize = $("#large").checked ? "118%" : "";
+  }
+  apply(saved.filters || {});
+  let prior = init || saved.query || "",
+    index = 0,
+    expanded = new Set(),
+    restoreFirst = true,
+    listener;
+  function persist() {
+    save(key, {
+      query: q.value,
+      filters: prefs(),
+      y: scrollY,
+      expanded: [...expanded],
+      index,
+      tab: location.hash,
+      open: [...document.querySelectorAll(".drawer details[open]")].map(
+        (n) => n.id,
+      ),
+    });
+  }
+  function restore() {
+    if (!init && saved.tab && !location.hash) {
+      history.replaceState(null, "", saved.tab);
+      showTab(saved.tab.slice(1));
+    }
+    if (!init || init === saved.query)
+      for (const id of saved.open || []) {
+        const el = document.getElementById(id);
+        if (el?.tagName === "DETAILS") el.open = true;
+      }
+    return init ?? saved.query ?? recentSearches()[0];
+  }
+  q.addEventListener("input", () => {
+    persist();
+    if (!q.value) {
+      ctrl?.abort();
+      results.replaceChildren();
+      status.replaceChildren();
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+  });
+  addEventListener("pagehide", persist);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) persist();
+  });
+  addEventListener("popstate", () => {
+    const word = new URLSearchParams(location.search).get("w") || "";
+    if (word !== prior) {
+      prior = word;
+      q.value = word;
+      if (word) search({ lookupMeaning: false });
+      else {
+        ctrl?.abort();
+        results.replaceChildren();
+        status.replaceChildren();
+      }
+    }
+  });
+  for (const n of controls)
+    n.addEventListener("change", () => {
+      apply(prefs());
+      persist();
+      if (
+        ![
+          "syl",
+          "pos",
+          "freq",
+          "minl",
+          "maxl",
+          "match",
+          "sort",
+          "themeOnly",
+          "night",
+          "large",
+        ].includes(n.id) &&
+        q.value.trim()
+      )
+        search({ lookupMeaning: false });
+    });
+  $("#resetSound").onclick = () => {
+    apply({
+      ...defaults,
+      night: $("#night").checked,
+      large: $("#large").checked,
+    });
+    $("#pron").value = "";
+    tToggle.checked = false;
+    themeChanged();
+    persist();
+  };
+  for (const d of document.querySelectorAll(".drawer details"))
+    d.addEventListener("toggle", () => {
+      if (d.open)
+        for (const other of document.querySelectorAll(".drawer details"))
+          if (other !== d) other.open = false;
+    });
+  function saveView() {
+    try {
+      localStorage.setItem(VIEW_KEY, rhymeView);
+    } catch (err) {
+      console.warn(err);
+    }
+  }
+  function go(word) {
+    q.value = word;
+    search();
+    scrollTo(0, 0);
+  }
+  async function find(word, signal) {
+    const restoring = restoreFirst && saved.query === word;
+    const changed = word !== prior;
+    if (changed) $("#pron").value = "";
+    if (
+      rhymeView === "common" &&
+      (value("mode") !== "Rhymes only" ||
+        value("kind") === "Phrases" ||
+        value("focusSound") !== "End rhyme")
+    ) {
+      setRhymeView("all");
+      saveView();
+    }
+    const filter = prefs();
+    if (restoring) filter.pron = saved.filters?.pron || "";
+    if (changed || (!init && restoreFirst)) {
+      const url = "?" + new URLSearchParams({ w: word }) + location.hash;
+      history[prior && changed ? "pushState" : "replaceState"](null, "", url);
+    }
+    prior = word;
+    restoreFirst = false;
+    status.dataset.state = "loading";
+    status.textContent = "Finding sounds…";
+    listener?.disconnect();
+    results.replaceChildren();
+    try {
+      const data = await SoundSearch.run(word, {
+        ...filter,
+        focus: filter.focusSound,
+        theme: tToggle.checked ? tSel.value : "",
+        only: tOnly.checked,
+      });
+      if (signal.aborted) return;
+      const {
+        variants,
+        missing,
+        estimated,
+        informal,
+        spelling,
+        offline,
+        phraseError,
+      } = data;
+      $("#pron").innerHTML =
+        '<option value="">All readings</option>' +
+        variants
+          .map(
+            (p, i) =>
+              '<option value="' + i + '">' + esc(p.join(" ")) + "</option>",
+          )
+          .join("");
+      $("#pron").value = filter.pron || "";
+      let rows = data.rows;
+      if (rhymeView === "common")
+        rows = rows
+          .filter(
+            (x) =>
+              x.record.freq >= 2 && !x.word.includes(" ") && x.strength >= 79,
+          )
+          .sort(
+            (a, b) => b.strength - a.strength || b.record.freq - a.record.freq,
+          )
+          .slice(0, 30);
+      $(".result-views").hidden =
+        filter.mode !== "Rhymes only" ||
+        filter.kind === "Phrases" ||
+        filter.focusSound !== "End rhyme";
+      if (filter.mode === "Related words only") rows = data.rows;
+      if (variants.length) rememberSearch(word);
+      const notes = [
+        filter.mode !== "Related words only" &&
+        rhymeView === "all" &&
+        rows.length &&
+        rows.length < 4 &&
+        filter.range < 50
+          ? "Try moving toward Creative for more sounds."
+          : "",
+        estimated ? "Estimated pronunciation" : "",
+        informal ? "Informal reading" : "",
+        missing.length ? "Unknown words: " + missing.join(", ") : "",
+        filter.accent ? "Adjusted sounds" : "",
+        offline ? "Related data unavailable. Reconnect to retry." : "",
+        phraseError ? "Phrases unavailable. Reload to retry." : "",
+      ].filter(Boolean);
+      status.dataset.state = rows.length ? "done" : "empty";
+      status.innerHTML =
+        "<strong>" +
+        esc(word) +
+        "</strong> · " +
+        rows.length +
+        " results" +
+        (variants.length
+          ? " · " +
+            SoundSearch.stress(variants[+filter.pron || 0] || variants[0])
+              .length +
+            " syll."
+          : "") +
+        (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
+      if (!rows.length)
+        results.innerHTML =
+          '<p id="empty">' +
+          (!variants.length
+            ? "No pronunciation found. Check spelling."
+            : filter.mode === "Related words only"
+              ? "No associations available for this word."
+              : "No matches here. Try Creative, Full results or reset filters.") +
+          "</p>" +
+          (spelling || [])
+            .map(
+              (w) =>
+                '<button class="ghost" data-search="' +
+                esc(w) +
+                '">' +
+                esc(w) +
+                "</button>",
+            )
+            .join("");
+      expanded = new Set(restoring ? saved.expanded : []);
+      index = 0;
+      const more = document.createElement("button");
+      more.className = "ghost next";
+      more.textContent = "Show more";
+      let list, tier;
+      function append(limit = 80) {
+        const until = Math.min(rows.length, index + limit);
+        while (index < until) {
+          const x = rows[index],
+            w = esc(x.word),
+            group =
+              x.strength === 100 ? "perfect" : x.strength ? "near" : "related";
+          if (tier !== group) {
+            tier = group;
+            const section = document.createElement("section");
+            section.className = "tier";
+            section.dataset.tier = tier;
+            section.innerHTML =
+              "<h2>" +
+              {
+                perfect: "Exact endings",
+                near:
+                  filter.focusSound === "End rhyme"
+                    ? "Close & slant"
+                    : "Sound matches",
+                related: "Related words",
+              }[tier] +
+              '</h2><ol class="rhyme-list" start="' +
+              (index + 1) +
+              '"></ol>';
+            results.append(section);
+            list = section.lastChild;
+          }
+          const li = document.createElement("li");
+          li.className = "rhyme-row";
+          li.value = ++index;
+          const label = x.regional
+            ? "Adjusted"
+            : x.type === "Perfect"
+              ? ""
+              : x.type;
+          li.innerHTML =
+            '<span class="rhyme-rank" aria-hidden="true">' +
+            index +
+            '</span><button class="w ' +
+            (x.on ? "on" : "") +
+            '" data-w="' +
+            w +
+            '" aria-expanded="false"><span>' +
+            w +
+            (label ? "<small>" + label + "</small>" : "") +
+            "</span><small>" +
+            x.syl +
+            ' syll.</small></button><button class="duplicate" aria-label="Copy ' +
+            w +
+            '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
+            starBtn(x.word, "word");
+          list.append(li);
+          if (expanded.has(x.word)) open(li, x);
+        }
+        if (index < rows.length) results.append(more);
+        else {
+          listener?.disconnect();
+          more.remove();
+        }
+      }
+      results.onclick = async (e) => {
+        const li = e.target.closest(".rhyme-row");
+        if (!li) return;
+        const x = rows[li.value - 1];
+        if (e.target.closest(".w")) {
+          if (li.querySelector(".info")) {
+            li.lastChild.remove();
+            expanded.delete(x.word);
+            li.querySelector(".w").setAttribute("aria-expanded", "false");
+          } else open(li, x);
+          persist();
+        }
+        const copy = e.target.closest(".duplicate");
+        if (copy) {
+          const icon = copy.innerHTML;
+          try {
+            await navigator.clipboard.writeText(x.word);
+            copy.textContent = "✓";
+          } catch (err) {
+            console.warn(err);
+            copy.textContent = "Error";
+          }
+          setTimeout(() => (copy.innerHTML = icon), 1200);
+        }
+      };
+      listener = new IntersectionObserver(
+        (entries) => {
+          if (!signal.aborted && entries.some((e) => e.isIntersecting))
+            append();
+        },
+        { rootMargin: "400px" },
+      );
+      more.onclick = () => append();
+      append(restoring ? Math.max(80, saved.index || 0) : 80);
+      if (more.isConnected) listener.observe(more);
+      if (restoring) requestAnimationFrame(() => scrollTo(0, saved.y || 0));
+      if (!restoring) persist();
+    } catch (e) {
+      if (!signal.aborted) {
+        console.error(new Date().toISOString(), e);
+        showErr("Search unavailable. Reload to retry. " + e.message);
+      }
+    }
+  }
+  function phones(ph) {
+    // Approximate breaks put the last intervening consonant with the following vowel.
+    const groups = [[]];
+    let nucleus = false;
+    for (const p of ph) {
+      if (/\d$/.test(p)) {
+        const prev = groups.at(-1);
+        if (nucleus) groups.push(/\d$/.test(prev.at(-1)) ? [] : [prev.pop()]);
+        nucleus = true;
+      }
+      groups.at(-1).push(p);
+    }
+    return groups
+      .map((g) =>
+        g.map((p) => (/1$/.test(p) ? "<b>" + p + "</b>" : p)).join(" "),
+      )
+      .join(" · ");
+  }
+  const dict = new Map();
+  async function open(li, x) {
+    expanded.add(x.word);
+    li.querySelector(".w").setAttribute("aria-expanded", "true");
+    const info = document.createElement("div");
+    info.className = "info";
+    li.append(info);
+    const { tail, strip } = soundData(),
+      ending = (ph) => tail(ph).map(strip).join(" ");
+    const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
+    const classification =
+      { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
+      "multisyllabic";
+    const why = x.strength
+      ? x.type +
+        " · " +
+        x.strength +
+        "/100 · " +
+        (x.type === "Beginning"
+          ? x.original[0] + " → " + x.raw[0]
+          : ending(x.original) + " → " + ending(x.raw))
+      : "Meaning association only";
+    const meter = SoundSearch.stress(x.raw)
+      .split("")
+      .map((n) => ["weak", "strong", "secondary"][n])
+      .join(" · ");
+    info.innerHTML =
+      "<strong>" +
+      esc(why) +
+      "</strong><br>" +
+      x.record.prons.map(phones).join("<br>") +
+      "<br>" +
+      meter +
+      (x.strength === 100 ? " · " + classification : "") +
+      (x.m > 1 ? " · " + x.m + " matching vowels in the ending" : "") +
+      "<br>" +
+      esc(x.record.pos.join(", ")) +
+      " · " +
+      esc(
+        x.record.conf === "phrase"
+          ? "Phrase · combined reading"
+          : x.record.conf === "dict"
+            ? "CMUdict"
+            : "Derived reading",
+      ) +
+      '<div class="actions"><button class="ghost" data-search="' +
+      esc(x.word) +
+      '">Find rhymes</button><button class="ghost bins" data-insert="' +
+      esc(x.word) +
+      '">Insert</button></div><div class="senses">Looking up senses…</div>';
+    if ("speechSynthesis" in window) {
+      const audio = document.createElement("button");
+      audio.className = "ghost";
+      audio.textContent = "Hear word";
+      audio.onclick = () => {
+        const u = new SpeechSynthesisUtterance(x.word);
+        u.lang = "en-US";
+        u.onerror = () => (audio.textContent = "Voice unavailable");
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      };
+      info.querySelector(".actions").append(audio);
+    }
+    const box = info.lastChild;
+    try {
+      const letter = x.word[0];
+      if (!dict.has(letter)) {
+        if (dict.size >= 3) dict.delete(dict.keys().next().value);
+        dict.set(
+          letter,
+          fetch("data/definitions/" + letter + ".json").then((r) => {
+            if (!r.ok) throw Error(r.status);
+            return r.json();
+          }),
+        );
+      }
+      const entries = await dict.get(letter);
+      const senses = Object.hasOwn(entries, x.word) ? entries[x.word] : [];
+      box.innerHTML = senses.length
+        ? senses
+            .map(
+              ([pos, gloss, syn, ant], i) =>
+                "<details " +
+                (!i ? "open" : "") +
+                "><summary>" +
+                esc(pos) +
+                " · " +
+                (i + 1) +
+                "</summary>" +
+                esc(gloss) +
+                (syn.length
+                  ? "<p>Synonyms · " + esc(syn.join(", ")) + "</p>"
+                  : "") +
+                (ant.length
+                  ? "<p>Opposites · " + esc(ant.join(", ")) + "</p>"
+                  : "") +
+                "</details>",
+            )
+            .join("") +
+          '<a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a>'
+        : "No WordNet entry for this form.";
+    } catch (err) {
+      dict.delete(x.word[0]);
+      console.warn("Definition", err);
+      box.textContent = "Definition unavailable. Reconnect and reopen.";
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-search]");
+    if (button) go(button.dataset.search);
+  });
+  $("#bankBox").insertAdjacentHTML(
+    "beforeend",
+    '<button class="ghost" id="undoSave" disabled>Undo</button> <label>Collection <input id="collection" maxlength="64" placeholder="Song name"></label><button class="ghost" id="store">Save collection</button><div id="collections"></div>',
+  );
+  let undo;
+  function beforeBank() {
+    undo = bankRead();
+    $("#undoSave").disabled = false;
+  }
+  $("#undoSave").onclick = () => {
+    if (undo) bankWrite(undo);
+  };
+  const lists = new Map(read("song-collections", []));
+  function display() {
+    const box = $("#collections");
+    box.replaceChildren();
+    lists.forEach((items, name) => {
+      const btn = document.createElement("button");
+      btn.className = "ghost";
+      btn.textContent = "Load " + name + " (" + items.length + ")";
+      btn.onclick = () => {
+        bankWrite(items);
+        $("#collection").value = name;
+      };
+      box.append(btn);
+    });
+  }
+  $("#store").onclick = () => {
+    const name = value("collection").trim();
+    if (!name) {
+      $("#collection").focus();
+      return;
+    }
+    if (lists.has(name) && !confirm("Replace this saved collection?")) return;
+    lists.set(name, bankRead());
+    save("song-collections", [...lists]);
+    display();
+  };
+  display();
+  $("#padStats").insertAdjacentHTML(
+    "afterend",
+    '<details id="beats"><summary>Cadence & repeated words</summary><div></div></details>',
+  );
+  function scan(lines) {
+    const prior = [];
+    const links = [];
+    const { W, matched } = soundData();
+    for (const [i, line] of lines.entries()) {
+      if (!line.words.length) {
+        prior.length = 0;
+        continue;
+      }
+      const last = line.words.at(-1).norm;
+      const ph = line.words
+        .slice(-5)
+        .flatMap((w) => W.info.get(w.norm)?.prons[0] || []);
+      for (const entry of prior) {
+        const count = matched(entry.ph, ph);
+        if (count >= 2 && last !== entry.last)
+          links.push(
+            "Lines " +
+              (entry.i + 1) +
+              " & " +
+              (i + 1) +
+              " · " +
+              count +
+              " matching syllables",
+          );
+      }
+      prior.push({ last, i, ph });
+    }
+    $("#beats").querySelector(".links")?.remove();
+    const linksBox = document.createElement("p");
+    linksBox.className = "links";
+    linksBox.textContent = links.join(" / ");
+    $("#beats").append(linksBox);
+
+    const counts = new Map();
+    const bars = lines.map((line, i) => {
+      const words = line.words || [];
+      for (const { norm } of words)
+        counts.set(norm, (counts.get(norm) || 0) + 1);
+      return words.length
+        ? "<p>" +
+            (i + 1) +
+            " · " +
+            words
+              .map((w) =>
+                esc(w.stress.replaceAll("/", "●").replaceAll("u", "○")),
+              )
+              .join(" ") +
+            "</p>"
+        : "";
+    });
+    $("#beats div").innerHTML =
+      "● Strong · ○ Weak · dictionary estimate<p>" +
+      [...counts]
+        .filter(([, n]) => n > 1)
+        .sort((a, b) => b[1] - a[1])
+        .map(([w, n]) => esc(w) + " ×" + n)
+        .join(", ") +
+      "</p>" +
+      bars.join("");
+  }
+  return { find, restore, beforeBank, scan };
+})();

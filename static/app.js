@@ -39,7 +39,7 @@ q.addEventListener('blur',()=>{sugSeq++;clearTimeout(sugTimer);const marker=sugS
 $('#f').addEventListener('submit',e=>{e.preventDefault();search()});
 ['#syl','#pos','#freq','#minl','#maxl','#sort','#match'].forEach(s=>$(s).addEventListener('change',()=>q.value.trim()&&search()));
 results.addEventListener('click',e=>{
-  const w=e.target.closest('.w');if(w){q.value=w.dataset.w;search();scrollTo(0,0)}
+  if(window.songSheet)return;const w=e.target.closest('.w');if(w){q.value=w.dataset.w;search();scrollTo(0,0)}
 });
 const HISTORY_KEY='rhymer-recent-searches';
 function recentSearches(){
@@ -64,6 +64,7 @@ async function search({lookupMeaning=true}={}){closeSug();ctrl?.abort();lastRhym
   const dictionary=window.RhymerMeanings;
   if(lookupMeaning)dictionary?.lookup(w);
   if(!w){showErr('Please enter a word.');return}
+  if(window.songSheet)return window.songSheet.find(w,request.signal);
   const p=themeParams(new URLSearchParams({word:w,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
   history.replaceState(null,'','?'+new URLSearchParams({w})+location.hash);
@@ -174,6 +175,7 @@ async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=p
       if(!l.words.length)return '<li class="blank"></li>';
       const tip=l.plan==='hit'?'matches the target scheme':l.plan==='miss'?'does not match the target scheme':l.plan==='need'?'still needs a rhyme':(l.match?l.match+' rhyme':'new rhyme sound');
       return `<li data-n="${i+1}"><span class="syl" title="syllables">${l.syllables}</span><span class="let${l.match?' m-'+l.match:''}${l.plan?' plan-'+l.plan:''}" style="--c:${LCOL[(l.letter.charCodeAt(0)-65)%LCOL.length]}" title="${esc(tip)}">${l.letter}</span><button type="button" class="endw" data-w="${esc(l.end)}">${esc(l.end)}</button>${starBtn(l.end,'word')}</li>`}).join('');
+    window.songSheet?.scan(d.lines);
     const internal=d.lines.flatMap((l,i)=>(l.internal||[]).map(x=>({...x,line:i+1})));
     $('#internalCount').textContent=String(internal.length);
     $('#internalList').innerHTML=internal.length?internal.slice(0,120).map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join('')+(internal.length>120?'<li>Showing the first 120 pairs.</li>':''):'<li>No internal rhymes found yet.</li>';
@@ -201,14 +203,14 @@ $('#padPlan').addEventListener('input',()=>{localStorage.setItem('rhymer-plan',$
 // ---------------- word bank (separate from rhymer-pad) ----------------
 const BANK_KEY='rhymer-bank';
 let bankSet=new Set();
-function bankRead(){try{const a=JSON.parse(localStorage.getItem(BANK_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&x.text&&x.text.length<=200).slice(0,200):[]}catch(e){return []}}
+function bankRead(){try{const a=JSON.parse(localStorage.getItem(BANK_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&x.text&&x.text.length<=200):[]}catch(e){return []}}
 function bankHas(text){return bankSet.has(String(text||'').toLowerCase())}
 function renderBank(){const a=bankRead();bankSet=new Set(a.map(x=>x.text.toLowerCase()));
   const html=a.length?a.map(x=>`<span class="bankitem"><span class="banktxt">${esc(x.text)}</span><button type="button" class="ghost bcopy" data-copy="${esc(x.text)}">Copy</button><button type="button" class="ghost bins" data-insert="${esc(x.text)}" data-kind="${esc(x.kind||'word')}">Insert</button><button type="button" class="star on" data-save="${esc(x.text)}" data-kind="${esc(x.kind||'word')}" aria-pressed="true" aria-label="Remove from word bank">★</button></span>`).join(''):'<p class="hint">Nothing saved yet. Tap ★ on a rhyme, phrase, or line.</p>';
   ['#bankList','#padBank'].forEach(id=>{const n=$(id);if(n)n.innerHTML=html});
   const n=a.length;const c=$('#bankCount');if(c)c.textContent=String(n);const c2=$('#padBankCount');if(c2)c2.textContent=String(n);
   document.querySelectorAll('.star[data-save]').forEach(s=>{const on=bankHas(s.dataset.save);s.classList.toggle('on',on);s.setAttribute('aria-pressed',on?'true':'false');s.setAttribute('aria-label',on?'Remove from word bank':'Save to word bank')})}
-function bankWrite(a){localStorage.setItem(BANK_KEY,JSON.stringify(a.slice(0,200)));renderBank()}
+function bankWrite(a){window.songSheet?.beforeBank();localStorage.setItem(BANK_KEY,JSON.stringify(a));renderBank()}
 function bankToggle(text,kind){text=String(text||'').trim().slice(0,200);if(!text)return;const a=bankRead();const i=a.findIndex(x=>x.text.toLowerCase()===text.toLowerCase());
   if(i>=0)a.splice(i,1);else a.unshift({text,kind:kind||'word'});bankWrite(a)}
 function starBtn(text,kind){const on=bankHas(text);return `<button type="button" class="star${on?' on':''}" data-save="${esc(text)}" data-kind="${kind||'word'}" aria-pressed="${on}" aria-label="${on?'Remove from word bank':'Save to word bank'}">★</button>`}
@@ -226,8 +228,8 @@ renderBank();
 (async()=>{const on=localStorage.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
   if(on==='1'){tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value)}
   showTab(location.hash.slice(1));
-  const restored=init||recentSearches()[0];
-  if(restored){q.value=restored;search({lookupMeaning:!!init})}
+  const restored=window.songSheet?.restore()??(init||recentSearches()[0]);
+  if(restored&&!q.value){q.value=restored;search({lookupMeaning:!!init})}
 })();
 
 // ---------------- optional AI line writer ----------------

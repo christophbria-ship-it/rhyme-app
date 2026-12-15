@@ -4,3 +4,4 @@ __pycache__/
 server.log
 site/
 prep.log
+/data/wordnet.zip

@@ -1,4 +1,4 @@
-# Words That Kind of Sound Similar. Com
+# Words That Kind of Sound Similar . Com
 
 A sound-first rhyming dictionary and songwriting workspace, formerly Rhymer. The existing URL, installed-app identity, and on-device storage keys remain unchanged so the rename does not strand saved lyrics, settings, or favorites.
 Perfect, near, slant and multi-syllable rhymes for 251,317 words (125,938 CMUdict + 20,876 rule-derived inflections + 104,503 g2p_en-generated), with syllable / part-of-speech / popularity / length filters.
@@ -6,7 +6,17 @@ Data: CMU Pronouncing Dictionary, wordfreq 'large' English list + zipf frequenci
 Generated pronunciations are lower confidence (`conf`: dict > derived > g2p), ranked after dictionary words, and shown in italics.
 `prepare_words.py` (needs `pip install wordfreq g2p_en`) regenerates `data/extra_words.tsv` and `data/zipf.tsv`; set `TARGET` for vocabulary size.
 
-## Reading rhyme results
+## Published songwriting search
+
+Build with Python 3.12 using `python build_index.py && python build_static.py` and serve `site/` over localhost or HTTPS. The first static build downloads Princeton WordNet 3.0 from the NLTK archive and checks its SHA-256. For disconnected builds, put the archive at `data/wordnet.zip` first. The WordNet license ships in the site alongside the data. Only the published static build loads the new search and dictionary. The development server retains the original Python interface.
+
+The search compares CMU phones, primary and secondary stress, coda edits, vowel runs and meter. The displayed strength is a rule-based similarity rating, not a probability. Relevance adds frequency, stress pattern, theme and genre weights. Exact endings score 100. Move the slider right to admit stress shifts, family, additive, subtractive and looser sound matches. Starting sounds, assonance, consonance and embedded sounds are separate searches. Use Filters & sort to select the final word’s pronunciation.
+
+The static edition uses one continuous numbered column with batches of 80. Tap a result for its phones, approximate syllable boundaries, stresses and available WordNet senses. Voice playback depends on the browser. The phrases use the repository’s Wiktionary-derived expression list plus a small set of hand-selected phrases and lines. Their readings combine component phones. Related words use the existing association model. Definition files and association vectors load on demand and are cached after use. The main index and phrase file are precached for offline use.
+
+Search state, expanded results, recent searches, collections and lyrics are stored on this device. Clear site storage to remove all saved data. Lyrics stay local unless you explicitly request AI suggestions. Sound adjustments model selected mergers and reductions only. The common-profanity filter is a short blocklist. Genre boosts use small curated lists.
+
+## Reading rhyme results on the Python server
 Main search results use numbered, outlined rows. Numbers continue across syllable groups and rhyme tiers. Phone screens show one word per row; wider screens use two or three columns in left-to-right reading order. **30 common rhymes** shows up to 30 frequency-ranked matches, with perfect rhymes before genuinely close rhymes. **Full results** restores the wider list without clearing the search or changing other filters.
 
 The Rhymes tab uses the verified-word filter: it does not show guessed pronunciations, known case-only proper names or abbreviations, loose slants, or coined spellings. Standard dictionary-backed forms, including supported inflections, are allowed. Perfect results match the sounds from the last stressed vowel. Close results match the vowel pattern with small consonant differences (for example, *tickets* and *biscuits*). Theme can prioritize matching words or restrict matches to the theme; it does not add unrelated words to search. Pronunciation coverage is primarily U.S. English and not exhaustive.

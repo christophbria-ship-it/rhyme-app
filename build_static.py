@@ -29,8 +29,8 @@ html = html.replace(install_slot, """<link rel="manifest" href="manifest.webmani
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Words That Kind of Sound Similar. Com">
-<meta name="application-name" content="Words That Kind of Sound Similar. Com">""")
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Words That Kind of Sound Similar . Com">
+<meta name="application-name" content="Words That Kind of Sound Similar . Com">""")
 html = html.replace('<script src="/app.js"></script>', '<script src="/app.js"></script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).then(r=>window.SW_REG=r).catch(e=>console.warn("SW failed",e)));</script>')
 html = html.replace('href="/app.css"', 'href="app.css"')
 # AI worker endpoint for the static site (no secrets: the worker holds the Workers AI binding)
@@ -38,13 +38,18 @@ ai_url = os.environ.get("RHYMER_AI_URL") or (open(os.path.join(ROOT, "worker", "
 ai_base = ai_url.rstrip("/") + "/" if ai_url else ""
 open(os.path.join(OUT, "config.js"), "w").write(f"window.RHYMER_AI_BASE={json.dumps(ai_base)};window.RHYMER_AI_URL={json.dumps(ai_base + 'lines' if ai_base else '')};\n")
 html = html.replace('<script src="api-shim.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script>').replace('<script src="/app.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script><script src="app.js"></script>')
+html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script></body>')
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
+import build_lexicon
+build_lexicon.build(OUT, d["info"])
+for asset in ("sounds.js","songsheet.js","songsheet.css"):
+    shutil.copy(os.path.join(ROOT,"static",asset),OUT)
 # service worker: precache list + content-hash version
 import hashlib
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
 # association shards are fetched lazily and cached at runtime by the service worker (not precached)
-assets = ["./"] + [a for a in allfiles if not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
+assets = ["./"] + [a for a in allfiles if not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
 h = hashlib.sha256(b"rhymer-v6")
 for a in allfiles: h.update(a.encode()); h.update(open(os.path.join(OUT, a), "rb").read())
 sw = open(os.path.join(ROOT, "static", "sw.js")).read().replace("__VERSION__", h.hexdigest()[:12]).replace("__ASSETS__", json.dumps(assets))
