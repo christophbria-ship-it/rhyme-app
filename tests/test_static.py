@@ -464,3 +464,15 @@ def test_mood_and_unusual_phones(browser, site_url):
       if(!result.lines[0].internal.some(pair=>pair.left==="night"&&pair.right==="light"))throw Error("late internal rhyme")
     }""")
     pg.close()
+
+
+def test_empty_result_exploration_is_manual(browser, site_url):
+    pg=browser.new_page()
+    pg.goto(site_url+"?w=wonderful")
+    expect(pg.locator("#exploreSounds")).to_be_visible(timeout=30000)
+    assert pg.locator("#range").input_value()=="24"
+    pg.click("#exploreSounds")
+    expect(pg.locator("#status")).to_have_attribute("data-state","done")
+    assert pg.locator("#range").input_value()=="100"
+    assert pg.locator(".tier[data-tier=perfect]").count()==0
+    pg.close()

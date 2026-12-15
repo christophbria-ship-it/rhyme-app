@@ -460,6 +460,24 @@ window.songSheet = (() => {
                 "</button>",
             )
             .join("");
+      if (
+        !rows.length &&
+        variants.length &&
+        filter.mode !== "Related words only" &&
+        filter.focusSound === "End rhyme" &&
+        +filter.range < 100 &&
+        rhymeView === "all"
+      ) {
+        const explore = document.createElement("button");
+        explore.id = "exploreSounds";
+        explore.className = "ghost";
+        explore.textContent = "Explore looser matches";
+        explore.onclick = () => {
+          $("#range").value = "100";
+          $("#range").dispatchEvent(new Event("change"));
+        };
+        results.append(explore);
+      }
       expanded = new Set(restoring ? saved.expanded : []);
       index = 0;
       const more = document.createElement("button");
@@ -497,11 +515,13 @@ window.songSheet = (() => {
           const li = document.createElement("li");
           li.className = "rhyme-row";
           li.value = ++index;
-          const label = x.regional
-            ? "Adjusted"
-            : x.type === "Perfect"
-              ? ""
-              : x.type;
+          const label = x.variant
+            ? "Similar spelling"
+            : x.regional
+              ? "Adjusted"
+              : x.type === "Perfect"
+                ? ""
+                : x.type;
           li.innerHTML =
             '<span class="rhyme-rank" aria-hidden="true">' +
             index +

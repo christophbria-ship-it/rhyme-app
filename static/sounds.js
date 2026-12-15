@@ -160,6 +160,7 @@ window.SoundSearch = (() => {
       isV,
       segments,
       closeCodaScore,
+      consSim,
       matched,
       verifiedResultWord,
       relatedSet,
@@ -494,7 +495,8 @@ window.SoundSearch = (() => {
               type = "Weak vowel shift";
               strength = 84;
             } else if (asson) {
-              const close = closeCodaScore(sig, segments(ph));
+              const candidateSegments = segments(ph);
+              const close = closeCodaScore(sig, candidateSegments);
               if (close) {
                 type = "Close";
                 strength = 79 + Math.round(10 * close);
@@ -521,7 +523,11 @@ window.SoundSearch = (() => {
                 strength = 69;
               } else {
                 type = "Slant";
-                strength = 40 + Math.round((18 * m) / Math.max(1, syl));
+                // The vowel sequence already agrees. Distinguish a similar coda from a vowel-only echo.
+                const similarity = consSim(sig, candidateSegments);
+                strength =
+                  32 +
+                  Math.round(24 * similarity + (10 * m) / Math.max(1, syl));
               }
             } else if (
               m &&
@@ -559,8 +565,11 @@ window.SoundSearch = (() => {
             backing.at(-1 - shared) === other.at(-1 - shared)
           )
             shared++;
+          const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
+          const variant = last.length >= 4 && root(last) === root(parts.at(-1));
           const score =
-            strength +
+            strength -
+            (variant ? 16 : 0) +
             Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3) -
             (W.lex.stop.has(word) ? 6 : 0) -
             (record.conf === "derived" ? 1 : 0) +
@@ -587,6 +596,7 @@ window.SoundSearch = (() => {
               type,
               strength,
               score,
+              variant,
               adjustedQuery: target,
               adjustedWord: ph,
               regional:

@@ -69,24 +69,3 @@ def build(out, info):
     for prefix, entries in shards.items():
         if prefix.isalpha():
             (dest / (prefix+'.json')).write_text(json.dumps(entries,separators=(',',':')))
-
-    # Seed terms plus synonyms from a sense whose gloss explicitly names the feeling.
-    # A tag indicates a possible association, not the sentiment of a whole line.
-    moods = {
-        'Joy': 'joy happy happiness joyful delight delighted bliss cheerful cheers celebrate celebration sunshine laugh laughter smile smiling glad playful merry elated pleasure thrilled bright',
-        'Grief': 'grief sad sorrow sadness lonely loneliness despair loss tears mourning regret mourn cry crying heartbreak broken weep sorrowful pain misery miserable tragic mournful grief',
-        'Anger': 'anger angry fury furious rage hate hatred wrath bitter resentment resent scream fight riot outrage mad revenge spite temper hostility hostile defiant',
-        'Fear': 'fear afraid terror panic anxiety anxious dread horror fright frightened scared worry worried danger nightmare terror haunted haunting eerie nervous threat',
-        'Hope': 'hope hopeful faith believe trust dream dreams promise dawn light tomorrow wish better heal rise courage brave future freedom survive triumph victory',
-        'Love': 'love lover loving beloved romance tender tenderness kiss darling heart affection passion devotion desire intimacy embrace adore sweetheart longing touch',
-        'Calm': 'peace calm still quiet rest peaceful silence gentle serene serenity tranquil soothing ease relaxed harmony comfort safe breathe soft slow',
-    }
-    index = {}
-    for mood, seed in moods.items():
-        terms = set(seed.split())
-        for word in list(terms):
-            for _, gloss, synonyms, _ in shards[word[0]].get(word, []):
-                if re.search(r'\b'+mood.lower()+r'\b',gloss.lower()):
-                    terms.update(t.lower() for t in synonyms if t.lower() in info)
-        index[mood] = sorted(terms)
-    (out / 'feelings.json').write_text(json.dumps(index))

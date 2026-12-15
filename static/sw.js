@@ -12,7 +12,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("message", e => { if (e.data === "version") e.source.postMessage({version: VERSION}); });
 self.addEventListener("fetch", e => {
-  const req = e.request; if (req.method !== "GET" || req.cache === "no-store") return;
+  const req = e.request; if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     // Cache first so the shell opens offline. If that entry is missing and the network fails,
