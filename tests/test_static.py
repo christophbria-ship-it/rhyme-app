@@ -508,3 +508,51 @@ def test_sparse_result_widens_in_steps(browser, site_url):
     expect(pg.locator("#range")).to_have_value("46")
     expect(pg.locator("[data-w=werewolf]")).to_be_visible()
     pg.close()
+
+
+@pytest.mark.parametrize("fault", ["blocked", "full"])
+def test_storage_failure_preserves_editor(browser, site_url, fault):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.add_init_script("""
+        localStorage.setItem('rhymer-pad', 'Original');
+        window.realStore = localStorage;
+        window.restoreWrites = Storage.prototype.setItem;
+        Object.defineProperty(navigator, 'clipboard', {value: undefined});
+        document.execCommand = () => false;
+    """ + ("""
+        Object.defineProperty(window, 'localStorage', {configurable:true, get(){
+          throw new DOMException('Denied','SecurityError')
+        }});
+    """ if fault == "blocked" else """
+        Storage.prototype.setItem = () => {throw new DOMException('Full','QuotaExceededError')};
+    """))
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("[data-w=regret]")).to_be_visible(timeout=30000)
+    expect(page.locator("#saveWarning")).to_be_visible()
+    page.click('#results .star[data-save=regret]')
+    expect(page.locator("#bankCount")).to_have_text("1")
+    page.click("#t-pad")
+    expect(page.locator("#pad")).to_have_value("" if fault == "blocked" else "Original")
+    page.fill("#pad", "night\nlight")
+    expect(page.locator("#scheme")).to_contain_text("AA")
+    expect(page.locator("#padSaved")).to_contain_text("Not saved")
+    expect(page.locator("#saveWarning")).to_be_visible()
+    page.click("#padCopy")
+    expect(page.locator("#padSaved")).to_contain_text("Copy failed")
+    with page.expect_download() as item:
+        page.click("#padDownload")
+    assert item.value.path().read_text() == "night\nlight"
+    page.evaluate("""() => {
+        Storage.prototype.setItem=window.restoreWrites;
+        if (!window.realStore) throw Error('missing test storage');
+    }""")
+    if fault == "blocked":
+        page.evaluate("Object.defineProperty(window,'localStorage',{value:window.realStore})")
+    page.fill("#pad", "new line")
+    expected = "Original" if fault == "blocked" else "new line"
+    assert page.evaluate("realStore.getItem('rhymer-pad')") == expected
+    expect(page.locator("#padSaved")).to_contain_text("Not saved" if fault == "blocked" else "Saved")
+    assert not errors
+    page.close()

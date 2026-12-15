@@ -43,3 +43,9 @@ The local full suite passed 293 tests before the final ranking and empty-state c
 The [phone preview](https://christophbria-ship-it.github.io/rhyme-app/phone/) uses separate local storage keys, service worker cache names and a distinct manifest. The preview source is under phone/ on main. Preserve the manual save promotion and retention tests from 16ffb04 when integrating future changes. Download a backup before clearing browser storage. Device-local copies share the origin storage quota.
 
 The next development changes group repeated multisyllabic endings by sound within a stanza, label the 27th distinct rhyme AA instead of collapsing everything after Z, include late words in density, offer first-letter corrections and let the writer widen sparse results voluntarily. A 342-line song test checks the final pair and unchanged text. A separate 1,002-line local check found the final motion/ocean pair. These are functional checks, not measurements on a physical phone. The legacy Python server does not include these changes.
+
+### Storage failure checks
+
+Development handles denied reads and quota failures in the editor, history, preferences, collections and word bank. A warning explains when changes exist only in the active tab. Download lyrics before leaving that tab. If a key was unreadable when opened, writes to that key stay in memory for the rest of the session to avoid replacing an unseen saved draft. A quota failure can recover on the next successful edit.
+
+The two storage tests simulate browser exceptions, confirm that search and scheme analysis still run, check the exact downloaded text and force both clipboard methods to fail. They also verify that a restored storage permission cannot overwrite an unseen draft, while a subsequent edit after a quota failure persists. Actual Android storage eviction and process termination still require device testing.

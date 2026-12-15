@@ -3,7 +3,7 @@ window.songSheet = (() => {
     value = (id) => document.getElementById(id).value;
   function read(k, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(k)) ?? fallback;
+      return JSON.parse(deviceStore.getItem(k)) ?? fallback;
     } catch (e) {
       console.warn(k, e);
       return fallback;
@@ -12,7 +12,7 @@ window.songSheet = (() => {
   const saved = read(key, {});
   function save(k, v) {
     try {
-      localStorage.setItem(k, JSON.stringify(v));
+      deviceStore.setItem(k, JSON.stringify(v));
     } catch (e) {
       console.error(k, e);
       $("#saveWarning").hidden = false;
@@ -138,7 +138,7 @@ window.songSheet = (() => {
         "Related words only",
         "Rhymes and related words",
       ]) +
-      '<label class="range">Exact <input aria-label="Rhyme flexibility" type="range" id="range" value="24" min="0" max="100"> Creative</label></div><p id="saveWarning" role="alert" hidden>Device storage is full or blocked. Changes may not persist.</p>',
+      '<label class="range">Exact <input aria-label="Rhyme flexibility" type="range" id="range" value="24" min="0" max="100"> Creative</label></div>',
   );
   $(".result-views").after($("#themebar"));
   const moveTheme = () => {
@@ -308,7 +308,7 @@ window.songSheet = (() => {
     });
   function saveView() {
     try {
-      localStorage.setItem(VIEW_KEY, rhymeView);
+      deviceStore.setItem(VIEW_KEY, rhymeView);
     } catch (err) {
       console.warn(err);
     }
