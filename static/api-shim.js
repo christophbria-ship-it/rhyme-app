@@ -56,7 +56,16 @@ function consSim(a,b){if(a.length!==b.length||!a.length)return 0;let tot=0;
     if(!x.length&&!y.length)sc=1;else if(!x.length||!y.length)sc=0;
     else{const p=x[x.length-1],q=y[y.length-1];sc=p===q?1:FAM[p]===FAM[q]?0.8:MANNER[p]===MANNER[q]?0.6:0.2;if(x.length!==y.length)sc*=0.8}
     tot+=sc}return tot/a.length}
-function matched(a,b){a=a.map(strip);b=b.map(strip);let n=0;for(let i=1;i<=Math.min(a.length,b.length);i++){if(a[a.length-i]!==b[b.length-i])break;if(VOWELS.has(a[a.length-i]))n++}return n}
+// Compare from the end so a short candidate never scans a whole verse.
+function matched(a,b){
+  let n=0;
+  for(let i=1;i<=Math.min(a.length,b.length);i++){
+    const phone=strip(a[a.length-i]);
+    if(phone!==strip(b[b.length-i]))break;
+    if(VOWELS.has(phone))n++;
+  }
+  return n;
+}
 let W=null;const ready=(async()=>{
   const base=new URL('data/',document.baseURI),man=await(await fetch(new URL('manifest.json',base))).json();
   const themeData=fetch(new URL('themes.json',base)).then(r=>r.ok?r.json():{}).catch(e=>{console.warn('Themes unavailable',e);return {}});

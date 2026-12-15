@@ -119,13 +119,14 @@ window.SoundSearch = (() => {
   const coarse =
     /\b(?:fuck\w*|motherfuck\w*|shit\w*|cunts?|assholes?|bitch\w*|dicks?|piss\w*|bullshit|cock|pussy|bastard\w*)\b/;
   function resolve(text, W) {
+    const stretched = /([a-z])\1{2,}/i.test(text);
     const tokens = normalize(
       text.replace(/([a-z])\1{2,}/gi, (seq, c) => c + c),
     ).flatMap((t) => (W.info.has(t) ? [t] : t.split("-")));
     for (let i = 0; i < tokens.length; i++) {
       const t = tokens[i];
       if (
-        /([a-z])\1{2,}/i.test(text) &&
+        stretched &&
         (!W.info.has(t) || W.info.get(t).conf === "g2p") &&
         /(.)\1/.test(t) &&
         W.info.has(t.replace(/(.)\1/g, "$1"))
@@ -134,9 +135,10 @@ window.SoundSearch = (() => {
     }
     const last = tokens.at(-1) || "";
     if (!last) return { tokens, last, variants: [], missing: [text] };
-    let informal = /([a-z])\1{2,}/i.test(text),
+    const prefix = [];
+    let informal = stretched,
       missing = [],
-      variants = [[]],
+      variants = [],
       estimated = false;
     for (const [i, t] of tokens.entries()) {
       let record = W.info.get(t),
@@ -148,16 +150,15 @@ window.SoundSearch = (() => {
       }
       if (!record) {
         missing.push(t);
-        if (i === tokens.length - 1) variants = [];
         continue;
       }
       estimated ||= record.conf === "g2p";
-      const prefix = variants[0];
-      variants = record.prons.map((raw) =>
-        prefix.concat(
-          drop && raw.at(-1) === "NG" ? [...raw.slice(0, -1), "N"] : raw,
-        ),
-      );
+      // Only the last word offers alternative readings. Build its prefix once.
+      const reading = (raw) =>
+        drop && raw.at(-1) === "NG" ? [...raw.slice(0, -1), "N"] : raw;
+      if (i === tokens.length - 1)
+        variants = record.prons.map((raw) => prefix.concat(reading(raw)));
+      else prefix.push(...reading(record.prons[0]));
     }
     return { tokens, last, variants, missing, informal, estimated };
   }
@@ -398,6 +399,12 @@ window.SoundSearch = (() => {
         end = tail(target),
         sig = segments(target),
         beat = pattern(target),
+        backing = target.filter(isV).map(strip),
+        targetPhones = target.map(strip).join(" "),
+        adjusted = target !== original && target.join(" ") !== original.join(" "),
+        finalSyllables = query.tokens.length > 1
+          ? stress(W.info.get(last)?.prons[0] || original).length
+          : Infinity,
         suffix = end.map(strip).join(" ");
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
@@ -640,7 +647,7 @@ window.SoundSearch = (() => {
             } else if (exact) {
               strength = 100;
               type =
-                ph.map(strip).join(" ") === target.map(strip).join(" ")
+                ph.length === target.length && ph.map(strip).join(" ") === targetPhones
                   ? "Identical"
                   : "Perfect";
             } else if (
@@ -722,12 +729,11 @@ window.SoundSearch = (() => {
             type === "Perfect"
           )
             type = "Mosaic";
-          if (xword(original, raw, query.tokens, W, m) && type === "Perfect")
+          if (m > finalSyllables && type === "Perfect")
             type = "Cross-word";
           if (strength && o.classification && type !== o.classification)
             continue;
-          const backing = target.filter(isV).map(strip),
-            other = ph.filter(isV).map(strip);
+          const other = ph.filter(isV).map(strip);
           let shared = 0;
           while (
             shared < Math.min(backing.length, other.length) &&
@@ -775,8 +781,7 @@ window.SoundSearch = (() => {
               adjustedQuery: target,
               adjustedWord: ph,
               regional:
-                ph.join(" ") !== raw.join(" ") ||
-                target.join(" ") !== original.join(" "),
+                adjusted || (ph !== raw && ph.join(" ") !== raw.join(" ")),
             });
         }
       }
@@ -801,12 +806,6 @@ window.SoundSearch = (() => {
     if ((!o.sort || o.sort === "score") && focus === "End rhyme")
       spreadEndings(result.rows);
     return result;
-  }
-  function xword(original, raw, tokens, W, m) {
-    return (
-      tokens.length > 1 &&
-      m > stress(W.info.get(tokens.at(-1))?.prons[0] || original).length
-    );
   }
   function typo(a, b) {
     if (a.length < b.length) return typo(b, a);

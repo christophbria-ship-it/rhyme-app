@@ -874,3 +874,50 @@ def test_phone_contraction_lookup(browser, site_url, engine):
     page.press("#q", "Enter")
     expect(page.locator("#q")).to_have_value("can't")
     page.close()
+
+
+def test_long_search_preserves_readings_and_bounds_phone_work(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url)
+    page.evaluate("""async () => {
+      await RHYME_READY
+      const data = soundData()
+      const prefix = "walking through the falling snow "
+      const resolve = text => SoundSearch.resolve(text, data.W)
+      const base = resolve(prefix).variants[0]
+      const readings = resolve("read").variants
+      const long = prefix.repeat(600)
+      const full = resolve(long + "read")
+      const expected = Array(600).fill(base).flat()
+      if (readings.length < 2 || full.variants.length !== readings.length ||
+          readings.some((ending, i) =>
+            expected.concat(ending).join(" ") !== full.variants[i].join(" ")))
+        throw Error("Lost part of a long verse or alternate ending")
+      if (resolve(long + "xyzzyzzq").variants.length)
+        throw Error("Unknown last word inherited a previous reading")
+
+      // Count actual work instead of setting a machine-dependent timing threshold.
+      const suffix = new Proxy(["K","AE1","T"], {
+        get(array,key) {
+          if (key === "0") throw Error("Compared beyond the candidate")
+          return array[key]
+        }
+      })
+      if (data.matched(suffix, ["AE0","T"]) !== 1) throw Error("Suffix count")
+      const summary = result => result.rows.map(x =>
+        [x.word, x.m, x.strength, x.type, x.score, x.regional])
+      const reference = summary(await SoundSearch.run(prefix.repeat(10) + "forget"))
+      const original = window.soundData
+      let visits = 0
+      try {
+        window.soundData = () => ({...data, strip: p => { visits++; return data.strip(p) }})
+        const results = summary(await SoundSearch.run(long + "forget"))
+        if (!results.length || JSON.stringify(results) !== JSON.stringify(reference))
+          throw Error("Ranking changed with a distant repeated prefix")
+        if (visits > expected.length * 10)
+          throw Error("Repeated full-query scans: " + visits)
+      } finally {
+        window.soundData = original
+      }
+    }""")
+    page.close()
