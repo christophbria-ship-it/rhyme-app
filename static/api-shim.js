@@ -264,10 +264,61 @@ function expandNumbers(text) {
       return fraction ? spoken + " point " + digits(fraction) : spoken;
     });
 }
+// Only runs of three or more letters signal a held sound. Keep ordinary
+// doubles intact and prune impossible spellings before extending a prefix.
+function hasPrefix(sorted, prefix) {
+  let lo = 0, hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sorted[mid] < prefix) lo = mid + 1;
+    else hi = mid;
+  }
+  return sorted[lo]?.startsWith(prefix);
+}
+
+function heldWord(raw, W, choices) {
+  const word = raw.toLowerCase();
+  if (W.info.get(word)?.conf === "dict") return raw;
+  let prefixes = [""], start = 0;
+  for (const run of word.matchAll(/([a-z])\1{2,}/g)) {
+    const fixed = word.slice(start, run.index);
+    start = run.index + run[0].length;
+    const next = [];
+    for (const prefix of prefixes) {
+      const single = prefix + fixed + run[1];
+      if (!hasPrefix(W.sorted, single)) continue;
+      next.push(single);
+      if (hasPrefix(W.sorted, single + run[1])) next.push(single + run[1]);
+    }
+    if (!next.length) return raw;
+    prefixes = next;
+  }
+  let best = raw, frequency = -1;
+  for (const prefix of prefixes) {
+    const candidate = prefix + word.slice(start);
+    const info = W.info.get(candidate);
+    if (!info || info.conf === "g2p") continue;
+    if (choices && !W.lex.caseOnly.has(candidate) && (info.pos.length || info.freq >= 4.5))
+      choices.push(candidate);
+    if (info.freq > frequency) {
+      best = candidate;
+      frequency = info.freq;
+    }
+  }
+  return best;
+}
+
+function heldReading(text, W, choices) {
+  const held = /([a-z])\1{2,}/i;
+  if (!held.test(text)) return text;
+  if (/^[a-z]+$/i.test(text)) return heldWord(text, W, choices);
+  return text.replace(/[a-z]+/gi, word => held.test(word) ? heldWord(word, W) : word);
+}
+
 const TOKEN=/[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
 const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
-const lookupTokens=text=>expandNumbers(lookupText(text)).match(TOKEN)||[];
-function wordInfo(raw){const w=lookupText(raw).toLowerCase().replace(/^'+|'+$/g,"");const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
+const lookupTokens=text=>expandNumbers(heldReading(lookupText(text), W)).match(TOKEN)||[];
+function wordInfo(raw){const w=heldReading(lookupText(raw), W).toLowerCase().replace(/^'+|'+$/g,"");const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
   let stress=ph.filter(p=>VOWELS.has(strip(p))).map(p=>/[12]$/.test(p)?"/":"u").join("");
   if(!ph.length)stress="u".repeat(Math.max(1,(w.match(/[aeiouy]+/g)||[]).length));
   return{word:raw,norm:w,syllables:stress.length,stress,known:!guessed,keys:[...new Set(pl.map(p=>keys(p).perfect))].sort(),fkeys:[...new Set(pl.map(p=>keys(p).family))].sort()}}
@@ -538,5 +589,5 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,expandNumbers,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

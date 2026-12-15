@@ -109,56 +109,9 @@ window.SoundSearch = (() => {
   }
   const coarse =
     /\b(?:fuck\w*|motherfuck\w*|shit\w*|cunts?|assholes?|bitch\w*|dicks?|piss\w*|bullshit|cock|pussy|bastard\w*)\b/;
-  // Only runs of three or more letters signal a held sound. Keep ordinary
-  // doubles intact and prune impossible spellings before extending a prefix.
-  function hasPrefix(sorted, prefix) {
-    let lo = 0, hi = sorted.length;
-    while (lo < hi) {
-      const mid = (lo + hi) >>> 1;
-      if (sorted[mid] < prefix) lo = mid + 1;
-      else hi = mid;
-    }
-    return sorted[lo]?.startsWith(prefix);
-  }
-
-  function heldWord(raw, W, choices) {
-    const word = raw.toLowerCase();
-    if (W.info.get(word)?.conf === "dict") return raw;
-    let prefixes = [""], start = 0;
-    for (const run of word.matchAll(/([a-z])\1{2,}/g)) {
-      const fixed = word.slice(start, run.index);
-      start = run.index + run[0].length;
-      const next = [];
-      for (const prefix of prefixes) {
-        const single = prefix + fixed + run[1];
-        if (!hasPrefix(W.sorted, single)) continue;
-        next.push(single);
-        if (hasPrefix(W.sorted, single + run[1])) next.push(single + run[1]);
-      }
-      if (!next.length) return raw;
-      prefixes = next;
-    }
-    let best = raw, frequency = -1;
-    for (const prefix of prefixes) {
-      const candidate = prefix + word.slice(start);
-      const info = W.info.get(candidate);
-      if (!info || info.conf === "g2p") continue;
-      if (choices && !W.lex.caseOnly.has(candidate) && (info.pos.length || info.freq >= 4.5))
-        choices.push(candidate);
-      if (info.freq > frequency) {
-        best = candidate;
-        frequency = info.freq;
-      }
-    }
-    return best;
-  }
-
   function resolve(text, W) {
-    const held = /([a-z])\1{2,}/i;
     const choices = [];
-    const readingText = !held.test(text) ? text
-      : /^[a-z]+$/i.test(text) ? heldWord(text, W, choices)
-      : text.replace(/[a-z]+/gi, word => held.test(word) ? heldWord(word, W) : word);
+    const readingText = window.soundData().heldReading(text, W, choices);
     const stretched = readingText !== text;
     const tokens = lyricTokens(readingText, W);
     const last = tokens.at(-1) || "";

@@ -1040,3 +1040,40 @@ def test_held_notes_and_alternate_words_offline(browser, site_url):
       if (read("aaabbb".repeat(5000)).variants.length) throw Error("Unknown long word")
     }""")
     page.close()
+
+
+def test_held_notes_in_lyrics_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    song = "I will faaaall\nDown the wall\nSay goooodbyeee\nTouch the sky\nLet it goooo\nFalling snow"
+    page.click("#t-pad")
+    page.fill("#pad", song)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABBCC", timeout=10000)
+    expect(page.locator("#padLines .syl")).to_have_text(["3"] * 6)
+    expect(page.locator("#padLines .endw")).to_have_text(["fall", "wall", "goodbye", "sky", "go", "snow"])
+    expect(page.locator("#pad")).to_have_value(song)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+
+    text = song + "\n\nStill stiiiill, kiiiiss this\nI’m freeeedoooom\nAAA\nzzzzxyq"
+    analysis, helper = page.evaluate("""async text => {
+      const post = async (path, body) => (await fetch('api/'+path, {
+        method:'POST', body:JSON.stringify(body)
+      })).json()
+      const result = await post('analyze', {text})
+      const helper = await (await fetch('api/line?prev=Say+goooodbyeee')).json()
+      const rank = (line, lines) => post('rank_lines', {line, lines})
+      const held = await rank('Say goooodbyeee', ['Touch the skyyyy', 'I wonder why'])
+      const plain = await rank('Say goodbye', ['Touch the sky', 'I wonder why'])
+      const scores = r => r.lines.map(x => [x.end, x.score, x.tier])
+      if (!held.lines.length || JSON.stringify(scores(held)) !== JSON.stringify(scores(plain)))
+        throw Error("Ranked endings differ")
+      return [result, helper]
+    }""", text)
+    assert analysis == engine.analyze(text)
+    assert analysis["lines"][2]["words"][-1]["word"] == "goooodbyeee"
+    assert analysis["lines"][-1]["words"][0]["known"] is False
+    assert helper["target_syllables"] == 3 and helper["end_word"] == "goodbye"
+    assert helper["prev"]["text"] == "Say goooodbyeee"
+    page.close()

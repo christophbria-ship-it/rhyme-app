@@ -276,11 +276,47 @@ class Engine:
     TOKEN = re.compile(r"[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*")
     _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
 
+    _HELD = re.compile(r"([a-z])\1{2,}", re.I | re.ASCII)
+
+    def _held_word(self, match):
+        """Resolve stretched letters against real entries, preserving normal doubles."""
+        raw = match.group()
+        word = raw.lower()
+        if not self._HELD.search(word) or self.info.get(word, {}).get("conf") == "dict":
+            return raw
+        prefixes, start = [""], 0
+        for run in self._HELD.finditer(word):
+            fixed = word[start:run.start()]
+            start = run.end()
+            remaining = []
+            for prefix in prefixes:
+                for count in (1, 2):
+                    candidate = prefix + fixed + run[1] * count
+                    i = bisect.bisect_left(self.sorted_words, candidate)
+                    if i < len(self.sorted_words) and self.sorted_words[i].startswith(candidate):
+                        remaining.append(candidate)
+            if not remaining:
+                return raw
+            prefixes = remaining
+        best, frequency = raw, -1
+        for prefix in prefixes:
+            candidate = prefix + word[start:]
+            info = self.info.get(candidate)
+            if info and info["conf"] != "g2p" and info["freq"] > frequency:
+                best, frequency = candidate, info["freq"]
+        return best
+
+    def _lyric_reading(self, text):
+        text = text.translate(self._PUNCT)
+        if not self._HELD.search(text):
+            return text
+        return re.sub(r"[A-Za-z]+", self._held_word, text)
+
     def lookup_tokens(self, text):
-        return self.TOKEN.findall(expand_numbers(text.translate(self._PUNCT)))
+        return self.TOKEN.findall(expand_numbers(self._lyric_reading(text)))
 
     def word_info(self, raw):
-        w = raw.translate(self._PUNCT).lower().strip("'")
+        w = self._lyric_reading(raw).lower().strip("'")
         prons, guessed, src = self.pronunciations(w) if w else ([], True, None)
         ph = prons[0] if prons else []
         stress = "".join("/" if p[-1] in "12" else "u" for p in ph if strip(p) in VOWELS)
