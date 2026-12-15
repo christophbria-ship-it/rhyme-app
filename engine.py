@@ -231,10 +231,15 @@ class Engine:
         return res
 
     # ---------------- songwriting: lyrics analysis & line helper ----------------
-    TOKEN = re.compile(r"[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*")
+    # Keep the writer's original spelling for display, fold only for lookups.
+    TOKEN = re.compile(r"[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*")
+    _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
+
+    def lookup_tokens(self, text):
+        return self.TOKEN.findall(text.translate(self._PUNCT))
 
     def word_info(self, raw):
-        w = raw.lower().strip("'")
+        w = raw.translate(self._PUNCT).lower().strip("'")
         prons, guessed, src = self.pronunciations(w) if w else ([], True, None)
         ph = prons[0] if prons else []
         stress = "".join("/" if p[-1] in "12" else "u" for p in ph if strip(p) in VOWELS)
@@ -709,7 +714,7 @@ def _verify(self, word, items):
     guess = lambda t: (self.pronunciations(t)[0] or [None])[0]
     out, seen, pre, ends = [], set(), {}, {}
     for raw in items:
-        text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", raw.lower())).strip()
+        text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", raw.translate(self._PUNCT).lower())).strip()
         toks = text.replace("-", " ").split()
         if not toks or text in seen or toks[-1] == w or bad_ending(text, self.info, {w}): continue
         seen.add(text)
@@ -789,7 +794,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
         for t in ("slant", "near", "perfect"):
             for c, _, _ in cd[t]: tiers[c] = t
     sv = _stressed_vowels(self, end)
-    stoks = self.TOKEN.findall(line); sph = _line_phones(self, stoks)
+    stoks = self.lookup_tokens(line); sph = _line_phones(self, stoks)
     if not hasattr(self, "assoc"): self.assoc = Assoc()
     qa = self.assoc.query(end) if self.assoc.available() and WORD_RE.match(end) else None
     evs = _svowels_ph(self.pronunciations(end)[0]) if qa else []
@@ -807,7 +812,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
         elif set(self.word_info(e)["keys"]) & set(ew["keys"]): t = "perfect"
         elif sv & _stressed_vowels(self, e): t = "assonant"
         else: t = "none"
-        toks = self.TOKEN.findall(text)
+        toks = self.lookup_tokens(text)
         filler = e in FILLER and end not in FILLER
         vm = vowel_match(sph, _line_phones(self, toks)) if t in ("perfect", "near", "slant", "assonant") else 0
         multi = max(0, vm - tail_v)
@@ -856,7 +861,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
     ends, bags = {}, []
     for x in out:
         if x["end"] is None: continue
-        bag = {t.lower() for t in self.TOKEN.findall(x["text"]) if t.lower() not in STOPWORDS}
+        bag = {t.lower() for t in self.lookup_tokens(x["text"]) if t.lower() not in STOPWORDS}
         pen = 0
         if ends.get(x["end"], 0): pen += 15 * ends[x["end"]]
         if any(bag and len(bag & b) / len(bag | b) >= 0.6 for b in bags): pen += 25
@@ -871,7 +876,7 @@ Engine.rank_lines = _rank_lines
 # ---------------- rhyme density (Malmi et al. 2016: mean longest vowel-sequence match per word vs the previous 15 words) ----------------
 def rhyme_density(self, text):
     seq, ends = [], []  # vowel stream (stress-less) and, per word, (index of its last vowel, word)
-    for raw in self.TOKEN.findall(text or ""):
+    for raw in self.lookup_tokens(text or ""):
         w = raw.lower().strip("'"); prons = self.pronunciations(w)[0]
         vs = [strip(p).replace("AO", "AA") for p in prons[0] if strip(p) in VOWELS] if prons else []
         if not vs: continue

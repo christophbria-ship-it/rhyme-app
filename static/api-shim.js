@@ -212,8 +212,11 @@ function suggest(q){const v=(q.get("q")||"").trim().toLowerCase(),lim=parseInt(q
   const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i]))out.push(W.sorted[i]);
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
 // ---- songwriting: lyrics analysis & line helper (port of Engine.analyze / Engine.line_help) ----
-const TOKEN=/[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*/g;
-function wordInfo(raw){const w=raw.toLowerCase().replace(/^'+|'+$/g,"");const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
+// Retain original words for the meter. Only dictionary keys use ASCII punctuation.
+const TOKEN=/[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
+const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
+const lookupTokens=text=>lookupText(text).match(TOKEN)||[];
+function wordInfo(raw){const w=lookupText(raw).toLowerCase().replace(/^'+|'+$/g,"");const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
   let stress=ph.filter(p=>VOWELS.has(strip(p))).map(p=>/[12]$/.test(p)?"/":"u").join("");
   if(!ph.length)stress="u".repeat(Math.max(1,(w.match(/[aeiouy]+/g)||[]).length));
   return{word:raw,norm:w,syllables:stress.length,stress,known:!guessed,keys:[...new Set(pl.map(p=>keys(p).perfect))].sort(),fkeys:[...new Set(pl.map(p=>keys(p).family))].sort()}}
@@ -395,7 +398,7 @@ function verify(word,items){const w=String(word||"").trim().toLowerCase();if(!WO
   if(!Array.isArray(items)||items.length>200||!items.every(x=>typeof x==="string"&&x.length>0&&x.length<=60))throw new RangeError("invalid items");
   const cd=candidates(w),qph=cd.prons.length?cd.prons[0]:[],tierOf=new Map();for(const t of["slant","near","perfect"])for(const[c]of cd[t])tierOf.set(c,t);
   const qtail=qph.length?tailVowels(qph):1,out=[],seen=new Set(),pre=new Map(),ends=new Map();
-  for(const raw of items){const text=raw.toLowerCase().replace(/[^a-z' \-]/g," ").replace(/\s+/g," ").trim();const toks=text.replace(/-/g," ").split(" ").filter(Boolean);
+  for(const raw of items){const text=lookupText(raw).toLowerCase().replace(/[^a-z' \-]/g," ").replace(/\s+/g," ").trim();const toks=text.replace(/-/g," ").split(" ").filter(Boolean);
     if(!toks.length||seen.has(text)||toks[toks.length-1]===w||badEnding(text,new Set([w])))continue;seen.add(text);let t;
     const lw=toks[toks.length-1],last=W.info.get(lw);
     if(!last||!last.pos.length||last.freq<2.8||lw.length<2||(toks.length===1&&LX().relStop.has(lw))||LX().filler.has(lw))continue;
@@ -423,13 +426,13 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   const src=analyzeText(line.trim()).lines[0];if(!src.words.length)throw new RangeError("line has no words");
   const end=src.end,ew=wordInfo(end),tiers=new Map();
   if(WORD_RE.test(end)){const cd=candidates(end);for(const t of["slant","near","perfect"])for(const[c]of cd[t])tiers.set(c,t)}
-  const sv=stressedVowels(end),stoks=line.match(TOKEN)||[],sph=linePhones(stoks),ep=prons(end)[0],tailV=ep.length?tailVowels(ep[0]):1;
+  const sv=stressedVowels(end),stoks=lookupTokens(line),sph=linePhones(stoks),ep=prons(end)[0],tailV=ep.length?tailVowels(ep[0]):1;
   const qa=WORD_RE.test(end)?aquery(end):null,evs=qa?svowelsPh(ep):[],allow=new Set((line.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]));
   const out=lines.map((text,i)=>{const a=text.trim()?analyzeText(text.trim()).lines[0]:{words:[]};
     if(!a.words.length)return{text,end:null,tier:"none",syllables:0,syllable_diff:src.syllables,multi:0,internal:0,filler:false,cliche:false,forced:false,assoc:null,sense:null,score:0,_i:i};
     const e=a.end;let t;if(e===end)t="repeat";else if(tiers.has(e))t=tiers.get(e);else if(wordInfo(e).keys.some(k=>ew.keys.includes(k)))t="perfect";
     else if([...stressedVowels(e)].some(v=>sv.has(v)))t="assonant";else t="none";
-    const toks=text.match(TOKEN)||[],filler=LX().filler.has(e)&&!LX().filler.has(end);
+    const toks=lookupTokens(text),filler=LX().filler.has(e)&&!LX().filler.has(end);
     const vm=["perfect","near","slant","assonant"].includes(t)?vowelMatch(sph,linePhones(toks)):0;
     const parrot=toks.length>=2&&stoks.length>=2&&toks[toks.length-2].toLowerCase()===stoks[stoks.length-2].toLowerCase()&&t!=="repeat",multi=parrot?0:Math.max(0,vm-tailV);
     const inl=internal([...toks.slice(0,-1),e]);
@@ -446,7 +449,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
     if(badEnding(text,allow)){forced=true;sc=0}
     return{text:text.trim(),end:e,tier:t,syllables:a.syllables,syllable_diff:sd,multi,internal:inl,filler,cliche,forced,assoc:coh===null?null:r3(coh),sense:sn,score:Math.max(0,Math.min(100,pyRound(sc))),_i:i}});
   out.sort((a,b)=>b.score-a.score||a._i-b._i);const ends=new Map(),bags=[];
-  for(const x of out){if(x.end===null)continue;const bag=new Set((x.text.match(TOKEN)||[]).map(t=>t.toLowerCase()).filter(t=>!LX().stop.has(t)));let pen=0;
+  for(const x of out){if(x.end===null)continue;const bag=new Set(lookupTokens(x.text).map(t=>t.toLowerCase()).filter(t=>!LX().stop.has(t)));let pen=0;
     if(ends.get(x.end))pen+=15*ends.get(x.end);
     if(bags.some(b=>{if(!bag.size)return false;let i=0;for(const t of bag)if(b.has(t))i++;const u=new Set([...bag,...b]).size;return i/u>=0.6}))pen+=25;
     x.score=Math.max(0,x.score-pen);ends.set(x.end,(ends.get(x.end)||0)+1);bags.push(bag)}
@@ -454,7 +457,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none";delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text){const seq=[],ends=[];for(const raw of(text||"").match(TOKEN)||[]){const w=raw.toLowerCase().replace(/^'+|'+$/g,"");const pl=prons(w)[0];
+function rhymeDensity(text){const seq=[],ends=[];for(const raw of lookupTokens(text||"")){const w=raw.toLowerCase().replace(/^'+|'+$/g,"");const pl=prons(w)[0];
     const vs=pl.length?pl[0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
@@ -465,14 +468,14 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   const p=url.pathname.replace(/.*\/api\//,"/api/");if(url.origin!==location.origin||!url.pathname.includes("/api/"))return realFetch(input,init);
   await ready;
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
-    const tk=p==="/api/line"?((url.searchParams.get("prev")||"").trim().match(TOKEN)||[]):[];
+    const tk=p==="/api/line"?lookupTokens(url.searchParams.get("prev")||""):[];
     const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):(url.searchParams.get("word")||"").trim().toLowerCase();
     try{if(WORD_RE.test(ww))await assocEnsure(ww)}catch(e){if(p==="/api/related")return new Response(JSON.stringify({error:navigator.onLine===false?"offline — association data not cached yet":e.message}),{status:503,headers:{"Content-Type":"application/json"}});
       url.searchParams.delete("theme");url.searchParams.delete("theme_only")}}  // rhymes still work without association data
   if(init&&init.signal&&init.signal.aborted)throw new DOMException("aborted","AbortError");
   let r;try{
     if(init&&init.method==="POST"){let b;try{b=JSON.parse(init.body||"{}")}catch(e){b=null}
-      if(p==="/api/rank_lines"&&b&&typeof b.line==="string"){const tk=b.line.match(TOKEN)||[];const ew=tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):"";
+      if(p==="/api/rank_lines"&&b&&typeof b.line==="string"){const tk=lookupTokens(b.line);const ew=tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):"";
         if(WORD_RE.test(ew))try{await assocEnsure(ew)}catch(e){}}
       if(p.startsWith("/api/ai/"))return realFetch(input,init);
       const guard=f=>{try{return[200,f()]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];throw e}};

@@ -773,3 +773,35 @@ def test_slider_thresholds_and_phrase_recall(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_phone_lyric_punctuation(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "#pad")
+    page.evaluate("window.RHYME_READY")
+    song = "I’m sure we can’t\nI'm sure we can't\nDon’t say don’t\nDonʼt say donʼt"
+    page.context.set_offline(True)
+    page.fill("#pad", song)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABB", timeout=15000)
+    expect(page.locator("#padLines .syl")).to_have_text(["4", "4", "3", "3"])
+    expect(page.locator("#pad")).to_have_value(song)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+
+    text = song + "\nWell‑known light—bright night\nWe‘ll sing rock’n’roll"
+    result = page.evaluate("""async text => {
+      const post = async (path, body) => (await fetch('api/'+path,
+        {method:'POST', body:JSON.stringify(body)})).json()
+      const prev = text.split('\\n')[0]
+      const line = await (await fetch('api/line?'+new URLSearchParams({prev}))).json()
+      const query = s => SoundSearch.resolve(s, soundData().W)
+      return [await post('analyze', {text}), line,
+              query('weʼll sing well‑known'), query("we'll sing well-known")]
+    }""", text)
+    analysis, line, smart, plain = result
+    assert analysis == engine.analyze(text)
+    assert analysis["lines"][0]["words"][0]["word"] == "I’m"
+    assert analysis["lines"][4]["words"][0]["norm"] == "well-known"
+    assert analysis["lines"][4]["internal"]
+    assert line["end_word"] == "can't" and line["target_syllables"] == 4
+    assert smart == plain and smart["variants"]
+    page.close()

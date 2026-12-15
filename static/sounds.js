@@ -108,7 +108,8 @@ window.SoundSearch = (() => {
   const normalize = (s) =>
     s
       .toLowerCase()
-      .replace(/[’‘]/g, "'")
+      .replace(/[’‘ʼ]/g, "'")
+      .replace(/[‐‑]/g, "-")
       .replace(/\b\d+\b/g, (x) =>
         x.length > 12 || x.startsWith("0")
           ? Array.from(x, (d) => small[d]).join(" ")

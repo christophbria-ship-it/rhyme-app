@@ -85,3 +85,9 @@ The slider runs from 0 (exact) to 100 (creative). For end rhymes the minimum str
 Candidate retrieval now shares thresholds with scoring. Weak vowel shifts enter at position 16, secondary stress at 18 and half rhymes at 52. An unstressed ending that requires shifting stress, such as “close season” for “sun”, is scored 55 instead of 82 to separate it from syllables that already carry secondary stress. This is an editorial ranking choice, not a listener rating.
 
 The browser test checks both sides of each boundary, comparing returned words and scores with the filtered maximum-flexibility results. This is a consistency test, not proof that all possible rhymes appear. The standard 5,000-query audit returned 4,592 nonempty defaults and 160,927 exact rows with no duplicate strings or exact suffix disagreements. The number of searches with ten distinct final words at the top decreased from 3,145 to 3,140, while searches with at least ten results grew from 3,439 to 3,453.
+
+### Mobile punctuation in lyrics · 2026-12-15
+
+The pad used to count “I’m sure we can’t” as six syllables and rhyme on “t”. The static and Python analyzers now recognize curly and modifier apostrophes and typographic or nonbreaking hyphens. They retain the original words for display and use ASCII punctuation for dictionary lookups. Em dashes still separate words.
+
+The 360 × 800 Chromium regression goes offline after loading, checks four syllables and the ending “can't”, verifies the AABB scheme across mixed punctuation and compares saved lyrics with the original. Two local passes of 14 tests succeeded. Both 5,000-query audits matched the prior 4,592 nonempty searches and 160,927 exact matches with no duplicates or exact-key mismatches. Actual Galaxy keyboard input and dialect accuracy remain unverified.
