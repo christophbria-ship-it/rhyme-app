@@ -744,3 +744,32 @@ def test_accent_search_uses_index_and_keeps_variants(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_slider_thresholds_and_phrase_recall(browser, site_url):
+    page = browser.new_page(viewport={"width":360, "height":800})
+    page.goto(site_url)
+    page.evaluate("""async () => {
+      const cases = [
+        ['cat','cut',52,'Half rhyme'],
+        ['forget','break the internet',18,'Stress shift'],
+        ['river','privy',16,'Weak vowel shift'],
+        ['sun','close season',45,'Stress shift'],
+        ['sun','baton',45,'Stress shift'],
+      ];
+      for (const [word, expected, boundary, type] of cases) {
+        const results = async range => (await SoundSearch.run(word,{range})).rows;
+        const all = await results(100);
+        for (const range of [boundary-1, boundary]) {
+          const rows = await results(range);
+          const found = new Map(rows.map(x=>[x.word,x.strength]));
+          const eligible = all.filter(x=>x.strength >= 100-range);
+          if (rows.length!==eligible.length || eligible.some(x=>found.get(x.word)!==x.strength))
+            throw Error(word+' inconsistent cutoff at '+range);
+          const hit=rows.find(x=>x.word===expected);
+          if (range===boundary ? hit?.type!==type : !!hit)
+            throw Error(word+' / '+expected+' at '+range);
+        }
+      }
+    }""")
+    page.close()

@@ -298,6 +298,8 @@ window.SoundSearch = (() => {
       }
     }
   }
+  // Candidate selection and scoring must agree at slider boundaries.
+  const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
   async function run(text, o = {}) {
     await window.RHYME_READY;
     const {
@@ -346,6 +348,8 @@ window.SoundSearch = (() => {
       mode = o.mode || "Rhymes only",
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
+    const minimum = 100 - wide;
+    const allowHalf = minimum <= HALF;
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
@@ -400,7 +404,7 @@ window.SoundSearch = (() => {
       // Half rhymes and consonance can have unrelated vowels. A vowel
       // prefilter is safe only when neither can pass the strength cutoff.
       const eligibleVowels = o.accent && beat &&
-        (focus === "Assonance" || (focus === "End rhyme" && wide < 52))
+        (focus === "Assonance" || (focus === "End rhyme" && !allowHalf))
         ? vowelCandidates(o.accent, strip(end[0]), landing && strip(end[secondary]),
             k.asson.slice(-2), sig.length)
         : null;
@@ -464,7 +468,7 @@ window.SoundSearch = (() => {
                   ? strip(p[0]) === strip(target[0])
                   : focus === "Embedded"
                     ? p.some((x) => strip(x) === strip(end[0]))
-                    : wide >= 60 ||
+                    : allowHalf ||
                       focus === "Consonance" ||
                       adapt(p).some(
                         (x) =>
@@ -477,12 +481,16 @@ window.SoundSearch = (() => {
           }
         } else {
           collect(W.idx.perfect.get(k.perfect));
-          if (wide >= 18 && landing) {
+          if (minimum <= SECONDARY && landing) {
             collect(W.idx.perfect.get(landing));
             for (const w of alternate.get(landing) || [])
               pool.set(w, W.info.get(w));
           }
-          if (wide >= 18 && sig.length > 1) collect(W.idx.conson.get(k.conson));
+          // An alternate reading can qualify for a stress shift even if
+          // another reading supplied the matching consonant pattern.
+          if (minimum <= UNSTRESSED || focus === "Consonance" ||
+              (minimum <= WEAK_VOWEL && sig.length > 1))
+            collect(W.idx.conson.get(k.conson));
           if (wide > 0 || focus !== "End rhyme") {
             for (const { sig: other, ids } of (
               W.assonsig.get(k.asson) || new Map()
@@ -494,23 +502,30 @@ window.SoundSearch = (() => {
               )
                 collect(ids);
             }
-            if (wide >= 60 || focus === "Consonance")
-              collect(W.idx.conson.get(k.conson));
             for (const w of alternate.get(suffix) || [])
               pool.set(w, W.info.get(w));
           }
         }
-        if (phrases)
-          for (const [v, items] of phrases)
-            if (
-              eligibleVowels ? eligibleVowels(v) :
-              v === k.asson ||
-              (wide >= 18 && v === strip(end[secondary] || "")) ||
-              o.accent ||
-              focus !== "End rhyme" ||
-              wide >= 60
-            )
-              for (const [w, inf] of items) pool.set(w, inf);
+        if (phrases) {
+          // Phrase endings can land on a later stressed syllable or have
+          // a different unstressed vowel. Include those buckets before
+          // the per-pronunciation checks, just as for single words.
+          let possible = eligibleVowels;
+          if (!o.accent && focus === "End rhyme" && !allowHalf) {
+            possible = beat && minimum <= WEAK_VOWEL
+              ? vowelCandidates("", strip(end[0]),
+                  landing && strip(end[secondary]), k.asson.slice(-2), sig.length)
+              : (v) => v === k.asson;
+          }
+          const final = possible && beat && focus === "End rhyme" && wide < 27
+            ? eligibleFinal || finalCandidates("", sig, closeCodaScore)
+            : null;
+          for (const [v, items] of phrases) {
+            if (possible && !possible(v)) continue;
+            for (const [w, inf] of items)
+              if (!final || final(inf.prons[0])) pool.set(w, inf);
+          }
+        }
       }
       for (const w of related) pool.set(w, W.info.get(w));
       for (const [word, record] of pool) {
@@ -635,7 +650,7 @@ window.SoundSearch = (() => {
                   ct.at(-landing.split(" ").length).endsWith("2")))
             ) {
               type = "Secondary stress";
-              strength = 82;
+              strength = SECONDARY;
             } else if (
               cons &&
               sig.length > 1 &&
@@ -644,7 +659,7 @@ window.SoundSearch = (() => {
               ct.every((x, i) => strip(x) === strip(end[i]) || x.endsWith("0"))
             ) {
               type = "Weak vowel shift";
-              strength = 84;
+              strength = WEAK_VOWEL;
             } else if (asson) {
               const candidateSegments = segments(ph);
               const close = closeCodaScore(sig, candidateSegments);
@@ -685,12 +700,14 @@ window.SoundSearch = (() => {
               ph.slice(-end.length).map(strip).join(" ") === suffix
             ) {
               type = "Stress shift";
-              strength = 82;
+              // A reduced final syllable (sun / person) needs a stronger
+              // performance adjustment than secondary stress (forget / internet).
+              strength = ph.at(-end.length).endsWith("0") ? UNSTRESSED : SECONDARY;
             } else if (cons) {
               type = "Half rhyme";
-              strength = 48;
+              strength = HALF;
             }
-            if (focus === "End rhyme" && strength < 100 - wide) strength = 0;
+            if (focus === "End rhyme" && strength < minimum) strength = 0;
           }
           if (!strength) {
             if (!related.has(word)) continue;
