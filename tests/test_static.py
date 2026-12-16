@@ -1151,3 +1151,50 @@ def test_offline_copy_retries_and_denial(browser, site_url):
     expect(page.locator("#pad")).to_have_value("Original lyrics")
     assert not errors
     page.close()
+
+
+def test_offline_pad_edit_history(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    undo = page.get_by_role("button", name="Undo edit", exact=True)
+    redo = page.get_by_role("button", name="Redo edit", exact=True)
+    expect(undo).to_be_disabled()
+    expect(redo).to_be_disabled()
+    original = "Original night\nMorning light"
+    pad.fill(original)
+    pad.evaluate("p => p.setSelectionRange(0,8)")
+    page.keyboard.insert_text("Another")
+    changed = "Another night\nMorning light"
+    expect(pad).to_have_value(changed)
+    page.keyboard.type(" new")
+    undo.tap()
+    expect(pad).to_have_value(changed)
+    undo.tap()
+    expect(pad).to_have_value(original)
+    assert pad.evaluate("p => [p.selectionStart,p.selectionEnd]") == [0, 8]
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == original
+    expect(page.locator("#scheme")).to_contain_text("AA")
+    redo.tap()
+    expect(pad).to_have_value(changed)
+    redo.tap()
+    expect(pad).to_have_value("Another new night\nMorning light")
+    expect(redo).to_be_disabled()
+    undo.tap()
+    page.locator("#tagRow button").first.tap()
+    expect(redo).to_be_disabled()
+    undo.tap()
+    expect(pad).to_have_value(changed)
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#padClear").tap()
+    expect(pad).to_have_value("")
+    undo.tap()
+    expect(pad).to_have_value(changed)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == changed
+    for width in (320, 360, 640, 768):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()

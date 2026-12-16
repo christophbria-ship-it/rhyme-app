@@ -493,3 +493,11 @@ body.night .result-views [aria-pressed="true"] {
 }
 
 #padStats, #beats, #padLines { overflow-wrap: anywhere; }
+
+.padtools {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.padtools button {
+  min-height: 44px;
+}

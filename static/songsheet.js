@@ -945,33 +945,86 @@ window.songSheet = (() => {
   }
   toolsBox.ontoggle = showAlternatives;
   $("#swapPick").onchange = showAlternatives;
+  // Keep edits in this tab only. Bound both the depth and the amount of
+  // retained text so a long song doesn't multiply memory use on a phone.
+  const past = [], future = [];
   const undoPad = document.createElement("button");
-  undoPad.className = "ghost";
+  const redoPad = document.createElement("button");
+  undoPad.className = redoPad.className = "ghost";
+  undoPad.type = redoPad.type = "button";
   undoPad.textContent = "Undo edit";
-  undoPad.disabled = true;
-  $("#padClear").before(undoPad);
-  let lastPad = pad.value,
-    previous = null;
-  function rememberPad() {
-    if (lastPad !== pad.value) {
-      previous = lastPad;
-      lastPad = pad.value;
-      undoPad.disabled = false;
+  redoPad.textContent = "Redo edit";
+  $("#padClear").before(undoPad, redoPad);
+
+  function padSnapshot() {
+    return {
+      text: pad.value, start: pad.selectionStart, end: pad.selectionEnd,
+      direction: pad.selectionDirection, scroll: pad.scrollTop,
+    };
+  }
+  function pushEdit(stack, entry) {
+    stack.push(entry);
+    let size = 0;
+    for (let i = stack.length - 1; i >= 0; i--) {
+      size += stack[i].text.length;
+      if (i < stack.length - 1 && (stack.length - i > 40 || size > 600000)) {
+        stack.splice(0, i + 1);
+        break;
+      }
     }
+  }
+  function updateHistoryButtons() {
+    undoPad.disabled = !past.length;
+    redoPad.disabled = !future.length;
+  }
+  let current = padSnapshot(), before = null, group = "", lastTime = 0;
+  pad.addEventListener("beforeinput", () => { before = padSnapshot(); });
+  pad.addEventListener("blur", () => {
+    current = padSnapshot();
+    group = "";
+    before = null;
+  });
+  pad.addEventListener("compositionstart", () => { group = ""; });
+  function rememberPad(event) {
+    const next = padSnapshot();
+    const prior = before && before.text === current.text ? before : current;
+    before = null;
+    if (current.text === next.text) return;
+    // Group contiguous keystrokes, but isolate replacements, pasted lyrics,
+    // section tags, clear actions and separate keyboard compositions.
+    const now = performance.now();
+    const type = event.inputType;
+    const typing = prior.start === prior.end &&
+      ((type === "insertText" && event.data?.length === 1) ||
+        type === "deleteContentBackward" || type === "deleteContentForward");
+    const kind = event.isComposing ? "composition" : typing ? type : "";
+    const continuing = kind && kind === group &&
+      (event.isComposing || (now - lastTime < 900 && prior.start === current.end));
+    if (!continuing) pushEdit(past, prior);
+    future.length = 0;
+    current = next;
+    group = kind;
+    lastTime = now;
+    updateHistoryButtons();
+  }
+  function restoreEdit(from, to) {
+    if (!from.length) return;
+    pushEdit(to, padSnapshot());
+    current = from.pop();
+    group = "";
+    before = null;
+    pad.value = current.text;
+    pad.setSelectionRange(current.start, current.end, current.direction);
+    pad.scrollTop = current.scroll;
+    // Autosave and reanalyze without recording the restoration as a new edit.
+    pad.dispatchEvent(new Event("input"));
+    updateHistoryButtons();
   }
   pad.addEventListener("input", rememberPad);
   $("#padClear").addEventListener("click", rememberPad);
-  undoPad.onclick = () => {
-    if (previous === null) return;
-    pad.value = previous;
-    pad.dispatchEvent(new Event("input"));
-    undoPad.textContent =
-      undoPad.textContent === "Undo edit" ? "Redo edit" : "Undo edit";
-  };
-  pad.addEventListener(
-    "beforeinput",
-    () => (undoPad.textContent = "Undo edit"),
-  );
+  undoPad.onclick = () => restoreEdit(past, future);
+  redoPad.onclick = () => restoreEdit(future, past);
+  updateHistoryButtons();
   function scan(lines) {
     // Group by the last two or more vowels and all intervening phones.
     // A repeated hook should yield a line list instead of every pair.
