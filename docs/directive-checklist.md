@@ -620,3 +620,13 @@ Based on 02a6739. Three local Chromium passes each completed 38 checks including
 ### P45 · December 16, 2026
 
 Based on b876e15. Three runs of 39 browser tests plus dictionary and repeated-line checks. See [acceptance evidence](acceptance.md). 17.44 remains open for the Python service and other consumers of chosen sounds.
+
+
+- [x] 17.50 Add six missing readings for house, mouth, entrance, refuse, row and does. Preserve previous indices, check reciprocal rhymes, offline selection, Python and static rankings and bundle the CMUdict notice. · **P46**
+- [ ] 17.51 Investigate Python generation 1 and 2 collection stalls during dictionary searches without hiding latency or disabling collection across the host.
+- [ ] 17.52 Distinguish uncommon senses in the pronunciation picker and review default ranking for does and row with writers.
+- [ ] 17.53 Triple-check failure annotations from 1b1d5c2 with synthetic test, fixture and browser errors, including sensitive data handling.
+
+### P46 · December 16, 2026
+
+Based on 1b1d5c2. Three passes each included 200 Python cases, 21 browser checks and 3,000 sampled lookups. See [acceptance evidence](acceptance.md) for timing outliers and source review. Broader lexical coverage under 17.48 stays open.

@@ -2310,3 +2310,44 @@ def test_performed_lyric_search_offline(browser, site_url):
           throw Error("Accepted a stale or invalid sound");
     }""")
     page.close()
+
+
+def test_alternate_endings_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=house")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.tap("#filters summary")
+    page.select_option("#kind", "Words")
+    page.locator("#range").press("Home")
+    page.select_option("#pron", "1")
+    expect(page.locator("#results")).to_contain_text("browse", ignore_case=True)
+    expect(page.locator("#results")).not_to_contain_text("mouse", ignore_case=True)
+    page.select_option("#pron", "0")
+    expect(page.locator("#results")).to_contain_text("mouse", ignore_case=True)
+    expect(page.locator("#results")).not_to_contain_text("browse", ignore_case=True)
+    for word in ("house", "mouth", "refuse", "entrance", "row", "does"):
+        readings = page.evaluate("w=>soundData().W.info.get(w).prons.map(p=>p.join(' '))", word)
+        assert readings == engine.info[word]["prons"], word
+        result = page.evaluate("async w=>(await fetch('api/rhymes?limit=5000&word='+w)).json()", word)
+        expected = engine.rhymes(word, limit=5000)
+        for tier in ("perfect", "near", "slant"):
+            assert result[tier] == expected[tier], (word, tier)
+    page.evaluate("""async () => {
+      for (const [query, alternate, hit, miss] of [
+          ["row","1","cow","show"], ["does","2","rose","buzz"],
+          ["entrance","1","dance","cow"], ["mouth","1",null,"south"],
+          ["refuse","3",null,"choose"]]) {
+        const result = await SoundSearch.run(query,{kind:"Words",pron:alternate,range:0});
+        const exact = result.rows.map(r=>r.word);
+        if ((hit && !exact.includes(hit)) || exact.includes(miss))
+          throw Error(query+" selected reading gave wrong exact set "+exact.join(", "));
+      }
+    }""")
+    notice = page.locator("footer a[href='data/CMUdict-LICENSE.txt']")
+    expect(notice).to_be_visible()
+    assert "Carnegie Mellon University" in page.evaluate("async ()=>(await fetch('data/CMUdict-LICENSE.txt')).text()")
+    page.close()
