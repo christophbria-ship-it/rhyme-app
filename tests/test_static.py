@@ -1623,3 +1623,32 @@ def test_partial_vowel_echoes_offline(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_echo_accent_switching_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=running")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const run = async (q, accent, kind) =>
+        (await SoundSearch.run(q, {focus:"Vowel echoes", accent, kind})).rows.map(x=>x.word);
+      for (const [accent, q, expected] of [
+        ["Nonrhotic", "warmongering", "make interesting"],
+        ["North", "running", "looking"],
+        ["PinPen", "ending", "has left the building"],
+        ["Merged", "falling", "calling"],
+        ["Sung", "running", "run in"],
+        ["Cluster", "behind", "design"],
+      ]) {
+        const kind = expected.includes(" ") ? "Phrases" : "Words";
+        const plain = await run(q, "", kind);
+        const adjusted = await run(q, accent, kind);
+        const restored = await run(q, "", kind);
+        if (plain.includes(expected) || !adjusted.includes(expected) ||
+            adjusted.length !== new Set(adjusted).size ||
+            JSON.stringify(plain) !== JSON.stringify(restored))
+          throw Error("Vowel echo accent switch " + accent);
+      }
+    }""")
+    page.close()

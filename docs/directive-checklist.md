@@ -518,3 +518,9 @@ Based on 51c4787, three local Chromium passes each passed 20 focused tests inclu
 ### P32 · December 15, 2026
 
 Based on d55f474. Three offline checks of all eight P31 searches found 5,984 partial matches per pass. All shared at least two ending vowels and the entire final consonant sequence. None were labeled perfect. Three local Chromium passes each passed 22 cases and three 5,000-query comparisons preserved all 443,653 default rows. See [acceptance evidence](acceptance.md) for the independent scan, timing and limits. This verifies sound agreement and opt-in behavior. Musical usefulness remains open under 17.5.
+
+- [x] 17.15 Reuse one set of vowel pair indexes across accent changes and compare search time, retained heap and ranked output in local Chromium. · **P33**
+
+### P33 · December 15, 2026
+
+Based on 11e90cd. Three passes each compared 180 echo searches (85,869 rows) and 5,000 default searches (443,653 rows) with unchanged ranking and scores. Each of three local Chromium runs passed 23 focused cases. First echo lookup for warmongering took 76, 55 and 59 ms after loading the app. See [acceptance evidence](acceptance.md) for comparison details. 17.14 stays open for representative hardware and perceived relevance.
