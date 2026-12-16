@@ -507,8 +507,14 @@ Three local Chromium passes of `test_compound_rhyme_boundaries_offline` checked 
 
 - [x] 17.11 Verify the common profanity option on rhymes, hyphenated phrases, autocomplete and spelling corrections with innocent substring controls and opt-out recovery. · **P31**
 - [ ] 17.12 Review contextual meanings, regional terms, deliberate obfuscations and suggestions outside search. Keep original lyrics intact.
-- [ ] 17.13 Provide a clearly labeled opt-in route to shorter vowel echoes for the eight unresolved queries in P31. Verify the distinction from stressed-tail rhymes and avoid irrelevant padding.
+- [x] 17.13 Provide a clearly labeled opt-in route to shorter vowel echoes for the eight unresolved queries in P31. Verify the distinction from stressed-tail rhymes and avoid irrelevant padding. · **P32**
 
 ### P31 · December 15, 2026
 
 Based on 51c4787, three local Chromium passes each passed 20 focused tests including the offline 360 × 800 search preference regression. Three comparisons preserved 443,653 default rows each. Three offline audits of the same 5,000 queries traced all 408 empty defaults to matching constraints with valid vowel readings. At flexibility 46, 331 returned results. Another 69 returned results at 100. See [acceptance evidence](acceptance.md) for all eight outstanding cases and the independent suffix comparison. This completes triage only. Broader explicit content coverage and handset testing remain open.
+
+- [ ] 17.14 Reduce the first vowel echo lookup cost and measure switching accents on mobile. Check perceived relevance on long lists and with alternate deliveries.
+
+### P32 · December 15, 2026
+
+Based on d55f474. Three offline checks of all eight P31 searches found 5,984 partial matches per pass. All shared at least two ending vowels and the entire final consonant sequence. None were labeled perfect. Three local Chromium passes each passed 22 cases and three 5,000-query comparisons preserved all 443,653 default rows. See [acceptance evidence](acceptance.md) for the independent scan, timing and limits. This verifies sound agreement and opt-in behavior. Musical usefulness remains open under 17.5.

@@ -45,6 +45,7 @@ window.songSheet = (() => {
       "Beginning",
       "Alliteration",
       "Assonance",
+      "Vowel echoes",
       "Consonance",
       "Embedded",
     ]) +
@@ -498,6 +499,9 @@ window.songSheet = (() => {
             ? "No vowel in this reading. Assonance needs a vowel."
             : "No vowel in this reading"
           : "",
+        filter.focusSound === "Vowel echoes" && filter.mode !== "Related words only"
+          ? "Vowel echoes share the last two vowels and any sounds after them. Stress can differ."
+          : "",
         estimated ? "Estimated pronunciation" : "",
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
@@ -538,6 +542,9 @@ window.songSheet = (() => {
         };
         status.append(" ", button);
       }
+      const canEcho = !rows.length && !phraseError && filter.mode === "Rhymes only" &&
+        filter.focusSound === "End rhyme" && !filter.classification &&
+        +filter.range === 100 && readings.some(p => SoundSearch.stress(p).length >= 2);
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
@@ -549,6 +556,10 @@ window.songSheet = (() => {
               ? "No associations available for this word."
               : noVowel && filter.focusSound === "Assonance"
                 ? "Try Beginning or Consonance for consonant sounds."
+              : canEcho
+                ? "No end rhymes here. Try the last two vowels with the same final consonants."
+              : filter.focusSound === "Vowel echoes"
+                ? "Try a longer phrase with at least two vowels or change your filters."
               : "No matches here. Try Creative, Full results or reset filters.") +
           "</p>" +
           (spelling || [])
@@ -675,6 +686,16 @@ window.songSheet = (() => {
       more.onclick = () => append();
       append(restoring ? Math.max(32, resume.index || 0) : 32);
       if (explore) results.append(explore);
+      if (canEcho) {
+        const button = document.createElement("button");
+        button.className = "ghost";
+        button.textContent = "Try vowel echoes";
+        button.onclick = () => {
+          $("#focusSound").value = "Vowel echoes";
+          $("#focusSound").dispatchEvent(new Event("change"));
+        };
+        results.append(button);
+      }
       if (more.isConnected) listener.observe(more);
       window.deviceHealth?.measure(performance.now() - started);
       if (restoring) {

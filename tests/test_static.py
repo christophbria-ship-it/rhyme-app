@@ -1576,3 +1576,50 @@ def test_search_profanity_preference_offline(browser, site_url):
         if (SoundSearch.hasProfanity(word)) throw Error(word);
     }""")
     page.close()
+
+
+def test_partial_vowel_echoes_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=warmongering")
+    expect(page.locator("#exploreSounds")).to_be_visible(timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#exploreSounds").tap()
+    button = page.get_by_role("button", name="Try vowel echoes")
+    expect(button).to_be_visible()
+    expect(page.locator("#results .w")).to_have_count(0)
+    button.tap()
+    expect(page.locator("#status")).to_contain_text("Stress can differ")
+    expect(page.locator("#focusSound")).to_have_value("Vowel echoes")
+    expect(page.locator('#results [data-tier="perfect"]')).to_have_count(0)
+    page.locator('#results .w[data-w="lingering"]').tap(timeout=5000)
+    expect(page.locator("#results .info").first).to_contain_text("matching ending vowels")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const echoes = async (q, opts={}) =>
+        (await SoundSearch.run(q, {focus:"Vowel echoes", ...opts})).rows;
+      const signature = phones => {
+        const vowels = phones.filter(x => /[012]$/.test(x));
+        return vowels.slice(-2).map(x=>x.slice(0,-1)).join("/") + ":" +
+          phones.slice(phones.lastIndexOf(vowels.at(-1))+1).join("/");
+      };
+      for (const q of ["unwaveringly", "sorrowfully", "mushrooming", "intuitively",
+                       "cumulatively", "warmongering", "caterwauling", "porterages"]) {
+        if ((await SoundSearch.run(q, {range:100})).rows.length) throw Error("Recheck baseline " + q);
+        const rows = await echoes(q);
+        if (!rows.length || new Set(rows.map(x=>x.word)).size !== rows.length ||
+            rows.some(x=>x.type !== "Vowel echo" || x.strength >= 100 || x.shared < 2 ||
+              signature(x.adjustedQuery) !== signature(x.adjustedWord))) throw Error(q);
+      }
+      for (const q of ["hm","love"])
+        if ((await echoes(q)).length) throw Error("Insufficient vowels " + q);
+      const own = await echoes("warmongering", {
+        kind:"My lyric lines", lyrics:"still lingering\\nperfect\\nservice"
+      });
+      if (own.length !== 1 || own[0].word !== "still lingering") throw Error("Lyric endings");
+      for (const accent of ["", "Nonrhotic", ""]) {
+        const rows = await echoes("warmongering", {accent, kind:"Words"});
+        if (!rows.some(x=>x.word === "lingering") || rows.some(x=>
+            signature(x.adjustedQuery) !== signature(x.adjustedWord))) throw Error("Accent index");
+      }
+    }""")
+    page.close()

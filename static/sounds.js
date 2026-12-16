@@ -363,6 +363,38 @@ window.SoundSearch = (() => {
     firstPhones.set(W, buckets);
     return buckets;
   }
+  // Echoes can start after the stressed vowel or before it. The stressed
+  // rhyme index cannot retrieve both. Keep only the last accent in memory.
+  const echoes = new WeakMap();
+  function echoKey(ph) {
+    let last = -1;
+    for (let i = ph.length - 1; i >= 0; i--) {
+      if (!/[012]$/.test(ph[i])) continue;
+      if (last >= 0)
+        return ph[i].slice(0, -1) + " " + ph[last].slice(0, -1) +
+          " " + ph.slice(last + 1).join(" ");
+      last = i;
+    }
+    return "";
+  }
+  function echoBuckets(W, accent, adapt) {
+    const cached = echoes.get(W);
+    if (cached && cached.accent === accent) return cached.buckets;
+    const buckets = new Map();
+    for (let id = 0; id < W.words.length; id++) {
+      const record = W.info.get(W.words[id]);
+      if (record.conf === "g2p") continue;
+      for (const raw of record.prons) {
+        const key = echoKey(adapt(raw));
+        if (!key) continue;
+        if (!buckets.has(key)) buckets.set(key, []);
+        const ids = buckets.get(key);
+        if (ids.at(-1) !== id) ids.push(id);
+      }
+    }
+    echoes.set(W, {accent, buckets});
+    return buckets;
+  }
   // Candidate selection and scoring must agree at slider boundaries.
   const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
   async function run(text, o = {}) {
@@ -486,6 +518,9 @@ window.SoundSearch = (() => {
       // An empty vowel sequence cannot be assonance. Combined mode still
       // needs its independent association results.
       if (!beat && focus === "Assonance" && mode === "Rhymes only") continue;
+      const echo = focus === "Vowel echoes";
+      const echoTarget = echo && echoKey(target);
+      if (echo && !echoTarget && mode === "Rhymes only") continue;
       const initial = beginning ? strip(target[0]) : "";
       const cluster = focus === "Alliteration" ? onset(target) : "";
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
@@ -541,6 +576,8 @@ window.SoundSearch = (() => {
           }
         } else if (o.kind === "Phrases") {
           // Only the expression index can supply these results.
+        } else if (echo) {
+          if (echoTarget) collect(echoBuckets(W, o.accent, adapt).get(echoTarget));
         } else if (eligibleVowels) {
           for (const [vowels, ids] of W.idx.asson)
             if (eligibleVowels(vowels)) collect(ids);
@@ -663,6 +700,8 @@ window.SoundSearch = (() => {
           const initialMatch = beginning && strip(ph[0]) === initial &&
             (focus !== "Alliteration" || (cluster && onset(ph) === cluster));
           if (beginning && !initialMatch && !related.has(word)) continue;
+          const echoMatch = echoTarget && echoKey(ph) === echoTarget;
+          if (echo && !echoMatch && !related.has(word)) continue;
           const meter = pattern(ph),
             syl = meter.length;
           if (
@@ -689,7 +728,16 @@ window.SoundSearch = (() => {
           let type = "",
             strength = 0;
           if (mode !== "Related words only") {
-            if (focus === "Alliteration") {
+            if (echo) {
+              if (echoMatch) {
+                type = "Vowel echo";
+                // Favor a longer uninterrupted ending and a similar cadence.
+                let run = 0;
+                while (run < Math.min(target.length, ph.length, 7) &&
+                       strip(target.at(-1 - run)) === strip(ph.at(-1 - run))) run++;
+                strength = 35 + 5 * run + (beat.slice(-2) === meter.slice(-2) ? 8 : 0);
+              }
+            } else if (focus === "Alliteration") {
               if (initialMatch) {
                 strength = 86;
                 type = "Alliteration";
