@@ -1,0 +1,483 @@
+# Words That Kind of Sound Similar . Com
+
+## Master acceptance checklist
+
+**Development only.** A check covers the stated behavior in the cited test. An empty box means missing, incomplete or awaiting evidence, even when a feature exists. The public build, separate phone preview and development build are distinct. Green tests alone cannot establish artistic quality, device readiness or a finished product.
+
+Keep each ID stable. Append newly discovered requirements without deleting earlier ones. Reopen affected checks after regressions. Record the revision, three successful checks and limitations before marking work complete. Review [acceptance evidence](acceptance.md), [release gates](release-checklist.md) and [research](songwriter-release.md) together. Sections 1–14 follow the original directive. Sections 0, 15 and 16 retain its objective, priority order and subsequent instructions.
+
+## 0. Product and scope
+
+- [ ] 0.1 Name the application Words That Kind of Sound Similar . Com across all surfaces
+- [ ] 0.2 Complete the existing app to a flagship commercial standard
+- [ ] 0.3 Make it comprehensive, accurate, intelligent, intuitive and enjoyable
+- [ ] 0.4 Review every feature for usefulness to songwriters
+- [ ] 0.5 Make finding the right word easier than thinking of it
+- [ ] 0.6 Establish a durable competitive advantage with measurable evidence
+
+## 1. Phonetic rhyme engine
+
+- [ ] 1.1 Build advanced phonetic matching based on actual pronunciation
+- [ ] 1.2 Model how words sound when spoken
+- [ ] 1.3 Model how words sound when sung
+- [ ] 1.4 Model how words sound when rapped
+- [x] 1.5 Perfect rhymes at exact slider setting · **S**
+- [x] 1.6 Near rhymes including orange and porridge · **S**
+- [x] 1.7 Slant rhymes in the river fixture · **T**
+- [x] 1.8 Half rhymes at the tested cutoff · **B**
+- [x] 1.9 Family rhymes in the light fixture · **T**
+- [x] 1.10 Multisyllabic matches with at least two matched syllables · **F**
+- [ ] 1.11 Compound rhymes
+- [x] 1.12 Internal rhymes late in a line · **M**
+- [ ] 1.13 Mosaic rhymes
+- [ ] 1.14 Broken rhymes including unmarked breaks
+- [x] 1.15 Additive rhymes · **L**
+- [x] 1.16 Subtractive rhymes · **L**
+- [x] 1.17 Assonance · **F**
+- [x] 1.18 Consonance · **F**
+- [x] 1.19 Alliteration with consonant clusters · **I**
+- [x] 1.20 Identical rhymes in the night fixture · **T**
+- [x] 1.21 Embedded rhymes · **F**
+- [ ] 1.22 Cross-word rhymes
+- [ ] 1.23 Stressed rhymes
+- [ ] 1.24 Unstressed rhymes
+- [ ] 1.25 Masculine rhymes
+- [ ] 1.26 Feminine rhymes
+- [x] 1.27 Double endings · **F**
+- [x] 1.28 Triple endings · **F**
+- [x] 1.29 Beginning sounds · **I**
+- [x] 1.30 Ending sounds · **S**
+- [x] 1.31 Vowel matching · **F**
+- [x] 1.32 Consonant matching · **F**
+- [x] 1.33 Rhythmic matching by stress pattern · **F**
+- [x] 1.34 Phonetic similarity across different spellings · **S**
+- [x] 1.35 Accent-dependent matching for tested sound changes · **I**
+- [x] 1.36 Pronunciation-dependent rhymes for alternate readings · **S**
+- [ ] 1.37 Creative forced rhymes
+- [x] 1.38 Phrases that rhyme with individual words · **S**
+- [x] 1.39 Individual words that rhyme with phrases · **S**
+- [x] 1.40 Match complete lines against the writer’s lyrics with known readings · **L**
+- [ ] 1.41 Research additional useful rhyme classifications
+- [ ] 1.42 Implement and verify each additional useful variation
+- [x] 1.43 Avoid spelling-only matching in sound searches · **I**
+- [ ] 1.44 Verify multiple independent dictionary sources
+- [ ] 1.45 Verify multiple data sources beyond a single database
+- [x] 1.46 Core offline rhyme search without a remote API · **O**
+
+## 2. Vocabulary and pronunciation coverage
+
+- [ ] 2.1 Audit licensing and expand to the widest legally available vocabulary
+- [ ] 2.2 Common English
+- [ ] 2.3 Uncommon English
+- [ ] 2.4 Slang
+- [ ] 2.5 Street terminology
+- [ ] 2.6 Profanity
+- [ ] 2.7 Explicit language
+- [ ] 2.8 Regional expressions
+- [ ] 2.9 Contractions
+- [ ] 2.10 Informal pronunciations
+- [ ] 2.11 Historical words
+- [ ] 2.12 Archaic words
+- [ ] 2.13 Scientific terminology
+- [ ] 2.14 Medical terminology
+- [ ] 2.15 Technical terminology
+- [ ] 2.16 Proper names
+- [ ] 2.17 Geographical names
+- [ ] 2.18 Abbreviations
+- [ ] 2.19 Acronyms
+- [ ] 2.20 Compound words
+- [ ] 2.21 Hyphenated words
+- [ ] 2.22 Numbers pronounced aloud across formats
+- [ ] 2.23 Recognizable non-dictionary expressions
+- [ ] 2.24 Commonly spoken phonetic variations
+- [ ] 2.25 American English coverage
+- [ ] 2.26 British English coverage
+- [ ] 2.27 Scottish English coverage
+- [ ] 2.28 Irish English coverage
+- [ ] 2.29 Australian English coverage
+- [ ] 2.30 Canadian English coverage
+- [ ] 2.31 New Zealand English coverage
+- [ ] 2.32 Yorkshire English coverage
+- [ ] 2.33 Other English pronunciation variations
+- [ ] 2.34 Clearly identify regional matches
+- [ ] 2.35 Clearly identify unconventional matches
+- [ ] 2.36 Exclude meaningless padding
+- [ ] 2.37 Exclude invented words
+- [ ] 2.38 Exclude irrelevant results
+
+## 3. Intelligent sound matching
+
+- [x] 3.1 Analyze phonemes including individual vowel sounds · **I**
+- [x] 3.2 Analyze consonant sounds and clusters · **I**
+- [x] 3.3 Count syllables in a phrase · **S**
+- [x] 3.4 Match syllable stress · **F**
+- [x] 3.5 Account for sound placement at both ends · **F**
+- [x] 3.6 Account for alternate pronunciations · **S**
+- [ ] 3.7 Handle silent letters
+- [ ] 3.8 Handle dropped consonants
+- [ ] 3.9 Recognize stretched vowels
+- [x] 3.10 Handle connected speech in tested contractions · **L**
+- [x] 3.11 Apply selected regional sound changes · **I**
+- [ ] 3.12 Handle singing pronunciation
+- [ ] 3.13 Handle rap pronunciation
+- [x] 3.14 Handle natural speech compression in the tested phrase · **L**
+- [x] 3.15 Compare cadence and rhythmic compatibility · **F**
+- [x] 3.16 Let writers deliberately bend pronunciation with Read as · **L**
+- [x] 3.17 Search the anchor word Forget · **S**
+- [x] 3.18 Return Regret for Forget · **S**
+- [x] 3.19 Return Upset for Forget · **S**
+- [x] 3.20 Return Cigarette for Forget · **S**
+- [x] 3.21 Return Silhouette for Forget · **S**
+- [x] 3.22 Return Internet for Forget · **S**
+- [x] 3.23 Return Better yet for Forget · **S**
+- [x] 3.24 Return Never met for Forget · **S**
+- [x] 3.25 Return Place your bet for Forget · **S**
+- [x] 3.26 Return Heavy debt for Forget · **S**
+- [x] 3.27 Return Breaking a sweat for Forget · **S**
+- [x] 3.28 Return Something I said for Forget · **S**
+- [ ] 3.29 Evaluate the relative order of all eleven examples by phonetic compatibility
+- [x] 3.30 Widen matches incrementally at tested slider boundaries · **B**
+- [ ] 3.31 Keep the strongest initial suggestions useful as searches widen
+
+## 4. Optional search controls
+
+- [x] 4.1 Rhyme strictness · **S**
+- [x] 4.2 Number of syllables · **F**
+- [x] 4.3 Number of words · **S**
+- [x] 4.4 Pronunciation override · **L**
+- [x] 4.5 Accent adjustment · **I**
+- [x] 4.6 Starting sound · **F**
+- [x] 4.7 Ending sound · **F**
+- [x] 4.8 Syllable stress · **F**
+- [x] 4.9 Common vocabulary · **F**
+- [x] 4.10 Uncommon vocabulary · **F**
+- [ ] 4.11 Explicit language control and coverage
+- [x] 4.12 Single words only · **F**
+- [x] 4.13 Phrases only · **S**
+- [x] 4.14 Part of speech · **F**
+- [x] 4.15 Emotional tone with the grief fixture · **M**
+- [ ] 4.16 Musical genre
+- [ ] 4.17 Thematic relevance
+- [x] 4.18 Rhythmic compatibility · **F**
+- [x] 4.19 Exact to creative slider with tested thresholds · **B**
+- [ ] 4.20 Validate continuous perceived strength across the full slider
+- [ ] 4.21 Simple default experience for first-time users
+- [ ] 4.22 Advanced features available on demand without clutter
+
+## 5. Songwriter intelligence
+
+- [x] 5.1 Accept a word · **S**
+- [x] 5.2 Accept a phrase · **S**
+- [x] 5.3 Accept a sentence · **L**
+- [x] 5.4 Accept a verse · **L**
+- [x] 5.5 Analyze a 405-line song without truncating lines · **L**
+- [ ] 5.6 Verify complete-song behavior at and beyond documented limits
+- [x] 5.7 Recognize the tested AA rhyme pattern · **U**
+- [x] 5.8 Identify potential internal rhymes within a line · **M**
+- [ ] 5.9 Identify multisyllabic opportunities
+- [ ] 5.10 Identify lyric syllable counts
+- [ ] 5.11 Identify lyric cadence
+- [ ] 5.12 Identify repeated vocabulary
+- [x] 5.13 Offer compatible replacement words by dictionary sense · **D**
+- [ ] 5.14 Identify possible rhyme combinations
+- [ ] 5.15 Keep intelligent suggestions optional
+- [ ] 5.16 Preserve intended meaning
+- [ ] 5.17 Preserve intended emotion
+- [ ] 5.18 Preserve vocabulary
+- [ ] 5.19 Preserve individual personality
+- [ ] 5.20 Never rewrite original lyrics without permission across all tools
+
+## 6. Dictionary, thesaurus and modes
+
+- [x] 6.1 Expand available WordNet definitions in one tap · **H**
+- [ ] 6.2 Pronunciation for each result where available
+- [ ] 6.3 Audio pronunciation where available
+- [ ] 6.4 Syllable breakdown
+- [ ] 6.5 Stressed syllables
+- [ ] 6.6 Parts of speech
+- [ ] 6.7 Synonyms
+- [ ] 6.8 Antonyms
+- [ ] 6.9 Example usage
+- [ ] 6.10 Related expressions
+- [ ] 6.11 Alternative pronunciations
+- [ ] 6.12 Rhyme classification
+- [ ] 6.13 Rhyme strength
+- [ ] 6.14 Explain why a match rhymes
+- [ ] 6.15 Expose all available details in a single tap
+- [x] 6.16 Rhymes only mode · **S**
+- [x] 6.17 Related words only mode · **S**
+- [x] 6.18 Rhymes and related words mode · **S**
+- [ ] 6.19 Verify no thematic leakage into rhymes-only results for every filter combination
+
+## 7. Mobile experience and continuity
+
+- [ ] 7.1 Design primarily for smartphones including Samsung Galaxy A16
+- [ ] 7.2 Verify mobile-first layout in portrait and landscape
+- [ ] 7.3 Effortless one-handed operation
+- [ ] 7.4 Large comfortable touch targets throughout
+- [ ] 7.5 Immediate search response
+- [ ] 7.6 Minimal typing
+- [ ] 7.7 Logical navigation
+- [ ] 7.8 No unnecessary screens
+- [x] 7.9 No horizontal scrolling across six tested result widths · **H**
+- [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
+- [ ] 7.11 No horizontal scrolling in remaining states including zoom
+- [ ] 7.12 No clutter
+- [ ] 7.13 No excessive animations
+- [ ] 7.14 No intrusive pop-ups
+- [ ] 7.15 No frustrating double taps
+- [ ] 7.16 No accidental loss of searches
+- [ ] 7.17 No keyboard obstruction
+- [ ] 7.18 Easily accessible search bar
+- [ ] 7.19 Smooth continuous scrolling
+- [ ] 7.20 Persistent search history
+- [x] 7.21 Restore unsent search and line drafts after reload · **D**
+- [x] 7.22 Recover deep result position with browser Back offline · **R**
+- [ ] 7.23 Verify Back and Forward across all navigation paths
+- [x] 7.24 One-tap copying with offline fallback and retry · **C**
+- [x] 7.25 Save favorites across reloads · **H**
+- [ ] 7.26 Saved collections
+- [x] 7.27 Multiple undo and redo steps for lyric edits · **U**
+- [ ] 7.28 Undo saved-word and collection changes
+- [x] 7.29 Offline search after service-worker reload · **O**
+- [ ] 7.30 Verify offline coverage of every feasible tool
+- [ ] 7.31 Restore the submitted search automatically
+- [ ] 7.32 Restore filters automatically
+- [ ] 7.33 Restore scroll position automatically
+- [x] 7.34 Restore expanded results after reload · **H**
+- [ ] 7.35 Verify all four states when navigating between screens
+- [ ] 7.36 Verify all four states when switching applications
+- [ ] 7.37 Verify all four states on refresh
+- [ ] 7.38 Verify all four states on returning later
+
+## 8. Visual design
+
+- [ ] 8.1 Polished, timeless professional interface
+- [ ] 8.2 Warm dark-cream or beige background
+- [ ] 8.3 Rich readable brown typography
+- [ ] 8.4 Subtle borders around individual results
+- [ ] 8.5 Comfortable spacing
+- [ ] 8.6 Excellent contrast in every state
+- [ ] 8.7 Clear visual hierarchy
+- [ ] 8.8 Refined typography
+- [x] 8.9 Optional dark mode control · **H**
+- [x] 8.10 Adjustable text size control · **H**
+- [ ] 8.11 Avoid bright yellow
+- [ ] 8.12 Avoid excessive decoration
+- [ ] 8.13 Avoid cheap-looking gradients
+- [ ] 8.14 Avoid generic AI-generated aesthetics
+- [x] 8.15 Clean vertical numbering from 1 through 30 in the common view · **O**
+- [ ] 8.16 Verify displayed counts for the six sample rows and word and syllable alignment in every row
+- [x] 8.17 Verify Regret has an engine count of 2 syllables · **T**
+- [x] 8.18 Verify Upset has an engine count of 2 syllables · **T**
+- [x] 8.19 Verify Debt has an engine count of 1 syllable · **T**
+- [x] 8.20 Verify Cigarette has an engine count of 3 syllables · **T**
+- [x] 8.21 Verify Silhouette has an engine count of 3 syllables · **T**
+- [x] 8.22 Verify Better yet has an engine count of 3 syllables · **T**
+- [ ] 8.23 Check prolonged scanning of hundreds of results for eye fatigue
+- [x] 8.24 Keep secondary information expandable · **H**
+- [ ] 8.25 Keep primary results clean and readable
+
+## 9. Result quality
+
+- [ ] 9.1 Rank strongest matches first with justified relevance tradeoffs
+- [x] 9.2 Exclude duplicate result strings across the 5,000-query sample · **A**
+- [ ] 9.3 Remove remaining meaningless results
+- [x] 9.4 Distinguish rhymes from loose associations · **S**
+- [ ] 9.5 Flag unconventional pronunciations
+- [ ] 9.6 Never fabricate definitions
+- [ ] 9.7 Never fabricate pronunciation data
+- [ ] 9.8 Remove arbitrary result limits and verify paths beyond the 30-common shortcut
+- [ ] 9.9 Make every legitimate match discoverable
+- [x] 9.10 Best-match ranking with varied equally strong endings · **V**
+- [x] 9.11 Sort by syllables · **F**
+- [x] 9.12 Sort alphabetically · **F**
+- [x] 9.13 Sort by popularity · **F**
+- [x] 9.14 Sort by rhyme strength · **F**
+- [ ] 9.15 Explain the original ranking system to the writer
+- [ ] 9.16 Verify phonetic distance contributions
+- [ ] 9.17 Verify stress alignment contributions
+- [ ] 9.18 Verify vowel similarity contributions
+- [ ] 9.19 Verify consonant similarity contributions
+- [ ] 9.20 Verify rhythmic compatibility contributions
+
+## 10. Performance and reliability
+
+- [ ] 10.1 Optimize for affordable smartphones
+- [ ] 10.2 Optimize for midrange smartphones
+- [ ] 10.3 Local results within 100 ms for typical searches on representative hardware
+- [ ] 10.4 Initial usable interface within two seconds under representative mobile conditions
+- [ ] 10.5 Smooth scrolling through thousands of results
+- [ ] 10.6 Measure and minimize battery consumption
+- [ ] 10.7 Measure and minimize memory consumption
+- [ ] 10.8 Measure and minimize mobile data consumption
+- [ ] 10.9 Reliable slow-connection operation
+- [ ] 10.10 Graceful recovery from interrupted connections
+- [ ] 10.11 Review and eliminate unnecessary external dependencies
+- [x] 10.12 Core rhyme engine without paid AI · **O**
+- [ ] 10.13 Verify installable progressive web app
+- [ ] 10.14 Verify home-screen icon
+- [ ] 10.15 Verify standalone operation
+
+## 11. Competitive research
+
+- [ ] 11.1 Research RhymeZone
+- [ ] 11.2 Research Rhymer
+- [ ] 11.3 Research RapPad
+- [ ] 11.4 Research MasterWriter
+- [ ] 11.5 Research LyricStudio
+- [ ] 11.6 Research B-Rhymes
+- [ ] 11.7 Research additional leading rhyme and songwriting products
+- [ ] 11.8 Document each competitor’s strengths
+- [ ] 11.9 Document each competitor’s weaknesses
+- [ ] 11.10 Document missing features per competitor
+- [ ] 11.11 Document recurring user complaints with evidence
+- [ ] 11.12 Independently develop and evaluate better solutions
+- [ ] 11.13 Continue investigating overlooked needs of experienced songwriters
+
+## 12. Testing and quality assurance
+
+- [ ] 12.1 Run comprehensive automated checks
+- [ ] 12.2 Run comprehensive manual checks
+- [x] 12.3 Test thousands of representative searches · **A**
+- [x] 12.4 Orange returns porridge · **S**
+- [x] 12.5 Purple returns circle · **S**
+- [x] 12.6 Silver returns quicksilver · **S**
+- [x] 12.7 Month returns once · **S**
+- [x] 12.8 Wolf returns werewolf · **S**
+- [x] 12.9 Rhythm returns prism · **S**
+- [x] 12.10 World returns curled · **S**
+- [x] 12.11 Love returns glove · **S**
+- [x] 12.12 Forget returns all eleven requested matches · **S**
+- [x] 12.13 Memory returns emery · **S**
+- [x] 12.14 Beautiful returns dutiful · **S**
+- [x] 12.15 Everything returns thing · **S**
+- [x] 12.16 Yesterday returns day · **S**
+- [x] 12.17 Impossible returns possible · **S**
+- [x] 12.18 Butterfly returns fly · **S**
+- [x] 12.19 Underground returns ground · **S**
+- [x] 12.20 Test complete phrases · **S**
+- [ ] 12.21 Test slang
+- [x] 12.22 Test misspelling fogret · **S**
+- [x] 12.23 Test regional pronunciation adjustments · **I**
+- [ ] 12.24 Test multisyllabic lyrics
+- [ ] 12.25 Check quoted lyrics, elisions and slang in full verses
+- [ ] 12.26 Check misspellings and regional variants in multisyllabic lyrics
+- [x] 12.27 Measure exact-ending consistency · **A**
+- [ ] 12.28 Measure actual rhyme accuracy against independently reviewed examples
+- [x] 12.29 Measure sample coverage and empty searches · **A**
+- [ ] 12.30 Measure vocabulary coverage by category
+- [ ] 12.31 Measure result relevance
+- [ ] 12.32 Measure search speed on representative device profiles
+- [ ] 12.33 Measure accessibility
+- [ ] 12.34 Measure memory usage
+- [ ] 12.35 Measure mobile usability
+- [ ] 12.36 Compare actual results with leading competitors using identical search terms
+- [ ] 12.37 Apply identical evaluation criteria to all competitors
+- [ ] 12.38 Investigate each failure including empty searches
+- [ ] 12.39 Correct root causes
+- [ ] 12.40 Repeat corrected tests and regressions three times
+- [ ] 12.41 Keep scoring impartial and publish adverse results
+
+## 13. Autonomous development and release
+
+- [ ] 13.1 Inspect the existing app and preserve working behavior
+- [ ] 13.2 Independently identify weaknesses
+- [ ] 13.3 Independently identify missing functionality
+- [ ] 13.4 Independently identify bugs
+- [ ] 13.5 Independently identify opportunities for improvement
+- [ ] 13.6 Continue through implementation
+- [ ] 13.7 Continue through testing
+- [ ] 13.8 Continue through correction
+- [ ] 13.9 Continue through optimization
+- [ ] 13.10 Continue through refinement
+- [ ] 13.11 Deliver the working product beyond plans, mockups, prototypes and partial implementations
+- [ ] 13.12 Handle routine technical decisions without repeated interruptions
+- [ ] 13.13 Commit meaningful verified improvements to the connected development branch
+- [ ] 13.14 Deploy to the live application only if later authorized
+- [ ] 13.15 Maintain version history
+- [ ] 13.16 Maintain backups
+- [ ] 13.17 Verify rollback capability
+- [ ] 13.18 Never deploy known broken functionality
+
+## 14. Final acceptance and reporting
+
+- [ ] 14.1 Review from a professional songwriter’s perspective
+- [ ] 14.2 Review from a professional rapper’s perspective
+- [ ] 14.3 Review from a beginner’s perspective
+- [ ] 14.4 Review from a recording artist’s perspective
+- [ ] 14.5 Review from a mobile accessibility specialist’s perspective
+- [ ] 14.6 Review from a senior software engineer’s perspective
+- [ ] 14.7 Review from a professional interface designer’s perspective
+- [ ] 14.8 Review from a demanding everyday smartphone user’s perspective
+- [ ] 14.9 Correct every significant weakness discovered
+- [ ] 14.10 Repeat the missing-feature review
+- [ ] 14.11 Repeat the speed review
+- [ ] 14.12 Repeat the simplicity review
+- [ ] 14.13 Repeat the accuracy review
+- [ ] 14.14 Repeat the readability review
+- [ ] 14.15 Repeat the songwriter frustration review
+- [ ] 14.16 Evaluate why a songwriter would choose this app over competing products
+- [ ] 14.17 Implement and verify every worthwhile improvement reasonably achievable
+- [ ] 14.18 Avoid claims of perfection or worldwide superiority without supporting measurements
+- [ ] 14.19 Deliver the fully functional application
+- [ ] 14.20 Report verified test results
+- [ ] 14.21 Report deployment status
+- [ ] 14.22 Report performance measurements
+- [ ] 14.23 Disclose remaining limitations honestly
+
+## 15. Final priority order, highest first
+
+- [ ] 15.1 1. Rhyme accuracy and comprehensiveness
+- [ ] 15.2 2. Ease of use
+- [ ] 15.3 3. Mobile usability
+- [ ] 15.4 4. Result relevance
+- [ ] 15.5 5. Speed
+- [ ] 15.6 6. Readability
+- [ ] 15.7 7. Reliability
+- [ ] 15.8 8. Professional appearance
+- [ ] 15.9 9. Advanced functionality
+- [ ] 15.10 Confirm a powerful app can be used immediately without instructions
+
+## 16. Latest instructions and handoff
+
+- [ ] 16.1 Check current instructions and repository before each change
+- [ ] 16.2 Read the original directive and acceptance evidence and avoid duplicating prior work
+- [ ] 16.3 Inspect development and main’s separate phone preview without modifying main
+- [ ] 16.4 Choose the highest-impact reproducible remaining issue
+- [ ] 16.5 Protect other work and the active published app and phone preview
+- [ ] 16.6 Use no paid services and send no messages to other people
+- [ ] 16.7 Maintain this numbered checklist and record evidence for each completed item
+- [ ] 16.8 Triple-check changes and regressions before checking them off
+- [ ] 16.9 Resolve all independently achievable work before requesting a phone test
+- [ ] 16.10 Reconcile preview-only features including protected draft versions on development
+- [ ] 16.11 Verify the exact candidate and a phone-accessible path without changing protected deployments
+- [ ] 16.12 Withhold routine updates and readiness claims until only the handset test remains
+- [ ] 16.13 Perform the final physical Samsung Galaxy A16 test with the user
+- [ ] 16.14 Record phone feedback and correct outstanding failures before final acceptance
+
+## Evidence register
+
+December 15, 2026, Pacific time. Tested the static development engine at `ab7c561` in local Chromium, using three fresh runs of each of the following [browser tests](../tests/test_static.py). The two new tests F and T are included with this checklist. Each pass covered 14 cases, including 20 nonempty filter, sound and sort checks in F. A preliminary multi-syllable probe returned no matches for “never met” at a minimum of two matched syllables. F uses “river” to exercise a nonempty set. The original phrase recall case remains in S. Investigate multi-syllable phrase recall separately.
+
+- **S** `test_sound_search`
+- **I** `test_indexed_initial_sounds_offline`
+- **L** `test_performance_readings_and_own_lines`
+- **B** `test_slider_thresholds_and_phrase_recall`
+- **F** `test_sound_filter_and_sort_matrix`
+- **T** `test_directive_syllables_and_rhyme_classes`
+- **M** `test_mood_and_unusual_phones`
+- **O** `test_numbered_verified_rhymes_work_offline`
+- **U** `test_offline_pad_edit_history`
+- **R** `test_back_recovers_deep_result_offline`
+- **C** `test_offline_copy_retries_and_denial`
+- **H** `test_sound_sheet`
+- **D** `test_drafts_and_synonyms`
+- **V** `test_repeated_endings_beyond_first_window`
+- **A** [Index and sound audit](../tools/audit-sounds.js) run three times using the same deterministic 5,000 queries. Each run returned 4,592 nonempty searches, 408 empty searches, 3,453 with at least ten results, 160,927 exact matches, zero exact-key disagreements, zero duplicate result strings and zero missing index entries. There were 14 vowel-free readings. This measures consistency and sample coverage. The 408 empty searches remain subject to review.
+
+## Follow-up cases
+
+- [ ] 17.1 Review multi-syllable phrase recall for “never met” and similar stress patterns before changing scoring.
+- [ ] 17.2 Triage remaining empty default searches against prior investigations. Do not pad results.
+- [ ] 17.3 Review all 14 vowel-free readings and their explanations.

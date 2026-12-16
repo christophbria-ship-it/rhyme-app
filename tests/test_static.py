@@ -1232,3 +1232,94 @@ def test_indexed_initial_sounds_offline(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_sound_filter_and_sort_matrix(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    checks = page.evaluate("""
+      async () => {
+        const { strip, tail, isV } = soundData();
+        const status = {};
+        const meter = (x) => SoundSearch.stress(x.raw).replaceAll("2", "1");
+        for (const [opt, check] of [
+          [{ syl: "2" }, (x) => x.syl === 2],
+          [{ start: "S" }, (x) => strip(x.raw[0]) === "S"],
+          [{ end: "T" }, (x) => strip(x.raw.at(-1)) === "T"],
+          [{ stress: "1" }, (x) => meter(x).endsWith("1")],
+          [{ cadence: true }, (x) => meter(x) === "01"],
+          [{ freq: 3 }, (x) => x.record.freq >= 3],
+          [{ rare: true }, (x) => x.record.freq < 3],
+          [{ kind: "Words" }, (x) => !x.word.includes(" ")],
+          [{ pos: "n" }, (x) => x.record.pos.includes("n")],
+          [{ match: 2 }, (x) => x.m >= 2],
+          ...["1", "2", "3"].map((n) => [
+            { endingSize: n },
+            (x) => tail(x.raw).filter(isV).length === +n,
+          ]),
+          ...["Assonance", "Consonance", "Embedded"].map((focus) => [
+            { focus },
+            (x) => x.type === focus,
+          ]),
+          ...["alpha", "syllables", "freq", "strength"].map((sort) => [
+            { sort },
+            (x, i, a) =>
+              !i ||
+              {
+                alpha: a[i - 1].word.localeCompare(x.word) <= 0,
+                syllables: a[i - 1].syl <= x.syl,
+                freq: a[i - 1].record.freq >= x.record.freq,
+                strength: a[i - 1].strength >= x.strength,
+              }[sort],
+          ]),
+        ]) {
+          let q =
+            opt.endingSize === "2"
+              ? "river"
+              : opt.endingSize === "3"
+                ? "beautiful"
+                : opt.focus === "Embedded"
+                  ? "cat"
+                  : opt.match
+                    ? "river"
+                    : "forget";
+          let rows = (await SoundSearch.run(q, opt)).rows;
+          status[JSON.stringify(opt)] = [rows.length, rows.every(check)];
+        }
+        return status;
+      }
+    """)
+    for option, (count, valid) in checks.items():
+        assert count > 0, option
+        assert valid, option
+    page.close()
+
+
+def test_directive_syllables_and_rhyme_classes(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const rows = (await SoundSearch.run("forget")).rows;
+      for (const [word, count] of Object.entries({
+        regret: 2, upset: 2, debt: 1, cigarette: 3, silhouette: 3, "better yet": 3
+      })) {
+        if (!rows.some(x => x.word === word && x.syl === count))
+          throw Error("Missing word or wrong syllable count for " + word);
+      }
+      for (const [query, classification, expected] of [
+        ["night", "Identical", "knight"],
+        ["light", "Family", "type"],
+        ["river", "Slant", "fisher"],
+        ["forget", "Perfect", "regret"]
+      ]) {
+        const result = await SoundSearch.run(query, { range: 100, classification });
+        if (!result.rows.some(x => x.word === expected) ||
+            result.rows.some(x => x.type !== classification))
+          throw Error("Unexpected classification for " + query + " / " + expected);
+      }
+    }""")
+    page.close()
