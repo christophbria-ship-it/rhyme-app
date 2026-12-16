@@ -135,7 +135,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 3.26 Return Heavy debt for Forget · **S**
 - [x] 3.27 Return Breaking a sweat for Forget · **S**
 - [x] 3.28 Return Something I said for Forget · **S**
-- [ ] 3.29 Evaluate the relative order of all eleven examples by phonetic compatibility
+- [x] 3.29 Evaluate the relative order of all eleven examples by phonetic compatibility · **P35**
 - [x] 3.30 Widen matches incrementally at tested slider boundaries · **B**
 - [ ] 3.31 Keep the strongest initial suggestions useful as searches widen
 
@@ -294,7 +294,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 9.12 Sort alphabetically · **F**
 - [x] 9.13 Sort by popularity · **F**
 - [x] 9.14 Sort by rhyme strength · **F**
-- [ ] 9.15 Explain the original ranking system to the writer
+- [x] 9.15 Explain the original ranking system to the writer · **P35**
 - [ ] 9.16 Verify phonetic distance contributions
 - [ ] 9.17 Verify stress alignment contributions
 - [ ] 9.18 Verify vowel similarity contributions
@@ -531,3 +531,10 @@ Based on 11e90cd. Three passes each compared 180 echo searches (85,869 rows) and
 ### P34 · December 16, 2026
 
 Based on 27f7dfe. Three local Chromium runs each passed 26 focused cases, including the offline saved collection regression at 360 × 800. Three additional runs checked two tabs, refresh and stale undo at 320 × 640. Three passes each with storage denied and full checked tab-only collection recovery. Checks 7.26 and 7.28 cover named snapshots and independent one-step word and collection undo/redo in the active tab. See [acceptance evidence](acceptance.md) for scope and limitations.
+
+- [x] 17.18 Honor all six sort choices within the 30 common rhymes view and retain the same shortlist and numbering. · **P35**
+- [ ] 17.19 Compare final secondary stress with a voiced coda change across varied delivery. Review the order of internet and something I said before changing weights.
+
+### P35 · December 16, 2026
+
+Based on 226a75b. Three local Chromium passes each passed 27 cases. Three 5,000-query comparisons preserved all 443,653 default rows and checked point sums per pass. Three separate offline runs reproduced the order of all eleven examples. See [acceptance evidence](acceptance.md) for the phonetic review. 3.29 covers evaluation only. 9.15 covers the Best match points and ordering explanation on sound results.

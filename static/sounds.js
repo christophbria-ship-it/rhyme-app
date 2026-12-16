@@ -425,6 +425,40 @@ window.SoundSearch = (() => {
           else pool.set(item, index.get(item));
         }
   }
+  // Keep the explanation and the sort on the same arithmetic. Only build
+  // the list of individual contributions when a writer opens a result.
+  function rankScore(strength, fragment, variant, shared, type, stop, record,
+                     m, sameMeter, on, favored, phrase, details) {
+    const fragmentCost = fragment ? 10 : 0;
+    const variantCost = variant ? 16 : 0;
+    const vowels = Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3);
+    const stopCost = stop ? 6 : 0;
+    const derivedCost = record.conf === "derived" ? 1 : 0;
+    const syllables = Math.min(3, m) * 2;
+    const popularity = Math.min(5, record.freq) * 1.35;
+    const cadence = sameMeter ? 3 : 0;
+    const theme = on ? 1.25 : 0;
+    const genre = favored ? 3 : 0;
+    const phraseCost = phrase ? 1 : 0;
+    if (details) details.push(
+      ["Sound strength", strength], ["Short or clipped form", -fragmentCost],
+      ["Similar spelling", -variantCost], ["Extra matching vowels", vowels],
+      ["Common function word", -stopCost], ["Derived reading", -derivedCost],
+      ["Matching syllables", syllables], ["Frequency", popularity],
+      ["Same stress pattern", cadence], ["Theme", theme],
+      ["Favored vocabulary", genre], ["Phrase or line", -phraseCost],
+    );
+    return strength - fragmentCost - variantCost + vowels - stopCost - derivedCost +
+      syllables + popularity + cadence + theme + genre - phraseCost;
+  }
+  function ranking(x) {
+    const details = [];
+    rankScore(x.strength, x.fragment, x.variant, x.shared, x.type,
+      window.soundData().W.lex.stop.has(x.word), x.record, x.m,
+      pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.favored,
+      x.record.conf === "phrase" || x.record.conf === "line", details);
+    return details.filter(([, points]) => points !== 0);
+  }
   // Candidate selection and scoring must agree at slider boundaries.
   const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
   async function run(text, o = {}) {
@@ -922,19 +956,11 @@ window.SoundSearch = (() => {
           const shortForm =
             !phrase && word.length <= 2 && !record.pos.length &&
             !W.lex.stop.has(word) && !word.includes("'");
-          const score =
-            strength -
-            (shortForm || (!phrase && word.endsWith("'") && !word.endsWith("in'")) ? 10 : 0) -
-            (variant ? 16 : 0) +
-            Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3) -
-            (W.lex.stop.has(word) ? 6 : 0) -
-            (record.conf === "derived" ? 1 : 0) +
-            Math.min(3, m) * 2 +
-            Math.min(5, record.freq) * 1.35 +
-            (beat === meter ? 3 : 0) +
-            (on ? 1.25 : 0) +
-            (parts.some((w) => genre.has(w)) ? 3 : 0) -
-            (phrase ? 1 : 0);
+          const fragment = shortForm ||
+            (!phrase && word.endsWith("'") && !word.endsWith("in'"));
+          const favored = parts.some(w => genre.has(w));
+          const score = rankScore(strength, fragment, variant, shared, type,
+            W.lex.stop.has(word), record, m, beat === meter, on, favored, phrase);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||
@@ -955,6 +981,8 @@ window.SoundSearch = (() => {
               type,
               strength,
               score,
+              fragment,
+              favored,
               variant,
               adjustedQuery: target,
               adjustedWord: ph,
@@ -1000,5 +1028,5 @@ window.SoundSearch = (() => {
         a.slice(i + 2) === b.slice(i + 2))
     );
   }
-  return { run, stress, resolve, hasProfanity };
+  return { run, stress, resolve, hasProfanity, ranking };
 })();

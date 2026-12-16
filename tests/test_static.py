@@ -1713,3 +1713,54 @@ def test_collection_recovery_offline(browser, site_url):
     expect(page.locator("#collectionStatus")).to_contain_text("left untouched")
     assert page.evaluate("localStorage.getItem('song-collections')") == "[null]"
     page.close()
+
+
+def test_common_sort_and_ranking_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.get_by_role("button", name="30 common rhymes").tap()
+    words = page.locator("#results .w")
+    expect(words).to_have_count(30)
+    page.locator("#filters summary").tap()
+    selection = None
+    for order in ["alpha", "syllables", "freq", "strength", "length", "score"]:
+        page.select_option("#sort", order)
+        expect(words).to_have_count(30)
+        visible = words.evaluate_all("els => els.map(el => el.dataset.w)")
+        if selection is None:
+            selection = sorted(visible)
+        assert sorted(visible) == selection
+        assert page.evaluate("""async ([words, sort]) => {
+          const all = (await SoundSearch.run("forget", {kind:"Words", sort})).rows;
+          return JSON.stringify(all.map(x=>x.word).filter(w=>words.includes(w))) ===
+            JSON.stringify(words);
+        }""", [visible, order]), order
+        assert list(map(int, page.locator("#results .rhyme-rank").all_text_contents())) == list(range(1, 31))
+    page.locator('#results .w[data-w="regret"]').tap()
+    page.get_by_text("How this ranks", exact=True).tap()
+    info = page.locator("#results .info")
+    expect(info).to_contain_text("Same stress pattern +3")
+    expect(info).to_contain_text("Sound strength +100")
+    expect(info).to_contain_text("Best match points")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const run = async (q, opts) => (await SoundSearch.run(q, opts)).rows;
+      const targets = ["regret","upset","cigarette","silhouette","internet","better yet",
+        "never met","place your bet","heavy debt","breaking a sweat","something i said"];
+      const rows = await run("forget", {range:100});
+      const hits = rows.filter(x=>targets.includes(x.word));
+      if (hits.length !== 11 || hits.slice(0,9).some(x=>x.strength !== 100) ||
+          hits.slice(9).some(x=>x.strength === 100)) throw Error("Ending strength");
+      const base = (await run("light", {})).find(x=>x.word==="night");
+      const rock = (await run("light", {genre:"Rock"})).find(x=>x.word==="night");
+      if (rock.score !== base.score + 3 || rock.strength !== base.strength)
+        throw Error("Vocabulary changed sound strength or lost bonus");
+      for (const x of [...rows, rock, ...await run("warmongering",
+          {focus:"Vowel echoes", accent:"Nonrhotic"})]) {
+        const total = SoundSearch.ranking(x).reduce((sum,[,n])=>sum+n,0);
+        if (Math.abs(total-x.score)>1e-8) throw Error("Point mismatch " + x.word);
+      }
+    }""")
+    page.close()

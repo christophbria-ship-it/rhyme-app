@@ -459,16 +459,20 @@ window.songSheet = (() => {
           .join("");
       $("#pron").value = filter.pron || "";
       let rows = data.rows;
-      if (rhymeView === "common")
-        rows = rows
+      if (rhymeView === "common") {
+        // Choose the same shortlist regardless of the requested display order.
+        const shortlist = new Set(rows
           .filter(
             (x) =>
               x.record.freq >= 2 && !x.word.includes(" ") && x.strength >= 79,
           )
           .sort(
-            (a, b) => b.strength - a.strength || b.record.freq - a.record.freq,
+            (a, b) => b.strength - a.strength || b.record.freq - a.record.freq ||
+              b.score - a.score || a.word.localeCompare(b.word),
           )
-          .slice(0, 30);
+          .slice(0, 30));
+        rows = rows.filter(row => shortlist.has(row));
+      }
       $(".result-views").hidden =
         filter.mode !== "Rhymes only" ||
         ["Phrases", "My lyric lines"].includes(filter.kind) ||
@@ -831,6 +835,28 @@ window.songSheet = (() => {
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
       esc(x.word) +
       '">Insert</button></div><div class="senses">Looking up senses…</div>';
+    if (x.strength) {
+      const ranking = document.createElement("details");
+      const title = document.createElement("summary");
+      title.textContent = "How this ranks";
+      const description = document.createElement("p");
+      description.textContent = (rhymeView === "common"
+        ? "The common list selects up to 30 words by sound strength, then frequency. "
+        : "") +
+        "Best match puts 100/100 sounds first, then uses points. " +
+        "To vary end rhymes, equally strong endings can trade places. " +
+        "Other sorts use your chosen order first.";
+      const factors = document.createElement("ul");
+      for (const [label, points] of SoundSearch.ranking(x)) {
+        const item = document.createElement("li");
+        item.textContent = label + " " + (points > 0 ? "+" : "") + Number(points.toFixed(4));
+        factors.append(item);
+      }
+      const total = document.createElement("strong");
+      total.textContent = "Best match points · " + Number(x.score.toFixed(4));
+      ranking.append(title, description, factors, total);
+      info.querySelector(".actions").before(ranking);
+    }
     if ("speechSynthesis" in window) {
       const audio = document.createElement("button");
       audio.className = "ghost";
