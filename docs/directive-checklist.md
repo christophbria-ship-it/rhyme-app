@@ -171,7 +171,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 5.3 Accept a sentence · **L**
 - [x] 5.4 Accept a verse · **L**
 - [x] 5.5 Analyze a 405-line song without truncating lines · **L**
-- [ ] 5.6 Verify complete-song behavior at and beyond documented limits
+- [x] 5.6 Verify complete-song behavior at and beyond documented limits · **P38**
 - [x] 5.7 Recognize the tested AA rhyme pattern · **U**
 - [x] 5.8 Identify potential internal rhymes within a line · **M**
 - [ ] 5.9 Identify multisyllabic opportunities
@@ -552,3 +552,10 @@ Based on 404ae20. Three local Chromium passes each passed 28 focused cases. Thre
 ### P37 · December 16, 2026
 
 Based on 4fcc2c9. Three local Chromium runs each passed 29 focused cases. Three comparisons each preserved all 443,381 default rows and three 48-case order checks verified both delivery settings. 17.19 covers the modeled comparison only. See [acceptance evidence](acceptance.md) for threshold and ordering checks. Listener preference and physical device testing remain open.
+
+- [x] 17.24 Clear obsolete lyric results on analysis failure, discard delayed responses after edits and stop multisyllable matches at missing readings. · **P38**
+- [ ] 17.25 Review estimated end-word rhyme letters, cadence and density for unknown vocabulary and compare alternate line readings.
+
+### P38 · December 16, 2026
+
+Based on 3171eeb. Three local Chromium runs each passed 31 focused cases. Each included 342 lyric lines, the combined 60,000-character and 2,000-line boundary, both independent overflows and recovery. Three delayed-response comparisons showed no stale replacement after the fix. See [acceptance evidence](acceptance.md) for scope. The checks concern static pad limits and preservation, not the accuracy of every lyric analysis.

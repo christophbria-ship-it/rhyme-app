@@ -1206,6 +1206,15 @@ window.songSheet = (() => {
   redoPad.onclick = () => restoreEdit(future, past);
   updateHistoryButtons();
   function scan(lines) {
+    if (!lines) {
+      // Drop stale derived content and invalidate in-flight synonym lookups.
+      pickRequest++;
+      $("#swapPick").replaceChildren();
+      $("#swapResults").textContent = "Lyric analysis unavailable.";
+      $("#beats div").replaceChildren();
+      $("#beats .links")?.remove();
+      return 0;
+    }
     // Group by the last two or more vowels and all intervening phones.
     // A repeated hook should yield a line list instead of every pair.
     const groups = new Map();
@@ -1245,9 +1254,15 @@ window.songSheet = (() => {
             next,
         );
       }
-      const ph = line.words
-        .slice(-5)
-        .flatMap((w) => W.info.get(w.norm)?.prons[0] || []);
+      // A missing reading breaks the suffix. Skipping it would splice
+      // separate sounds together or even rhyme the wrong final word.
+      const suffix = [];
+      for (let j = line.words.length - 1; j >= Math.max(0, line.words.length - 5); j--) {
+        const word = line.words[j], record = W.info.get(word.norm);
+        if (!word.known || record?.conf === "g2p" || !record?.prons[0]?.length) break;
+        suffix.unshift(record.prons[0]);
+      }
+      const ph = suffix.flat();
       let count = 0;
       for (let j = ph.length - 1; j >= 0; j--) {
         if (!isV(ph[j]) || ++count < 2) continue;
@@ -1267,10 +1282,13 @@ window.songSheet = (() => {
     $("#beats").append(linksBox);
 
     const counts = new Map();
+    let estimates = 0;
     const bars = lines.map((line, i) => {
       const words = line.words || [];
-      for (const { norm } of words)
+      for (const { norm, known } of words) {
+        if (!known || W.info.get(norm)?.conf === "g2p") estimates++;
         counts.set(norm, (counts.get(norm) || 0) + 1);
+      }
       return words.length
         ? "<p>" +
             (i + 1) +
@@ -1302,6 +1320,7 @@ window.songSheet = (() => {
         .join(", ") +
       "</p>" +
       bars.join("");
+    return estimates;
   }
   return { find, restore, beforeBank, scan };
 })();

@@ -1854,3 +1854,39 @@ def test_optional_final_emphasis_offline(browser, site_url):
         throw Error("Default order changed");
     }""")
     page.close()
+
+
+def test_song_boundaries_and_recovery_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    stats = page.locator("#padStats")
+    song = ("the night is still and bright".ljust(29) + "\n") * 1999
+    song += "the light is still and bright".ljust(30)
+    assert len(song) == 60000 and len(song.split("\n")) == 2000
+    pad.fill(song)
+    expect(stats).to_contain_text("2000 lines · 12000 words · 12000 syllables", timeout=30000)
+    expect(page.locator("#padLines li")).to_have_count(2000)
+    expect(page.locator("#beats")).to_contain_text("night ×1999")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for oversized in [song + "x", "a\n" * 2000]:
+        pad.fill(oversized)
+        expect(stats.get_by_role("alert")).to_contain_text("60,000 characters and 2,000 lines")
+        expect(pad).to_have_value(oversized)
+        assert page.evaluate("localStorage.getItem('rhymer-pad')") == oversized
+        expect(page.locator("#padLines li, #internalList li, #swapPick option, #beats .links")).to_have_count(0)
+        expect(page.locator("#beats div")).to_be_empty()
+        expect(page.locator("#internalCount")).to_have_text("0")
+        pad.fill("motion\nocean")
+        expect(page.locator("#beats .links")).to_contain_text("2 matching syllables")
+        expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    pad.fill("never met zzzqx\nnever met")
+    expect(stats).to_contain_text("Estimated readings for 1 word")
+    expect(page.locator("#beats .links")).to_be_empty()
+    pad.fill("zzzqx motion\nocean")
+    expect(page.locator("#beats .links")).to_contain_text("2 matching syllables")
+    expect(pad).to_have_value("zzzqx motion\nocean")
+    page.close()
