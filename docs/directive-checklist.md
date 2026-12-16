@@ -611,3 +611,12 @@ Based on 671aa4e. Three passes each covered 38 focused browser checks and 16,110
 ### P44 · December 16, 2026
 
 Based on 02a6739. Three local Chromium passes each completed 38 checks including a 320 px offline regression for restored pronunciation and scheme. See [acceptance evidence](acceptance.md) for boundaries and comparative review. 17.44 remains open for broader preservation and other analysis paths.
+
+
+- [x] 17.47 Honor explicit pad readings in offline My lyric lines searches, including repeated lines with different sounds, connected speech and spoken numbers. · **P45**
+- [ ] 17.48 Review and supplement missing noun and verb readings in both indexes, beginning with the final consonants of refuse and house. Verify source rights, ranking and pronunciation selection.
+- [ ] 17.49 Check automatic refresh of personal matches when returning from an edited draft and whether device speech reflects a selected reading.
+
+### P45 · December 16, 2026
+
+Based on b876e15. Three runs of 39 browser tests plus dictionary and repeated-line checks. See [acceptance evidence](acceptance.md). 17.44 remains open for the Python service and other consumers of chosen sounds.

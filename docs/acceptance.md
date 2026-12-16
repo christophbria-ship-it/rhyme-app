@@ -344,3 +344,16 @@ Public descriptions reviewed December 16. These are workflow comparisons, not me
 | [RhymeTime listing](https://apps.apple.com/dz/app/rhymetime-rhyming-dictionary/id1522726897) | Describes frequency ordering and syllable groups with separate pronunciation, meaning and frequency sources. | Compare common-first discovery with sound-first ordering on difficult terms. |
 
 The B-Rhymes homepage could not be inspected directly. Product-wide complaint frequencies, hands-on comparisons, and whether competitors preserve per-occurrence readings across undo remain unverified. Section 11 stays open.
+
+
+### 2026-12-16 — P45 · Performed endings in personal search
+
+On b876e15, after choosing the long vowel in “I read”, an offline exact search for “red” still listed “I read” alongside “I said”. Personal search resolved the text independently. The static build now validates each choice through the pad’s dictionary lookup before compressing neighboring speech. It scores each occurrence separately and shows the winning line number in details. Identical text still produces one result per search.
+
+Build 694c9f64bd00 passed three local Chromium runs of 14 sound and reading tests, 14 editing, navigation and offline checks and 11 parity and lyric checks (117 executions). The new test_performed_lyric_search_offline exercises the 320 × 720 touch interface with “red” and “seed”, then checks repeated lines, connected speech around chosen sounds, expanded numbers, an apostrophe alternative and invalid choices. Three separate scans each recovered the selected phones for all 16,110 readings of alphabetic multi-pronunciation entries excluding generated g2p records. This checks selection consistency only.
+
+In three offline browser sessions, 12 alternating exact searches each over 2,000 lines alternating “we read” and “I read” with different vowels returned only the expected text. Across 36 calls to SoundSearch.run the median was 21.55 ms and the maximum 50.7 ms. This synthetic test excludes rendering, cold start and physical handset conditions.
+
+**Source review.** The built dictionary lists three readings for refuse, all ending in Z, and only an S ending for house. [Cambridge’s pronunciation guide](https://dictionary.cambridge.org/pronunciation/english/refuse) distinguishes the S ending of the noun from the Z ending of the verb. The local IPA file also gives the stressed-first form of refuse a Z ending. Agreement between local files cannot establish correctness. Investigate the indexed data and source permissions separately under 17.48. No dictionary entries changed here.
+
+These results concern submitted personal searches. Automatic refresh after editing, audio playback of homographs, the Python service and physical A16 testing remain outside this evidence. Main 16ffb04 and the separate phone preview were inspected read-only.

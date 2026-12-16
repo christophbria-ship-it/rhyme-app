@@ -658,5 +658,21 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+// Use the pad's own token positions and validation before search applies
+// connected speech or splits hyphens, either of which can shift indices.
+function chosenSpans(text, readings) {
+  const spans=[];
+  let i=0;
+  for(const match of text.matchAll(TOKEN)){
+    const choice=readings[i++];
+    if(!choice)continue;
+    const word=wordInfo(match[0],choice);
+    if(word.selected!=null)spans.push({
+      start:match.index,end:match.index+match[0].length,norm:word.norm,
+      phones:W.info.get(word.norm).prons[word.selected]
+    });
+  }
+  return spans;
+}
+window.soundData=()=>({W,chosenSpans,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

@@ -436,6 +436,7 @@ window.songSheet = (() => {
         ...filter,
         kind: rhymeView === "common" ? "Words" : filter.kind,
         lyrics: pad.value,
+        lyricReadings: filter.kind === "My lyric lines" ? padReadings(pad.value) : undefined,
         focus: filter.focusSound,
         theme: tToggle.checked ? tSel.value : "",
         only: tOnly.checked,
@@ -898,7 +899,7 @@ window.songSheet = (() => {
     }
     const box = info.lastChild;
     if (x.record.conf === "line") {
-      box.textContent = "From your lyrics";
+      box.textContent = "From your lyrics · line " + x.record.lineNumber;
       return;
     }
     try {

@@ -2256,3 +2256,57 @@ def test_pad_reading_history_offline(browser, site_url):
     expect(scheme).to_have_text("Scheme ABA")
     expect(count).to_contain_text("1 chosen")
     page.close()
+
+
+def test_performed_lyric_search_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.tap("#t-pad")
+    pad = page.locator("#pad")
+    pad.fill("I read\nI need\nI said")
+    page.locator("#padReadings summary").tap(timeout=30000)
+    page.select_option("#readingLine", "0")
+    page.select_option("#readingSound", index=2)
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+    page.tap("#t-rhymes")
+    page.tap("#filters summary")
+    page.select_option("#kind", "My lyric lines")
+    page.locator("#range").press("Home")
+    page.tap("#filters summary")
+    for query, positive, negative in [("red", "I said", "I read"), ("seed", "I read", "I said")]:
+        page.fill("#q", query)
+        page.press("#q", "Enter")
+        expect(page.locator("#status")).to_contain_text(query)
+        expect(page.locator("#results")).to_contain_text(positive, ignore_case=True)
+        expect(page.locator("#results")).not_to_contain_text(negative, ignore_case=True)
+    expect(pad).to_have_value("I read\nI need\nI said")
+    page.evaluate(r"""async () => {
+      const {W} = soundData();
+      const pick = (norm, i) => ({norm, phones:W.info.get(norm).prons[i].join(" ")});
+      const long = pick("read", 1), short = pick("read", 0);
+      const run = async (q, lyrics, lyricReadings, connected=false) =>
+        (await SoundSearch.run(q, {kind:"My lyric lines", lyrics, lyricReadings, connected, range:0})).rows;
+      const choices = {1:{1:long}, 3:{1:short}, 4:{1:short}};
+      for (const [q, line] of [["seed",2],["red",4]]) {
+        const rows = await run(q, "[Verse]\nI read\n\nI read\nI read", choices);
+        if (rows.length !== 1 || rows[0].record.lineNumber !== line)
+          throw Error("Wrong repeated line for " + q);
+      }
+      const words = "I want to read 21 read";
+      const selected = {0:{3:long,6:short}};
+      const [row] = await run("red", words, selected, true);
+      if (!row || !row.record.tokens.includes("wanna") || !row.raw.join(" ").includes(long.phones)
+          || !row.raw.join(" ").endsWith(short.phones) || (await run("seed", words, selected, true)).length)
+        throw Error("Selected sounds shifted after compression or number expansion");
+      const alt = {0:{1:pick("i'll",0)}};
+      if (!(await run("style","yes ill",alt)).length || (await run("still","yes ill",alt)).length)
+        throw Error("Wrong apostrophe reading");
+      for (const bad of [pick("red",0), {norm:"need",phones:short.phones}])
+        if ((await run("red","I need",{0:{1:bad}})).length)
+          throw Error("Accepted a stale or invalid sound");
+    }""")
+    page.close()

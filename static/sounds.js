@@ -111,11 +111,31 @@ window.SoundSearch = (() => {
   // Avoid substring bans on class, assume, cocktail, Dickens and swank.
   const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|cunts?|(?:bad|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?)\b/i;
   const hasProfanity = text => coarse.test(text);
-  function resolve(text, W) {
+  function resolveLine(text, W, readings, compress) {
+    const data = window.soundData();
+    const expanded = readings && data.expandNumbers(text);
+    const spans = readings && data.chosenSpans(expanded, readings);
+    const speech = part => compress ? compress(part) : part;
+    if (!spans?.length) return resolve(speech(text), W);
+
+    // Compress only the gaps. A chosen reading overrides automatic elision.
+    const words = [], fixed = new Map();
+    const gap = part => words.push(...lyricTokens(data.heldReading(speech(part), W), W));
+    let start = 0;
+    for (const span of spans) {
+      gap(expanded.slice(start, span.start));
+      fixed.set(words.length, span.phones);
+      words.push(span.norm);
+      start = span.end;
+    }
+    gap(expanded.slice(start));
+    return resolve(text, W, words, fixed);
+  }
+  function resolve(text, W, words, fixed) {
     const choices = [];
-    const readingText = window.soundData().heldReading(text, W, choices);
+    const readingText = words ? text : window.soundData().heldReading(text, W, choices);
     const stretched = readingText !== text;
-    const written = lyricTokens(readingText, W);
+    const written = words || lyricTokens(readingText, W);
     const tokens = written.map(word => W.lex.aliases.get(word) || word);
     const restored = tokens.some((word, i) => word !== written[i]);
     const last = tokens.at(-1) || "";
@@ -141,9 +161,10 @@ window.SoundSearch = (() => {
       // Only the last word offers alternative readings. Build its prefix once.
       const reading = (raw) =>
         drop && raw.at(-1) === "NG" ? [...raw.slice(0, -1), "N"] : raw;
+      const prons = fixed?.has(i) ? [fixed.get(i)] : record.prons;
       if (i === tokens.length - 1)
-        variants = record.prons.map((raw) => prefix.concat(reading(raw)));
-      else prefix.push(...reading(record.prons[0]));
+        variants = prons.map((raw) => prefix.concat(reading(raw)));
+      else prefix.push(...reading(prons[0]));
     }
     const result = { tokens, last, variants, missing, informal, estimated };
     // All final-word alternatives share this prefix. Keep its boundary even
@@ -654,6 +675,8 @@ window.SoundSearch = (() => {
       const eligibleFinal = eligibleVowels && focus === "End rhyme" && wide < 27
         ? finalCandidates(o.accent, sig, closeCodaScore) : null;
       const pool = new Map();
+      // Score repeated lines independently, then deduplicate by best match.
+      const personal = [];
       function collect(ids) {
         if (ids)
           for (const id of ids) {
@@ -667,7 +690,7 @@ window.SoundSearch = (() => {
       }
       if (mode !== "Related words only") {
         if (o.kind === "My lyric lines") {
-          for (const line of (o.lyrics || "").split(/\r?\n/)) {
+          for (const [index, line] of (o.lyrics || "").split(/\r?\n/).entries()) {
             const word = line.trim();
             if (
               !word ||
@@ -675,7 +698,7 @@ window.SoundSearch = (() => {
               word.toLowerCase() === text.toLowerCase().trim()
             )
               continue;
-            const chunk = resolve(o.connected ? connected(word) : word, W);
+            const chunk = resolveLine(word, W, o.lyricReadings?.[index], o.connected && connected);
             if (
               !chunk.variants.length ||
               chunk.estimated ||
@@ -683,14 +706,15 @@ window.SoundSearch = (() => {
               selfEnding(chunk.last)
             )
               continue;
-            pool.set(word, {
+            personal.push([word, {
+              lineNumber: index + 1,
               prons: chunk.variants,
               pos: [],
               freq: 0,
               conf: "line",
               tokens: chunk.tokens,
               finalStart: chunk.finalStart,
-            });
+            }]);
           }
         } else if (o.kind === "Phrases") {
           // Only the expression index can supply these results.
@@ -772,7 +796,7 @@ window.SoundSearch = (() => {
         }
       }
       for (const w of related) pool.set(w, W.info.get(w));
-      for (const [word, record] of pool) {
+      for (const [word, record] of o.kind === "My lyric lines" ? personal : pool) {
         const phrase = record.conf === "phrase" || record.conf === "line";
         if (o.kind === "My lyric lines" && record.conf !== "line") continue;
         const parts = record.tokens || word.split(" ");
