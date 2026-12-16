@@ -1475,3 +1475,63 @@ def test_stress_and_vowelless_details_offline(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_compound_rhyme_boundaries_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=a%20loan")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    page.select_option("#classification", "Cross-word")
+    expect(status).to_contain_text("span words in your search")
+    page.locator('#results .w[data-w="alone"]').tap(timeout=5000)
+    expect(page.locator("#results .info").first).to_contain_text(
+        "2 syllables match across words in your search"
+    )
+    page.select_option("#classification", "Compound")
+    expect(status).to_contain_text("span words in either reading")
+    expect(page.locator('#results .w[data-w="alone"]')).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const run = async (query, opts) => (await SoundSearch.run(query, opts)).rows;
+      const cases = [
+        ["ice cream", "I scream", true, true],
+        ["great ape", "gray tape", true, true],
+        ["a board", "aboard", true, false],
+        ["all ready", "already", true, false],
+        ["a part", "apart", true, false],
+        ["apart", "a part", false, true],
+        ["alone", "a loan", false, true],
+        ["mistake", "miss take", false, true],
+        ["night", "knight", false, false],
+        ["river", "liver", false, false],
+        ["never met", "better yet", false, false],
+        ["a notion", "an ocean", false, false],
+        ["my prayer", "the player", false, false],
+        ["the player", "my prayer", false, false],
+      ];
+      for (const [q, lyrics, cross, mosaic] of cases) {
+        const opts = {kind: "My lyric lines", lyrics};
+        const [base] = await run(q, opts);
+        if (!base || base.crossWord !== cross || base.mosaic !== mosaic)
+          throw Error("Incorrect span for " + q);
+        for (const [classification, expected] of [
+          ["Compound", cross || mosaic], ["Mosaic", mosaic], ["Cross-word", cross],
+          ["Identical", base.type === "Identical"]
+        ]) {
+          const rows = await run(q, {...opts, classification});
+          if (rows.length !== Number(expected) || rows.some(x =>
+              x.type !== classification || x.score !== base.score || x.word !== lyrics))
+            throw Error(q + " / " + lyrics + " under " + classification);
+        }
+      }
+      const phrases = await run("away", {kind:"Phrases", classification:"Mosaic"});
+      if (!phrases.some(x => x.word === "by the way")) throw Error("Expression boundary");
+      const opts = {kind:"My lyric lines", lyrics:"alone", classification:"Cross-word"};
+      if (!(await run("sound", {...opts, readAs:"a loan"})).length ||
+          (await run("a sound", {...opts, readAs:"alone"})).length)
+        throw Error("Used spelling instead of performed boundary");
+    }""")
+    page.close()

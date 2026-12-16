@@ -27,9 +27,9 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 1.8 Half rhymes at the tested cutoff · **B**
 - [x] 1.9 Family rhymes in the light fixture · **T**
 - [x] 1.10 Multisyllabic matches with at least two matched syllables · **F**
-- [ ] 1.11 Compound rhymes
+- [x] 1.11 Compound rhymes · **P30**
 - [x] 1.12 Internal rhymes late in a line · **M**
-- [ ] 1.13 Mosaic rhymes
+- [x] 1.13 Mosaic rhymes · **P30**
 - [ ] 1.14 Broken rhymes including unmarked breaks
 - [x] 1.15 Additive rhymes · **L**
 - [x] 1.16 Subtractive rhymes · **L**
@@ -38,7 +38,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 1.19 Alliteration with consonant clusters · **I**
 - [x] 1.20 Identical rhymes in the night fixture · **T**
 - [x] 1.21 Embedded rhymes · **F**
-- [ ] 1.22 Cross-word rhymes
+- [x] 1.22 Cross-word rhymes · **P30**
 - [x] 1.23 Stressed rhymes · **P29**
 - [x] 1.24 Unstressed rhymes · **P29**
 - [x] 1.25 Masculine rhymes · **P29**
@@ -497,3 +497,10 @@ Three local Chromium passes on the changes based on `35f2eda` ran 16 focused cas
 ### P29 · December 15, 2026
 
 Three offline Chromium passes on the changes based on `7ac2ab4` verified the stress filters, matched pronunciation first, alternative readings, stressed and reduced endings and the masculine and feminine labels in `test_stress_and_vowelless_details_offline`. Separate UI checks exercised all 14 vowel-free readings three times. Three 5,000-query comparisons found zero default matches lost or added. See [scope and measurements](acceptance.md). Checks concern recorded stress patterns, not how a singer will stress any particular line.
+
+- [x] 17.9 Keep identical readings discoverable by their exact word spans and check alternate final pronunciations in both directions. · **P30**
+- [ ] 17.10 Evaluate partial and stress-shifted compound matches separately from strict matches and review uncertain expression boundaries.
+
+### P30 · December 15, 2026
+
+Three local Chromium passes of `test_compound_rhyme_boundaries_offline` checked the development filters with 14 paired lyric cases, a built-in expression, performed overrides and 360 × 800 touch controls. These checks cover strict compound endings and both directions of word-boundary matching. Three broader regression passes and three deterministic default audits are recorded in [acceptance evidence](acceptance.md). They do not validate every possible sung or near-rhyme interpretation.

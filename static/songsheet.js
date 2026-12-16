@@ -54,6 +54,7 @@ window.songSheet = (() => {
         ["", "Any"],
         "Perfect",
         "Identical",
+        "Compound",
         "Mosaic",
         "Cross-word",
         "Close",
@@ -327,7 +328,7 @@ window.songSheet = (() => {
     n.addEventListener("change", () => {
       if (n.id === "classification" && n.value) {
         $("#focusSound").value = "End rhyme";
-        if (!["Perfect", "Mosaic", "Identical", "Cross-word"].includes(n.value))
+        if (!["Perfect", "Compound", "Mosaic", "Identical", "Cross-word"].includes(n.value))
           $("#range").value = "100";
       }
       if (n.id === "focusSound" && n.value !== "End rhyme")
@@ -501,6 +502,9 @@ window.songSheet = (() => {
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
         filter.accent ? "Adjusted sounds" : "",
+        filter.classification === "Compound" ? "Matching sounds span words in either reading." : "",
+        filter.classification === "Mosaic" ? "Matching sounds span words in the result." : "",
+        filter.classification === "Cross-word" ? "Matching sounds span words in your search." : "",
         filter.match === "v2" || filter.match === "v3"
           ? "Last " + filter.match[1] + " vowels match. Consonants can differ."
           : "",
@@ -776,6 +780,10 @@ window.songSheet = (() => {
       (meter || "No vowel in this reading") +
       endingLabel.map(label => " · " + label).join("") +
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
+      (x.mosaic || x.crossWord
+        ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +
+          (x.mosaic && x.crossWord ? "both readings" : x.mosaic ? "the result" : "your search")
+        : "") +
       (x.shared > 1
         ? " · " + x.shared + " matching ending vowels (" +
           esc(x.adjustedWord.filter(soundData().isV).slice(-x.shared)

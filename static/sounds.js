@@ -142,6 +142,9 @@ window.SoundSearch = (() => {
       else prefix.push(...reading(record.prons[0]));
     }
     const result = { tokens, last, variants, missing, informal, estimated };
+    // All final-word alternatives share this prefix. Keep its boundary even
+    // when the writer overrides the spelling with a different word count.
+    result.finalStart = missing.length ? 0 : prefix.length;
     if (stretched) result.reading = readingText;
     if (choices.length > 1) result.heldChoices = choices;
     return result;
@@ -152,6 +155,18 @@ window.SoundSearch = (() => {
       .map((x) => x.at(-1))
       .join("");
   const pattern = (p) => stress(p).replaceAll("2", "1");
+  // Expression data has no explicit word offsets. Match the recorded
+  // suffix against dictionary alternatives, allowing reduced stress. If
+  // the split is uncertain, require a span beyond every possible reading.
+  function finalWordSize(record, raw, lastWord, W, strip) {
+    if (record.conf === "line")
+      return record.finalStart ? stress(raw.slice(record.finalStart)).length : Infinity;
+    const readings = W.info.get(lastWord)?.prons;
+    if (!readings?.length) return Infinity;
+    const matches = readings.filter(p => p.length < raw.length &&
+      p.every((phone, i) => strip(phone) === strip(raw[raw.length - p.length + i])));
+    return Math.max(...(matches.length ? matches : readings).map(p => stress(p).length));
+  }
   const genres = {
     Rap: "street flow beat mic crew bars block track freestyle money grind hustle bass verse hip hop rap stage",
     Country:
@@ -392,6 +407,7 @@ window.SoundSearch = (() => {
         query.reading = alt.last;
       }
       query.variants = alt.variants;
+      query.finalStart = alt.finalStart;
       query.estimated = false;
       query.informal = true;
       query.missing = [];
@@ -460,8 +476,8 @@ window.SoundSearch = (() => {
         backing = target.filter(isV).map(strip),
         targetPhones = target.map(strip).join(" "),
         adjusted = target !== original && target.join(" ") !== original.join(" "),
-        finalSyllables = query.tokens.length > 1
-          ? stress(W.info.get(last)?.prons[0] || original).length
+        finalSyllables = query.finalStart
+          ? stress(original.slice(query.finalStart)).length
           : Infinity,
         suffix = end.map(strip).join(" ");
       // An empty vowel sequence cannot be assonance. Combined mode still
@@ -517,6 +533,7 @@ window.SoundSearch = (() => {
               freq: 0,
               conf: "line",
               tokens: chunk.tokens,
+              finalStart: chunk.finalStart,
             });
           }
         } else if (o.kind === "Phrases") {
@@ -788,15 +805,23 @@ window.SoundSearch = (() => {
             type = "Related";
             strength = 0;
           }
-          if (
-            phrase &&
-            m >= 2 &&
-            m > stress(W.info.get(parts.at(-1))?.prons[0] || raw).length &&
-            type === "Perfect"
-          )
-            type = "Mosaic";
-          if (m > finalSyllables && type === "Perfect")
+          // A homophone may also span one or both word boundaries.
+          // Keep its primary label, but let writers find every applicable span.
+          const span = m >= 2 && (type === "Perfect" || type === "Identical");
+          const mosaic = span && phrase &&
+            m > finalWordSize(record, raw, parts.at(-1), W, strip);
+          const crossWord = span && m > finalSyllables;
+          if (strength && o.classification === "Compound") {
+            if (!mosaic && !crossWord) continue;
+            type = "Compound";
+          } else if (o.classification === "Cross-word" && crossWord) {
             type = "Cross-word";
+          } else if (o.classification === "Mosaic" && mosaic) {
+            type = "Mosaic";
+          } else if (type === "Perfect") {
+            if (mosaic) type = "Mosaic";
+            else if (crossWord) type = "Cross-word";
+          }
           if (strength && o.classification && type !== o.classification)
             continue;
           const other = ph.filter(isV).map(strip);
@@ -841,6 +866,8 @@ window.SoundSearch = (() => {
               syl,
               m,
               shared,
+              mosaic,
+              crossWord,
               on,
               type,
               strength,
