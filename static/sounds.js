@@ -115,11 +115,13 @@ window.SoundSearch = (() => {
     const choices = [];
     const readingText = window.soundData().heldReading(text, W, choices);
     const stretched = readingText !== text;
-    const tokens = lyricTokens(readingText, W);
+    const written = lyricTokens(readingText, W);
+    const tokens = written.map(word => W.lex.aliases.get(word) || word);
+    const restored = tokens.some((word, i) => word !== written[i]);
     const last = tokens.at(-1) || "";
     if (!last) return { tokens, last, variants: [], missing: [text] };
     const prefix = [];
-    let informal = stretched,
+    let informal = stretched || restored,
       missing = [],
       variants = [],
       estimated = false;
@@ -147,7 +149,8 @@ window.SoundSearch = (() => {
     // All final-word alternatives share this prefix. Keep its boundary even
     // when the writer overrides the spelling with a different word count.
     result.finalStart = missing.length ? 0 : prefix.length;
-    if (stretched) result.reading = readingText;
+    if (restored) result.reading = tokens.join(" ");
+    else if (stretched) result.reading = readingText;
     if (choices.length > 1) result.heldChoices = choices;
     return result;
   }
@@ -428,7 +431,8 @@ window.SoundSearch = (() => {
   // Keep the explanation and the sort on the same arithmetic. Only build
   // the list of individual contributions when a writer opens a result.
   function rankScore(strength, fragment, variant, shared, type, stop, record,
-                     m, sameMeter, on, favored, phrase, details) {
+                     m, sameMeter, on, favored, phrase, dropped, details) {
+    const dropCost = dropped ? 3 : 0;
     const fragmentCost = fragment ? 10 : 0;
     const variantCost = variant ? 16 : 0;
     const vowels = Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3);
@@ -442,13 +446,14 @@ window.SoundSearch = (() => {
     const phraseCost = phrase ? 1 : 0;
     if (details) details.push(
       ["Sound strength", strength], ["Short or clipped form", -fragmentCost],
+      ["Dropped final consonant", -dropCost],
       ["Similar spelling", -variantCost], ["Extra matching vowels", vowels],
       ["Common function word", -stopCost], ["Derived reading", -derivedCost],
       ["Matching syllables", syllables], ["Frequency", popularity],
       ["Same stress pattern", cadence], ["Theme", theme],
       ["Favored vocabulary", genre], ["Phrase or line", -phraseCost],
     );
-    return strength - fragmentCost - variantCost + vowels - stopCost - derivedCost +
+    return strength - dropCost - fragmentCost - variantCost + vowels - stopCost - derivedCost +
       syllables + popularity + cadence + theme + genre - phraseCost;
   }
   function ranking(x) {
@@ -456,7 +461,7 @@ window.SoundSearch = (() => {
     rankScore(x.strength, x.fragment, x.variant, x.shared, x.type,
       window.soundData().W.lex.stop.has(x.word), x.record, x.m,
       pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.favored,
-      x.record.conf === "phrase" || x.record.conf === "line", details);
+      x.record.conf === "phrase" || x.record.conf === "line", x.dropped, details);
     return details.filter(([, points]) => points !== 0);
   }
   // Candidate selection and scoring must agree at slider boundaries.
@@ -571,6 +576,11 @@ window.SoundSearch = (() => {
     const active =
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
+      // Prefer a complete ending when both readings are active. An explicit
+      // pronunciation selection never competes with a different reading.
+      const omitted = focus === "End rhyme" && active.length > 1 &&
+        active.find(p => p.length === original.length + 1 && !isV(p.at(-1)) &&
+          original.every((phone, i) => phone === p[i]));
       const target = adapt(original),
         k = keys(target),
         end = tail(target),
@@ -971,8 +981,9 @@ window.SoundSearch = (() => {
           const fragment = shortForm ||
             (!phrase && word.endsWith("'") && !word.endsWith("in'"));
           const favored = parts.some(w => genre.has(w));
+          const dropped = strength && omitted ? omitted.at(-1) : "";
           const score = rankScore(strength, fragment, variant, shared, type,
-            W.lex.stop.has(word), record, m, beat === meter, on, favored, phrase);
+            W.lex.stop.has(word), record, m, beat === meter, on, favored, phrase, dropped);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||
@@ -995,6 +1006,7 @@ window.SoundSearch = (() => {
               score,
               fragment,
               favored,
+              dropped,
               variant,
               emphasized: strength === EMPHASIZED,
               reducedShift: type === "Stress shift" && strength === UNSTRESSED,

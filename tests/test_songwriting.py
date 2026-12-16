@@ -116,3 +116,28 @@ def test_plan_conflict_order_and_excerpt(engine):
     assert 'line 1 "night"' in result["plan_notes"][1]
     assert result["lines"][5]["text"] == "zx" * 5001
     assert "…" in result["plan_notes"][-1] and len(result["plan_notes"][-1]) < 180
+
+
+def test_dictionary_backed_informal_readings(engine):
+    assert {"dont", "shouldve", "couldve", "walkin", "ive", "yall"} <= engine.lyric_aliases.keys()
+    for spelling, target in engine.lyric_aliases.items():
+        assert engine.info.get(spelling, {}).get("conf") in (None, "g2p")
+        assert engine.info[target]["conf"] == "dict"
+        assert target.replace("'", "") == spelling
+        raw = engine.word_info(spelling)
+        canonical = engine.word_info(target)
+        assert raw["known"] and raw["norm"] == target
+        assert raw == dict(canonical, word=spelling)
+    for word in ["cant", "wont", "well", "were", "ill", "shell", "its", "talkin", "thinking"]:
+        assert engine.word_info(word)["norm"] == word
+    for text, density in [("dont\nwont", 1), ("shouldve\ncouldve", 2),
+                          ("walkin’\ntalkin’", 2), ("yall\nfall", 1)]:
+        result = engine.analyze(text)
+        assert result["scheme"] == "AA"
+        assert result["rhyme_density"] == density
+        assert [line["text"] for line in result["lines"]] == text.splitlines()
+    assert engine.analyze("shouldve couldve")["lines"][0]["internal"][0]["tier"] == "perfect"
+    assert not engine.word_info("zzqxwalkin")["known"]
+    hits = engine.rhymes("shouldve", verified_words=True)
+    assert hits["reading"] == "should've" and hits["word"] == "shouldve"
+    assert {"could've", "would've"} <= {x["word"] for x in hits["perfect"]}

@@ -143,7 +143,7 @@ function render(d){
   const total=tiers.reduce((a,t)=>a+t.count,0),mm=$('#match').value;
   const noPronunciation=!['dict','derived'].includes(d.confidence);
   const shown=tiers.reduce((a,t)=>a+t.items.length,0);
-  const meta=`<span class="meta">${esc(d.word)}${!noPronunciation&&d.pronunciations.length?' · /'+esc(d.pronunciations[0])+'/':''} · ${brief?`${total} common ${total===1?'rhyme':'rhymes'} shown`:shown<total?`Showing ${shown} of ${total} rhymes`:`${total} ${total===1?'rhyme':'rhymes'}`}${mm?` · multi-syllable ×${esc(mm)}+`:''}</span>`;
+  const meta=`<span class="meta">${esc(d.word)}${d.reading?" · Read as "+esc(d.reading):""}${!noPronunciation&&d.pronunciations.length?' · /'+esc(d.pronunciations[0])+'/':''} · ${brief?`${total} common ${total===1?'rhyme':'rhymes'} shown`:shown<total?`Showing ${shown} of ${total} rhymes`:`${total} ${total===1?'rhyme':'rhymes'}`}${mm?` · multi-syllable ×${esc(mm)}+`:''}</span>`;
   const empty=total?'':`<div class="empty" id="empty">${noPronunciation?`No verified pronunciation for “${esc(d.word)}”. Check the spelling or try another word.`:`No ${brief?'common ':''}perfect or close rhymes found for “${esc(d.word)}”. ${brief?'Try Full results for less common matches.':'Try loosening the filters or searching for another word.'}`}</div>`;
   status.dataset.state=total?'done':'empty';status.innerHTML=meta;
   let rank=0;
@@ -233,7 +233,12 @@ async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.v
     $('#internalCount').textContent=String(internal.length);
     $('#internalList').innerHTML=internal.length?internal.map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join(''):'<li>No internal rhymes found yet.</li>';
     const words=d.lines.reduce((a,l)=>a+l.words.length,0);
-    const notes=[estimateNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
+    const restored=new Set();
+    for(const line of d.lines)for(const {word,norm} of line.words){
+      if(norm.includes("'")&&word.toLowerCase()===norm.replaceAll("'",""))restored.add(norm);
+    }
+    const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
+    const notes=[readingNote,estimateNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Unknown readings count as zero and break vowel runs.">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
   }catch(e){
     if(seq!==padSeq)return;

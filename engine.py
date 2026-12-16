@@ -108,10 +108,36 @@ def close_coda_score(a, b):
     return 0
 
 
+# Reviewed contractions and informal spellings that can lack WordNet tags.
+LYRIC_SPELLINGS = frozenset("""
+        ain't couldn't didn't doesn't don't hadn't hasn't haven't isn't mightn't
+        mustn't needn't oughtn't shouldn't wasn't weren't wouldn't
+        could've i've might've must've should've would've we've they've you've who've
+        how're they're you're what're where're why're there're
+        it'll that'll there'll they'll what'll who'll you'll y'all
+        comin' cookin' dancin' doin' feelin' fightin' gettin' givin' hangin' havin'
+        livin' lookin' payin' playin' rockin' runnin' sayin' shootin' singin' sittin'
+        somethin' standin' steppin' sweatin' takin' tellin' tryin' waitin' walkin'
+        watchin' workin' talkin' thinkin'
+    """.split())
+
+
+def lyric_aliases(info):
+    """Missing apostrophes in informal lyrics. Never replace an existing reliable reading."""
+    aliases = {}
+    for target in sorted(LYRIC_SPELLINGS):
+        source = target.replace("'", "")
+        if (info.get(target, {}).get("conf") == "dict" and
+                (source not in info or info[source]["conf"] == "g2p")):
+            aliases[source] = target
+    return aliases
+
+
 class Engine:
     def __init__(self, path=os.path.join(D, "index.pkl")):
         d = pickle.load(open(path, "rb"))
         self.words, self.info, self.idx, self.suffix = d["words"], d["info"], d["idx"], d["suffix"]
+        self.lyric_aliases = lyric_aliases(self.info)
         self.assonsig = d["assonsig"]
         self.case_only = case_only_words()
         self.sorted_words = sorted(self.words)
@@ -145,7 +171,9 @@ class Engine:
 
     def verified_result_word(self, word):
         info = self.info[word]
-        return bool(info["pos"] and info["conf"] in ("dict", "derived") and word not in self.case_only)
+        eligible = (info["pos"] and info["conf"] in ("dict", "derived") or
+                    info["conf"] == "dict" and word in LYRIC_SPELLINGS)
+        return bool(eligible and word not in self.case_only)
 
     def common_contraction(self, word):
         # WordNet often omits contractions. Require a common dictionary reading.
@@ -231,6 +259,8 @@ class Engine:
                min_match=None, verified_words=False):
         w = self.normalize(word)
         if not WORD_RE.match(w): raise ValueError("invalid word")
+        original = w
+        w = self.lyric_aliases.get(w, w)
         if min_match is not None and not (isinstance(min_match, int) and not isinstance(min_match, bool) and 1 <= min_match <= 8):
             raise ValueError("invalid min_match")
         if theme and theme != "related" and theme not in self.themes: raise ValueError("unknown theme")
@@ -238,6 +268,8 @@ class Engine:
         cd = self._candidates(w)
         res = {"word": w, "known": not cd["guessed"], "confidence": self.info[w]["conf"] if w in self.info else "guess", "guessed_from": cd["src"] if cd["guessed"] else None,
                "pronunciations": [" ".join(p) for p in cd["prons"]], "perfect": [], "near": [], "slant": []}
+        if original != w:
+            res.update(word=original, reading=w)
         if verified_words:
             include = ("perfect", "near") if res["confidence"] in ("dict", "derived") else ()
         pos = set(pos) if pos else None
@@ -315,8 +347,15 @@ class Engine:
     def lookup_tokens(self, text):
         return self.TOKEN.findall(expand_numbers(self._lyric_reading(text)))
 
+    def lyric_key(self, raw):
+        token = raw.lower()
+        if token.endswith("in'") and self.info.get(token, {}).get("conf") == "dict":
+            return token
+        word = token.strip("'")
+        return self.lyric_aliases.get(word, word)
+
     def word_info(self, raw):
-        w = self._lyric_reading(raw).lower().strip("'")
+        w = self.lyric_key(self._lyric_reading(raw))
         prons, guessed, src = self.pronunciations(w) if w else ([], True, None)
         ph = prons[0] if prons else []
         stress = "".join("/" if p[-1] in "12" else "u" for p in ph if strip(p) in VOWELS)
@@ -579,12 +618,12 @@ REDUCED = {"AH", "IH", "UH"}
 def _stem_clash(w, c):
     return (len(w) >= 4 and c.startswith(w[:4])) or w.startswith(c) or (len(c) >= 4 and w.startswith(c[:4]))
 
-def phrase_phones(toks, info, guess=None):
+def phrase_phones(toks, info, guess=None, lyric_key=None):
     """phones of a word sequence (first pronunciation of each word), grammar words destressed. None if a word is unknown
     and no `guess` function is given (guess(w) -> phone list or None)."""
     out = []
     for k, t in enumerate(toks):
-        t = t.lower().strip("'")
+        t = lyric_key(t) if lyric_key else t.lower().strip("'")
         if not t: continue
         if t in info: ph = info[t]["prons"][0].split()
         elif guess: ph = guess(t)
@@ -877,7 +916,7 @@ def _stressed_vowels(self, w):
 
 def _line_phones(self, toks):
     guess = lambda t: (self.pronunciations(t)[0] or [None])[0]
-    return phrase_phones(toks[-4:], self.info, guess) or []
+    return phrase_phones(toks[-4:], self.info, guess, self.lyric_key) or []
 
 def _internal(self, toks):
     """internal rhyme pairs among the line's content words (same rhyme key, different words)"""
@@ -987,7 +1026,7 @@ Engine.rank_lines = _rank_lines
 def rhyme_density(self, text):
     seq, ends = [], []  # vowel stream (stress-less) and, per word, (index of its last vowel, word)
     for raw in self.lookup_tokens(text or ""):
-        w = raw.lower().strip("'")
+        w = self.lyric_key(raw)
         if w not in self.info or self.info[w]["conf"] == "g2p":
             # Preserve the word position, but never match across a gap.
             seq.append(None)

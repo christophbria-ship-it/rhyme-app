@@ -579,3 +579,12 @@ Based on c0fcd96. Three passes each covered 182 Python tests, 37 Chromium cases 
 ### P40 · December 16, 2026
 
 Based on 6293fab. Three passes of 185 Python cases, focused browser suites, long input and offline reload checks. See [acceptance evidence](acceptance.md) for individual scopes, timings and the RapPad review. The phone preview remains separate.
+
+- [x] 17.36 Resolve 73 missing-apostrophe spellings to CMUdict readings without overriding established bare spellings. Identify the reading and preserve original pad text offline. · **P41**
+- [x] 17.37 Distinguish dictionary alternatives that drop a final consonant in End rhyme. Prefer retaining that sound in otherwise tied Best match results and respect explicit pronunciation selection. · **P41**
+- [ ] 17.38 Review ambiguous bare spellings such as cant, wont, ill and talkin. Offer explicit, context-sensitive alternatives without changing the original text.
+- [ ] 17.39 Check other forms of consonant reduction, contractions with multiple omitted marks and the effect of ranking adjustments on performed lines.
+
+### P41 · December 16, 2026
+
+Based on dcb7794. Three passes of 186 Python tests, focused Chromium regressions, 73 spelling comparisons, 38 alternate-ending cases and two 5,000-query audits. See [acceptance evidence](acceptance.md). 17.30 remains open for other generated words and independent judgments of usefulness. No change to the phone preview.

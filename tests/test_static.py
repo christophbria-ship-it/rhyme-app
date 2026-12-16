@@ -1996,3 +1996,81 @@ def test_offline_scheme_guide(browser, site_url):
     summary.press("Enter")
     expect(example).to_be_hidden()
     page.close()
+
+
+def test_missing_apostrophes_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.fill("#q", "shouldve")
+    page.press("#q", "Enter")
+    expect(page.locator("#status")).to_contain_text("Read as should've", timeout=10000)
+    expect(page.locator("#q")).to_have_value("shouldve")
+    expect(page.locator("#results [data-w=\"could've\"]").first).to_be_visible()
+    page.evaluate("""async aliases => {
+      const {W} = soundData();
+      for (const [raw, target] of Object.entries(aliases)) {
+        const a = SoundSearch.resolve(raw, W), b = SoundSearch.resolve(target, W);
+        if (!a.informal || a.estimated || a.reading !== target ||
+            JSON.stringify(a.variants) !== JSON.stringify(b.variants))
+          throw Error("Wrong reading for " + raw);
+      }
+      for (const w of ["well", "ill", "were", "cant", "its", "talkin", "zzqxwalkin"]) {
+        if (SoundSearch.resolve(w, W).last !== w) throw Error("Changed " + w);
+      }
+      const song = SoundSearch.resolve("I dont know why youre walkin", W);
+      if (song.reading !== "i don't know why you're walkin'") throw Error("Phrase");
+    }""", engine.lyric_aliases)
+    for word in ["dont", "shouldve", "walkin", "yall"]:
+        js = page.evaluate("""async w => (await fetch('api/rhymes?limit=5000&verified_words=1&word='+w)).json()""", word)
+        py = engine.rhymes(word, limit=5000, verified_words=True)
+        for key in ["word", "reading", "pronunciations", "perfect", "near"]:
+            assert js[key] == py[key], (word, key)
+    text = "shouldve\ncouldve\nwalkin’\ntalkin’\nyall\nfall"
+    page.locator("#t-pad").tap()
+    page.fill("#pad", text)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABBCC")
+    expect(page.locator("#padStats")).to_contain_text("Read with apostrophes")
+    expect(page.locator("#pad")).to_have_value(text)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == text
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    result = page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text)
+    assert result == engine.analyze(text)
+    page.fill("#pad", "night\nlight")
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    expect(page.locator("#padStats")).not_to_contain_text("Read with apostrophes")
+    page.close()
+
+
+def test_final_consonant_reading_priority_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=dont")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    expect(page.locator("#results .w").first).to_have_attribute("data-w", "won't")
+    known = page.locator('#results .w[data-w="known"]')
+    expect(known).to_contain_text("Drop final T")
+    known.tap()
+    expect(page.locator("#results .info").first).to_contain_text("without the final T sound")
+    page.evaluate("""async () => {
+      for (const [q, full, short] of [["don't","won't","known"],["next","text","sex"],
+                                      ["last","fast","class"]]) {
+        const {rows,variants} = await SoundSearch.run(q);
+        const complete = rows.find(x => x.word === full);
+        const clipped = rows.find(x => x.word === short);
+        if (complete.strength !== 100 || clipped.strength !== 100 || complete.dropped ||
+            clipped.dropped !== "T" || rows.indexOf(complete) >= rows.indexOf(clipped))
+          throw Error("Ending order: " + q);
+        const selected = await SoundSearch.run(q,{pron:String(variants.indexOf(clipped.original))});
+        const explicit = selected.rows.find(x => x.word === short);
+        if (explicit.dropped || Math.abs(explicit.score - clipped.score - 3) > 1e-6)
+          throw Error("Explicit pronunciation: " + q);
+        for (const x of [complete, clipped, explicit]) {
+          const total = SoundSearch.ranking(x).reduce((sum,[,v]) => sum + v,0);
+          if (Math.abs(total - x.score) > 1e-6) throw Error("Explanation: " + q);
+        }
+      }
+    }""")
+    page.close()

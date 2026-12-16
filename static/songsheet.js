@@ -637,14 +637,16 @@ window.songSheet = (() => {
           const li = document.createElement("li");
           li.className = "rhyme-row";
           li.value = ++index;
-          const label = x.emphasized
+          const label = x.dropped && x.type === "Perfect"
+            ? "Drop final " + x.dropped
+            : x.emphasized
             ? "Extra emphasis"
             : x.variant
             ? "Similar spelling"
             : x.regional
               ? "Adjusted"
               : x.type === "Perfect"
-                ? ""
+                ? (x.word.endsWith("in'") ? "Informal" : "")
                 : x.type;
           li.innerHTML =
             '<span class="rhyme-rank" aria-hidden="true">' +
@@ -804,6 +806,7 @@ window.songSheet = (() => {
       "<strong>" +
       esc(why) +
       "</strong><br>" +
+      (x.dropped ? "Uses a reading of your search without the final " + esc(x.dropped) + " sound.<br>" : "") +
       (x.regional
         ? "Adjusted · " + phones(x.adjustedWord) + "<br>Dictionary · "
         : "") +
