@@ -228,13 +228,13 @@ async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.v
       const tip=l.plan==='hit'?'matches the target scheme':l.plan==='miss'?'does not match the target scheme':l.plan==='need'?'still needs a rhyme':(l.match?l.match+' rhyme':'new rhyme sound');
       return `<li data-n="${i+1}"><span class="syl" title="syllables">${l.syllables}</span><span class="let${l.match?' m-'+l.match:''}${l.plan?' plan-'+l.plan:''}" style="--c:${LCOL[(l.letter.charCodeAt(0)-65)%LCOL.length]}" title="${esc(tip)}">${l.letter}</span><button type="button" class="endw" data-w="${esc(l.end)}">${esc(l.end)}</button>${starBtn(l.end,'word')}</li>`}).join('');
     const estimates=window.songSheet?.scan(d.lines) || 0;
-    const estimateNote=estimates ? "Estimated readings for "+estimates+" word"+(estimates===1?"":"s")+". Check syllables and rhyme letters." : "";
+    const estimateNote=estimates ? "Estimated readings for "+estimates+" word"+(estimates===1?"":"s")+". Check syllable counts. Unknown sounds do not count toward rhyme matches." : "";
     const internal=d.lines.flatMap((l,i)=>(l.internal||[]).map(x=>({...x,line:i+1})));
     $('#internalCount').textContent=String(internal.length);
     $('#internalList').innerHTML=internal.length?internal.map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join(''):'<li>No internal rhymes found yet.</li>';
     const words=d.lines.reduce((a,l)=>a+l.words.length,0);
     const notes=[estimateNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
-    $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
+    $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Unknown readings count as zero and break vowel runs.">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
   }catch(e){
     if(seq!==padSeq)return;
     padLines.replaceChildren();

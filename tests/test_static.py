@@ -1890,3 +1890,64 @@ def test_song_boundaries_and_recovery_offline(browser, site_url):
     expect(page.locator("#beats .links")).to_contain_text("2 matching syllables")
     expect(pad).to_have_value("zzzqx motion\nocean")
     page.close()
+
+
+def test_estimated_cadence_and_density_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    for text, scheme, density, match in [
+        ("zzqxnight\nlight", "AB", 0, None),
+        ("light\nzzqxnight", "AB", 0, None),
+        ("zzqxnight\nzzzqbright", "AB", 0, None),
+        ("zzzqwalking\ntalking", "AB", 0, None),
+        ("zzqxnight\nzzqxnight", "AA", 0, "repeat"),
+        ("night\nlight", "AA", 1, "perfect"),
+        ("blue night true zzqxnight light", "A", 0.5, None),
+    ]:
+        result = page.evaluate("""async text => (await fetch('api/analyze', {
+            method:'POST', body:JSON.stringify({text})})).json()""", text)
+        assert result == engine.analyze(text), text
+        assert (result["scheme"], result["rhyme_density"], result["lines"][-1]["match"]) == (
+            scheme, density, match), text
+        for line in result["lines"]:
+            for word in line["words"]:
+                if word["norm"].startswith("zz"):
+                    assert not word["known"]
+                    assert word["stress"] == "?" * word["syllables"]
+                    assert word["syllables"] >= 1
+    page.locator("#t-pad").tap()
+    page.fill("#pad", "zzqxnight\nlight")
+    expect(page.locator("#scheme")).to_have_text("Scheme AB")
+    expect(page.locator("#beats")).to_contain_text("? Unknown stress")
+    expect(page.locator("#density")).to_contain_text("0.00")
+    expect(page.locator("#pad")).to_have_value("zzqxnight\nlight")
+    page.fill("#pad", "night\nlight")
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    expect(page.locator("#beats")).not_to_contain_text("Unknown stress")
+    expect(page.locator("#density")).to_contain_text("1.00")
+    page.close()
+
+
+def test_consistent_stanza_readings_offline(browser, site_url, engine):
+    page = browser.new_page()
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    distinct = ["zzqx" + chr(97 + i) for i in range(26)] + ["zzqxzz"]
+    for text, scheme in [
+        ("seed\nread\nred", "AAB"),
+        ("read\nred\nseed", "AAB"),
+        ("wind\nmind\nsinned", "AAB"),
+        ("bow\nnow\nshow", "AAB"),
+        ("seed\nread\nneed\nred\nbed", "AAABB"),
+        ("read\nseed\nread\nred", "AAAB"),
+        ("read\nseed\n\nread\nred", "AA AA"),
+        ("\n".join(distinct + distinct[-2:]), "·".join(list("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + ["AA", "Z", "AA"])),
+    ]:
+        result = page.evaluate("""async text => (await fetch('api/analyze', {
+            method:'POST', body:JSON.stringify({text,plan:'AABB'})})).json()""", text)
+        assert result == engine.analyze(text, plan="AABB"), text
+        assert result["scheme"] == scheme, text
+    page.close()

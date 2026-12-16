@@ -1312,7 +1312,8 @@ window.songSheet = (() => {
       pickRequest++;
     } else if (value("swapPick") !== current) showAlternatives();
     $("#beats div").innerHTML =
-      "● Strong · ○ Weak · dictionary estimate<p>" +
+      "● Strong · ○ Weak · dictionary estimate" +
+      (estimates ? " · ? Unknown stress" : "") + "<p>" +
       [...counts]
         .filter(([, n]) => n > 1)
         .sort((a, b) => b[1] - a[1])

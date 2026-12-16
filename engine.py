@@ -321,7 +321,13 @@ class Engine:
         ph = prons[0] if prons else []
         stress = "".join("/" if p[-1] in "12" else "u" for p in ph if strip(p) in VOWELS)
         if not ph: stress = "u" * max(1, len(re.findall(r"[aeiouy]+", w)))  # crude fallback
-        return {"word": raw, "norm": w, "syllables": len(stress), "stress": stress, "known": not guessed,
+        # A borrowed spelling suffix can estimate length but cannot prove
+        # the writer's stress pattern or connect two rhyme groups.
+        known = not guessed and self.info[w]["conf"] != "g2p"
+        if not known:
+            stress = "?" * max(1, len(stress))
+            prons = []
+        return {"word": raw, "norm": w, "syllables": len(stress), "stress": stress, "known": known,
                 "keys": sorted({keys(p)[0] for p in prons}), "fkeys": sorted({keys(p)[1] for p in prons})}
 
     def internal_pairs(self, words):
@@ -367,7 +373,20 @@ class Engine:
             plan = plan.upper()
         lines, scheme_parts, stanza = [], [], []
         groups = []  # (letter, perfect keys, family keys, end word) for the current stanza
-        def letter(i): return chr(65 + i) if i < 26 else "Z"
+        def letter(i):
+            label = ""
+            while True:
+                i, digit = divmod(i, 26)
+                label = chr(65 + digit) + label
+                if not i: return label
+                i -= 1
+
+        def format_scheme(labels):
+            return ("·" if any(len(label) > 1 for label in labels) else "").join(labels)
+
+        def family(key):
+            return " ".join(p if p in VOWELS else FAM.get(p, p) for p in key.split())
+
         for raw in text.split("\n")[:400]:
             sec = SECTION_RE.match(raw)
             if sec:
@@ -377,7 +396,7 @@ class Engine:
             toks = self.TOKEN.findall(expand_numbers(raw))
             if not toks:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None})
-                if stanza: scheme_parts.append("".join(stanza)); stanza = []; groups = []
+                if stanza: scheme_parts.append(format_scheme(stanza)); stanza = []; groups = []
                 continue
             ws = [self.word_info(t) for t in toks]
             end = ws[-1]; pk, fk = set(end["keys"]), set(end["fkeys"])
@@ -389,15 +408,18 @@ class Engine:
                 for g in groups:
                     if fk & g[2]: let, match = g[0], "near"; break
             if let is None:
-                let = letter(len(groups)); groups.append((let, pk, fk, end["norm"]))
-            else:
-                for i, g in enumerate(groups):
-                    if g[0] == let: groups[i] = (let, g[1] | pk, g[2] | fk, g[3])
+                let = letter(len(groups)); groups.append([let, pk, fk, end["norm"]])
+            elif match != "repeat":
+                # A single occurrence of "read" cannot link both seed and red.
+                # Keep only families consistent with every line and prior match.
+                shared = {family(k) for k in pk & g[1]} if match == "perfect" else fk & g[2]
+                exact = {k for k in g[1] | pk if family(k) in shared}
+                g[1], g[2] = exact, shared
             stanza.append(let)
             lines.append({"text": raw, "words": [{k: v for k, v in x.items() if k not in ("keys", "fkeys")} for x in ws],
                           "syllables": sum(x["syllables"] for x in ws), "stress": " ".join(x["stress"] for x in ws),
                           "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
-        if stanza: scheme_parts.append("".join(stanza))
+        if stanza: scheme_parts.append(format_scheme(stanza))
         out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)[:10000]),
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}
         if plan:
@@ -954,7 +976,13 @@ Engine.rank_lines = _rank_lines
 def rhyme_density(self, text):
     seq, ends = [], []  # vowel stream (stress-less) and, per word, (index of its last vowel, word)
     for raw in self.lookup_tokens(text or ""):
-        w = raw.lower().strip("'"); prons = self.pronunciations(w)[0]
+        w = raw.lower().strip("'")
+        if w not in self.info or self.info[w]["conf"] == "g2p":
+            # Preserve the word position, but never match across a gap.
+            seq.append(None)
+            ends.append((len(seq) - 1, w))
+            continue
+        prons = self.pronunciations(w)[0]
         vs = [strip(p).replace("AO", "AA") for p in prons[0] if strip(p) in VOWELS] if prons else []
         if not vs: continue
         seq.extend(vs); ends.append((len(seq) - 1, w))
@@ -966,7 +994,7 @@ def rhyme_density(self, text):
             pj, wj = ends[j]
             if wj == wi: continue
             n = 0
-            while pj - n >= 0 and pi - n > pj and seq[pi - n] == seq[pj - n]: n += 1
+            while pj - n >= 0 and pi - n > pj and seq[pi - n] is not None and seq[pi - n] == seq[pj - n]: n += 1
             best = max(best, n)
         tot += best
     return round(tot / (len(ends) - 1), 3)

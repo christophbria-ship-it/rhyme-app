@@ -321,7 +321,12 @@ const lookupTokens=text=>expandNumbers(heldReading(lookupText(text), W)).match(T
 function wordInfo(raw){const w=heldReading(lookupText(raw), W).toLowerCase().replace(/^'+|'+$/g,"");const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
   let stress=ph.filter(p=>VOWELS.has(strip(p))).map(p=>/[12]$/.test(p)?"/":"u").join("");
   if(!ph.length)stress="u".repeat(Math.max(1,(w.match(/[aeiouy]+/g)||[]).length));
-  return{word:raw,norm:w,syllables:stress.length,stress,known:!guessed,keys:[...new Set(pl.map(p=>keys(p).perfect))].sort(),fkeys:[...new Set(pl.map(p=>keys(p).family))].sort()}}
+  // Preserve the estimated length without claiming stress or rhyme evidence.
+  if(guessed || W.info.get(w).conf==="g2p"){
+    stress="?".repeat(Math.max(1,stress.length));
+    return {word:raw,norm:w,syllables:stress.length,stress,known:false,keys:[],fkeys:[]};
+  }
+  return{word:raw,norm:w,syllables:stress.length,stress,known:true,keys:[...new Set(pl.map(p=>keys(p).perfect))].sort(),fkeys:[...new Set(pl.map(p=>keys(p).family))].sort()}}
 const SECTION=/^\s*\[([^\[\]]{1,40})\]\s*$/,PLAN=/^[A-H]{2,8}$/;
 function planMarks(lines,plan){const notes=[],marks=new Map(),stanzas=[];let cur=[];
   lines.forEach((l,i)=>{if(l.section)return;if(!l.words.length){if(cur.length)stanzas.push(cur);cur=[]}else cur.push(i)});
@@ -361,6 +366,7 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
     do {label=String.fromCharCode(65+i%26)+label;i=Math.floor(i/26)-1} while(i>=0);
     return label;
   };
+  const familyOf=key=>key.split(" ").map(p=>VOWELS.has(p)?p:(FAM[p]||p)).join(" ");
   const formatScheme=labels=>labels.join(labels.some(l=>l.length>1)?"·":"");
   for(const raw of text.split("\n")){const sec=SECTION.exec(raw);
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
@@ -371,7 +377,15 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
     for(const g of groups){if(end.norm===g.end){let_=g.l;match="repeat";break}if(inter(pk,g.pk)){let_=g.l;match="perfect";break}}
     if(let_===null)for(const g of groups){if(inter(fk,g.fk)){let_=g.l;match="near";break}}
     if(let_===null){let_=letter(groups.length);groups.push({l:let_,pk,fk,end:end.norm})}
-    else{const g=groups.find(g=>g.l===let_);g.pk=new Set([...g.pk,...pk]);g.fk=new Set([...g.fk,...fk])}
+    else if(match!=="repeat"){
+      // Do not let two readings of one line bridge incompatible endings.
+      const group=groups.find(g=>g.l===let_);
+      const shared=match==="perfect"
+        ? new Set([...pk].filter(k=>group.pk.has(k)).map(familyOf))
+        : new Set([...fk].filter(k=>group.fk.has(k)));
+      group.pk=new Set([...group.pk,...pk].filter(k=>shared.has(familyOf(k))));
+      group.fk=shared;
+    }
     stanza.push(let_);
     lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match,internal:internalPairs(ws)})}
   if(stanza.length)parts.push(formatScheme(stanza));
@@ -559,11 +573,14 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none";delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text){const seq=[],ends=[];for(const raw of lookupTokens(text||"")){const w=raw.toLowerCase().replace(/^'+|'+$/g,"");const pl=prons(w)[0];
+function rhymeDensity(text){const seq=[],ends=[];for(const raw of lookupTokens(text||"")){const w=raw.toLowerCase().replace(/^'+|'+$/g,"");const entry=W.info.get(w);
+    // Unknown words occupy a position but cannot join two vowel runs.
+    if(!entry || entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}
+    const pl=entry.prons;
     const vs=pl.length?pl[0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
-      while(pj-n>=0&&pi-n>pj&&seq[pi-n]===seq[pj-n])n++;if(n>best)best=n}tot+=best}
+      while(pj-n>=0&&pi-n>pj&&seq[pi-n]!==null&&seq[pi-n]===seq[pj-n])n++;if(n>best)best=n}tot+=best}
   return Math.round(tot/(ends.length-1)*1000)/1000}
 const realFetch=window.fetch.bind(window);
 window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input:input.url,location.href);

@@ -559,3 +559,13 @@ Based on 4fcc2c9. Three local Chromium runs each passed 29 focused cases. Three 
 ### P38 · December 16, 2026
 
 Based on 3171eeb. Three local Chromium runs each passed 31 focused cases. Each included 342 lyric lines, the combined 60,000-character and 2,000-line boundary, both independent overflows and recovery. Three delayed-response comparisons showed no stale replacement after the fix. See [acceptance evidence](acceptance.md) for scope. The checks concern static pad limits and preservation, not the accuracy of every lyric analysis.
+
+- [x] 17.26 Exclude borrowed and generated readings from automatic lyric rhyme keys, stress claims and density matches. Preserve visible estimated counts and literal repetition. · **P39**
+- [x] 17.27 Prevent incompatible alternate ending sounds from sharing a stanza letter through one ambiguous word. Distinguish the 27th group in both engines. · **P39**
+- [ ] 17.28 Compare inferred stanza readings with the cadence, density and internal links shown for each line. Allow the writer to choose a specific reading when they disagree.
+- [ ] 17.29 Review the Python analysis limits of 10,000 characters and 400 lines against the static pad and eliminate silent truncation.
+- [ ] 17.30 Review common generated readings for verified dictionary alternatives and measure the loss of useful lyric matches after excluding estimates.
+
+### P39 · December 16, 2026
+
+Based on c0fcd96. Three passes each covered 182 Python tests, 37 Chromium cases and 8,192 constructed alternate-reading triples. See [acceptance evidence](acceptance.md). 17.25 stays open because cadence and density may still use a different dictionary reading from the stanza. No physical phone results.
