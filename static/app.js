@@ -271,7 +271,7 @@ function renderBank(){const a=bankRead();bankSet=new Set(a.map(x=>x.text.toLower
   ['#bankList','#padBank'].forEach(id=>{const n=$(id);if(n)n.innerHTML=html});
   const n=a.length;const c=$('#bankCount');if(c)c.textContent=String(n);const c2=$('#padBankCount');if(c2)c2.textContent=String(n);
   document.querySelectorAll('.star[data-save]').forEach(s=>{const on=bankHas(s.dataset.save);s.classList.toggle('on',on);s.setAttribute('aria-pressed',on?'true':'false');s.setAttribute('aria-label',on?'Remove from word bank':'Save to word bank')})}
-function bankWrite(a){window.songSheet?.beforeBank();deviceStore.setItem(BANK_KEY,JSON.stringify(a));renderBank()}
+function bankWrite(a){window.songSheet?.beforeBank(a);deviceStore.setItem(BANK_KEY,JSON.stringify(a));renderBank()}
 function bankToggle(text,kind){text=String(text||'').trim().slice(0,200);if(!text)return;const a=bankRead();const i=a.findIndex(x=>x.text.toLowerCase()===text.toLowerCase());
   if(i>=0)a.splice(i,1);else a.unshift({text,kind:kind||'word'});bankWrite(a)}
 function starBtn(text,kind){const on=bankHas(text);return `<button type="button" class="star${on?' on':''}" data-save="${esc(text)}" data-kind="${kind||'word'}" aria-pressed="${on}" aria-label="${on?'Remove from word bank':'Save to word bank'}">★</button>`}

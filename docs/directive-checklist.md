@@ -236,9 +236,9 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.23 Verify Back and Forward across all navigation paths
 - [x] 7.24 One-tap copying with offline fallback and retry · **C**
 - [x] 7.25 Save favorites across reloads · **H**
-- [ ] 7.26 Saved collections
+- [x] 7.26 Saved collections · **P34**
 - [x] 7.27 Multiple undo and redo steps for lyric edits · **U**
-- [ ] 7.28 Undo saved-word and collection changes
+- [x] 7.28 Undo saved-word and collection changes · **P34**
 - [x] 7.29 Offline search after service-worker reload · **O**
 - [ ] 7.30 Verify offline coverage of every feasible tool
 - [ ] 7.31 Restore the submitted search automatically
@@ -524,3 +524,10 @@ Based on d55f474. Three offline checks of all eight P31 searches found 5,984 par
 ### P33 · December 15, 2026
 
 Based on 11e90cd. Three passes each compared 180 echo searches (85,869 rows) and 5,000 default searches (443,653 rows) with unchanged ranking and scores. Each of three local Chromium runs passed 23 focused cases. First echo lookup for warmongering took 76, 55 and 59 ms after loading the app. See [acceptance evidence](acceptance.md) for comparison details. 17.14 stays open for representative hardware and perceived relevance.
+
+- [x] 17.16 Preserve other collections on undo, reject stale undo and keep malformed collection data untouched. · **P34**
+- [ ] 17.17 Investigate simultaneous edits across tabs and recovery after writes fail and browser storage becomes available again.
+
+### P34 · December 16, 2026
+
+Based on 27f7dfe. Three local Chromium runs each passed 26 focused cases, including the offline saved collection regression at 360 × 800. Three additional runs checked two tabs, refresh and stale undo at 320 × 640. Three passes each with storage denied and full checked tab-only collection recovery. Checks 7.26 and 7.28 cover named snapshots and independent one-step word and collection undo/redo in the active tab. See [acceptance evidence](acceptance.md) for scope and limitations.

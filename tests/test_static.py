@@ -1652,3 +1652,64 @@ def test_echo_accent_switching_offline(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_collection_recovery_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#results .star").first.tap()
+    page.locator("#bankBox summary").tap()
+    name = "A" * 64
+    page.fill("#collection", name)
+    store = page.locator("#store")
+    undo = page.locator("#undoCollection")
+    saved = page.locator("#collections button")
+    store.tap()
+    expect(undo).to_have_text("Undo collection save")
+    expect(saved).to_contain_text("(1)")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    undo.tap()
+    expect(saved).to_have_count(0)
+    expect(undo).to_have_text("Redo collection save")
+    undo.tap()
+    page.locator("#bankList .star").tap()
+    expect(page.locator("#bankCount")).to_have_text("0")
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    store.tap()
+    expect(saved).to_contain_text("(1)")
+    page.once("dialog", lambda dialog: dialog.accept())
+    store.tap()
+    expect(saved).to_contain_text("(0)")
+    undo.tap()
+    expect(saved).to_contain_text("(1)")
+    expect(page.locator("#bankCount")).to_have_text("0")
+    saved.tap()
+    expect(page.locator("#bankCount")).to_have_text("1")
+    page.locator("#undoSave").tap()
+    expect(page.locator("#bankCount")).to_have_text("0")
+    page.locator("#undoSave").tap()
+    expect(page.locator("#bankCount")).to_have_text("1")
+    page.evaluate("""() => {
+      const lists = JSON.parse(localStorage.getItem('song-collections'));
+      lists.push(['Other', []]);
+      localStorage.setItem('song-collections', JSON.stringify(lists));
+    }""")
+    undo.tap()
+    expect(saved).to_have_count(2)
+    expect(saved.last).to_contain_text("Other")
+    page.evaluate("""() => {
+      const lists = JSON.parse(localStorage.getItem('song-collections'));
+      lists[0][1] = [{text:'updated'}];
+      localStorage.setItem('song-collections', JSON.stringify(lists));
+    }""")
+    undo.tap()
+    expect(page.locator("#collectionStatus")).to_contain_text("changed elsewhere")
+    saved.first.tap()
+    expect(page.locator("#bankList .banktxt")).to_have_text("updated")
+    page.evaluate("localStorage.setItem('song-collections', '[null]')")
+    store.tap()
+    expect(page.locator("#collectionStatus")).to_contain_text("left untouched")
+    assert page.evaluate("localStorage.getItem('song-collections')") == "[null]"
+    page.close()
