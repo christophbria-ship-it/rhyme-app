@@ -1409,3 +1409,69 @@ def test_multisyllable_personal_lines_offline(browser, site_url):
         throw Error("Two ending vowels passed a three-vowel minimum");
     }""")
     page.close()
+
+
+def test_stress_and_vowelless_details_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=the")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+
+    def search(word):
+        page.fill("#q", word)
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text(word)
+
+    def details(word):
+        page.locator(f'#results .w[data-w="{word}"]').tap(timeout=5000)
+        return page.locator("#results .info").first.inner_text()
+
+    weak = details("inquiry")
+    assert "Unstressed ending" in weak and "masculine" not in weak
+    assert weak.index("IH0") < weak.index("Other readings") < weak.index("IH2")
+    search("river")
+    assert "strong · weak · feminine · double" in details("liver")
+    search("night")
+    assert "strong · masculine" in details("light")
+    search("hm")
+    page.locator("#filters summary").tap()
+    page.select_option("#focusSound", "Assonance")
+    expect(page.locator("#status")).to_contain_text("Assonance needs a vowel")
+    expect(page.locator("#empty")).to_contain_text("Consonance")
+    search("fs")
+    expect(page.locator("#status")).not_to_contain_text("No vowel")
+    page.select_option("#pron", "0")
+    expect(page.locator("#status")).to_contain_text("Assonance needs a vowel")
+    page.select_option("#pron", "1")
+    expect(page.locator("#status")).not_to_contain_text("No vowel")
+    page.evaluate("""async () => {
+      const run = async (q, opts) => (await SoundSearch.run(q, opts)).rows;
+      const { W } = soundData();
+      const count = [];
+      for (const word of W.words) {
+        for (const [i, ph] of W.info.get(word).prons.entries()) {
+          if (ph.some(x => /[012]$/.test(x))) continue;
+          count.push(word);
+          const opts = {pron: String(i)};
+          if ((await run(word, {...opts, focus: "Assonance"})).length)
+            throw Error("False assonance for " + word);
+          if ((await run(word, opts)).some(x => x.strength === 100))
+            throw Error("False perfect rhyme for " + word);
+        }
+      }
+      if (count.length < 14) throw Error("Missing consonant-only fixtures");
+      const weak = {classification: "Unstressed ending"};
+      for (const range of [15, 16, 100]) {
+        const rows = await run("the", {...weak, range});
+        if (rows.some(x => x.type !== weak.classification || x.strength === 100) ||
+            rows.some(x => x.word === "inquiry") !== (range >= 16))
+          throw Error("Reduced reading threshold " + range);
+      }
+      for (const stress of ["1", "10", "0"]) {
+        const rows = await run(stress === "1" ? "night" : "river", {stress});
+        if (!rows.length || rows.some(x =>
+          !SoundSearch.stress(x.raw).replaceAll("2","1").endsWith(stress)))
+          throw Error("Incorrect ending stress " + stress);
+      }
+    }""")
+    page.close()

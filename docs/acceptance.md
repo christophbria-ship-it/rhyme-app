@@ -173,3 +173,11 @@ Three local passes each ran 16 focused tests and an additional pair of tests cov
 ### Shared-runner stress follow-up for 4935592
 
 Both [GitHub Actions attempts](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/49705115155) passed all 322 pytest cases. The first attempt failed the separate server stress test at 213.94 ms cold HTTP p99 for 2,000 requests at concurrency 16. The unchanged rerun passed at 50.11 ms. The 200 ms threshold stayed fixed. Cause is unconfirmed. Keep 17.6 open until the variance is understood. This is separate from local browser search performance.
+
+### 2026-12-15 — Stress, alternate readings and empty vowel sequences
+
+On 7ac2ab4, “the” returned a fully unstressed reading of “inquiry” as perfect and masculine, with the unrelated primary reading listed first. The rhyme panel now puts the matched reading next to its stress sequence and separates other readings. Unstressed-only end matches are available at the existing weak-vowel threshold (84, flexibility 16) instead of receiving 100. This is a ranking choice, not a measured probability. Exact stress labels distinguish a stressed final vowel (night/light) from a stressed vowel followed by unstressed syllables (river/liver). The latter also retains its double label. See the [Poetry Foundation rhyme glossary](https://www.poetryfoundation.org/education/glossary/Rhyme). Secondary stress in performance still needs review.
+
+Previously “hm” returned “mm” and “fs” as assonance by comparing two empty vowel sequences. Three offline UI passes covered fs, hm, hmm, hmmm, mm, sh, shh, ths, hms, mms, mm's, tasc, hmms and hm's. Each selected consonant-only reading produced no vowel matches, explained why and suggested consonant searches. Selecting the vowel reading of fs cleared the warning.
+
+Three fresh local Chromium runs each passed 18 focused tests. Three comparisons with 7ac2ab4 using the same 5,000 default searches found six changed lists (a, good, ratchet, will, can, inquiry). Nine previously top-strength matches lacked a stressed anchor, now zero. No other result changed type, strength or score. No words were lost, added or duplicated. Neither physical Android nor human interpretation of delivery was tested.

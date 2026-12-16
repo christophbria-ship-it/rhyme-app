@@ -39,10 +39,10 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 1.20 Identical rhymes in the night fixture · **T**
 - [x] 1.21 Embedded rhymes · **F**
 - [ ] 1.22 Cross-word rhymes
-- [ ] 1.23 Stressed rhymes
-- [ ] 1.24 Unstressed rhymes
-- [ ] 1.25 Masculine rhymes
-- [ ] 1.26 Feminine rhymes
+- [x] 1.23 Stressed rhymes · **P29**
+- [x] 1.24 Unstressed rhymes · **P29**
+- [x] 1.25 Masculine rhymes · **P29**
+- [x] 1.26 Feminine rhymes · **P29**
 - [x] 1.27 Double endings · **F**
 - [x] 1.28 Triple endings · **F**
 - [x] 1.29 Beginning sounds · **I**
@@ -193,13 +193,13 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 6.2 Pronunciation for each result where available
 - [ ] 6.3 Audio pronunciation where available
 - [ ] 6.4 Syllable breakdown
-- [ ] 6.5 Stressed syllables
+- [x] 6.5 Stressed syllables · **P29**
 - [ ] 6.6 Parts of speech
 - [ ] 6.7 Synonyms
 - [ ] 6.8 Antonyms
 - [ ] 6.9 Example usage
 - [ ] 6.10 Related expressions
-- [ ] 6.11 Alternative pronunciations
+- [x] 6.11 Alternative pronunciations · **P29**
 - [ ] 6.12 Rhyme classification
 - [ ] 6.13 Rhyme strength
 - [ ] 6.14 Explain why a match rhymes
@@ -480,7 +480,7 @@ December 15, 2026, Pacific time. Tested the static development engine at `ab7c56
 
 - [x] 17.1 Review multi-syllable phrase recall for “never met” and similar stress patterns before changing scoring. · **P28**
 - [ ] 17.2 Triage remaining empty default searches against prior investigations. Do not pad results.
-- [ ] 17.3 Review all 14 vowel-free readings and their explanations.
+- [x] 17.3 Review all 14 vowel-free readings and their explanations. · **P29**
 
 - [x] 17.4 Offer separate two- and three-vowel ending filters without changing strict phone matching. · **P28**
 - [ ] 17.5 Evaluate the musical usefulness of the vowel matches across varied delivery and stress patterns.
@@ -490,3 +490,10 @@ December 15, 2026, Pacific time. Tested the static development engine at `ab7c56
 Three local Chromium passes on the changes based on `35f2eda` ran 16 focused cases each, including `test_held_notes_and_alternate_words_offline` and `test_multisyllable_phrase_vowels_offline`. Three additional passes reran the phrase case with `test_multisyllable_personal_lines_offline`. The fixtures cover 12 phrases, two misspelled endings, an optional nasal merger, held vowels with alternate readings, strict cutoffs, and offline reload. The 5,000-query comparison also ran three times. See [acceptance evidence](acceptance.md). These checks cover the tested spellings and pronunciations. They do not assess musical taste or a physical handset.
 
 - [ ] 17.6 Investigate variable cold HTTP p99 under 16 concurrent requests. See the two attempts on 4935592 in the acceptance evidence. Keep the existing 200 ms gate.
+
+- [x] 17.7 Reject empty vowel sequences in assonance and distinguish the selected reading from alternatives. · **P29**
+- [ ] 17.8 Evaluate stress labels for secondary accents and words stressed differently in performance.
+
+### P29 · December 15, 2026
+
+Three offline Chromium passes on the changes based on `7ac2ab4` verified the stress filters, matched pronunciation first, alternative readings, stressed and reduced endings and the masculine and feminine labels in `test_stress_and_vowelless_details_offline`. Separate UI checks exercised all 14 vowel-free readings three times. Three 5,000-query comparisons found zero default matches lost or added. See [scope and measurements](acceptance.md). Checks concern recorded stress patterns, not how a singer will stress any particular line.

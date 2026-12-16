@@ -60,6 +60,7 @@ window.songSheet = (() => {
         "Secondary stress",
         "Stress shift",
         "Weak vowel shift",
+        "Unstressed ending",
         "Family",
         "Additive",
         "Subtractive",
@@ -472,6 +473,9 @@ window.songSheet = (() => {
         filter.focusSound !== "End rhyme";
       if (filter.mode === "Related words only") rows = data.rows;
       if (variants.length) rememberSearch(word);
+      const readings = filter.pron !== "" && variants[filter.pron]
+        ? [variants[filter.pron]] : variants;
+      const noVowel = readings.length && readings.every(p => !SoundSearch.stress(p));
       const notes = [
         filter.mode !== "Related words only" &&
         rhymeView === "all" &&
@@ -488,8 +492,10 @@ window.songSheet = (() => {
           : data.reading
             ? "Read as " + data.reading
             : "",
-        variants.length && !SoundSearch.stress(variants[0])
-          ? "No vowel in this reading"
+        noVowel
+          ? filter.focusSound === "Assonance"
+            ? "No vowel in this reading. Assonance needs a vowel."
+            : "No vowel in this reading"
           : "",
         estimated ? "Estimated pronunciation" : "",
         informal ? "Informal reading" : "",
@@ -536,6 +542,8 @@ window.songSheet = (() => {
             ? "No pronunciation found. Check spelling."
             : filter.mode === "Related words only"
               ? "No associations available for this word."
+              : noVowel && filter.focusSound === "Assonance"
+                ? "Try Beginning or Consonance for consonant sounds."
               : "No matches here. Try Creative, Full results or reset filters.") +
           "</p>" +
           (spelling || [])
@@ -733,10 +741,16 @@ window.songSheet = (() => {
     li.append(info);
     const { tail, strip } = soundData(),
       ending = (ph) => tail(ph).map(strip).join(" ");
-    const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
-    const classification =
-      { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
-      "multisyllabic";
+    const endingStress = SoundSearch.stress(tail(x.adjustedWord));
+    const lengthLabel = { 2: "double", 3: "triple" }[endingStress.length];
+    const endingLabel = [];
+    if (x.strength === 100 && endingStress) {
+      if (/^[12]$/.test(endingStress)) endingLabel.push("masculine");
+      else if (/^[12]0+$/.test(endingStress)) endingLabel.push("feminine");
+      else if (/^0+$/.test(endingStress)) endingLabel.push("unstressed");
+      if (lengthLabel) endingLabel.push(lengthLabel);
+    }
+    const alternatives = x.record.prons.filter(p => p !== x.raw);
     const why = x.strength
       ? x.type +
         " · " +
@@ -757,16 +771,20 @@ window.songSheet = (() => {
       (x.regional
         ? "Adjusted · " + phones(x.adjustedWord) + "<br>Dictionary · "
         : "") +
-      x.record.prons.map(phones).join("<br>") +
+      phones(x.raw) +
       "<br>" +
-      meter +
-      (x.strength === 100 ? " · " + classification : "") +
+      (meter || "No vowel in this reading") +
+      endingLabel.map(label => " · " + label).join("") +
+      (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
       (x.shared > 1
         ? " · " + x.shared + " matching ending vowels (" +
           esc(x.adjustedWord.filter(soundData().isV).slice(-x.shared)
             .map(strip).join(" ")) + ")"
         : "") +
       "<br>" +
+      (alternatives.length
+        ? "Other readings · " + alternatives.map(phones).join("<br>") + "<br>"
+        : "") +
       esc(x.record.pos.join(", ")) +
       " · " +
       esc(

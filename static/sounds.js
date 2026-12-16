@@ -464,6 +464,9 @@ window.SoundSearch = (() => {
           ? stress(W.info.get(last)?.prons[0] || original).length
           : Infinity,
         suffix = end.map(strip).join(" ");
+      // An empty vowel sequence cannot be assonance. Combined mode still
+      // needs its independent association results.
+      if (!beat && focus === "Assonance" && mode === "Rhymes only") continue;
       const initial = beginning ? strip(target[0]) : "";
       const cluster = focus === "Alliteration" ? onset(target) : "";
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
@@ -657,7 +660,7 @@ window.SoundSearch = (() => {
             m = matched(target, ph),
             ct = tail(ph),
             same = ck.perfect === k.perfect,
-            asson = k.asson === ck.asson,
+            asson = !!beat && !!meter && k.asson === ck.asson,
             cons = k.conson === ck.conson && /[^* ]/.test(k.conson),
             exact = same && pattern(ct) === pattern(end);
           if (m < strictMinimum) continue;
@@ -690,7 +693,7 @@ window.SoundSearch = (() => {
             } else if (focus === "Consonance") {
               if (cons) {
                 type = "Consonance";
-                strength = same ? 100 : 64;
+                strength = same && meter && beat ? 100 : 64;
               }
             } else if (focus === "Assonance") {
               if (asson) {
@@ -702,6 +705,11 @@ window.SoundSearch = (() => {
                 type = "Identical consonant sound";
                 strength = 86;
               }
+            } else if (exact && !beat.includes("1")) {
+              // Two reduced readings can agree without any stressed anchor.
+              // Keep them discoverable at the weak-vowel threshold.
+              type = "Unstressed ending";
+              strength = WEAK_VOWEL;
             } else if (exact) {
               strength = 100;
               type =
