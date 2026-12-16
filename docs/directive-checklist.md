@@ -538,3 +538,10 @@ Based on 27f7dfe. Three local Chromium runs each passed 26 focused cases, includ
 ### P35 · December 16, 2026
 
 Based on 226a75b. Three local Chromium passes each passed 27 cases. Three 5,000-query comparisons preserved all 443,653 default rows and checked point sums per pass. Three separate offline runs reproduced the order of all eleven examples. See [acceptance evidence](acceptance.md) for the phonetic review. 3.29 covers evaluation only. 9.15 covers the Best match points and ordering explanation on sound results.
+
+- [x] 17.20 Apply the reduced stress shift threshold in either direction and show when a weak vowel needs emphasis. Verify alternate readings remain eligible. · **P36**
+- [ ] 17.21 Review the reduced readings in the source dictionary, particularly entries with no primary or secondary stress, against independent pronunciations.
+
+### P36 · December 16, 2026
+
+Based on 404ae20. Three local Chromium passes each passed 28 focused cases. Three comparisons of 5,000 queries found 42 changed lists per pass. All 272 rows removed from default results remained available at maximum flexibility. See [acceptance evidence](acceptance.md) for the stress and coda comparison. 17.8 and 17.19 remain open for performed readings beyond modeled adjustments.

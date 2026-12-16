@@ -806,6 +806,11 @@ window.songSheet = (() => {
       (meter || "No vowel in this reading") +
       endingLabel.map(label => " · " + label).join("") +
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
+      (x.reducedShift
+        ? "<br>One reading needs extra stress on a weak vowel to fit."
+        : x.type === "Secondary stress" || x.type === "Stress shift"
+          ? "<br>Try leaning on the secondary beat to bring out the rhyme."
+          : "") +
       (x.mosaic || x.crossWord
         ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +
           (x.mosaic && x.crossWord ? "both readings" : x.mosaic ? "the result" : "your search")

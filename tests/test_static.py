@@ -1764,3 +1764,42 @@ def test_common_sort_and_ranking_offline(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_reduced_stress_shift_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=can")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    page.select_option("#pron", "1")
+    page.select_option("#classification", "Stress shift")
+    page.locator('#results .w[data-w="fun"]').tap(timeout=5000)
+    info = page.locator("#results .info").first
+    expect(info).to_contain_text("55/100")
+    expect(info).to_contain_text("extra stress on a weak vowel")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const find = async (q, word, range, opts={}) =>
+        (await SoundSearch.run(q, {range, ...opts})).rows.find(x => x.word === word);
+      for (const [a,b] of [["can","fun"],["and","fund"],["will","skull"],["amateur","leer"]]) {
+        for (const [q,word] of [[a,b],[b,a]]) {
+          if (await find(q,word,44)) throw Error("Early shift " + q + "/" + word);
+          for (const range of [45,100]) {
+            const hit = await find(q,word,range);
+            if (!hit?.reducedShift || hit.type !== "Stress shift" || hit.strength !== 55)
+              throw Error("Reduced shift missing " + q + "/" + word);
+          }
+        }
+      }
+      for (const [q,word] of [["forget","internet"],["internet","forget"],
+                              ["amphorae","inquiry"],["inquiry","amphorae"]]) {
+        const hit = await find(q,word,18);
+        if (!hit || hit.strength !== 82 || hit.reducedShift ||
+            ![hit.original,hit.raw].every(p=>/[12]/.test(SoundSearch.stress(p))) ||
+            await find(q,word,17)) throw Error("Secondary stress " + q + "/" + word);
+      }
+      const said = await find("forget","something i said",24);
+      if (said?.strength !== 89 || said.type !== "Close") throw Error("Coda change");
+    }""")
+    page.close()

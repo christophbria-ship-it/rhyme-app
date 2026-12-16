@@ -857,8 +857,11 @@ window.SoundSearch = (() => {
                   landing &&
                   ct.at(-landing.split(" ").length).endsWith("2")))
             ) {
-              type = "Secondary stress";
-              strength = SECONDARY;
+              // A secondary landing cannot supply stress to a reduced
+              // counterpart. Treat that pair like the reverse search.
+              const reduced = ct[0].endsWith("0");
+              type = reduced ? "Stress shift" : "Secondary stress";
+              strength = reduced ? UNSTRESSED : SECONDARY;
             } else if (
               cons &&
               sig.length > 1 &&
@@ -910,7 +913,8 @@ window.SoundSearch = (() => {
               type = "Stress shift";
               // A reduced final syllable (sun / person) needs a stronger
               // performance adjustment than secondary stress (forget / internet).
-              strength = ph.at(-end.length).endsWith("0") ? UNSTRESSED : SECONDARY;
+              const reduced = end[0].endsWith("0") || ph.at(-end.length).endsWith("0");
+              strength = reduced ? UNSTRESSED : SECONDARY;
             } else if (cons) {
               type = "Half rhyme";
               strength = HALF;
@@ -984,6 +988,7 @@ window.SoundSearch = (() => {
               fragment,
               favored,
               variant,
+              reducedShift: type === "Stress shift" && strength === UNSTRESSED,
               adjustedQuery: target,
               adjustedWord: ph,
               regional:
