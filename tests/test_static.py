@@ -1983,6 +1983,8 @@ def test_offline_scheme_guide(browser, site_url):
     page.context.set_offline(True)
     page.locator("#t-pad").tap()
     summary = page.locator("#padGuide summary")
+    # The tab becomes visible on hashchange, after the touch event returns.
+    expect(summary).to_be_visible()
     assert summary.bounding_box()["height"] >= 48
     summary.tap()
     example = page.locator("#padGuide p").nth(1)
