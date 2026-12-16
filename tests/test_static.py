@@ -1198,3 +1198,37 @@ def test_offline_pad_edit_history(browser, site_url):
         page.set_viewport_size({"width": width, "height": 800})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()
+
+
+def test_indexed_initial_sounds_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const run = async (q, accent = "", focus = "Beginning") =>
+        (await SoundSearch.run(q, {accent, focus})).rows;
+      for (const [q, accent, word] of [
+        ["in", "PinPen", "end"], ["art", "Merged", "all"], ["up", "North", "usher"]
+      ]) {
+        const rows = await run(q, accent);
+        if (!rows.some(x => x.word === word && x.regional))
+          throw Error("Missing adjusted initial: " + word);
+        if ((await run(q)).some(x => x.word === word) !== (accent === "North"))
+          throw Error("Accent leaked into default results: " + word);
+        if (rows.some(x => x.word === "egg" && accent === "PinPen"))
+          throw Error("Applied nasal merger outside its context");
+      }
+      const data = soundData(), original = window.soundData;
+      let visits = 0;
+      try {
+        window.soundData = () => ({...data, strip(p) { visits++; return data.strip(p) }});
+        const words = await run("street", "", "Alliteration");
+        if (!words.some(x => x.word === "strong") || words.some(x => x.word === "sing"))
+          throw Error("Lost the initial consonant cluster");
+        if (visits >= data.W.words.length / 2) throw Error("Repeated full dictionary scan");
+      } finally {
+        window.soundData = original;
+      }
+    }""")
+    page.close()

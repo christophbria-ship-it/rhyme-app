@@ -322,6 +322,30 @@ window.SoundSearch = (() => {
       }
     }
   }
+  // Build only for onset searches. Index alternate readings too. Keep
+  // stress and nasal context so vowel mergers can select the right buckets.
+  const firstPhones = new WeakMap();
+  function initialBuckets(W) {
+    if (firstPhones.has(W)) return firstPhones.get(W);
+    const buckets = new Map();
+    for (let id = 0; id < W.words.length; id++) {
+      const record = W.info.get(W.words[id]);
+      if (record.conf === "g2p") continue;
+      for (const ph of record.prons) {
+        const nasal = ph[1] === "N" || ph[1] === "M" || ph[1] === "NG";
+        const key = nasal ? ph[0] + " N" : ph[0];
+        let bucket = buckets.get(key);
+        if (!bucket) {
+          bucket = { prefix: key.split(" "), ids: [] };
+          buckets.set(key, bucket);
+        }
+        if (bucket.ids.at(-1) !== id) bucket.ids.push(id);
+      }
+    }
+    for (const bucket of buckets.values()) bucket.ids = Uint32Array.from(bucket.ids);
+    firstPhones.set(W, buckets);
+    return buckets;
+  }
   // Candidate selection and scoring must agree at slider boundaries.
   const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
   async function run(text, o = {}) {
@@ -378,6 +402,9 @@ window.SoundSearch = (() => {
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
     const minimum = 100 - wide;
+    const queryText = query.tokens.join(" ");
+    const beginning = focus === "Beginning" || focus === "Alliteration";
+    const onset = p => p.slice(0, p.findIndex(isV)).join(" ");
     const allowHalf = minimum <= HALF;
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
@@ -433,6 +460,8 @@ window.SoundSearch = (() => {
           ? stress(W.info.get(last)?.prons[0] || original).length
           : Infinity,
         suffix = end.map(strip).join(" ");
+      const initial = beginning ? strip(target[0]) : "";
+      const cluster = focus === "Alliteration" ? onset(target) : "";
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
         secondary > 0 ? end.slice(secondary).map(strip).join(" ") : "";
@@ -488,20 +517,16 @@ window.SoundSearch = (() => {
         } else if (eligibleVowels) {
           for (const [vowels, ids] of W.idx.asson)
             if (eligibleVowels(vowels)) collect(ids);
-        } else if (
-          focus === "Beginning" ||
-          focus === "Alliteration" ||
-          focus === "Embedded" ||
-          o.accent
-        ) {
+        } else if (beginning) {
+          for (const { prefix, ids } of initialBuckets(W).values())
+            if (strip(adapt(prefix)[0]) === initial) collect(ids);
+        } else if (focus === "Embedded" || o.accent) {
           for (const w of W.words) {
             const record = W.info.get(w);
             if (
               record.conf !== "g2p" &&
               record.prons.some((p) =>
-                focus === "Beginning" || focus === "Alliteration"
-                  ? strip(p[0]) === strip(target[0])
-                  : focus === "Embedded"
+                focus === "Embedded"
                     ? p.some((x) => strip(x) === strip(end[0]))
                     : allowHalf ||
                       focus === "Consonance" ||
@@ -584,7 +609,7 @@ window.SoundSearch = (() => {
             word.length === 1 &&
             !["a", "i"].includes(word)) ||
           (word.startsWith("'") && !o.names) ||
-          word === query.tokens.join(" ") ||
+          word === queryText ||
           parts.at(-1) === last ||
           (o.clean && coarse.test(word.toLowerCase()))
         )
@@ -607,8 +632,11 @@ window.SoundSearch = (() => {
         const on = !!themed && parts.some((t) => themed.has(t));
         if (o.only && o.theme && !on) continue;
         for (const raw of record.prons) {
-          const ph = adapt(raw),
-            meter = pattern(ph),
+          const ph = adapt(raw);
+          const initialMatch = beginning && strip(ph[0]) === initial &&
+            (focus !== "Alliteration" || (cluster && onset(ph) === cluster));
+          if (beginning && !initialMatch && !related.has(word)) continue;
+          const meter = pattern(ph),
             syl = meter.length;
           if (
             (o.syl && !o.syl.split(",").includes(String(syl))) ||
@@ -635,13 +663,12 @@ window.SoundSearch = (() => {
             strength = 0;
           if (mode !== "Related words only") {
             if (focus === "Alliteration") {
-              const onset = (p) => p.slice(0, p.findIndex(isV)).join(" ");
-              if (onset(target) && onset(ph) === onset(target)) {
+              if (initialMatch) {
                 strength = 86;
                 type = "Alliteration";
               }
             } else if (focus === "Beginning") {
-              if (strip(target[0]) === strip(ph[0])) {
+              if (initialMatch) {
                 type = "Beginning";
                 strength =
                   strip(target[1] || "") === strip(ph[1] || "") ? 86 : 66;
