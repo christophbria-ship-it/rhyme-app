@@ -114,6 +114,10 @@ window.songSheet = (() => {
       check("clean", "Hide common profanity") +
       check("rare", "Rare words only"),
   );
+  const match = $("#match");
+  match.querySelector('[value="2"]').textContent = "2+ strict syllables";
+  match.querySelector('[value="3"]').textContent = "3+ strict syllables";
+  match.append(new Option("2+ ending vowels", "v2"), new Option("3+ ending vowels", "v3"));
   $("#sort").insertAdjacentHTML(
     "beforeend",
     '<option value="strength">Rhyme strength</option><option value="syllables">Syllables</option>',
@@ -491,6 +495,9 @@ window.songSheet = (() => {
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
         filter.accent ? "Adjusted sounds" : "",
+        filter.match === "v2" || filter.match === "v3"
+          ? "Last " + filter.match[1] + " vowels match. Consonants can differ."
+          : "",
         offline ? "Related data unavailable. Reconnect to retry." : "",
         phraseError ? "Phrases unavailable. Search again to retry." : "",
       ].filter(Boolean);
@@ -754,7 +761,11 @@ window.songSheet = (() => {
       "<br>" +
       meter +
       (x.strength === 100 ? " · " + classification : "") +
-      (x.m > 1 ? " · " + x.m + " matching vowels in the ending" : "") +
+      (x.shared > 1
+        ? " · " + x.shared + " matching ending vowels (" +
+          esc(x.adjustedWord.filter(soundData().isV).slice(-x.shared)
+            .map(strip).join(" ")) + ")"
+        : "") +
       "<br>" +
       esc(x.record.pos.join(", ")) +
       " · " +

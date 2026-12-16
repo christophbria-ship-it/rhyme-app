@@ -1323,3 +1323,89 @@ def test_directive_syllables_and_rhyme_classes(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_multisyllable_phrase_vowels_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=never%20met")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    page.select_option("#match", "2")
+    expect(status).to_have_attribute("data-state", "empty")
+    page.select_option("#match", "v3")
+    expect(status).to_contain_text("Last 3 vowels match")
+    word = page.locator('#results .w[data-w="better yet"]')
+    word.tap()
+    expect(page.locator("#results .info").first).to_contain_text(
+        "3 matching ending vowels (EH ER EH)"
+    )
+    page.reload()
+    expect(status).to_contain_text("Last 3 vowels match", timeout=30000)
+    expect(page.locator("#match")).to_have_value("v3")
+    expect(word).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const vowels = phones => phones.filter(p => /[012]$/.test(p)).map(p => p.slice(0,-1));
+      for (const [q, expected] of [
+        ["never met", "better yet"], ["better yet", "never met"],
+        ["light blue", "shine through"], ["my mind", "fly blind"],
+        ["in sight", "delight"], ["walking through the falling snow", "below"],
+        ["never forget", "better yet"], ["over time", "overtime"],
+        ["out of sight", "tonight"], ["hold me tight", "green light"],
+        ["broken heart", "grow apart"], ["on my own", "twilight zone"]
+      ]) {
+        const run = async match => (await SoundSearch.run(q, {match})).rows;
+        const pairs = await run("v2"), triples = await run("v3");
+        if (!pairs.some(x => x.word === expected)) throw Error(q + " missing " + expected);
+        for (const x of [...pairs, ...triples]) {
+          const a = vowels(x.adjustedQuery), b = vowels(x.adjustedWord);
+          const n = triples.includes(x) ? 3 : 2;
+          if (Math.min(a.length,b.length) < n ||
+              a.slice(-n).join(" ") !== b.slice(-n).join(" "))
+            throw Error(q + " wrong vowel sequence for " + x.word);
+        }
+        for (const n of [2,3]) {
+          const strict = await run(String(n));
+          if (strict.some(x => x.m < n)) throw Error(q + " weakened strict threshold");
+        }
+      }
+    }""")
+    page.close()
+
+
+def test_multisyllable_personal_lines_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate(r"""async () => {
+      const lyrics = "I need a pin\nWe need a pin\nThe night is gold\nMy love is true";
+      const run = (q, accent = "", match = "v2") =>
+        SoundSearch.run(q, {accent, match, kind: "My lyric lines", lyrics});
+      for (const q of ["never fogret", "a promise I fogret"]) {
+        const typo = await run(q);
+        if (typo.rows.length || !typo.spelling?.includes("forget"))
+          throw Error("Expected correction without an invented ending for " + q);
+      }
+      if ((await run("I need a pen")).rows.length)
+        throw Error("Unrequested accent adjustment");
+      const adjusted = await run("I need a pen", "PinPen", "v3");
+      if (adjusted.rows.length !== 2 || adjusted.rows.some(x => !x.regional) ||
+          !adjusted.rows.some(x => x.word === "We need a pin" && x.shared === 3))
+        throw Error("Incorrect nasal vowel merger across a lyric");
+      for (const [query, expected, n] of [
+        ["the night is cold", "The night is gold", 4],
+        ["the sky is blue", "My love is true", 2]
+      ]) {
+        const {rows} = await run(query);
+        if (rows.length !== 1 || rows[0].word !== expected || rows[0].shared !== n)
+          throw Error("Unexpected personal line for " + query);
+      }
+      if ((await run("the sky is blue", "", "v3")).rows.length)
+        throw Error("Two ending vowels passed a three-vowel minimum");
+    }""")
+    page.close()

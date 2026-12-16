@@ -402,6 +402,10 @@ window.SoundSearch = (() => {
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
     const minimum = 100 - wide;
+    // Strict matches count vowels in an unbroken run of identical phones.
+    // Vowel mode permits intervening consonants to differ (never met / better yet).
+    const vowelMinimum = o.match === "v2" ? 2 : o.match === "v3" ? 3 : 0;
+    const strictMinimum = vowelMinimum ? 0 : Number(o.match || 0);
     const queryText = query.tokens.join(" ");
     const beginning = focus === "Beginning" || focus === "Alliteration";
     const onset = p => p.slice(0, p.findIndex(isV)).join(" ");
@@ -656,7 +660,7 @@ window.SoundSearch = (() => {
             asson = k.asson === ck.asson,
             cons = k.conson === ck.conson && /[^* ]/.test(k.conson),
             exact = same && pattern(ct) === pattern(end);
-          if (o.match && m < +o.match) continue;
+          if (m < strictMinimum) continue;
           if (o.endingSize && ct.filter(isV).length !== Number(o.endingSize))
             continue;
           let type = "",
@@ -794,6 +798,7 @@ window.SoundSearch = (() => {
             backing.at(-1 - shared) === other.at(-1 - shared)
           )
             shared++;
+          if (shared < vowelMinimum) continue;
           const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
           const variant = last.length >= 4 && root(last) === root(parts.at(-1));
           // Frequency alone overvalues short fragments and abbreviations
@@ -827,6 +832,7 @@ window.SoundSearch = (() => {
               original,
               syl,
               m,
+              shared,
               on,
               type,
               strength,

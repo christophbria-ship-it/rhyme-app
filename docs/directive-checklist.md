@@ -115,7 +115,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 3.6 Account for alternate pronunciations · **S**
 - [ ] 3.7 Handle silent letters
 - [ ] 3.8 Handle dropped consonants
-- [ ] 3.9 Recognize stretched vowels
+- [x] 3.9 Recognize stretched vowels · **P28**
 - [x] 3.10 Handle connected speech in tested contractions · **L**
 - [x] 3.11 Apply selected regional sound changes · **I**
 - [ ] 3.12 Handle singing pronunciation
@@ -360,9 +360,9 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 12.21 Test slang
 - [x] 12.22 Test misspelling fogret · **S**
 - [x] 12.23 Test regional pronunciation adjustments · **I**
-- [ ] 12.24 Test multisyllabic lyrics
+- [x] 12.24 Test multisyllabic lyrics · **P28**
 - [ ] 12.25 Check quoted lyrics, elisions and slang in full verses
-- [ ] 12.26 Check misspellings and regional variants in multisyllabic lyrics
+- [x] 12.26 Check misspellings and regional variants in multisyllabic lyrics · **P28**
 - [x] 12.27 Measure exact-ending consistency · **A**
 - [ ] 12.28 Measure actual rhyme accuracy against independently reviewed examples
 - [x] 12.29 Measure sample coverage and empty searches · **A**
@@ -478,6 +478,13 @@ December 15, 2026, Pacific time. Tested the static development engine at `ab7c56
 
 ## Follow-up cases
 
-- [ ] 17.1 Review multi-syllable phrase recall for “never met” and similar stress patterns before changing scoring.
+- [x] 17.1 Review multi-syllable phrase recall for “never met” and similar stress patterns before changing scoring. · **P28**
 - [ ] 17.2 Triage remaining empty default searches against prior investigations. Do not pad results.
 - [ ] 17.3 Review all 14 vowel-free readings and their explanations.
+
+- [x] 17.4 Offer separate two- and three-vowel ending filters without changing strict phone matching. · **P28**
+- [ ] 17.5 Evaluate the musical usefulness of the vowel matches across varied delivery and stress patterns.
+
+### P28 · December 15, 2026
+
+Three local Chromium passes on the changes based on `35f2eda` ran 16 focused cases each, including `test_held_notes_and_alternate_words_offline` and `test_multisyllable_phrase_vowels_offline`. Three additional passes reran the phrase case with `test_multisyllable_personal_lines_offline`. The fixtures cover 12 phrases, two misspelled endings, an optional nasal merger, held vowels with alternate readings, strict cutoffs, and offline reload. The 5,000-query comparison also ran three times. See [acceptance evidence](acceptance.md). These checks cover the tested spellings and pronunciations. They do not assess musical taste or a physical handset.
