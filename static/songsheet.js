@@ -1145,9 +1145,51 @@ window.songSheet = (() => {
   redoPad.textContent = "Redo edit";
   $("#padClear").before(undoPad, redoPad);
 
+  // Bind choices to the exact line and token position, never to a global spelling.
+  const readingKey = "rhymer-pad-readings";
+  const stored = read(readingKey, {});
+  let overrides = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+  // History shares immutable reading maps. A text edit only moves choices
+  // with a unique unchanged line. Never guess which repeated chorus moved.
+  function setReadings(next) {
+    if (next === overrides) return;
+    overrides = next;
+    if (Object.keys(next).length) save(readingKey, next);
+    else deviceStore.removeItem(readingKey);
+  }
+  function uniqueLines(lines) {
+    const positions = new Map();
+    lines.forEach((line, i) => positions.set(line, positions.has(line) ? null : i));
+    return positions;
+  }
+  function alignReadings(previous, text) {
+    const ids = Object.keys(overrides);
+    if (!ids.length) return;
+    const lines = text.split("\n"), next = {};
+    let oldIndex, newIndex, changed = false;
+    for (const id of ids) {
+      const saved = overrides[id];
+      if (typeof saved?.line !== "string" || !saved.words || String(+id) !== id) {
+        changed = true;
+        continue;
+      }
+      if (lines[id] === saved.line) {
+        next[id] = saved;
+        continue;
+      }
+      changed = true;
+      if (previous == null) continue;
+      oldIndex ??= uniqueLines(previous.split("\n"));
+      newIndex ??= uniqueLines(lines);
+      const destination = newIndex.get(saved.line);
+      if (oldIndex.get(saved.line) === +id && destination != null) next[destination] = saved;
+    }
+    if (changed) setReadings(next);
+  }
+  alignReadings(null, pad.value);
   function padSnapshot() {
     return {
-      text: pad.value, start: pad.selectionStart, end: pad.selectionEnd,
+      text: pad.value, readings: overrides, start: pad.selectionStart, end: pad.selectionEnd,
       direction: pad.selectionDirection, scroll: pad.scrollTop,
     };
   }
@@ -1175,6 +1217,7 @@ window.songSheet = (() => {
   });
   pad.addEventListener("compositionstart", () => { group = ""; });
   function rememberPad(event) {
+    alignReadings(current.text, pad.value);
     const next = padSnapshot();
     const prior = before && before.text === current.text ? before : current;
     before = null;
@@ -1202,6 +1245,7 @@ window.songSheet = (() => {
     current = from.pop();
     group = "";
     before = null;
+    setReadings(current.readings);
     pad.value = current.text;
     pad.setSelectionRange(current.start, current.end, current.direction);
     pad.scrollTop = current.scroll;
@@ -1214,16 +1258,12 @@ window.songSheet = (() => {
   undoPad.onclick = () => restoreEdit(past, future);
   redoPad.onclick = () => restoreEdit(future, past);
   updateHistoryButtons();
-  // Bind choices to the exact line and token position, never to a global spelling.
-  const readingKey = "rhymer-pad-readings";
-  const stored = read(readingKey, {});
-  const overrides = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
   const picker = document.createElement("details");
   picker.id = "padReadings";
   picker.hidden = true;
   picker.innerHTML = `
     <summary>Choose pronunciations <span id="readingCount"></span></summary>
-    <p>Choose a reading for one word. Editing or moving its line resets that line’s choices. Your lyrics stay unchanged.</p>
+    <p>Choose a reading for one word. Choices follow unique lines moved in one edit. Changing a line resets its choices. Undo edit restores them. Your lyrics stay unchanged.</p>
     <label>Line<select id="readingLine"></select></label>
     <label>Word position<select id="readingWord"></select></label>
     <label>Read as<select id="readingSound"></select></label>
@@ -1232,18 +1272,9 @@ window.songSheet = (() => {
   const linePick = $("#readingLine"), wordPick = $("#readingWord"), soundPick = $("#readingSound");
   let analyzed = [], analyzedText = "";
   function padReadings(text) {
-    const ids = Object.keys(overrides);
-    if (!ids.length) return;
     const lines = text.split("\n"), active = {};
-    for (const id of ids) {
-      const saved = overrides[id];
-      if (typeof lines[id] === "string" && lines[id] === saved?.line && saved.words)
-        active[id] = saved.words;
-      else delete overrides[id];
-    }
-    if (Object.keys(active).length !== ids.length) {
-      if (Object.keys(active).length) save(readingKey, overrides);
-      else deviceStore.removeItem(readingKey);
+    for (const [id, saved] of Object.entries(overrides)) {
+      if (lines[id] === saved.line) active[id] = saved.words;
     }
     return Object.keys(active).length ? active : undefined;
   }
@@ -1306,11 +1337,13 @@ window.songSheet = (() => {
   soundPick.onchange = () => {
     if (pad.value !== analyzedText || !analyzed[linePick.value]) return;
     const i = linePick.value, j = wordPick.value;
-    const saved = overrides[i] ||= {line:analyzed[i].text, words:{}};
-    if (soundPick.value) saved.words[j] = JSON.parse(soundPick.value);
-    else delete saved.words[j];
-    if (!Object.keys(saved.words).length) delete overrides[i];
-    save(readingKey, overrides);
+    const next = {...overrides}, words = {...next[i]?.words};
+    if (soundPick.value) words[j] = JSON.parse(soundPick.value);
+    else delete words[j];
+    if (Object.keys(words).length) next[i] = {line:analyzed[i].text, words};
+    else delete next[i];
+    setReadings(next);
+    current = padSnapshot();
     $("#readingFeedback").textContent = "Line " + (+i+1) + ", word " + (+j+1) + " · " + soundPick.selectedOptions[0].text;
     padAnalyze();
   };

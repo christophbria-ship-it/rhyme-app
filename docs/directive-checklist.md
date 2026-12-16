@@ -603,3 +603,11 @@ Based on 047e70d. Three local Chromium passes each covered 22 focused tests and 
 ### P43 · December 16, 2026
 
 Based on 671aa4e. Three passes each covered 38 focused browser checks and 16,110 explicit dictionary readings. 17.28 and 17.42 cover manual selection on the static pad only. See [acceptance evidence](acceptance.md) for controls, limitations and measurements.
+
+
+- [x] 17.45 Preserve a manual reading on a unique unchanged line reordered in one static pad edit, restore choices on undo and redo of text edits, and recover after clear and undo offline. · **P44**
+- [ ] 17.46 Review repeated chorus identity and cut followed by a separate paste, including changes made while a redo is available.
+
+### P44 · December 16, 2026
+
+Based on 02a6739. Three local Chromium passes each completed 38 checks including a 320 px offline regression for restored pronunciation and scheme. See [acceptance evidence](acceptance.md) for boundaries and comparative review. 17.44 remains open for broader preservation and other analysis paths.
