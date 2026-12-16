@@ -479,7 +479,7 @@ December 15, 2026, Pacific time. Tested the static development engine at `ab7c56
 ## Follow-up cases
 
 - [x] 17.1 Review multi-syllable phrase recall for “never met” and similar stress patterns before changing scoring. · **P28**
-- [ ] 17.2 Triage remaining empty default searches against prior investigations. Do not pad results.
+- [x] 17.2 Triage remaining empty default searches against prior investigations. Do not pad results. · **P31**
 - [x] 17.3 Review all 14 vowel-free readings and their explanations. · **P29**
 
 - [x] 17.4 Offer separate two- and three-vowel ending filters without changing strict phone matching. · **P28**
@@ -504,3 +504,11 @@ Three offline Chromium passes on the changes based on `7ac2ab4` verified the str
 ### P30 · December 15, 2026
 
 Three local Chromium passes of `test_compound_rhyme_boundaries_offline` checked the development filters with 14 paired lyric cases, a built-in expression, performed overrides and 360 × 800 touch controls. These checks cover strict compound endings and both directions of word-boundary matching. Three broader regression passes and three deterministic default audits are recorded in [acceptance evidence](acceptance.md). They do not validate every possible sung or near-rhyme interpretation.
+
+- [x] 17.11 Verify the common profanity option on rhymes, hyphenated phrases, autocomplete and spelling corrections with innocent substring controls and opt-out recovery. · **P31**
+- [ ] 17.12 Review contextual meanings, regional terms, deliberate obfuscations and suggestions outside search. Keep original lyrics intact.
+- [ ] 17.13 Provide a clearly labeled opt-in route to shorter vowel echoes for the eight unresolved queries in P31. Verify the distinction from stressed-tail rhymes and avoid irrelevant padding.
+
+### P31 · December 15, 2026
+
+Based on 51c4787, three local Chromium passes each passed 20 focused tests including the offline 360 × 800 search preference regression. Three comparisons preserved 443,653 default rows each. Three offline audits of the same 5,000 queries traced all 408 empty defaults to matching constraints with valid vowel readings. At flexibility 46, 331 returned results. Another 69 returned results at 100. See [acceptance evidence](acceptance.md) for all eight outstanding cases and the independent suffix comparison. This completes triage only. Broader explicit content coverage and handset testing remain open.

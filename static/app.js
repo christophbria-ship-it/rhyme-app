@@ -65,6 +65,8 @@ async function loadSug(v,seq){
   if(document.activeElement!==q)return;
   try{const r=await fetch('api/suggest?verified_words=1&q='+encodeURIComponent(v));const d=await r.json();
     if(seq!==sugSeq||document.activeElement!==q||v!==q.value.trim())return;
+    if(window.songSheet && $('#clean').checked && Array.isArray(d.suggestions))
+      d.suggestions=d.suggestions.filter(w=>!SoundSearch.hasProfanity(w));
     if(!r.ok||!Array.isArray(d.suggestions)||!d.suggestions.length){closeSug();return}
     sugIdx=-1;sug.innerHTML=d.suggestions.map((w,i)=>`<li id="word-suggestion-${i}" role="option" aria-selected="false" data-w="${esc(w)}">${esc(w)}</li>`).join('');
     sug.hidden=false;q.setAttribute('aria-expanded','true');

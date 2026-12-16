@@ -1535,3 +1535,44 @@ def test_compound_rhyme_boundaries_offline(browser, site_url):
         throw Error("Used spelling instead of performed boundary");
     }""")
     page.close()
+
+
+def test_search_profanity_preference_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=grass")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    query = page.locator("#q")
+    for clean in (False, True, False):
+        page.locator("#clean").set_checked(clean)
+        query.fill("dic")
+        expect(page.locator('#sug [data-w="dictionary"]')).to_be_visible()
+        expect(page.locator('#sug [data-w="dick"]')).to_have_count(int(not clean))
+        query.fill("fuk")
+        query.press("Enter")
+        expect(page.locator('#results [data-search="fun"]')).to_be_visible()
+        expect(page.locator('#results [data-search="fuck"]')).to_have_count(int(not clean))
+        expect(query).to_have_value("fuk")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const cases = [
+        ["grass", ["ass", "hard-ass", "no-good ass"], ["class", "glass", "first-class"]],
+        ["hit", ["horseshit"], ["cockpit"]],
+        ["head", ["dickhead"], ["bed"]],
+        ["luck", ["fuck"], ["duck"]]
+      ];
+      for (const [q, hidden, kept] of cases) {
+        const run = async clean => (await SoundSearch.run(q, {range:50, clean})).rows.map(r=>r.word);
+        const all = await run(false), filtered = await run(true);
+        for (const word of hidden)
+          if (!all.includes(word) || filtered.includes(word)) throw Error("Leak or missing control " + word);
+        for (const word of kept)
+          if (!filtered.includes(word)) throw Error("Overfiltered " + word);
+      }
+      for (const word of ["DICKHEADS", "horseshit!", "wankers", "ass's", "motherfucker"])
+        if (!SoundSearch.hasProfanity(word)) throw Error(word);
+      for (const word of ["cocktails", "swank", "Dickens", "assume", "pussycat", "grass"])
+        if (SoundSearch.hasProfanity(word)) throw Error(word);
+    }""")
+    page.close()

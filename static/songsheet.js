@@ -113,7 +113,7 @@ window.songSheet = (() => {
       check("connected", "Compress common phrases in input and lyrics") +
       check("cadence", "Same stress pattern") +
       check("names", "Include names") +
-      check("clean", "Hide common profanity") +
+      check("clean", "Hide common profanity in search results and suggestions") +
       check("rare", "Rare words only"),
   );
   const match = $("#match");
@@ -527,6 +527,7 @@ window.songSheet = (() => {
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
       for (const choice of data.heldChoices || []) {
         if (choice === (filter.readAs || data.reading)) continue;
+        if (filter.clean && SoundSearch.hasProfanity(choice)) continue;
         const button = document.createElement("button");
         button.className = "ghost";
         button.textContent = "Read as " + choice;

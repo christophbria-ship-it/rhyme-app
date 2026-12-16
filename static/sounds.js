@@ -107,8 +107,10 @@ window.SoundSearch = (() => {
       return W.info.has(word) ? [word] : word.split("-");
     });
   }
-  const coarse =
-    /\b(?:fuck\w*|motherfuck\w*|shit\w*|cunts?|assholes?|bitch\w*|dicks?|piss\w*|bullshit|cock|pussy|bastard\w*)\b/;
+  // Match complete tokens, including hyphenated or quoted components.
+  // Avoid substring bans on class, assume, cocktail, Dickens and swank.
+  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|cunts?|(?:bad|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?)\b/i;
+  const hasProfanity = text => coarse.test(text);
   function resolve(text, W) {
     const choices = [];
     const readingText = window.soundData().heldReading(text, W, choices);
@@ -437,6 +439,7 @@ window.SoundSearch = (() => {
             (w) =>
               Math.abs(w.length - last.length) <= 1 &&
               typo(w, last) &&
+              (!o.clean || !hasProfanity(w)) &&
               verifiedResultWord(w),
           )
           .sort((a, b) => W.info.get(b).freq - W.info.get(a).freq)
@@ -635,7 +638,7 @@ window.SoundSearch = (() => {
           (word.startsWith("'") && !o.names) ||
           word === queryText ||
           parts.at(-1) === last ||
-          (o.clean && coarse.test(word.toLowerCase()))
+          (o.clean && hasProfanity(word))
         )
           continue;
         if (
@@ -917,5 +920,5 @@ window.SoundSearch = (() => {
         a.slice(i + 2) === b.slice(i + 2))
     );
   }
-  return { run, stress, resolve };
+  return { run, stress, resolve, hasProfanity };
 })();
