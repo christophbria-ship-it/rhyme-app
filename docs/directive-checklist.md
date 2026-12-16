@@ -563,9 +563,19 @@ Based on 3171eeb. Three local Chromium runs each passed 31 focused cases. Each i
 - [x] 17.26 Exclude borrowed and generated readings from automatic lyric rhyme keys, stress claims and density matches. Preserve visible estimated counts and literal repetition. · **P39**
 - [x] 17.27 Prevent incompatible alternate ending sounds from sharing a stanza letter through one ambiguous word. Distinguish the 27th group in both engines. · **P39**
 - [ ] 17.28 Compare inferred stanza readings with the cadence, density and internal links shown for each line. Allow the writer to choose a specific reading when they disagree.
-- [ ] 17.29 Review the Python analysis limits of 10,000 characters and 400 lines against the static pad and eliminate silent truncation.
+- [x] 17.29 Review the Python analysis limits of 10,000 characters and 400 lines against the static pad and eliminate silent truncation. · **P40**
 - [ ] 17.30 Review common generated readings for verified dictionary alternatives and measure the loss of useful lyric matches after excluding estimates.
 
 ### P39 · December 16, 2026
 
 Based on c0fcd96. Three passes each covered 182 Python tests, 37 Chromium cases and 8,192 constructed alternate-reading triples. See [acceptance evidence](acceptance.md). 17.25 stays open because cadence and density may still use a different dictionary reading from the stanza. No physical phone results.
+
+- [x] 17.31 Include internal pairs after word 40 and beyond eight distinct pairs on the Python path while retaining the same 14-position window as static. · **P40**
+- [x] 17.32 Preserve target scheme notes and earliest conflicts without scanning every earlier line for each plan mark. · **P40**
+- [x] 17.33 Wrap long schemes on the server pad at 360 px and make the density calculation and examples available by touch and keyboard in the offline pad. · **P40**
+- [ ] 17.34 Profile rendering and editing 2,000 lines on mobile, including long uninterrupted text, repeated plan errors and keyboard navigation.
+- [ ] 17.35 Evaluate a rhyme length distribution and a syllable coverage measure separately from vowel density. Test against manually annotated performances.
+
+### P40 · December 16, 2026
+
+Based on 6293fab. Three passes of 185 Python cases, focused browser suites, long input and offline reload checks. See [acceptance evidence](acceptance.md) for individual scopes, timings and the RapPad review. The phone preview remains separate.

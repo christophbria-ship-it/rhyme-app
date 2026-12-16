@@ -52,8 +52,8 @@ def test_match_types(engine):
 def test_unknown_words_and_limits(engine):
     l = engine.analyze("glorbify the zzyzx")["lines"][0]
     assert l["words"][0]["known"] is False and l["words"][0]["syllables"] >= 3 and l["syllables"] >= 5
-    with pytest.raises(ValueError): engine.analyze("x" * 10001)
-    assert engine.analyze("a\n" * 1000)["total_lines"] == 400
+    with pytest.raises(ValueError): engine.analyze("x" * 60001)
+    assert engine.analyze("a\n" * 1000)["total_lines"] == 1000
 
 def test_line_helper_fits_meter(engine):
     h = engine.line_help("The waves were crashing at my feet", "My heart was skipping")
@@ -97,3 +97,22 @@ def test_line_helper_theme_and_fallback(engine):
     assert full["needed"] is None and not full["fits_count"] and full["suggestions"]["perfect"]
     assert all(any(c in x["word"] for c in "aeiouy") for t in full["suggestions"].values() for x in t)
     with pytest.raises(ValueError): engine.line_help("  ", "abc")
+
+
+def test_complete_song_density_and_internal_pairs(engine):
+    result = engine.analyze(" " * 10001 + "night\nlight")
+    assert result["rhyme_density"] == 1
+    text = "the " * 41 + "night light sight bright flight right"
+    pairs = engine.analyze(text)["lines"][0]["internal"]
+    assert len(pairs) > 8
+    assert any(p["start"] == 41 and p["end"] == 42 for p in pairs)
+    assert not engine.analyze("night " + "the " * 14 + "light")["lines"][0]["internal"]
+
+
+def test_plan_conflict_order_and_excerpt(engine):
+    text = "night\nlight\nsight\nbright\n\n" + "zx" * 5001 + "\nlight"
+    result = engine.analyze(text, plan="AABB")
+    assert result["lines"][3]["plan"] == "miss"
+    assert 'line 1 "night"' in result["plan_notes"][1]
+    assert result["lines"][5]["text"] == "zx" * 5001
+    assert "…" in result["plan_notes"][-1] and len(result["plan_notes"][-1]) < 180

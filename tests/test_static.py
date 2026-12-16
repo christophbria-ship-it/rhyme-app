@@ -1951,3 +1951,48 @@ def test_consistent_stanza_readings_offline(browser, site_url, engine):
         assert result == engine.analyze(text, plan="AABB"), text
         assert result["scheme"] == scheme, text
     page.close()
+
+
+def test_long_plan_and_internal_parity_offline(browser, site_url, engine):
+    page = browser.new_page()
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    for text in [
+        ("night\ncat\nlight\nhat\n" * 500).rstrip().ljust(60000),
+        "the " * 41 + "night light sight bright flight right",
+        "night\nlight\nsight\nbright\n\n" + "zx" * 5001 + "\nlight",
+        "night\nlight\n[Chorus]\ncat\nhat\n\nlight\ncat\nhat\nnight",
+    ]:
+        result = page.evaluate("""async text => (await fetch('api/analyze', {
+            method:'POST', body:JSON.stringify({text,plan:'ABAB'})})).json()""", text)
+        expected = engine.analyze(text, plan="ABAB")
+        assert len(result["lines"]) == len(text.split("\n"))
+        for actual, wanted in zip(result["lines"], expected["lines"]):
+            assert actual == wanted
+        assert result["plan_notes"] == expected["plan_notes"]
+        assert result["rhyme_density"] == expected["rhyme_density"]
+        assert result["scheme"] == expected["scheme"]
+    page.close()
+
+
+def test_offline_scheme_guide(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    summary = page.locator("#padGuide summary")
+    assert summary.bounding_box()["height"] >= 48
+    summary.tap()
+    example = page.locator("#padGuide p").nth(1)
+    expect(example).to_be_visible()
+    for phrase, score in [("night light", "1.00"), ("walking talking", "2.00")]:
+        page.fill("#pad", phrase)
+        expect(page.locator("#density")).to_contain_text(score)
+        expect(example).to_contain_text(f"“{phrase}” scores {score}")
+        expect(page.locator("#pad")).to_have_value(phrase)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    summary.press("Enter")
+    expect(example).to_be_hidden()
+    page.close()

@@ -334,13 +334,14 @@ class Engine:
         """Conservative suggestions: distinct, known content words in one line."""
         picks = [
             (i, w, set(w["keys"]), set(w["fkeys"]))
-            for i, w in enumerate(words[:40])
+            for i, w in enumerate(words)
             if w["known"] and "/" in w["stress"] and len(w["norm"]) > 1
             and w["norm"] not in STOPWORDS and self.info[w["norm"]]["conf"] != "g2p"
         ]
         found = []
         for a, (i, left, exact, family) in enumerate(picks):
-            for j, right, other_exact, other_family in picks[a + 1:]:
+            for b in range(a + 1, min(a + 15, len(picks))):
+                j, right, other_exact, other_family = picks[b]
                 if j - i > 14:
                     break
                 if left["norm"] == right["norm"]:
@@ -355,8 +356,6 @@ class Engine:
                 continue
             seen.add(pair)
             unique.append({"left": left, "right": right, "tier": tier, "start": i, "end": j})
-            if len(unique) == 8:
-                break
         return unique
 
     def analyze(self, text, plan=None):
@@ -366,7 +365,10 @@ class Engine:
         ``plan`` (AABB, ABAB, …) adds ``plan_notes`` and a ``plan`` mark on each lyric line. Letters stay.
         """
         if text is None: raise ValueError("missing text")
-        if len(text) > 10000: raise ValueError("text too long")
+        # Use the same UTF-16 length and physical line budget as the offline pad.
+        if (len(text) > 60000 or text.count("\n") >= 2000
+                or len(text.encode("utf-16-le", errors="surrogatepass")) > 120000):
+            raise ValueError("For analysis, use up to 60,000 characters and 2,000 lines. Your pad text is unchanged.")
         if plan in ("", "free"): plan = None
         if plan is not None:
             if not isinstance(plan, str) or not PLAN_RE.fullmatch(plan.upper()): raise ValueError("invalid plan")
@@ -387,7 +389,7 @@ class Engine:
         def family(key):
             return " ".join(p if p in VOWELS else FAM.get(p, p) for p in key.split())
 
-        for raw in text.split("\n")[:400]:
+        for raw in text.split("\n"):
             sec = SECTION_RE.match(raw)
             if sec:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None,
@@ -420,7 +422,7 @@ class Engine:
                           "syllables": sum(x["syllables"] for x in ws), "stress": " ".join(x["stress"] for x in ws),
                           "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
         if stanza: scheme_parts.append(format_scheme(stanza))
-        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)[:10000]),
+        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)),
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}
         if plan:
             notes, marks = plan_marks(lines, plan)
@@ -532,31 +534,40 @@ def plan_marks(lines, plan):
             continue
         cur.append(i)
     if cur: stanzas.append(cur)
+    def excerpt(i):
+        word = lines[i]["end"]
+        return word if len(word) <= 80 else "…" + word[-79:]
+
     for st in stanzas:
-        slots = {}
+        slots, first_by_sound = {}, {}
         for n, i in enumerate(st):
             slot = plan[n % len(plan)]
-            slots.setdefault(slot, []).append(i)
-            earlier = [j for j in slots[slot] if j != i]
-            if earlier and lines[i]["letter"] == lines[earlier[0]]["letter"]:
-                marks[i] = "hit"
-            elif earlier:
-                marks[i] = "miss"
-                notes.append('Line %d "%s" should rhyme with line %d "%s".' % (i + 1, lines[i]["end"], earlier[0] + 1, lines[earlier[0]]["end"]))
-            else:
+            group = slots.setdefault(slot, [])
+            group.append(i)
+            anchor = group[0]
+            letter = lines[i]["letter"]
+            if i == anchor:
                 marks[i] = "anchor"
-            for j in st[:n]:
-                if plan[(st.index(j)) % len(plan)] == slot: continue
-                if lines[j]["letter"] == lines[i]["letter"]:
+            elif letter == lines[anchor]["letter"]:
+                marks[i] = "hit"
+            else:
+                marks[i] = "miss"
+                notes.append('Line %d "%s" should rhyme with line %d "%s".' %
+                             (i + 1, excerpt(i), anchor + 1, excerpt(anchor)))
+            # Keep the earliest conflict in stanza order. At most eight slots.
+            first = first_by_sound.setdefault(letter, {})
+            for other, j in first.items():
+                if other != slot:
                     marks[i] = "miss"
-                    note = 'Line %d "%s" rhymes with line %d "%s", but %s wants a different sound.' % (i + 1, lines[i]["end"], j + 1, lines[j]["end"], plan)
-                    if note not in notes: notes.append(note)
+                    notes.append('Line %d "%s" rhymes with line %d "%s", but %s wants a different sound.' %
+                                 (i + 1, excerpt(i), j + 1, excerpt(j), plan))
                     break
+            first.setdefault(slot, i)
         for slot, idxs in slots.items():
             if plan.count(slot) >= 2 and len(idxs) == 1 and marks.get(idxs[0]) == "anchor":
                 i = idxs[0]
                 marks[i] = "need"
-                notes.append('"%s" still needs a rhyme.' % lines[i]["end"])
+                notes.append('"%s" still needs a rhyme.' % excerpt(i))
     return notes, marks
 # Easy landings the model glues on ("silent slow", "steady go", "distant show").
 WEAK_END = {"go", "show", "slow", "low", "woe", "so", "though", "tho"}

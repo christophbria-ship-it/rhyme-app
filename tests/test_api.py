@@ -56,7 +56,7 @@ def test_analyze_api(base_url):
     assert c == 200 and d["scheme"] == "ABCB" and d["total_lines"] == 4
     assert get(base_url, "/api/analyze")[0] == 400
     assert post(base_url, "/api/analyze", b"not json")[0] == 400 and post(base_url, "/api/analyze", b'{"text": 5}')[0] == 400
-    assert post(base_url, "/api/analyze", json.dumps({"text": "x" * 10001}).encode())[0] == 400
+    assert post(base_url, "/api/analyze", json.dumps({"text": "x" * 60001}).encode())[0] == 400
     assert post(base_url, "/api/nope", b"{}")[0] == 404
 
 def test_line_api(base_url):
@@ -109,3 +109,21 @@ def test_ai_proxy(base_url, monkeypatch):
     c, d = post(base_url, "/api/ai/brainstorm", json.dumps({"word": "snow"}).encode())
     assert c == 200 and got["path"] == "/brainstorm" and got["body"] == {"word": "snow"}
     s.shutdown()
+
+
+def test_full_song_post_boundaries(base_url):
+    def analyze(text):
+        return post(base_url, "/api/analyze", json.dumps({"text": text, "plan": "ABAB"}).encode())
+
+    song = "night\n" * 1999 + "light"
+    song = song.ljust(60000)
+    status, data = analyze(song)
+    assert status == 200 and data["total_lines"] == 2000
+    assert data["lines"][-1]["end"] == "light"
+    assert data["lines"][-1]["plan"] == "miss"
+    assert len(data["plan_notes"]) == 1999
+    assert analyze("🎵" * 30000)[0] == 200
+    for text in [song + "x", "🎵" * 30000 + "x", "a\n" * 2000]:
+        status, data = analyze(text)
+        assert status == 400 and "60,000 characters and 2,000 lines" in data["error"]
+    assert analyze("night\nlight")[1]["scheme"] == "AA"

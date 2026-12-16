@@ -100,7 +100,7 @@ button.w{font:inherit;font-size:.95rem}
 .let.m-near{background:transparent;color:var(--c);border:1.5px dashed var(--c)}
 .endw{background:var(--chip);border:1px solid var(--word-line);border-radius:6px;padding:0 5px;color:var(--copper);cursor:pointer;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;overflow:hidden;text-overflow:ellipsis}
 .endw:hover{background:var(--chip-hover);border-color:var(--copper);color:var(--copper);box-shadow:none}
-#padStats{margin-top:10px}#scheme b{font-family:Fraunces,Georgia,serif;color:var(--copper);letter-spacing:.12em;font-size:1.05rem}
+#padStats{margin-top:10px;overflow-wrap:anywhere}#scheme b{font-family:Fraunces,Georgia,serif;color:var(--copper);letter-spacing:.12em;font-size:1.05rem}
 body[data-tab=pad] .themebar{display:none}
 @media (max-width:600px){#padLines .star{display:none}.tabs a{padding:7px 12px;font-size:.88rem}
 .padgrid{grid-template-columns:1fr}#pad{min-height:240px;font-size:1rem;white-space:pre-wrap}
@@ -222,3 +222,6 @@ button.aibtn:hover{background:#B99572}
   color: var(--card);
   pointer-events: none;
 }
+
+#padGuide summary{min-height:48px;padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
+#padGuide p{line-height:1.55;margin:0 0 .8rem}
