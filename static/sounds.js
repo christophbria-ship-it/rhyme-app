@@ -460,6 +460,9 @@ window.SoundSearch = (() => {
     return details.filter(([, points]) => points !== 0);
   }
   // Candidate selection and scoring must agree at slider boundaries.
+  // A performed secondary beat can outrank a coda change, but stays
+  // below an exact dictionary ending. Never raise a reduced vowel.
+  const EMPHASIZED = 94;
   const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
   async function run(text, o = {}) {
     await window.RHYME_READY;
@@ -516,6 +519,7 @@ window.SoundSearch = (() => {
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
     const minimum = 100 - wide;
+    const emphasize = o.emphasize && focus === "End rhyme" && minimum <= EMPHASIZED;
     // Strict matches count vowels in an unbroken run of identical phones.
     // Vowel mode permits intervening consonants to differ (never met / better yet).
     const vowelMinimum = o.match === "v2" ? 2 : o.match === "v3" ? 3 : 0;
@@ -669,7 +673,7 @@ window.SoundSearch = (() => {
           }
         } else {
           collect(W.idx.perfect.get(k.perfect));
-          if (minimum <= SECONDARY && landing) {
+          if ((emphasize || minimum <= SECONDARY) && landing) {
             collect(W.idx.perfect.get(landing));
             for (const w of alternate.get(landing) || [])
               pool.set(w, W.info.get(w));
@@ -702,7 +706,7 @@ window.SoundSearch = (() => {
           // the per-pronunciation checks, just as for single words.
           let possible = eligibleVowels;
           if (!o.accent && focus === "End rhyme" && !allowHalf) {
-            possible = beat && minimum <= WEAK_VOWEL
+            possible = beat && (emphasize || minimum <= WEAK_VOWEL)
               ? vowelCandidates("", strip(end[0]),
                   landing && strip(end[secondary]), k.asson.slice(-2), sig.length)
               : (v) => v === k.asson;
@@ -919,6 +923,10 @@ window.SoundSearch = (() => {
               type = "Half rhyme";
               strength = HALF;
             }
+            if (emphasize && strength === SECONDARY && m > 0 &&
+                beat.endsWith("1") && meter.endsWith("1") &&
+                (stress(target).endsWith("2") || stress(ph).endsWith("2")))
+              strength = EMPHASIZED;
             if (focus === "End rhyme" && strength < minimum) strength = 0;
           }
           if (!strength) {
@@ -988,6 +996,7 @@ window.SoundSearch = (() => {
               fragment,
               favored,
               variant,
+              emphasized: strength === EMPHASIZED,
               reducedShift: type === "Stress shift" && strength === UNSTRESSED,
               adjustedQuery: target,
               adjustedWord: ph,

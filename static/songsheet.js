@@ -112,6 +112,7 @@ window.songSheet = (() => {
       ]) +
       '<label>Word count<input id="count" type="number" min="1"></label><label>Starts with sound<input id="start" placeholder="SH" maxlength="2"></label><label>Ends with sound<input id="end" placeholder="T" maxlength="2"></label>' +
       check("connected", "Compress common phrases in input and lyrics") +
+      check("emphasize", "Emphasize final secondary stress in end rhymes") +
       check("cadence", "Same stress pattern") +
       check("names", "Include names") +
       check("clean", "Hide common profanity in search results and suggestions") +
@@ -510,6 +511,9 @@ window.songSheet = (() => {
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
         filter.accent ? "Adjusted sounds" : "",
+        filter.emphasize && filter.focusSound === "End rhyme" && filter.mode !== "Related words only"
+          ? "Final secondary beats favored. Exact matches stay first in Best match."
+          : "",
         filter.classification === "Compound" ? "Matching sounds span words in either reading." : "",
         filter.classification === "Mosaic" ? "Matching sounds span words in the result." : "",
         filter.classification === "Cross-word" ? "Matching sounds span words in your search." : "",
@@ -633,7 +637,9 @@ window.songSheet = (() => {
           const li = document.createElement("li");
           li.className = "rhyme-row";
           li.value = ++index;
-          const label = x.variant
+          const label = x.emphasized
+            ? "Extra emphasis"
+            : x.variant
             ? "Similar spelling"
             : x.regional
               ? "Adjusted"
@@ -806,7 +812,13 @@ window.songSheet = (() => {
       (meter || "No vowel in this reading") +
       endingLabel.map(label => " · " + label).join("") +
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
-      (x.reducedShift
+      (x.emphasized
+        ? "<br>Stress the last syllable of " +
+          esc([SoundSearch.stress(x.adjustedQuery).endsWith("2") ? "your search" : "",
+            SoundSearch.stress(x.adjustedWord).endsWith("2") ? "this result" : ""]
+            .filter(Boolean).join(" and ")) +
+          ". With that emphasis, sound strength rises from 82 to 94."
+        : x.reducedShift
         ? "<br>One reading needs extra stress on a weak vowel to fit."
         : x.type === "Secondary stress" || x.type === "Stress shift"
           ? "<br>Try leaning on the secondary beat to bring out the rhyme."

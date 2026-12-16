@@ -533,7 +533,7 @@ Based on 11e90cd. Three passes each compared 180 echo searches (85,869 rows) and
 Based on 27f7dfe. Three local Chromium runs each passed 26 focused cases, including the offline saved collection regression at 360 × 800. Three additional runs checked two tabs, refresh and stale undo at 320 × 640. Three passes each with storage denied and full checked tab-only collection recovery. Checks 7.26 and 7.28 cover named snapshots and independent one-step word and collection undo/redo in the active tab. See [acceptance evidence](acceptance.md) for scope and limitations.
 
 - [x] 17.18 Honor all six sort choices within the 30 common rhymes view and retain the same shortlist and numbering. · **P35**
-- [ ] 17.19 Compare final secondary stress with a voiced coda change across varied delivery. Review the order of internet and something I said before changing weights.
+- [x] 17.19 Compare final secondary stress with a voiced coda change across varied delivery. Review the order of internet and something I said before changing weights. · **P36, P37**
 
 ### P35 · December 16, 2026
 
@@ -545,3 +545,10 @@ Based on 226a75b. Three local Chromium passes each passed 27 cases. Three 5,000-
 ### P36 · December 16, 2026
 
 Based on 404ae20. Three local Chromium passes each passed 28 focused cases. Three comparisons of 5,000 queries found 42 changed lists per pass. All 272 rows removed from default results remained available at maximum flexibility. See [acceptance evidence](acceptance.md) for the stress and coda comparison. 17.8 and 17.19 remain open for performed readings beyond modeled adjustments.
+
+- [x] 17.22 Let writers favor final secondary stress explicitly, label the adjustment and keep reduced vowels and strict dictionary results separate. · **P37**
+- [ ] 17.23 Compare the optional emphasis ranking against sung and rapped performances and review whether the preference should vary by cadence.
+
+### P37 · December 16, 2026
+
+Based on 4fcc2c9. Three local Chromium runs each passed 29 focused cases. Three comparisons each preserved all 443,381 default rows and three 48-case order checks verified both delivery settings. 17.19 covers the modeled comparison only. See [acceptance evidence](acceptance.md) for threshold and ordering checks. Listener preference and physical device testing remain open.

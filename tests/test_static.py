@@ -1803,3 +1803,54 @@ def test_reduced_stress_shift_offline(browser, site_url):
       if (said?.strength !== 89 || said.type !== "Close") throw Error("Coda change");
     }""")
     page.close()
+
+
+def test_optional_final_emphasis_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=internet")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    toggle = page.locator("#emphasize")
+    expect(toggle).not_to_be_checked()
+    toggle.tap()
+    expect(status).to_contain_text("Final secondary beats favored")
+    row = page.locator('#results .w[data-w="cigarette"]')
+    expect(row).to_contain_text("Extra emphasis")
+    row.tap()
+    expect(page.locator("#results .info").first).to_contain_text(
+        "Stress the last syllable of your search"
+    )
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    toggle.tap()
+    expect(status).not_to_contain_text("Final secondary beats favored")
+    expect(row).not_to_contain_text("Extra emphasis")
+    page.evaluate("""async () => {
+      const run = async (q, opts) => (await SoundSearch.run(q, opts)).rows;
+      const get = (rows,w) => rows.find(x=>x.word===w);
+      for (const [q,w] of [["forget","internet"],["internet","forget"],
+                           ["forget","break the internet"],["yesterday","day"]]) {
+        const base = get(await run(q,{}), w);
+        const hit = get(await run(q,{emphasize:true,range:6}), w);
+        if (base?.strength !== 82 || base.emphasized || hit?.strength !== 94 ||
+            !hit.emphasized || get(await run(q,{emphasize:true,range:5}), w))
+          throw Error("Emphasis threshold " + q + "/" + w);
+      }
+      const boosted = await run("forget",{emphasize:true});
+      const pos = word => boosted.findIndex(x=>x.word===word);
+      if (pos("regret") < 0 || pos("regret") >= pos("internet") ||
+          pos("internet") >= pos("something i said") ||
+          get(boosted,"something i said").strength !== 89)
+        throw Error("Performance order");
+      const opts = {kind:"My lyric lines", lyrics:"break the internet", emphasize:true};
+      if (!(await run("forget",opts))[0]?.emphasized) throw Error("Lyric emphasis");
+      for (const [q,w] of [["can","fun"],["amateur","leer"]])
+        if (get(await run(q,{emphasize:true,range:45}),w)?.strength !== 55)
+          throw Error("Promoted weak vowel");
+      const ordinary = await run("forget",{});
+      if (get(ordinary,"internet").strength !== 82 ||
+          ordinary.indexOf(get(ordinary,"something i said")) >= ordinary.indexOf(get(ordinary,"internet")))
+        throw Error("Default order changed");
+    }""")
+    page.close()
