@@ -597,7 +597,7 @@ window.SoundSearch = (() => {
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
-    const result = { ...query, rows: [], phraseError: false };
+    const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false };
     if (!last || !variants.length) {
       if (last.length > 2)
         result.spelling = W.words

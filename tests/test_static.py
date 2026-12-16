@@ -2351,3 +2351,88 @@ def test_alternate_endings_offline(browser, site_url, engine):
     expect(notice).to_be_visible()
     assert "Carnegie Mellon University" in page.evaluate("async ()=>(await fetch('data/CMUdict-LICENSE.txt')).text()")
     page.close()
+
+
+def test_reading_examples_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=browse")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.locator("[data-w=house]").tap(timeout=30000)
+    info = page.locator(".rhyme-row .info").first
+    expect(info).to_contain_text("house the band")
+    expect(info).to_contain_text("Supplemental reading")
+    expect(info).to_contain_text("a brick house")
+    if page.evaluate("'speechSynthesis' in window"):
+        expect(info).to_contain_text("may pronounce this differently")
+    expect(info).to_contain_text("HH AW1 Z · Supplemental reading")
+    expect(info).to_contain_text("HH AW1 S · CMUdict")
+    page.evaluate("""async () => {
+      const {W} = soundData();
+      for (const [word, examples] of Object.entries(W.lex.examples)) {
+        const data = await SoundSearch.run("we " + word, {kind:"My lyric lines", lyrics:""});
+        for (const variant of data.variants) {
+          const phones = variant.slice(data.finalStart).join(" ");
+          if (!examples[phones]?.split(" ").includes(word)) throw Error(word + " " + phones);
+        }
+      }
+      const changed = await SoundSearch.run("live", {readAs:"we read",kind:"My lyric lines"});
+      if (changed.performedLast !== "read") throw Error("Example follows written spelling");
+    }""")
+    page.tap("#filters summary")
+    page.select_option("#kind", "Words")
+    page.locator("#range").press("Home")
+    page.fill("#q", "a house")
+    page.press("#q", "Enter")
+    expect(page.locator("#pron option").nth(2)).to_contain_text("house the band")
+    page.select_option("#pron", "1")
+    page.tap("#filters summary")
+    page.tap("[data-w=browse]")
+    expect(info).to_contain_text("Search as in “house the band”")
+    expect(info).to_contain_text("CMUdict")
+    page.tap("#t-pad")
+    page.fill("#pad", "does\nrow")
+    page.locator("#padReadings summary").tap()
+    page.select_option("#readingLine", "0")
+    expect(page.locator("#readingSound")).to_contain_text("bucks and does")
+    page.select_option("#readingLine", "1")
+    expect(page.locator("#readingSound")).to_contain_text("a noisy row")
+    expect(page.locator("#pad")).to_have_value("does\nrow")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_personal_line_voice_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.add_init_script("""
+      window.spoken = [];
+      window.voices = [
+        {lang:"en-US",localService:false},
+        {lang:"fr-FR",localService:true}
+      ];
+      Object.defineProperty(window, "speechSynthesis", {value:{
+        getVoices:()=>voices, cancel:()=>{}, speak:u=>spoken.push([u.text,u.voice?.lang])
+      }});
+      window.SpeechSynthesisUtterance = class {constructor(text){this.text=text}};
+    """)
+    page.goto(site_url + "?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.tap("#t-pad")
+    page.fill("#pad", "my light")
+    page.tap("#t-rhymes")
+    page.tap("#filters summary")
+    page.select_option("#kind", "My lyric lines")
+    page.tap("#filters summary")
+    page.tap("[data-w='my light']")
+    button = page.locator(".info .actions button").last
+    button.tap()
+    assert page.evaluate("spoken") == []
+    expect(page.locator(".info [role=status]")).to_contain_text("local English voice")
+    page.evaluate("voices.push({lang:'en-GB',localService:true})")
+    button.tap()
+    assert page.evaluate("spoken") == [["my light", "en-GB"]]
+    expect(page.locator(".info [role=status]")).to_be_empty()
+    page.close()

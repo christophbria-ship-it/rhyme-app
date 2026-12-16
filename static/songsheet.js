@@ -388,6 +388,12 @@ window.songSheet = (() => {
     search();
     scrollTo(0, 0);
   }
+  function readingExample(word, ph) {
+    return soundData().W.lex.examples[word]?.[ph.join(" ")] || "";
+  }
+  function readingSource(word, ph) {
+    return soundData().W.lex.supplements[word] === ph.join(" ") ? "Supplemental reading" : "CMUdict";
+  }
   async function find(word, signal) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
@@ -451,12 +457,13 @@ window.songSheet = (() => {
         offline,
         phraseError,
       } = data;
+      const queryExample = ph => readingExample(data.performedLast, ph.slice(data.finalStart));
       $("#pron").innerHTML =
         '<option value="">All readings</option>' +
         variants
           .map(
             (p, i) =>
-              '<option value="' + i + '">' + esc(p.join(" ")) + "</option>",
+              '<option value="' + i + '">' + esc([queryExample(p), p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
           )
           .join("");
       $("#pron").value = filter.pron || "";
@@ -672,7 +679,7 @@ window.songSheet = (() => {
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
             starBtn(x.word, x.record.conf === "line" ? "line" : "word");
           list.append(li);
-          if (expanded.has(x.word)) open(li, x);
+          if (expanded.has(x.word)) open(li, x, queryExample(x.original));
         }
         if (index < rows.length) results.append(more);
         else {
@@ -689,7 +696,7 @@ window.songSheet = (() => {
             li.lastChild.remove();
             expanded.delete(x.word);
             li.querySelector(".w").setAttribute("aria-expanded", "false");
-          } else open(li, x);
+          } else open(li, x, queryExample(x.original));
           persist();
         }
         const copy = e.target.closest(".duplicate");
@@ -778,7 +785,7 @@ window.songSheet = (() => {
       throw e;
     }
   }
-  async function open(li, x) {
+  async function open(li, x, queryHint) {
     expanded.add(x.word);
     li.querySelector(".w").setAttribute("aria-expanded", "true");
     const info = document.createElement("div");
@@ -794,6 +801,13 @@ window.songSheet = (() => {
       else if (/^[12]0+$/.test(endingStress)) endingLabel.push("feminine");
       else if (/^0+$/.test(endingStress)) endingLabel.push("unstressed");
       if (lengthLabel) endingLabel.push(lengthLabel);
+    }
+    const example = ph => readingExample(x.word, ph);
+    function describe(ph) {
+      const hint = example(ph);
+      const source = x.record.conf === "dict" && soundData().W.lex.supplements[x.word]
+        ? " · " + readingSource(x.word, ph) : "";
+      return (hint ? esc(hint) + " · " : "") + phones(ph) + source;
     }
     const alternatives = x.record.prons.filter(p => p !== x.raw);
     const why = x.strength
@@ -817,7 +831,8 @@ window.songSheet = (() => {
       (x.regional
         ? "Adjusted · " + phones(x.adjustedWord) + "<br>Dictionary · "
         : "") +
-      phones(x.raw) +
+      (x.strength && queryHint ? "Search as in “" + esc(queryHint) + "”<br>" : "") +
+      describe(x.raw) +
       "<br>" +
       (meter || "No vowel in this reading") +
       endingLabel.map(label => " · " + label).join("") +
@@ -844,7 +859,7 @@ window.songSheet = (() => {
         : "") +
       "<br>" +
       (alternatives.length
-        ? "Other readings · " + alternatives.map(phones).join("<br>") + "<br>"
+        ? "Other readings · " + alternatives.map(describe).join("<br>") + "<br>"
         : "") +
       esc(x.record.pos.join(", ")) +
       " · " +
@@ -854,7 +869,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? "CMUdict"
+              ? (soundData().W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       '<div class="actions"><button class="ghost" data-search="' +
@@ -887,15 +902,43 @@ window.songSheet = (() => {
     if ("speechSynthesis" in window) {
       const audio = document.createElement("button");
       audio.className = "ghost";
-      audio.textContent = "Hear word";
+      const personal = x.record.conf === "line";
+      audio.textContent = personal ? "Hear line" : "Hear word";
+      const feedback = document.createElement("small");
+      feedback.setAttribute("role", "status");
+      let attempt = 0;
       audio.onclick = () => {
-        const u = new SpeechSynthesisUtterance(x.word);
-        u.lang = "en-US";
-        u.onerror = () => (audio.textContent = "Voice unavailable");
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
+        const id = ++attempt;
+        feedback.textContent = "";
+        try {
+          // Recheck on every tap because mobile voice lists can load late.
+          const local = speechSynthesis.getVoices().filter(v =>
+            v.localService && /^en(?:[-_]|$)/i.test(v.lang));
+          const voice = local.find(v => /^en-US$/i.test(v.lang)) || local[0];
+          if (personal && !voice) {
+            feedback.textContent = "Your lyrics need a local English voice. Try again when one is available.";
+            return;
+          }
+          const u = new SpeechSynthesisUtterance(x.word);
+          if (voice) u.voice = voice;
+          u.lang = voice?.lang || "en-US";
+          u.onerror = event => {
+            if (id === attempt && !["interrupted", "canceled"].includes(event.error))
+              feedback.textContent = "Voice unavailable. Try again.";
+          };
+          speechSynthesis.cancel();
+          speechSynthesis.speak(u);
+        } catch (error) {
+          feedback.textContent = "Voice unavailable. Try again.";
+          console.warn("Speech playback failed", error.name);
+        }
       };
-      info.querySelector(".actions").append(audio);
+      info.querySelector(".actions").append(audio, feedback);
+      if (alternatives.length || x.record.conf === "line") {
+        const note = document.createElement("small");
+        note.textContent = "Your device may pronounce this differently.";
+        audio.after(note);
+      }
     }
     const box = info.lastChild;
     if (x.record.conf === "line") {
@@ -1307,7 +1350,7 @@ window.songSheet = (() => {
         const count = SoundSearch.stress(ph).length;
         const vowel = ph.find(p => p.endsWith("1")) || ph.find(p => p.endsWith("2"));
         const clue = vowel && vowelGuide[vowel.slice(0,-1)];
-        const label = norm + (clue ? " · vowel in " + clue : "") +
+        const label = (readingExample(norm, ph) || norm) + (clue ? " · vowel in " + clue : "") +
           " · " + count + (count===1 ? " syllable" : " syllables") + " · " + ph.join(" ");
         const opt = new Option(label, JSON.stringify({norm, phones:ph.join(" ")}));
         opt.selected = word.norm === norm && word.selected === index;

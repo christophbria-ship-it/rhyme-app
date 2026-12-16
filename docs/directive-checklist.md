@@ -630,3 +630,12 @@ Based on b876e15. Three runs of 39 browser tests plus dictionary and repeated-li
 ### P46 · December 16, 2026
 
 Based on 1b1d5c2. Three passes each included 200 Python cases, 21 browser checks and 3,000 sampled lookups. See [acceptance evidence](acceptance.md) for timing outliers and source review. Broader lexical coverage under 17.48 stays open.
+
+
+- [x] 17.54 Provide short usage examples for 56 readings of 25 ambiguous words in static search and pad controls. Explain the matching reading and distinguish supplemental phones from CMUdict in result details. · **P47**
+- [x] 17.55 Require a browser-reported local English voice for personal line playback and support retry when voices load late. Verify selection with simulated voices. · **P47**
+- [ ] 17.56 Verify actual offline playback, voice selection and pronunciation on supported browsers. Check clarity with native select menus and screen readers.
+
+### P47 · December 16, 2026
+
+Based on 7f20168. Three passes of 24 Chromium tests plus all 56 search labels at each of three widths. See [acceptance evidence](acceptance.md) for the initial harness mismatch, source review and remaining gaps. 17.49 and 17.52 remain open.
