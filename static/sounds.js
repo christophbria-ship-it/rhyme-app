@@ -1094,5 +1094,5 @@ window.SoundSearch = (() => {
         a.slice(i + 2) === b.slice(i + 2))
     );
   }
-  return { run, stress, resolve, hasProfanity, ranking };
+  return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => ambiguous.get(word) };
 })();

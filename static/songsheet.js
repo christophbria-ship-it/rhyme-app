@@ -1214,7 +1214,114 @@ window.songSheet = (() => {
   undoPad.onclick = () => restoreEdit(past, future);
   redoPad.onclick = () => restoreEdit(future, past);
   updateHistoryButtons();
+  // Bind choices to the exact line and token position, never to a global spelling.
+  const readingKey = "rhymer-pad-readings";
+  const stored = read(readingKey, {});
+  const overrides = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+  const picker = document.createElement("details");
+  picker.id = "padReadings";
+  picker.hidden = true;
+  picker.innerHTML = `
+    <summary>Choose pronunciations <span id="readingCount"></span></summary>
+    <p>Choose a reading for one word. Editing or moving its line resets that line’s choices. Your lyrics stay unchanged.</p>
+    <label>Line<select id="readingLine"></select></label>
+    <label>Word position<select id="readingWord"></select></label>
+    <label>Read as<select id="readingSound"></select></label>
+    <p id="readingFeedback" role="status"></p>`;
+  $("#beats").before(picker);
+  const linePick = $("#readingLine"), wordPick = $("#readingWord"), soundPick = $("#readingSound");
+  let analyzed = [], analyzedText = "";
+  function padReadings(text) {
+    const ids = Object.keys(overrides);
+    if (!ids.length) return;
+    const lines = text.split("\n"), active = {};
+    for (const id of ids) {
+      const saved = overrides[id];
+      if (typeof lines[id] === "string" && lines[id] === saved?.line && saved.words)
+        active[id] = saved.words;
+      else delete overrides[id];
+    }
+    if (Object.keys(active).length !== ids.length) {
+      if (Object.keys(active).length) save(readingKey, overrides);
+      else deviceStore.removeItem(readingKey);
+    }
+    return Object.keys(active).length ? active : undefined;
+  }
+  function available(word) {
+    const { W } = soundData();
+    const base = word.base || word.norm;
+    const alternate = SoundSearch.alternateSpelling(base);
+    return word.known && (W.info.get(base)?.prons.length > 1 ||
+      (alternate && W.info.get(alternate)?.conf === "dict"));
+  }
+  function options(select, items) {
+    const prior = select.value;
+    select.replaceChildren(...items);
+    if (items.some(item => item.value === prior)) select.value = prior;
+  }
+  const vowelGuide = {
+    AA:"father", AE:"cat", AH:"cup", AO:"law", AW:"now", AY:"sky", EH:"bed",
+    ER:"bird", EY:"day", IH:"sit", IY:"see", OW:"go", OY:"boy", UH:"book", UW:"blue",
+  };
+  function showSounds() {
+    const word = analyzed[linePick.value]?.words[wordPick.value];
+    soundPick.replaceChildren(new Option("Automatic", ""));
+    if (!word) return;
+    const base = word.base || word.norm;
+    for (const norm of [base, SoundSearch.alternateSpelling(base)]) {
+      const entry = soundData().W.info.get(norm);
+      if (!entry || entry.conf === "g2p") continue;
+      entry.prons.forEach((ph, index) => {
+        const count = SoundSearch.stress(ph).length;
+        const vowel = ph.find(p => p.endsWith("1")) || ph.find(p => p.endsWith("2"));
+        const clue = vowel && vowelGuide[vowel.slice(0,-1)];
+        const label = norm + (clue ? " · vowel in " + clue : "") +
+          " · " + count + (count===1 ? " syllable" : " syllables") + " · " + ph.join(" ");
+        const opt = new Option(label, JSON.stringify({norm, phones:ph.join(" ")}));
+        opt.selected = word.norm === norm && word.selected === index;
+        soundPick.add(opt);
+      });
+    }
+  }
+  function showWords() {
+    const items = [];
+    analyzed[linePick.value]?.words.forEach((word, i) => {
+      if (available(word)) items.push(new Option((i+1) + " · " + word.word, i));
+    });
+    options(wordPick, items);
+    showSounds();
+  }
+  function showLines() {
+    const items = [];
+    analyzed.forEach((line,i) => {
+      if (line.words.some(available))
+        items.push(new Option((i+1) + " · " + line.text.trim().slice(0,60), i));
+    });
+    options(linePick, items);
+    showWords();
+  }
+  picker.ontoggle = () => { if (picker.open) showLines(); };
+  linePick.onchange = showWords;
+  wordPick.onchange = showSounds;
+  soundPick.onchange = () => {
+    if (pad.value !== analyzedText || !analyzed[linePick.value]) return;
+    const i = linePick.value, j = wordPick.value;
+    const saved = overrides[i] ||= {line:analyzed[i].text, words:{}};
+    if (soundPick.value) saved.words[j] = JSON.parse(soundPick.value);
+    else delete saved.words[j];
+    if (!Object.keys(saved.words).length) delete overrides[i];
+    save(readingKey, overrides);
+    $("#readingFeedback").textContent = "Line " + (+i+1) + ", word " + (+j+1) + " · " + soundPick.selectedOptions[0].text;
+    padAnalyze();
+  };
   function scan(lines) {
+    if (analyzedText !== pad.value) $("#readingFeedback").textContent = "";
+    analyzedText = pad.value;
+    analyzed = lines || [];
+    picker.hidden = !analyzed.some(line => line.words.some(available));
+    const count = analyzed.reduce((n,line)=>n+line.words.filter(w=>w.selected!=null).length,0);
+    $("#readingCount").textContent = count ? " · " + count + " chosen" : "";
+    if (picker.open) showLines();
     if (!lines) {
       // Drop stale derived content and invalidate in-flight synonym lookups.
       pickRequest++;
@@ -1268,8 +1375,8 @@ window.songSheet = (() => {
       const suffix = [];
       for (let j = line.words.length - 1; j >= Math.max(0, line.words.length - 5); j--) {
         const word = line.words[j], record = W.info.get(word.norm);
-        if (!word.known || record?.conf === "g2p" || !record?.prons[0]?.length) break;
-        suffix.unshift(record.prons[0]);
+        if (!word.known || record?.conf === "g2p" || !record?.prons[word.selected ?? 0]?.length) break;
+        suffix.unshift(record.prons[word.selected ?? 0]);
       }
       const ph = suffix.flat();
       let count = 0;
@@ -1332,5 +1439,5 @@ window.songSheet = (() => {
       bars.join("");
     return estimates;
   }
-  return { find, restore, beforeBank, scan };
+  return { find, restore, beforeBank, scan, padReadings };
 })();

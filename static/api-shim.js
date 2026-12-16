@@ -330,7 +330,22 @@ function lyricKey(raw){
   const word=token.replace(/^'+|'+$/g,"");
   return W.lex.aliases.get(word)||word;
 }
-function wordInfo(raw){const w=lyricKey(heldReading(lookupText(raw), W));const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
+function wordInfo(raw, choice){
+  let w=lyricKey(heldReading(lookupText(raw), W));
+  let [pl,guessed]=w?prons(w):[[],true];
+  let selected, base;
+  if(choice && (choice.norm===w || choice.norm===window.SoundSearch?.alternateSpelling(w))){
+    const entry=W.info.get(choice.norm);
+    const index=entry?.prons.findIndex(p=>p.join(" ")===choice.phones);
+    if(index>=0 && entry.conf!=="g2p"){
+      base=w;
+      w=choice.norm;
+      pl=[entry.prons[index]];
+      guessed=false;
+      selected=index;
+    }
+  }
+  const ph=pl[0]||[];
   let stress=ph.filter(p=>VOWELS.has(strip(p))).map(p=>/[12]$/.test(p)?"/":"u").join("");
   if(!ph.length)stress="u".repeat(Math.max(1,(w.match(/[aeiouy]+/g)||[]).length));
   // Preserve the estimated length without claiming stress or rhyme evidence.
@@ -338,7 +353,7 @@ function wordInfo(raw){const w=lyricKey(heldReading(lookupText(raw), W));const[p
     stress="?".repeat(Math.max(1,stress.length));
     return {word:raw,norm:w,syllables:stress.length,stress,known:false,keys:[],fkeys:[]};
   }
-  return{word:raw,norm:w,syllables:stress.length,stress,known:true,keys:[...new Set(pl.map(p=>keys(p).perfect))].sort(),fkeys:[...new Set(pl.map(p=>keys(p).family))].sort()}}
+  return{word:raw,norm:w,syllables:stress.length,stress,known:true,selected,base,keys:[...new Set(pl.map(p=>keys(p).perfect))].sort(),fkeys:[...new Set(pl.map(p=>keys(p).family))].sort()}}
 const SECTION=/^\s*\[([^\[\]]{1,40})\]\s*$/,PLAN=/^[A-H]{2,8}$/;
 function planMarks(lines,plan){const notes=[],marks=new Map(),stanzas=[];let cur=[];
   lines.forEach((l,i)=>{if(l.section)return;if(!l.words.length){if(cur.length)stanzas.push(cur);cur=[]}else cur.push(i)});
@@ -386,7 +401,7 @@ function internalPairs(words){
   for(const p of pairs){const key=[p.left,p.right].sort().join(":");if(seen.has(key))continue;seen.add(key);out.push(p)}
   return out;
 }
-function analyzeText(text,plan){if(text==null)throw new RangeError("missing text");
+function analyzeText(text,plan,readings){if(text==null)throw new RangeError("missing text");
   // Bound DOM work separately from text size, including blank lines.
   if(text.length>60000 || text.split("\n").length>2000)
     throw new RangeError("For analysis, use up to 60,000 characters and 2,000 lines. Your pad text is unchanged.");
@@ -402,15 +417,17 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
     const toks=expandNumbers(raw).match(TOKEN)||[];
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(formatScheme(stanza));stanza=[];groups=[]}continue}
-    const ws=toks.map(wordInfo),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
+    const choices=readings?.[lines.length];
+    const ws=toks.map((word,i)=>wordInfo(word,choices?.[i])),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     const inter=(a,b)=>[...a].some(x=>b.has(x));
-    for(const g of groups){if(end.norm===g.end){let_=g.l;match="repeat";break}if(inter(pk,g.pk)){let_=g.l;match="perfect";break}}
+    for(const g of groups){if(end.norm===g.end&&((!g.chosen&&end.selected==null)||!pk.size||inter(pk,g.pk))){let_=g.l;match="repeat";break}if(inter(pk,g.pk)){let_=g.l;match="perfect";break}}
     if(let_===null)for(const g of groups){if(inter(fk,g.fk)){let_=g.l;match="near";break}}
-    if(let_===null){let_=letter(groups.length);groups.push({l:let_,pk,fk,end:end.norm})}
-    else if(match!=="repeat"){
+    if(let_===null){let_=letter(groups.length);groups.push({l:let_,pk,fk,end:end.norm,chosen:end.selected!=null})}
+    else if(match!=="repeat"||end.selected!=null){
       // Do not let two readings of one line bridge incompatible endings.
       const group=groups.find(g=>g.l===let_);
-      const shared=match==="perfect"
+      group.chosen ||= end.selected!=null;
+      const shared=match!=="near"
         ? new Set([...pk].filter(k=>group.pk.has(k)).map(familyOf))
         : new Set([...fk].filter(k=>group.fk.has(k)));
       group.pk=new Set([...group.pk,...pk].filter(k=>shared.has(familyOf(k))));
@@ -420,7 +437,7 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
     lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match,internal:internalPairs(ws)})}
   if(stanza.length)parts.push(formatScheme(stanza));
   const lyric=text.split("\n").map(raw=>SECTION.test(raw)?"":raw).join("\n");
-  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
+  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric,readings ? lines : null),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
   if(plan){const[notes,marks]=planMarks(lines,plan);out.plan=plan;out.plan_notes=notes;marks.forEach((mark,i)=>{lines[i].plan=mark})}
   return out}
 function analyze(q){if(!q.has("text"))return[400,{error:"missing 'text' parameter"}];try{return[200,analyzeText(q.get("text"),q.get("plan"))]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];throw e}}
@@ -603,11 +620,16 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none";delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text){const seq=[],ends=[];for(const raw of lookupTokens(text||"")){const w=lyricKey(raw);const entry=W.info.get(w);
+function rhymeDensity(text,lines){
+  const seq=[],ends=[];
+  const words=lines ? lines.flatMap(line=>line.words) : lookupTokens(text||"");
+  for(const raw of words){
+    const w=lines ? raw.norm : lyricKey(raw);
+    const entry=W.info.get(w);
     // Unknown words occupy a position but cannot join two vowel runs.
     if(!entry || entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}
     const pl=entry.prons;
-    const vs=pl.length?pl[0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
+    const vs=pl.length?pl[raw.selected??0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
       while(pj-n>=0&&pi-n>pj&&seq[pi-n]!==null&&seq[pi-n]===seq[pj-n])n++;if(n>best)best=n}tot+=best}
@@ -631,7 +653,7 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
       if(p==="/api/verify")r=b&&typeof b==="object"?guard(()=>verify(b.word,b.items)):[400,{error:"body must be an object"}];else
       if(p==="/api/rank_lines")r=b&&typeof b==="object"?(()=>{try{return[200,rankLines(b.line,b.lines,8,b.sense==null?null:b.sense)]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];throw e}})():[400,{error:"body must be an object"}];
       else if(p!=="/api/analyze")r=[404,{error:"not found"}];
-      else r=b&&typeof b.text==="string"?(()=>{try{return[200,analyzeText(b.text,typeof b.plan==="string"?b.plan:null)]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];return[400,{error:e.message}]}})():[400,{error:"missing 'text'"}]}
+      else r=b&&typeof b.text==="string"?(()=>{try{return[200,analyzeText(b.text,typeof b.plan==="string"?b.plan:null,b.readings)]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];return[400,{error:e.message}]}})():[400,{error:"missing 'text'"}]}
     else r=p==="/api/related"?related(url.searchParams):p==="/api/themes"?themesList():p==="/api/analyze"?analyze(url.searchParams):p==="/api/line"?lineHelp(url.searchParams):p==="/api/rhymes"?rhymes(url.searchParams):p==="/api/suggest"?suggest(url.searchParams):p==="/api/health"?[200,{ok:true,words:W.words.length}]:[404,{error:"not found"}]}
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};

@@ -562,7 +562,7 @@ Based on 3171eeb. Three local Chromium runs each passed 31 focused cases. Each i
 
 - [x] 17.26 Exclude borrowed and generated readings from automatic lyric rhyme keys, stress claims and density matches. Preserve visible estimated counts and literal repetition. · **P39**
 - [x] 17.27 Prevent incompatible alternate ending sounds from sharing a stanza letter through one ambiguous word. Distinguish the 27th group in both engines. · **P39**
-- [ ] 17.28 Compare inferred stanza readings with the cadence, density and internal links shown for each line. Allow the writer to choose a specific reading when they disagree.
+- [x] 17.28 Compare inferred stanza readings with the cadence, density and internal links shown for each line. Allow the writer to choose a specific reading when they disagree. · **P43**
 - [x] 17.29 Review the Python analysis limits of 10,000 characters and 400 lines against the static pad and eliminate silent truncation. · **P40**
 - [ ] 17.30 Review common generated readings for verified dictionary alternatives and measure the loss of useful lyric matches after excluding estimates.
 
@@ -591,8 +591,15 @@ Based on dcb7794. Three passes of 186 Python tests, focused Chromium regressions
 
 - [x] 17.40 Offer optional apostrophe readings for 13 ambiguous search spellings, preserve the original input, allow switching back and restore the choice offline. · **P42**
 - [x] 17.41 Exclude a manually supplied Read as ending from its own sound results and personal lyric lines. Verify existing held-note choices and cross-word matches. · **P42**
-- [ ] 17.42 Extend explicit spelling choices to individual pad occurrences and review presentation for several ambiguous words in a long line.
+- [x] 17.42 Extend explicit spelling choices to individual pad occurrences and review presentation for several ambiguous words in a long line. · **P43**
 
 ### P42 · December 16, 2026
 
 Based on 047e70d. Three local Chromium passes each covered 22 focused tests and compared 440,996 default rows. The search now supports phrase-specific choices. The pad still needs independent control over each performance, so 17.28 and broader contextual review under 17.38 stay open.
+
+- [ ] 17.43 Evaluate automatic reading selection across the whole stanza and explain disagreements before the writer chooses a reading.
+- [ ] 17.44 Review preservation of chosen readings when moving, undoing or editing lines and extend the feature beyond the static pad.
+
+### P43 · December 16, 2026
+
+Based on 671aa4e. Three passes each covered 38 focused browser checks and 16,110 explicit dictionary readings. 17.28 and 17.42 cover manual selection on the static pad only. See [acceptance evidence](acceptance.md) for controls, limitations and measurements.
