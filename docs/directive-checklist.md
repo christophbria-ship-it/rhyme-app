@@ -588,3 +588,11 @@ Based on 6293fab. Three passes of 185 Python cases, focused browser suites, long
 ### P41 · December 16, 2026
 
 Based on dcb7794. Three passes of 186 Python tests, focused Chromium regressions, 73 spelling comparisons, 38 alternate-ending cases and two 5,000-query audits. See [acceptance evidence](acceptance.md). 17.30 remains open for other generated words and independent judgments of usefulness. No change to the phone preview.
+
+- [x] 17.40 Offer optional apostrophe readings for 13 ambiguous search spellings, preserve the original input, allow switching back and restore the choice offline. · **P42**
+- [x] 17.41 Exclude a manually supplied Read as ending from its own sound results and personal lyric lines. Verify existing held-note choices and cross-word matches. · **P42**
+- [ ] 17.42 Extend explicit spelling choices to individual pad occurrences and review presentation for several ambiguous words in a long line.
+
+### P42 · December 16, 2026
+
+Based on 047e70d. Three local Chromium passes each covered 22 focused tests and compared 440,996 default rows. The search now supports phrase-specific choices. The pad still needs independent control over each performance, so 17.28 and broader contextual review under 17.38 stay open.

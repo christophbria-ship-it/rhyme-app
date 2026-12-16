@@ -2076,3 +2076,57 @@ def test_final_consonant_reading_priority_offline(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_ambiguous_reading_switch_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=ill")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    choose = page.get_by_role("button", name="Read as i'll", exact=True)
+    expect(choose).to_be_visible(timeout=30000)
+    assert choose.bounding_box()["height"] >= 48
+    first = page.locator("#results .w").first
+    expect(first).to_have_attribute("data-w", "bill")
+    choose.tap()
+    expect(first).to_have_attribute("data-w", "style")
+    expect(page.locator("#q")).to_have_value("ill")
+    expect(page.locator("#readAs")).to_have_value("i'll")
+    page.reload()
+    reset = page.get_by_role("button", name="Use original reading", exact=True)
+    expect(reset).to_be_visible(timeout=30000)
+    expect(first).to_have_attribute("data-w", "style")
+    reset.tap()
+    expect(first).to_have_attribute("data-w", "bill")
+    expect(page.locator("#readAs")).to_have_value("")
+    page.fill("#q", "Im still talkin")
+    page.press("#q", "Enter")
+    page.get_by_role("button", name="Read as i'm still talkin", exact=True).tap()
+    page.get_by_role("button", name="Read as i'm still talkin'", exact=True).tap()
+    expect(page.locator("#readAs")).to_have_value("i'm still talkin'")
+    expect(page.locator("#q")).to_have_value("Im still talkin")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async()=>{
+      const run = SoundSearch.run;
+      for (const word of "cant wont ill im id well were wed shell hell shed talkin whats".split(" ")) {
+        const base = await run(word);
+        if(base.last !== word || base.spellingChoices?.length !== 1) throw Error(word);
+        const readAs = base.spellingChoices[0].value;
+        const alt = await run(word,{readAs}), direct = await run(readAs);
+        if (alt.last !== readAs || !alt.spellingChoices[0].reset ||
+            JSON.stringify(alt.variants) !== JSON.stringify(direct.variants)) throw Error(readAs);
+        if (alt.rows.some(x=>[word,readAs].includes(x.word.split(" ").at(-1)))) throw Error("Self: "+word);
+      }
+      const mine = await run("ill",{readAs:"i'll",kind:"My lyric lines",lyrics:"still ill\\nyes i'll\\nmy style"});
+      if (mine.rows.length !== 1 || mine.rows[0].word !== "my style") throw Error("Line leak");
+      const custom = await run("eye",{readAs:"night"});
+      if(custom.rows.some(x=>x.word==="night") || !custom.rows.some(x=>x.word==="light"))
+        throw Error("Manual reading");
+      const long = await run("well ".repeat(30)+"ill");
+      if(long.spellingChoices.length!==1 || long.spellingChoices[0].label!=="i'll")
+        throw Error("Long label");
+    }""")
+    page.close()

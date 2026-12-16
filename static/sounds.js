@@ -469,6 +469,41 @@ window.SoundSearch = (() => {
   // below an exact dictionary ending. Never raise a reduced vowel.
   const EMPHASIZED = 94;
   const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
+  // Both spellings have established uses. Never choose by spelling alone.
+  const ambiguous = new Map([
+    ["cant", "can't"], ["wont", "won't"], ["ill", "i'll"], ["im", "i'm"],
+    ["id", "i'd"], ["well", "we'll"], ["were", "we're"], ["wed", "we'd"],
+    ["shell", "she'll"], ["hell", "he'll"], ["shed", "she'd"],
+    ["talkin", "talkin'"], ["whats", "what's"],
+  ]);
+
+  function readingChoices(query, selected, W) {
+    const base = query.tokens;
+    if (!base.length || query.missing.length || query.estimated) return;
+    const current = selected?.tokens || base;
+    if (current.length !== base.length || current.some((word, i) =>
+        word !== base[i] && ambiguous.get(base[i]) !== word)) return;
+    const choices = [];
+    for (let i = 0; i < base.length; i++) {
+      const other = ambiguous.get(base[i]);
+      if (!other || W.info.get(other)?.conf !== "dict") continue;
+      // Keep long verses out of button labels. The ending still has a choice.
+      if (base.length > 8 && i !== base.length - 1) continue;
+      const next = current.slice();
+      next[i] = current[i] === other ? base[i] : other;
+      const reset = next.every((word, j) => word === base[j]);
+      choices.push({ label: base.length > 8 ? next[i] : next.join(" "),
+        value: reset ? "" : next.join(" "), reset });
+    }
+    if (!choices.length) return;
+    query.spellingChoices = choices;
+    if (selected) {
+      query.last = selected.last;
+      query.tokens = current;
+      query.reading = current.join(" ");
+    }
+  }
+
   async function run(text, o = {}) {
     await window.RHYME_READY;
     const {
@@ -503,8 +538,10 @@ window.SoundSearch = (() => {
       query.informal = true;
       query.reading ??= reading;
     }
-    if (o.readAs?.trim()) {
-      const alt = resolve(o.readAs, W);
+    const writtenEnd = query.heldChoices ? null : query.last;
+    const alt = o.readAs?.trim() ? resolve(o.readAs, W) : null;
+    readingChoices(query, alt, W);
+    if (alt) {
       if (alt.missing.length || alt.estimated || !alt.variants.length)
         throw Error("Use known words in the Read as field or clear it.");
       if (alt.tokens.length === 1 && query.heldChoices?.includes(alt.last)) {
@@ -518,6 +555,9 @@ window.SoundSearch = (() => {
       query.informal = true;
       query.missing = [];
     }
+    // Exclude the performed ending as well as the written one. Otherwise
+    // "ill" read as "I'll" can return "I'll" as its own best rhyme.
+    const selfEnding = word => word === query.last || word === writtenEnd || word === alt?.last;
     const { variants, last } = query,
       rows = new Map(),
       mode = o.mode || "Rhymes only",
@@ -640,7 +680,7 @@ window.SoundSearch = (() => {
               !chunk.variants.length ||
               chunk.estimated ||
               chunk.missing.length ||
-              chunk.last === last
+              selfEnding(chunk.last)
             )
               continue;
             pool.set(word, {
@@ -754,7 +794,7 @@ window.SoundSearch = (() => {
             !["a", "i"].includes(word)) ||
           (word.startsWith("'") && !o.names) ||
           word === queryText ||
-          parts.at(-1) === last ||
+          selfEnding(parts.at(-1)) ||
           (o.clean && hasProfanity(word))
         )
           continue;

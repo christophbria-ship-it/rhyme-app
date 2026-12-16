@@ -537,12 +537,18 @@ window.songSheet = (() => {
             " syll."
           : "") +
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
-      for (const choice of data.heldChoices || []) {
-        if (choice === (filter.readAs || data.reading)) continue;
-        if (filter.clean && SoundSearch.hasProfanity(choice)) continue;
+      const choices = (data.heldChoices || [])
+        .filter(choice => choice !== (filter.readAs || data.reading))
+        .map(choice => ({label:choice, value:choice}));
+      choices.push(...(data.spellingChoices || []));
+      for (const {label, value:choice, reset} of choices) {
+        if (filter.clean && SoundSearch.hasProfanity(label)) continue;
         const button = document.createElement("button");
         button.className = "ghost";
-        button.textContent = "Read as " + choice;
+        button.textContent = reset ? "Use original reading" : "Read as " + label;
+        button.style.minHeight = "48px";
+        button.style.maxWidth = "100%";
+        button.style.overflowWrap = "anywhere";
         button.onclick = () => {
           $("#readAs").value = choice;
           $("#readAs").dispatchEvent(new Event("input"));
