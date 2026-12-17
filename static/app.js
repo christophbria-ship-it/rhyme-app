@@ -1,4 +1,47 @@
 const $=s=>document.querySelector(s),q=$('#q'),sug=$('#sug'),status=$('#status'),results=$('#results');
+// Keep edits usable in this tab even when browser storage is denied or full.
+// Never replace a previously unreadable draft with a new, apparently blank one.
+const deviceStore = (() => {
+  const pending = new Map(), unreadable = new Set(), failed = new Set();
+  const warning = document.createElement('p');
+  warning.id = 'saveWarning';
+  warning.hidden = true;
+  warning.setAttribute('role', 'alert');
+  warning.textContent = 'Device storage unavailable. Some changes are only in this tab. Download your lyrics before leaving.';
+  $('#main').prepend(warning);
+  function report(key, error) {
+    if (!failed.has(key)) window.deviceHealth?.log('Device storage', error);
+    failed.add(key);
+    warning.hidden = false;
+  }
+  function write(key, value) {
+    try {
+      if (!unreadable.has(key)) {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+        pending.delete(key);
+        failed.delete(key);
+        warning.hidden = failed.size === 0;
+        return true;
+      }
+    } catch (error) { report(key, error); }
+    pending.set(key, value);
+    return false;
+  }
+  return {
+    getItem(key) {
+      if (pending.has(key)) return pending.get(key);
+      try { return localStorage.getItem(key); }
+      catch (error) {
+        unreadable.add(key);
+        report(key, error);
+        return null;
+      }
+    },
+    setItem: write,
+    removeItem: key => write(key, null)
+  };
+})();
 let sugIdx=-1,sugTimer,sugSeq=0,ctrl,lastRhymes;
 const VIEW_KEY='rhymer-result-view';
 let rhymeView='all';
@@ -10,11 +53,11 @@ function setRhymeView(view){
 viewButtons.forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.rhymeView===rhymeView)return;
   setRhymeView(b.dataset.rhymeView);
-  try{localStorage.setItem(VIEW_KEY,rhymeView)}catch(e){}
+  try{deviceStore.setItem(VIEW_KEY,rhymeView)}catch(e){}
   if(lastRhymes&&lastRhymes.word.toLowerCase()===q.value.trim().toLowerCase())render(lastRhymes);
   else if(q.value.trim()&&status.dataset.state!=='loading')search();
 }));
-try{if(localStorage.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
+try{if(deviceStore.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function closeSug(){sugSeq++;clearTimeout(sugTimer);sug.hidden=true;sugIdx=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 q.addEventListener('input',()=>{closeSug();const v=q.value.trim();if(v)sugTimer=setTimeout(()=>loadSug(v,sugSeq),120)});
@@ -22,6 +65,8 @@ async function loadSug(v,seq){
   if(document.activeElement!==q)return;
   try{const r=await fetch('api/suggest?verified_words=1&q='+encodeURIComponent(v));const d=await r.json();
     if(seq!==sugSeq||document.activeElement!==q||v!==q.value.trim())return;
+    if(window.songSheet && $('#clean').checked && Array.isArray(d.suggestions))
+      d.suggestions=d.suggestions.filter(w=>!SoundSearch.hasProfanity(w));
     if(!r.ok||!Array.isArray(d.suggestions)||!d.suggestions.length){closeSug();return}
     sugIdx=-1;sug.innerHTML=d.suggestions.map((w,i)=>`<li id="word-suggestion-${i}" role="option" aria-selected="false" data-w="${esc(w)}">${esc(w)}</li>`).join('');
     sug.hidden=false;q.setAttribute('aria-expanded','true');
@@ -43,7 +88,7 @@ results.addEventListener('click',e=>{
 });
 const HISTORY_KEY='rhymer-recent-searches';
 function recentSearches(){
-  try{const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x.length>0&&x.length<=80).slice(0,12):[]}
+  try{const saved=JSON.parse(deviceStore.getItem(HISTORY_KEY)||'[]');return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x.length>0&&x.length<=80).slice(0,12):[]}
   catch(e){return[]}
 }
 function displayRecent(){
@@ -53,10 +98,10 @@ function displayRecent(){
 }
 function rememberSearch(w){
   if(!w||w.length>80)return;
-  try{localStorage.setItem(HISTORY_KEY,JSON.stringify([w,...recentSearches().filter(x=>x.toLowerCase()!==w.toLowerCase())].slice(0,12)));displayRecent()}catch(e){}
+  try{deviceStore.setItem(HISTORY_KEY,JSON.stringify([w,...recentSearches().filter(x=>x.toLowerCase()!==w.toLowerCase())].slice(0,12)));displayRecent()}catch(e){}
 }
 $('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
-$('#historyClear').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
+$('#historyClear').addEventListener('click',()=>{try{deviceStore.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
 displayRecent();
 async function search({lookupMeaning=true}={}){closeSug();ctrl?.abort();lastRhymes=undefined;
   const request=new AbortController();ctrl=request;
@@ -65,10 +110,11 @@ async function search({lookupMeaning=true}={}){closeSug();ctrl?.abort();lastRhym
   if(lookupMeaning)dictionary?.lookup(w);
   if(!w){showErr('Please enter a word.');return}
   if(window.songSheet)return window.songSheet.find(w,request.signal);
-  const p=themeParams(new URLSearchParams({word:w,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
+  const key=w.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
+  const p=themeParams(new URLSearchParams({word:key,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
   history.replaceState(null,'','?'+new URLSearchParams({w})+location.hash);
-  if(dictionary?.headword(w)&&!/^[a-z][a-z'.-]{0,44}$/i.test(w)){
+  if(dictionary?.headword(w)&&!/^[a-z][a-z'.-]{0,44}$/i.test(key)){
     status.dataset.state='empty';
     status.textContent='Rhymes for this spelling aren’t supported yet. Show meanings can look it up separately.';
     results.replaceChildren();
@@ -97,7 +143,7 @@ function render(d){
   const total=tiers.reduce((a,t)=>a+t.count,0),mm=$('#match').value;
   const noPronunciation=!['dict','derived'].includes(d.confidence);
   const shown=tiers.reduce((a,t)=>a+t.items.length,0);
-  const meta=`<span class="meta">${esc(d.word)}${!noPronunciation&&d.pronunciations.length?' · /'+esc(d.pronunciations[0])+'/':''} · ${brief?`${total} common ${total===1?'rhyme':'rhymes'} shown`:shown<total?`Showing ${shown} of ${total} rhymes`:`${total} ${total===1?'rhyme':'rhymes'}`}${mm?` · multi-syllable ×${esc(mm)}+`:''}</span>`;
+  const meta=`<span class="meta">${esc(d.word)}${d.reading?" · Read as "+esc(d.reading):""}${!noPronunciation&&d.pronunciations.length?' · /'+esc(d.pronunciations[0])+'/':''} · ${brief?`${total} common ${total===1?'rhyme':'rhymes'} shown`:shown<total?`Showing ${shown} of ${total} rhymes`:`${total} ${total===1?'rhyme':'rhymes'}`}${mm?` · multi-syllable ×${esc(mm)}+`:''}</span>`;
   const empty=total?'':`<div class="empty" id="empty">${noPronunciation?`No verified pronunciation for “${esc(d.word)}”. Check the spelling or try another word.`:`No ${brief?'common ':''}perfect or close rhymes found for “${esc(d.word)}”. ${brief?'Try Full results for less common matches.':'Try loosening the filters or searching for another word.'}`}</div>`;
   status.dataset.state=total?'done':'empty';status.innerHTML=meta;
   let rank=0;
@@ -130,11 +176,11 @@ async function loadThemes(){if(themesLoaded)return;
   try{const r=await fetch('api/themes');const d=await r.json();THEMES=d.themes;
     tSel.innerHTML+='<optgroup label="Mood themes">'+d.themes.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')+'</optgroup>';themesLoaded=true;
     fillMoods()}catch(e){}
-  const saved=localStorage.getItem('rhymer-theme');if(saved&&(saved==='related'||THEMES.some(t=>t.id===saved)))tSel.value=saved}
+  const saved=deviceStore.getItem('rhymer-theme');if(saved&&(saved==='related'||THEMES.some(t=>t.id===saved)))tSel.value=saved}
 function themeParams(p){if(tToggle.checked&&tSel.value){p.set('theme',tSel.value);if(tOnly.checked)p.set('theme_only','1')}return p}
 function themeChanged(){tToggle.setAttribute('aria-checked',tToggle.checked);tSel.disabled=tOnly.disabled=!tToggle.checked;
-  document.body.classList.toggle('themed',tToggle.checked&&!!tSel.value);localStorage.setItem('rhymer-theme-on',tToggle.checked?'1':'');
-  if(tSel.value)localStorage.setItem('rhymer-theme',tSel.value);rerun()}
+  document.body.classList.toggle('themed',tToggle.checked&&!!tSel.value);deviceStore.setItem('rhymer-theme-on',tToggle.checked?'1':'');
+  if(tSel.value)deviceStore.setItem('rhymer-theme',tSel.value);rerun()}
 function rerun(){const t=document.body.dataset.tab;if(t==='line'){if($('#prevLine').value.trim())lineHelp()}else if(q.value.trim())search()}
 tToggle.addEventListener('change',async()=>{if(tToggle.checked){await loadThemes();if(!tSel.value)tSel.value='related'}themeChanged()});
 tSel.addEventListener('change',themeChanged);tOnly.addEventListener('change',themeChanged);
@@ -161,13 +207,19 @@ $('#lineGo').addEventListener('click',lineHelp);
 $('#lineSample').addEventListener('click',()=>{$('#prevLine').value='The waves were crashing at my feet';$('#curLine').value='My heart was skipping';lineHelp()});
 // ---------------- lyrics pad ----------------
 const pad=$('#pad'),padLines=$('#padLines');let padTimer,padSeq=0;
-pad.value=localStorage.getItem('rhymer-pad')||'';
-pad.addEventListener('input',()=>{localStorage.setItem('rhymer-pad',pad.value);$('#padSaved').textContent='Saved';clearTimeout(padTimer);padTimer=setTimeout(padAnalyze,180)});
+pad.value=deviceStore.getItem('rhymer-pad')||'';
+pad.addEventListener('input',()=>{$('#padSaved').textContent=deviceStore.setItem('rhymer-pad',pad.value)?'Saved':'Not saved. Download your lyrics.';scheduleAnalysis()});
 const LCOL=['#7A3E1D','#2F6B5E','#6B4C9A','#9A3B52','#3E6A9A','#8A6A1F','#4F7A2E','#A0522D'];
 function padPlanValue(){const raw=($('#padPlan').value||'').trim();if(!raw||raw.toLowerCase()==='free')return{plan:'',note:''};
   const plan=raw.toUpperCase();if(!/^[A-H]{2,8}$/.test(plan))return{plan:'',note:'Target scheme should be 2–8 letters, A through H.'};return{plan,note:''}}
-async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
-  try{const body={text};if(plan)body.plan=plan;
+function scheduleAnalysis(){
+  // Invalidate requests immediately, even during the debounce interval.
+  padSeq++;
+  clearTimeout(padTimer);
+  padTimer=setTimeout(padAnalyze,180);
+}
+async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
+  try{const body={text,readings:window.songSheet?.padReadings(text)};if(plan)body.plan=plan;
     const r=await fetch('api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
     if(seq!==padSeq)return;if(!r.ok)throw new Error(d.error);
     padLines.innerHTML=d.lines.map((l,i)=>{
@@ -175,18 +227,47 @@ async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=p
       if(!l.words.length)return '<li class="blank"></li>';
       const tip=l.plan==='hit'?'matches the target scheme':l.plan==='miss'?'does not match the target scheme':l.plan==='need'?'still needs a rhyme':(l.match?l.match+' rhyme':'new rhyme sound');
       return `<li data-n="${i+1}"><span class="syl" title="syllables">${l.syllables}</span><span class="let${l.match?' m-'+l.match:''}${l.plan?' plan-'+l.plan:''}" style="--c:${LCOL[(l.letter.charCodeAt(0)-65)%LCOL.length]}" title="${esc(tip)}">${l.letter}</span><button type="button" class="endw" data-w="${esc(l.end)}">${esc(l.end)}</button>${starBtn(l.end,'word')}</li>`}).join('');
-    window.songSheet?.scan(d.lines);
+    const estimates=window.songSheet?.scan(d.lines) || 0;
+    const estimateNote=estimates ? "Estimated readings for "+estimates+" word"+(estimates===1?"":"s")+". Check syllable counts. Unknown sounds do not count toward rhyme matches." : "";
     const internal=d.lines.flatMap((l,i)=>(l.internal||[]).map(x=>({...x,line:i+1})));
     $('#internalCount').textContent=String(internal.length);
-    $('#internalList').innerHTML=internal.length?internal.slice(0,120).map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join('')+(internal.length>120?'<li>Showing the first 120 pairs.</li>':''):'<li>No internal rhymes found yet.</li>';
+    $('#internalList').innerHTML=internal.length?internal.map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join(''):'<li>No internal rhymes found yet.</li>';
     const words=d.lines.reduce((a,l)=>a+l.words.length,0);
-    const notes=[note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
-    $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
-  }catch(e){if(seq===padSeq){$('#internalCount').textContent='0';$('#internalList').replaceChildren();$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}}
+    const restored=new Set();
+    for(const line of d.lines)for(const {word,norm} of line.words){
+      if(norm.includes("'")&&word.toLowerCase()===norm.replaceAll("'",""))restored.add(norm);
+    }
+    const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
+    const notes=[readingNote,estimateNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
+    $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Unknown readings count as zero and break vowel runs.">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
+  }catch(e){
+    if(seq!==padSeq)return;
+    padLines.replaceChildren();
+    $('#internalCount').textContent='0';
+    $('#internalList').replaceChildren();
+    window.songSheet?.scan(null);
+    $('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`;
+  }
+}
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});
-$('#padClear').addEventListener('click',()=>{if(!pad.value||confirm('Clear the lyrics pad?')){pad.value='';localStorage.removeItem('rhymer-pad');padAnalyze()}});
-function copyPad(label){const text=pad.value;const done=()=>{$('#padSaved').textContent=label};
-  navigator.clipboard.writeText(text).then(done).catch(()=>{pad.select();document.execCommand('copy');done()})}
+$('#padClear').addEventListener('click',()=>{if(!pad.value||confirm('Clear the lyrics pad?')){pad.value='';$('#padSaved').textContent=deviceStore.removeItem('rhymer-pad')?'':'Earlier draft may still be saved.';padAnalyze()}});
+async function copyPad(label){
+  const text=pad.value;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (error) {
+    if (pad.value!==text) return;
+    pad.select();
+    try {
+      if (!document.execCommand('copy')) throw error;
+    } catch (failure) {
+      window.deviceHealth?.log('Copy lyrics',failure);
+      $('#padSaved').textContent='Copy failed. Use Copy on the selected lyrics.';
+      return;
+    }
+  }
+  if (pad.value===text) $('#padSaved').textContent=label;
+}
 function downloadText(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#padCopy').addEventListener('click',()=>copyPad('Copied'));
 $('#padDownload').addEventListener('click',()=>downloadText('lyrics.txt',pad.value));
@@ -198,19 +279,19 @@ $('#tagRow').addEventListener('click',e=>{const b=e.target.closest('[data-tag]')
 function insertTag(name){const el=pad,i=el.selectionStart??el.value.length,j=el.selectionEnd??i;const before=el.value.slice(0,i),after=el.value.slice(j);
   const lead=before&&!before.endsWith('\n')?'\n':'';const chunk=lead+'['+name+']\n';el.value=before+chunk+after;const pos=(before+chunk).length;
   el.focus();el.setSelectionRange(pos,pos);el.dispatchEvent(new Event('input'))}
-const savedPlan=localStorage.getItem('rhymer-plan');if(savedPlan)$('#padPlan').value=savedPlan;
-$('#padPlan').addEventListener('input',()=>{localStorage.setItem('rhymer-plan',$('#padPlan').value);clearTimeout(padTimer);padTimer=setTimeout(padAnalyze,180)});
+const savedPlan=deviceStore.getItem('rhymer-plan');if(savedPlan)$('#padPlan').value=savedPlan;
+$('#padPlan').addEventListener('input',()=>{deviceStore.setItem('rhymer-plan',$('#padPlan').value);scheduleAnalysis()});
 // ---------------- word bank (separate from rhymer-pad) ----------------
 const BANK_KEY='rhymer-bank';
 let bankSet=new Set();
-function bankRead(){try{const a=JSON.parse(localStorage.getItem(BANK_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&x.text&&x.text.length<=200):[]}catch(e){return []}}
+function bankRead(){try{const a=JSON.parse(deviceStore.getItem(BANK_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&x.text&&x.text.length<=200):[]}catch(e){return []}}
 function bankHas(text){return bankSet.has(String(text||'').toLowerCase())}
 function renderBank(){const a=bankRead();bankSet=new Set(a.map(x=>x.text.toLowerCase()));
   const html=a.length?a.map(x=>`<span class="bankitem"><span class="banktxt">${esc(x.text)}</span><button type="button" class="ghost bcopy" data-copy="${esc(x.text)}">Copy</button><button type="button" class="ghost bins" data-insert="${esc(x.text)}" data-kind="${esc(x.kind||'word')}">Insert</button><button type="button" class="star on" data-save="${esc(x.text)}" data-kind="${esc(x.kind||'word')}" aria-pressed="true" aria-label="Remove from word bank">★</button></span>`).join(''):'<p class="hint">Nothing saved yet. Tap ★ on a rhyme, phrase, or line.</p>';
   ['#bankList','#padBank'].forEach(id=>{const n=$(id);if(n)n.innerHTML=html});
   const n=a.length;const c=$('#bankCount');if(c)c.textContent=String(n);const c2=$('#padBankCount');if(c2)c2.textContent=String(n);
   document.querySelectorAll('.star[data-save]').forEach(s=>{const on=bankHas(s.dataset.save);s.classList.toggle('on',on);s.setAttribute('aria-pressed',on?'true':'false');s.setAttribute('aria-label',on?'Remove from word bank':'Save to word bank')})}
-function bankWrite(a){window.songSheet?.beforeBank();localStorage.setItem(BANK_KEY,JSON.stringify(a));renderBank()}
+function bankWrite(a){window.songSheet?.beforeBank(a);deviceStore.setItem(BANK_KEY,JSON.stringify(a));renderBank()}
 function bankToggle(text,kind){text=String(text||'').trim().slice(0,200);if(!text)return;const a=bankRead();const i=a.findIndex(x=>x.text.toLowerCase()===text.toLowerCase());
   if(i>=0)a.splice(i,1);else a.unshift({text,kind:kind||'word'});bankWrite(a)}
 function starBtn(text,kind){const on=bankHas(text);return `<button type="button" class="star${on?' on':''}" data-save="${esc(text)}" data-kind="${kind||'word'}" aria-pressed="${on}" aria-label="${on?'Remove from word bank':'Save to word bank'}">★</button>`}
@@ -222,10 +303,10 @@ function insertIntoPad(text,kind){const el=pad;const i=el.selectionStart??el.val
 document.addEventListener('click',e=>{const s=e.target.closest('.star');if(!s)return;e.preventDefault();e.stopPropagation();bankToggle(s.dataset.save,s.dataset.kind)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.bins');if(!b)return;e.preventDefault();insertIntoPad(b.dataset.insert,b.dataset.kind||'word')});
 document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)return;e.preventDefault();
-  navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied'}).catch(()=>{});setTimeout(()=>{b.textContent='Copy'},900)});
+  copyText(b.dataset.copy,b.parentElement.querySelector('.banktxt'),b)});
 renderBank();
 // restore theme toggle + initial tab
-(async()=>{const on=localStorage.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
+(async()=>{const on=deviceStore.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
   if(on==='1'){tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value)}
   showTab(location.hash.slice(1));
   const restored=window.songSheet?.restore()??(init||recentSearches()[0]);
@@ -242,8 +323,58 @@ async function aiGet(kind,body,timeout=30000){
     let d;try{d=await r.json()}catch(e){d={}}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d
   }catch(e){throw e.name==='AbortError'?new Error('timed out'):e}finally{clearTimeout(to)}
 }
-async function copyText(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
-  if(btn){const o=btn.textContent;btn.classList.add('copied');btn.dataset.label=o;btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('copied')},1200)}}
+// Keep the button intact across rapid taps. Only the latest request
+// may change selection or announce its outcome.
+const copyStatus = document.createElement('div');
+copyStatus.id = 'copyStatus';
+copyStatus.setAttribute('role', 'status');
+document.body.append(copyStatus);
+let copyRequest = 0, copyTimer;
+let confirmedButton = null;
+function resetCopyFeedback() {
+  if (confirmedButton) {
+    confirmedButton.textContent = 'Copy';
+    confirmedButton.classList.remove('copied');
+    confirmedButton = null;
+  }
+  copyStatus.textContent = '';
+}
+async function copyText(text, source, button) {
+  const request = ++copyRequest;
+  clearTimeout(copyTimer);
+  resetCopyFeedback();
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch (error) {
+    if (request !== copyRequest || !source?.isConnected) return;
+    try {
+      // Select just the word or line, excluding syllable counts and badges.
+      const node = source.firstChild;
+      if (node?.nodeType !== Node.TEXT_NODE || node.data !== text) throw error;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      if (selection.toString() !== text) throw error;
+      copied = document.execCommand('copy');
+      if (copied) selection.removeAllRanges();
+      else window.deviceHealth?.log('Copy text', error);
+    } catch (failure) {
+      window.deviceHealth?.log('Copy text', failure);
+    }
+  }
+  if (request !== copyRequest) return;
+  copyStatus.textContent = copied ? 'Copied' : 'Copy blocked. Touch and hold the text to copy it.';
+  if (copied && button) {
+    confirmedButton = button;
+    button.classList.add('copied');
+    button.textContent = button.classList.contains('cp') ? 'Copied ✓' : 'Copied';
+  }
+  copyTimer = setTimeout(resetCopyFeedback, copied ? 1400 : 5000);
+}
 
 // ---------------- AI line writer (Cloudflare Worker): many candidates, scored by the rhyme engine, best 8 shown ----------------
 const MOODS=[['any','Any mood'],['related','Related to the line'],['hopeful','Hopeful'],['dark','Dark'],['nostalgic','Nostalgic'],['angry','Angry'],['dreamy','Dreamy']];
@@ -306,7 +437,7 @@ function makeAI(box,{getInput,onInsert}){
   function status(extra=''){const s=[...list.querySelectorAll('.sc')].map(x=>+x.textContent),avg=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0;
     st.innerHTML=`<span class="meta">Best ${list.children.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${esc(extra)}</span>`;more.hidden=false}
   more.addEventListener('click',()=>run(true));mood.addEventListener('change',()=>{if(cur)run(false)});
-  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
+  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c.parentElement.querySelector('.txt'):c,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
   return{run}}
 const aiLine=makeAI($('#aiLine'),{getInput:()=>({line:$('#prevLine').value})});
 $('#aiGo').addEventListener('click',()=>aiLine.run(false));

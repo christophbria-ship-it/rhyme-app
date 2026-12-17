@@ -11,9 +11,19 @@ for i in range(SHARDS):
 shutil.copy(os.path.join(ROOT, "data", "themes.json"), os.path.join(OUT, "data", "themes.json"))
 # association shards (lazy-loaded by the browser only in "Related to my word" mode)
 import engine as E
+from build_index import ADDITIONAL_READINGS
+
+# Key examples by phones so a dictionary reorder cannot swap meanings.
+with open(os.path.join(ROOT, "data", "reading-examples.json"), encoding="utf-8") as f:
+    reading_examples = json.load(f)
+for word, examples in reading_examples.items():
+    if set(examples) != set(d["info"][word]["prons"]):
+        raise ValueError(f"Check pronunciation examples for {word} and rebuild the index")
+
 shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "assoc"))
 # word lists + tuning constants shared with engine.py, so the in-browser port can't drift from the Python engine
-json.dump({"stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
+json.dump({"reading_examples": reading_examples, "supplements": ADDITIONAL_READINGS,
+           "lyric_spellings": sorted(E.LYRIC_SPELLINGS), "lyric_aliases": E.lyric_aliases(d["info"]), "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
@@ -39,19 +49,29 @@ ai_base = ai_url.rstrip("/") + "/" if ai_url else ""
 open(os.path.join(OUT, "config.js"), "w").write(f"window.RHYMER_AI_BASE={json.dumps(ai_base)};window.RHYMER_AI_URL={json.dumps(ai_base + 'lines' if ai_base else '')};\n")
 html = html.replace('<script src="api-shim.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script>').replace('<script src="/app.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script><script src="app.js"></script>')
 html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script></body>')
+shutil.copy(os.path.join(ROOT, "data", "CMUdict-LICENSE.txt"), os.path.join(OUT, "data"))
+html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE.txt">CMU Pronouncing Dictionary license</a>')
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 import build_lexicon
 build_lexicon.build(OUT, d["info"])
-for asset in ("sounds.js","songsheet.js","songsheet.css"):
+for asset in ("sounds.js","songsheet.js","songsheet.css","device.js"):
     shutil.copy(os.path.join(ROOT,"static",asset),OUT)
 # service worker: precache list + content-hash version
 import hashlib
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
 # association shards are fetched lazily and cached at runtime by the service worker (not precached)
 assets = ["./"] + [a for a in allfiles if not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
-h = hashlib.sha256(b"rhymer-v6")
+optional = [[a,os.path.getsize(os.path.join(OUT,a)),hashlib.sha256(open(os.path.join(OUT,a),"rb").read()).hexdigest()] for a in allfiles if a not in assets]
+with open(os.path.join(OUT,"offline-files.json"),"w") as f:
+    json.dump(optional,f)
+assets.append("offline-files.json")
+h = hashlib.sha256(b"rhymer-v7")
+h.update(open(os.path.join(ROOT,"static","sw.js"),"rb").read())
+h.update(open(os.path.join(OUT,"offline-files.json"),"rb").read())
 for a in allfiles: h.update(a.encode()); h.update(open(os.path.join(OUT, a), "rb").read())
+html = html.replace('<script src="meanings.js">',f'<script src="device.js" data-build="{h.hexdigest()[:12]}"></script><script src="meanings.js">')
+open(os.path.join(OUT,"index.html"),"w").write(html)
 sw = open(os.path.join(ROOT, "static", "sw.js")).read().replace("__VERSION__", h.hexdigest()[:12]).replace("__ASSETS__", json.dumps(assets))
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 print("sw version", h.hexdigest()[:12], "precache", len(assets), "files")

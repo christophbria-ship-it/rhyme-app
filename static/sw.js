@@ -3,16 +3,58 @@
 const VERSION = "__VERSION__";
 const CACHE = "rhymer-" + VERSION, FONTS = "rhymer-fonts";
 const ASSETS = __ASSETS__;  // relative to the SW scope (/rhyme-app/)
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(a => new Request(a, {cache: "reload"})))).then(() => self.skipWaiting()));
-});
+// Cache Storage is shared across the origin, including separately installed previews.
+const manifestURL = new URL("offline-files.json", self.registration.scope).href;
+async function previousCaches() {
+  const names = [];
+  for (const name of await caches.keys()) {
+    if (name === CACHE || name === FONTS || !name.startsWith("rhymer-")) continue;
+    if (await caches.match(manifestURL, {cacheName: name})) names.push(name);
+  }
+  return names;
+}
+
+async function reuseOfflineData(cache) {
+  const previous = await previousCaches();
+  if (!previous.length) return;
+  const files = await (await cache.match(manifestURL)).json();
+  // Process one file at a time. A URL alone cannot establish that a shard is current.
+  for (const [path, bytes, hash] of files) {
+    const url = new URL(path, self.registration.scope);
+    for (const name of previous) {
+      const response = await caches.match(url, {cacheName: name});
+      if (!response?.ok) continue;
+      const data = await response.clone().arrayBuffer();
+      if (data.byteLength !== bytes) continue;
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+      if (actual !== hash) continue;
+      await cache.put(url, response);
+      break;
+    }
+  }
+}
+
+async function install() {
+  const cache = await caches.open(CACHE);
+  try {
+    await cache.addAll(ASSETS.map(a => new Request(a, {cache: "reload"})));
+    await reuseOfflineData(cache);
+  } catch (error) {
+    // A failed upgrade (e.g. insufficient storage) must leave the active pack intact.
+    await caches.delete(CACHE);
+    throw error;
+  }
+  await self.skipWaiting();
+}
+self.addEventListener("install", e => e.waitUntil(install()));
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("rhymer-") && k !== CACHE && k !== FONTS).map(k => caches.delete(k))))
+  e.waitUntil(previousCaches().then(names => Promise.all(names.map(name => caches.delete(name))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("message", e => { if (e.data === "version") e.source.postMessage({version: VERSION}); });
 self.addEventListener("fetch", e => {
-  const req = e.request; if (req.method !== "GET") return;
+  const req = e.request; if (req.method !== "GET" || req.cache === "no-store") return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     // Cache first so the shell opens offline. If that entry is missing and the network fails,

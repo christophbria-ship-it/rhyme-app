@@ -304,8 +304,11 @@ summary {
   font: 400 0.8rem/1.4 system-ui;
   white-space: nowrap;
 }
-#results span small {
+#results span small,
+#results .info small {
   white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .duplicate,
 #results .star {
@@ -470,3 +473,39 @@ body.night .result-views [aria-pressed="true"] {
   min-width: 44px;
   min-height: 44px;
 }
+#devicePanel {
+  margin-block: 22px;
+  padding: 10px 14px;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#devicePanel summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 10px;
+  font-weight: 600;
+}
+#devicePanel button {
+  min-height: 44px;
+}
+#devicePanel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#padStats, #beats, #padLines { overflow-wrap: anywhere; }
+
+.padtools {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.padtools button {
+  min-height: 44px;
+}
+
+#padReadings summary { min-height:48px; padding:12px 0; }
+#padReadings label { display:block; margin:.6rem 0; }
+#padReadings select { width:100%; min-width:0; min-height:48px; display:block; }
+#padReadings p { overflow-wrap:anywhere; line-height:1.45; }

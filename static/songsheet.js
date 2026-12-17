@@ -3,7 +3,7 @@ window.songSheet = (() => {
     value = (id) => document.getElementById(id).value;
   function read(k, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(k)) ?? fallback;
+      return JSON.parse(deviceStore.getItem(k)) ?? fallback;
     } catch (e) {
       console.warn(k, e);
       return fallback;
@@ -12,7 +12,7 @@ window.songSheet = (() => {
   const saved = read(key, {});
   function save(k, v) {
     try {
-      localStorage.setItem(k, JSON.stringify(v));
+      deviceStore.setItem(k, JSON.stringify(v));
     } catch (e) {
       console.error(k, e);
       $("#saveWarning").hidden = false;
@@ -43,17 +43,47 @@ window.songSheet = (() => {
     select("focusSound", "Match", [
       "End rhyme",
       "Beginning",
+      "Alliteration",
       "Assonance",
+      "Vowel echoes",
       "Consonance",
       "Embedded",
     ]) +
-      select("kind", "Results", ["All", "Words", "Phrases"]) +
+      select("kind", "Results", ["All", "Words", "Phrases", "My lyric lines"]) +
+      '<label>Read as<input id="readAs" placeholder="Words as performed" autocomplete="off"></label>' +
+      select("classification", "Match type", [
+        ["", "Any"],
+        "Perfect",
+        "Identical",
+        "Compound",
+        "Mosaic",
+        "Cross-word",
+        "Close",
+        "Secondary stress",
+        "Stress shift",
+        "Weak vowel shift",
+        "Unstressed ending",
+        "Family",
+        "Additive",
+        "Subtractive",
+        "Slant",
+        "Half rhyme",
+      ]) +
+      select("endingSize", "Ending length", [
+        ["", "Any"],
+        ["1", "Single"],
+        ["2", "Double"],
+        ["3", "Triple"],
+      ]) +
       select("pron", "Pronunciation", [["", "All readings"]]) +
       select("accent", "Sound adjustment", [
         ["", "US dictionary"],
         ["Nonrhotic", "Drop post-vowel R · London / Australia"],
         ["North", "STRUT → FOOT · Northern England"],
         ["Merged", "Cot = caught · Canada / US"],
+        ["PinPen", "Pin / pen merger · before nasals"],
+        ["Flap", "Intervocalic T ≈ D · North America"],
+        ["Cluster", "Drop final T or D after a consonant"],
         ["Sung", "Sing or rap · -ing → -in’"],
       ]) +
       select("stress", "Ending stress", [
@@ -63,6 +93,16 @@ window.songSheet = (() => {
         ["100", "Strong–weak–weak"],
         ["0", "Unstressed"],
       ]) +
+      select("emotion", "Emotion words", [
+        ["", "Any"],
+        "Joy",
+        "Grief",
+        "Anger",
+        "Fear",
+        "Love",
+        "Hope",
+        "Calm",
+      ]) +
       select("genre", "Favor vocabulary", [
         "Any",
         "Rap",
@@ -71,11 +111,17 @@ window.songSheet = (() => {
         "Folk",
       ]) +
       '<label>Word count<input id="count" type="number" min="1"></label><label>Starts with sound<input id="start" placeholder="SH" maxlength="2"></label><label>Ends with sound<input id="end" placeholder="T" maxlength="2"></label>' +
+      check("connected", "Compress common phrases in input and lyrics") +
+      check("emphasize", "Emphasize final secondary stress in end rhymes") +
       check("cadence", "Same stress pattern") +
       check("names", "Include names") +
-      check("clean", "Hide common profanity") +
+      check("clean", "Hide common profanity in search results and suggestions") +
       check("rare", "Rare words only"),
   );
+  const match = $("#match");
+  match.querySelector('[value="2"]').textContent = "2+ strict syllables";
+  match.querySelector('[value="3"]').textContent = "3+ strict syllables";
+  match.append(new Option("2+ ending vowels", "v2"), new Option("3+ ending vowels", "v3"));
   $("#sort").insertAdjacentHTML(
     "beforeend",
     '<option value="strength">Rhyme strength</option><option value="syllables">Syllables</option>',
@@ -100,7 +146,7 @@ window.songSheet = (() => {
         "Related words only",
         "Rhymes and related words",
       ]) +
-      '<label class="range">Exact <input aria-label="Rhyme flexibility" type="range" id="range" value="24" min="0" max="100"> Creative</label></div><p id="saveWarning" role="alert" hidden>Device storage is full or blocked. Changes may not persist.</p>',
+      '<label class="range">Exact <input aria-label="Rhyme flexibility" type="range" id="range" value="24" min="0" max="100"> Creative</label></div>',
   );
   $(".result-views").after($("#themebar"));
   const moveTheme = () => {
@@ -116,6 +162,11 @@ window.songSheet = (() => {
   $(".drawer").append($("#filters"), $("#bankBox"), $("#historyBox"));
   $("#historyBox summary").firstChild.textContent = "Recent ";
   $("#bankBox summary").firstChild.textContent = "Saved ";
+  const filtersGuide = document.createElement("p");
+  filtersGuide.className = "hint";
+  filtersGuide.textContent =
+    "Read as uses known words for a custom sound. My lyric lines compares endings in your Lyrics pad. Emotion filters use word associations. Move toward Creative to include looser types.";
+  fields.after(filtersGuide);
   const controls = [
     ...document.querySelectorAll(
       "#filters select,#filters input:not(#meaningMode),.modes select,.modes input,#themeOnly",
@@ -136,6 +187,7 @@ window.songSheet = (() => {
     document.documentElement.style.fontSize = $("#large").checked ? "118%" : "";
   }
   apply(saved.filters || {});
+  if (init && init !== saved.query) $("#readAs").value = "";
   let prior = init || saved.query || "",
     index = 0,
     expanded = new Set(),
@@ -149,19 +201,55 @@ window.songSheet = (() => {
     if (typeof saved.lines?.[id] === "string") input.value = saved.lines[id];
     input.addEventListener("input", () => persist());
   }
-  function persist() {
-    save(key, {
+  // Only store an opaque key in browser history. Keep search details in
+  // this page, separate from the live lyric pad and unsent line drafts.
+  const visits = new Map();
+  let serial = 0;
+  const nextVisit = () => performance.timeOrigin + "-" + ++serial;
+  let visit = history.state?.visit || nextVisit();
+  let returning = null;
+  function tagVisit() {
+    if (history.state?.visit !== visit)
+      history.replaceState({ visit }, "");
+  }
+  function snapshot() {
+    return {
       query: prior,
-      draft: q.value !== prior ? q.value : null,
-      lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
       filters: prefs(),
+      view: rhymeView,
+      theme: tSel.value,
+      themed: tToggle.checked,
       y: scrollY,
       expanded: [...expanded],
       index,
-      tab: location.hash,
       open: [...document.querySelectorAll(".drawer details[open]")].map(
         (n) => n.id,
       ),
+    };
+  }
+  function rememberVisit() {
+    if (prior && status.dataset.state !== "loading")
+      visits.set(visit, snapshot());
+  }
+  function applyVisit(state) {
+    // Text size and night mode are device preferences, not search filters.
+    apply({ ...state.filters, large: $("#large").checked, night: $("#night").checked });
+    setRhymeView(state.view);
+    saveView();
+    tSel.value = state.theme;
+    tToggle.checked = state.themed;
+    tToggle.setAttribute("aria-checked", String(state.themed));
+    tSel.disabled = tOnly.disabled = !state.themed;
+    document.body.classList.toggle("themed", state.themed && !!state.theme);
+    for (const el of document.querySelectorAll(".drawer > details"))
+      el.open = state.open.includes(el.id);
+  }
+  function persist() {
+    save(key, {
+      ...snapshot(),
+      draft: q.value !== prior ? q.value : null,
+      lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
+      tab: location.hash,
     });
   }
   function restore() {
@@ -169,6 +257,8 @@ window.songSheet = (() => {
       history.replaceState(null, "", saved.tab);
       showTab(saved.tab.slice(1));
     }
+    tagVisit();
+    if ((!init || init === saved.query) && saved.view) applyVisit(saved);
     if (!init || init === saved.query)
       for (const id of saved.open || []) {
         const el = document.getElementById(id);
@@ -186,22 +276,46 @@ window.songSheet = (() => {
   }
   q.addEventListener("input", () => {
     draft = null;
-    if (!q.value) prior = "";
+    const clearing = prior && !q.value;
+    if (clearing) {
+      rememberVisit();
+      visit = nextVisit();
+      prior = "";
+      index = 0;
+      expanded.clear();
+      $("#readAs").value = "";
+      $("#pron").value = "";
+    }
     persist();
     if (!q.value) {
       ctrl?.abort();
       results.replaceChildren();
       status.replaceChildren();
-      history.replaceState(null, "", location.pathname + location.hash);
+      if (clearing)
+        history.pushState({ visit }, "", location.pathname + location.hash);
     }
   });
   addEventListener("pagehide", persist);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) persist();
   });
-  addEventListener("popstate", () => {
+  addEventListener("popstate", (event) => {
     const word = new URLSearchParams(location.search).get("w") || "";
-    if (word !== prior) {
+    if (word === prior && !event.state?.visit) {
+      tagVisit();
+      return;
+    }
+    if (word !== prior || event.state?.visit !== visit) {
+      rememberVisit();
+      visit = event.state?.visit || nextVisit();
+      tagVisit();
+      returning = visits.get(visit);
+      if (returning?.query === word) applyVisit(returning);
+      else {
+        returning = null;
+        $("#readAs").value = "";
+        $("#pron").value = "";
+      }
       prior = word;
       q.value = word;
       if (word) search({ lookupMeaning: false });
@@ -214,6 +328,13 @@ window.songSheet = (() => {
   });
   for (const n of controls)
     n.addEventListener("change", () => {
+      if (n.id === "classification" && n.value) {
+        $("#focusSound").value = "End rhyme";
+        if (!["Perfect", "Compound", "Mosaic", "Identical", "Cross-word"].includes(n.value))
+          $("#range").value = "100";
+      }
+      if (n.id === "focusSound" && n.value !== "End rhyme")
+        $("#classification").value = "";
       apply(prefs());
       persist();
       if (
@@ -233,6 +354,11 @@ window.songSheet = (() => {
       )
         search({ lookupMeaning: false });
     });
+  let readingEdited = false;
+  $("#readAs").addEventListener("input", () => {
+    readingEdited = true;
+    $("#pron").value = "";
+  });
   $("#resetSound").onclick = () => {
     apply({
       ...defaults,
@@ -252,7 +378,7 @@ window.songSheet = (() => {
     });
   function saveView() {
     try {
-      localStorage.setItem(VIEW_KEY, rhymeView);
+      deviceStore.setItem(VIEW_KEY, rhymeView);
     } catch (err) {
       console.warn(err);
     }
@@ -262,26 +388,48 @@ window.songSheet = (() => {
     search();
     scrollTo(0, 0);
   }
+  function readingExample(word, ph) {
+    return soundData().W.lex.examples[word]?.[ph.join(" ")] || "";
+  }
+  function readingSource(word, ph) {
+    return soundData().W.lex.supplements[word] === ph.join(" ") ? "Supplemental reading" : "CMUdict";
+  }
   async function find(word, signal) {
-    const restoring = restoreFirst && saved.query === word;
+    const started = performance.now();
+    const resume = returning || (restoreFirst && saved.query === word ? saved : null);
+    returning = null;
+    const restoring = !!resume;
+    if (word !== prior) rememberVisit();
     if (!restoring) draft = null;
     if (document.activeElement === q) q.blur();
     const changed = word !== prior;
-    if (changed) $("#pron").value = "";
+    if (changed) {
+      $("#pron").value = "";
+      if (!restoring && prior && !readingEdited) $("#readAs").value = "";
+    }
     if (
       rhymeView === "common" &&
       (value("mode") !== "Rhymes only" ||
-        value("kind") === "Phrases" ||
+        ["Phrases", "My lyric lines"].includes(value("kind")) ||
         value("focusSound") !== "End rhyme")
     ) {
       setRhymeView("all");
       saveView();
     }
+    readingEdited = false;
     const filter = prefs();
-    if (restoring) filter.pron = saved.filters?.pron || "";
+    if (
+      filter.mode === "Related words only" &&
+      filter.kind === "My lyric lines"
+    ) {
+      showErr("Choose Rhymes only or change Results from My lyric lines.");
+      return;
+    }
+    if (restoring) filter.pron = resume.filters?.pron || "";
     if (changed || (!init && restoreFirst)) {
       const url = "?" + new URLSearchParams({ w: word }) + location.hash;
-      history[prior && changed ? "pushState" : "replaceState"](null, "", url);
+      if (prior && changed) visit = nextVisit();
+      history[prior && changed ? "pushState" : "replaceState"]({ visit }, "", url);
     }
     prior = word;
     restoreFirst = false;
@@ -292,6 +440,9 @@ window.songSheet = (() => {
     try {
       const data = await SoundSearch.run(word, {
         ...filter,
+        kind: rhymeView === "common" ? "Words" : filter.kind,
+        lyrics: pad.value,
+        lyricReadings: filter.kind === "My lyric lines" ? padReadings(pad.value) : undefined,
         focus: filter.focusSound,
         theme: tToggle.checked ? tSel.value : "",
         only: tOnly.checked,
@@ -306,32 +457,40 @@ window.songSheet = (() => {
         offline,
         phraseError,
       } = data;
+      const queryExample = ph => readingExample(data.performedLast, ph.slice(data.finalStart));
       $("#pron").innerHTML =
         '<option value="">All readings</option>' +
         variants
           .map(
             (p, i) =>
-              '<option value="' + i + '">' + esc(p.join(" ")) + "</option>",
+              '<option value="' + i + '">' + esc([queryExample(p), p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
           )
           .join("");
       $("#pron").value = filter.pron || "";
       let rows = data.rows;
-      if (rhymeView === "common")
-        rows = rows
+      if (rhymeView === "common") {
+        // Choose the same shortlist regardless of the requested display order.
+        const shortlist = new Set(rows
           .filter(
             (x) =>
               x.record.freq >= 2 && !x.word.includes(" ") && x.strength >= 79,
           )
           .sort(
-            (a, b) => b.strength - a.strength || b.record.freq - a.record.freq,
+            (a, b) => b.strength - a.strength || b.record.freq - a.record.freq ||
+              b.score - a.score || a.word.localeCompare(b.word),
           )
-          .slice(0, 30);
+          .slice(0, 30));
+        rows = rows.filter(row => shortlist.has(row));
+      }
       $(".result-views").hidden =
         filter.mode !== "Rhymes only" ||
-        filter.kind === "Phrases" ||
+        ["Phrases", "My lyric lines"].includes(filter.kind) ||
         filter.focusSound !== "End rhyme";
       if (filter.mode === "Related words only") rows = data.rows;
       if (variants.length) rememberSearch(word);
+      const readings = filter.pron !== "" && variants[filter.pron]
+        ? [variants[filter.pron]] : variants;
+      const noVowel = readings.length && readings.every(p => !SoundSearch.stress(p));
       const notes = [
         filter.mode !== "Related words only" &&
         rhymeView === "all" &&
@@ -340,12 +499,37 @@ window.songSheet = (() => {
         filter.range < 50
           ? "Try moving toward Creative for more sounds."
           : "",
+        filter.kind === "My lyric lines"
+          ? "From Lyrics pad · lines with dictionary readings only"
+          : "",
+        filter.readAs
+          ? "Read as " + filter.readAs
+          : data.reading
+            ? "Read as " + data.reading
+            : "",
+        noVowel
+          ? filter.focusSound === "Assonance"
+            ? "No vowel in this reading. Assonance needs a vowel."
+            : "No vowel in this reading"
+          : "",
+        filter.focusSound === "Vowel echoes" && filter.mode !== "Related words only"
+          ? "Vowel echoes share the last two vowels and any sounds after them. Stress can differ."
+          : "",
         estimated ? "Estimated pronunciation" : "",
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
         filter.accent ? "Adjusted sounds" : "",
+        filter.emphasize && filter.focusSound === "End rhyme" && filter.mode !== "Related words only"
+          ? "Final secondary beats favored. Exact matches stay first in Best match."
+          : "",
+        filter.classification === "Compound" ? "Matching sounds span words in either reading." : "",
+        filter.classification === "Mosaic" ? "Matching sounds span words in the result." : "",
+        filter.classification === "Cross-word" ? "Matching sounds span words in your search." : "",
+        filter.match === "v2" || filter.match === "v3"
+          ? "Last " + filter.match[1] + " vowels match. Consonants can differ."
+          : "",
         offline ? "Related data unavailable. Reconnect to retry." : "",
-        phraseError ? "Phrases unavailable. Reload to retry." : "",
+        phraseError ? "Phrases unavailable. Search again to retry." : "",
       ].filter(Boolean);
       status.dataset.state = rows.length ? "done" : "empty";
       status.innerHTML =
@@ -361,13 +545,43 @@ window.songSheet = (() => {
             " syll."
           : "") +
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
+      const choices = (data.heldChoices || [])
+        .filter(choice => choice !== (filter.readAs || data.reading))
+        .map(choice => ({label:choice, value:choice}));
+      choices.push(...(data.spellingChoices || []));
+      for (const {label, value:choice, reset} of choices) {
+        if (filter.clean && SoundSearch.hasProfanity(label)) continue;
+        const button = document.createElement("button");
+        button.className = "ghost";
+        button.textContent = reset ? "Use original reading" : "Read as " + label;
+        button.style.minHeight = "48px";
+        button.style.maxWidth = "100%";
+        button.style.overflowWrap = "anywhere";
+        button.onclick = () => {
+          $("#readAs").value = choice;
+          $("#readAs").dispatchEvent(new Event("input"));
+          search({ lookupMeaning: false });
+        };
+        status.append(" ", button);
+      }
+      const canEcho = !rows.length && !phraseError && filter.mode === "Rhymes only" &&
+        filter.focusSound === "End rhyme" && !filter.classification &&
+        +filter.range === 100 && readings.some(p => SoundSearch.stress(p).length >= 2);
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
-          (!variants.length
+          (phraseError && filter.kind === "Phrases"
+            ? "Phrase download failed. Check your connection and search again."
+            : !variants.length
             ? "No pronunciation found. Check spelling."
             : filter.mode === "Related words only"
               ? "No associations available for this word."
+              : noVowel && filter.focusSound === "Assonance"
+                ? "Try Beginning or Consonance for consonant sounds."
+              : canEcho
+                ? "No end rhymes here. Try the last two vowels with the same final consonants."
+              : filter.focusSound === "Vowel echoes"
+                ? "Try a longer phrase with at least two vowels or change your filters."
               : "No matches here. Try Creative, Full results or reset filters.") +
           "</p>" +
           (spelling || [])
@@ -380,7 +594,27 @@ window.songSheet = (() => {
                 "</button>",
             )
             .join("");
-      expanded = new Set(restoring ? saved.expanded : []);
+      let explore;
+      if (
+        !(phraseError && filter.kind === "Phrases") &&
+        rows.length < 5 &&
+        variants.length &&
+        filter.mode !== "Related words only" &&
+        filter.focusSound === "End rhyme" &&
+        +filter.range < 100 &&
+        rhymeView === "all"
+      ) {
+        explore = document.createElement("button");
+        explore.id = "exploreSounds";
+        explore.className = "ghost";
+        explore.textContent = "Explore looser matches";
+        explore.onclick = () => {
+          $("#range").value = rows.length && +filter.range < 46 ? "46" : "100";
+          $("#range").dispatchEvent(new Event("change"));
+        };
+
+      }
+      expanded = new Set(restoring ? resume.expanded : []);
       index = 0;
       const more = document.createElement("button");
       more.className = "ghost next";
@@ -417,11 +651,17 @@ window.songSheet = (() => {
           const li = document.createElement("li");
           li.className = "rhyme-row";
           li.value = ++index;
-          const label = x.regional
-            ? "Adjusted"
-            : x.type === "Perfect"
-              ? ""
-              : x.type;
+          const label = x.dropped && x.type === "Perfect"
+            ? "Drop final " + x.dropped
+            : x.emphasized
+            ? "Extra emphasis"
+            : x.variant
+            ? "Similar spelling"
+            : x.regional
+              ? "Adjusted"
+              : x.type === "Perfect"
+                ? (x.word.endsWith("in'") ? "Informal" : "")
+                : x.type;
           li.innerHTML =
             '<span class="rhyme-rank" aria-hidden="true">' +
             index +
@@ -433,13 +673,13 @@ window.songSheet = (() => {
             w +
             (label ? "<small>" + label + "</small>" : "") +
             "</span><small>" +
-            x.syl +
-            ' syll.</small></button><button class="duplicate" aria-label="Copy ' +
+            (x.syl ? x.syl + " syll." : "No vowel") +
+            '</small></button><button class="duplicate" aria-label="Copy ' +
             w +
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
-            starBtn(x.word, "word");
+            starBtn(x.word, x.record.conf === "line" ? "line" : "word");
           list.append(li);
-          if (expanded.has(x.word)) open(li, x);
+          if (expanded.has(x.word)) open(li, x, queryExample(x.original));
         }
         if (index < rows.length) results.append(more);
         else {
@@ -456,21 +696,11 @@ window.songSheet = (() => {
             li.lastChild.remove();
             expanded.delete(x.word);
             li.querySelector(".w").setAttribute("aria-expanded", "false");
-          } else open(li, x);
+          } else open(li, x, queryExample(x.original));
           persist();
         }
         const copy = e.target.closest(".duplicate");
-        if (copy) {
-          const icon = copy.innerHTML;
-          try {
-            await navigator.clipboard.writeText(x.word);
-            copy.textContent = "✓";
-          } catch (err) {
-            console.warn(err);
-            copy.textContent = "Error";
-          }
-          setTimeout(() => (copy.innerHTML = icon), 1200);
-        }
+        if (copy) await copyText(x.word, li.querySelector(".w span"));
       };
       listener = new IntersectionObserver(
         (entries) => {
@@ -480,18 +710,35 @@ window.songSheet = (() => {
         { rootMargin: "400px" },
       );
       more.onclick = () => append();
-      append(restoring ? Math.max(32, saved.index || 0) : 32);
+      append(restoring ? Math.max(32, resume.index || 0) : 32);
+      if (explore) results.append(explore);
+      if (canEcho) {
+        const button = document.createElement("button");
+        button.className = "ghost";
+        button.textContent = "Try vowel echoes";
+        button.onclick = () => {
+          $("#focusSound").value = "Vowel echoes";
+          $("#focusSound").dispatchEvent(new Event("change"));
+        };
+        results.append(button);
+      }
       if (more.isConnected) listener.observe(more);
+      window.deviceHealth?.measure(performance.now() - started);
       if (restoring) {
         if (draft !== null) {
           q.value = draft;
           draft = null;
         }
-        requestAnimationFrame(() => scrollTo(0, saved.y || 0));
+        requestAnimationFrame(() => {
+          if (signal.aborted) return;
+          scrollTo({ top: resume.y || 0, behavior: "instant" });
+          persist();
+        });
       }
       if (!restoring) persist();
     } catch (e) {
       if (!signal.aborted) {
+        window.deviceHealth?.log("Search", e);
         console.error(new Date().toISOString(), e);
         showErr("Search unavailable. Reload to retry. " + e.message);
       }
@@ -538,7 +785,7 @@ window.songSheet = (() => {
       throw e;
     }
   }
-  async function open(li, x) {
+  async function open(li, x, queryHint) {
     expanded.add(x.word);
     li.querySelector(".w").setAttribute("aria-expanded", "true");
     const info = document.createElement("div");
@@ -546,18 +793,31 @@ window.songSheet = (() => {
     li.append(info);
     const { tail, strip } = soundData(),
       ending = (ph) => tail(ph).map(strip).join(" ");
-    const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
-    const classification =
-      { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
-      "multisyllabic";
+    const endingStress = SoundSearch.stress(tail(x.adjustedWord));
+    const lengthLabel = { 2: "double", 3: "triple" }[endingStress.length];
+    const endingLabel = [];
+    if (x.strength === 100 && endingStress) {
+      if (/^[12]$/.test(endingStress)) endingLabel.push("masculine");
+      else if (/^[12]0+$/.test(endingStress)) endingLabel.push("feminine");
+      else if (/^0+$/.test(endingStress)) endingLabel.push("unstressed");
+      if (lengthLabel) endingLabel.push(lengthLabel);
+    }
+    const example = ph => readingExample(x.word, ph);
+    function describe(ph) {
+      const hint = example(ph);
+      const source = x.record.conf === "dict" && soundData().W.lex.supplements[x.word]
+        ? " · " + readingSource(x.word, ph) : "";
+      return (hint ? esc(hint) + " · " : "") + phones(ph) + source;
+    }
+    const alternatives = x.record.prons.filter(p => p !== x.raw);
     const why = x.strength
       ? x.type +
         " · " +
         x.strength +
         "/100 · " +
-        (x.type === "Beginning"
+        (["Beginning", "Alliteration"].includes(x.type)
           ? x.original[0] + " → " + x.raw[0]
-          : ending(x.original) + " → " + ending(x.raw))
+          : ending(x.adjustedQuery) + " → " + ending(x.adjustedWord))
       : "Meaning association only";
     const meter = SoundSearch.stress(x.raw)
       .split("")
@@ -567,40 +827,124 @@ window.songSheet = (() => {
       "<strong>" +
       esc(why) +
       "</strong><br>" +
-      x.record.prons.map(phones).join("<br>") +
+      (x.dropped ? "Uses a reading of your search without the final " + esc(x.dropped) + " sound.<br>" : "") +
+      (x.regional
+        ? "Adjusted · " + phones(x.adjustedWord) + "<br>Dictionary · "
+        : "") +
+      (x.strength && queryHint ? "Search as in “" + esc(queryHint) + "”<br>" : "") +
+      describe(x.raw) +
       "<br>" +
-      meter +
-      (x.strength === 100 ? " · " + classification : "") +
-      (x.m > 1 ? " · " + x.m + " matching vowels in the ending" : "") +
+      (meter || "No vowel in this reading") +
+      endingLabel.map(label => " · " + label).join("") +
+      (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
+      (x.emphasized
+        ? "<br>Stress the last syllable of " +
+          esc([SoundSearch.stress(x.adjustedQuery).endsWith("2") ? "your search" : "",
+            SoundSearch.stress(x.adjustedWord).endsWith("2") ? "this result" : ""]
+            .filter(Boolean).join(" and ")) +
+          ". With that emphasis, sound strength rises from 82 to 94."
+        : x.reducedShift
+        ? "<br>One reading needs extra stress on a weak vowel to fit."
+        : x.type === "Secondary stress" || x.type === "Stress shift"
+          ? "<br>Try leaning on the secondary beat to bring out the rhyme."
+          : "") +
+      (x.mosaic || x.crossWord
+        ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +
+          (x.mosaic && x.crossWord ? "both readings" : x.mosaic ? "the result" : "your search")
+        : "") +
+      (x.shared > 1
+        ? " · " + x.shared + " matching ending vowels (" +
+          esc(x.adjustedWord.filter(soundData().isV).slice(-x.shared)
+            .map(strip).join(" ")) + ")"
+        : "") +
       "<br>" +
+      (alternatives.length
+        ? "Other readings · " + alternatives.map(describe).join("<br>") + "<br>"
+        : "") +
       esc(x.record.pos.join(", ")) +
       " · " +
       esc(
-        x.record.conf === "phrase"
-          ? "Phrase · combined reading"
-          : x.record.conf === "dict"
-            ? "CMUdict"
-            : "Derived reading",
+        x.record.conf === "line"
+          ? "Lyric line · combined reading"
+          : x.record.conf === "phrase"
+            ? "Phrase · combined reading"
+            : x.record.conf === "dict"
+              ? (soundData().W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              : "Derived reading",
       ) +
       '<div class="actions"><button class="ghost" data-search="' +
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
       esc(x.word) +
       '">Insert</button></div><div class="senses">Looking up senses…</div>';
+    if (x.strength) {
+      const ranking = document.createElement("details");
+      const title = document.createElement("summary");
+      title.textContent = "How this ranks";
+      const description = document.createElement("p");
+      description.textContent = (rhymeView === "common"
+        ? "The common list selects up to 30 words by sound strength, then frequency. "
+        : "") +
+        "Best match puts 100/100 sounds first, then uses points. " +
+        "To vary end rhymes, equally strong endings can trade places. " +
+        "Other sorts use your chosen order first.";
+      const factors = document.createElement("ul");
+      for (const [label, points] of SoundSearch.ranking(x)) {
+        const item = document.createElement("li");
+        item.textContent = label + " " + (points > 0 ? "+" : "") + Number(points.toFixed(4));
+        factors.append(item);
+      }
+      const total = document.createElement("strong");
+      total.textContent = "Best match points · " + Number(x.score.toFixed(4));
+      ranking.append(title, description, factors, total);
+      info.querySelector(".actions").before(ranking);
+    }
     if ("speechSynthesis" in window) {
       const audio = document.createElement("button");
       audio.className = "ghost";
-      audio.textContent = "Hear word";
+      const personal = x.record.conf === "line";
+      audio.textContent = personal ? "Hear line" : "Hear word";
+      const feedback = document.createElement("small");
+      feedback.setAttribute("role", "status");
+      let attempt = 0;
       audio.onclick = () => {
-        const u = new SpeechSynthesisUtterance(x.word);
-        u.lang = "en-US";
-        u.onerror = () => (audio.textContent = "Voice unavailable");
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
+        const id = ++attempt;
+        feedback.textContent = "";
+        try {
+          // Recheck on every tap because mobile voice lists can load late.
+          const local = speechSynthesis.getVoices().filter(v =>
+            v.localService && /^en(?:[-_]|$)/i.test(v.lang));
+          const voice = local.find(v => /^en-US$/i.test(v.lang)) || local[0];
+          if (personal && !voice) {
+            feedback.textContent = "Your lyrics need a local English voice. Try again when one is available.";
+            return;
+          }
+          const u = new SpeechSynthesisUtterance(x.word);
+          if (voice) u.voice = voice;
+          u.lang = voice?.lang || "en-US";
+          u.onerror = event => {
+            if (id === attempt && !["interrupted", "canceled"].includes(event.error))
+              feedback.textContent = "Voice unavailable. Try again.";
+          };
+          speechSynthesis.cancel();
+          speechSynthesis.speak(u);
+        } catch (error) {
+          feedback.textContent = "Voice unavailable. Try again.";
+          console.warn("Speech playback failed", error.name);
+        }
       };
-      info.querySelector(".actions").append(audio);
+      info.querySelector(".actions").append(audio, feedback);
+      if (alternatives.length || x.record.conf === "line") {
+        const note = document.createElement("small");
+        note.textContent = "Your device may pronounce this differently.";
+        audio.after(note);
+      }
     }
     const box = info.lastChild;
+    if (x.record.conf === "line") {
+      box.textContent = "From your lyrics · line " + x.record.lineNumber;
+      return;
+    }
     try {
       const senses = await sensesFor(x.word);
       box.innerHTML = senses.length
@@ -638,43 +982,121 @@ window.songSheet = (() => {
   });
   $("#bankBox").insertAdjacentHTML(
     "beforeend",
-    '<button class="ghost" id="undoSave" disabled>Undo</button> <label>Collection <input id="collection" maxlength="64" placeholder="Song name"></label><button class="ghost" id="store">Save collection</button><div id="collections"></div>',
+    '<button class="ghost" id="undoSave" disabled>Undo word change</button>' +
+      '<label>Collection <input id="collection" maxlength="64" placeholder="Song name"></label>' +
+      '<button class="ghost" id="store">Save collection</button> ' +
+      '<button class="ghost" id="undoCollection" hidden>Undo collection save</button>' +
+      '<div id="collectionStatus" style="overflow-wrap:anywhere" role="status"></div><div id="collections"></div>',
   );
-  let undo;
-  function beforeBank() {
-    undo = bankRead();
+  const collectionKey = "song-collections";
+  const announce = message => { $("#collectionStatus").textContent = message; };
+  const sameItems = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  let undo, collectionEdit;
+  function beforeBank(next) {
+    const previous = bankRead();
+    if (sameItems(previous, next)) return;
+    undo = {previous, next};
     $("#undoSave").disabled = false;
+    $("#undoSave").textContent = "Undo word change";
   }
   $("#undoSave").onclick = () => {
-    if (undo) bankWrite(undo);
+    if (!undo) return;
+    if (!sameItems(bankRead(), undo.next)) {
+      renderBank();
+      $("#undoSave").disabled = true;
+      announce("Saved words changed elsewhere. Kept the latest words.");
+      return;
+    }
+    const redo = undo.redo;
+    bankWrite(undo.previous);
+    undo.redo = !redo;
+    $("#undoSave").textContent = redo ? "Undo word change" : "Redo word change";
   };
-  const lists = new Map(read("song-collections", []));
-  function display() {
+  // Re-read before each edit so another tab's collections survive. Refuse
+  // malformed snapshots instead of replacing them with an empty list.
+  function readCollections() {
+    try {
+      const entries = JSON.parse(deviceStore.getItem(collectionKey) ?? "[]");
+      if (!Array.isArray(entries) || entries.some(pair =>
+          !Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== "string" ||
+          !Array.isArray(pair[1]) || pair[1].some(item => typeof item?.text !== "string")) ||
+          new Map(entries).size !== entries.length)
+        throw new TypeError("Invalid saved collections");
+      return new Map(entries);
+    } catch (error) {
+      window.deviceHealth?.log("Saved collections", error);
+      announce("Could not read collections. Existing data was left untouched.");
+      return null;
+    }
+  }
+  function display(lists) {
     const box = $("#collections");
     box.replaceChildren();
-    lists.forEach((items, name) => {
+    lists?.forEach((items, name) => {
       const btn = document.createElement("button");
       btn.className = "ghost";
+      btn.style.overflowWrap = "anywhere";
+      btn.style.maxWidth = "100%";
       btn.textContent = "Load " + name + " (" + items.length + ")";
       btn.onclick = () => {
+        const latest = readCollections();
+        if (!latest) return;
+        if (!sameItems(items, latest.get(name))) {
+          display(latest);
+          announce("Collections changed elsewhere. Choose again.");
+          return;
+        }
         bankWrite(items);
         $("#collection").value = name;
+        announce("Loaded " + name);
       };
       box.append(btn);
     });
   }
+  function applyCollection(name, expected, next, redo, message) {
+    const lists = readCollections();
+    if (!lists) return;
+    if (!sameItems(lists.get(name), expected)) {
+      display(lists);
+      announce("Collection changed elsewhere. Kept the latest version.");
+      return;
+    }
+    if (next === undefined) lists.delete(name);
+    else lists.set(name, next);
+    const stored = deviceStore.setItem(collectionKey, JSON.stringify([...lists]));
+    collectionEdit = {name, expected: next, next: expected, redo: !redo};
+    $("#undoCollection").hidden = false;
+    $("#undoCollection").textContent = redo ? "Undo collection save" : "Redo collection save";
+    display(lists);
+    announce(message + name + (stored ? "" : " (this tab only)"));
+  }
+  $("#undoCollection").onclick = () => {
+    if (!collectionEdit) return;
+    const {name, expected, next, redo} = collectionEdit;
+    applyCollection(name, expected, next, redo, redo ? "Saved again · " : "Undid save · ");
+  };
   $("#store").onclick = () => {
     const name = value("collection").trim();
     if (!name) {
       $("#collection").focus();
+      announce("Enter a collection name.");
       return;
     }
-    if (lists.has(name) && !confirm("Replace this saved collection?")) return;
-    lists.set(name, bankRead());
-    save("song-collections", [...lists]);
-    display();
+    const lists = readCollections();
+    if (!lists) return;
+    const previous = lists.get(name), next = bankRead();
+    if (sameItems(previous, next)) {
+      announce("Already saved · " + name);
+      return;
+    }
+    if (previous && !confirm("Replace this saved collection?")) return;
+    applyCollection(name, previous, next, true, "Saved · ");
   };
-  display();
+  addEventListener("storage", event => {
+    if (event.key === collectionKey || event.key === null) display(readCollections());
+    if (event.key === BANK_KEY || event.key === null) renderBank();
+  });
+  display(readCollections());
   $("#padStats").insertAdjacentHTML(
     "afterend",
     '<details id="beats"><summary>Cadence & repeated words</summary><div></div></details>',
@@ -756,40 +1178,255 @@ window.songSheet = (() => {
   }
   toolsBox.ontoggle = showAlternatives;
   $("#swapPick").onchange = showAlternatives;
+  // Keep edits in this tab only. Bound both the depth and the amount of
+  // retained text so a long song doesn't multiply memory use on a phone.
+  const past = [], future = [];
   const undoPad = document.createElement("button");
-  undoPad.className = "ghost";
+  const redoPad = document.createElement("button");
+  undoPad.className = redoPad.className = "ghost";
+  undoPad.type = redoPad.type = "button";
   undoPad.textContent = "Undo edit";
-  undoPad.disabled = true;
-  $("#padClear").before(undoPad);
-  let lastPad = pad.value,
-    previous = null;
-  function rememberPad() {
-    if (lastPad !== pad.value) {
-      previous = lastPad;
-      lastPad = pad.value;
-      undoPad.disabled = false;
+  redoPad.textContent = "Redo edit";
+  $("#padClear").before(undoPad, redoPad);
+
+  // Bind choices to the exact line and token position, never to a global spelling.
+  const readingKey = "rhymer-pad-readings";
+  const stored = read(readingKey, {});
+  let overrides = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+  // History shares immutable reading maps. A text edit only moves choices
+  // with a unique unchanged line. Never guess which repeated chorus moved.
+  function setReadings(next) {
+    if (next === overrides) return;
+    overrides = next;
+    if (Object.keys(next).length) save(readingKey, next);
+    else deviceStore.removeItem(readingKey);
+  }
+  function uniqueLines(lines) {
+    const positions = new Map();
+    lines.forEach((line, i) => positions.set(line, positions.has(line) ? null : i));
+    return positions;
+  }
+  function alignReadings(previous, text) {
+    const ids = Object.keys(overrides);
+    if (!ids.length) return;
+    const lines = text.split("\n"), next = {};
+    let oldIndex, newIndex, changed = false;
+    for (const id of ids) {
+      const saved = overrides[id];
+      if (typeof saved?.line !== "string" || !saved.words || String(+id) !== id) {
+        changed = true;
+        continue;
+      }
+      if (lines[id] === saved.line) {
+        next[id] = saved;
+        continue;
+      }
+      changed = true;
+      if (previous == null) continue;
+      oldIndex ??= uniqueLines(previous.split("\n"));
+      newIndex ??= uniqueLines(lines);
+      const destination = newIndex.get(saved.line);
+      if (oldIndex.get(saved.line) === +id && destination != null) next[destination] = saved;
     }
+    if (changed) setReadings(next);
+  }
+  alignReadings(null, pad.value);
+  function padSnapshot() {
+    return {
+      text: pad.value, readings: overrides, start: pad.selectionStart, end: pad.selectionEnd,
+      direction: pad.selectionDirection, scroll: pad.scrollTop,
+    };
+  }
+  function pushEdit(stack, entry) {
+    stack.push(entry);
+    let size = 0;
+    for (let i = stack.length - 1; i >= 0; i--) {
+      size += stack[i].text.length;
+      if (i < stack.length - 1 && (stack.length - i > 40 || size > 600000)) {
+        stack.splice(0, i + 1);
+        break;
+      }
+    }
+  }
+  function updateHistoryButtons() {
+    undoPad.disabled = !past.length;
+    redoPad.disabled = !future.length;
+  }
+  let current = padSnapshot(), before = null, group = "", lastTime = 0;
+  pad.addEventListener("beforeinput", () => { before = padSnapshot(); });
+  pad.addEventListener("blur", () => {
+    current = padSnapshot();
+    group = "";
+    before = null;
+  });
+  pad.addEventListener("compositionstart", () => { group = ""; });
+  function rememberPad(event) {
+    alignReadings(current.text, pad.value);
+    const next = padSnapshot();
+    const prior = before && before.text === current.text ? before : current;
+    before = null;
+    if (current.text === next.text) return;
+    // Group contiguous keystrokes, but isolate replacements, pasted lyrics,
+    // section tags, clear actions and separate keyboard compositions.
+    const now = performance.now();
+    const type = event.inputType;
+    const typing = prior.start === prior.end &&
+      ((type === "insertText" && event.data?.length === 1) ||
+        type === "deleteContentBackward" || type === "deleteContentForward");
+    const kind = event.isComposing ? "composition" : typing ? type : "";
+    const continuing = kind && kind === group &&
+      (event.isComposing || (now - lastTime < 900 && prior.start === current.end));
+    if (!continuing) pushEdit(past, prior);
+    future.length = 0;
+    current = next;
+    group = kind;
+    lastTime = now;
+    updateHistoryButtons();
+  }
+  function restoreEdit(from, to) {
+    if (!from.length) return;
+    pushEdit(to, padSnapshot());
+    current = from.pop();
+    group = "";
+    before = null;
+    setReadings(current.readings);
+    pad.value = current.text;
+    pad.setSelectionRange(current.start, current.end, current.direction);
+    pad.scrollTop = current.scroll;
+    // Autosave and reanalyze without recording the restoration as a new edit.
+    pad.dispatchEvent(new Event("input"));
+    updateHistoryButtons();
   }
   pad.addEventListener("input", rememberPad);
   $("#padClear").addEventListener("click", rememberPad);
-  undoPad.onclick = () => {
-    if (previous === null) return;
-    pad.value = previous;
-    pad.dispatchEvent(new Event("input"));
-    undoPad.textContent =
-      undoPad.textContent === "Undo edit" ? "Redo edit" : "Undo edit";
+  undoPad.onclick = () => restoreEdit(past, future);
+  redoPad.onclick = () => restoreEdit(future, past);
+  updateHistoryButtons();
+  const picker = document.createElement("details");
+  picker.id = "padReadings";
+  picker.hidden = true;
+  picker.innerHTML = `
+    <summary>Choose pronunciations <span id="readingCount"></span></summary>
+    <p>Choose a reading for one word. Choices follow unique lines moved in one edit. Changing a line resets its choices. Undo edit restores them. Your lyrics stay unchanged.</p>
+    <label>Line<select id="readingLine"></select></label>
+    <label>Word position<select id="readingWord"></select></label>
+    <label>Read as<select id="readingSound"></select></label>
+    <p id="readingFeedback" role="status"></p>`;
+  $("#beats").before(picker);
+  const linePick = $("#readingLine"), wordPick = $("#readingWord"), soundPick = $("#readingSound");
+  let analyzed = [], analyzedText = "";
+  function padReadings(text) {
+    const lines = text.split("\n"), active = {};
+    for (const [id, saved] of Object.entries(overrides)) {
+      if (lines[id] === saved.line) active[id] = saved.words;
+    }
+    return Object.keys(active).length ? active : undefined;
+  }
+  function available(word) {
+    const { W } = soundData();
+    const base = word.base || word.norm;
+    const alternate = SoundSearch.alternateSpelling(base);
+    return word.known && (W.info.get(base)?.prons.length > 1 ||
+      (alternate && W.info.get(alternate)?.conf === "dict"));
+  }
+  function options(select, items) {
+    const prior = select.value;
+    select.replaceChildren(...items);
+    if (items.some(item => item.value === prior)) select.value = prior;
+  }
+  const vowelGuide = {
+    AA:"father", AE:"cat", AH:"cup", AO:"law", AW:"now", AY:"sky", EH:"bed",
+    ER:"bird", EY:"day", IH:"sit", IY:"see", OW:"go", OY:"boy", UH:"book", UW:"blue",
   };
-  pad.addEventListener(
-    "beforeinput",
-    () => (undoPad.textContent = "Undo edit"),
-  );
+  function showSounds() {
+    const word = analyzed[linePick.value]?.words[wordPick.value];
+    soundPick.replaceChildren(new Option("Automatic", ""));
+    if (!word) return;
+    const base = word.base || word.norm;
+    for (const norm of [base, SoundSearch.alternateSpelling(base)]) {
+      const entry = soundData().W.info.get(norm);
+      if (!entry || entry.conf === "g2p") continue;
+      entry.prons.forEach((ph, index) => {
+        const count = SoundSearch.stress(ph).length;
+        const vowel = ph.find(p => p.endsWith("1")) || ph.find(p => p.endsWith("2"));
+        const clue = vowel && vowelGuide[vowel.slice(0,-1)];
+        const label = (readingExample(norm, ph) || norm) + (clue ? " · vowel in " + clue : "") +
+          " · " + count + (count===1 ? " syllable" : " syllables") + " · " + ph.join(" ");
+        const opt = new Option(label, JSON.stringify({norm, phones:ph.join(" ")}));
+        opt.selected = word.norm === norm && word.selected === index;
+        soundPick.add(opt);
+      });
+    }
+  }
+  function showWords() {
+    const items = [];
+    analyzed[linePick.value]?.words.forEach((word, i) => {
+      if (available(word)) items.push(new Option((i+1) + " · " + word.word, i));
+    });
+    options(wordPick, items);
+    showSounds();
+  }
+  function showLines() {
+    const items = [];
+    analyzed.forEach((line,i) => {
+      if (line.words.some(available))
+        items.push(new Option((i+1) + " · " + line.text.trim().slice(0,60), i));
+    });
+    options(linePick, items);
+    showWords();
+  }
+  picker.ontoggle = () => { if (picker.open) showLines(); };
+  linePick.onchange = showWords;
+  wordPick.onchange = showSounds;
+  soundPick.onchange = () => {
+    if (pad.value !== analyzedText || !analyzed[linePick.value]) return;
+    const i = linePick.value, j = wordPick.value;
+    const next = {...overrides}, words = {...next[i]?.words};
+    if (soundPick.value) words[j] = JSON.parse(soundPick.value);
+    else delete words[j];
+    if (Object.keys(words).length) next[i] = {line:analyzed[i].text, words};
+    else delete next[i];
+    setReadings(next);
+    current = padSnapshot();
+    $("#readingFeedback").textContent = "Line " + (+i+1) + ", word " + (+j+1) + " · " + soundPick.selectedOptions[0].text;
+    padAnalyze();
+  };
   function scan(lines) {
-    const prior = [];
+    if (analyzedText !== pad.value) $("#readingFeedback").textContent = "";
+    analyzedText = pad.value;
+    analyzed = lines || [];
+    picker.hidden = !analyzed.some(line => line.words.some(available));
+    const count = analyzed.reduce((n,line)=>n+line.words.filter(w=>w.selected!=null).length,0);
+    $("#readingCount").textContent = count ? " · " + count + " chosen" : "";
+    if (picker.open) showLines();
+    if (!lines) {
+      // Drop stale derived content and invalidate in-flight synonym lookups.
+      pickRequest++;
+      $("#swapPick").replaceChildren();
+      $("#swapResults").textContent = "Lyric analysis unavailable.";
+      $("#beats div").replaceChildren();
+      $("#beats .links")?.remove();
+      return 0;
+    }
+    // Group by the last two or more vowels and all intervening phones.
+    // A repeated hook should yield a line list instead of every pair.
+    const groups = new Map();
     const links = [];
-    const { W, matched } = soundData();
+    const { W, isV, strip } = soundData();
+    function flushGroups() {
+      const seen = new Set();
+      for (const group of [...groups.values()].reverse()) {
+        if (!group.distinct) continue;
+        const ids = group.lines.join(", ");
+        if (seen.has(ids)) continue;
+        seen.add(ids);
+        links.push("Lines " + ids + " · " + group.count + " matching syllables");
+      }
+      groups.clear();
+    }
     for (const [i, line] of lines.entries()) {
       if (!line.words.length) {
-        prior.length = 0;
+        flushGroups();
         continue;
       }
       const last = line.words.at(-1).norm;
@@ -810,24 +1447,27 @@ window.songSheet = (() => {
             next,
         );
       }
-      const ph = line.words
-        .slice(-5)
-        .flatMap((w) => W.info.get(w.norm)?.prons[0] || []);
-      for (const entry of prior) {
-        const count = matched(entry.ph, ph);
-        if (count >= 2 && last !== entry.last)
-          links.push(
-            "Lines " +
-              (entry.i + 1) +
-              " & " +
-              (i + 1) +
-              " · " +
-              count +
-              " matching syllables",
-          );
+      // A missing reading breaks the suffix. Skipping it would splice
+      // separate sounds together or even rhyme the wrong final word.
+      const suffix = [];
+      for (let j = line.words.length - 1; j >= Math.max(0, line.words.length - 5); j--) {
+        const word = line.words[j], record = W.info.get(word.norm);
+        if (!word.known || record?.conf === "g2p" || !record?.prons[word.selected ?? 0]?.length) break;
+        suffix.unshift(record.prons[word.selected ?? 0]);
       }
-      prior.push({ last, i, ph });
+      const ph = suffix.flat();
+      let count = 0;
+      for (let j = ph.length - 1; j >= 0; j--) {
+        if (!isV(ph[j]) || ++count < 2) continue;
+        const key = ph.slice(j).map(strip).join(" ");
+        if (!groups.has(key))
+          groups.set(key, { count, last, lines: [], distinct: false });
+        const group = groups.get(key);
+        group.lines.push(i + 1);
+        if (last !== group.last) group.distinct = true;
+      }
     }
+    flushGroups();
     $("#beats").querySelector(".links")?.remove();
     const linksBox = document.createElement("p");
     linksBox.className = "links";
@@ -835,10 +1475,13 @@ window.songSheet = (() => {
     $("#beats").append(linksBox);
 
     const counts = new Map();
+    let estimates = 0;
     const bars = lines.map((line, i) => {
       const words = line.words || [];
-      for (const { norm } of words)
+      for (const { norm, known } of words) {
+        if (!known || W.info.get(norm)?.conf === "g2p") estimates++;
         counts.set(norm, (counts.get(norm) || 0) + 1);
+      }
       return words.length
         ? "<p>" +
             (i + 1) +
@@ -862,7 +1505,8 @@ window.songSheet = (() => {
       pickRequest++;
     } else if (value("swapPick") !== current) showAlternatives();
     $("#beats div").innerHTML =
-      "● Strong · ○ Weak · dictionary estimate<p>" +
+      "● Strong · ○ Weak · dictionary estimate" +
+      (estimates ? " · ? Unknown stress" : "") + "<p>" +
       [...counts]
         .filter(([, n]) => n > 1)
         .sort((a, b) => b[1] - a[1])
@@ -870,6 +1514,7 @@ window.songSheet = (() => {
         .join(", ") +
       "</p>" +
       bars.join("");
+    return estimates;
   }
-  return { find, restore, beforeBank, scan };
+  return { find, restore, beforeBank, scan, padReadings };
 })();

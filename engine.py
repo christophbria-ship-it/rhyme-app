@@ -11,6 +11,39 @@ def case_only_words():
         return {line.strip() for line in source if line.strip() and not line.startswith("#")}
 
 
+_SMALL = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+          "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+_UNITS = ((10**9, "billion"), (10**6, "million"), (1000, "thousand"), (100, "hundred"))
+_NUMBER = re.compile(r"\b(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\b", re.ASCII)
+
+
+def _cardinal(n):
+    if n < 20:
+        return _SMALL[n]
+    if n < 100:
+        tens, rest = divmod(n, 10)
+        return _TENS[tens] + (" " + _SMALL[rest] if rest else "")
+    for unit, name in _UNITS:
+        if n >= unit:
+            count, rest = divmod(n, unit)
+            return _cardinal(count) + " " + name + (" " + _cardinal(rest) if rest else "")
+
+
+def expand_numbers(text):
+    """Mirror the browser's spoken reading without editing the source line."""
+    def digits(s):
+        return " ".join(_SMALL[int(d)] for d in s)
+
+    def spoken(match):
+        whole, fraction = match.groups()
+        n = whole.replace(",", "")
+        reading = digits(n) if len(n) > 12 or n.startswith("0") else _cardinal(int(n))
+        return reading + " point " + digits(fraction) if fraction else reading
+
+    return _NUMBER.sub(spoken, text)
+
+
 WORD_RE = re.compile(r"^[a-z][a-z'.\-]{0,44}$")
 
 def one_inner_coda_change(a, b):
@@ -75,10 +108,36 @@ def close_coda_score(a, b):
     return 0
 
 
+# Reviewed contractions and informal spellings that can lack WordNet tags.
+LYRIC_SPELLINGS = frozenset("""
+        ain't couldn't didn't doesn't don't hadn't hasn't haven't isn't mightn't
+        mustn't needn't oughtn't shouldn't wasn't weren't wouldn't
+        could've i've might've must've should've would've we've they've you've who've
+        how're they're you're what're where're why're there're
+        it'll that'll there'll they'll what'll who'll you'll y'all
+        comin' cookin' dancin' doin' feelin' fightin' gettin' givin' hangin' havin'
+        livin' lookin' payin' playin' rockin' runnin' sayin' shootin' singin' sittin'
+        somethin' standin' steppin' sweatin' takin' tellin' tryin' waitin' walkin'
+        watchin' workin' talkin' thinkin'
+    """.split())
+
+
+def lyric_aliases(info):
+    """Missing apostrophes in informal lyrics. Never replace an existing reliable reading."""
+    aliases = {}
+    for target in sorted(LYRIC_SPELLINGS):
+        source = target.replace("'", "")
+        if (info.get(target, {}).get("conf") == "dict" and
+                (source not in info or info[source]["conf"] == "g2p")):
+            aliases[source] = target
+    return aliases
+
+
 class Engine:
     def __init__(self, path=os.path.join(D, "index.pkl")):
         d = pickle.load(open(path, "rb"))
         self.words, self.info, self.idx, self.suffix = d["words"], d["info"], d["idx"], d["suffix"]
+        self.lyric_aliases = lyric_aliases(self.info)
         self.assonsig = d["assonsig"]
         self.case_only = case_only_words()
         self.sorted_words = sorted(self.words)
@@ -88,9 +147,9 @@ class Engine:
         self.themes = {k: set(v["words"]) for k, v in t.items()}
         self.theme_labels = {k: v["label"] for k, v in t.items()}
 
-    @staticmethod
-    def normalize(w):
-        return (w or "").strip().lower()
+    @classmethod
+    def normalize(cls, w):
+        return (w or "").strip().translate(cls._PUNCT).lower()
 
     def pronunciations(self, w):
         """returns (list of phone lists, guessed: bool, source word)"""
@@ -112,7 +171,16 @@ class Engine:
 
     def verified_result_word(self, word):
         info = self.info[word]
-        return bool(info["pos"] and info["conf"] in ("dict", "derived") and word not in self.case_only)
+        eligible = (info["pos"] and info["conf"] in ("dict", "derived") or
+                    info["conf"] == "dict" and word in LYRIC_SPELLINGS)
+        return bool(eligible and word not in self.case_only)
+
+    def common_contraction(self, word):
+        # WordNet often omits contractions. Require a common dictionary reading.
+        if not re.fullmatch(r"[a-z]+(?:n't|'(?:ll|re|ve|m|d)|'all)|(?:he|she|it|that|here|there|what|who|let)'s", word):
+            return False
+        info = self.info[word]
+        return info["conf"] == "dict" and info["freq"] >= 4.5 and word not in self.case_only
 
     def suggest(self, q, limit=8, verified_words=False):
         q = self.normalize(q)
@@ -120,7 +188,8 @@ class Engine:
         i = bisect.bisect_left(self.sorted_words, q); out = []
         while i < len(self.sorted_words) and self.sorted_words[i].startswith(q) and len(out) < 400:
             w = self.sorted_words[i]
-            if not verified_words or self.verified_result_word(w): out.append(w)
+            if not verified_words or self.verified_result_word(w) or ("'" in q and self.common_contraction(w)):
+                out.append(w)
             i += 1
         out.sort(key=lambda w: (-self.info[w]["freq"], len(w)))
         return out[:limit]
@@ -190,6 +259,8 @@ class Engine:
                min_match=None, verified_words=False):
         w = self.normalize(word)
         if not WORD_RE.match(w): raise ValueError("invalid word")
+        original = w
+        w = self.lyric_aliases.get(w, w)
         if min_match is not None and not (isinstance(min_match, int) and not isinstance(min_match, bool) and 1 <= min_match <= 8):
             raise ValueError("invalid min_match")
         if theme and theme != "related" and theme not in self.themes: raise ValueError("unknown theme")
@@ -197,6 +268,8 @@ class Engine:
         cd = self._candidates(w)
         res = {"word": w, "known": not cd["guessed"], "confidence": self.info[w]["conf"] if w in self.info else "guess", "guessed_from": cd["src"] if cd["guessed"] else None,
                "pronunciations": [" ".join(p) for p in cd["prons"]], "perfect": [], "near": [], "slant": []}
+        if original != w:
+            res.update(word=original, reading=w)
         if verified_words:
             include = ("perfect", "near") if res["confidence"] in ("dict", "derived") else ()
         pos = set(pos) if pos else None
@@ -231,28 +304,83 @@ class Engine:
         return res
 
     # ---------------- songwriting: lyrics analysis & line helper ----------------
-    TOKEN = re.compile(r"[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*")
+    # Keep the writer's original spelling for display, fold only for lookups.
+    TOKEN = re.compile(r"[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*")
+    _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
+
+    _HELD = re.compile(r"([a-z])\1{2,}", re.I | re.ASCII)
+
+    def _held_word(self, match):
+        """Resolve stretched letters against real entries, preserving normal doubles."""
+        raw = match.group()
+        word = raw.lower()
+        if not self._HELD.search(word) or self.info.get(word, {}).get("conf") == "dict":
+            return raw
+        prefixes, start = [""], 0
+        for run in self._HELD.finditer(word):
+            fixed = word[start:run.start()]
+            start = run.end()
+            remaining = []
+            for prefix in prefixes:
+                for count in (1, 2):
+                    candidate = prefix + fixed + run[1] * count
+                    i = bisect.bisect_left(self.sorted_words, candidate)
+                    if i < len(self.sorted_words) and self.sorted_words[i].startswith(candidate):
+                        remaining.append(candidate)
+            if not remaining:
+                return raw
+            prefixes = remaining
+        best, frequency = raw, -1
+        for prefix in prefixes:
+            candidate = prefix + word[start:]
+            info = self.info.get(candidate)
+            if info and info["conf"] != "g2p" and info["freq"] > frequency:
+                best, frequency = candidate, info["freq"]
+        return best
+
+    def _lyric_reading(self, text):
+        text = text.translate(self._PUNCT)
+        if not self._HELD.search(text):
+            return text
+        return re.sub(r"[A-Za-z]+", self._held_word, text)
+
+    def lookup_tokens(self, text):
+        return self.TOKEN.findall(expand_numbers(self._lyric_reading(text)))
+
+    def lyric_key(self, raw):
+        token = raw.lower()
+        if token.endswith("in'") and self.info.get(token, {}).get("conf") == "dict":
+            return token
+        word = token.strip("'")
+        return self.lyric_aliases.get(word, word)
 
     def word_info(self, raw):
-        w = raw.lower().strip("'")
+        w = self.lyric_key(self._lyric_reading(raw))
         prons, guessed, src = self.pronunciations(w) if w else ([], True, None)
         ph = prons[0] if prons else []
         stress = "".join("/" if p[-1] in "12" else "u" for p in ph if strip(p) in VOWELS)
         if not ph: stress = "u" * max(1, len(re.findall(r"[aeiouy]+", w)))  # crude fallback
-        return {"word": raw, "norm": w, "syllables": len(stress), "stress": stress, "known": not guessed,
+        # A borrowed spelling suffix can estimate length but cannot prove
+        # the writer's stress pattern or connect two rhyme groups.
+        known = not guessed and self.info[w]["conf"] != "g2p"
+        if not known:
+            stress = "?" * max(1, len(stress))
+            prons = []
+        return {"word": raw, "norm": w, "syllables": len(stress), "stress": stress, "known": known,
                 "keys": sorted({keys(p)[0] for p in prons}), "fkeys": sorted({keys(p)[1] for p in prons})}
 
     def internal_pairs(self, words):
         """Conservative suggestions: distinct, known content words in one line."""
         picks = [
             (i, w, set(w["keys"]), set(w["fkeys"]))
-            for i, w in enumerate(words[:40])
+            for i, w in enumerate(words)
             if w["known"] and "/" in w["stress"] and len(w["norm"]) > 1
             and w["norm"] not in STOPWORDS and self.info[w["norm"]]["conf"] != "g2p"
         ]
         found = []
         for a, (i, left, exact, family) in enumerate(picks):
-            for j, right, other_exact, other_family in picks[a + 1:]:
+            for b in range(a + 1, min(a + 15, len(picks))):
+                j, right, other_exact, other_family = picks[b]
                 if j - i > 14:
                     break
                 if left["norm"] == right["norm"]:
@@ -267,8 +395,6 @@ class Engine:
                 continue
             seen.add(pair)
             unique.append({"left": left, "right": right, "tier": tier, "start": i, "end": j})
-            if len(unique) == 8:
-                break
         return unique
 
     def analyze(self, text, plan=None):
@@ -278,24 +404,40 @@ class Engine:
         ``plan`` (AABB, ABAB, …) adds ``plan_notes`` and a ``plan`` mark on each lyric line. Letters stay.
         """
         if text is None: raise ValueError("missing text")
-        if len(text) > 10000: raise ValueError("text too long")
+        # Use the same UTF-16 length and physical line budget as the offline pad.
+        if (len(text) > 60000 or text.count("\n") >= 2000
+                or len(text.encode("utf-16-le", errors="surrogatepass")) > 120000):
+            raise ValueError("For analysis, use up to 60,000 characters and 2,000 lines. Your pad text is unchanged.")
         if plan in ("", "free"): plan = None
         if plan is not None:
             if not isinstance(plan, str) or not PLAN_RE.fullmatch(plan.upper()): raise ValueError("invalid plan")
             plan = plan.upper()
         lines, scheme_parts, stanza = [], [], []
         groups = []  # (letter, perfect keys, family keys, end word) for the current stanza
-        def letter(i): return chr(65 + i) if i < 26 else "Z"
-        for raw in text.split("\n")[:400]:
+        def letter(i):
+            label = ""
+            while True:
+                i, digit = divmod(i, 26)
+                label = chr(65 + digit) + label
+                if not i: return label
+                i -= 1
+
+        def format_scheme(labels):
+            return ("·" if any(len(label) > 1 for label in labels) else "").join(labels)
+
+        def family(key):
+            return " ".join(p if p in VOWELS else FAM.get(p, p) for p in key.split())
+
+        for raw in text.split("\n"):
             sec = SECTION_RE.match(raw)
             if sec:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None,
                               "section": sec.group(1).strip()})
                 continue
-            toks = self.TOKEN.findall(raw)
+            toks = self.TOKEN.findall(expand_numbers(raw))
             if not toks:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None})
-                if stanza: scheme_parts.append("".join(stanza)); stanza = []; groups = []
+                if stanza: scheme_parts.append(format_scheme(stanza)); stanza = []; groups = []
                 continue
             ws = [self.word_info(t) for t in toks]
             end = ws[-1]; pk, fk = set(end["keys"]), set(end["fkeys"])
@@ -307,16 +449,19 @@ class Engine:
                 for g in groups:
                     if fk & g[2]: let, match = g[0], "near"; break
             if let is None:
-                let = letter(len(groups)); groups.append((let, pk, fk, end["norm"]))
-            else:
-                for i, g in enumerate(groups):
-                    if g[0] == let: groups[i] = (let, g[1] | pk, g[2] | fk, g[3])
+                let = letter(len(groups)); groups.append([let, pk, fk, end["norm"]])
+            elif match != "repeat":
+                # A single occurrence of "read" cannot link both seed and red.
+                # Keep only families consistent with every line and prior match.
+                shared = {family(k) for k in pk & g[1]} if match == "perfect" else fk & g[2]
+                exact = {k for k in g[1] | pk if family(k) in shared}
+                g[1], g[2] = exact, shared
             stanza.append(let)
             lines.append({"text": raw, "words": [{k: v for k, v in x.items() if k not in ("keys", "fkeys")} for x in ws],
                           "syllables": sum(x["syllables"] for x in ws), "stress": " ".join(x["stress"] for x in ws),
                           "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
-        if stanza: scheme_parts.append("".join(stanza))
-        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)[:10000]),
+        if stanza: scheme_parts.append(format_scheme(stanza))
+        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)),
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}
         if plan:
             notes, marks = plan_marks(lines, plan)
@@ -428,31 +573,40 @@ def plan_marks(lines, plan):
             continue
         cur.append(i)
     if cur: stanzas.append(cur)
+    def excerpt(i):
+        word = lines[i]["end"]
+        return word if len(word) <= 80 else "…" + word[-79:]
+
     for st in stanzas:
-        slots = {}
+        slots, first_by_sound = {}, {}
         for n, i in enumerate(st):
             slot = plan[n % len(plan)]
-            slots.setdefault(slot, []).append(i)
-            earlier = [j for j in slots[slot] if j != i]
-            if earlier and lines[i]["letter"] == lines[earlier[0]]["letter"]:
-                marks[i] = "hit"
-            elif earlier:
-                marks[i] = "miss"
-                notes.append('Line %d "%s" should rhyme with line %d "%s".' % (i + 1, lines[i]["end"], earlier[0] + 1, lines[earlier[0]]["end"]))
-            else:
+            group = slots.setdefault(slot, [])
+            group.append(i)
+            anchor = group[0]
+            letter = lines[i]["letter"]
+            if i == anchor:
                 marks[i] = "anchor"
-            for j in st[:n]:
-                if plan[(st.index(j)) % len(plan)] == slot: continue
-                if lines[j]["letter"] == lines[i]["letter"]:
+            elif letter == lines[anchor]["letter"]:
+                marks[i] = "hit"
+            else:
+                marks[i] = "miss"
+                notes.append('Line %d "%s" should rhyme with line %d "%s".' %
+                             (i + 1, excerpt(i), anchor + 1, excerpt(anchor)))
+            # Keep the earliest conflict in stanza order. At most eight slots.
+            first = first_by_sound.setdefault(letter, {})
+            for other, j in first.items():
+                if other != slot:
                     marks[i] = "miss"
-                    note = 'Line %d "%s" rhymes with line %d "%s", but %s wants a different sound.' % (i + 1, lines[i]["end"], j + 1, lines[j]["end"], plan)
-                    if note not in notes: notes.append(note)
+                    notes.append('Line %d "%s" rhymes with line %d "%s", but %s wants a different sound.' %
+                                 (i + 1, excerpt(i), j + 1, excerpt(j), plan))
                     break
+            first.setdefault(slot, i)
         for slot, idxs in slots.items():
             if plan.count(slot) >= 2 and len(idxs) == 1 and marks.get(idxs[0]) == "anchor":
                 i = idxs[0]
                 marks[i] = "need"
-                notes.append('"%s" still needs a rhyme.' % lines[i]["end"])
+                notes.append('"%s" still needs a rhyme.' % excerpt(i))
     return notes, marks
 # Easy landings the model glues on ("silent slow", "steady go", "distant show").
 WEAK_END = {"go", "show", "slow", "low", "woe", "so", "though", "tho"}
@@ -464,12 +618,12 @@ REDUCED = {"AH", "IH", "UH"}
 def _stem_clash(w, c):
     return (len(w) >= 4 and c.startswith(w[:4])) or w.startswith(c) or (len(c) >= 4 and w.startswith(c[:4]))
 
-def phrase_phones(toks, info, guess=None):
+def phrase_phones(toks, info, guess=None, lyric_key=None):
     """phones of a word sequence (first pronunciation of each word), grammar words destressed. None if a word is unknown
     and no `guess` function is given (guess(w) -> phone list or None)."""
     out = []
     for k, t in enumerate(toks):
-        t = t.lower().strip("'")
+        t = lyric_key(t) if lyric_key else t.lower().strip("'")
         if not t: continue
         if t in info: ph = info[t]["prons"][0].split()
         elif guess: ph = guess(t)
@@ -709,7 +863,7 @@ def _verify(self, word, items):
     guess = lambda t: (self.pronunciations(t)[0] or [None])[0]
     out, seen, pre, ends = [], set(), {}, {}
     for raw in items:
-        text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", raw.lower())).strip()
+        text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", raw.translate(self._PUNCT).lower())).strip()
         toks = text.replace("-", " ").split()
         if not toks or text in seen or toks[-1] == w or bad_ending(text, self.info, {w}): continue
         seen.add(text)
@@ -762,7 +916,7 @@ def _stressed_vowels(self, w):
 
 def _line_phones(self, toks):
     guess = lambda t: (self.pronunciations(t)[0] or [None])[0]
-    return phrase_phones(toks[-4:], self.info, guess) or []
+    return phrase_phones(toks[-4:], self.info, guess, self.lyric_key) or []
 
 def _internal(self, toks):
     """internal rhyme pairs among the line's content words (same rhyme key, different words)"""
@@ -789,7 +943,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
         for t in ("slant", "near", "perfect"):
             for c, _, _ in cd[t]: tiers[c] = t
     sv = _stressed_vowels(self, end)
-    stoks = self.TOKEN.findall(line); sph = _line_phones(self, stoks)
+    stoks = self.lookup_tokens(line); sph = _line_phones(self, stoks)
     if not hasattr(self, "assoc"): self.assoc = Assoc()
     qa = self.assoc.query(end) if self.assoc.available() and WORD_RE.match(end) else None
     evs = _svowels_ph(self.pronunciations(end)[0]) if qa else []
@@ -807,7 +961,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
         elif set(self.word_info(e)["keys"]) & set(ew["keys"]): t = "perfect"
         elif sv & _stressed_vowels(self, e): t = "assonant"
         else: t = "none"
-        toks = self.TOKEN.findall(text)
+        toks = self.lookup_tokens(text)
         filler = e in FILLER and end not in FILLER
         vm = vowel_match(sph, _line_phones(self, toks)) if t in ("perfect", "near", "slant", "assonant") else 0
         multi = max(0, vm - tail_v)
@@ -856,7 +1010,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
     ends, bags = {}, []
     for x in out:
         if x["end"] is None: continue
-        bag = {t.lower() for t in self.TOKEN.findall(x["text"]) if t.lower() not in STOPWORDS}
+        bag = {t.lower() for t in self.lookup_tokens(x["text"]) if t.lower() not in STOPWORDS}
         pen = 0
         if ends.get(x["end"], 0): pen += 15 * ends[x["end"]]
         if any(bag and len(bag & b) / len(bag | b) >= 0.6 for b in bags): pen += 25
@@ -871,8 +1025,14 @@ Engine.rank_lines = _rank_lines
 # ---------------- rhyme density (Malmi et al. 2016: mean longest vowel-sequence match per word vs the previous 15 words) ----------------
 def rhyme_density(self, text):
     seq, ends = [], []  # vowel stream (stress-less) and, per word, (index of its last vowel, word)
-    for raw in self.TOKEN.findall(text or ""):
-        w = raw.lower().strip("'"); prons = self.pronunciations(w)[0]
+    for raw in self.lookup_tokens(text or ""):
+        w = self.lyric_key(raw)
+        if w not in self.info or self.info[w]["conf"] == "g2p":
+            # Preserve the word position, but never match across a gap.
+            seq.append(None)
+            ends.append((len(seq) - 1, w))
+            continue
+        prons = self.pronunciations(w)[0]
         vs = [strip(p).replace("AO", "AA") for p in prons[0] if strip(p) in VOWELS] if prons else []
         if not vs: continue
         seq.extend(vs); ends.append((len(seq) - 1, w))
@@ -884,7 +1044,7 @@ def rhyme_density(self, text):
             pj, wj = ends[j]
             if wj == wi: continue
             n = 0
-            while pj - n >= 0 and pi - n > pj and seq[pi - n] == seq[pj - n]: n += 1
+            while pj - n >= 0 and pi - n > pj and seq[pi - n] is not None and seq[pi - n] == seq[pj - n]: n += 1
             best = max(best, n)
         tot += best
     return round(tot / (len(ends) - 1), 3)
