@@ -1,0 +1,641 @@
+# Words That Kind of Sound Similar . Com
+
+## Master acceptance checklist
+
+**Development only.** A check covers the stated behavior in the cited test. An empty box means missing, incomplete or awaiting evidence, even when a feature exists. The public build, separate phone preview and development build are distinct. Green tests alone cannot establish artistic quality, device readiness or a finished product.
+
+Keep each ID stable. Append newly discovered requirements without deleting earlier ones. Reopen affected checks after regressions. Record the revision, three successful checks and limitations before marking work complete. Review [acceptance evidence](acceptance.md), [release gates](release-checklist.md) and [research](songwriter-release.md) together. Sections 1–14 follow the original directive. Sections 0, 15 and 16 retain its objective, priority order and subsequent instructions.
+
+## 0. Product and scope
+
+- [ ] 0.1 Name the application Words That Kind of Sound Similar . Com across all surfaces
+- [ ] 0.2 Complete the existing app to a flagship commercial standard
+- [ ] 0.3 Make it comprehensive, accurate, intelligent, intuitive and enjoyable
+- [ ] 0.4 Review every feature for usefulness to songwriters
+- [ ] 0.5 Make finding the right word easier than thinking of it
+- [ ] 0.6 Establish a durable competitive advantage with measurable evidence
+
+## 1. Phonetic rhyme engine
+
+- [ ] 1.1 Build advanced phonetic matching based on actual pronunciation
+- [ ] 1.2 Model how words sound when spoken
+- [ ] 1.3 Model how words sound when sung
+- [ ] 1.4 Model how words sound when rapped
+- [x] 1.5 Perfect rhymes at exact slider setting · **S**
+- [x] 1.6 Near rhymes including orange and porridge · **S**
+- [x] 1.7 Slant rhymes in the river fixture · **T**
+- [x] 1.8 Half rhymes at the tested cutoff · **B**
+- [x] 1.9 Family rhymes in the light fixture · **T**
+- [x] 1.10 Multisyllabic matches with at least two matched syllables · **F**
+- [x] 1.11 Compound rhymes · **P30**
+- [x] 1.12 Internal rhymes late in a line · **M**
+- [x] 1.13 Mosaic rhymes · **P30**
+- [ ] 1.14 Broken rhymes including unmarked breaks
+- [x] 1.15 Additive rhymes · **L**
+- [x] 1.16 Subtractive rhymes · **L**
+- [x] 1.17 Assonance · **F**
+- [x] 1.18 Consonance · **F**
+- [x] 1.19 Alliteration with consonant clusters · **I**
+- [x] 1.20 Identical rhymes in the night fixture · **T**
+- [x] 1.21 Embedded rhymes · **F**
+- [x] 1.22 Cross-word rhymes · **P30**
+- [x] 1.23 Stressed rhymes · **P29**
+- [x] 1.24 Unstressed rhymes · **P29**
+- [x] 1.25 Masculine rhymes · **P29**
+- [x] 1.26 Feminine rhymes · **P29**
+- [x] 1.27 Double endings · **F**
+- [x] 1.28 Triple endings · **F**
+- [x] 1.29 Beginning sounds · **I**
+- [x] 1.30 Ending sounds · **S**
+- [x] 1.31 Vowel matching · **F**
+- [x] 1.32 Consonant matching · **F**
+- [x] 1.33 Rhythmic matching by stress pattern · **F**
+- [x] 1.34 Phonetic similarity across different spellings · **S**
+- [x] 1.35 Accent-dependent matching for tested sound changes · **I**
+- [x] 1.36 Pronunciation-dependent rhymes for alternate readings · **S**
+- [ ] 1.37 Creative forced rhymes
+- [x] 1.38 Phrases that rhyme with individual words · **S**
+- [x] 1.39 Individual words that rhyme with phrases · **S**
+- [x] 1.40 Match complete lines against the writer’s lyrics with known readings · **L**
+- [ ] 1.41 Research additional useful rhyme classifications
+- [ ] 1.42 Implement and verify each additional useful variation
+- [x] 1.43 Avoid spelling-only matching in sound searches · **I**
+- [ ] 1.44 Verify multiple independent dictionary sources
+- [ ] 1.45 Verify multiple data sources beyond a single database
+- [x] 1.46 Core offline rhyme search without a remote API · **O**
+
+## 2. Vocabulary and pronunciation coverage
+
+- [ ] 2.1 Audit licensing and expand to the widest legally available vocabulary
+- [ ] 2.2 Common English
+- [ ] 2.3 Uncommon English
+- [ ] 2.4 Slang
+- [ ] 2.5 Street terminology
+- [ ] 2.6 Profanity
+- [ ] 2.7 Explicit language
+- [ ] 2.8 Regional expressions
+- [ ] 2.9 Contractions
+- [ ] 2.10 Informal pronunciations
+- [ ] 2.11 Historical words
+- [ ] 2.12 Archaic words
+- [ ] 2.13 Scientific terminology
+- [ ] 2.14 Medical terminology
+- [ ] 2.15 Technical terminology
+- [ ] 2.16 Proper names
+- [ ] 2.17 Geographical names
+- [ ] 2.18 Abbreviations
+- [ ] 2.19 Acronyms
+- [ ] 2.20 Compound words
+- [ ] 2.21 Hyphenated words
+- [ ] 2.22 Numbers pronounced aloud across formats
+- [ ] 2.23 Recognizable non-dictionary expressions
+- [ ] 2.24 Commonly spoken phonetic variations
+- [ ] 2.25 American English coverage
+- [ ] 2.26 British English coverage
+- [ ] 2.27 Scottish English coverage
+- [ ] 2.28 Irish English coverage
+- [ ] 2.29 Australian English coverage
+- [ ] 2.30 Canadian English coverage
+- [ ] 2.31 New Zealand English coverage
+- [ ] 2.32 Yorkshire English coverage
+- [ ] 2.33 Other English pronunciation variations
+- [ ] 2.34 Clearly identify regional matches
+- [ ] 2.35 Clearly identify unconventional matches
+- [ ] 2.36 Exclude meaningless padding
+- [ ] 2.37 Exclude invented words
+- [ ] 2.38 Exclude irrelevant results
+
+## 3. Intelligent sound matching
+
+- [x] 3.1 Analyze phonemes including individual vowel sounds · **I**
+- [x] 3.2 Analyze consonant sounds and clusters · **I**
+- [x] 3.3 Count syllables in a phrase · **S**
+- [x] 3.4 Match syllable stress · **F**
+- [x] 3.5 Account for sound placement at both ends · **F**
+- [x] 3.6 Account for alternate pronunciations · **S**
+- [ ] 3.7 Handle silent letters
+- [ ] 3.8 Handle dropped consonants
+- [x] 3.9 Recognize stretched vowels · **P28**
+- [x] 3.10 Handle connected speech in tested contractions · **L**
+- [x] 3.11 Apply selected regional sound changes · **I**
+- [ ] 3.12 Handle singing pronunciation
+- [ ] 3.13 Handle rap pronunciation
+- [x] 3.14 Handle natural speech compression in the tested phrase · **L**
+- [x] 3.15 Compare cadence and rhythmic compatibility · **F**
+- [x] 3.16 Let writers deliberately bend pronunciation with Read as · **L**
+- [x] 3.17 Search the anchor word Forget · **S**
+- [x] 3.18 Return Regret for Forget · **S**
+- [x] 3.19 Return Upset for Forget · **S**
+- [x] 3.20 Return Cigarette for Forget · **S**
+- [x] 3.21 Return Silhouette for Forget · **S**
+- [x] 3.22 Return Internet for Forget · **S**
+- [x] 3.23 Return Better yet for Forget · **S**
+- [x] 3.24 Return Never met for Forget · **S**
+- [x] 3.25 Return Place your bet for Forget · **S**
+- [x] 3.26 Return Heavy debt for Forget · **S**
+- [x] 3.27 Return Breaking a sweat for Forget · **S**
+- [x] 3.28 Return Something I said for Forget · **S**
+- [x] 3.29 Evaluate the relative order of all eleven examples by phonetic compatibility · **P35**
+- [x] 3.30 Widen matches incrementally at tested slider boundaries · **B**
+- [ ] 3.31 Keep the strongest initial suggestions useful as searches widen
+
+## 4. Optional search controls
+
+- [x] 4.1 Rhyme strictness · **S**
+- [x] 4.2 Number of syllables · **F**
+- [x] 4.3 Number of words · **S**
+- [x] 4.4 Pronunciation override · **L**
+- [x] 4.5 Accent adjustment · **I**
+- [x] 4.6 Starting sound · **F**
+- [x] 4.7 Ending sound · **F**
+- [x] 4.8 Syllable stress · **F**
+- [x] 4.9 Common vocabulary · **F**
+- [x] 4.10 Uncommon vocabulary · **F**
+- [ ] 4.11 Explicit language control and coverage
+- [x] 4.12 Single words only · **F**
+- [x] 4.13 Phrases only · **S**
+- [x] 4.14 Part of speech · **F**
+- [x] 4.15 Emotional tone with the grief fixture · **M**
+- [ ] 4.16 Musical genre
+- [ ] 4.17 Thematic relevance
+- [x] 4.18 Rhythmic compatibility · **F**
+- [x] 4.19 Exact to creative slider with tested thresholds · **B**
+- [ ] 4.20 Validate continuous perceived strength across the full slider
+- [ ] 4.21 Simple default experience for first-time users
+- [ ] 4.22 Advanced features available on demand without clutter
+
+## 5. Songwriter intelligence
+
+- [x] 5.1 Accept a word · **S**
+- [x] 5.2 Accept a phrase · **S**
+- [x] 5.3 Accept a sentence · **L**
+- [x] 5.4 Accept a verse · **L**
+- [x] 5.5 Analyze a 405-line song without truncating lines · **L**
+- [x] 5.6 Verify complete-song behavior at and beyond documented limits · **P38**
+- [x] 5.7 Recognize the tested AA rhyme pattern · **U**
+- [x] 5.8 Identify potential internal rhymes within a line · **M**
+- [ ] 5.9 Identify multisyllabic opportunities
+- [ ] 5.10 Identify lyric syllable counts
+- [ ] 5.11 Identify lyric cadence
+- [ ] 5.12 Identify repeated vocabulary
+- [x] 5.13 Offer compatible replacement words by dictionary sense · **D**
+- [ ] 5.14 Identify possible rhyme combinations
+- [ ] 5.15 Keep intelligent suggestions optional
+- [ ] 5.16 Preserve intended meaning
+- [ ] 5.17 Preserve intended emotion
+- [ ] 5.18 Preserve vocabulary
+- [ ] 5.19 Preserve individual personality
+- [ ] 5.20 Never rewrite original lyrics without permission across all tools
+
+## 6. Dictionary, thesaurus and modes
+
+- [x] 6.1 Expand available WordNet definitions in one tap · **H**
+- [ ] 6.2 Pronunciation for each result where available
+- [ ] 6.3 Audio pronunciation where available
+- [ ] 6.4 Syllable breakdown
+- [x] 6.5 Stressed syllables · **P29**
+- [ ] 6.6 Parts of speech
+- [ ] 6.7 Synonyms
+- [ ] 6.8 Antonyms
+- [ ] 6.9 Example usage
+- [ ] 6.10 Related expressions
+- [x] 6.11 Alternative pronunciations · **P29**
+- [ ] 6.12 Rhyme classification
+- [ ] 6.13 Rhyme strength
+- [ ] 6.14 Explain why a match rhymes
+- [ ] 6.15 Expose all available details in a single tap
+- [x] 6.16 Rhymes only mode · **S**
+- [x] 6.17 Related words only mode · **S**
+- [x] 6.18 Rhymes and related words mode · **S**
+- [ ] 6.19 Verify no thematic leakage into rhymes-only results for every filter combination
+
+## 7. Mobile experience and continuity
+
+- [ ] 7.1 Design primarily for smartphones including Samsung Galaxy A16
+- [ ] 7.2 Verify mobile-first layout in portrait and landscape
+- [ ] 7.3 Effortless one-handed operation
+- [ ] 7.4 Large comfortable touch targets throughout
+- [ ] 7.5 Immediate search response
+- [ ] 7.6 Minimal typing
+- [ ] 7.7 Logical navigation
+- [ ] 7.8 No unnecessary screens
+- [x] 7.9 No horizontal scrolling across six tested result widths · **H**
+- [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
+- [ ] 7.11 No horizontal scrolling in remaining states including zoom
+- [ ] 7.12 No clutter
+- [ ] 7.13 No excessive animations
+- [ ] 7.14 No intrusive pop-ups
+- [ ] 7.15 No frustrating double taps
+- [ ] 7.16 No accidental loss of searches
+- [ ] 7.17 No keyboard obstruction
+- [ ] 7.18 Easily accessible search bar
+- [ ] 7.19 Smooth continuous scrolling
+- [ ] 7.20 Persistent search history
+- [x] 7.21 Restore unsent search and line drafts after reload · **D**
+- [x] 7.22 Recover deep result position with browser Back offline · **R**
+- [ ] 7.23 Verify Back and Forward across all navigation paths
+- [x] 7.24 One-tap copying with offline fallback and retry · **C**
+- [x] 7.25 Save favorites across reloads · **H**
+- [x] 7.26 Saved collections · **P34**
+- [x] 7.27 Multiple undo and redo steps for lyric edits · **U**
+- [x] 7.28 Undo saved-word and collection changes · **P34**
+- [x] 7.29 Offline search after service-worker reload · **O**
+- [ ] 7.30 Verify offline coverage of every feasible tool
+- [ ] 7.31 Restore the submitted search automatically
+- [ ] 7.32 Restore filters automatically
+- [ ] 7.33 Restore scroll position automatically
+- [x] 7.34 Restore expanded results after reload · **H**
+- [ ] 7.35 Verify all four states when navigating between screens
+- [ ] 7.36 Verify all four states when switching applications
+- [ ] 7.37 Verify all four states on refresh
+- [ ] 7.38 Verify all four states on returning later
+
+## 8. Visual design
+
+- [ ] 8.1 Polished, timeless professional interface
+- [ ] 8.2 Warm dark-cream or beige background
+- [ ] 8.3 Rich readable brown typography
+- [ ] 8.4 Subtle borders around individual results
+- [ ] 8.5 Comfortable spacing
+- [ ] 8.6 Excellent contrast in every state
+- [ ] 8.7 Clear visual hierarchy
+- [ ] 8.8 Refined typography
+- [x] 8.9 Optional dark mode control · **H**
+- [x] 8.10 Adjustable text size control · **H**
+- [ ] 8.11 Avoid bright yellow
+- [ ] 8.12 Avoid excessive decoration
+- [ ] 8.13 Avoid cheap-looking gradients
+- [ ] 8.14 Avoid generic AI-generated aesthetics
+- [x] 8.15 Clean vertical numbering from 1 through 30 in the common view · **O**
+- [ ] 8.16 Verify displayed counts for the six sample rows and word and syllable alignment in every row
+- [x] 8.17 Verify Regret has an engine count of 2 syllables · **T**
+- [x] 8.18 Verify Upset has an engine count of 2 syllables · **T**
+- [x] 8.19 Verify Debt has an engine count of 1 syllable · **T**
+- [x] 8.20 Verify Cigarette has an engine count of 3 syllables · **T**
+- [x] 8.21 Verify Silhouette has an engine count of 3 syllables · **T**
+- [x] 8.22 Verify Better yet has an engine count of 3 syllables · **T**
+- [ ] 8.23 Check prolonged scanning of hundreds of results for eye fatigue
+- [x] 8.24 Keep secondary information expandable · **H**
+- [ ] 8.25 Keep primary results clean and readable
+
+## 9. Result quality
+
+- [ ] 9.1 Rank strongest matches first with justified relevance tradeoffs
+- [x] 9.2 Exclude duplicate result strings across the 5,000-query sample · **A**
+- [ ] 9.3 Remove remaining meaningless results
+- [x] 9.4 Distinguish rhymes from loose associations · **S**
+- [ ] 9.5 Flag unconventional pronunciations
+- [ ] 9.6 Never fabricate definitions
+- [ ] 9.7 Never fabricate pronunciation data
+- [ ] 9.8 Remove arbitrary result limits and verify paths beyond the 30-common shortcut
+- [ ] 9.9 Make every legitimate match discoverable
+- [x] 9.10 Best-match ranking with varied equally strong endings · **V**
+- [x] 9.11 Sort by syllables · **F**
+- [x] 9.12 Sort alphabetically · **F**
+- [x] 9.13 Sort by popularity · **F**
+- [x] 9.14 Sort by rhyme strength · **F**
+- [x] 9.15 Explain the original ranking system to the writer · **P35**
+- [ ] 9.16 Verify phonetic distance contributions
+- [ ] 9.17 Verify stress alignment contributions
+- [ ] 9.18 Verify vowel similarity contributions
+- [ ] 9.19 Verify consonant similarity contributions
+- [ ] 9.20 Verify rhythmic compatibility contributions
+
+## 10. Performance and reliability
+
+- [ ] 10.1 Optimize for affordable smartphones
+- [ ] 10.2 Optimize for midrange smartphones
+- [ ] 10.3 Local results within 100 ms for typical searches on representative hardware
+- [ ] 10.4 Initial usable interface within two seconds under representative mobile conditions
+- [ ] 10.5 Smooth scrolling through thousands of results
+- [ ] 10.6 Measure and minimize battery consumption
+- [ ] 10.7 Measure and minimize memory consumption
+- [ ] 10.8 Measure and minimize mobile data consumption
+- [ ] 10.9 Reliable slow-connection operation
+- [ ] 10.10 Graceful recovery from interrupted connections
+- [ ] 10.11 Review and eliminate unnecessary external dependencies
+- [x] 10.12 Core rhyme engine without paid AI · **O**
+- [ ] 10.13 Verify installable progressive web app
+- [ ] 10.14 Verify home-screen icon
+- [ ] 10.15 Verify standalone operation
+
+## 11. Competitive research
+
+- [ ] 11.1 Research RhymeZone
+- [ ] 11.2 Research Rhymer
+- [ ] 11.3 Research RapPad
+- [ ] 11.4 Research MasterWriter
+- [ ] 11.5 Research LyricStudio
+- [ ] 11.6 Research B-Rhymes
+- [ ] 11.7 Research additional leading rhyme and songwriting products
+- [ ] 11.8 Document each competitor’s strengths
+- [ ] 11.9 Document each competitor’s weaknesses
+- [ ] 11.10 Document missing features per competitor
+- [ ] 11.11 Document recurring user complaints with evidence
+- [ ] 11.12 Independently develop and evaluate better solutions
+- [ ] 11.13 Continue investigating overlooked needs of experienced songwriters
+
+## 12. Testing and quality assurance
+
+- [ ] 12.1 Run comprehensive automated checks
+- [ ] 12.2 Run comprehensive manual checks
+- [x] 12.3 Test thousands of representative searches · **A**
+- [x] 12.4 Orange returns porridge · **S**
+- [x] 12.5 Purple returns circle · **S**
+- [x] 12.6 Silver returns quicksilver · **S**
+- [x] 12.7 Month returns once · **S**
+- [x] 12.8 Wolf returns werewolf · **S**
+- [x] 12.9 Rhythm returns prism · **S**
+- [x] 12.10 World returns curled · **S**
+- [x] 12.11 Love returns glove · **S**
+- [x] 12.12 Forget returns all eleven requested matches · **S**
+- [x] 12.13 Memory returns emery · **S**
+- [x] 12.14 Beautiful returns dutiful · **S**
+- [x] 12.15 Everything returns thing · **S**
+- [x] 12.16 Yesterday returns day · **S**
+- [x] 12.17 Impossible returns possible · **S**
+- [x] 12.18 Butterfly returns fly · **S**
+- [x] 12.19 Underground returns ground · **S**
+- [x] 12.20 Test complete phrases · **S**
+- [ ] 12.21 Test slang
+- [x] 12.22 Test misspelling fogret · **S**
+- [x] 12.23 Test regional pronunciation adjustments · **I**
+- [x] 12.24 Test multisyllabic lyrics · **P28**
+- [ ] 12.25 Check quoted lyrics, elisions and slang in full verses
+- [x] 12.26 Check misspellings and regional variants in multisyllabic lyrics · **P28**
+- [x] 12.27 Measure exact-ending consistency · **A**
+- [ ] 12.28 Measure actual rhyme accuracy against independently reviewed examples
+- [x] 12.29 Measure sample coverage and empty searches · **A**
+- [ ] 12.30 Measure vocabulary coverage by category
+- [ ] 12.31 Measure result relevance
+- [ ] 12.32 Measure search speed on representative device profiles
+- [ ] 12.33 Measure accessibility
+- [ ] 12.34 Measure memory usage
+- [ ] 12.35 Measure mobile usability
+- [ ] 12.36 Compare actual results with leading competitors using identical search terms
+- [ ] 12.37 Apply identical evaluation criteria to all competitors
+- [ ] 12.38 Investigate each failure including empty searches
+- [ ] 12.39 Correct root causes
+- [ ] 12.40 Repeat corrected tests and regressions three times
+- [ ] 12.41 Keep scoring impartial and publish adverse results
+
+## 13. Autonomous development and release
+
+- [ ] 13.1 Inspect the existing app and preserve working behavior
+- [ ] 13.2 Independently identify weaknesses
+- [ ] 13.3 Independently identify missing functionality
+- [ ] 13.4 Independently identify bugs
+- [ ] 13.5 Independently identify opportunities for improvement
+- [ ] 13.6 Continue through implementation
+- [ ] 13.7 Continue through testing
+- [ ] 13.8 Continue through correction
+- [ ] 13.9 Continue through optimization
+- [ ] 13.10 Continue through refinement
+- [ ] 13.11 Deliver the working product beyond plans, mockups, prototypes and partial implementations
+- [ ] 13.12 Handle routine technical decisions without repeated interruptions
+- [ ] 13.13 Commit meaningful verified improvements to the connected development branch
+- [ ] 13.14 Deploy to the live application only if later authorized
+- [ ] 13.15 Maintain version history
+- [ ] 13.16 Maintain backups
+- [ ] 13.17 Verify rollback capability
+- [ ] 13.18 Never deploy known broken functionality
+
+## 14. Final acceptance and reporting
+
+- [ ] 14.1 Review from a professional songwriter’s perspective
+- [ ] 14.2 Review from a professional rapper’s perspective
+- [ ] 14.3 Review from a beginner’s perspective
+- [ ] 14.4 Review from a recording artist’s perspective
+- [ ] 14.5 Review from a mobile accessibility specialist’s perspective
+- [ ] 14.6 Review from a senior software engineer’s perspective
+- [ ] 14.7 Review from a professional interface designer’s perspective
+- [ ] 14.8 Review from a demanding everyday smartphone user’s perspective
+- [ ] 14.9 Correct every significant weakness discovered
+- [ ] 14.10 Repeat the missing-feature review
+- [ ] 14.11 Repeat the speed review
+- [ ] 14.12 Repeat the simplicity review
+- [ ] 14.13 Repeat the accuracy review
+- [ ] 14.14 Repeat the readability review
+- [ ] 14.15 Repeat the songwriter frustration review
+- [ ] 14.16 Evaluate why a songwriter would choose this app over competing products
+- [ ] 14.17 Implement and verify every worthwhile improvement reasonably achievable
+- [ ] 14.18 Avoid claims of perfection or worldwide superiority without supporting measurements
+- [ ] 14.19 Deliver the fully functional application
+- [ ] 14.20 Report verified test results
+- [ ] 14.21 Report deployment status
+- [ ] 14.22 Report performance measurements
+- [ ] 14.23 Disclose remaining limitations honestly
+
+## 15. Final priority order, highest first
+
+- [ ] 15.1 1. Rhyme accuracy and comprehensiveness
+- [ ] 15.2 2. Ease of use
+- [ ] 15.3 3. Mobile usability
+- [ ] 15.4 4. Result relevance
+- [ ] 15.5 5. Speed
+- [ ] 15.6 6. Readability
+- [ ] 15.7 7. Reliability
+- [ ] 15.8 8. Professional appearance
+- [ ] 15.9 9. Advanced functionality
+- [ ] 15.10 Confirm a powerful app can be used immediately without instructions
+
+## 16. Latest instructions and handoff
+
+- [ ] 16.1 Check current instructions and repository before each change
+- [ ] 16.2 Read the original directive and acceptance evidence and avoid duplicating prior work
+- [ ] 16.3 Inspect development and main’s separate phone preview without modifying main
+- [ ] 16.4 Choose the highest-impact reproducible remaining issue
+- [ ] 16.5 Protect other work and the active published app and phone preview
+- [ ] 16.6 Use no paid services and send no messages to other people
+- [ ] 16.7 Maintain this numbered checklist and record evidence for each completed item
+- [ ] 16.8 Triple-check changes and regressions before checking them off
+- [ ] 16.9 Resolve all independently achievable work before requesting a phone test
+- [ ] 16.10 Reconcile preview-only features including protected draft versions on development
+- [ ] 16.11 Verify the exact candidate and a phone-accessible path without changing protected deployments
+- [ ] 16.12 Withhold routine updates and readiness claims until only the handset test remains
+- [ ] 16.13 Perform the final physical Samsung Galaxy A16 test with the user
+- [ ] 16.14 Record phone feedback and correct outstanding failures before final acceptance
+
+## Evidence register
+
+December 15, 2026, Pacific time. Tested the static development engine at `ab7c561` in local Chromium, using three fresh runs of each of the following [browser tests](../tests/test_static.py). The two new tests F and T are included with this checklist. Each pass covered 14 cases, including 20 nonempty filter, sound and sort checks in F. A preliminary multi-syllable probe returned no matches for “never met” at a minimum of two matched syllables. F uses “river” to exercise a nonempty set. The original phrase recall case remains in S. Investigate multi-syllable phrase recall separately.
+
+- **S** `test_sound_search`
+- **I** `test_indexed_initial_sounds_offline`
+- **L** `test_performance_readings_and_own_lines`
+- **B** `test_slider_thresholds_and_phrase_recall`
+- **F** `test_sound_filter_and_sort_matrix`
+- **T** `test_directive_syllables_and_rhyme_classes`
+- **M** `test_mood_and_unusual_phones`
+- **O** `test_numbered_verified_rhymes_work_offline`
+- **U** `test_offline_pad_edit_history`
+- **R** `test_back_recovers_deep_result_offline`
+- **C** `test_offline_copy_retries_and_denial`
+- **H** `test_sound_sheet`
+- **D** `test_drafts_and_synonyms`
+- **V** `test_repeated_endings_beyond_first_window`
+- **A** [Index and sound audit](../tools/audit-sounds.js) run three times using the same deterministic 5,000 queries. Each run returned 4,592 nonempty searches, 408 empty searches, 3,453 with at least ten results, 160,927 exact matches, zero exact-key disagreements, zero duplicate result strings and zero missing index entries. There were 14 vowel-free readings. This measures consistency and sample coverage. The 408 empty searches remain subject to review.
+
+## Follow-up cases
+
+- [x] 17.1 Review multi-syllable phrase recall for “never met” and similar stress patterns before changing scoring. · **P28**
+- [x] 17.2 Triage remaining empty default searches against prior investigations. Do not pad results. · **P31**
+- [x] 17.3 Review all 14 vowel-free readings and their explanations. · **P29**
+
+- [x] 17.4 Offer separate two- and three-vowel ending filters without changing strict phone matching. · **P28**
+- [ ] 17.5 Evaluate the musical usefulness of the vowel matches across varied delivery and stress patterns.
+
+### P28 · December 15, 2026
+
+Three local Chromium passes on the changes based on `35f2eda` ran 16 focused cases each, including `test_held_notes_and_alternate_words_offline` and `test_multisyllable_phrase_vowels_offline`. Three additional passes reran the phrase case with `test_multisyllable_personal_lines_offline`. The fixtures cover 12 phrases, two misspelled endings, an optional nasal merger, held vowels with alternate readings, strict cutoffs, and offline reload. The 5,000-query comparison also ran three times. See [acceptance evidence](acceptance.md). These checks cover the tested spellings and pronunciations. They do not assess musical taste or a physical handset.
+
+- [ ] 17.6 Investigate variable cold HTTP p99 under 16 concurrent requests. See the two attempts on 4935592 in the acceptance evidence. Keep the existing 200 ms gate.
+
+- [x] 17.7 Reject empty vowel sequences in assonance and distinguish the selected reading from alternatives. · **P29**
+- [ ] 17.8 Evaluate stress labels for secondary accents and words stressed differently in performance.
+
+### P29 · December 15, 2026
+
+Three offline Chromium passes on the changes based on `7ac2ab4` verified the stress filters, matched pronunciation first, alternative readings, stressed and reduced endings and the masculine and feminine labels in `test_stress_and_vowelless_details_offline`. Separate UI checks exercised all 14 vowel-free readings three times. Three 5,000-query comparisons found zero default matches lost or added. See [scope and measurements](acceptance.md). Checks concern recorded stress patterns, not how a singer will stress any particular line.
+
+- [x] 17.9 Keep identical readings discoverable by their exact word spans and check alternate final pronunciations in both directions. · **P30**
+- [ ] 17.10 Evaluate partial and stress-shifted compound matches separately from strict matches and review uncertain expression boundaries.
+
+### P30 · December 15, 2026
+
+Three local Chromium passes of `test_compound_rhyme_boundaries_offline` checked the development filters with 14 paired lyric cases, a built-in expression, performed overrides and 360 × 800 touch controls. These checks cover strict compound endings and both directions of word-boundary matching. Three broader regression passes and three deterministic default audits are recorded in [acceptance evidence](acceptance.md). They do not validate every possible sung or near-rhyme interpretation.
+
+- [x] 17.11 Verify the common profanity option on rhymes, hyphenated phrases, autocomplete and spelling corrections with innocent substring controls and opt-out recovery. · **P31**
+- [ ] 17.12 Review contextual meanings, regional terms, deliberate obfuscations and suggestions outside search. Keep original lyrics intact.
+- [x] 17.13 Provide a clearly labeled opt-in route to shorter vowel echoes for the eight unresolved queries in P31. Verify the distinction from stressed-tail rhymes and avoid irrelevant padding. · **P32**
+
+### P31 · December 15, 2026
+
+Based on 51c4787, three local Chromium passes each passed 20 focused tests including the offline 360 × 800 search preference regression. Three comparisons preserved 443,653 default rows each. Three offline audits of the same 5,000 queries traced all 408 empty defaults to matching constraints with valid vowel readings. At flexibility 46, 331 returned results. Another 69 returned results at 100. See [acceptance evidence](acceptance.md) for all eight outstanding cases and the independent suffix comparison. This completes triage only. Broader explicit content coverage and handset testing remain open.
+
+- [ ] 17.14 Reduce the first vowel echo lookup cost and measure switching accents on mobile. Check perceived relevance on long lists and with alternate deliveries.
+
+### P32 · December 15, 2026
+
+Based on d55f474. Three offline checks of all eight P31 searches found 5,984 partial matches per pass. All shared at least two ending vowels and the entire final consonant sequence. None were labeled perfect. Three local Chromium passes each passed 22 cases and three 5,000-query comparisons preserved all 443,653 default rows. See [acceptance evidence](acceptance.md) for the independent scan, timing and limits. This verifies sound agreement and opt-in behavior. Musical usefulness remains open under 17.5.
+
+- [x] 17.15 Reuse one set of vowel pair indexes across accent changes and compare search time, retained heap and ranked output in local Chromium. · **P33**
+
+### P33 · December 15, 2026
+
+Based on 11e90cd. Three passes each compared 180 echo searches (85,869 rows) and 5,000 default searches (443,653 rows) with unchanged ranking and scores. Each of three local Chromium runs passed 23 focused cases. First echo lookup for warmongering took 76, 55 and 59 ms after loading the app. See [acceptance evidence](acceptance.md) for comparison details. 17.14 stays open for representative hardware and perceived relevance.
+
+- [x] 17.16 Preserve other collections on undo, reject stale undo and keep malformed collection data untouched. · **P34**
+- [ ] 17.17 Investigate simultaneous edits across tabs and recovery after writes fail and browser storage becomes available again.
+
+### P34 · December 16, 2026
+
+Based on 27f7dfe. Three local Chromium runs each passed 26 focused cases, including the offline saved collection regression at 360 × 800. Three additional runs checked two tabs, refresh and stale undo at 320 × 640. Three passes each with storage denied and full checked tab-only collection recovery. Checks 7.26 and 7.28 cover named snapshots and independent one-step word and collection undo/redo in the active tab. See [acceptance evidence](acceptance.md) for scope and limitations.
+
+- [x] 17.18 Honor all six sort choices within the 30 common rhymes view and retain the same shortlist and numbering. · **P35**
+- [x] 17.19 Compare final secondary stress with a voiced coda change across varied delivery. Review the order of internet and something I said before changing weights. · **P36, P37**
+
+### P35 · December 16, 2026
+
+Based on 226a75b. Three local Chromium passes each passed 27 cases. Three 5,000-query comparisons preserved all 443,653 default rows and checked point sums per pass. Three separate offline runs reproduced the order of all eleven examples. See [acceptance evidence](acceptance.md) for the phonetic review. 3.29 covers evaluation only. 9.15 covers the Best match points and ordering explanation on sound results.
+
+- [x] 17.20 Apply the reduced stress shift threshold in either direction and show when a weak vowel needs emphasis. Verify alternate readings remain eligible. · **P36**
+- [ ] 17.21 Review the reduced readings in the source dictionary, particularly entries with no primary or secondary stress, against independent pronunciations.
+
+### P36 · December 16, 2026
+
+Based on 404ae20. Three local Chromium passes each passed 28 focused cases. Three comparisons of 5,000 queries found 42 changed lists per pass. All 272 rows removed from default results remained available at maximum flexibility. See [acceptance evidence](acceptance.md) for the stress and coda comparison. 17.8 and 17.19 remain open for performed readings beyond modeled adjustments.
+
+- [x] 17.22 Let writers favor final secondary stress explicitly, label the adjustment and keep reduced vowels and strict dictionary results separate. · **P37**
+- [ ] 17.23 Compare the optional emphasis ranking against sung and rapped performances and review whether the preference should vary by cadence.
+
+### P37 · December 16, 2026
+
+Based on 4fcc2c9. Three local Chromium runs each passed 29 focused cases. Three comparisons each preserved all 443,381 default rows and three 48-case order checks verified both delivery settings. 17.19 covers the modeled comparison only. See [acceptance evidence](acceptance.md) for threshold and ordering checks. Listener preference and physical device testing remain open.
+
+- [x] 17.24 Clear obsolete lyric results on analysis failure, discard delayed responses after edits and stop multisyllable matches at missing readings. · **P38**
+- [ ] 17.25 Review estimated end-word rhyme letters, cadence and density for unknown vocabulary and compare alternate line readings.
+
+### P38 · December 16, 2026
+
+Based on 3171eeb. Three local Chromium runs each passed 31 focused cases. Each included 342 lyric lines, the combined 60,000-character and 2,000-line boundary, both independent overflows and recovery. Three delayed-response comparisons showed no stale replacement after the fix. See [acceptance evidence](acceptance.md) for scope. The checks concern static pad limits and preservation, not the accuracy of every lyric analysis.
+
+- [x] 17.26 Exclude borrowed and generated readings from automatic lyric rhyme keys, stress claims and density matches. Preserve visible estimated counts and literal repetition. · **P39**
+- [x] 17.27 Prevent incompatible alternate ending sounds from sharing a stanza letter through one ambiguous word. Distinguish the 27th group in both engines. · **P39**
+- [x] 17.28 Compare inferred stanza readings with the cadence, density and internal links shown for each line. Allow the writer to choose a specific reading when they disagree. · **P43**
+- [x] 17.29 Review the Python analysis limits of 10,000 characters and 400 lines against the static pad and eliminate silent truncation. · **P40**
+- [ ] 17.30 Review common generated readings for verified dictionary alternatives and measure the loss of useful lyric matches after excluding estimates.
+
+### P39 · December 16, 2026
+
+Based on c0fcd96. Three passes each covered 182 Python tests, 37 Chromium cases and 8,192 constructed alternate-reading triples. See [acceptance evidence](acceptance.md). 17.25 stays open because cadence and density may still use a different dictionary reading from the stanza. No physical phone results.
+
+- [x] 17.31 Include internal pairs after word 40 and beyond eight distinct pairs on the Python path while retaining the same 14-position window as static. · **P40**
+- [x] 17.32 Preserve target scheme notes and earliest conflicts without scanning every earlier line for each plan mark. · **P40**
+- [x] 17.33 Wrap long schemes on the server pad at 360 px and make the density calculation and examples available by touch and keyboard in the offline pad. · **P40**
+- [ ] 17.34 Profile rendering and editing 2,000 lines on mobile, including long uninterrupted text, repeated plan errors and keyboard navigation.
+- [ ] 17.35 Evaluate a rhyme length distribution and a syllable coverage measure separately from vowel density. Test against manually annotated performances.
+
+### P40 · December 16, 2026
+
+Based on 6293fab. Three passes of 185 Python cases, focused browser suites, long input and offline reload checks. See [acceptance evidence](acceptance.md) for individual scopes, timings and the RapPad review. The phone preview remains separate.
+
+- [x] 17.36 Resolve 73 missing-apostrophe spellings to CMUdict readings without overriding established bare spellings. Identify the reading and preserve original pad text offline. · **P41**
+- [x] 17.37 Distinguish dictionary alternatives that drop a final consonant in End rhyme. Prefer retaining that sound in otherwise tied Best match results and respect explicit pronunciation selection. · **P41**
+- [ ] 17.38 Review ambiguous bare spellings such as cant, wont, ill and talkin. Offer explicit, context-sensitive alternatives without changing the original text.
+- [ ] 17.39 Check other forms of consonant reduction, contractions with multiple omitted marks and the effect of ranking adjustments on performed lines.
+
+### P41 · December 16, 2026
+
+Based on dcb7794. Three passes of 186 Python tests, focused Chromium regressions, 73 spelling comparisons, 38 alternate-ending cases and two 5,000-query audits. See [acceptance evidence](acceptance.md). 17.30 remains open for other generated words and independent judgments of usefulness. No change to the phone preview.
+
+- [x] 17.40 Offer optional apostrophe readings for 13 ambiguous search spellings, preserve the original input, allow switching back and restore the choice offline. · **P42**
+- [x] 17.41 Exclude a manually supplied Read as ending from its own sound results and personal lyric lines. Verify existing held-note choices and cross-word matches. · **P42**
+- [x] 17.42 Extend explicit spelling choices to individual pad occurrences and review presentation for several ambiguous words in a long line. · **P43**
+
+### P42 · December 16, 2026
+
+Based on 047e70d. Three local Chromium passes each covered 22 focused tests and compared 440,996 default rows. The search now supports phrase-specific choices. The pad still needs independent control over each performance, so 17.28 and broader contextual review under 17.38 stay open.
+
+- [ ] 17.43 Evaluate automatic reading selection across the whole stanza and explain disagreements before the writer chooses a reading.
+- [ ] 17.44 Review preservation of chosen readings when moving, undoing or editing lines and extend the feature beyond the static pad.
+
+### P43 · December 16, 2026
+
+Based on 671aa4e. Three passes each covered 38 focused browser checks and 16,110 explicit dictionary readings. 17.28 and 17.42 cover manual selection on the static pad only. See [acceptance evidence](acceptance.md) for controls, limitations and measurements.
+
+
+- [x] 17.45 Preserve a manual reading on a unique unchanged line reordered in one static pad edit, restore choices on undo and redo of text edits, and recover after clear and undo offline. · **P44**
+- [ ] 17.46 Review repeated chorus identity and cut followed by a separate paste, including changes made while a redo is available.
+
+### P44 · December 16, 2026
+
+Based on 02a6739. Three local Chromium passes each completed 38 checks including a 320 px offline regression for restored pronunciation and scheme. See [acceptance evidence](acceptance.md) for boundaries and comparative review. 17.44 remains open for broader preservation and other analysis paths.
+
+
+- [x] 17.47 Honor explicit pad readings in offline My lyric lines searches, including repeated lines with different sounds, connected speech and spoken numbers. · **P45**
+- [ ] 17.48 Review and supplement missing noun and verb readings in both indexes, beginning with the final consonants of refuse and house. Verify source rights, ranking and pronunciation selection.
+- [ ] 17.49 Check automatic refresh of personal matches when returning from an edited draft and whether device speech reflects a selected reading.
+
+### P45 · December 16, 2026
+
+Based on b876e15. Three runs of 39 browser tests plus dictionary and repeated-line checks. See [acceptance evidence](acceptance.md). 17.44 remains open for the Python service and other consumers of chosen sounds.
+
+
+- [x] 17.50 Add six missing readings for house, mouth, entrance, refuse, row and does. Preserve previous indices, check reciprocal rhymes, offline selection, Python and static rankings and bundle the CMUdict notice. · **P46**
+- [ ] 17.51 Investigate Python generation 1 and 2 collection stalls during dictionary searches without hiding latency or disabling collection across the host.
+- [ ] 17.52 Distinguish uncommon senses in the pronunciation picker and review default ranking for does and row with writers.
+- [ ] 17.53 Triple-check failure annotations from 1b1d5c2 with synthetic test, fixture and browser errors, including sensitive data handling.
+
+### P46 · December 16, 2026
+
+Based on 1b1d5c2. Three passes each included 200 Python cases, 21 browser checks and 3,000 sampled lookups. See [acceptance evidence](acceptance.md) for timing outliers and source review. Broader lexical coverage under 17.48 stays open.
+
+
+- [x] 17.54 Provide short usage examples for 56 readings of 25 ambiguous words in static search and pad controls. Explain the matching reading and distinguish supplemental phones from CMUdict in result details. · **P47**
+- [x] 17.55 Require a browser-reported local English voice for personal line playback and support retry when voices load late. Verify selection with simulated voices. · **P47**
+- [ ] 17.56 Verify actual offline playback, voice selection and pronunciation on supported browsers. Check clarity with native select menus and screen readers.
+
+### P47 · December 16, 2026
+
+Based on 7f20168. Three passes of 24 Chromium tests plus all 56 search labels at each of three widths. See [acceptance evidence](acceptance.md) for the initial harness mismatch, source review and remaining gaps. 17.49 and 17.52 remain open.

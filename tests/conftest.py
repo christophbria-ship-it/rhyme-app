@@ -1,4 +1,9 @@
 import sys, os, threading, pytest
+import html
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 @pytest.fixture(scope="session")
 def engine():
@@ -11,3 +16,75 @@ def base_url():
     threading.Thread(target=s.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{s.server_address[1]}"
     s.shutdown()
+
+
+
+def _browser_evidence(item):
+    browser = item.funcargs.get("browser")
+    if browser is None:
+        return
+    for context in browser.contexts:
+        for page in context.pages:
+            if page.is_closed():
+                continue
+            size = page.viewport_size or {}
+            yield f"{urlsplit(page.url).path} viewport={size.get('width')}x{size.get('height')}"
+            # Keep query strings, page contents and clipboard data out of diagnostics.
+            failures = page.locator("html").evaluate("""() => performance.getEntriesByType('resource')
+                .filter(r => r.responseStatus >= 400).slice(-6)
+                .map(r => [r.responseStatus, new URL(r.name).pathname])""", timeout=1000)
+            for status, path in failures:
+                yield f"HTTP {status} {path}"
+
+
+def _escape(value, *, field=False):
+    escaped = (value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
+    return escaped.replace(",", "%2C").replace(":", "%3A") if field else escaped
+
+
+def _report_failure(item, call, report):
+    root = item.config.rootpath.resolve()
+    frames = []
+    for entry in call.excinfo.traceback:
+        path = Path(str(entry.path)).resolve()
+        if path.is_relative_to(root) and "site-packages" not in path.parts:
+            frames.append((path.relative_to(root).as_posix(), entry.lineno + 1, entry.name))
+    path, line, function = frames[-1] if frames else (
+        item.location[0], (item.location[1] or 0) + 1, item.name)
+    error = call.excinfo.value
+    details = [
+        f"{datetime.now(timezone.utc).isoformat()} ERROR {report.when} {report.nodeid}",
+        f"{path}:{line} in {function} | {type(error).__name__}",
+        f"commit={os.getenv('GITHUB_SHA', 'local')} platform={sys.platform} Python={sys.version.split()[0]}",
+    ]
+    try:
+        details.extend(_browser_evidence(item))
+    except Exception as exc:
+        details.append(f"Browser diagnostics unavailable ({type(exc).__name__})")
+    # Use pytest's formatted exception to retain assertion differences and Playwright call logs.
+    reason = "\n".join(s[2:].strip() for s in report.longreprtext.splitlines()
+                       if s.startswith("E ")) or type(error).__name__
+    reason = re.sub(r"(https?://[^\s?#]+)[?#]\S+", r"\1", reason)
+    reason = re.sub(r"(?im)\b(authorization|cookie|password|token|api[_-]?key)\s*[:=].*", r"\1=[redacted]", reason)
+    details.append(reason[:1600])
+    message = "\n".join(details)
+    report.sections.append(("Failure location", message))
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        terminal = item.config.pluginmanager.get_plugin("terminalreporter")
+        if terminal:
+            terminal.write_line(f"\n::error file={_escape(path, field=True)},line={line}::{_escape(message)}")
+        if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(summary, "a", encoding="utf-8") as out:
+                out.write("### Test failure\n\n<pre>" + html.escape(message) + "</pre>\n\n")
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_makereport(item, call):
+    result = yield
+    report = result.get_result()
+    if report.failed and call.excinfo is not None:
+        try:
+            _report_failure(item, call, report)
+        except Exception as exc:
+            # A reporting error must never replace the original failure.
+            report.sections.append(("Diagnostic error", f"{type(exc).__name__}: {exc}"))

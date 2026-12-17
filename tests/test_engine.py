@@ -155,3 +155,30 @@ def test_near_keeps_a_shared_ending_cluster(engine):
     d = engine.rhymes("fields", limit=5000)
     assert {"shields", "yields", "wields"} <= {x["word"] for x in d["perfect"]}
     assert "please" not in {x["word"] for t in ("perfect", "near") for x in d[t]}
+
+
+@pytest.mark.parametrize("word,original,alternative", [
+    ("house", "HH AW1 S", "HH AW1 Z"),
+    ("mouth", "M AW1 TH", "M AW1 DH"),
+    ("entrance", "EH1 N T R AH0 N S", "IH0 N T R AE1 N S"),
+    ("refuse", "R AH0 F Y UW1 Z", "R EH1 F Y UW2 S"),
+    ("row", "R OW1", "R AW1"),
+    ("does", "D AH1 Z", "D OW1 Z"),
+])
+def test_additional_readings_indexed_once(engine, word, original, alternative):
+    from build_index import keys
+    readings = engine.info[word]["prons"]
+    assert readings[0] == original
+    assert readings.count(alternative) == 1
+    index = engine.words.index(word)
+    for name, key in zip(("perfect", "family", "asson", "conson"), keys(alternative.split())):
+        assert engine.idx[name][key].count(index) == 1, (word, name, key)
+
+
+@pytest.mark.parametrize("word,match", [
+    ("house", "browse"), ("house", "mouse"), ("entrance", "dance"),
+    ("row", "cow"), ("row", "show"), ("does", "rose"), ("does", "buzz"),
+])
+def test_alternate_ending_reciprocal(engine, word, match):
+    for query, target in [(word, match), (match, word)]:
+        assert target in words(engine.rhymes(query, limit=5000), "perfect"), query

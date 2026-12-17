@@ -120,10 +120,39 @@ def test_service_worker_update_replaces_old_cache(browser, site_url):
     old = orig.split('const VERSION = "')[1].split('"')[0]
     ctx = browser.new_context(); pg = ctx.new_page(); pg.goto(site_url)
     pg.evaluate("navigator.serviceWorker.ready"); pg.reload(); pg.wait_for_function("navigator.serviceWorker.controller !== null")
+    # Use the actual pack, including an incomplete download and a same-size bad file.
+    pg.click('#devicePanel summary')
+    pg.click('#pack')
+    expect(pg.locator('#packState')).to_contain_text('Saved for offline', timeout=60000)
+    pg.evaluate("""async old => {
+        const cache = await caches.open("rhymer-"+old)
+        const bad = "data/definitions/z.json"
+        const body = new Uint8Array(await (await cache.match(bad)).arrayBuffer())
+        body[0] ^= 1
+        await cache.put(bad, new Response(body))
+        await cache.delete("data/definitions/x.json")
+        const other = await caches.open("rhymer-abcdef123456")
+        await other.put("/other/offline-files.json", new Response("[]"))
+    }""", old)
     try:
         open(path, "w").write(orig.replace(old, "test-update1"))
         pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
-        pg.wait_for_function("caches.keys().then(k => window._k = k), (window._k||[]).includes('rhymer-test-update1') && !(window._k||[]).includes('rhymer-%s')" % old, timeout=20000, polling=300)
+        pg.wait_for_function("caches.keys().then(k => window._k = k), (window._k||[]).includes('rhymer-test-update1') && !(window._k||[]).includes('rhymer-%s')" % old, timeout=60000, polling=300)
+        assert pg.evaluate("caches.has('rhymer-abcdef123456')")
+        missing = pg.evaluate("""async () => {
+            const cache = await caches.open("rhymer-test-update1")
+            const manifest = await (await cache.match("offline-files.json")).json()
+            const saved = new Set((await cache.keys()).map(r => r.url))
+            return manifest.map(([path]) => path).filter(path => !saved.has(new URL(path, document.baseURI).href))
+        }""")
+        assert sorted(missing) == ["data/definitions/x.json", "data/definitions/z.json"]
+        ctx.set_offline(True)
+        pg.goto(site_url + "?w=forget")
+        expect(pg.locator('#status')).to_have_attribute("data-state", "done", timeout=30000)
+        pg.click('[data-w=regret]')
+        expect(pg.locator('.senses')).to_contain_text('WordNet')
+        pg.select_option('#mode','Related words only')
+        expect(pg.locator('#results h2').first).to_have_text('Related words')
     finally:
         open(path, "w").write(orig); ctx.close()
 
@@ -328,7 +357,14 @@ def test_sound_sheet(browser, site_url):
     page.check("#night")
     for width in [320, 360, 375, 412, 768, 1280]:
         page.set_viewport_size({"width": width, "height": 800})
-        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        scroll_width, overflow = page.evaluate("""() => [
+            document.documentElement.scrollWidth,
+            [...document.querySelectorAll('body *')].map(node => {
+                const {right, width} = node.getBoundingClientRect();
+                return {right, width, name: node.tagName, id: node.id, cls: node.getAttribute('class')};
+            }).filter(node => node.width && node.right > window.innerWidth + 1).slice(0, 20)
+        ]""")
+        assert scroll_width <= width, f"{width}px layout expanded to {scroll_width}px: {overflow}"
     session.close()
 
 
@@ -392,6 +428,2021 @@ def test_drafts_and_synonyms(browser, site_url):
     pg.reload()
     expect(pg.locator('#prevLine')).to_have_value('last line')
     pg.close()
+
+
+def test_offline_pack_and_diagnostics(browser, site_url):
+    ctx = browser.new_context(viewport={"width": 375, "height": 812})
+    pg = ctx.new_page()
+    pg.goto(site_url + "?w=forget")
+    pg.evaluate("navigator.serviceWorker.ready")
+    pg.wait_for_function("!!navigator.serviceWorker.controller")
+    pg.click('#devicePanel summary')
+    expect(pg.locator('#packState')).to_contain_text('files left')
+    pg.click('#pack')
+    expect(pg.locator('#packState')).to_contain_text('Saved for offline', timeout=60000)
+    ctx.set_offline(True)
+    pg.reload()
+    expect(pg.locator('#status')).to_have_attribute("data-state", "done", timeout=30000)
+    pg.click('[data-w=regret]')
+    expect(pg.locator('.senses')).to_contain_text('WordNet')
+    pg.select_option('#mode','Related words only')
+    expect(pg.locator('#results h2').first).to_have_text('Related words')
+    pg.click('#devicePanel summary')
+    pg.click('#diagnose')
+    report = pg.locator('#devicePanel pre').inner_text()
+    assert 'forget' not in report and not json.loads(report)['online']
+    ctx.close()
+
+
+def test_performance_readings_and_own_lines(browser, site_url):
+    pg = browser.new_page()
+    pg.goto(site_url)
+    pg.evaluate("""async()=>{
+      const run=SoundSearch.run
+      const cases=[
+        ['eye',{readAs:'night'},'light'],
+        ['school',{focus:'Alliteration'},'sky'],
+        ['pen',{accent:'PinPen'},'pin'],
+        ['cat',{range:100,classification:'Additive'},'cats'],
+        ['cats',{range:100,classification:'Subtractive'},'cat'],
+        ['night',{kind:'My lyric lines',lyrics:'I can see the light\\nThe sky looks bright\\nLove me now'},'I can see the light']
+      ]
+      for(const [query,options,target] of cases){
+        const {rows}=await run(query,options)
+        if(!rows.some(x=>x.word===target))throw Error(query+' missing '+target)
+        if(options.classification&&rows.some(x=>x.type!==options.classification))throw Error('classification')
+        if(options.kind&&rows.length!==2)throw Error('line leak')
+      }
+      const compressed=await run('I am going to sing',{connected:true})
+      if(compressed.reading!=="I'm gonna sing")throw Error("failed compression")
+      const longText=Array.from({length:405},()=> 'love').join('\\n')
+      const data=await (await fetch('api/analyze',{method:'POST',body:JSON.stringify({text:longText})})).json()
+      if(data.lines.length!==405)throw Error('truncated lyric')
+    }""")
+    pg.close()
+
+
+def test_mood_and_unusual_phones(browser, site_url):
+    pg=browser.new_page()
+    pg.goto(site_url)
+    pg.evaluate("""async()=>{
+      const grief=await SoundSearch.run("forget",{emotion:"Grief"})
+      if(!grief.rows.some(x=>x.word==="regret")||grief.rows.some(x=>x.word==="jet"))throw Error("emotion")
+      const data=soundData()
+      for(const w of ["hm","hmm","shh","ths"]){
+        const phones=data.W.info.get(w).prons[0]
+        if(!data.W.idx.perfect.get(phones.join(" ")).includes(data.W.words.indexOf(w)))throw Error("vowelless key")
+        const query=await SoundSearch.run(w)
+        if(query.rows.some(x=>x.strength===100))throw Error("claimed vowel rhyme without a vowel")
+      }
+      const input="the ".repeat(45)+"night light"
+      const result=await (await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:input})})).json()
+      if(!result.lines[0].internal.some(pair=>pair.left==="night"&&pair.right==="light"))throw Error("late internal rhyme")
+    }""")
+    pg.close()
+
+
+def test_empty_result_exploration_is_manual(browser, site_url):
+    pg=browser.new_page()
+    pg.goto(site_url+"?w=wonderful")
+    expect(pg.locator("#exploreSounds")).to_be_visible(timeout=30000)
+    assert pg.locator("#range").input_value()=="24"
+    pg.click("#exploreSounds")
+    expect(pg.locator("#status")).to_have_attribute("data-state","done")
+    assert pg.locator("#range").input_value()=="100"
+    assert pg.locator(".tier[data-tier=perfect]").count()==0
+    pg.close()
+
+
+def test_long_lyrics_and_leading_typo(browser, site_url):
+    pg = browser.new_page(viewport={"width": 360, "height": 800})
+    pg.goto(site_url + "#pad")
+    song = "I keep on looking for the light\nI keep on running through the night\n" * 170
+    pg.fill("#pad", song + "motion\nocean")
+    expect(pg.locator("#padStats")).to_contain_text("342 lines", timeout=30000)
+    expect(pg.locator("#beats .links")).to_contain_text("341, 342")
+    expect(pg.locator("#pad")).to_have_value(song + "motion\nocean")
+    assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    pg.evaluate("""async () => {
+        const result=await SoundSearch.run("xorget")
+        if (!result.spelling?.includes("forget")) throw Error("missing leading correction")
+        const data = await (await fetch("api/analyze",{method:"POST", body: JSON.stringify({
+          text: " ".repeat(10005)+"night light"
+        })})).json()
+        if (!(data.rhyme_density>0)) throw Error("late density lost")
+    }""")
+    pg.close()
+
+
+def test_sparse_result_widens_in_steps(browser, site_url):
+    pg=browser.new_page()
+    pg.goto(site_url+"?w=wolf")
+    expect(pg.locator("#exploreSounds")).to_be_visible(timeout=30000)
+    expect(pg.locator("[data-w=wool]")).to_have_count(0)
+    pg.click("#exploreSounds")
+    expect(pg.locator("[data-w=wool]")).to_be_visible()
+    expect(pg.locator("#range")).to_have_value("46")
+    expect(pg.locator("[data-w=werewolf]")).to_be_visible()
+    pg.close()
+
+
+@pytest.mark.parametrize("fault", ["blocked", "full"])
+def test_storage_failure_preserves_editor(browser, site_url, fault):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.add_init_script("""
+        localStorage.setItem('rhymer-pad', 'Original');
+        window.realStore = localStorage;
+        window.restoreWrites = Storage.prototype.setItem;
+        Object.defineProperty(navigator, 'clipboard', {value: undefined});
+        document.execCommand = () => false;
+    """ + ("""
+        Object.defineProperty(window, 'localStorage', {configurable:true, get(){
+          throw new DOMException('Denied','SecurityError')
+        }});
+    """ if fault == "blocked" else """
+        Storage.prototype.setItem = () => {throw new DOMException('Full','QuotaExceededError')};
+    """))
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("[data-w=regret]")).to_be_visible(timeout=30000)
+    expect(page.locator("#saveWarning")).to_be_visible()
+    page.click('#results .star[data-save=regret]')
+    expect(page.locator("#bankCount")).to_have_text("1")
+    page.click("#t-pad")
+    expect(page.locator("#pad")).to_have_value("" if fault == "blocked" else "Original")
+    page.fill("#pad", "night\nlight")
+    expect(page.locator("#scheme")).to_contain_text("AA")
+    expect(page.locator("#padSaved")).to_contain_text("Not saved")
+    expect(page.locator("#saveWarning")).to_be_visible()
+    page.click("#padCopy")
+    expect(page.locator("#padSaved")).to_contain_text("Copy failed")
+    with page.expect_download() as item:
+        page.click("#padDownload")
+    assert item.value.path().read_text() == "night\nlight"
+    page.evaluate("""() => {
+        Storage.prototype.setItem=window.restoreWrites;
+        if (!window.realStore) throw Error('missing test storage');
+    }""")
+    if fault == "blocked":
+        page.evaluate("Object.defineProperty(window,'localStorage',{value:window.realStore})")
+    page.fill("#pad", "new line")
+    expected = "Original" if fault == "blocked" else "new line"
+    assert page.evaluate("realStore.getItem('rhymer-pad')") == expected
+    expect(page.locator("#padSaved")).to_contain_text("Not saved" if fault == "blocked" else "Saved")
+    assert not errors
+    page.close()
+
+
+@pytest.mark.parametrize("fault", ["timeout", "http", "malformed"])
+def test_phrase_recovery_without_reload(browser, site_url, fault):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, service_workers="block")
+    page.add_init_script("""
+        const originalFetch = window.fetch.bind(window);
+        window.attempts = 0;
+        window.fetch = (url, options) => {
+          if (String(url).endsWith("data/expressions.json")) {
+            if (++window.attempts === 1) {
+              if (FAULT === 'timeout') return new Promise((resolve, reject) => {
+                options.signal.addEventListener('abort', () => reject(options.signal.reason));
+              });
+              if (FAULT === 'http') return Promise.resolve(new Response('{}', {status:503}));
+              return Promise.resolve(new Response('{"bad":false}'));
+            }
+            window.retryCache = options.cache;
+          }
+          return originalFetch(url, options);
+        };
+    """.replace("FAULT", json.dumps(fault)))
+    page.goto(site_url, wait_until="domcontentloaded")
+    page.evaluate("""async () => {
+      await RHYME_READY;
+      const words = await SoundSearch.run('forget', {kind:'Words'});
+      if (words.phraseError || !words.rows.some(r=>r.word==='regret'))
+        throw Error('Word-only results depend on phrases');
+      const initial = await Promise.all([SoundSearch.run('forget'), SoundSearch.run('night')]);
+      if (!initial.every(r=>r.phraseError) || attempts!==1 ||
+          !initial[0].rows.some(r=>r.word==='regret')) throw Error('No fallback');
+      const retry = await Promise.all([SoundSearch.run('forget'), SoundSearch.run('forget',{kind:'Phrases'})]);
+      if (!retry.every(r=>!r.phraseError && r.rows.some(x=>x.word==='never met')))
+        throw Error('Missing phrases after recovery');
+      await SoundSearch.run('forget');
+      if (attempts!==2 || retryCache!=='reload') throw Error('Unexpected download behavior');
+    }""")
+    page.close()
+
+
+def test_best_match_ending_diversity(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=understand")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    first = page.locator("#results .w").evaluate_all(
+        "nodes => nodes.slice(0,10).map(n=>n.dataset.w)"
+    )
+    assert len(first) == 10
+    assert len({word.split()[-1] for word in first}) >= 7
+    page.evaluate("""async () => {
+      const run = async (word, opts) => (await SoundSearch.run(word, opts)).rows;
+      const verify = (value, message) => {if (!value) throw Error(message)};
+      const love = await run('love', {sort:'score'});
+      verify(love.slice(0,6).some(x=>x.word==='above'), 'standalone ending buried');
+      verify(love.some(x=>x.word==='rise above'), 'phrase dropped');
+      const phrase = await run('never met');
+      verify(phrase[0].word==='better yet', 'cadence lost');
+      for (const word of ["ain't", "beat"]) {
+        const matches = await run(word);
+        verify(matches[0].word!=='st' && matches.some(x=>x.word==='st'), 'abbreviation ranking');
+      }
+      for (const word of ['love','forget','understand','everything']) {
+        const best = await run(word);
+        const alpha = await run(word, {sort:'alpha'});
+        const byStrength = await run(word, {sort:'strength'});
+        const inventory = new Map(best.map(x=>[x.word,x.strength]));
+        verify(best.length===inventory.size && alpha.length===best.length &&
+               alpha.every(x=>inventory.get(x.word)===x.strength), 'changed result set');
+        verify(alpha.every((x,i)=>!i||alpha[i-1].word.localeCompare(x.word)<=0), 'alphabetical order');
+        verify(byStrength.every((x,i)=>!i||byStrength[i-1].strength>=x.strength), 'strength order');
+        const firstLoose = best.findIndex(x=>x.strength<100);
+        verify(firstLoose<0 || !best.slice(firstLoose).some(x=>x.strength===100), 'exact order');
+      }
+    }""")
+    page.close()
+
+
+@pytest.mark.parametrize("clear_first", [True, False])
+def test_phone_search_visits(browser, site_url, clear_first):
+    page = browser.new_page(viewport={"width":360,"height":800}, is_mobile=True, has_touch=True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(site_url + "?w=forget")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.tap("#filters summary")
+    page.select_option("#kind", "Words")
+    expect(status).to_have_attribute("data-state", "done")
+    page.select_option("#pron", "0")
+    expect(status).to_have_attribute("data-state", "done")
+    page.tap("#filters summary")
+    page.tap("[data-w=regret]")
+    expect(page.locator(".senses")).to_contain_text("WordNet")
+    page.evaluate("scrollTo({top:600,behavior:'instant'})")
+    if clear_first:
+        page.fill("#q", "")
+    page.fill("#q", "night")
+    page.press("#q", "Enter")
+    expect(status).to_contain_text("night")
+    page.tap("#filters summary")
+    page.select_option("#kind", "Phrases")
+    expect(status).to_have_attribute("data-state", "done")
+    page.tap("#filters summary")
+    page.evaluate("""() => {
+        const field=document.querySelector('#prevLine');
+        field.value='private line';
+        field.dispatchEvent(new Event('input'));
+    }""")
+    page.go_back()
+    expect(status).to_contain_text("forget")
+    expect(page.locator("#kind")).to_have_value("Words")
+    expect(page.locator("#pron")).to_have_value("0")
+    expect(page.locator("[data-w=regret]")).to_have_attribute("aria-expanded","true")
+    expect(page.locator("#prevLine")).to_have_value("private line")
+    assert page.evaluate("Object.keys(history.state)") == ["visit"]
+    page.go_forward()
+    expect(status).to_contain_text("night")
+    expect(page.locator("#kind")).to_have_value("Phrases")
+    expect(page.locator("#pron")).to_have_value("")
+    page.go_back()
+    expect(page.locator("[data-w=regret]")).to_have_attribute("aria-expanded","true")
+    assert not errors
+    page.close()
+
+
+def test_back_recovers_deep_result_offline(browser, site_url):
+    page = browser.new_page(viewport={"width":375,"height":812})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.evaluate("document.querySelector('#results .next').click()")
+    result = page.locator("#results .w").nth(45)
+    result.click()
+    expect(result).to_have_attribute("aria-expanded", "true")
+    word = result.get_attribute("data-w")
+    page.evaluate("window.scrollTo({top:2200,behavior:'instant'})")
+    page.context.set_offline(True)
+    # Submit without moving focus to the top of the list.
+    page.evaluate("""() => {
+        document.querySelector('#q').value='night';
+        document.querySelector('#go').click();
+    }""")
+    expect(page.locator("#status")).to_contain_text("night")
+    page.go_back()
+    expect(page.locator("#status")).to_contain_text("forget")
+    expect(result).to_have_attribute("data-w", word)
+    expect(result).to_have_attribute("aria-expanded", "true")
+    page.wait_for_function("Math.abs(scrollY - 2200) < 4", timeout=5000)
+    page.close()
+
+
+def test_accent_search_uses_index_and_keeps_variants(browser, site_url):
+    page = browser.new_page()
+    page.goto(site_url)
+    page.evaluate("""async () => {
+      await RHYME_READY;
+      const { W } = soundData();
+      const cases = [
+        ["Merged", "thought", "cot"],
+        ["North", "luck", "book"],
+        ["Flap", "writer", "rider"],
+        ["PinPen", "pen", "pin"],
+        ["Nonrhotic", "car", "la"],
+        ["Cluster", "cold", "goal"],
+        ["Sung", "singing", "bring in"],
+      ];
+      // Count dictionary lookups instead of enforcing a machine-specific timer.
+      await SoundSearch.run("love");
+      const get = W.info.get;
+      let reads = 0;
+      W.info.get = function(key) { reads++; return get.call(this, key); };
+      try {
+        for (const [accent, query, word] of cases) {
+          reads = 0;
+          const {rows} = await SoundSearch.run(query, {accent});
+          if (!rows.some(r => r.word === word && r.regional))
+            throw Error(accent + " lost " + word);
+          if (reads >= W.words.length) throw Error(accent + " scanned entire dictionary");
+        }
+        const {rows} = await SoundSearch.run("singing", {accent:"Sung",kind:"Phrases"});
+        if (!rows.some(r => r.word==="bring in") || rows.some(r=>r.record.conf!=="phrase"))
+          throw Error("Phrase-only accent search");
+      } finally {
+        W.info.get = get;
+      }
+    }""")
+    page.close()
+
+
+def test_slider_thresholds_and_phrase_recall(browser, site_url):
+    page = browser.new_page(viewport={"width":360, "height":800})
+    page.goto(site_url)
+    page.evaluate("""async () => {
+      const cases = [
+        ['cat','cut',52,'Half rhyme'],
+        ['forget','break the internet',18,'Stress shift'],
+        ['river','privy',16,'Weak vowel shift'],
+        ['sun','close season',45,'Stress shift'],
+        ['sun','baton',45,'Stress shift'],
+      ];
+      for (const [word, expected, boundary, type] of cases) {
+        const results = async range => (await SoundSearch.run(word,{range})).rows;
+        const all = await results(100);
+        for (const range of [boundary-1, boundary]) {
+          const rows = await results(range);
+          const found = new Map(rows.map(x=>[x.word,x.strength]));
+          const eligible = all.filter(x=>x.strength >= 100-range);
+          if (rows.length!==eligible.length || eligible.some(x=>found.get(x.word)!==x.strength))
+            throw Error(word+' inconsistent cutoff at '+range);
+          const hit=rows.find(x=>x.word===expected);
+          if (range===boundary ? hit?.type!==type : !!hit)
+            throw Error(word+' / '+expected+' at '+range);
+        }
+      }
+    }""")
+    page.close()
+
+
+def test_phone_lyric_punctuation(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "#pad")
+    page.evaluate("window.RHYME_READY")
+    song = "I’m sure we can’t\nI'm sure we can't\nDon’t say don’t\nDonʼt say donʼt"
+    page.context.set_offline(True)
+    page.fill("#pad", song)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABB", timeout=15000)
+    expect(page.locator("#padLines .syl")).to_have_text(["4", "4", "3", "3"])
+    expect(page.locator("#pad")).to_have_value(song)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+
+    text = song + "\nWell‑known light—bright night\nWe‘ll sing rock’n’roll"
+    result = page.evaluate("""async text => {
+      const post = async (path, body) => (await fetch('api/'+path,
+        {method:'POST', body:JSON.stringify(body)})).json()
+      const prev = text.split('\\n')[0]
+      const line = await (await fetch('api/line?'+new URLSearchParams({prev}))).json()
+      const query = s => SoundSearch.resolve(s, soundData().W)
+      return [await post('analyze', {text}), line,
+              query('weʼll sing well‑known'), query("we'll sing well-known")]
+    }""", text)
+    analysis, line, smart, plain = result
+    assert analysis == engine.analyze(text)
+    assert analysis["lines"][0]["words"][0]["word"] == "I’m"
+    assert analysis["lines"][4]["words"][0]["norm"] == "well-known"
+    assert analysis["lines"][4]["internal"]
+    assert line["end_word"] == "can't" and line["target_syllables"] == 4
+    assert smart == plain and smart["variants"]
+    page.close()
+
+
+def test_phone_contraction_lookup(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, is_mobile=True, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    for smart, plain in [("can’t", "can't"), ("weʼll", "we'll"), ("well‑known", "well-known")]:
+        assert engine.rhymes(smart) == engine.rhymes(plain)
+        page.evaluate("""async ([smart,plain]) => {
+          for (const api of ['rhymes','related','verify']) {
+            async function lookup(word) {
+              const response = api === 'verify'
+                ? await fetch('api/verify',{method:'POST',body:JSON.stringify({word,items:['chant','plant']})})
+                : await fetch('api/'+api+'?limit=10&word='+encodeURIComponent(word))
+              if(!response.ok) throw Error(api+' rejected '+word)
+              const data=await response.json()
+              delete data.elapsed_ms
+              return JSON.stringify(data)
+            }
+            if(await lookup(smart)!==await lookup(plain)) throw Error(api+' mismatch for '+smart)
+          }
+        }""", [smart, plain])
+    page.context.set_offline(True)
+    for prefix, expected in [("don’", "don't"), ("weʼ", "we'll"), ("they‘", "they're"),
+                             ("well‑k", "well-known"), ("y'", "y'all")]:
+        items = page.evaluate("""async q => (await (await fetch(
+            'api/suggest?verified_words=1&q='+encodeURIComponent(q))).json()).suggestions""", prefix)
+        assert expected in items and items == engine.suggest(prefix, verified_words=True)
+    assert "dogs'" not in engine.suggest("dogs’", verified_words=True)
+    page.fill("#q", "don’")
+    page.locator("#sug [role=option]", has_text="don't").tap(timeout=5000)
+    expect(page.locator("#q")).to_have_value("don't")
+    expect(page.locator("#q")).to_have_attribute("aria-expanded", "false")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=15000)
+    page.fill("#q", "can’")
+    expect(page.locator("#q")).to_have_attribute("aria-expanded", "true")
+    page.press("#q", "ArrowDown")
+    page.press("#q", "Enter")
+    expect(page.locator("#q")).to_have_value("can't")
+    page.close()
+
+
+def test_long_search_preserves_readings_and_bounds_phone_work(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url)
+    page.evaluate("""async () => {
+      await RHYME_READY
+      const data = soundData()
+      const prefix = "walking through the falling snow "
+      const resolve = text => SoundSearch.resolve(text, data.W)
+      const base = resolve(prefix).variants[0]
+      const readings = resolve("read").variants
+      const long = prefix.repeat(600)
+      const full = resolve(long + "read")
+      const expected = Array(600).fill(base).flat()
+      if (readings.length < 2 || full.variants.length !== readings.length ||
+          readings.some((ending, i) =>
+            expected.concat(ending).join(" ") !== full.variants[i].join(" ")))
+        throw Error("Lost part of a long verse or alternate ending")
+      if (resolve(long + "xyzzyzzq").variants.length)
+        throw Error("Unknown last word inherited a previous reading")
+
+      // Count actual work instead of setting a machine-dependent timing threshold.
+      const suffix = new Proxy(["K","AE1","T"], {
+        get(array,key) {
+          if (key === "0") throw Error("Compared beyond the candidate")
+          return array[key]
+        }
+      })
+      if (data.matched(suffix, ["AE0","T"]) !== 1) throw Error("Suffix count")
+      const summary = result => result.rows.map(x =>
+        [x.word, x.m, x.strength, x.type, x.score, x.regional])
+      const reference = summary(await SoundSearch.run(prefix.repeat(10) + "forget"))
+      const original = window.soundData
+      let visits = 0
+      try {
+        window.soundData = () => ({...data, strip: p => { visits++; return data.strip(p) }})
+        const results = summary(await SoundSearch.run(long + "forget"))
+        if (!results.length || JSON.stringify(results) !== JSON.stringify(reference))
+          throw Error("Ranking changed with a distant repeated prefix")
+        if (visits > expected.length * 10)
+          throw Error("Repeated full-query scans: " + visits)
+      } finally {
+        window.soundData = original
+      }
+    }""")
+    page.close()
+
+
+def test_quoted_rhymes_and_lyric_elisions_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.fill("#q", "‘forget’")
+    page.press("#q", "Enter")
+    expect(page.locator("#status")).to_contain_text("‘forget’")
+    expect(page.locator('[data-w="regret"]')).to_be_visible()
+    expect(page.locator("#q")).to_have_value("‘forget’")
+    page.evaluate("""async () => {
+      const {W} = soundData()
+      const read = s => SoundSearch.resolve(s, W)
+      const summary = r => JSON.stringify(r.rows.map(x => [x.word, x.type, x.strength, x.score]))
+      const words = "orange purple silver month wolf rhythm world love forget memory beautiful everything yesterday impossible butterfly underground"
+      for (const word of [...words.split(" "), "don't", "read", "my friends", "cause and effect", "all in"]) {
+        const quoted = "‘" + word + "’"
+        if (JSON.stringify(read(quoted)) !== JSON.stringify(read(word)))
+          throw Error("Changed pronunciation for " + quoted)
+        if (summary(await SoundSearch.run(quoted)) !== summary(await SoundSearch.run(word)))
+          throw Error("Changed ranking for " + quoted)
+      }
+      for (const [input, token] of [["'night'", "night"], ["he said ‘don’t’", "don't"],
+          ["’cause", "'cause"], ["tell ’em", "'em"], ["’til", "'til"],
+          ["walkin’", "walkin'"], ["‘singin’", "singin'"], ["dogs’", "dogs'"]]) {
+        const r = read(input)
+        if (r.last !== token || r.missing.length || !r.variants.length)
+          throw Error("Lost lyric pronunciation for " + input)
+      }
+      const rock = read("rock ’n’ roll")
+      if (rock.missing.length || rock.tokens[1] !== "'n") throw Error("Missing middle syllable")
+      const lines = await SoundSearch.run("night", {kind:"My lyric lines", lyrics:"I said ‘light’"})
+      if (!lines.rows.some(x => x.word === "I said ‘light’")) throw Error("Lost original line")
+    }""")
+    page.close()
+
+
+def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.click("#t-pad")
+    song = "[Verse 2]\nWait till 8\nI am late\n21\nThe sun\n007\nHeaven"
+    page.fill("#pad", song)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABBCC", timeout=10000)
+    expect(page.locator("#padLines .syl")).to_have_text(["3", "3", "3", "2", "6", "2"])
+    expect(page.locator("#pad")).to_have_value(song)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+
+    examples = {
+        "0": "zero", "007": "zero zero seven", "21": "twenty one",
+        "1,008": "one thousand eight", "3.05": "three point zero five",
+        "1,200.50": "one thousand two hundred point five zero",
+        "1002003004": "one billion two million three thousand four",
+        "1234567890123": "one two three four five six seven eight nine zero one two three",
+    }
+    result = page.evaluate("""async ([song, examples]) => {
+      const analyze = async text => (await fetch('api/analyze',
+        {method:'POST', body:JSON.stringify({text})})).json()
+      const {W} = soundData()
+      const resolve = s => SoundSearch.resolve(s, W)
+      for (const [input, spoken] of Object.entries(examples)) {
+        const line = (await analyze(input)).lines[0]
+        const reference = (await analyze(spoken)).lines[0]
+        if (line.text !== input || JSON.stringify({...line, text: spoken}) !== JSON.stringify(reference)
+            || JSON.stringify(resolve(input)) !== JSON.stringify(resolve(spoken)))
+          throw Error('Reading mismatch for ' + input)
+      }
+      const helper = await (await fetch('api/line?prev=Wait+till+8')).json()
+      return [await analyze(song), helper.end_word, helper.target_syllables]
+    }""", [song, examples])
+    assert result == [engine.analyze(song), "eight", 3]
+    for digits, spoken in examples.items():
+        line = engine.analyze(digits)["lines"][0]
+        assert line["text"] == digits
+        assert dict(line, text=spoken) == engine.analyze(spoken)["lines"][0]
+    page.close()
+
+
+def test_held_notes_and_alternate_words_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.fill("#q", "goooo")
+    page.press("#q", "Enter")
+    expect(page.locator("#status")).to_contain_text("Read as go")
+    page.get_by_role("button", name="Read as goo", exact=True).tap(timeout=5000)
+    expect(page.locator("#readAs")).to_have_value("goo")
+    expect(page.locator("#q")).to_have_value("goooo")
+    page.get_by_role("button", name="Read as go", exact=True).tap(timeout=5000)
+    expect(page.locator("#readAs")).to_have_value("go")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const read = s => SoundSearch.resolve(s, soundData().W)
+      const rows = async (s,o) => JSON.stringify((await SoundSearch.run(s,o)).rows.map(
+        x => [x.word, x.type, x.strength, x.score]))
+      for (const [held, plain] of Object.entries({
+        goooo:"go", soooo:"so", kiiiiss:"kiss", stiiiill:"still", baaaack:"back",
+        faaaall:"fall", freedoooom:"freedom", goooodbyeee:"goodbye", feeeel:"feel",
+        "I will faaaall":"I will fall", "kiiiiss meeee":"kiss me"
+      })) {
+        const r = read(held)
+        if (!r.informal || r.reading !== plain || !r.variants.length ||
+            JSON.stringify(r.variants) !== JSON.stringify(read(plain).variants) ||
+            await rows(held) !== await rows(plain)) throw Error("Held note: "+held)
+      }
+      for (const [held, choice] of [["goooo","goo"], ["meeeet","met"], ["looose","loose"]]) {
+        if (!read(held).heldChoices?.includes(choice) ||
+            await rows(held,{readAs:choice}) !== await rows(choice)) throw Error("Choice: "+held)
+      }
+      if (read("aaa").last !== "aaa" || read("loooove zzzxxzz").variants.length)
+        throw Error("Changed dictionary spelling or invented a reading")
+      if (read("aaabbb".repeat(5000)).variants.length) throw Error("Unknown long word")
+    }""")
+    page.close()
+
+
+def test_held_notes_in_lyrics_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    song = "I will faaaall\nDown the wall\nSay goooodbyeee\nTouch the sky\nLet it goooo\nFalling snow"
+    page.click("#t-pad")
+    page.fill("#pad", song)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABBCC", timeout=10000)
+    expect(page.locator("#padLines .syl")).to_have_text(["3"] * 6)
+    expect(page.locator("#padLines .endw")).to_have_text(["fall", "wall", "goodbye", "sky", "go", "snow"])
+    expect(page.locator("#pad")).to_have_value(song)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+
+    text = song + "\n\nStill stiiiill, kiiiiss this\nI’m freeeedoooom\nAAA\nzzzzxyq"
+    analysis, helper = page.evaluate("""async text => {
+      const post = async (path, body) => (await fetch('api/'+path, {
+        method:'POST', body:JSON.stringify(body)
+      })).json()
+      const result = await post('analyze', {text})
+      const helper = await (await fetch('api/line?prev=Say+goooodbyeee')).json()
+      const rank = (line, lines) => post('rank_lines', {line, lines})
+      const held = await rank('Say goooodbyeee', ['Touch the skyyyy', 'I wonder why'])
+      const plain = await rank('Say goodbye', ['Touch the sky', 'I wonder why'])
+      const scores = r => r.lines.map(x => [x.end, x.score, x.tier])
+      if (!held.lines.length || JSON.stringify(scores(held)) !== JSON.stringify(scores(plain)))
+        throw Error("Ranked endings differ")
+      return [result, helper]
+    }""", text)
+    assert analysis == engine.analyze(text)
+    assert analysis["lines"][2]["words"][-1]["word"] == "goooodbyeee"
+    assert analysis["lines"][-1]["words"][0]["known"] is False
+    assert helper["target_syllables"] == 3 and helper["end_word"] == "goodbye"
+    assert helper["prev"]["text"] == "Say goooodbyeee"
+    page.close()
+
+
+def test_repeated_endings_beyond_first_window(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=underground")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    first = page.locator("#results .w").evaluate_all(
+        "nodes => nodes.slice(0,10).map(n=>n.dataset.w)"
+    )
+    assert first[0] == "come around"
+    assert {"common ground", "safe and sound"} <= set(first)
+    assert len({word.split()[-1] for word in first}) >= 7
+    page.evaluate("""async () => {
+      const run = async sort => (await SoundSearch.run('underground', {sort})).rows;
+      const best = await run('score'), ranked = await run('strength');
+      const inventory = new Map(best.map(x => [x.word, x.strength]));
+      if (inventory.size !== best.length || best.length !== ranked.length ||
+          ranked.some(x => inventory.get(x.word) !== x.strength))
+        throw Error('Lost, duplicated or rescored a match');
+      if (ranked[1].word !== best[10].word || ranked[2].word !== best[11].word)
+        throw Error('Displaced phrases lost their relative order');
+      if (best.slice(0,10).some(x => x.strength !== ranked[0].strength || x.m < ranked[0].m))
+        throw Error('Promoted a weaker rhyme');
+    }""")
+    page.close()
+
+
+def test_offline_copy_retries_and_denial(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.goto(site_url + "?w=forget")
+    button = page.locator('#results .w[data-w="regret"] + .duplicate')
+    expect(button).to_be_visible(timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""() => {
+      window.copies = [];
+      Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{
+        writeText: async text => window.copies.push(text)
+      }});
+    }""")
+    button.tap()
+    button.tap()
+    notice = page.locator("#copyStatus")
+    expect(notice).to_have_attribute("role", "status")
+    expect(notice).to_have_text("Copied")
+    expect(notice).to_be_empty()
+    expect(button.locator("svg")).to_be_visible()
+    assert page.evaluate("copies") == ["regret", "regret"]
+
+    page.evaluate("""() => {
+      navigator.clipboard.writeText = async () => {throw new DOMException('Denied','NotAllowedError')};
+      document.execCommand = cmd => {
+        if (cmd !== 'copy') return false;
+        copies.push(getSelection().toString());
+        return true;
+      };
+    }""")
+    button.tap()
+    expect(notice).to_have_text("Copied")
+    assert page.evaluate("copies.at(2)") == "regret"
+    assert page.evaluate("getSelection().toString()") == ""
+
+    page.locator('#results .star[data-save="regret"]').tap()
+    page.locator("#t-pad").tap()
+    page.fill("#pad", "Original lyrics")
+    page.locator("#padBankBox summary").tap()
+    page.evaluate("() => {Object.defineProperty(navigator,'clipboard',{value:undefined}); document.execCommand = () => false}")
+    page.locator("#padBank .bcopy").tap()
+    expect(notice).to_contain_text("Copy blocked")
+    assert page.evaluate("getSelection().toString()") == "regret"
+    expect(page.locator("#pad")).to_have_value("Original lyrics")
+    assert not errors
+    page.close()
+
+
+def test_offline_pad_edit_history(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    undo = page.get_by_role("button", name="Undo edit", exact=True)
+    redo = page.get_by_role("button", name="Redo edit", exact=True)
+    expect(undo).to_be_disabled()
+    expect(redo).to_be_disabled()
+    original = "Original night\nMorning light"
+    pad.fill(original)
+    pad.evaluate("p => p.setSelectionRange(0,8)")
+    page.keyboard.insert_text("Another")
+    changed = "Another night\nMorning light"
+    expect(pad).to_have_value(changed)
+    page.keyboard.type(" new")
+    undo.tap()
+    expect(pad).to_have_value(changed)
+    undo.tap()
+    expect(pad).to_have_value(original)
+    assert pad.evaluate("p => [p.selectionStart,p.selectionEnd]") == [0, 8]
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == original
+    expect(page.locator("#scheme")).to_contain_text("AA")
+    redo.tap()
+    expect(pad).to_have_value(changed)
+    redo.tap()
+    expect(pad).to_have_value("Another new night\nMorning light")
+    expect(redo).to_be_disabled()
+    undo.tap()
+    page.locator("#tagRow button").first.tap()
+    expect(redo).to_be_disabled()
+    undo.tap()
+    expect(pad).to_have_value(changed)
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#padClear").tap()
+    expect(pad).to_have_value("")
+    undo.tap()
+    expect(pad).to_have_value(changed)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == changed
+    for width in (320, 360, 640, 768):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_indexed_initial_sounds_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const run = async (q, accent = "", focus = "Beginning") =>
+        (await SoundSearch.run(q, {accent, focus})).rows;
+      for (const [q, accent, word] of [
+        ["in", "PinPen", "end"], ["art", "Merged", "all"], ["up", "North", "usher"]
+      ]) {
+        const rows = await run(q, accent);
+        if (!rows.some(x => x.word === word && x.regional))
+          throw Error("Missing adjusted initial: " + word);
+        if ((await run(q)).some(x => x.word === word) !== (accent === "North"))
+          throw Error("Accent leaked into default results: " + word);
+        if (rows.some(x => x.word === "egg" && accent === "PinPen"))
+          throw Error("Applied nasal merger outside its context");
+      }
+      const data = soundData(), original = window.soundData;
+      let visits = 0;
+      try {
+        window.soundData = () => ({...data, strip(p) { visits++; return data.strip(p) }});
+        const words = await run("street", "", "Alliteration");
+        if (!words.some(x => x.word === "strong") || words.some(x => x.word === "sing"))
+          throw Error("Lost the initial consonant cluster");
+        if (visits >= data.W.words.length / 2) throw Error("Repeated full dictionary scan");
+      } finally {
+        window.soundData = original;
+      }
+    }""")
+    page.close()
+
+
+def test_sound_filter_and_sort_matrix(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    checks = page.evaluate("""
+      async () => {
+        const { strip, tail, isV } = soundData();
+        const status = {};
+        const meter = (x) => SoundSearch.stress(x.raw).replaceAll("2", "1");
+        for (const [opt, check] of [
+          [{ syl: "2" }, (x) => x.syl === 2],
+          [{ start: "S" }, (x) => strip(x.raw[0]) === "S"],
+          [{ end: "T" }, (x) => strip(x.raw.at(-1)) === "T"],
+          [{ stress: "1" }, (x) => meter(x).endsWith("1")],
+          [{ cadence: true }, (x) => meter(x) === "01"],
+          [{ freq: 3 }, (x) => x.record.freq >= 3],
+          [{ rare: true }, (x) => x.record.freq < 3],
+          [{ kind: "Words" }, (x) => !x.word.includes(" ")],
+          [{ pos: "n" }, (x) => x.record.pos.includes("n")],
+          [{ match: 2 }, (x) => x.m >= 2],
+          ...["1", "2", "3"].map((n) => [
+            { endingSize: n },
+            (x) => tail(x.raw).filter(isV).length === +n,
+          ]),
+          ...["Assonance", "Consonance", "Embedded"].map((focus) => [
+            { focus },
+            (x) => x.type === focus,
+          ]),
+          ...["alpha", "syllables", "freq", "strength"].map((sort) => [
+            { sort },
+            (x, i, a) =>
+              !i ||
+              {
+                alpha: a[i - 1].word.localeCompare(x.word) <= 0,
+                syllables: a[i - 1].syl <= x.syl,
+                freq: a[i - 1].record.freq >= x.record.freq,
+                strength: a[i - 1].strength >= x.strength,
+              }[sort],
+          ]),
+        ]) {
+          let q =
+            opt.endingSize === "2"
+              ? "river"
+              : opt.endingSize === "3"
+                ? "beautiful"
+                : opt.focus === "Embedded"
+                  ? "cat"
+                  : opt.match
+                    ? "river"
+                    : "forget";
+          let rows = (await SoundSearch.run(q, opt)).rows;
+          status[JSON.stringify(opt)] = [rows.length, rows.every(check)];
+        }
+        return status;
+      }
+    """)
+    for option, (count, valid) in checks.items():
+        assert count > 0, option
+        assert valid, option
+    page.close()
+
+
+def test_directive_syllables_and_rhyme_classes(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const rows = (await SoundSearch.run("forget")).rows;
+      for (const [word, count] of Object.entries({
+        regret: 2, upset: 2, debt: 1, cigarette: 3, silhouette: 3, "better yet": 3
+      })) {
+        if (!rows.some(x => x.word === word && x.syl === count))
+          throw Error("Missing word or wrong syllable count for " + word);
+      }
+      for (const [query, classification, expected] of [
+        ["night", "Identical", "knight"],
+        ["light", "Family", "type"],
+        ["river", "Slant", "fisher"],
+        ["forget", "Perfect", "regret"]
+      ]) {
+        const result = await SoundSearch.run(query, { range: 100, classification });
+        if (!result.rows.some(x => x.word === expected) ||
+            result.rows.some(x => x.type !== classification))
+          throw Error("Unexpected classification for " + query + " / " + expected);
+      }
+    }""")
+    page.close()
+
+
+def test_multisyllable_phrase_vowels_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=never%20met")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    page.select_option("#match", "2")
+    expect(status).to_have_attribute("data-state", "empty")
+    page.select_option("#match", "v3")
+    expect(status).to_contain_text("Last 3 vowels match")
+    word = page.locator('#results .w[data-w="better yet"]')
+    word.tap()
+    expect(page.locator("#results .info").first).to_contain_text(
+        "3 matching ending vowels (EH ER EH)"
+    )
+    page.reload()
+    expect(status).to_contain_text("Last 3 vowels match", timeout=30000)
+    expect(page.locator("#match")).to_have_value("v3")
+    expect(word).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const vowels = phones => phones.filter(p => /[012]$/.test(p)).map(p => p.slice(0,-1));
+      for (const [q, expected] of [
+        ["never met", "better yet"], ["better yet", "never met"],
+        ["light blue", "shine through"], ["my mind", "fly blind"],
+        ["in sight", "delight"], ["walking through the falling snow", "below"],
+        ["never forget", "better yet"], ["over time", "overtime"],
+        ["out of sight", "tonight"], ["hold me tight", "green light"],
+        ["broken heart", "grow apart"], ["on my own", "twilight zone"]
+      ]) {
+        const run = async match => (await SoundSearch.run(q, {match})).rows;
+        const pairs = await run("v2"), triples = await run("v3");
+        if (!pairs.some(x => x.word === expected)) throw Error(q + " missing " + expected);
+        for (const x of [...pairs, ...triples]) {
+          const a = vowels(x.adjustedQuery), b = vowels(x.adjustedWord);
+          const n = triples.includes(x) ? 3 : 2;
+          if (Math.min(a.length,b.length) < n ||
+              a.slice(-n).join(" ") !== b.slice(-n).join(" "))
+            throw Error(q + " wrong vowel sequence for " + x.word);
+        }
+        for (const n of [2,3]) {
+          const strict = await run(String(n));
+          if (strict.some(x => x.m < n)) throw Error(q + " weakened strict threshold");
+        }
+      }
+    }""")
+    page.close()
+
+
+def test_multisyllable_personal_lines_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate(r"""async () => {
+      const lyrics = "I need a pin\nWe need a pin\nThe night is gold\nMy love is true";
+      const run = (q, accent = "", match = "v2") =>
+        SoundSearch.run(q, {accent, match, kind: "My lyric lines", lyrics});
+      for (const q of ["never fogret", "a promise I fogret"]) {
+        const typo = await run(q);
+        if (typo.rows.length || !typo.spelling?.includes("forget"))
+          throw Error("Expected correction without an invented ending for " + q);
+      }
+      if ((await run("I need a pen")).rows.length)
+        throw Error("Unrequested accent adjustment");
+      const adjusted = await run("I need a pen", "PinPen", "v3");
+      if (adjusted.rows.length !== 2 || adjusted.rows.some(x => !x.regional) ||
+          !adjusted.rows.some(x => x.word === "We need a pin" && x.shared === 3))
+        throw Error("Incorrect nasal vowel merger across a lyric");
+      for (const [query, expected, n] of [
+        ["the night is cold", "The night is gold", 4],
+        ["the sky is blue", "My love is true", 2]
+      ]) {
+        const {rows} = await run(query);
+        if (rows.length !== 1 || rows[0].word !== expected || rows[0].shared !== n)
+          throw Error("Unexpected personal line for " + query);
+      }
+      if ((await run("the sky is blue", "", "v3")).rows.length)
+        throw Error("Two ending vowels passed a three-vowel minimum");
+    }""")
+    page.close()
+
+
+def test_stress_and_vowelless_details_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=the")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+
+    def search(word):
+        page.fill("#q", word)
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text(word)
+
+    def details(word):
+        page.locator(f'#results .w[data-w="{word}"]').tap(timeout=5000)
+        return page.locator("#results .info").first.inner_text()
+
+    weak = details("inquiry")
+    assert "Unstressed ending" in weak and "masculine" not in weak
+    assert weak.index("IH0") < weak.index("Other readings") < weak.index("IH2")
+    search("river")
+    assert "strong · weak · feminine · double" in details("liver")
+    search("night")
+    assert "strong · masculine" in details("light")
+    search("hm")
+    page.locator("#filters summary").tap()
+    page.select_option("#focusSound", "Assonance")
+    expect(page.locator("#status")).to_contain_text("Assonance needs a vowel")
+    expect(page.locator("#empty")).to_contain_text("Consonance")
+    search("fs")
+    expect(page.locator("#status")).not_to_contain_text("No vowel")
+    page.select_option("#pron", "0")
+    expect(page.locator("#status")).to_contain_text("Assonance needs a vowel")
+    page.select_option("#pron", "1")
+    expect(page.locator("#status")).not_to_contain_text("No vowel")
+    page.evaluate("""async () => {
+      const run = async (q, opts) => (await SoundSearch.run(q, opts)).rows;
+      const { W } = soundData();
+      const count = [];
+      for (const word of W.words) {
+        for (const [i, ph] of W.info.get(word).prons.entries()) {
+          if (ph.some(x => /[012]$/.test(x))) continue;
+          count.push(word);
+          const opts = {pron: String(i)};
+          if ((await run(word, {...opts, focus: "Assonance"})).length)
+            throw Error("False assonance for " + word);
+          if ((await run(word, opts)).some(x => x.strength === 100))
+            throw Error("False perfect rhyme for " + word);
+        }
+      }
+      if (count.length < 14) throw Error("Missing consonant-only fixtures");
+      const weak = {classification: "Unstressed ending"};
+      for (const range of [15, 16, 100]) {
+        const rows = await run("the", {...weak, range});
+        if (rows.some(x => x.type !== weak.classification || x.strength === 100) ||
+            rows.some(x => x.word === "inquiry") !== (range >= 16))
+          throw Error("Reduced reading threshold " + range);
+      }
+      for (const stress of ["1", "10", "0"]) {
+        const rows = await run(stress === "1" ? "night" : "river", {stress});
+        if (!rows.length || rows.some(x =>
+          !SoundSearch.stress(x.raw).replaceAll("2","1").endsWith(stress)))
+          throw Error("Incorrect ending stress " + stress);
+      }
+    }""")
+    page.close()
+
+
+def test_compound_rhyme_boundaries_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=a%20loan")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    page.select_option("#classification", "Cross-word")
+    expect(status).to_contain_text("span words in your search")
+    page.locator('#results .w[data-w="alone"]').tap(timeout=5000)
+    expect(page.locator("#results .info").first).to_contain_text(
+        "2 syllables match across words in your search"
+    )
+    page.select_option("#classification", "Compound")
+    expect(status).to_contain_text("span words in either reading")
+    expect(page.locator('#results .w[data-w="alone"]')).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const run = async (query, opts) => (await SoundSearch.run(query, opts)).rows;
+      const cases = [
+        ["ice cream", "I scream", true, true],
+        ["great ape", "gray tape", true, true],
+        ["a board", "aboard", true, false],
+        ["all ready", "already", true, false],
+        ["a part", "apart", true, false],
+        ["apart", "a part", false, true],
+        ["alone", "a loan", false, true],
+        ["mistake", "miss take", false, true],
+        ["night", "knight", false, false],
+        ["river", "liver", false, false],
+        ["never met", "better yet", false, false],
+        ["a notion", "an ocean", false, false],
+        ["my prayer", "the player", false, false],
+        ["the player", "my prayer", false, false],
+      ];
+      for (const [q, lyrics, cross, mosaic] of cases) {
+        const opts = {kind: "My lyric lines", lyrics};
+        const [base] = await run(q, opts);
+        if (!base || base.crossWord !== cross || base.mosaic !== mosaic)
+          throw Error("Incorrect span for " + q);
+        for (const [classification, expected] of [
+          ["Compound", cross || mosaic], ["Mosaic", mosaic], ["Cross-word", cross],
+          ["Identical", base.type === "Identical"]
+        ]) {
+          const rows = await run(q, {...opts, classification});
+          if (rows.length !== Number(expected) || rows.some(x =>
+              x.type !== classification || x.score !== base.score || x.word !== lyrics))
+            throw Error(q + " / " + lyrics + " under " + classification);
+        }
+      }
+      const phrases = await run("away", {kind:"Phrases", classification:"Mosaic"});
+      if (!phrases.some(x => x.word === "by the way")) throw Error("Expression boundary");
+      const opts = {kind:"My lyric lines", lyrics:"alone", classification:"Cross-word"};
+      if (!(await run("sound", {...opts, readAs:"a loan"})).length ||
+          (await run("a sound", {...opts, readAs:"alone"})).length)
+        throw Error("Used spelling instead of performed boundary");
+    }""")
+    page.close()
+
+
+def test_search_profanity_preference_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=grass")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    query = page.locator("#q")
+    for clean in (False, True, False):
+        page.locator("#clean").set_checked(clean)
+        query.fill("dic")
+        expect(page.locator('#sug [data-w="dictionary"]')).to_be_visible()
+        expect(page.locator('#sug [data-w="dick"]')).to_have_count(int(not clean))
+        query.fill("fuk")
+        query.press("Enter")
+        expect(page.locator('#results [data-search="fun"]')).to_be_visible()
+        expect(page.locator('#results [data-search="fuck"]')).to_have_count(int(not clean))
+        expect(query).to_have_value("fuk")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const cases = [
+        ["grass", ["ass", "hard-ass", "no-good ass"], ["class", "glass", "first-class"]],
+        ["hit", ["horseshit"], ["cockpit"]],
+        ["head", ["dickhead"], ["bed"]],
+        ["luck", ["fuck"], ["duck"]]
+      ];
+      for (const [q, hidden, kept] of cases) {
+        const run = async clean => (await SoundSearch.run(q, {range:50, clean})).rows.map(r=>r.word);
+        const all = await run(false), filtered = await run(true);
+        for (const word of hidden)
+          if (!all.includes(word) || filtered.includes(word)) throw Error("Leak or missing control " + word);
+        for (const word of kept)
+          if (!filtered.includes(word)) throw Error("Overfiltered " + word);
+      }
+      for (const word of ["DICKHEADS", "horseshit!", "wankers", "ass's", "motherfucker"])
+        if (!SoundSearch.hasProfanity(word)) throw Error(word);
+      for (const word of ["cocktails", "swank", "Dickens", "assume", "pussycat", "grass"])
+        if (SoundSearch.hasProfanity(word)) throw Error(word);
+    }""")
+    page.close()
+
+
+def test_partial_vowel_echoes_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=warmongering")
+    expect(page.locator("#exploreSounds")).to_be_visible(timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#exploreSounds").tap()
+    button = page.get_by_role("button", name="Try vowel echoes")
+    expect(button).to_be_visible()
+    expect(page.locator("#results .w")).to_have_count(0)
+    button.tap()
+    expect(page.locator("#status")).to_contain_text("Stress can differ")
+    expect(page.locator("#focusSound")).to_have_value("Vowel echoes")
+    expect(page.locator('#results [data-tier="perfect"]')).to_have_count(0)
+    page.locator('#results .w[data-w="lingering"]').tap(timeout=5000)
+    expect(page.locator("#results .info").first).to_contain_text("matching ending vowels")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const echoes = async (q, opts={}) =>
+        (await SoundSearch.run(q, {focus:"Vowel echoes", ...opts})).rows;
+      const signature = phones => {
+        const vowels = phones.filter(x => /[012]$/.test(x));
+        return vowels.slice(-2).map(x=>x.slice(0,-1)).join("/") + ":" +
+          phones.slice(phones.lastIndexOf(vowels.at(-1))+1).join("/");
+      };
+      for (const q of ["unwaveringly", "sorrowfully", "mushrooming", "intuitively",
+                       "cumulatively", "warmongering", "caterwauling", "porterages"]) {
+        if ((await SoundSearch.run(q, {range:100})).rows.length) throw Error("Recheck baseline " + q);
+        const rows = await echoes(q);
+        if (!rows.length || new Set(rows.map(x=>x.word)).size !== rows.length ||
+            rows.some(x=>x.type !== "Vowel echo" || x.strength >= 100 || x.shared < 2 ||
+              signature(x.adjustedQuery) !== signature(x.adjustedWord))) throw Error(q);
+      }
+      for (const q of ["hm","love"])
+        if ((await echoes(q)).length) throw Error("Insufficient vowels " + q);
+      const own = await echoes("warmongering", {
+        kind:"My lyric lines", lyrics:"still lingering\\nperfect\\nservice"
+      });
+      if (own.length !== 1 || own[0].word !== "still lingering") throw Error("Lyric endings");
+      for (const accent of ["", "Nonrhotic", ""]) {
+        const rows = await echoes("warmongering", {accent, kind:"Words"});
+        if (!rows.some(x=>x.word === "lingering") || rows.some(x=>
+            signature(x.adjustedQuery) !== signature(x.adjustedWord))) throw Error("Accent index");
+      }
+    }""")
+    page.close()
+
+
+def test_echo_accent_switching_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=running")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const run = async (q, accent, kind) =>
+        (await SoundSearch.run(q, {focus:"Vowel echoes", accent, kind})).rows.map(x=>x.word);
+      for (const [accent, q, expected] of [
+        ["Nonrhotic", "warmongering", "make interesting"],
+        ["North", "running", "looking"],
+        ["PinPen", "ending", "has left the building"],
+        ["Merged", "falling", "calling"],
+        ["Sung", "running", "run in"],
+        ["Cluster", "behind", "design"],
+      ]) {
+        const kind = expected.includes(" ") ? "Phrases" : "Words";
+        const plain = await run(q, "", kind);
+        const adjusted = await run(q, accent, kind);
+        const restored = await run(q, "", kind);
+        if (plain.includes(expected) || !adjusted.includes(expected) ||
+            adjusted.length !== new Set(adjusted).size ||
+            JSON.stringify(plain) !== JSON.stringify(restored))
+          throw Error("Vowel echo accent switch " + accent);
+      }
+    }""")
+    page.close()
+
+
+def test_collection_recovery_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#results .star").first.tap()
+    page.locator("#bankBox summary").tap()
+    name = "A" * 64
+    page.fill("#collection", name)
+    store = page.locator("#store")
+    undo = page.locator("#undoCollection")
+    saved = page.locator("#collections button")
+    store.tap()
+    expect(undo).to_have_text("Undo collection save")
+    expect(saved).to_contain_text("(1)")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    undo.tap()
+    expect(saved).to_have_count(0)
+    expect(undo).to_have_text("Redo collection save")
+    undo.tap()
+    page.locator("#bankList .star").tap()
+    expect(page.locator("#bankCount")).to_have_text("0")
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    store.tap()
+    expect(saved).to_contain_text("(1)")
+    page.once("dialog", lambda dialog: dialog.accept())
+    store.tap()
+    expect(saved).to_contain_text("(0)")
+    undo.tap()
+    expect(saved).to_contain_text("(1)")
+    expect(page.locator("#bankCount")).to_have_text("0")
+    saved.tap()
+    expect(page.locator("#bankCount")).to_have_text("1")
+    page.locator("#undoSave").tap()
+    expect(page.locator("#bankCount")).to_have_text("0")
+    page.locator("#undoSave").tap()
+    expect(page.locator("#bankCount")).to_have_text("1")
+    page.evaluate("""() => {
+      const lists = JSON.parse(localStorage.getItem('song-collections'));
+      lists.push(['Other', []]);
+      localStorage.setItem('song-collections', JSON.stringify(lists));
+    }""")
+    undo.tap()
+    expect(saved).to_have_count(2)
+    expect(saved.last).to_contain_text("Other")
+    page.evaluate("""() => {
+      const lists = JSON.parse(localStorage.getItem('song-collections'));
+      lists[0][1] = [{text:'updated'}];
+      localStorage.setItem('song-collections', JSON.stringify(lists));
+    }""")
+    undo.tap()
+    expect(page.locator("#collectionStatus")).to_contain_text("changed elsewhere")
+    saved.first.tap()
+    expect(page.locator("#bankList .banktxt")).to_have_text("updated")
+    page.evaluate("localStorage.setItem('song-collections', '[null]')")
+    store.tap()
+    expect(page.locator("#collectionStatus")).to_contain_text("left untouched")
+    assert page.evaluate("localStorage.getItem('song-collections')") == "[null]"
+    page.close()
+
+
+def test_common_sort_and_ranking_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.get_by_role("button", name="30 common rhymes").tap()
+    words = page.locator("#results .w")
+    expect(words).to_have_count(30)
+    page.locator("#filters summary").tap()
+    selection = None
+    for order in ["alpha", "syllables", "freq", "strength", "length", "score"]:
+        page.select_option("#sort", order)
+        expect(words).to_have_count(30)
+        visible = words.evaluate_all("els => els.map(el => el.dataset.w)")
+        if selection is None:
+            selection = sorted(visible)
+        assert sorted(visible) == selection
+        assert page.evaluate("""async ([words, sort]) => {
+          const all = (await SoundSearch.run("forget", {kind:"Words", sort})).rows;
+          return JSON.stringify(all.map(x=>x.word).filter(w=>words.includes(w))) ===
+            JSON.stringify(words);
+        }""", [visible, order]), order
+        assert list(map(int, page.locator("#results .rhyme-rank").all_text_contents())) == list(range(1, 31))
+    page.locator('#results .w[data-w="regret"]').tap()
+    page.get_by_text("How this ranks", exact=True).tap()
+    info = page.locator("#results .info")
+    expect(info).to_contain_text("Same stress pattern +3")
+    expect(info).to_contain_text("Sound strength +100")
+    expect(info).to_contain_text("Best match points")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const run = async (q, opts) => (await SoundSearch.run(q, opts)).rows;
+      const targets = ["regret","upset","cigarette","silhouette","internet","better yet",
+        "never met","place your bet","heavy debt","breaking a sweat","something i said"];
+      const rows = await run("forget", {range:100});
+      const hits = rows.filter(x=>targets.includes(x.word));
+      if (hits.length !== 11 || hits.slice(0,9).some(x=>x.strength !== 100) ||
+          hits.slice(9).some(x=>x.strength === 100)) throw Error("Ending strength");
+      const base = (await run("light", {})).find(x=>x.word==="night");
+      const rock = (await run("light", {genre:"Rock"})).find(x=>x.word==="night");
+      if (rock.score !== base.score + 3 || rock.strength !== base.strength)
+        throw Error("Vocabulary changed sound strength or lost bonus");
+      for (const x of [...rows, rock, ...await run("warmongering",
+          {focus:"Vowel echoes", accent:"Nonrhotic"})]) {
+        const total = SoundSearch.ranking(x).reduce((sum,[,n])=>sum+n,0);
+        if (Math.abs(total-x.score)>1e-8) throw Error("Point mismatch " + x.word);
+      }
+    }""")
+    page.close()
+
+
+def test_reduced_stress_shift_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=can")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    page.select_option("#pron", "1")
+    page.select_option("#classification", "Stress shift")
+    page.locator('#results .w[data-w="fun"]').tap(timeout=5000)
+    info = page.locator("#results .info").first
+    expect(info).to_contain_text("55/100")
+    expect(info).to_contain_text("extra stress on a weak vowel")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const find = async (q, word, range, opts={}) =>
+        (await SoundSearch.run(q, {range, ...opts})).rows.find(x => x.word === word);
+      for (const [a,b] of [["can","fun"],["and","fund"],["will","skull"],["amateur","leer"]]) {
+        for (const [q,word] of [[a,b],[b,a]]) {
+          if (await find(q,word,44)) throw Error("Early shift " + q + "/" + word);
+          for (const range of [45,100]) {
+            const hit = await find(q,word,range);
+            if (!hit?.reducedShift || hit.type !== "Stress shift" || hit.strength !== 55)
+              throw Error("Reduced shift missing " + q + "/" + word);
+          }
+        }
+      }
+      for (const [q,word] of [["forget","internet"],["internet","forget"],
+                              ["amphorae","inquiry"],["inquiry","amphorae"]]) {
+        const hit = await find(q,word,18);
+        if (!hit || hit.strength !== 82 || hit.reducedShift ||
+            ![hit.original,hit.raw].every(p=>/[12]/.test(SoundSearch.stress(p))) ||
+            await find(q,word,17)) throw Error("Secondary stress " + q + "/" + word);
+      }
+      const said = await find("forget","something i said",24);
+      if (said?.strength !== 89 || said.type !== "Close") throw Error("Coda change");
+    }""")
+    page.close()
+
+
+def test_optional_final_emphasis_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=internet")
+    status = page.locator("#status")
+    expect(status).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").tap()
+    toggle = page.locator("#emphasize")
+    expect(toggle).not_to_be_checked()
+    toggle.tap()
+    expect(status).to_contain_text("Final secondary beats favored")
+    row = page.locator('#results .w[data-w="cigarette"]')
+    expect(row).to_contain_text("Extra emphasis")
+    row.tap()
+    expect(page.locator("#results .info").first).to_contain_text(
+        "Stress the last syllable of your search"
+    )
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    toggle.tap()
+    expect(status).not_to_contain_text("Final secondary beats favored")
+    expect(row).not_to_contain_text("Extra emphasis")
+    page.evaluate("""async () => {
+      const run = async (q, opts) => (await SoundSearch.run(q, opts)).rows;
+      const get = (rows,w) => rows.find(x=>x.word===w);
+      for (const [q,w] of [["forget","internet"],["internet","forget"],
+                           ["forget","break the internet"],["yesterday","day"]]) {
+        const base = get(await run(q,{}), w);
+        const hit = get(await run(q,{emphasize:true,range:6}), w);
+        if (base?.strength !== 82 || base.emphasized || hit?.strength !== 94 ||
+            !hit.emphasized || get(await run(q,{emphasize:true,range:5}), w))
+          throw Error("Emphasis threshold " + q + "/" + w);
+      }
+      const boosted = await run("forget",{emphasize:true});
+      const pos = word => boosted.findIndex(x=>x.word===word);
+      if (pos("regret") < 0 || pos("regret") >= pos("internet") ||
+          pos("internet") >= pos("something i said") ||
+          get(boosted,"something i said").strength !== 89)
+        throw Error("Performance order");
+      const opts = {kind:"My lyric lines", lyrics:"break the internet", emphasize:true};
+      if (!(await run("forget",opts))[0]?.emphasized) throw Error("Lyric emphasis");
+      for (const [q,w] of [["can","fun"],["amateur","leer"]])
+        if (get(await run(q,{emphasize:true,range:45}),w)?.strength !== 55)
+          throw Error("Promoted weak vowel");
+      const ordinary = await run("forget",{});
+      if (get(ordinary,"internet").strength !== 82 ||
+          ordinary.indexOf(get(ordinary,"something i said")) >= ordinary.indexOf(get(ordinary,"internet")))
+        throw Error("Default order changed");
+    }""")
+    page.close()
+
+
+def test_song_boundaries_and_recovery_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    stats = page.locator("#padStats")
+    song = ("the night is still and bright".ljust(29) + "\n") * 1999
+    song += "the light is still and bright".ljust(30)
+    assert len(song) == 60000 and len(song.split("\n")) == 2000
+    pad.fill(song)
+    expect(stats).to_contain_text("2000 lines · 12000 words · 12000 syllables", timeout=30000)
+    expect(page.locator("#padLines li")).to_have_count(2000)
+    expect(page.locator("#beats")).to_contain_text("night ×1999")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for oversized in [song + "x", "a\n" * 2000]:
+        pad.fill(oversized)
+        expect(stats.get_by_role("alert")).to_contain_text("60,000 characters and 2,000 lines")
+        expect(pad).to_have_value(oversized)
+        assert page.evaluate("localStorage.getItem('rhymer-pad')") == oversized
+        expect(page.locator("#padLines li, #internalList li, #swapPick option, #beats .links")).to_have_count(0)
+        expect(page.locator("#beats div")).to_be_empty()
+        expect(page.locator("#internalCount")).to_have_text("0")
+        pad.fill("motion\nocean")
+        expect(page.locator("#beats .links")).to_contain_text("2 matching syllables")
+        expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    pad.fill("never met zzzqx\nnever met")
+    expect(stats).to_contain_text("Estimated readings for 1 word")
+    expect(page.locator("#beats .links")).to_be_empty()
+    pad.fill("zzzqx motion\nocean")
+    expect(page.locator("#beats .links")).to_contain_text("2 matching syllables")
+    expect(pad).to_have_value("zzzqx motion\nocean")
+    page.close()
+
+
+def test_estimated_cadence_and_density_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    for text, scheme, density, match in [
+        ("zzqxnight\nlight", "AB", 0, None),
+        ("light\nzzqxnight", "AB", 0, None),
+        ("zzqxnight\nzzzqbright", "AB", 0, None),
+        ("zzzqwalking\ntalking", "AB", 0, None),
+        ("zzqxnight\nzzqxnight", "AA", 0, "repeat"),
+        ("night\nlight", "AA", 1, "perfect"),
+        ("blue night true zzqxnight light", "A", 0.5, None),
+    ]:
+        result = page.evaluate("""async text => (await fetch('api/analyze', {
+            method:'POST', body:JSON.stringify({text})})).json()""", text)
+        assert result == engine.analyze(text), text
+        assert (result["scheme"], result["rhyme_density"], result["lines"][-1]["match"]) == (
+            scheme, density, match), text
+        for line in result["lines"]:
+            for word in line["words"]:
+                if word["norm"].startswith("zz"):
+                    assert not word["known"]
+                    assert word["stress"] == "?" * word["syllables"]
+                    assert word["syllables"] >= 1
+    page.locator("#t-pad").tap()
+    page.fill("#pad", "zzqxnight\nlight")
+    expect(page.locator("#scheme")).to_have_text("Scheme AB")
+    expect(page.locator("#beats")).to_contain_text("? Unknown stress")
+    expect(page.locator("#density")).to_contain_text("0.00")
+    expect(page.locator("#pad")).to_have_value("zzqxnight\nlight")
+    page.fill("#pad", "night\nlight")
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    expect(page.locator("#beats")).not_to_contain_text("Unknown stress")
+    expect(page.locator("#density")).to_contain_text("1.00")
+    page.close()
+
+
+def test_consistent_stanza_readings_offline(browser, site_url, engine):
+    page = browser.new_page()
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    distinct = ["zzqx" + chr(97 + i) for i in range(26)] + ["zzqxzz"]
+    for text, scheme in [
+        ("seed\nread\nred", "AAB"),
+        ("read\nred\nseed", "AAB"),
+        ("wind\nmind\nsinned", "AAB"),
+        ("bow\nnow\nshow", "AAB"),
+        ("seed\nread\nneed\nred\nbed", "AAABB"),
+        ("read\nseed\nread\nred", "AAAB"),
+        ("read\nseed\n\nread\nred", "AA AA"),
+        ("\n".join(distinct + distinct[-2:]), "·".join(list("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + ["AA", "Z", "AA"])),
+    ]:
+        result = page.evaluate("""async text => (await fetch('api/analyze', {
+            method:'POST', body:JSON.stringify({text,plan:'AABB'})})).json()""", text)
+        assert result == engine.analyze(text, plan="AABB"), text
+        assert result["scheme"] == scheme, text
+    page.close()
+
+
+def test_long_plan_and_internal_parity_offline(browser, site_url, engine):
+    page = browser.new_page()
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    for text in [
+        ("night\ncat\nlight\nhat\n" * 500).rstrip().ljust(60000),
+        "the " * 41 + "night light sight bright flight right",
+        "night\nlight\nsight\nbright\n\n" + "zx" * 5001 + "\nlight",
+        "night\nlight\n[Chorus]\ncat\nhat\n\nlight\ncat\nhat\nnight",
+    ]:
+        result = page.evaluate("""async text => (await fetch('api/analyze', {
+            method:'POST', body:JSON.stringify({text,plan:'ABAB'})})).json()""", text)
+        expected = engine.analyze(text, plan="ABAB")
+        assert len(result["lines"]) == len(text.split("\n"))
+        for actual, wanted in zip(result["lines"], expected["lines"]):
+            assert actual == wanted
+        assert result["plan_notes"] == expected["plan_notes"]
+        assert result["rhyme_density"] == expected["rhyme_density"]
+        assert result["scheme"] == expected["scheme"]
+    page.close()
+
+
+def test_offline_scheme_guide(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    summary = page.locator("#padGuide summary")
+    # The tab becomes visible on hashchange, after the touch event returns.
+    expect(summary).to_be_visible()
+    assert summary.bounding_box()["height"] >= 48
+    summary.tap()
+    example = page.locator("#padGuide p").nth(1)
+    expect(example).to_be_visible()
+    for phrase, score in [("night light", "1.00"), ("walking talking", "2.00")]:
+        page.fill("#pad", phrase)
+        expect(page.locator("#density")).to_contain_text(score)
+        expect(example).to_contain_text(f"“{phrase}” scores {score}")
+        expect(page.locator("#pad")).to_have_value(phrase)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    summary.press("Enter")
+    expect(example).to_be_hidden()
+    page.close()
+
+
+def test_missing_apostrophes_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.fill("#q", "shouldve")
+    page.press("#q", "Enter")
+    expect(page.locator("#status")).to_contain_text("Read as should've", timeout=10000)
+    expect(page.locator("#q")).to_have_value("shouldve")
+    expect(page.locator("#results [data-w=\"could've\"]").first).to_be_visible()
+    page.evaluate("""async aliases => {
+      const {W} = soundData();
+      for (const [raw, target] of Object.entries(aliases)) {
+        const a = SoundSearch.resolve(raw, W), b = SoundSearch.resolve(target, W);
+        if (!a.informal || a.estimated || a.reading !== target ||
+            JSON.stringify(a.variants) !== JSON.stringify(b.variants))
+          throw Error("Wrong reading for " + raw);
+      }
+      for (const w of ["well", "ill", "were", "cant", "its", "talkin", "zzqxwalkin"]) {
+        if (SoundSearch.resolve(w, W).last !== w) throw Error("Changed " + w);
+      }
+      const song = SoundSearch.resolve("I dont know why youre walkin", W);
+      if (song.reading !== "i don't know why you're walkin'") throw Error("Phrase");
+    }""", engine.lyric_aliases)
+    for word in ["dont", "shouldve", "walkin", "yall"]:
+        js = page.evaluate("""async w => (await fetch('api/rhymes?limit=5000&verified_words=1&word='+w)).json()""", word)
+        py = engine.rhymes(word, limit=5000, verified_words=True)
+        for key in ["word", "reading", "pronunciations", "perfect", "near"]:
+            assert js[key] == py[key], (word, key)
+    text = "shouldve\ncouldve\nwalkin’\ntalkin’\nyall\nfall"
+    page.locator("#t-pad").tap()
+    page.fill("#pad", text)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABBCC")
+    expect(page.locator("#padStats")).to_contain_text("Read with apostrophes")
+    expect(page.locator("#pad")).to_have_value(text)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == text
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    result = page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text)
+    assert result == engine.analyze(text)
+    page.fill("#pad", "night\nlight")
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    expect(page.locator("#padStats")).not_to_contain_text("Read with apostrophes")
+    page.close()
+
+
+def test_final_consonant_reading_priority_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=dont")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    expect(page.locator("#results .w").first).to_have_attribute("data-w", "won't")
+    known = page.locator('#results .w[data-w="known"]')
+    expect(known).to_contain_text("Drop final T")
+    known.tap()
+    expect(page.locator("#results .info").first).to_contain_text("without the final T sound")
+    page.evaluate("""async () => {
+      for (const [q, full, short] of [["don't","won't","known"],["next","text","sex"],
+                                      ["last","fast","class"]]) {
+        const {rows,variants} = await SoundSearch.run(q);
+        const complete = rows.find(x => x.word === full);
+        const clipped = rows.find(x => x.word === short);
+        if (complete.strength !== 100 || clipped.strength !== 100 || complete.dropped ||
+            clipped.dropped !== "T" || rows.indexOf(complete) >= rows.indexOf(clipped))
+          throw Error("Ending order: " + q);
+        const selected = await SoundSearch.run(q,{pron:String(variants.indexOf(clipped.original))});
+        const explicit = selected.rows.find(x => x.word === short);
+        if (explicit.dropped || Math.abs(explicit.score - clipped.score - 3) > 1e-6)
+          throw Error("Explicit pronunciation: " + q);
+        for (const x of [complete, clipped, explicit]) {
+          const total = SoundSearch.ranking(x).reduce((sum,[,v]) => sum + v,0);
+          if (Math.abs(total - x.score) > 1e-6) throw Error("Explanation: " + q);
+        }
+      }
+    }""")
+    page.close()
+
+
+def test_ambiguous_reading_switch_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=ill")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    choose = page.get_by_role("button", name="Read as i'll", exact=True)
+    expect(choose).to_be_visible(timeout=30000)
+    assert choose.bounding_box()["height"] >= 48
+    first = page.locator("#results .w").first
+    expect(first).to_have_attribute("data-w", "bill")
+    choose.tap()
+    expect(first).to_have_attribute("data-w", "style")
+    expect(page.locator("#q")).to_have_value("ill")
+    expect(page.locator("#readAs")).to_have_value("i'll")
+    page.reload()
+    reset = page.get_by_role("button", name="Use original reading", exact=True)
+    expect(reset).to_be_visible(timeout=30000)
+    expect(first).to_have_attribute("data-w", "style")
+    reset.tap()
+    expect(first).to_have_attribute("data-w", "bill")
+    expect(page.locator("#readAs")).to_have_value("")
+    page.fill("#q", "Im still talkin")
+    page.press("#q", "Enter")
+    page.get_by_role("button", name="Read as i'm still talkin", exact=True).tap()
+    page.get_by_role("button", name="Read as i'm still talkin'", exact=True).tap()
+    expect(page.locator("#readAs")).to_have_value("i'm still talkin'")
+    expect(page.locator("#q")).to_have_value("Im still talkin")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async()=>{
+      const run = SoundSearch.run;
+      for (const word of "cant wont ill im id well were wed shell hell shed talkin whats".split(" ")) {
+        const base = await run(word);
+        if(base.last !== word || base.spellingChoices?.length !== 1) throw Error(word);
+        const readAs = base.spellingChoices[0].value;
+        const alt = await run(word,{readAs}), direct = await run(readAs);
+        if (alt.last !== readAs || !alt.spellingChoices[0].reset ||
+            JSON.stringify(alt.variants) !== JSON.stringify(direct.variants)) throw Error(readAs);
+        if (alt.rows.some(x=>[word,readAs].includes(x.word.split(" ").at(-1)))) throw Error("Self: "+word);
+      }
+      const mine = await run("ill",{readAs:"i'll",kind:"My lyric lines",lyrics:"still ill\\nyes i'll\\nmy style"});
+      if (mine.rows.length !== 1 || mine.rows[0].word !== "my style") throw Error("Line leak");
+      const custom = await run("eye",{readAs:"night"});
+      if(custom.rows.some(x=>x.word==="night") || !custom.rows.some(x=>x.word==="light"))
+        throw Error("Manual reading");
+      const long = await run("well ".repeat(30)+"ill");
+      if(long.spellingChoices.length!==1 || long.spellingChoices[0].label!=="i'll")
+        throw Error("Long label");
+    }""")
+    page.close()
+
+
+def test_pad_occurrence_readings_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    song = "read\nseed\nread\nred"
+    pad.fill(song)
+    scheme = page.locator("#scheme")
+    expect(scheme).to_have_text("Scheme AAAB", timeout=30000)
+    summary = page.locator("#padReadings summary")
+    summary.tap()
+    sound = page.locator("#readingSound")
+    expect(sound.locator("option")).to_have_count(3)
+    expect(sound.locator("option").nth(2)).to_contain_text("vowel in see")
+    assert sound.bounding_box()["height"] >= 48
+    sound.select_option(index=2)
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+    page.select_option("#readingLine", "2")
+    sound.select_option(index=1)
+    expect(scheme).to_have_text("Scheme AABB")
+    expect(page.locator("#density")).to_contain_text("0.67")
+    expect(pad).to_have_value(song)
+    page.reload()
+    expect(scheme).to_have_text("Scheme AABB", timeout=30000)
+    expect(pad).to_have_value(song)
+    summary.tap()
+    page.select_option("#readingLine", "2")
+    sound.select_option(index=0)
+    expect(scheme).to_have_text("Scheme AAAB")
+    pad.fill("fire fire night\nill\nstyle")
+    expect(page.locator("#padStats")).to_contain_text("7 syllables")
+    page.select_option("#readingLine", "0")
+    page.select_option("#readingWord", "1")
+    sound.select_option(index=2)
+    expect(page.locator("#padStats")).to_contain_text("6 syllables")
+    expect(page.locator("#beats div")).to_contain_text("●○ ●")
+    page.select_option("#readingLine", "1")
+    sound.select_option(index=2)
+    expect(scheme).to_have_text("Scheme ABB")
+    expect(page.locator("#padLines .endw").nth(1)).to_have_text("i'll")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    pad.fill("fire fire night\nill again\nstyle")
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+    expect(page.locator("#padStats")).to_contain_text("8 syllables")
+    pad.fill("read red seed")
+    expect(page.locator("#internalCount")).to_have_text("2")
+    sound.select_option(index=2)
+    expect(page.locator("#internalCount")).to_have_text("1")
+    expect(page.locator("#internalList")).to_contain_text("read / seed")
+    expect(pad).to_have_value("read red seed")
+    pad.fill("")
+    expect(summary).to_be_hidden()
+    assert page.evaluate("localStorage.getItem('rhymer-pad-readings')") is None
+    page.close()
+
+
+def test_pad_reading_history_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    song = "read\nred\nseed"
+    pad.fill(song)
+    page.locator("#padReadings summary").tap(timeout=30000)
+    page.select_option("#readingLine", "0")
+    page.select_option("#readingSound", index=2)
+    scheme = page.locator("#scheme")
+    count = page.locator("#readingCount")
+    expect(count).to_contain_text("1 chosen")
+    expect(scheme).to_have_text("Scheme ABA")
+    moved = "red\nseed\nread"
+    pad.fill(moved)
+    expect(scheme).to_have_text("Scheme ABB")
+    expect(count).to_contain_text("1 chosen")
+    undo = page.get_by_role("button", name="Undo edit", exact=True)
+    redo = page.get_by_role("button", name="Redo edit", exact=True)
+    pad.fill("red\nseed\nI read")
+    expect(count).to_have_text("")
+    undo.tap()
+    expect(scheme).to_have_text("Scheme ABB")
+    undo.tap()
+    expect(pad).to_have_value(song)
+    expect(scheme).to_have_text("Scheme ABA")
+    redo.tap()
+    expect(pad).to_have_value(moved)
+    expect(scheme).to_have_text("Scheme ABB")
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#padClear").tap()
+    expect(pad).to_have_value("")
+    undo.tap()
+    expect(pad).to_have_value(moved)
+    expect(count).to_contain_text("1 chosen")
+    expect(scheme).to_have_text("Scheme ABB")
+    page.reload()
+    expect(scheme).to_have_text("Scheme ABB", timeout=30000)
+    expect(count).to_contain_text("1 chosen")
+    pad.fill("read\nread\nred\nseed")
+    expect(count).to_have_text("")
+    undo.tap()
+    expect(scheme).to_have_text("Scheme ABB")
+    expect(count).to_contain_text("1 chosen")
+    # Edit a different line, change the sound, then walk both snapshots.
+    pad.fill("red\nweed\nread")
+    expect(page.locator("#padLines")).to_contain_text("weed")
+    page.locator("#padReadings summary").tap()
+    page.select_option("#readingLine", "2")
+    page.select_option("#readingSound", index=1)
+    expect(scheme).to_have_text("Scheme ABA")
+    undo.tap()
+    expect(pad).to_have_value(moved)
+    expect(scheme).to_have_text("Scheme ABB")
+    redo.tap()
+    expect(pad).to_have_value("red\nweed\nread")
+    expect(scheme).to_have_text("Scheme ABA")
+    expect(count).to_contain_text("1 chosen")
+    page.close()
+
+
+def test_performed_lyric_search_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.tap("#t-pad")
+    pad = page.locator("#pad")
+    pad.fill("I read\nI need\nI said")
+    page.locator("#padReadings summary").tap(timeout=30000)
+    page.select_option("#readingLine", "0")
+    page.select_option("#readingSound", index=2)
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+    page.tap("#t-rhymes")
+    page.tap("#filters summary")
+    page.select_option("#kind", "My lyric lines")
+    page.locator("#range").press("Home")
+    page.tap("#filters summary")
+    for query, positive, negative in [("red", "I said", "I read"), ("seed", "I read", "I said")]:
+        page.fill("#q", query)
+        page.press("#q", "Enter")
+        expect(page.locator("#status")).to_contain_text(query)
+        expect(page.locator("#results")).to_contain_text(positive, ignore_case=True)
+        expect(page.locator("#results")).not_to_contain_text(negative, ignore_case=True)
+    expect(pad).to_have_value("I read\nI need\nI said")
+    page.evaluate(r"""async () => {
+      const {W} = soundData();
+      const pick = (norm, i) => ({norm, phones:W.info.get(norm).prons[i].join(" ")});
+      const long = pick("read", 1), short = pick("read", 0);
+      const run = async (q, lyrics, lyricReadings, connected=false) =>
+        (await SoundSearch.run(q, {kind:"My lyric lines", lyrics, lyricReadings, connected, range:0})).rows;
+      const choices = {1:{1:long}, 3:{1:short}, 4:{1:short}};
+      for (const [q, line] of [["seed",2],["red",4]]) {
+        const rows = await run(q, "[Verse]\nI read\n\nI read\nI read", choices);
+        if (rows.length !== 1 || rows[0].record.lineNumber !== line)
+          throw Error("Wrong repeated line for " + q);
+      }
+      const words = "I want to read 21 read";
+      const selected = {0:{3:long,6:short}};
+      const [row] = await run("red", words, selected, true);
+      if (!row || !row.record.tokens.includes("wanna") || !row.raw.join(" ").includes(long.phones)
+          || !row.raw.join(" ").endsWith(short.phones) || (await run("seed", words, selected, true)).length)
+        throw Error("Selected sounds shifted after compression or number expansion");
+      const alt = {0:{1:pick("i'll",0)}};
+      if (!(await run("style","yes ill",alt)).length || (await run("still","yes ill",alt)).length)
+        throw Error("Wrong apostrophe reading");
+      for (const bad of [pick("red",0), {norm:"need",phones:short.phones}])
+        if ((await run("red","I need",{0:{1:bad}})).length)
+          throw Error("Accepted a stale or invalid sound");
+    }""")
+    page.close()
+
+
+def test_alternate_endings_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=house")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.tap("#filters summary")
+    page.select_option("#kind", "Words")
+    page.locator("#range").press("Home")
+    page.select_option("#pron", "1")
+    expect(page.locator("#results")).to_contain_text("browse", ignore_case=True)
+    expect(page.locator("#results")).not_to_contain_text("mouse", ignore_case=True)
+    page.select_option("#pron", "0")
+    expect(page.locator("#results")).to_contain_text("mouse", ignore_case=True)
+    expect(page.locator("#results")).not_to_contain_text("browse", ignore_case=True)
+    for word in ("house", "mouth", "refuse", "entrance", "row", "does"):
+        readings = page.evaluate("w=>soundData().W.info.get(w).prons.map(p=>p.join(' '))", word)
+        assert readings == engine.info[word]["prons"], word
+        result = page.evaluate("async w=>(await fetch('api/rhymes?limit=5000&word='+w)).json()", word)
+        expected = engine.rhymes(word, limit=5000)
+        for tier in ("perfect", "near", "slant"):
+            assert result[tier] == expected[tier], (word, tier)
+    page.evaluate("""async () => {
+      for (const [query, alternate, hit, miss] of [
+          ["row","1","cow","show"], ["does","2","rose","buzz"],
+          ["entrance","1","dance","cow"], ["mouth","1",null,"south"],
+          ["refuse","3",null,"choose"]]) {
+        const result = await SoundSearch.run(query,{kind:"Words",pron:alternate,range:0});
+        const exact = result.rows.map(r=>r.word);
+        if ((hit && !exact.includes(hit)) || exact.includes(miss))
+          throw Error(query+" selected reading gave wrong exact set "+exact.join(", "));
+      }
+    }""")
+    notice = page.locator("footer a[href='data/CMUdict-LICENSE.txt']")
+    expect(notice).to_be_visible()
+    assert "Carnegie Mellon University" in page.evaluate("async ()=>(await fetch('data/CMUdict-LICENSE.txt')).text()")
+    page.close()
+
+
+def test_reading_examples_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.goto(site_url + "?w=browse")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.locator("[data-w=house]").tap(timeout=30000)
+    info = page.locator(".rhyme-row .info").first
+    expect(info).to_contain_text("house the band")
+    expect(info).to_contain_text("Supplemental reading")
+    expect(info).to_contain_text("a brick house")
+    if page.evaluate("'speechSynthesis' in window"):
+        expect(info).to_contain_text("may pronounce this differently")
+    expect(info).to_contain_text("HH AW1 Z · Supplemental reading")
+    expect(info).to_contain_text("HH AW1 S · CMUdict")
+    page.evaluate("""async () => {
+      const {W} = soundData();
+      for (const [word, examples] of Object.entries(W.lex.examples)) {
+        const data = await SoundSearch.run("we " + word, {kind:"My lyric lines", lyrics:""});
+        for (const variant of data.variants) {
+          const phones = variant.slice(data.finalStart).join(" ");
+          if (!examples[phones]?.split(" ").includes(word)) throw Error(word + " " + phones);
+        }
+      }
+      const changed = await SoundSearch.run("live", {readAs:"we read",kind:"My lyric lines"});
+      if (changed.performedLast !== "read") throw Error("Example follows written spelling");
+    }""")
+    page.tap("#filters summary")
+    page.select_option("#kind", "Words")
+    page.locator("#range").press("Home")
+    page.fill("#q", "a house")
+    page.press("#q", "Enter")
+    expect(page.locator("#pron option").nth(2)).to_contain_text("house the band")
+    page.select_option("#pron", "1")
+    page.tap("#filters summary")
+    page.tap("[data-w=browse]")
+    expect(info).to_contain_text("Search as in “house the band”")
+    expect(info).to_contain_text("CMUdict")
+    page.tap("#t-pad")
+    page.fill("#pad", "does\nrow")
+    page.locator("#padReadings summary").tap()
+    page.select_option("#readingLine", "0")
+    expect(page.locator("#readingSound")).to_contain_text("bucks and does")
+    page.select_option("#readingLine", "1")
+    expect(page.locator("#readingSound")).to_contain_text("a noisy row")
+    expect(page.locator("#pad")).to_have_value("does\nrow")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_personal_line_voice_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
+    page.add_init_script("""
+      window.spoken = [];
+      window.voices = [
+        {lang:"en-US",localService:false},
+        {lang:"fr-FR",localService:true}
+      ];
+      Object.defineProperty(window, "speechSynthesis", {value:{
+        getVoices:()=>voices, cancel:()=>{}, speak:u=>spoken.push([u.text,u.voice?.lang])
+      }});
+      window.SpeechSynthesisUtterance = class {constructor(text){this.text=text}};
+    """)
+    page.goto(site_url + "?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.tap("#t-pad")
+    page.fill("#pad", "my light")
+    page.tap("#t-rhymes")
+    page.tap("#filters summary")
+    page.select_option("#kind", "My lyric lines")
+    page.tap("#filters summary")
+    page.tap("[data-w='my light']")
+    button = page.locator(".info .actions button").last
+    button.tap()
+    assert page.evaluate("spoken") == []
+    expect(page.locator(".info [role=status]")).to_contain_text("local English voice")
+    page.evaluate("voices.push({lang:'en-GB',localService:true})")
+    button.tap()
+    assert page.evaluate("spoken") == [["my light", "en-GB"]]
+    expect(page.locator(".info [role=status]")).to_be_empty()
+    page.close()
 
 
 def test_isolated_phone_preview(browser, site_url):

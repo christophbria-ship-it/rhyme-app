@@ -73,6 +73,12 @@
     <div class="padgrid"><textarea id="pad" spellcheck="true" aria-label="Lyrics" placeholder="Start writing your verse here…&#10;&#10;Leave a blank line between verses."></textarea>
     <ol id="padLines" aria-label="Line analysis"></ol></div>
     <div id="padStats" class="meta"></div>
+    <details id="padGuide">
+      <summary>How to read the rhyme scheme and density</summary>
+      <p>Matching letters group line endings that rhyme, nearly rhyme or repeat. A blank line restarts the letters. A target like ABAB checks whether lines 1 and 3 go together, and lines 2 and 4 share a different sound.</p>
+      <p>Rhyme density measures vowel echoes. After the first word, each word scores its longest matching run of vowel sounds against the previous 15 words. The average can exceed 1 when several vowels match. For example, “night light” scores 1.00 and “walking talking” scores 2.00.</p>
+      <p>Repeating the same word earns no match with itself. Unknown readings score zero and break a run. Unless you choose a pronunciation, density uses the first dictionary reading, so a word like “read” can sound different in your rhyme scheme.</p>
+    </details>
     <details id="internalBox"><summary>Inside the line <span id="internalCount">0</span></summary>
       <p class="hint">Perfect and near rhymes within a line. Repeats and uncertain pronunciations are left out.</p>
       <ul id="internalList" aria-label="Internal rhymes"></ul>

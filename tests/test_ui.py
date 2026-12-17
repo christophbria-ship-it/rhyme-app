@@ -503,3 +503,16 @@ def test_opening_home_restores_last_word_and_shortlist(page, base_url):
     fresh.goto(base_url)
     expect(fresh.get_by_role("combobox", name="Word")).to_have_value("")
     fresh.close()
+
+
+def test_long_scheme_wraps_on_phone(browser, base_url):
+    page = browser.new_page(viewport={"width": 360, "height": 760}, has_touch=True)
+    page.goto(base_url + "/#pad")
+    page.fill("#padPlan", "ABAB")
+    song = "night\ncat\nlight\nhat\n" * 125
+    page.fill("#pad", song)
+    expect(page.locator("#scheme b")).to_have_text("ABAB" * 125, timeout=15000)
+    expect(page.locator("#padStats")).to_contain_text("500 lines")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator("#pad")).to_have_value(song)
+    page.close()
