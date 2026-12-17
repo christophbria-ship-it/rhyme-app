@@ -639,3 +639,12 @@ Based on 1b1d5c2. Three passes each included 200 Python cases, 21 browser checks
 ### P47 · December 16, 2026
 
 Based on 7f20168. Three passes of 24 Chromium tests plus all 56 search labels at each of three widths. See [acceptance evidence](acceptance.md) for the initial harness mismatch, source review and remaining gaps. 17.49 and 17.52 remain open.
+
+
+- [x] 17.57 Wrap audio notices and playback status in expanded results. Check large type, night mode and narrow screens. · **P48**
+- [x] 17.58 Refresh submitted personal matches after pad reading changes, line edits, clear and undo. Preserve an unsubmitted query and cleared history. · **P48**
+- [ ] 17.59 Test refresh during delayed searches and rapid tab changes, with a long list and several expanded personal matches.
+
+### P48 · December 17, 2026
+
+Based on 86ef42b. Three local passes of 19 browser cases plus six widths each. See [acceptance evidence](acceptance.md). These checks cover the static build. Actual voice pronunciation and broader navigation and zoom checks remain open.

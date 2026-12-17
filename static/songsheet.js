@@ -394,6 +394,17 @@ window.songSheet = (() => {
   function readingSource(word, ph) {
     return soundData().W.lex.supplements[word] === ph.join(" ") ? "Supplemental reading" : "CMUdict";
   }
+  // Personal results depend on both the draft and its performed readings.
+  // Refresh only the submitted query. An unfinished search stays in the input.
+  let personalStale = false;
+  addEventListener("hashchange", () => {
+    if (!personalStale || document.body.dataset.tab !== "rhymes" ||
+        !prior || value("kind") !== "My lyric lines") return;
+    ctrl?.abort();
+    ctrl = new AbortController();
+    returning = snapshot();
+    find(prior, ctrl.signal);
+  });
   async function find(word, signal) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
@@ -438,6 +449,7 @@ window.songSheet = (() => {
     listener?.disconnect();
     results.replaceChildren();
     try {
+      personalStale = false;
       const data = await SoundSearch.run(word, {
         ...filter,
         kind: rhymeView === "common" ? "Words" : filter.kind,
@@ -487,7 +499,7 @@ window.songSheet = (() => {
         ["Phrases", "My lyric lines"].includes(filter.kind) ||
         filter.focusSound !== "End rhyme";
       if (filter.mode === "Related words only") rows = data.rows;
-      if (variants.length) rememberSearch(word);
+      if (variants.length && !restoring) rememberSearch(word);
       const readings = filter.pron !== "" && variants[filter.pron]
         ? [variants[filter.pron]] : variants;
       const noVowel = readings.length && readings.every(p => !SoundSearch.stress(p));
@@ -1197,6 +1209,7 @@ window.songSheet = (() => {
   // with a unique unchanged line. Never guess which repeated chorus moved.
   function setReadings(next) {
     if (next === overrides) return;
+    personalStale = true;
     overrides = next;
     if (Object.keys(next).length) save(readingKey, next);
     else deviceStore.removeItem(readingKey);
@@ -1261,6 +1274,7 @@ window.songSheet = (() => {
   });
   pad.addEventListener("compositionstart", () => { group = ""; });
   function rememberPad(event) {
+    if (event.type === "input" || pad.value !== current.text) personalStale = true;
     alignReadings(current.text, pad.value);
     const next = padSnapshot();
     const prior = before && before.text === current.text ? before : current;
