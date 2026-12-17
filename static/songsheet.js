@@ -397,6 +397,26 @@ window.songSheet = (() => {
   // Personal results depend on both the draft and its performed readings.
   // Refresh only the submitted query. An unfinished search stays in the input.
   let personalStale = false;
+  function invalidatePersonalResults() {
+    if (value("kind") !== "My lyric lines") return;
+    if (!personalStale) {
+      // Stop delayed results and pagination from restoring a deleted line.
+      personalStale = true;
+      ctrl?.abort();
+      listener?.disconnect();
+      results.replaceChildren();
+      results.onclick = null;
+    }
+    if (!expanded.size) return;
+    // A writer can leave the app from the pad without returning to search.
+    // Remove deleted lines from the saved selections at edit time.
+    const lines = new Set(pad.value.split("\n").map(line => line.trim()));
+    const previous = expanded.size;
+    for (const word of expanded) {
+      if (!lines.has(word)) expanded.delete(word);
+    }
+    if (expanded.size !== previous) persist();
+  }
   addEventListener("hashchange", () => {
     if (!personalStale || document.body.dataset.tab !== "rhymes" ||
         !prior || value("kind") !== "My lyric lines") return;
@@ -627,6 +647,14 @@ window.songSheet = (() => {
 
       }
       expanded = new Set(restoring ? resume.expanded : []);
+      if (expanded.size && filter.kind === "My lyric lines") {
+        // History can predate a pad edit or a pronunciation change.
+        const retained = new Set();
+        for (const row of rows) {
+          if (expanded.has(row.word)) retained.add(row.word);
+        }
+        expanded = retained;
+      }
       index = 0;
       const more = document.createElement("button");
       more.className = "ghost next";
@@ -1209,7 +1237,7 @@ window.songSheet = (() => {
   // with a unique unchanged line. Never guess which repeated chorus moved.
   function setReadings(next) {
     if (next === overrides) return;
-    personalStale = true;
+    invalidatePersonalResults();
     overrides = next;
     if (Object.keys(next).length) save(readingKey, next);
     else deviceStore.removeItem(readingKey);
@@ -1274,7 +1302,7 @@ window.songSheet = (() => {
   });
   pad.addEventListener("compositionstart", () => { group = ""; });
   function rememberPad(event) {
-    if (event.type === "input" || pad.value !== current.text) personalStale = true;
+    if (event.type === "input" || pad.value !== current.text) invalidatePersonalResults();
     alignReadings(current.text, pad.value);
     const next = padSnapshot();
     const prior = before && before.text === current.text ? before : current;

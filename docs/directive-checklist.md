@@ -643,8 +643,16 @@ Based on 7f20168. Three passes of 24 Chromium tests plus all 56 search labels at
 
 - [x] 17.57 Wrap audio notices and playback status in expanded results. Check large type, night mode and narrow screens. · **P48**
 - [x] 17.58 Refresh submitted personal matches after pad reading changes, line edits, clear and undo. Preserve an unsubmitted query and cleared history. · **P48**
-- [ ] 17.59 Test refresh during delayed searches and rapid tab changes, with a long list and several expanded personal matches.
+- [x] 17.59 Test refresh during delayed searches and rapid tab changes, with a long list and several expanded personal matches. · **P49**
 
 ### P48 · December 17, 2026
 
 Based on 86ef42b. Three local passes of 19 browser cases plus six widths each. See [acceptance evidence](acceptance.md). These checks cover the static build. Actual voice pronunciation and broader navigation and zoom checks remain open.
+
+
+- [x] 17.60 Remove deleted personal results from saved expanded selections on edit or clear, including when leaving directly from the pad. · **P49**
+- [ ] 17.61 Review retention of personal lines across in-memory visits, the word bank and separate browser tabs, including interrupted writes and reload.
+
+### P49 · December 17, 2026
+
+Based on fd27dd5. Three local passes of 20 browser cases each, including overlapping searches, plus three runs of 100 edits on a 2,000-line draft. See [acceptance evidence](acceptance.md). This covers static personal search and its persisted selection list.

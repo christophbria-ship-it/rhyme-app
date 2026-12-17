@@ -2487,3 +2487,68 @@ def test_personal_results_refresh_offline(browser, site_url):
     expect(page.locator("#q")).to_have_value("private draft")
     expect(page.locator("#historyCount")).to_have_text("0")
     page.close()
+
+
+def test_overlapping_personal_refresh_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    lyrics = "\n".join(f"line {i} light" for i in range(120))
+    page.tap("#t-pad")
+    page.fill("#pad", lyrics)
+    page.tap("#t-rhymes")
+    page.tap("#filters summary")
+    page.select_option("#kind", "My lyric lines")
+    page.select_option("#sort", "alpha")
+    page.tap("#filters summary")
+    rows = page.locator("#results .w")
+    expect(rows.first).to_be_visible()
+    page.evaluate("document.querySelector('#results .next').click()")
+    selected = []
+    for i in (1, 12, 48):
+        row = rows.nth(i)
+        selected.append(row.get_attribute("data-w"))
+        row.tap()
+        expect(row).to_have_attribute("aria-expanded", "true")
+    page.evaluate("""() => {
+      const run = SoundSearch.run;
+      window.waiting = [];
+      SoundSearch.run = async (...args) => {
+        const result = await run(...args);
+        await new Promise(resolve => waiting.push(resolve));
+        return result;
+      };
+    }""")
+    for i in range(2):
+        page.tap("#t-pad")
+        page.fill("#pad", lyrics.replace(selected[1]+"\n", "") + ("\nold light" if not i else "\nnew light"))
+        page.tap("#t-rhymes")
+        page.wait_for_function("n => waiting.length === n", arg=i+1)
+    page.evaluate("waiting[1]()")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    page.evaluate("waiting[0]()")
+    for word in (selected[0], selected[2]):
+        expect(page.locator(f'[data-w="{word}"]')).to_have_attribute("aria-expanded", "true")
+    for _ in range(4):
+        page.evaluate("document.querySelector('#results .next')?.click()")
+    expect(rows).to_have_count(120)
+    expect(page.locator('[data-w="new light"]')).to_have_count(1)
+    expect(page.locator('[data-w="old light"]')).to_have_count(0)
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    saved = page.evaluate("JSON.parse(localStorage.getItem('sound-sheet-1'))")
+    assert sorted(saved["expanded"]) == sorted([selected[0], selected[2]])
+    # A third delayed result must also be harmless while still on the pad.
+    page.tap("#t-pad")
+    page.fill("#pad", lyrics + "\nlast light")
+    page.tap("#t-rhymes")
+    page.wait_for_function("waiting.length === 3")
+    page.tap("#t-pad")
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.tap("#padClear")
+    assert page.evaluate("JSON.parse(localStorage.getItem('sound-sheet-1')).expanded") == []
+    page.evaluate("waiting[2]()")
+    expect(rows).to_have_count(0)
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    assert page.evaluate("JSON.parse(localStorage.getItem('sound-sheet-1')).expanded") == []
+    page.close()
