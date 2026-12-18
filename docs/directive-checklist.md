@@ -694,3 +694,11 @@ Based on 6c33bdf. Three passes of 222 Python tests, 23 Chromium cases, 75 spelli
 ### P54 · December 17, 2026
 
 Based on eb1c6dc. Three runs each of 227 Python tests, 28 Chromium cases, 200-line analysis, ranked connector comparisons and paired suffix timing and memory probes. See [acceptance evidence](acceptance.md). Check 17.71 covers rock n roll and rhythm n blues, curly quotation boundaries and the optional letter sound in the static pad. Physical measurements remain open.
+
+- [x] 17.75 Keep surrounding search text intact for five offline spelling repairs, restore the original with Back and hide stale suggestions for an edited draft. · **P55**
+- [x] 17.76 Recover 2,000 sampled one-edit misses offline and compare nine full suggestion sets against exhaustive search without truncating the choices. · **P55**
+- [ ] 17.77 Review multiple errors, short tokens and contextual ranking, including tommorow, without changing valid readings or exposing drafts to external services.
+
+### P55 · December 17, 2026
+
+Based on ccc0641. Three runs each of 227 Python tests, 25 Chromium test functions, 2,000 synthetic errors and nine exhaustive dictionary comparisons. See [acceptance evidence](acceptance.md) for the performance comparison, research and limits. These checks cover optional spelling repair in static search. Handset verification remains open.

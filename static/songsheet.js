@@ -276,6 +276,8 @@ window.songSheet = (() => {
   }
   q.addEventListener("input", () => {
     draft = null;
+    const correctionPanel = results.querySelector(".spelling-options");
+    if (correctionPanel) correctionPanel.hidden = q.value.trim() !== prior;
     const clearing = prior && !q.value;
     if (clearing) {
       rememberVisit();
@@ -615,17 +617,36 @@ window.songSheet = (() => {
               : filter.focusSound === "Vowel echoes"
                 ? "Try a longer phrase with at least two vowels or change your filters."
               : "No matches here. Try Creative, Full results or reset filters.") +
-          "</p>" +
-          (spelling || [])
-            .map(
-              (w) =>
-                '<button class="ghost" data-search="' +
-                esc(w) +
-                '">' +
-                esc(w) +
-                "</button>",
-            )
-            .join("");
+          "</p>";
+      if (spelling?.length) {
+        const { start, word: typed } = data.correction;
+        const panel = document.createElement("div");
+        panel.className = "spelling-options";
+        const label = document.createElement("p");
+        label.textContent = "Check spelling for “" + typed + "”";
+        panel.hidden = (draft ?? q.value).trim() !== word;
+        panel.append(label);
+        const more = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "More spellings";
+        const shown = rows.length ? 1 : 5;
+        more.append(summary);
+        spelling.forEach((suggestion, i) => {
+          const button = document.createElement("button");
+          button.className = "ghost";
+          button.dataset.search = suggestion;
+          button.textContent = suggestion;
+          button.setAttribute("aria-label", "Replace " + typed + " with " + suggestion + " in search");
+          button.onclick = event => {
+            event.stopPropagation();
+            if (q.value.trim() !== word) return;
+            go(word.slice(0, start) + suggestion + word.slice(start + typed.length));
+          };
+          (i < shown ? panel : more).append(button);
+        });
+        if (spelling.length > shown) panel.append(more);
+        results.append(panel);
+      }
       let explore;
       if (
         !(phraseError && filter.kind === "Phrases") &&

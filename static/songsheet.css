@@ -509,3 +509,23 @@ body.night .result-views [aria-pressed="true"] {
 #padReadings label { display:block; margin:.6rem 0; }
 #padReadings select { width:100%; min-width:0; min-height:48px; display:block; }
 #padReadings p { overflow-wrap:anywhere; line-height:1.45; }
+
+.spelling-options {
+  overflow-wrap: anywhere;
+  margin-block: 12px;
+}
+.spelling-options p {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.spelling-options button,
+.spelling-options summary {
+  min-height: 48px;
+  max-width: 100%;
+  margin: 4px 6px 4px 0;
+  overflow-wrap: anywhere;
+}
+.spelling-options summary {
+  cursor: pointer;
+  padding: 12px 0;
+}

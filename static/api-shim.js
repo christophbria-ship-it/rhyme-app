@@ -71,6 +71,7 @@ let W=null;const ready=(async()=>{
   const themeData=fetch(new URL('themes.json',base)).then(r=>r.ok?r.json():{}).catch(e=>{console.warn('Themes unavailable',e);return {}});
   const lexData=fetch(new URL('lex.json',base)).then(r=>r.json());
   const parts=await Promise.all([...Array(man.shards).keys()].map(async i=>{const r=await fetch(new URL(`words-${i}.json`,base));if(!r.ok)throw new Error('data load failed');return r.json()}));
+  let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
@@ -85,6 +86,7 @@ let W=null;const ready=(async()=>{
   for(const part of parts)for(const [w,syl,freq,pos,raw,cf] of part){
     const id=words.length;
     words.push(w);
+    if(w.length>maxWordLength)maxWordLength=w.length;
     // Group eligible dictionary words in source order for rare unknown spellings.
     if(!cf && /^[a-z]{2,}$/.test(w))add(suffixBuckets,w.slice(-2),id);
     if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
@@ -159,7 +161,7 @@ let W=null;const ready=(async()=>{
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
   const lx=await lexData;
   const lex={examples:lx.reading_examples||{},supplements:lx.supplements||{},lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
-  W={words,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
+  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
   for(let n=Math.min(w.length,6);n>1;n--){const s=W.suffix.get(w.slice(-n));if(s)return[W.info.get(s).prons,true,s]}return[[],true,null]}

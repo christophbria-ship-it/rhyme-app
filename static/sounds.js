@@ -603,20 +603,29 @@ window.SoundSearch = (() => {
       ? accents[o.accent]
       : (p) => p;
     const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false };
-    if (!last || !variants.length) {
-      if (last.length > 2)
-        result.spelling = W.words
-          .filter(
-            (w) =>
-              Math.abs(w.length - last.length) <= 1 &&
-              typo(w, last) &&
-              (!o.clean || !hasProfanity(w)) &&
-              verifiedResultWord(w),
-          )
-          .sort((a, b) => W.info.get(b).freq - W.info.get(a).freq)
-          .slice(0, 5);
-      return result;
+    if (!alt && (query.missing.length || query.estimated)) {
+      let target = query.missing.at(-1);
+      if (!target) {
+        for (let i = query.tokens.length - 1; i >= 0; i--) {
+          const token = query.tokens[i];
+          if (W.info.get(token)?.conf === "g2p") {
+            target = token;
+            break;
+          }
+        }
+      }
+      if (target && target.length > 2 && target.length <= W.maxWordLength + 1) {
+        // Keep offsets in the original input, before expanding numbers,
+        // interpreting apostrophes or compressing connected speech.
+        for (const match of text.matchAll(/[a-z]+(?:['’‘ʼ‐‑-][a-z]+)*/gi)) {
+          if (match[0].toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[‐‑]/g, "-") === target)
+            result.correction = { start: match.index, word: match[0] };
+        }
+        if (result.correction)
+          result.spelling = corrections(target, W, verifiedResultWord, o.clean);
+      }
     }
+    if (!last || !variants.length) return result;
     const wantsPhrases =
       mode !== "Related words only" &&
       o.kind !== "Words" &&
@@ -1108,20 +1117,25 @@ window.SoundSearch = (() => {
       spreadEndings(result.rows);
     return result;
   }
-  function typo(a, b) {
-    if (a.length < b.length) return typo(b, a);
-    let i = 0;
-    while (i < b.length && a[i] === b[i]) i++;
-    return (
-      a.slice(i + 1) === b.slice(i + (a.length === b.length ? 1 : 0)) ||
-      (a.slice(i, i + 2) ===
-        b
-          .slice(i, i + 2)
-          .split("")
-          .reverse()
-          .join("") &&
-        a.slice(i + 2) === b.slice(i + 2))
-    );
+  // Generate only the one-edit neighborhood. Index lookups keep the cost
+  // proportional to the typed word instead of scanning the entire vocabulary.
+  function corrections(word, W, verified, clean) {
+    const hits = new Set();
+    function add(candidate) {
+      if (candidate !== word && W.info.has(candidate) && verified(candidate) &&
+          (!clean || !hasProfanity(candidate))) hits.add(candidate);
+    }
+    for (let i = 0; i <= word.length; i++) {
+      const left = word.slice(0, i), right = word.slice(i), rest = right.slice(1);
+      if (right) add(left + rest);
+      if (right.length >= 2) add(left + right[1] + right[0] + right.slice(2));
+      for (const letter of "abcdefghijklmnopqrstuvwxyz'-") {
+        add(left + letter + right);
+        if (right) add(left + letter + rest);
+      }
+    }
+    return [...hits].sort((a, b) =>
+      W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
   return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => word === "'n" ? "n" : ambiguous.get(word) };
 })();

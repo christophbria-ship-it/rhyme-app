@@ -2803,3 +2803,48 @@ def test_offline_suffix_winners(browser, site_url, engine):
       if (W.suffix.get("9x") !== undefined) throw Error("Unrecognized suffix matched");
     }""", json.dumps(engine.suffix))
     page.close()
+
+
+def test_offline_spelling_in_context(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    query = page.locator("#q")
+    panel = page.locator(".spelling-options")
+    for original, typo, suggestion in [
+        ("I can’t fogret!", "fogret", "forget"),
+        ("I remebmer you", "remebmer", "remember"),
+        ("21 beatiful days", "beatiful", "beautiful"),
+        ("I said ‘wrold’", "wrold", "world"),
+        ("I still beutiful now", "beutiful", "beautiful"),
+    ]:
+        query.fill(original)
+        query.press("Enter")
+        fix = panel.get_by_role("button", name=f"Replace {typo} with {suggestion} in search", exact=True)
+        expect(fix).to_be_visible(timeout=30000)
+        assert fix.bounding_box()["height"] >= 48
+        expect(query).to_have_value(original)
+        fix.tap()
+        corrected = original.replace(typo, suggestion)
+        expect(query).to_have_value(corrected)
+        expect(page.locator("#status strong")).to_have_text(corrected)
+        page.go_back()
+        expect(query).to_have_value(original)
+        expect(fix).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    query.fill("xat")
+    query.press("Enter")
+    expect(panel.locator("summary")).to_be_visible()
+    panel.locator("summary").tap()
+    expect(panel.locator('[data-search="rat"]')).to_be_visible()
+    query.fill("my unfinished verse")
+    expect(panel).to_be_hidden()
+    page.reload()
+    expect(page.locator("#status strong")).to_have_text("xat", timeout=30000)
+    expect(query).to_have_value("my unfinished verse")
+    expect(panel).to_be_hidden()
+    page.close()
