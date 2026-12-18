@@ -50,6 +50,10 @@ INFORMAL_BASES = frozenset("""
 """.split())
 
 
+# Keep this list narrow. Both components must have a dictionary reading.
+DOUBLE_CONTRACTIONS = {root + "n't've": root for root in ("could", "should", "would")}
+
+
 def load():
     prons = collections.OrderedDict()
     for line in open(os.path.join(D, "cmudict.dict"), encoding="utf-8"):
@@ -80,6 +84,18 @@ def load():
         # exceptions (inflected forms): went -> verb etc.
         for line in open(os.path.join(D, "wordnet", f + ".exc"), encoding="utf-8"):
             pos[line.split()[0]].add(tag)
+    for target, root in DOUBLE_CONTRACTIONS.items():
+        if target in prons and conf[target] != "g2p":
+            continue
+        negative, perfect = root + "n't", root + "'ve"
+        if conf.get(negative) != "dict" or conf.get(perfect) != "dict":
+            raise ValueError(f"Missing contraction components for {target}")
+        stem, suffix = prons[negative][0], prons[perfect][0][-2:]
+        if stem[-3:] != ["AH0", "N", "T"] or suffix != ["AH0", "V"]:
+            raise ValueError(f"Unexpected contraction ending for {target}")
+        # Full and reduced medial /t/ readings, both retaining final /v/.
+        prons[target] = [stem + suffix, stem[:-1] + suffix]
+        conf[target] = "derived"
     for base in sorted(INFORMAL_BASES):
         target = base[:-1] + "'"
         if target in prons:
@@ -153,7 +169,8 @@ def build():
         i = len(words); words.append(w)
         syl = min(sum(is_v(p) for p in ph) for ph in pl)
         wp = pos.get(w) or infer_pos(w, pos)
-        if w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES and conf[w] == "derived":
+        informal = w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES
+        if (informal or w in DOUBLE_CONTRACTIONS) and conf[w] == "derived":
             wp = {"v"}
         info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and bool(wp),
                        segs=[segments(ph) for ph in pl],

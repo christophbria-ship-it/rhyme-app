@@ -2596,7 +2596,8 @@ def test_bare_performances_offline(browser, site_url, engine):
     expect(page.locator("#status")).to_contain_text("Read as ridin'", timeout=30000)
     expect(page.locator("#q")).to_have_value("ridin")
     expect(page.locator("#results [data-w=\"hidin'\"]").first).to_be_visible()
-    forms = sorted(engine.lookup_aliases.keys() - engine.lyric_aliases.keys())
+    forms = sorted(w for w in engine.lookup_aliases.keys() - engine.lyric_aliases.keys() if w.endswith("in"))
+    assert len(forms) == 20
     page.evaluate("""async forms => {
       const {W} = soundData();
       for (const word of forms) {
@@ -2631,4 +2632,55 @@ def test_bare_performances_offline(browser, site_url, engine):
     expect(page.locator("#scheme")).to_have_text("Scheme AA", timeout=30000)
     expect(pad).to_have_value("lovin\nshovin")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_negative_perfect_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=shouldntve")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    expect(page.locator("#status")).to_contain_text("Read as shouldn't've", timeout=30000)
+    expect(page.locator("#q")).to_have_value("shouldntve")
+    for partner in ["couldn't've", "wouldn't've"]:
+        expect(page.locator(f'#results [data-w="{partner}"]').first).to_be_visible()
+    page.evaluate("""async () => {
+      const roots = ["should", "would", "could"];
+      for (const root of roots) {
+        const target = root + "n't've";
+        for (const ending of ["n’t’ve", "ntve", "n'tve", "nt've", "nʼtve"]) {
+          const input = root + ending;
+          const q = SoundSearch.resolve(input, soundData().W);
+          if (q.last !== target || !q.informal || q.estimated || q.variants.length !== 2)
+            throw Error(input);
+          const {rows} = await SoundSearch.run(input, {kind:"Words"});
+          const hits = rows.filter(x => x.type === "Perfect").map(x => x.word).sort();
+          const expected = roots.map(x=>x+"n't've").filter(x=>x!==target).sort();
+          if (JSON.stringify(hits) !== JSON.stringify(expected)) throw Error(input+" "+hits);
+        }
+      }
+    }""")
+    page.locator("#t-pad").tap()
+    text = "shouldn’tve\ncouldnt've\nwouldnt’ve"
+    pad = page.locator("#pad")
+    pad.fill(text)
+    expect(page.locator("#scheme")).to_have_text("Scheme AAA")
+    expect(page.locator("#padStats")).to_contain_text("Read with apostrophes")
+    for root in ["should", "could", "would"]:
+        expect(page.locator("#padStats")).to_contain_text(root + "n't've")
+    assert page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text) == engine.analyze(text)
+    page.locator("#padReadings summary").tap()
+    page.select_option("#readingSound", index=2)
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+    page.reload()
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen", timeout=30000)
+    expect(pad).to_have_value(text)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    pad.fill("shouldn’t’ve\ncouldn’t’ve")
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    expect(page.locator("#padStats")).not_to_contain_text("Read with apostrophes")
     page.close()

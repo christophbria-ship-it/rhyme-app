@@ -157,7 +157,7 @@ window.SoundSearch = (() => {
         missing.push(t);
         continue;
       }
-      if (t.endsWith("in'") && record.conf === "derived") informal = true;
+      if (record.conf === "derived" && (t.endsWith("in'") || t.endsWith("n't've"))) informal = true;
       estimated ||= record.conf === "g2p";
       // Only the last word offers alternative readings. Build its prefix once.
       const reading = (raw) =>

@@ -167,7 +167,8 @@ def test_informal_verb_readings(engine, a, b):
 def test_reviewed_bare_performances(engine):
     forms = """drivin strivin ridin hidin cryin flyin dreamin screamin missin kissin
                turnin burnin breakin shakin leavin believin prayin stayin racin shovin""".split()
-    assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms)
+    double = {root + ending for root in ("could", "should", "would") for ending in ("ntve", "n'tve", "nt've")}
+    assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms) | double
     for raw in forms:
         target = raw + "'"
         assert engine.info.get(raw, {}).get("conf") in (None, "g2p")
@@ -181,3 +182,25 @@ def test_reviewed_bare_performances(engine):
     for a, b in zip(forms[:18:2], forms[1:18:2]):
         assert engine.analyze(f"{a}\n{b}")["scheme"] == "AA"
         assert engine.analyze(f"{a} {b}")["lines"][0]["internal"][0]["tier"] == "perfect"
+
+
+@pytest.mark.parametrize("ending", ["n't've", "n’t’ve", "ntve", "n'tve", "nt’ve", "nʼtve", "nt've"])
+def test_negative_perfect_forms(engine, ending):
+    roots = ["could", "should", "would"]
+    originals = [root + ending for root in roots]
+    targets = {root + "n't've" for root in roots}
+    verse = engine.analyze("\n".join(originals))
+    assert verse["scheme"] == "AAA" and verse["rhyme_density"] == 3
+    assert verse["total_syllables"] == 9
+    assert [line["text"] for line in verse["lines"]] == originals
+    assert engine.analyze(" ".join(originals))["lines"][0]["internal"][0]["tier"] == "perfect"
+    for root, word in zip(roots, originals):
+        target = root + "n't've"
+        result = engine.rhymes(word, verified_words=True)
+        assert result["confidence"] == "derived"
+        stem = engine.info[root + "n't"]["prons"][0]
+        assert result["pronunciations"] == [stem + " AH0 V", stem.removesuffix(" T") + " AH0 V"]
+        assert {x["word"] for x in result["perfect"]} == targets - {target}
+        assert engine.word_info(word)["norm"] == target
+        assert engine.word_info(root + "'ve")["syllables"] == 2
+        assert not engine.word_info("zzqx" + ending)["known"]

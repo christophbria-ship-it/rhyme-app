@@ -235,7 +235,9 @@ async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.v
     const words=d.lines.reduce((a,l)=>a+l.words.length,0);
     const restored=new Set();
     for(const line of d.lines)for(const {word,norm} of line.words){
-      if(norm.includes("'")&&word.toLowerCase()===norm.replaceAll("'",""))restored.add(norm);
+      if(!norm.includes("'"))continue;
+      const typed=word.toLowerCase().replace(/[’‘ʼ]/g,"'");
+      if(typed!==norm && typed.replaceAll("'","")===norm.replaceAll("'",""))restored.add(norm);
     }
     const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
     const notes=[readingNote,estimateNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');

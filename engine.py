@@ -1,6 +1,6 @@
 """Rhyme engine: loads precomputed indices, answers queries."""
 import os, pickle, re, bisect, json, struct, math, operator
-from build_index import INFORMAL_BASES, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
+from build_index import DOUBLE_CONTRACTIONS, INFORMAL_BASES, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
 import functools, copy
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
@@ -136,6 +136,13 @@ def lyric_aliases(info):
 def performed_aliases(info):
     """Restore reviewed informal endings only over absent or estimated readings."""
     aliases = {}
+    for target, root in DOUBLE_CONTRACTIONS.items():
+        if info.get(target, {}).get("conf") not in ("derived", "dict"):
+            continue
+        for ending in ("ntve", "n'tve", "nt've"):
+            spelling = root + ending
+            if spelling not in info or info[spelling]["conf"] == "g2p":
+                aliases[spelling] = target
     for base in sorted(INFORMAL_BASES):
         bare = base[:-1]
         target = bare + "'"
