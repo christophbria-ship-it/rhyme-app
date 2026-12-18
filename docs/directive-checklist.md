@@ -747,3 +747,10 @@ Based on 0692281. Three passes each of 24 Chromium functions, paired index compa
 ### P61 · December 18, 2026
 
 Based on 7ffcb75. Three five-minute lexicon outages and three one-minute word file outages, three passes of 24 browser functions, then three focused passes after adjusting retry target height. See [acceptance evidence](acceptance.md). Measurements cover retained JavaScript heap in local Chromium.
+
+- [x] 17.93 Bound stalled theme and required dictionary downloads, recover twice-stalled searches with the unfinished draft intact, and verify offline restart after simulated cache loss under Chromium pressure signals. · **P62**
+- [ ] 17.94 Verify genuine OS eviction, suspended timers, and process restarts under pressure. Measure recovery on slow connections that still transfer data.
+
+### P62 · December 18, 2026
+
+Based on 380788f. Three passes of 24 browser functions, three paired dictionary digest checks and three touch widths with the mood request held. See [acceptance evidence](acceptance.md). 17.92 remains open for actual eviction.

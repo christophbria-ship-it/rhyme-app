@@ -76,18 +76,26 @@ function dictionaryFile(name,expected){
   const url=new URL("data/"+name,document.baseURI);
   const integrity=manifest.integrity["data/"+name];
   const request=(async()=>{
-    for(const cache of ["default","reload"]){
-      try{
-        const response=await fetch(url,{cache,integrity});
-        if(!response.ok)throw new Error("HTTP "+response.status);
-        const data=await response.json();
-        if(expected!==undefined && (!Array.isArray(data)||data.length!==expected))
-          throw new Error("Incomplete dictionary");
-        return data;
-      }catch(error){
-        window.deviceHealth?.log("Dictionary "+name+" "+cache,error);
-        if(cache==="reload")throw new Error("Cannot load "+name,{cause:error});
+    // Bound both the headers and body. A stalled connection should expose
+    // the manual retry without waiting through a second identical timeout.
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),name==="themes.json"?4000:30000);
+    try{
+      for(const cache of ["default","reload"]){
+        try{
+          const response=await fetch(url,{cache,integrity,signal:controller.signal});
+          if(!response.ok)throw new Error("HTTP "+response.status);
+          const data=await response.json();
+          if(expected!==undefined && (!Array.isArray(data)||data.length!==expected))
+            throw new Error("Incomplete dictionary");
+          return data;
+        }catch(error){
+          window.deviceHealth?.log("Dictionary "+name+" "+cache,error);
+          if(controller.signal.aborted||cache==="reload")throw new Error("Cannot load "+name,{cause:error});
+        }
       }
+    }finally{
+      clearTimeout(timer);
     }
   })().catch(error=>{
     pendingFiles.delete(name);
@@ -100,11 +108,13 @@ async function buildDictionary(){
   const man=manifest,size=Math.ceil(man.words/man.shards);
   const shards=Array.from({length:man.shards},(_,i)=>
     dictionaryFile(`words-${i}.json`,Math.min(size,man.words-i*size)));
-  const [parts,lx,themes]=await Promise.all([
-    Promise.all(shards),dictionaryFile("lex.json"),
-    dictionaryFile("themes.json").catch(error=>{console.warn("Themes unavailable",error);return {}})
-  ]);
-  pendingFiles.clear();
+  // Index required data while the optional mood list is still in flight.
+  const moods=dictionaryFile("themes.json").catch(error=>{
+    console.warn("Themes unavailable",error);
+    return {};
+  });
+  const [parts,lx]=await Promise.all([Promise.all(shards),dictionaryFile("lex.json")]);
+  for(const name of pendingFiles.keys())if(name!=="themes.json")pendingFiles.delete(name);
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
@@ -233,6 +243,8 @@ async function buildDictionary(){
     return winners.get(key);
   }};
   const sorted=words.slice().sort();
+  const themes=await moods;
+  pendingFiles.delete("themes.json");
   const tsets=themeSets(themes);
   const lex={examples:lx.reading_examples||{},supplements:lx.supplements||{},lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
   W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};

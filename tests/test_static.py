@@ -3127,3 +3127,75 @@ def test_retry_mood_themes(browser, site_url):
     }""")
     expect(page.locator("#q")).to_have_value("night")
     page.close()
+
+
+def test_stalled_mood_download(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 360, "height": 780}, has_touch=True)
+    held = []
+    page.route("**/data/themes.json", lambda route: held.append(route))
+    page.goto(site_url + "?w=forget", wait_until="domcontentloaded")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    assert len(held) == 1
+    held[0].abort()
+    assert page.evaluate("Object.keys(soundData().W.themes).length === 0")
+    page.unroute("**/data/themes.json")
+    page.locator("#themebar .switch").tap()
+    expect(page.locator('#theme option[value="love"]')).to_have_count(1)
+    expect(page.locator("#status strong")).to_have_text("forget")
+    page.close()
+
+
+def test_repeated_shard_stalls(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
+    held = []
+    requests = []
+    page.on("request", lambda request: requests.append(request.url.split("/")[-1]))
+    page.route("**/data/words-2.json", lambda route: held.append(route))
+    page.goto(site_url + "?w=night", wait_until="domcontentloaded")
+    retry = page.get_by_role("button", name="Retry search")
+    for attempt in range(1, 3):
+        expect(retry).to_be_visible(timeout=45000)
+        expect(page.locator("#status")).to_contain_text("words-2.json")
+        assert len(held) == attempt
+        held[-1].abort()
+        assert page.evaluate("soundData().W === null")
+        if attempt == 1:
+            page.locator("#q").fill("still writing")
+        else:
+            page.unroute("**/data/words-2.json")
+        retry.tap()
+    expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+    expect(page.locator("#q")).to_have_value("still writing")
+    assert requests.count("words-0.json") == requests.count("lex.json") == 1
+    assert requests.count("words-2.json") == 3
+    page.close()
+
+
+def test_offline_cache_loss_reconnect(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    # Apply a Chromium pressure notification and deterministically model
+    # eviction. The notification alone does not guarantee a cache miss.
+    session = page.context.new_cdp_session(page)
+    for name in ("words-2.json", "lex.json"):
+        session.send("Memory.simulatePressureNotification", {"level": "critical"})
+        assert page.evaluate("""async file => {
+          const key = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+          return (await caches.open(key)).delete("data/" + file);
+        }""", name)
+        page.context.set_offline(True)
+        page.reload()
+        expect(page.locator("#status")).to_contain_text(name, timeout=30000)
+        assert page.evaluate("soundData().W === null")
+        page.context.set_offline(False)
+        page.get_by_role("button", name="Retry search").tap()
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        page.context.set_offline(True)
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        assert page.evaluate("soundData().W.info.has('regret')")
+        page.context.set_offline(False)
+    session.detach()
+    page.close()

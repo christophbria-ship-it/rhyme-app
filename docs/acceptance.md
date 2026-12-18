@@ -557,3 +557,23 @@ Retry analysis now starts the shared dictionary recovery directly from the pad a
 **Regression review.** Three passes of 24 Chromium functions on 2825f9a89898 included offline 2,000-line boundary recovery, pronunciation choices, edit history, plan and engine parity, theme filtering at two widths, saved searches and interrupted downloads. The pad retry target measured 43.81 CSS pixels high. After the CSS adjustment, three passes of nine focused functions on a889b5a509e1 verified both retry buttons at least 48 px high, retained plan and text, continued offline analysis, restored mood filtering, no accidental submission of an unfinished query, and pad and search restoration. Separate touch probes confirmed 48 px pad targets and AA recovery at all three widths.
 
 Remaining work includes repeated disruptions, stalled connections, constrained memory and physical keyboard and screen reader testing. No device or release readiness claim. Main 337dbdc and the separate phone script were inspected read-only. No deployment.
+
+### P62 · December 18, 2026 · Recovery from stalled dictionary downloads
+
+At 380788f, holding only themes.json left the dictionary unpublished and the status blank six seconds after DOMContentLoaded at 320, 360 and 412 CSS pixels. Releasing that single request restored all 275 results for “forget” each time. The optional list shared the prerequisite for starting the index.
+
+Index construction now runs alongside the mood request. The mood list gets four seconds and required files get 30 seconds each including the automatic reload. The [abort signal](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort) covers fetch and response consumption. Ordinary early failures still get a second attempt. A deadline expiry goes directly to manual recovery. Required files still need integrity and completeness checks. A late mood list can be requested again from the filter. These deadlines are policy choices. Slow working connections may need a manual retry and background timer throttling can extend the wait.
+
+Local touch Chromium returned 275 results with the mood request still held at all three widths, measured at 4.42, 4.37 and 4.31 seconds from navigation to observation of done. This measures impaired cold startup, outside the two-second target. Three paired offline digest comparisons against the parent agreed on 251,340 records including pronunciations and frequencies, the matching indexes, alternate readings and sorted vocabulary.
+
+Three local passes of 24 browser test functions per pass covered the following.
+
+- Stalled moods followed by successful filter recovery, two consecutive real 30-second stalls of words-2.json followed by same-page recovery, retention of the unsubmitted line, and one fetch each of words-0.json and lex.json. The initial harness left intercepted routes pending after browser cancellation. The final tests release each route after verifying the timeout.
+- Two critical Chromium memory pressure notifications per pass, each paired with explicit removal of one cached file (word shard, then lexicon), offline restart, online tap to recover, and another successful offline restart. This simulates loss deterministically. OS-driven eviction and process termination remain open.
+- 21 existing functions including Python parity, search during indexing, altered data rejection, service worker repairs, offline packs, touch navigation, mood intersections, pad history and pronunciation selections.
+
+#### Research and review
+
+The [archived B-Rhymes listing](https://b-rhymes-dictionary-ios.soft112.com/) describes offline access in Pro. This qualifies the earlier Android outage observations because editions and platforms differ. [Lyrical's listing](https://apps.apple.com/us/app/lyrical-songwriting-lyrics/id1482021678) advertises suggestions during writing and per-line counts. A useful follow-up is to test whether typing through reconnect changes a draft, cursor or selected reading in comparable editors. These are listing observations only. Hands-on comparisons and independent current availability checks remain open.
+
+Main 337dbdc and its separate phone script inspected read-only. No deployment or physical device verification.
