@@ -702,6 +702,7 @@ window.songSheet = (() => {
       const more = document.createElement("button");
       more.className = "ghost next";
       more.textContent = "Show more";
+      const rareEntries = soundData().W.lex.rare;
       let list, tier;
       function append(limit = 40) {
         const until = Math.min(rows.length, index + limit);
@@ -734,6 +735,7 @@ window.songSheet = (() => {
           const li = document.createElement("li");
           li.className = "rhyme-row";
           li.value = ++index;
+          const rare = x.record.conf === "dict" && rareEntries.has(x.word);
           const label = x.dropped && x.type === "Perfect"
             ? "Drop final " + x.dropped
             : x.emphasized
@@ -754,7 +756,7 @@ window.songSheet = (() => {
             w +
             '" aria-expanded="false"><span>' +
             w +
-            (label ? "<small>" + label + "</small>" : "") +
+            (rare || label ? "<small>" + [rare && "Rare", label].filter(Boolean).join(" · ") + "</small>" : "") +
             "</span><small>" +
             (x.syl ? x.syl + " syll." : "No vowel") +
             '</small></button><button class="duplicate" aria-label="Copy ' +
@@ -967,7 +969,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? (soundData().W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? soundData().W.lex.rare.get(x.word)?.source ?? (soundData().W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       '<div class="actions"><button class="ghost" data-search="' +
@@ -1041,6 +1043,11 @@ window.songSheet = (() => {
     const box = info.lastChild;
     if (x.record.conf === "line") {
       box.textContent = "From your lyrics · line " + x.record.lineNumber;
+      return;
+    }
+    const rare = soundData().W.lex.rare.get(x.word);
+    if (rare) {
+      box.textContent = rare.meaning;
       return;
     }
     await showSenses(box, x.word);

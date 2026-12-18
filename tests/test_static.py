@@ -3434,3 +3434,43 @@ def test_offline_pack_repairs_existing_entries(browser, site_url):
     page.locator('[data-w="regret"]').first.tap()
     expect(page.locator(".senses")).to_contain_text("sadness associated")
     page.close()
+
+
+def test_rare_endings_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 320, "height": 780}, has_touch=True)
+    page.goto(site_url + "?w=purple")
+    expect(page.locator("#status strong")).to_have_text("purple", timeout=30000)
+    page.context.set_offline(True)
+    for query, word, tag, count, gloss, source in [
+        ("purple", "curple", "n", 2, "Scottish · The rear of a horse", "Wiktionary"),
+        ("purple", "empurple", "v", 3, "purple hue", "Merriam-Webster"),
+        ("silver", "chilver", "n", 2, "Dialect in England · A young female sheep", "Wiktionary"),
+    ]:
+        python_rows = engine.rhymes(query, verified_words=True, limit=5000)["perfect"]
+        assert any(row["word"] == word for row in python_rows), word
+        page.evaluate("""async ([query, word, pos, count]) => {
+          const run = SoundSearch.run;
+          const exact = {range:0, classification:'Perfect'};
+          const rare = await run(query, {...exact, pos, rare:true});
+          const matches = rare.rows.filter(row => row.word === word);
+          if (matches.length !== 1 || matches[0].syl !== count ||
+              matches[0].strength !== 100 || matches[0].m !== 2)
+            throw Error('Wrong strict reading for ' + word);
+          if (!(await run(word, exact)).rows.some(row => row.word === query))
+            throw Error('Missing reverse match for ' + word);
+          if ((await run(query, {...exact, freq:3})).rows.some(row => row.word === word))
+            throw Error('Rare entry in common results for ' + word);
+        }""", [query, word, tag, count])
+        if query == "silver":
+            page.fill("#q", query)
+            page.locator("#go").tap()
+        row = page.locator(f'#results [data-w="{word}"]')
+        expect(row).to_contain_text("Rare")
+        row.tap()
+        info = row.locator("..").locator(".info")
+        expect(info).to_contain_text(gloss)
+        expect(info).to_contain_text(source)
+        expect(info).not_to_contain_text("CMUdict")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        row.tap()
+    page.close()

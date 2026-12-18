@@ -624,3 +624,26 @@ Compared RhymeZone's published rhyme pages retrieved December 18 with Rhymes onl
 For “forget” the same 11 directive examples were checked for exact case-insensitive membership, excluding the query itself. The published list contained five, all single words. The local strict list contained nine, including all five phrases ending with the same vowel and final T. The difference among single words was “internet”, classified locally as a stress shift (82). “Something I said” ranked as Close (89). All 11 appeared at flexibility 100. Three local passes agreed. This is a small preselected example set. The published pages were indexed snapshots, some up to four weeks old. It remains necessary to review missed rare forms, perceived usefulness, and additional competitors.
 
 Physical focus and screen reader behavior, real cellular conditions, memory limits, and cross-browser storage eviction remain open. Main 337dbdc and its separate phone script were inspected read-only. No deployment.
+
+### P65 · December 18, 2026 · Rare exact endings
+
+At 54cbed9 the 251,340-entry index lacked three documented spellings. Strict purple returned nothing and silver returned only quicksilver. The development build adds two nouns and a verb to the shared index. Short definitions and pronunciation sources are available offline in the expanded result. Rows say Rare. The existing zero fallback for missing frequency measurements applies. No popularity estimate was added.
+
+- [Curple](https://en.wiktionary.org/wiki/curple) has a rhotic reading matching the two syllables of purple from the stressed vowel on. [Merriam-Webster](https://www.merriam-webster.com/dictionary/curple) marks the word Scottish.
+- [Empurple](https://www.merriam-webster.com/dictionary/empurple) has an unstressed first syllable followed by the same two-syllable rhyme.
+- [Chilver](https://en.wiktionary.org/wiki/chilver) matches silver with a different onset. [Merriam-Webster](https://www.merriam-webster.com/dictionary/chilver) identifies dialect use in England.
+
+Readings were transcribed into the app's rhotic phone set. These regional notes describe vocabulary use. They do not establish uniform pronunciation across regions.
+
+#### Scope of the comparison
+
+Reviewed the P64 RhymeZone lists for [orange](https://www.rhymezone.com/r/rhyme.cgi?Word=orange&typeofrhyme=perfect), [purple](https://www.rhymezone.com/r/rhyme.cgi?Word=purple&typeofrhyme=perfect), [silver](https://www.rhymezone.com/r/rhyme.cgi?Word=silver&typeofrhyme=perfect) and [month](https://www.rhymezone.com/r/rhyme.cgi?Word=month&typeofrhyme=perfect). Of 34 distinct spellings, seven are now indexed, including estimates. A spelling in the index alone does not qualify it for strict results. Many compounds repeat the search term. [Gorringe](https://en.wiktionary.org/wiki/Gorringe) is a surname with a documented British reading that differs from our generated final consonants. [Sporange](https://en.wiktionary.org/wiki/sporange) has competing pronunciations including a humorous variant. [Hirple](https://en.wiktionary.org/wiki/hirple) has different English and Scots entries. These need separate pronunciation and regional review. No strict match was forced for orange or month.
+
+#### Verification
+
+- Three Chromium comparisons at 320, 360 and 412 CSS pixels each returned two strict results for purple and two for silver. Forget retained its 96 strict results and the same nine directive examples. Orange and month remained empty at zero flexibility.
+- An initial index diff caught an unintended inferred noun tag on “chilvers”. Keeping the new tags out of general inflection inference fixed it. Three complete comparisons preserved every original serialized word record in order and added only the three reviewed entries. A fresh rebuild reproduced the static files byte for byte.
+- Three paired runs covering 17 queries in all three modes retained 4,631 prior results per run with identical membership, strength, type and theme flags after separating new entries. The order check detected changes in positions 11–20 of the retained purple rows in rhyme and combined modes. Adding two perfect matches shifted the existing 20-row phrase grouping window. The other 49 comparisons retained order.
+- Three local runs each passed 227 Python and Node-backed cases with a pytest deprecation warning. Three runs of 27 Chromium functions covered search, spelling, navigation, offline recovery, dictionary details, lyric readings and parity. After clarifying regional labels, three further runs of seven functions checked the final build including one-tap definitions, both directions of each match, syllables, parts of speech, frequency filtering and 320 px layout.
+
+Rare vocabulary coverage, actual listener judgments, accent-specific names and the other open review items remain incomplete. Main 337dbdc and its phone script were inspected read-only. No deployment.

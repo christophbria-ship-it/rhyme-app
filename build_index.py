@@ -41,6 +41,15 @@ ADDITIONAL_READINGS = {
 }
 
 
+# Dictionary readings transcribed into the rhotic phone inventory used
+# here. See P65 for sources and exclusions. No estimated frequency boost.
+RARE_ENTRIES = {
+    "chilver": ("CH IH1 L V ER0", "n", "Dialect in England · A young female sheep.", "Wiktionary and Merriam-Webster"),
+    "curple": ("K ER1 P AH0 L", "n", "Scottish · The rear of a horse, or the strap that runs under its tail to hold a saddle in place.", "Wiktionary and Merriam-Webster"),
+    "empurple": ("IH0 M P ER1 P AH0 L", "v", "To give something a purple hue or to turn purple.", "Merriam-Webster"),
+}
+
+
 # Restrict the informal -ing variant to reviewed verb forms. Spelling
 # alone would also generate false variants for nouns like "ceiling".
 INFORMAL_BASES = frozenset("""
@@ -161,6 +170,11 @@ def zipf(count, total):  # zipf-like scale 0..~8
 
 def build():
     prons, freq, pos, conf = load()
+    for word, (reading, _, _, _) in RARE_ENTRIES.items():
+        if word in prons:
+            raise ValueError(f"Review overlapping dictionary entry for {word}")
+        prons[word] = [reading.split()]
+        conf[word] = "dict"
     words, info = [], {}
     idx = {k: collections.defaultdict(list) for k in ("perfect","family","asson","conson")}
     assonsig = collections.defaultdict(dict)
@@ -168,11 +182,13 @@ def build():
         if "." in w: continue  # skip abbreviations like "mr."
         i = len(words); words.append(w)
         syl = min(sum(is_v(p) for p in ph) for ph in pl)
-        wp = pos.get(w) or infer_pos(w, pos)
+        # Keep reviewed tags local to the exact spelling. Feeding them to
+        # infer_pos would also retag existing names such as Chilvers.
+        wp = {RARE_ENTRIES[w][1]} if w in RARE_ENTRIES else pos.get(w) or infer_pos(w, pos)
         informal = w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES
         if (informal or w in DOUBLE_CONTRACTIONS) and conf[w] == "derived":
             wp = {"v"}
-        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and bool(wp),
+        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and w not in RARE_ENTRIES and bool(wp),
                        segs=[segments(ph) for ph in pl],
                        len=len(w), prons=[" ".join(ph) for ph in pl])
         seen = set()
