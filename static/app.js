@@ -103,13 +103,13 @@ function rememberSearch(w){
 $('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
 $('#historyClear').addEventListener('click',()=>{try{deviceStore.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
 displayRecent();
-async function search({lookupMeaning=true}={}){closeSug();ctrl?.abort();lastRhymes=undefined;
+async function search({lookupMeaning=true,initial=false}={}){closeSug();ctrl?.abort();lastRhymes=undefined;
   const request=new AbortController();ctrl=request;
   const w=q.value.trim();
   const dictionary=window.RhymerMeanings;
   if(lookupMeaning)dictionary?.lookup(w);
   if(!w){showErr('Please enter a word.');return}
-  if(window.songSheet)return window.songSheet.find(w,request.signal);
+  if(window.songSheet)return window.songSheet.find(w,request.signal,initial);
   const key=w.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
   const p=themeParams(new URLSearchParams({word:key,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
@@ -313,7 +313,7 @@ renderBank();
   if(on==='1'){tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value)}
   showTab(location.hash.slice(1));
   const restored=window.songSheet?.restore()??(init||recentSearches()[0]);
-  if(restored&&!q.value){q.value=restored;search({lookupMeaning:!!init})}
+  if(restored&&!q.value){q.value=restored;search({lookupMeaning:!!init,initial:true})}
 })();
 
 // ---------------- optional AI line writer ----------------

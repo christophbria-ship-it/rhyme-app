@@ -32,10 +32,21 @@ json.dump({"reading_examples": reading_examples, "supplements": ADDITIONAL_READI
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
-json.dump({"shards": SHARDS, "words": len(rows), "integrity": integrity}, open(os.path.join(OUT, "data", "manifest.json"), "w"))
+for path in ("data/lex.json", "data/themes.json"):
+    with open(os.path.join(OUT, path), "rb") as asset:
+        integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(asset.read()).digest()).decode("ascii")
+manifest = json.dumps({"shards": SHARDS, "words": len(rows), "integrity": integrity})
+with open(os.path.join(OUT, "data", "manifest.json"), "w") as metadata:
+    metadata.write(manifest)
 for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
-shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
+# Bind the dictionary metadata to this loader, even during an offline upgrade.
+with open(os.path.join(ROOT, "static", "api-shim.js")) as source:
+    shim = source.read()
+if shim.count("__DICTIONARY_MANIFEST__") != 1:
+    raise ValueError("Missing dictionary manifest slot")
+with open(os.path.join(OUT, "api-shim.js"), "w") as script:
+    script.write(shim.replace("__DICTIONARY_MANIFEST__", manifest))
 html = open(os.path.join(ROOT, "static", "index.html")).read()
 install_slot = "<!-- static-install-metadata -->"
 if html.count(install_slot) != 1:

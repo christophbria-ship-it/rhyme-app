@@ -66,31 +66,45 @@ function matched(a,b){
   }
   return n;
 }
-let W=null;const ready=(async()=>{
-  const base=new URL('data/',document.baseURI),man=await(await fetch(new URL('manifest.json',base))).json();
-  const themeData=fetch(new URL('themes.json',base)).then(r=>r.ok?r.json():{}).catch(e=>{console.warn('Themes unavailable',e);return {}});
-  const lexData=fetch(new URL('lex.json',base)).then(r=>r.json());
-  async function loadWords(i){
-    const name=`words-${i}.json`,url=new URL(name,base);
-    const integrity=man.integrity?.["data/"+name];
-    if(man.integrity && !integrity)throw new Error("Missing checksum for "+name);
-    // Older cached manifests lack digests. Check row counts in both formats.
-    const size=Math.ceil(man.words/man.shards);
-    const expected=Math.min(size,man.words-i*size);
+let W=null,ready,failed=false;
+const manifest=__DICTIONARY_MANIFEST__;
+const pendingFiles=new Map();
+// Keep intact files across interrupted attempts. Concurrent retries share
+// the same downloads until the complete dataset can be consumed.
+function dictionaryFile(name,expected){
+  if(pendingFiles.has(name))return pendingFiles.get(name);
+  const url=new URL("data/"+name,document.baseURI);
+  const integrity=manifest.integrity["data/"+name];
+  const request=(async()=>{
     for(const cache of ["default","reload"]){
       try{
-        const response=await fetch(url,{cache,integrity:integrity||""});
+        const response=await fetch(url,{cache,integrity});
         if(!response.ok)throw new Error("HTTP "+response.status);
-        const rows=await response.json();
-        if(!Array.isArray(rows)||rows.length!==expected)throw new Error("Incomplete dictionary");
-        return rows;
+        const data=await response.json();
+        if(expected!==undefined && (!Array.isArray(data)||data.length!==expected))
+          throw new Error("Incomplete dictionary");
+        return data;
       }catch(error){
         window.deviceHealth?.log("Dictionary "+name+" "+cache,error);
         if(cache==="reload")throw new Error("Cannot load "+name,{cause:error});
       }
     }
-  }
-  const parts=await Promise.all(Array.from({length:man.shards},(_,i)=>loadWords(i)));
+  })().catch(error=>{
+    pendingFiles.delete(name);
+    throw error;
+  });
+  pendingFiles.set(name,request);
+  return request;
+}
+async function buildDictionary(){
+  const man=manifest,size=Math.ceil(man.words/man.shards);
+  const shards=Array.from({length:man.shards},(_,i)=>
+    dictionaryFile(`words-${i}.json`,Math.min(size,man.words-i*size)));
+  const [parts,lx,themes]=await Promise.all([
+    Promise.all(shards),dictionaryFile("lex.json"),
+    dictionaryFile("themes.json").catch(error=>{console.warn("Themes unavailable",error);return {}})
+  ]);
+  pendingFiles.clear();
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
@@ -219,11 +233,20 @@ let W=null;const ready=(async()=>{
     return winners.get(key);
   }};
   const sorted=words.slice().sort();
-  const themes=await themeData;
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
-  const lx=await lexData;
   const lex={examples:lx.reading_examples||{},supplements:lx.supplements||{},lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
-  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
+  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};
+}
+function startDictionary(){
+  failed=false;
+  ready=buildDictionary();
+  window.RHYME_READY=ready;
+  ready.catch(error=>{
+    failed=true;
+    window.deviceHealth?.log("Dictionary startup",error);
+  });
+}
+
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
   for(let n=Math.min(w.length,6);n>1;n--){const s=W.suffix.get(w.slice(-n));if(s)return[W.info.get(s).prons,true,s]}return[[],true,null]}
@@ -745,7 +768,11 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
     else r=p==="/api/related"?related(url.searchParams):p==="/api/themes"?themesList():p==="/api/analyze"?analyze(url.searchParams):p==="/api/line"?lineHelp(url.searchParams):p==="/api/rhymes"?rhymes(url.searchParams):p==="/api/suggest"?suggest(url.searchParams):p==="/api/health"?[200,{ok:true,words:W.words.length}]:[404,{error:"not found"}]}
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
-window.RHYME_READY=ready;
+startDictionary();
+window.ensureDictionary=()=>{
+  if(failed)startDictionary();
+  return ready;
+};
 // Use the pad's own token positions and validation before search applies
 // connected speech or splits hyphens, either of which can shift indices.
 function chosenSpans(text, readings) {

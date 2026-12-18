@@ -516,7 +516,7 @@ window.SoundSearch = (() => {
   }
 
   async function run(text, o = {}) {
-    await window.RHYME_READY;
+    await window.ensureDictionary();
     const {
       W,
       keys,

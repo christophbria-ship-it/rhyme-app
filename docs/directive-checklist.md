@@ -732,3 +732,11 @@ Based on 28ef9a8. Three passes of 22 Chromium functions, three full index compar
 ### P59 · December 18, 2026
 
 Based on 8345a13. Three passes of 24 Chromium functions, three rejected upgrade trials, three complete index comparisons and six paired startup probes. See [acceptance evidence](acceptance.md). The broader 17.84 goal remains open.
+
+- [x] 17.88 Recover a rejected dictionary search without page reload, keep the current draft and reuse intact files on retry. · **P60**
+- [x] 17.89 Remove the external dictionary manifest dependency at startup and reject damaged lexicon data during installation and search. · **P60**
+- [ ] 17.90 Measure retained memory across prolonged outages and verify recovery of optional themes and pad-only sessions without leaving the page.
+
+### P60 · December 18, 2026
+
+Based on 0692281. Three passes each of 24 Chromium functions, paired index comparisons, failed upgrade simulations and touch retries with corrupted cached lexicons. See [acceptance evidence](acceptance.md). The broader 17.87 review remains open.

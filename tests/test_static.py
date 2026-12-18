@@ -68,9 +68,16 @@ def test_static_ui(browser, site_url, size):
     ctx.close(); assert not errs, errs
 
 def test_static_data_failure_shows_error(browser, site_url):
-    pg = browser.new_page(); pg.route("**/data/words-2.json", lambda r: r.abort())
+    # A newly installed worker can satisfy a retry outside Playwright routing.
+    # Force a persistent outage here. Worker recovery is tested separately.
+    pg = browser.new_page(service_workers="block")
+    pg.route("**/data/words-2.json", lambda r: r.abort())
     pg.goto(site_url); pg.fill("#q", "cat"); pg.click("#go")
-    expect(pg.locator(".err")).to_be_visible(); pg.screenshot(path=os.path.join(SHOTS, "static-error-data.png")); pg.close()
+    expect(pg.locator(".err")).to_be_visible()
+    expect(pg.locator(".err")).to_contain_text("words-2.json")
+    expect(pg.get_by_role("button", name="Retry search")).to_be_visible()
+    pg.screenshot(path=os.path.join(SHOTS, "static-error-data.png"))
+    pg.close()
 
 # ---- PWA ----
 def test_manifest_valid(browser, site_url):
@@ -3011,4 +3018,49 @@ def test_dictionary_cache_repair(browser, site_url):
     page.reload()
     expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
     assert page.evaluate("word=>soundData().W.info.has(word)", original)
+    page.close()
+
+
+def test_dictionary_retry_keeps_draft_and_files(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
+    requests = []
+    page.on("request", lambda r: requests.append(r.url.split("/")[-1]))
+    page.route("**/data/manifest.json", lambda r: r.abort())
+    page.route("**/data/words-2.json", lambda r: r.abort())
+    page.goto(site_url + "?w=forget")
+    retry = page.get_by_role("button", name="Retry search")
+    expect(retry).to_be_visible(timeout=30000)
+    expect(page.locator("#status")).to_contain_text("words-2.json")
+    assert page.evaluate("soundData().W === null")
+    page.evaluate("window.samePage = true")
+    page.locator("#q").fill("my next line")
+    page.unroute("**/data/words-2.json")
+    retry.tap()
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    expect(page.locator("#q")).to_have_value("my next line")
+    expect(retry).to_have_count(0)
+    assert requests.count("manifest.json") == 0
+    assert requests.count("words-2.json") == 3, requests
+    assert requests.count("words-0.json") == requests.count("lex.json") == 1
+    assert page.evaluate("window.samePage")
+    page.close()
+
+
+def test_dictionary_retry_rejects_altered_lexicon(browser, site_url):
+    page = browser.new_page(service_workers="block")
+    page.route("**/data/lex.json", lambda route: route.fulfill(json={"stop": []}))
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_contain_text("lex.json", timeout=30000)
+    assert page.evaluate("soundData().W === null")
+    page.unroute("**/data/lex.json")
+    page.evaluate("""async () => {
+      const first = window.ensureDictionary();
+      const second = window.ensureDictionary();
+      if (first !== second || second !== window.RHYME_READY) throw Error("Duplicate dictionary build");
+      await Promise.all([first, second]);
+    }""")
+    page.context.set_offline(True)
+    page.locator("#q").fill("morning")
+    page.locator("#q").press("Enter")
+    expect(page.locator("#status strong")).to_have_text("morning")
     page.close()

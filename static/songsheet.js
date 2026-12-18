@@ -427,7 +427,7 @@ window.songSheet = (() => {
     returning = snapshot();
     find(prior, ctrl.signal);
   });
-  async function find(word, signal) {
+  async function find(word, signal, initial = false) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
     returning = null;
@@ -472,6 +472,9 @@ window.songSheet = (() => {
     results.replaceChildren();
     try {
       personalStale = false;
+      // Startup already attempted the dictionary for themes. Reuse any
+      // failure on automatic restore, retry only on a subsequent search.
+      if (initial) await window.RHYME_READY;
       const data = await SoundSearch.run(word, {
         ...filter,
         kind: rhymeView === "common" ? "Words" : filter.kind,
@@ -803,7 +806,22 @@ window.songSheet = (() => {
       if (!signal.aborted) {
         window.deviceHealth?.log("Search", e);
         console.error(new Date().toISOString(), e);
-        showErr("Search unavailable. Reload to retry. " + e.message);
+        if (window.soundData().W) {
+          showErr("Search unavailable. Reload to retry. " + e.message);
+        } else {
+          showErr("Dictionary unavailable. Check your connection and try again. " + e.message);
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "ghost";
+          retry.textContent = "Retry search";
+          retry.onclick = () => {
+            ctrl?.abort();
+            ctrl = new AbortController();
+            returning = snapshot();
+            find(word, ctrl.signal);
+          };
+          status.append(retry);
+        }
       }
     }
   }
