@@ -735,8 +735,15 @@ Based on 8345a13. Three passes of 24 Chromium functions, three rejected upgrade 
 
 - [x] 17.88 Recover a rejected dictionary search without page reload, keep the current draft and reuse intact files on retry. · **P60**
 - [x] 17.89 Remove the external dictionary manifest dependency at startup and reject damaged lexicon data during installation and search. · **P60**
-- [ ] 17.90 Measure retained memory across prolonged outages and verify recovery of optional themes and pad-only sessions without leaving the page.
+- [x] 17.90 Measure retained memory across prolonged outages and verify recovery of optional themes and pad-only sessions without leaving the page. · **P61**
 
 ### P60 · December 18, 2026
 
 Based on 0692281. Three passes each of 24 Chromium functions, paired index comparisons, failed upgrade simulations and touch retries with corrupted cached lexicons. See [acceptance evidence](acceptance.md). The broader 17.87 review remains open.
+
+- [x] 17.91 Preserve pad text and target scheme through a manual dictionary retry, restore offline mood filtering without submitting the search draft and check both retry controls at 48 CSS pixels. · **P61**
+- [ ] 17.92 Test repeated disconnections, hanging optional data requests and recovery after eviction under memory pressure.
+
+### P61 · December 18, 2026
+
+Based on 7ffcb75. Three five-minute lexicon outages and three one-minute word file outages, three passes of 24 browser functions, then three focused passes after adjusting retry target height. See [acceptance evidence](acceptance.md). Measurements cover retained JavaScript heap in local Chromium.

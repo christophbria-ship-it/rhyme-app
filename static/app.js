@@ -171,18 +171,55 @@ $('.skip-link').addEventListener('click',e=>{e.preventDefault();$('#main').focus
 // ---------------- themed rhymes toggle ----------------
 const tToggle=$('#themeToggle'),tSel=$('#theme'),tOnly=$('#themeOnly');let themesLoaded=false;
 let THEMES=[];
-async function loadThemes(){if(themesLoaded)return;
-  tSel.innerHTML='<option value="related">Related to my word</option>';tSel.value='related';
-  try{const r=await fetch('api/themes');const d=await r.json();THEMES=d.themes;
-    tSel.innerHTML+='<optgroup label="Mood themes">'+d.themes.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')+'</optgroup>';themesLoaded=true;
-    fillMoods()}catch(e){}
-  const saved=deviceStore.getItem('rhymer-theme');if(saved&&(saved==='related'||THEMES.some(t=>t.id===saved)))tSel.value=saved}
+const retryThemesButton=document.createElement("button");
+retryThemesButton.type="button";
+retryThemesButton.className="ghost";
+retryThemesButton.textContent="Retry mood themes";
+retryThemesButton.hidden=true;
+$("#themebar").append(retryThemesButton);
+let themeRequest;
+async function loadThemes(retry=false){
+  if(themesLoaded)return;
+  if(themeRequest)return themeRequest;
+  themeRequest=fetchThemes(retry);
+  try{await themeRequest}finally{themeRequest=null}
+}
+async function fetchThemes(retry){
+  retryThemesButton.disabled=true;
+  if(!retry)tSel.replaceChildren(new Option("Related to my word","related"));
+  try{
+    if(retry)await window.ensureDictionary?.();
+    const response=await fetch(retry?"api/themes?retry=1":"api/themes");
+    if(!response.ok)throw new Error("Themes HTTP "+response.status);
+    const data=await response.json();
+    if(!data.themes?.length)throw new Error("Mood themes unavailable");
+    THEMES=data.themes;
+    const group=document.createElement("optgroup");
+    group.label="Mood themes";
+    for(const theme of THEMES)group.append(new Option(theme.label,theme.id));
+    tSel.append(group);
+    const saved=deviceStore.getItem("rhymer-theme");
+    if(!retry && saved && THEMES.some(t=>t.id===saved))tSel.value=saved;
+    themesLoaded=true;
+    fillMoods();
+  }catch(error){
+    window.deviceHealth?.log("Mood themes",error);
+  }finally{
+    retryThemesButton.disabled=false;
+    retryThemesButton.hidden=themesLoaded||!tToggle.checked;
+  }
+}
+retryThemesButton.onclick=async()=>{
+  await loadThemes(true);
+  // Loading more options must not submit a draft or change the active filter.
+  if(themesLoaded && tToggle.checked)tSel.focus();
+};
 function themeParams(p){if(tToggle.checked&&tSel.value){p.set('theme',tSel.value);if(tOnly.checked)p.set('theme_only','1')}return p}
-function themeChanged(){tToggle.setAttribute('aria-checked',tToggle.checked);tSel.disabled=tOnly.disabled=!tToggle.checked;
+function themeChanged(){retryThemesButton.hidden=themesLoaded||!tToggle.checked;tToggle.setAttribute('aria-checked',tToggle.checked);tSel.disabled=tOnly.disabled=!tToggle.checked;
   document.body.classList.toggle('themed',tToggle.checked&&!!tSel.value);deviceStore.setItem('rhymer-theme-on',tToggle.checked?'1':'');
-  if(tSel.value)deviceStore.setItem('rhymer-theme',tSel.value);rerun()}
+  if(themesLoaded&&tSel.value)deviceStore.setItem('rhymer-theme',tSel.value);rerun()}
 function rerun(){const t=document.body.dataset.tab;if(t==='line'){if($('#prevLine').value.trim())lineHelp()}else if(q.value.trim())search()}
-tToggle.addEventListener('change',async()=>{if(tToggle.checked){await loadThemes();if(!tSel.value)tSel.value='related'}themeChanged()});
+tToggle.addEventListener('change',async()=>{if(tToggle.checked){await loadThemes(true);if(!tSel.value)tSel.value='related'}themeChanged()});
 tSel.addEventListener('change',themeChanged);tOnly.addEventListener('change',themeChanged);
 // ---------------- line helper ----------------
 const lineStatus=$('#lineStatus'),lineOut=$('#lineOut');
@@ -218,8 +255,11 @@ function scheduleAnalysis(){
   clearTimeout(padTimer);
   padTimer=setTimeout(padAnalyze,180);
 }
-async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
-  try{const body={text,readings:window.songSheet?.padReadings(text)};if(plan)body.plan=plan;
+async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
+  try{
+    if(retry===true)await window.ensureDictionary?.();
+    if(seq!==padSeq)return;
+    const body={text,readings:window.songSheet?.padReadings(text)};if(plan)body.plan=plan;
     const r=await fetch('api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
     if(seq!==padSeq)return;if(!r.ok)throw new Error(d.error);
     padLines.innerHTML=d.lines.map((l,i)=>{
@@ -250,6 +290,18 @@ async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.v
     $('#internalList').replaceChildren();
     window.songSheet?.scan(null);
     $('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`;
+    if(window.ensureDictionary && !window.soundData().W){
+      const retryButton=document.createElement("button");
+      retryButton.type="button";
+      retryButton.className="ghost";
+      retryButton.textContent="Retry analysis";
+      retryButton.onclick=()=>{
+        retryButton.disabled=true;
+        retryButton.textContent="Retrying…";
+        padAnalyze(true);
+      };
+      $("#padStats").append(retryButton);
+    }
   }
 }
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});
@@ -310,7 +362,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)r
 renderBank();
 // restore theme toggle + initial tab
 (async()=>{const on=deviceStore.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
-  if(on==='1'){tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value)}
+  if(on==='1'){retryThemesButton.hidden=!themesLoaded;tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value)}
   showTab(location.hash.slice(1));
   const restored=window.songSheet?.restore()??(init||recentSearches()[0]);
   if(restored&&!q.value){q.value=restored;search({lookupMeaning:!!init,initial:true})}

@@ -233,7 +233,7 @@ async function buildDictionary(){
     return winners.get(key);
   }};
   const sorted=words.slice().sort();
-  const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
+  const tsets=themeSets(themes);
   const lex={examples:lx.reading_examples||{},supplements:lx.supplements||{},lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
   W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};
 }
@@ -570,6 +570,19 @@ function echo(pl,limit=12){const ws=pl?pl.words:[];if(ws.length<2)return null;co
         if(sc>(best.get(c)||0))best.set(c,sc)}}}
   const out=[...best].map(([c,sc])=>[-Math.round(sc*1000)/1000,-W.info.get(c).freq,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||cmp(a[2],b[2]));
   return out.length?{word:w,words:out.slice(0,limit).map(x=>x[2])}:null}
+function themeSets(themes){
+  const sets={};
+  for(const key in themes)sets[key]=new Set(themes[key].words);
+  return sets;
+}
+async function retryThemes(){
+  if(Object.keys(W.themes).length)return;
+  const themes=await dictionaryFile("themes.json");
+  const sets=themeSets(themes);
+  W.themes=themes;
+  W.tsets=sets;
+  pendingFiles.delete("themes.json");
+}
 function themesList(){return[200,{themes:Object.entries(W.themes).map(([id,t])=>({id,label:t.label,size:W.tsets[id].size}))}]}
 // ---- shared phonetic helpers (port of engine.py: phrase_phones, vowel_match, tail_tier, coda_sim) ----
 const REDUCED=new Set(["AH","IH","UH"]),eqA=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -749,6 +762,7 @@ const realFetch=window.fetch.bind(window);
 window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input:input.url,location.href);
   const p=url.pathname.replace(/.*\/api\//,"/api/");if(url.origin!==location.origin||!url.pathname.includes("/api/"))return realFetch(input,init);
   await ready;
+  if(p==="/api/themes" && url.searchParams.get("retry")==="1")await retryThemes();
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
     const tk=p==="/api/line"?lookupTokens(url.searchParams.get("prev")||""):[];
     const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):lookupText(url.searchParams.get("word")||"").trim().toLowerCase();

@@ -3064,3 +3064,66 @@ def test_dictionary_retry_rejects_altered_lexicon(browser, site_url):
     page.locator("#q").press("Enter")
     expect(page.locator("#status strong")).to_have_text("morning")
     page.close()
+
+
+def test_pad_only_dictionary_retry(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
+    attempts = []
+    def unavailable(route):
+        attempts.append(route.request.url)
+        route.abort()
+    page.route("**/data/words-2.json", unavailable)
+    page.goto(site_url + "#pad")
+    page.locator("#padPlan").fill("AA")
+    draft = "Walk at night\nSee the light"
+    page.locator("#pad").fill(draft)
+    retry = page.get_by_role("button", name="Retry analysis")
+    expect(retry).to_be_visible()
+    assert retry.bounding_box()["height"] >= 48
+    expect(page.locator("#padStats")).to_contain_text("words-2.json")
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == draft
+    assert len(attempts) == 2
+    page.unroute("**/data/words-2.json")
+    retry.tap()
+    expect(page.locator("#scheme b")).to_have_text("AA", timeout=30000)
+    expect(retry).to_have_count(0)
+    expect(page.locator("#padPlan")).to_have_value("AA")
+    expect(page.locator("#pad")).to_have_value(draft)
+    expect(page.locator("#padStats")).to_contain_text("6 syllables")
+    page.context.set_offline(True)
+    page.locator("#pad").fill(draft + " tonight")
+    expect(page.locator("#padStats")).to_contain_text("8 syllables")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_retry_mood_themes(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
+    page.route("**/data/themes.json", lambda route: route.abort())
+    page.goto(site_url + "?w=night")
+    expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+    page.locator("#themebar .switch").tap()
+    retry = page.get_by_role("button", name="Retry mood themes")
+    expect(retry).to_be_visible()
+    assert retry.bounding_box()["height"] >= 48
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator("#theme option")).to_have_count(1)
+    page.locator("#q").fill("draft, not submitted")
+    page.unroute("**/data/themes.json")
+    retry.tap()
+    expect(page.locator('#theme option[value="love"]')).to_have_count(1)
+    expect(retry).to_be_hidden()
+    expect(page.locator("#q")).to_have_value("draft, not submitted")
+    expect(page.locator("#status strong")).to_have_text("night")
+    assert "w=night" in page.url
+    page.locator("#q").fill("night")
+    page.context.set_offline(True)
+    page.locator("#theme").select_option("love")
+    assert page.evaluate("""async () => {
+      const {W} = soundData();
+      const results = await SoundSearch.run("night", {theme:"love", only:true});
+      return W.tsets.love.has("love") && results.rows.length > 0 &&
+        results.rows.every(row => row.on);
+    }""")
+    expect(page.locator("#q")).to_have_value("night")
+    page.close()
