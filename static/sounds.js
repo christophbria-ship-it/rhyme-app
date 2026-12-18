@@ -393,7 +393,7 @@ window.SoundSearch = (() => {
   }
   // Echoes can start after the stressed vowel or before it. The stressed
   // rhyme index cannot retrieve both. Share one unadjusted index across accents.
-  const echoes = new WeakMap();
+  const phraseEchoes = new WeakMap();
   function echoKey(ph) {
     let last = -1;
     for (let i = ph.length - 1; i >= 0; i--) {
@@ -408,49 +408,34 @@ window.SoundSearch = (() => {
   function* expressionEntries(phrases) {
     for (const entries of phrases.values()) yield* entries;
   }
-  function echoBuckets(index, phrases) {
-    if (echoes.has(index)) return echoes.get(index);
-    // Cache only vowel pairs. Coda and stress changes need the full reading
-    // but are inexpensive to check after narrowing the candidate set.
-    const buckets = new Map(), vowels = new Map();
-    for (const entry of (phrases ? expressionEntries(index) : index)) {
-      const [word, record] = entry;
-      const item = phrases ? entry : word;
-      if (record.conf === "g2p") continue;
-      for (const ph of record.prons) {
-        let last = "";
-        for (let i = ph.length - 1; i >= 0; i--) {
-          const phone = ph[i];
-          let vowel = vowels.get(phone);
-          if (vowel === undefined) {
-            vowel = /[012]$/.test(phone) ? phone.slice(0, -1) : "";
-            vowels.set(phone, vowel);
-          }
-          if (!vowel) continue;
-          if (!last) {
-            last = vowel;
-            continue;
-          }
-          const pair = vowel + " " + last;
-          const words = buckets.get(pair);
-          if (!words) buckets.set(pair, [item]);
-          else if (words[words.length - 1] !== item) words.push(item);
+  function expressionEchoes(index) {
+    if (phraseEchoes.has(index)) return phraseEchoes.get(index);
+    const buckets = new Map();
+    for (const entry of expressionEntries(index)) {
+      const ph = entry[1].prons[0];
+      let last = "";
+      for (let i = ph.length - 1; i >= 0; i--) {
+        if (!/[012]$/.test(ph[i])) continue;
+        const vowel = ph[i].slice(0, -1);
+        if (last) {
+          add(buckets, vowel + " " + last, entry);
           break;
         }
+        last = vowel;
       }
     }
-    echoes.set(index, buckets);
+    phraseEchoes.set(index, buckets);
     return buckets;
   }
-  function collectEchoes(index, pool, backing, accent, phrases = false) {
-    const buckets = echoBuckets(index, phrases);
+  function collectEchoes(W, pool, backing, accent, phrases) {
+    const buckets = phrases ? expressionEchoes(phrases) : W.idx.echo;
     const source = vowelSources[accent];
     const originals = v => source && source[0] === v ? [v, source[1]] : [v];
     for (const first of originals(backing.at(-2)))
       for (const last of originals(backing.at(-1)))
         for (const item of buckets.get(first + " " + last) || []) {
           if (phrases) pool.set(item[0], item[1]);
-          else pool.set(item, index.get(item));
+          else pool.set(item, W.info.get(item));
         }
   }
   // Keep the explanation and the sort on the same arithmetic. Only build
@@ -741,7 +726,7 @@ window.SoundSearch = (() => {
         } else if (o.kind === "Phrases") {
           // Only the expression index can supply these results.
         } else if (echo) {
-          if (echoTarget) collectEchoes(W.info, pool, backing, o.accent);
+          if (echoTarget) collectEchoes(W, pool, backing, o.accent);
         } else if (eligibleVowels) {
           for (const [vowels, ids] of W.idx.asson)
             if (eligibleVowels(vowels)) collect(ids);
@@ -795,7 +780,7 @@ window.SoundSearch = (() => {
           }
         }
         if (phrases && echo) {
-          if (echoTarget) collectEchoes(phrases, pool, backing, o.accent, true);
+          if (echoTarget) collectEchoes(W, pool, backing, o.accent, phrases);
         } else if (phrases) {
           // Phrase endings can land on a later stressed syllable or have
           // a different unstressed vowel. Include those buckets before

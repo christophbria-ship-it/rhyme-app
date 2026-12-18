@@ -73,7 +73,7 @@ let W=null;const ready=(async()=>{
   const parts=await Promise.all([...Array(man.shards).keys()].map(async i=>{const r=await fetch(new URL(`words-${i}.json`,base));if(!r.ok)throw new Error('data load failed');return r.json()}));
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
-  const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
+  const idx={echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
   const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)};
   function add(map,key,id){
@@ -93,14 +93,20 @@ let W=null;const ready=(async()=>{
     const pl=raw.split("|").map(p=>p.split(" ").map(intern));
     info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
     for(const ph of pl){
-      let primary=-1,secondary=-1,weak=-1;
+      let primary=-1,secondary=-1,weak=-1,previous=-1,last=-1;
       for(let i=0;i<ph.length;i++){
         switch(ph[i].at(-1)){
           case "1":primary=i;break;
           case "2":secondary=i;break;
           case "0":weak=i;break;
+          default:continue;
         }
+        previous=last;
+        last=i;
       }
+      // Echoes can cross the stressed boundary. Capture both vowels while
+      // scanning for stress so the first echo search needs no dictionary walk.
+      if(cf!==2&&previous>=0)add(idx.echo,ph[previous].slice(0,-1)+" "+ph[last].slice(0,-1),w);
       if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
       const start=primary>=0?primary:secondary>=0?secondary:weak;
       let perfect="",family="",asson="",conson="",gap="";

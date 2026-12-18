@@ -2880,3 +2880,37 @@ def test_multiple_spelling_errors_offline(browser, site_url):
     page.go_back()
     expect(query).to_have_value("Fogret fogret")
     page.close()
+
+
+def test_offline_echo_index_coverage(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const {info, idx} = soundData().W;
+      const expected = new Map();
+      for (const [word, record] of info) {
+        if (record.conf === "g2p") continue;
+        for (const phones of record.prons) {
+          const vowels = phones.filter(p => /[012]$/.test(p));
+          if (vowels.length < 2) continue;
+          const key = vowels.slice(-2).map(p => p.slice(0, -1)).join(" ");
+          if (!expected.has(key)) expected.set(key, new Set());
+          expected.get(key).add(word);
+        }
+      }
+      if (!expected.size || expected.size !== idx.echo.size) throw Error("Echo pair count");
+      for (const [pair, words] of expected)
+        if (JSON.stringify([...words]) !== JSON.stringify(idx.echo.get(pair)))
+          throw Error("Echo membership or order changed for " + pair);
+
+      // The first request must not walk the dictionary again.
+      info[Symbol.iterator] = info.entries = info.keys = info.values = info.forEach =
+        () => { throw Error("Unexpected full dictionary scan") };
+      for (const accent of ["", "North", "Sung", "Merged", "PinPen", "Nonrhotic"]) {
+        const result = await SoundSearch.run("running", {focus:"Vowel echoes", accent});
+        if (!result.rows.length) throw Error("No echoes for running under " + accent);
+      }
+    }""")
+    page.close()
