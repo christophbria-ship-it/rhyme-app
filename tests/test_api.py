@@ -127,3 +127,22 @@ def test_full_song_post_boundaries(base_url):
         status, data = analyze(text)
         assert status == 400 and "60,000 characters and 2,000 lines" in data["error"]
     assert analyze("night\nlight")[1]["scheme"] == "AA"
+
+
+def test_single_worker_excludes_startup_index_from_request_gc(monkeypatch):
+    import gc
+    import server
+    events = []
+
+    class Listener:
+        def __init__(self, address, handler):
+            assert handler is server.H
+            events.append("bound")
+
+        def serve_forever(self):
+            events.append("serve")
+
+    monkeypatch.setattr(server, "Server", Listener)
+    monkeypatch.setattr(gc, "freeze", lambda: events.append("freeze"))
+    server.serve(0, workers=1)
+    assert events == ["bound", "freeze", "serve"]

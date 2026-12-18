@@ -326,7 +326,7 @@ const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
 const lookupTokens=text=>expandNumbers(heldReading(lookupText(text), W)).match(TOKEN)||[];
 function lyricKey(raw){
   const token=raw.toLowerCase();
-  if(token.endsWith("in'")&&W.info.get(token)?.conf==="dict")return token;
+  if(token.endsWith("in'")&&["dict","derived"].includes(W.info.get(token)?.conf))return token;
   const word=token.replace(/^'+|'+$/g,"");
   return W.lex.aliases.get(word)||word;
 }

@@ -349,7 +349,7 @@ class Engine:
 
     def lyric_key(self, raw):
         token = raw.lower()
-        if token.endswith("in'") and self.info.get(token, {}).get("conf") == "dict":
+        if token.endswith("in'") and self.info.get(token, {}).get("conf") in ("dict", "derived"):
             return token
         word = token.strip("'")
         return self.lyric_aliases.get(word, word)

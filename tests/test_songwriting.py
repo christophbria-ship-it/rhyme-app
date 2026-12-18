@@ -141,3 +141,24 @@ def test_dictionary_backed_informal_readings(engine):
     hits = engine.rhymes("shouldve", verified_words=True)
     assert hits["reading"] == "should've" and hits["word"] == "shouldve"
     assert {"could've", "would've"} <= {x["word"] for x in hits["perfect"]}
+
+
+@pytest.mark.parametrize("a,b", [
+    ("drivin", "strivin"), ("ridin", "hidin"), ("cryin", "flyin"),
+    ("dreamin", "screamin"), ("missin", "kissin"), ("turnin", "burnin"),
+    ("breakin", "shakin"), ("leavin", "believin"), ("prayin", "stayin"),
+    ("chasin", "racin"), ("lovin", "shovin"),
+])
+def test_informal_verb_readings(engine, a, b):
+    pair = engine.analyze(f"{a}’\n{b}’")
+    assert pair["scheme"] == "AA" and pair["rhyme_density"] == 2
+    assert engine.analyze(f"{a}' {b}'")["lines"][0]["internal"][0]["tier"] == "perfect"
+    for left, right in [(a, b), (b, a)]:
+        entry = engine.info[left + "'"]
+        assert entry["conf"] == "derived" and entry["pos"] == ["v"]
+        assert entry["prons"] == [engine.info[left + "g"]["prons"][0].removesuffix(" NG") + " N"]
+        assert engine.word_info(left + "'")["stress"] == engine.word_info(left + "g")["stress"]
+        result = engine.rhymes(left + "'", verified_words=True, limit=5000)
+        exact = {row["word"] for row in result["perfect"]}
+        assert right + "'" in exact and right + "g" not in exact
+    assert "ceilin'" not in engine.info and "sprin'" not in engine.info

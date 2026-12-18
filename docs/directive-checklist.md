@@ -656,3 +656,12 @@ Based on 86ef42b. Three local passes of 19 browser cases plus six widths each. S
 ### P49 · December 17, 2026
 
 Based on fd27dd5. Three local passes of 20 browser cases each, including overlapping searches, plus three runs of 100 edits on a 2,000-line draft. See [acceptance evidence](acceptance.md). This covers static personal search and its persisted selection list.
+
+- [x] 17.62 Recognize 22 reviewed informal verb endings with explicit apostrophes in search, pad schemes and internal rhyme detection. · **P50**
+- [ ] 17.63 Review bare informal verb spellings, ambiguous names and further performed variants without overwriting reliable readings.
+- [x] 17.64 Prevent the single-worker server from scanning the startup index during the first request batch in the 220-request replay. · **P50**
+- [ ] 17.65 Investigate collection pauses for standalone Engine users without changing garbage collection globally in an embedding application.
+
+### P50 · December 17, 2026
+
+Based on 536b6f5. Three passes of 212 Python cases, 20 browser cases, index comparison and single-worker replay. See [acceptance evidence](acceptance.md) for scope, latency distribution and unresolved performance work. Items 2.10, 3.8, 17.6 and 17.39 remain open.

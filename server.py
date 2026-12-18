@@ -111,12 +111,15 @@ class H(BaseHTTPRequestHandler):
 
 def serve(port=8765, workers=None):
     """Pre-fork: bind once, fork N worker processes (copy-on-write index) that all accept on the socket."""
-    import socket, signal
+    import gc, signal
     workers = workers or int(os.environ.get("WORKERS", min(4, os.cpu_count() or 1)))
     s = Server(("0.0.0.0", port), H)
+    # The startup index lives for the lifetime of the server. Avoid scanning
+    # it during requests even with one worker, and share pages after fork.
+    # Objects allocated for requests still participate in cyclic collection.
+    gc.freeze()
     print(f"listening on :{port} with {workers} workers", flush=True)
     if workers <= 1: return s.serve_forever()
-    import gc; gc.freeze()  # keep index pages shared after fork
     kids = []
     for _ in range(workers):
         pid = os.fork()

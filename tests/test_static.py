@@ -2552,3 +2552,34 @@ def test_overlapping_personal_refresh_offline(browser, site_url):
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
     assert page.evaluate("JSON.parse(localStorage.getItem('sound-sheet-1')).expanded") == []
     page.close()
+
+
+def test_informal_verb_readings_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    pairs = ["drivin strivin", "ridin hidin", "cryin flyin", "dreamin screamin",
+             "missin kissin", "turnin burnin", "breakin shakin", "leavin believin",
+             "prayin stayin", "chasin racin", "lovin shovin"]
+    page.evaluate("""async pairs => {
+      const {W} = soundData();
+      for (const pair of pairs) {
+        const [a, b] = pair.split(" ");
+        const q = SoundSearch.resolve(a + "’", W);
+        if (!q.informal || q.estimated || q.variants[0].at(-1) !== "N") throw Error(a);
+        const {rows} = await SoundSearch.run(a + "’", {kind:"Words"});
+        if (!rows.some(x => x.word === b + "'" && x.record.conf === "derived" &&
+            x.type === "Perfect") || rows.some(x => x.word === b + "g" && x.type === "Perfect"))
+          throw Error(pair + " " + JSON.stringify(rows.slice(0, 2)));
+      }
+    }""", pairs)
+    text = "\n".join(w + "’" for pair in pairs for w in pair.split())
+    result = page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text)
+    assert result == engine.analyze(text)
+    page.locator("#t-pad").tap()
+    page.fill("#pad", "ridin’\nhidin’")
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    expect(page.locator("#pad")).to_have_value("ridin’\nhidin’")
+    page.close()

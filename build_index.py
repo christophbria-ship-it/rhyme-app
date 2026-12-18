@@ -41,6 +41,15 @@ ADDITIONAL_READINGS = {
 }
 
 
+# Restrict the informal -ing variant to reviewed verb forms. Spelling
+# alone would also generate false variants for nouns like "ceiling".
+INFORMAL_BASES = frozenset("""
+    driving striving riding hiding crying flying dreaming screaming missing kissing
+    turning burning breaking shaking leaving believing praying staying chasing racing
+    loving shoving
+""".split())
+
+
 def load():
     prons = collections.OrderedDict()
     for line in open(os.path.join(D, "cmudict.dict"), encoding="utf-8"):
@@ -71,6 +80,15 @@ def load():
         # exceptions (inflected forms): went -> verb etc.
         for line in open(os.path.join(D, "wordnet", f + ".exc"), encoding="utf-8"):
             pos[line.split()[0]].add(tag)
+    for base in sorted(INFORMAL_BASES):
+        target = base[:-1] + "'"
+        if target in prons:
+            continue
+        readings = [ph[:-1] + ["N"] for ph in prons.get(base, []) if ph[-2:] == ["IH0", "NG"]]
+        if not readings or conf.get(base) != "dict" or not base.endswith("ing"):
+            raise ValueError(f"Missing dictionary -ing reading for {base}")
+        prons[target] = readings
+        conf[target] = "derived"
     return prons, freq, pos, conf
 
 MANNER = {}
@@ -135,6 +153,8 @@ def build():
         i = len(words); words.append(w)
         syl = min(sum(is_v(p) for p in ph) for ph in pl)
         wp = pos.get(w) or infer_pos(w, pos)
+        if w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES and conf[w] == "derived":
+            wp = {"v"}
         info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and bool(wp),
                        segs=[segments(ph) for ph in pl],
                        len=len(w), prons=[" ".join(ph) for ph in pl])
