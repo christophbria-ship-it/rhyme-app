@@ -3562,3 +3562,43 @@ def test_embedded_explanation_offline(browser, site_url):
     expect(info).not_to_contain_text("Adjusted search")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()
+
+
+def test_embedded_index_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 780}, has_touch=True)
+    page.goto(site_url + "?w=book")
+    page.wait_for_selector("#status[data-state=done]", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const {W,isV} = soundData();
+      const expected = new Map();
+      for (const [id,word] of W.words.entries()) {
+        const record = W.info.get(word);
+        if (record.conf === "g2p") continue;
+        for (const ph of record.prons) {
+          ph.forEach((p,i) => {
+            if (!isV(p)) return;
+            const key = p + " " + (ph[i+1] || "");
+            if (!expected.has(key)) expected.set(key,new Set());
+            expected.get(key).add(id);
+          });
+        }
+      }
+      if (!expected.size) throw Error("Missing embedded reference data");
+      for (const [vowel,next] of W.idx.embedded) {
+        for (const [phone,ids] of next) {
+          const key = vowel + " " + (phone || "");
+          if (!expected.has(key) || JSON.stringify([...expected.get(key)]) !== JSON.stringify(ids))
+            throw Error("Incorrect embedded bucket " + key);
+          expected.delete(key);
+        }
+      }
+      if (expected.size) throw Error("Missing embedded bucket " + expected.keys().next().value);
+      const fail = () => { throw Error("Embedded search scanned dictionary"); };
+      W.info[Symbol.iterator] = W.words[Symbol.iterator] = fail;
+      for (const [q,word] of [["cat","cattle"], ["see","season"]]) {
+        const {rows} = await SoundSearch.run(q,{focus:"Embedded",kind:"Words"});
+        if (!rows.some(row => row.word === word)) throw Error("Missing " + word);
+      }
+    }""")
+    page.close()

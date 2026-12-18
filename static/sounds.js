@@ -250,7 +250,7 @@ window.SoundSearch = (() => {
   // necessary prefix against the original phones before adapting a reading.
   // Keep both sources of each merger. The full adjusted comparison below
   // still checks nasal context, stress, flapping and final position.
-  function embeddedCandidates(end, accent, strip, isV) {
+  function collectEmbedded(W, end, accent, strip, isV, collect) {
     const source = vowelSources[accent];
     function possible(phone) {
       const key = strip(phone);
@@ -268,15 +268,27 @@ window.SoundSearch = (() => {
     }
     const first = possible(end[0]);
     const second = end.length > 1 && possible(end[1]);
-    return phones => {
-      for (let i = 0; i <= phones.length - end.length; i++) {
-        if (!first.has(phones[i])) continue;
-        if (!second || second.has(phones[i + 1])) return true;
-        if (accent === "Nonrhotic" && phones[i + 1] === "R" &&
-            second.has(phones[i + 2])) return true;
+    // Vowelless readings have no vowel bucket. Keep the original scan
+    // for these rare queries only, including mixed pronunciations.
+    if (!isV(end[0])) {
+      for (let id = 0; id < W.words.length; id++) {
+        const record = W.info.get(W.words[id]);
+        if (record.conf !== "g2p" && record.prons.some(ph => ph.some(p => first.has(p))))
+          collect([id]);
       }
-      return false;
-    };
+      return;
+    }
+    // A dropped R may sit between the two phones in the source reading.
+    if (second && accent === "Nonrhotic") second.add("R");
+    for (const vowel of first) {
+      const next = W.idx.embedded.get(vowel);
+      if (!next) continue;
+      if (second) {
+        for (const phone of second) collect(next.get(phone));
+      } else {
+        for (const ids of next.values()) collect(ids);
+      }
+    }
   }
   function vowelCandidates(accent, first, secondary, final, size) {
     const source = vowelSources[accent];
@@ -768,10 +780,7 @@ window.SoundSearch = (() => {
           for (const { prefix, ids } of initialBuckets(W).values())
             if (strip(adapt(prefix)[0]) === initial) collect(ids);
         } else if (focus === "Embedded") {
-          const possible = embeddedCandidates(end, o.accent, strip, isV);
-          for (const [word, record] of W.info)
-            if (record.conf !== "g2p" && record.prons.some(possible))
-              pool.set(word, record);
+          collectEmbedded(W, end, o.accent, strip, isV, collect);
         } else if (o.accent) {
           for (const w of W.words) {
             const record = W.info.get(w);
@@ -901,12 +910,12 @@ window.SoundSearch = (() => {
             (o.end && strip(ph.at(-1)) !== o.end.toUpperCase())
           )
             continue;
-          const ck = keys(ph),
+          const ck = focus === "Embedded" ? null : keys(ph),
             m = matched(target, ph),
             ct = tail(ph),
-            same = ck.perfect === k.perfect,
-            asson = !!beat && !!meter && k.asson === ck.asson,
-            cons = k.conson === ck.conson && /[^* ]/.test(k.conson),
+            same = (ck ? ck.perfect : ct.map(strip).join(" ")) === k.perfect,
+            asson = !!beat && !!meter && k.asson === ck?.asson,
+            cons = k.conson === ck?.conson && /[^* ]/.test(k.conson),
             exact = same && pattern(ct) === pattern(end);
           if (m < strictMinimum) continue;
           if (o.endingSize && ct.filter(isV).length !== Number(o.endingSize))

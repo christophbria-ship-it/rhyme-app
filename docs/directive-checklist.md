@@ -779,8 +779,17 @@ Based on 54cbed9. Three passes of 227 cases and 27 Chromium functions, three fur
 
 - [x] 17.102 Recover adjusted embedded matches, show which reading changed and verify candidate selection against full adjusted scans across seven sound options. · **P66**
 - [x] 17.103 Retain secondary stress for the optional STRUT to FOOT adjustment, protect schwa, and verify reciprocal matches including look and starstruck without changing dictionary phones. · **P66**
-- [ ] 17.104 Profile broad embedded searches that still exceed 100 ms. Audit missing part-of-speech tags that block otherwise documented matches without relaxing result verification.
+- [x] 17.104 Profile broad embedded searches that still exceed 100 ms. Audit missing part-of-speech tags that block otherwise documented matches without relaxing result verification. · **P67**
 
 ### P66 · December 18, 2026
 
 Based on 0b6001d. Three runs each of 227 cases and 25 browser functions, three paired full-scan comparisons, inventory checks and offline timing at three widths. See [acceptance evidence](acceptance.md). The median improved but eight of 21 timed candidate searches still took at least 100 ms.
+
+- [x] 17.105 Index embedded vowel positions, verify every bucket and compare ordered results with full scans across adjustments and vowelless readings. · **P67**
+- [ ] 17.106 Verify closed compound spellings against the 43 hyphenated definition candidates, including pronunciation, context and duplicate handling.
+- [ ] 17.107 Evaluate explicit onset-through-vowel and first-syllable searches with ambiguous syllable boundaries and mixed readings.
+- [ ] 17.108 Measure embedded index startup cost, single-vowel rendering and contention on representative mobile hardware.
+
+### P67 · December 18, 2026
+
+Based on e2e022d. Three vocabulary audits, index counts, offline comparisons and regression passes are recorded in [acceptance evidence](acceptance.md). The audit verifies the omissions analysis only. Individual tag corrections and representative mobile timings remain open.

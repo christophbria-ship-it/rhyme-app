@@ -117,7 +117,7 @@ async function buildDictionary(){
   for(const name of pendingFiles.keys())if(name!=="themes.json")pendingFiles.delete(name);
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
-  const idx={echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
+  const idx={embedded:new Map(),echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
   function decode(reading){
     const ph=reading.split(" ");
@@ -168,6 +168,13 @@ async function buildDictionary(){
             case "2":secondary=i;break;
             case "0":weak=i;break;
             default:continue;
+          }
+          // Embedded queries start at any vowel, even before primary stress.
+          // Reuse interned phone strings and store only dictionary row IDs.
+          if(cf!==2){
+            let next=idx.embedded.get(phone);
+            if(!next)idx.embedded.set(phone,next=new Map());
+            add(next,ph[i+1],id);
           }
           previous=last;
           last=i;
