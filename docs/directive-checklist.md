@@ -776,3 +776,11 @@ Based on e4739d7. Three passes of 26 Chromium functions, 116 file comparisons pe
 ### P65 · December 18, 2026
 
 Based on 54cbed9. Three passes of 227 cases and 27 Chromium functions, three further passes of seven functions with regional wording, three inventory checks and three paired 51-search comparisons. See [acceptance evidence](acceptance.md) for the corrected tag inference and observed ordering differences. 17.99 remains open.
+
+- [x] 17.102 Recover adjusted embedded matches, show which reading changed and verify candidate selection against full adjusted scans across seven sound options. · **P66**
+- [x] 17.103 Retain secondary stress for the optional STRUT to FOOT adjustment, protect schwa, and verify reciprocal matches including look and starstruck without changing dictionary phones. · **P66**
+- [ ] 17.104 Profile broad embedded searches that still exceed 100 ms. Audit missing part-of-speech tags that block otherwise documented matches without relaxing result verification.
+
+### P66 · December 18, 2026
+
+Based on 0b6001d. Three runs each of 227 cases and 25 browser functions, three paired full-scan comparisons, inventory checks and offline timing at three widths. See [acceptance evidence](acceptance.md). The median improved but eight of 21 timed candidate searches still took at least 100 ms.

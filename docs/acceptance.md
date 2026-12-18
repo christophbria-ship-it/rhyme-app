@@ -647,3 +647,23 @@ Reviewed the P64 RhymeZone lists for [orange](https://www.rhymezone.com/r/rhyme.
 - Three local runs each passed 227 Python and Node-backed cases with a pytest deprecation warning. Three runs of 27 Chromium functions covered search, spelling, navigation, offline recovery, dictionary details, lyric readings and parity. After clarifying regional labels, three further runs of seven functions checked the final build including one-tap definitions, both directions of each match, syllables, parts of speech, frequency filtering and 320 px layout.
 
 Rare vocabulary coverage, actual listener judgments, accent-specific names and the other open review items remain incomplete. Main 337dbdc and its phone script were inspected read-only. No deployment.
+
+### P66 · December 18, 2026 · Adjusted embedded sounds and secondary stress
+
+At 0b6001d the Embedded filter compared a transformed query with the original first vowel before checking pronunciation. At 320, 360 and 412 CSS pixels it missed pencil and penalty for pin under Pin/Pen, lucky for book and bloodhound for good under STRUT → FOOT, and thoughtful for cot under Cot = Caught. Expanded rows also displayed the result's ending even when the matching sounds were in the middle.
+
+The new preliminary check keeps possible source phones for the first two sounds, including consonant substitutions and a possible intervening R. Full scoring still checks the complete adjusted sequence, so context matters. The details show the sounds within the result and distinguish adjustments to the query from changes to the result.
+
+The STRUT → FOOT option previously applied to AH1 but missed AH2. It now preserves both stress levels while leaving reduced AH0 alone. [Research on Northern English](https://pure.manchester.ac.uk/ws/files/126239709/strut_foot_paper_final.pdf) describes speaker variation. This is a selectable sound rule. Individual speakers vary. On the parent, six pairs including book/potluck and good/lifeblood were missing in both directions at default flexibility with the option enabled. An initial fix restored only one direction of look/starstruck. The dictionary already provided the pronunciation but lacked a part of speech. The [documented adjective](https://www.merriam-webster.com/dictionary/starstruck) now has an offline meaning. Three comparisons of 251,343 serialized entries found only the added adjective tag. All six pairs now return at strength 82 in both directions with the adjustment. They stay out of strict results.
+
+#### Verification
+
+- Three local runs each passed 227 Python and Node-backed cases with a pytest deprecation warning, and 25 Chromium functions. Touch tests covered query-only and result-only changes, offline expansion and 320 px width.
+- A separate build used a full adjusted phone sequence comparison in place of the new preliminary check. At three widths all 12 embedded probes including the seven adjustments agreed on ordered digests of words, readings, types and scores. This isolates candidate selection. Both paths share the scoring code.
+- Three paired runs of 51 ordinary searches across all three modes agreed on 4,637 rows per run comparing word, type, strength and theme flags with starstruck excluded. No ordering differences remained in that set.
+
+#### Timing
+
+Seven word-only Embedded searches per width ran offline in fresh local Chromium pages after dictionary startup, alternating build order between widths. The probes were pin twice under Pin/Pen, book and good under STRUT → FOOT, cot under Cot = Caught, and cat with and without flapping. Median engine time fell from 271 to 81 ms over 21 observations per build. The candidate ranged from 34 to 159 ms with 13 of 21 under 100 ms. The parent ranged from 156 to 596 ms. Rendering, cold startup and physical handset performance are outside this measurement. Embedded search still visits the vocabulary and broad queries remain expensive.
+
+Regional names, further missing word tags, wider accent coverage and listener evaluation remain open. Main 337dbdc and its separate phone script were inspected read-only. No deployment.

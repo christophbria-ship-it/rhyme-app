@@ -213,7 +213,7 @@ window.SoundSearch = (() => {
           (x, i) => !(x === "R" && /\d/.test(p[i - 1]) && !/\d/.test(p[i + 1])),
         )
         .map((x) => x.replace(/^ER0/, "AH0")),
-    North: (p) => p.map((x) => x.replace(/^AH1/, "UH1")),
+    North: (p) => p.map((x) => x.replace(/^AH(?=[12]$)/, "UH")),
     Flap: (p) =>
       p.map((x, i) =>
         x === "T" && /[12]$/.test(p[i - 1]) && /0$/.test(p[i + 1]) ? "D" : x,
@@ -246,6 +246,38 @@ window.SoundSearch = (() => {
     PinPen: ["IH", "EH"],
     Merged: ["AA", "AO"],
   };
+  // Embedded matches can start before the indexed rhyme tail. Test a
+  // necessary prefix against the original phones before adapting a reading.
+  // Keep both sources of each merger. The full adjusted comparison below
+  // still checks nasal context, stress, flapping and final position.
+  function embeddedCandidates(end, accent, strip, isV) {
+    const source = vowelSources[accent];
+    function possible(phone) {
+      const key = strip(phone);
+      const tokens = new Set();
+      function include(base) {
+        if (isV(base)) {
+          for (const stress of ["0", "1", "2"]) tokens.add(base + stress);
+        } else tokens.add(base);
+      }
+      include(key);
+      if (source && key === source[0]) include(source[1]);
+      if (accent === "Flap" && key === "D") include("T");
+      if (accent === "Sung" && key === "N") include("NG");
+      return tokens;
+    }
+    const first = possible(end[0]);
+    const second = end.length > 1 && possible(end[1]);
+    return phones => {
+      for (let i = 0; i <= phones.length - end.length; i++) {
+        if (!first.has(phones[i])) continue;
+        if (!second || second.has(phones[i + 1])) return true;
+        if (accent === "Nonrhotic" && phones[i + 1] === "R" &&
+            second.has(phones[i + 2])) return true;
+      }
+      return false;
+    };
+  }
   function vowelCandidates(accent, first, secondary, final, size) {
     const source = vowelSources[accent];
     const possible = (raw, adjusted) =>
@@ -735,21 +767,22 @@ window.SoundSearch = (() => {
         } else if (beginning) {
           for (const { prefix, ids } of initialBuckets(W).values())
             if (strip(adapt(prefix)[0]) === initial) collect(ids);
-        } else if (focus === "Embedded" || o.accent) {
+        } else if (focus === "Embedded") {
+          const possible = embeddedCandidates(end, o.accent, strip, isV);
+          for (const [word, record] of W.info)
+            if (record.conf !== "g2p" && record.prons.some(possible))
+              pool.set(word, record);
+        } else if (o.accent) {
           for (const w of W.words) {
             const record = W.info.get(w);
             if (
               record.conf !== "g2p" &&
               record.prons.some((p) =>
-                focus === "Embedded"
-                    ? p.some((x) => strip(x) === strip(end[0]))
-                    : allowHalf ||
-                      focus === "Consonance" ||
-                      adapt(p).some(
-                        (x) =>
-                          strip(x) === strip(end[0]) ||
-                          (landing && strip(x) === strip(end[secondary])),
-                      ),
+                allowHalf || focus === "Consonance" ||
+                adapt(p).some(x =>
+                  strip(x) === strip(end[0]) ||
+                  (landing && strip(x) === strip(end[secondary]))
+                ),
               )
             )
               pool.set(w, record);

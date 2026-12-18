@@ -44,6 +44,7 @@ ADDITIONAL_READINGS = {
 # Dictionary readings transcribed into the rhotic phone inventory used
 # here. See P65 for sources and exclusions. No estimated frequency boost.
 RARE_ENTRIES = {
+    "starstruck": ("S T AA1 R S T R AH2 K", "adj", "Overawed by a celebrity or fascinated by fame.", "CMUdict and Merriam-Webster"),
     "chilver": ("CH IH1 L V ER0", "n", "Dialect in England · A young female sheep.", "Wiktionary and Merriam-Webster"),
     "curple": ("K ER1 P AH0 L", "n", "Scottish · The rear of a horse, or the strap that runs under its tail to hold a saddle in place.", "Wiktionary and Merriam-Webster"),
     "empurple": ("IH0 M P ER1 P AH0 L", "v", "To give something a purple hue or to turn purple.", "Merriam-Webster"),
@@ -172,7 +173,11 @@ def build():
     prons, freq, pos, conf = load()
     for word, (reading, _, _, _) in RARE_ENTRIES.items():
         if word in prons:
-            raise ValueError(f"Review overlapping dictionary entry for {word}")
+            # A reviewed gloss can supply a missing part of speech without
+            # duplicating or replacing an existing pronunciation.
+            if conf[word] != "dict" or reading.split() not in prons[word] or pos.get(word):
+                raise ValueError(f"Review overlapping dictionary entry for {word}")
+            continue
         prons[word] = [reading.split()]
         conf[word] = "dict"
     words, info = [], {}

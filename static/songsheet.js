@@ -917,6 +917,8 @@ window.songSheet = (() => {
         "/100 · " +
         (["Beginning", "Alliteration"].includes(x.type)
           ? x.original[0] + " → " + x.raw[0]
+          : x.type === "Embedded"
+          ? ending(x.adjustedQuery) + " within " + x.adjustedWord.map(strip).join(" ")
           : ending(x.adjustedQuery) + " → " + ending(x.adjustedWord))
       : "Meaning association only";
     const meter = SoundSearch.stress(x.raw)
@@ -928,8 +930,11 @@ window.songSheet = (() => {
       esc(why) +
       "</strong><br>" +
       (x.dropped ? "Uses a reading of your search without the final " + esc(x.dropped) + " sound.<br>" : "") +
-      (x.regional
-        ? "Adjusted · " + phones(x.adjustedWord) + "<br>Dictionary · "
+      (x.regional && x.adjustedQuery.join(" ") !== x.original.join(" ")
+        ? "Adjusted search · " + phones(x.original) + " → " + phones(x.adjustedQuery) + "<br>"
+        : "") +
+      (x.regional && x.adjustedWord.join(" ") !== x.raw.join(" ")
+        ? "Adjusted result · " + phones(x.adjustedWord) + "<br>Original · "
         : "") +
       (x.strength && queryHint ? "Search as in “" + esc(queryHint) + "”<br>" : "") +
       describe(x.raw) +

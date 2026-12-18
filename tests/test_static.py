@@ -3474,3 +3474,91 @@ def test_rare_endings_offline(browser, site_url, engine):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         row.tap()
     page.close()
+
+
+def test_embedded_adjustments_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url + "?w=book")
+    expect(page.locator("#status strong")).to_have_text("book", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+      const run = async (q, accent) =>
+        (await SoundSearch.run(q, {accent, focus:"Embedded", kind:"Words"})).rows;
+      for (const [q, accent, word] of [
+        ["pin", "PinPen", "pencil"], ["book", "North", "lucky"],
+        ["cot", "Merged", "thoughtful"], ["good", "North", "bloodhound"],
+        ["odd", "Nonrhotic", "hardly"],
+        ["bid", "Flap", "bitter"],
+      ]) {
+        const plain = await run(q, "");
+        const adjusted = await run(q, accent);
+        const match = adjusted.find(x => x.word === word);
+        if (plain.some(x => x.word === word) || !match?.regional ||
+            match.type !== "Embedded") throw Error(accent + " lost " + word);
+        const {strip,tail} = soundData();
+        for (const row of adjusted) {
+          const key = tail(row.adjustedQuery).map(strip).join(" ");
+          const candidate = row.adjustedWord.map(strip);
+          if (!(" "+candidate.join(" ")+" ").includes(" "+key+" ") ||
+              tail(row.adjustedWord).map(strip).join(" ") === key)
+            throw Error("False embedded match " + row.word);
+        }
+      }
+    }""")
+    page.close()
+
+
+def test_northern_secondary_stress_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 780}, has_touch=True)
+    page.goto(site_url + "?w=potluck")
+    expect(page.locator("#status strong")).to_have_text("potluck", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").first.tap()
+    page.select_option("#accent", "North")
+    page.locator('#results [data-w="book"]').first.tap()
+    info = page.locator("#results .info").first
+    expect(info).to_contain_text("Adjusted search")
+    expect(info).not_to_contain_text("Adjusted result")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""async () => {
+      const lookup = async (q, w, accent, range=24) =>
+        (await SoundSearch.run(q, {accent, range, kind:"Words"})).rows.find(x=>x.word===w);
+      for (const [a,b] of [["book","potluck"], ["book","moonstruck"],
+                           ["good","lifeblood"], ["look","starstruck"],
+                           ["childhood","lifeblood"], ["book","woodchuck"]]) {
+        for (const [q,w] of [[a,b],[b,a]]) {
+          const row = await lookup(q,w,"North");
+          if (!row?.regional || row.strength !== 82 ||
+              await lookup(q,w,"North",0) || await lookup(q,w,""))
+            throw Error("Secondary mismatch " + q + " / " + w);
+          const original = q===b ? row.original : row.raw;
+          const adjusted = q===b ? row.adjustedQuery : row.adjustedWord;
+          if (!original.includes("AH2") || !adjusted.includes("UH2"))
+            throw Error("Lost stress " + b);
+        }
+      }
+      const weak = await lookup("above","love","North");
+      if (!weak || weak.adjustedQuery[0] !== "AH0") throw Error("Changed schwa");
+    }""")
+    page.close()
+
+
+def test_embedded_explanation_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 780}, has_touch=True)
+    page.goto(site_url + "?w=book")
+    expect(page.locator("#status strong")).to_have_text("book", timeout=30000)
+    page.context.set_offline(True)
+    page.locator("#filters summary").first.tap()
+    page.evaluate("""() => {
+      document.querySelector("#start").value = "L";
+      document.querySelector("#end").value = "IY";
+      document.querySelector("#accent").value = "North";
+    }""")
+    page.select_option("#focusSound", "Embedded")
+    page.locator('#results [data-w="lucky"]').tap(timeout=10000)
+    info = page.locator("#results .info").first
+    expect(info).to_contain_text("UH K within L UH K IY")
+    expect(info).to_contain_text("Adjusted result")
+    expect(info).not_to_contain_text("Adjusted search")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
