@@ -634,9 +634,31 @@ function badEnding(text,allow){const toks=(String(text||"").toLowerCase().match(
 const TIER_Q={perfect:1,near:0.85,slant:0.7},ASSONANT_Q=0.5,SRC_W={ai:1,wikt:0.9,cn:0.5,combo:0.8};
 let AV=null,AVp=null;const AQ={},AG={},AP={};
 const stemClash=(w,c)=>(w.length>=4&&c.startsWith(w.slice(0,4)))||w.startsWith(c)||(c.length>=4&&w.startsWith(c.slice(0,4)));
-const abase=()=>new URL('data/assoc/',document.baseURI);
-const getBin=f=>realFetch(new URL(f,abase())).then(r=>{if(!r.ok)throw new Error('association data unavailable');return r.arrayBuffer()});
-const getJson=f=>realFetch(new URL(f,abase())).then(r=>{if(!r.ok)throw new Error('association data unavailable');return r.json()});
+const failedAssets=new Set();
+// Keep the deadline active until the body has been read. A shared
+// association request belongs to every waiting search, not just the first.
+async function optionalData(path,format,label){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),5000);
+  try{
+    const response=await realFetch(new URL(path,document.baseURI),{
+      signal:controller.signal, integrity:manifest.integrity[path],
+      cache:failedAssets.has(path)?"reload":"default"
+    });
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const data=await response[format]();
+    failedAssets.delete(path);
+    return data;
+  }catch(error){
+    failedAssets.add(path);
+    window.deviceHealth?.log(label,error);
+    throw Error(label+" unavailable",{cause:error});
+  }finally{
+    clearTimeout(timer);
+  }
+}
+const getBin=f=>optionalData("data/assoc/"+f,"arrayBuffer","Association data");
+const getJson=f=>optionalData("data/assoc/"+f,"json","Association data");
 const norm8=v=>{let s=0;for(let i=0;i<v.length;i++)s+=v[i]*v[i];return Math.sqrt(s)};
 function load(cache,key,fn){if(!cache[key])cache[key]=fn().then(x=>cache[key]=x,e=>{delete cache[key];throw e});return cache[key]}
 async function assocEnsure(w){
@@ -818,5 +840,5 @@ function chosenSpans(text, readings) {
   }
   return spans;
 }
-window.soundData=()=>({W,chosenSpans,performedText,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,optionalData,phraseIntegrity:manifest.integrity["data/expressions.json"],chosenSpans,performedText,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

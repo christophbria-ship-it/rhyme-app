@@ -5,7 +5,9 @@ window.SoundSearch = (() => {
   function requestPhrases(cache = "default") {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
-    const data = fetch("data/expressions.json", { signal: controller.signal, cache })
+    const data = fetch("data/expressions.json", {
+      signal: controller.signal, cache, integrity: window.soundData().phraseIntegrity,
+    })
       .then(async (response) => {
         if (!response.ok) throw Error("Phrase index HTTP " + response.status);
         const entries = await response.json();
@@ -65,9 +67,9 @@ window.SoundSearch = (() => {
   async function emotionalWords(name) {
     if (!name) return null;
     if (!moodData) {
-      const response = await fetch("data/feelings.json");
-      if (!response.ok) throw Error("Emotion vocabulary unavailable");
-      const data = await response.json();
+      const data = await window.soundData().optionalData(
+        "data/feelings.json", "json", "Emotion vocabulary",
+      );
       moodData = new Map(
         Object.entries(data).map(([name, words]) => [name, new Set(words)]),
       );

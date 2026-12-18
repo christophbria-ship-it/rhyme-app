@@ -427,6 +427,20 @@ window.songSheet = (() => {
     returning = snapshot();
     find(prior, ctrl.signal);
   });
+  function offerRetry(word) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "ghost";
+    retry.textContent = "Retry search";
+    retry.style.minHeight = "48px";
+    retry.onclick = () => {
+      ctrl?.abort();
+      ctrl = new AbortController();
+      returning = snapshot();
+      find(word, ctrl.signal);
+    };
+    status.append(retry);
+  }
   async function find(word, signal, initial = false) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
@@ -565,8 +579,8 @@ window.songSheet = (() => {
         filter.match === "v2" || filter.match === "v3"
           ? "Last " + filter.match[1] + " vowels match. Consonants can differ."
           : "",
-        offline ? "Related data unavailable. Reconnect to retry." : "",
-        phraseError ? "Phrases unavailable. Search again to retry." : "",
+        offline ? "Related data unavailable." : "",
+        phraseError ? "Phrases unavailable." : "",
       ].filter(Boolean);
       status.dataset.state = rows.length ? "done" : "empty";
       status.innerHTML =
@@ -582,6 +596,7 @@ window.songSheet = (() => {
             " syll."
           : "") +
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
+      if (offline || phraseError) offerRetry(word);
       const choices = (data.heldChoices || [])
         .filter(choice => choice !== (filter.readAs || data.reading))
         .map(choice => ({label:choice, value:choice}));
@@ -601,13 +616,15 @@ window.songSheet = (() => {
         };
         status.append(" ", button);
       }
-      const canEcho = !rows.length && !phraseError && filter.mode === "Rhymes only" &&
+      const canEcho = !rows.length && !offline && !phraseError && filter.mode === "Rhymes only" &&
         filter.focusSound === "End rhyme" && !filter.classification &&
         +filter.range === 100 && readings.some(p => SoundSearch.stress(p).length >= 2);
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
-          (phraseError && filter.kind === "Phrases"
+          (offline
+            ? "Related words could not load. Check your connection and retry."
+            : phraseError && filter.kind === "Phrases"
             ? "Phrase download failed. Check your connection and search again."
             : !variants.length
             ? "No pronunciation found. Check spelling."
@@ -654,7 +671,7 @@ window.songSheet = (() => {
       }
       let explore;
       if (
-        !(phraseError && filter.kind === "Phrases") &&
+        !offline && !(phraseError && filter.kind === "Phrases") &&
         rows.length < 5 &&
         variants.length &&
         filter.mode !== "Related words only" &&
@@ -807,21 +824,11 @@ window.songSheet = (() => {
         window.deviceHealth?.log("Search", e);
         console.error(new Date().toISOString(), e);
         if (window.soundData().W) {
-          showErr("Search unavailable. Reload to retry. " + e.message);
+          showErr("Search unavailable. " + e.message);
         } else {
           showErr("Dictionary unavailable. Check your connection and try again. " + e.message);
-          const retry = document.createElement("button");
-          retry.type = "button";
-          retry.className = "ghost";
-          retry.textContent = "Retry search";
-          retry.onclick = () => {
-            ctrl?.abort();
-            ctrl = new AbortController();
-            returning = snapshot();
-            find(word, ctrl.signal);
-          };
-          status.append(retry);
         }
+        offerRetry(word);
       }
     }
   }

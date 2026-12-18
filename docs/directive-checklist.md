@@ -754,3 +754,10 @@ Based on 7ffcb75. Three five-minute lexicon outages and three one-minute word fi
 ### P62 · December 18, 2026
 
 Based on 380788f. Three passes of 24 browser functions, three paired dictionary digest checks and three touch widths with the mood request held. See [acceptance evidence](acceptance.md). 17.92 remains open for actual eviction.
+
+- [x] 17.95 Reject altered related-word vectors, phrases and emotion vocabulary. Bound stalled association and emotion requests and restore affected searches without losing the unsubmitted draft. · **P63**
+- [ ] 17.96 Verify optional definition integrity and recovery. Measure slow successful transfers across sequential association files and assess keyboard focus and spoken retry feedback.
+
+### P63 · December 18, 2026
+
+Based on ae415aa. Three passes of 34 Chromium test functions, three paired comparisons of 51 searches and three checks of 90 data files. See [acceptance evidence](acceptance.md). Items 17.87, 17.92 and 17.94 retain broader open requirements.

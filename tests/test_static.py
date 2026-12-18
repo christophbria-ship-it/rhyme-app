@@ -3199,3 +3199,119 @@ def test_offline_cache_loss_reconnect(browser, site_url):
         page.context.set_offline(False)
     session.detach()
     page.close()
+
+
+def test_stalled_related_search_retry(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
+    held = []
+    page.route("**/assoc/vocab.json", lambda route: held.append(route))
+    page.goto(site_url + "?w=night")
+    expect(page.locator('#results [data-w="light"]').first).to_be_visible(timeout=30000)
+    page.locator("#themebar .switch").tap()
+    retry = page.get_by_role("button", name="Retry search")
+    expect(retry).to_be_visible(timeout=12000)
+    assert len(held) == 1
+    held.pop().abort()
+    expect(page.locator('#results [data-w="light"]').first).to_be_visible()
+    expect(page.locator("#status")).to_contain_text("Related data unavailable")
+    assert retry.bounding_box()["height"] >= 48
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#q").fill("unfinished verse")
+    page.unroute("**/assoc/vocab.json")
+    retry.tap()
+    expect(page.locator('#results [data-w="light"].on').first).to_be_visible()
+    expect(page.locator("#q")).to_have_value("unfinished verse")
+    expect(page.locator("#status strong")).to_have_text("night")
+    expect(retry).to_have_count(0)
+    page.close()
+
+
+def test_related_only_shard_retry(browser, site_url):
+    page = browser.new_page(service_workers="block")
+    page.route("**/assoc/q-*.bin", lambda route: route.abort())
+    page.goto(site_url + "?w=night")
+    expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+    page.select_option("#mode", "Related words only")
+    expect(page.locator("#empty")).to_contain_text("could not load")
+    expect(page.locator("#results .w")).to_have_count(0)
+    page.unroute("**/assoc/q-*.bin")
+    page.get_by_role("button", name="Retry search").click()
+    expect(page.locator("#results h2").first).to_have_text("Related words")
+    expect(page.locator("#status")).not_to_contain_text("unavailable")
+    page.close()
+
+
+def test_stalled_emotion_filter_retry(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 360, "height": 800}, has_touch=True)
+    held = []
+    page.route("**/data/feelings.json", lambda route: held.append(route))
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    page.locator("#filters summary").first.tap()
+    page.select_option("#emotion", "Grief")
+    expect(page.locator("#status")).to_contain_text("Emotion vocabulary unavailable", timeout=12000)
+    assert len(held) == 1
+    held.pop().abort()
+    expect(page.locator("#results .w")).to_have_count(0)
+    page.unroute("**/data/feelings.json")
+    page.get_by_role("button", name="Retry search").tap()
+    expect(page.locator('#results [data-w="regret"]').first).to_be_visible()
+    expect(page.locator('#results [data-w="jet"]')).to_have_count(0)
+    expect(page.locator("#emotion")).to_have_value("Grief")
+    page.close()
+
+
+def test_corrupt_related_vectors_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=night")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+    page.select_option("#mode", "Related words only")
+    words = page.locator("#results .w")
+    expect(words.first).to_be_visible(timeout=15000)
+    original = words.all_inner_texts()
+    # Correct size and readable as vectors, but unrelated to this dictionary.
+    page.evaluate("""async () => {
+      const name = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+      const cache = await caches.open(name);
+      const key = (await cache.keys()).find(r => r.url.includes('/assoc/q-'));
+      const bytes = await (await cache.match(key)).arrayBuffer();
+      await cache.put(key, new Response(new Uint8Array(bytes.byteLength)));
+    }""")
+    page.context.set_offline(True)
+    page.reload()
+    expect(page.locator("#empty")).to_contain_text("could not load", timeout=30000)
+    expect(words).to_have_count(0)
+    page.context.set_offline(False)
+    page.get_by_role("button", name="Retry search").tap()
+    expect(words.first).to_be_visible(timeout=15000)
+    assert words.all_inner_texts() == original
+    page.context.set_offline(True)
+    page.reload()
+    expect(words.first).to_be_visible(timeout=30000)
+    assert words.all_inner_texts() == original
+    page.close()
+
+
+def test_wrong_emotion_and_phrase_content(browser, site_url):
+    page = browser.new_page(service_workers="block")
+    page.route("**/data/feelings.json", lambda r: r.fulfill(json={"Grief": ["jet"]}))
+    page.route("**/data/expressions.json", lambda r: r.fulfill(json={"never met": "IH1 T"}))
+    page.goto(site_url + "?w=forget")
+    retry = page.get_by_role("button", name="Retry search")
+    expect(retry).to_be_visible(timeout=30000)
+    expect(page.locator("#status")).to_contain_text("Phrases unavailable")
+    page.unroute("**/data/expressions.json")
+    retry.click()
+    expect(retry).to_have_count(0)
+    assert page.evaluate("""async () => (await SoundSearch.run('forget', {kind:'Phrases'}))
+        .rows.some(row => row.word === 'never met')""")
+    page.locator("#filters summary").first.click()
+    page.select_option("#emotion", "Grief")
+    expect(page.locator("#status")).to_contain_text("Emotion vocabulary unavailable")
+    page.unroute("**/data/feelings.json")
+    retry.click()
+    expect(page.locator('#results [data-w="regret"]').first).to_be_visible()
+    expect(page.locator('#results [data-w="jet"]')).to_have_count(0)
+    page.close()

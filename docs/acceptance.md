@@ -577,3 +577,18 @@ Three local passes of 24 browser test functions per pass covered the following.
 The [archived B-Rhymes listing](https://b-rhymes-dictionary-ios.soft112.com/) describes offline access in Pro. This qualifies the earlier Android outage observations because editions and platforms differ. [Lyrical's listing](https://apps.apple.com/us/app/lyrical-songwriting-lyrics/id1482021678) advertises suggestions during writing and per-line counts. A useful follow-up is to test whether typing through reconnect changes a draft, cursor or selected reading in comparable editors. These are listing observations only. Hands-on comparisons and independent current availability checks remain open.
 
 Main 337dbdc and its separate phone script inspected read-only. No deployment or physical device verification.
+
+### P63 · December 18, 2026 · Related words, phrases and emotion filters
+
+At ae415aa, holding the association vocabulary left “night” displaying “Finding sounds…” after 6.5 seconds at 320, 360 and 412 CSS pixels. Manually aborting the download brought back 357 rhyme results. In a second test at the same widths, replacing the related-word query file with an equal number of zero bytes produced zero results. Removing the interception and repeating the lookup still returned an empty list because the app kept the damaged vectors in memory.
+
+The build now includes SHA-256 values for 78 association assets, feelings and expressions. [Fetch integrity](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#integrity) checks bytes before the app uses them. A failed association or emotion request gets a fresh fetch on the next attempt. A five-second per-file deadline includes reading the response. Sequential requests can take longer overall. A missing emotion filter does not return unfiltered results. Related-only failures explain the download problem. Writers can retry partial or failed searches without resubmitting an unfinished line.
+
+Three local Chromium passes of 34 browser functions each included five new tests and 29 regressions. Each pass covered the following.
+
+- Stalled vocabulary and emotion downloads, a failed binary request, same-size corrupted cached vectors, valid JSON with wrong emotions and pronunciations. Verified same-page retry, matching visible related words after another offline restart, intact drafts, a retry target at least 48 CSS pixels high at 320 px, and Grief including “regret” and excluding “jet”.
+- Service worker upgrade and offline pack recovery, phrase timeouts and malformed responses, cache loss, failed required downloads, dictionary startup, pad history, mobile navigation, Python parity and filtering.
+- Separate comparison at 320, 360 and 412 px using the 16 directive words plus “night” in all three modes. At each width all 51 searches were nonempty and ordered digests of word, strength, type and theme flag matched the parent across 4,631 rows. This checks preservation of existing rankings. Independent relevance judgments remain open.
+- Three file checks agreed on 90 unchanged data files totaling 25,671,805 bytes with matching build digests. The embedded manifest grew from 800 to 7,058 bytes. The existing lazy association downloads remain lazy.
+
+Open work includes paced low-bandwidth transfers, physical memory eviction, verifying optional definitions, and checking how retry affects focus and spoken feedback on a handset. The five-second choice can still interrupt a slow transfer. Main 337dbdc and its phone script inspected read-only. No deployment or readiness claim.

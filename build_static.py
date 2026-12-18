@@ -32,7 +32,13 @@ json.dump({"reading_examples": reading_examples, "supplements": ADDITIONAL_READI
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
-for path in ("data/lex.json", "data/themes.json"):
+import build_lexicon
+build_lexicon.build(OUT, d["info"])
+# Bind optional filters and related vocabulary to the same build. A valid
+# JSON object or a full-length vector can still contain the wrong data.
+associations = sorted(os.listdir(os.path.join(OUT, "data", "assoc")))
+for path in ["data/lex.json", "data/themes.json", "data/expressions.json", "data/feelings.json",
+             *("data/assoc/" + filename for filename in associations)]:
     with open(os.path.join(OUT, path), "rb") as asset:
         integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(asset.read()).digest()).decode("ascii")
 manifest = json.dumps({"shards": SHARDS, "words": len(rows), "integrity": integrity})
@@ -69,8 +75,6 @@ shutil.copy(os.path.join(ROOT, "data", "CMUdict-LICENSE.txt"), os.path.join(OUT,
 html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE.txt">CMU Pronouncing Dictionary license</a>')
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-import build_lexicon
-build_lexicon.build(OUT, d["info"])
 for asset in ("sounds.js","songsheet.js","songsheet.css","device.js"):
     shutil.copy(os.path.join(ROOT,"static",asset),OUT)
 # service worker: precache list + content-hash version
