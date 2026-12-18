@@ -702,3 +702,11 @@ Based on eb1c6dc. Three runs each of 227 Python tests, 28 Chromium cases, 200-li
 ### P55 · December 17, 2026
 
 Based on ccc0641. Three runs each of 227 Python tests, 25 Chromium test functions, 2,000 synthetic errors and nine exhaustive dictionary comparisons. See [acceptance evidence](acceptance.md) for the performance comparison, research and limits. These checks cover optional spelling repair in static search. Handset verification remains open.
+
+- [x] 17.78 Keep repairable words available beside unrecognized sounds, preserve initial and all capitals in tested corrections and restore repeated repairs with Back. · **P56**
+- [x] 17.79 Offer misplaced double-letter corrections after closer choices and recover the 500 sampled sources offline. · **P56**
+- [ ] 17.80 Review competing corrections including the 55 lower-ranked targets, mixed capitalization and responsiveness during long pastes of distinct unknowns.
+
+### P56 · December 17, 2026
+
+Based on c4c1ce1. Three passes on 9254887d7e78 covered ten Chromium test functions, 500 moved doubles, 2,000 single edits and nine exhaustive comparisons each. See [acceptance evidence](acceptance.md). The wider 17.77 review remains open.

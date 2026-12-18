@@ -632,6 +632,8 @@ window.songSheet = (() => {
         const shown = rows.length ? 1 : 5;
         more.append(summary);
         spelling.forEach((suggestion, i) => {
+          if (typed === typed.toUpperCase()) suggestion = suggestion.toUpperCase();
+          else if (/^[A-Z][a-z]/.test(typed)) suggestion = suggestion[0].toUpperCase() + suggestion.slice(1);
           const button = document.createElement("button");
           button.className = "ghost";
           button.dataset.search = suggestion;

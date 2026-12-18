@@ -2848,3 +2848,35 @@ def test_offline_spelling_in_context(browser, site_url):
     expect(query).to_have_value("my unfinished verse")
     expect(panel).to_be_hidden()
     page.close()
+
+
+def test_multiple_spelling_errors_offline(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    query = page.locator("#q")
+    panel = page.locator(".spelling-options")
+    assert page.evaluate("async () => (await SoundSearch.run('ddable')).spelling") == ["doable", "dabble"]
+    for original, corrected, label in [
+        ("FOGRET zqx", "FORGET zqx", "FORGET"),
+        ("Beatiful zz", "Beautiful zz", "Beautiful"),
+        ("Tommorow!", "Tomorrow!", "Tomorrow"),
+        ("So succesfull", "So successful", "successful"),
+        ("Fogret fogret", "Fogret forget", "forget"),
+    ]:
+        query.fill(original)
+        query.press("Enter")
+        expect(panel).to_contain_text(label)
+        expect(query).to_have_value(original)
+        panel.get_by_text(label, exact=True).tap()
+        expect(query).to_have_value(corrected)
+        expect(page.locator("#status strong")).to_have_text(corrected)
+    panel.get_by_text("Forget", exact=True).tap()
+    expect(query).to_have_value("Forget forget")
+    expect(panel).to_have_count(0)
+    page.go_back()
+    expect(query).to_have_value("Fogret forget")
+    page.go_back()
+    expect(query).to_have_value("Fogret fogret")
+    page.close()

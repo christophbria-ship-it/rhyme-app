@@ -604,25 +604,33 @@ window.SoundSearch = (() => {
       : (p) => p;
     const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false };
     if (!alt && (query.missing.length || query.estimated)) {
-      let target = query.missing.at(-1);
-      if (!target) {
-        for (let i = query.tokens.length - 1; i >= 0; i--) {
-          const token = query.tokens[i];
-          if (W.info.get(token)?.conf === "g2p") {
-            target = token;
-            break;
-          }
+      // Keep source offsets even when numbers or performed spellings expand.
+      // Try each distinct miss once, starting at the end of the line.
+      const missing = new Set(query.missing);
+      const estimates = new Set(query.tokens.filter(t => W.info.get(t)?.conf === "g2p"));
+      const spans = new Map();
+      for (const match of text.matchAll(/[a-z]+(?:['’‘ʼ‐‑-][a-z]+)*/gi)) {
+        const key = match[0].toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[‐‑]/g, "-");
+        if (key.length > 2 && key.length <= W.maxWordLength + 1 &&
+            (missing.has(key) || estimates.has(key))) {
+          spans.delete(key);
+          spans.set(key, { start: match.index, word: match[0] });
         }
       }
-      if (target && target.length > 2 && target.length <= W.maxWordLength + 1) {
-        // Keep offsets in the original input, before expanding numbers,
-        // interpreting apostrophes or compressing connected speech.
-        for (const match of text.matchAll(/[a-z]+(?:['’‘ʼ‐‑-][a-z]+)*/gi)) {
-          if (match[0].toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[‐‑]/g, "-") === target)
-            result.correction = { start: match.index, word: match[0] };
+      const targets = [...spans.keys()].reverse();
+      let sliceStart = performance.now();
+      for (const target of targets.filter(t => missing.has(t)).concat(targets.filter(t => !missing.has(t)))) {
+        const choices = corrections(target, W, verifiedResultWord, o.clean);
+        if (choices.length) {
+          result.correction = spans.get(target);
+          result.spelling = choices;
+          break;
         }
-        if (result.correction)
-          result.spelling = corrections(target, W, verifiedResultWord, o.clean);
+        // Let the browser paint during long pastes containing many unknowns.
+        if (performance.now() - sliceStart > 10) {
+          await new Promise(resolve => setTimeout(resolve, 0));
+          sliceStart = performance.now();
+        }
       }
     }
     if (!last || !variants.length) return result;
@@ -1117,8 +1125,7 @@ window.SoundSearch = (() => {
       spreadEndings(result.rows);
     return result;
   }
-  // Generate only the one-edit neighborhood. Index lookups keep the cost
-  // proportional to the typed word instead of scanning the entire vocabulary.
+  // Probe the index for local spelling edits without scanning the vocabulary.
   function corrections(word, W, verified, clean) {
     const hits = new Set();
     function add(candidate) {
@@ -1134,7 +1141,22 @@ window.SoundSearch = (() => {
         if (right) add(left + letter + rest);
       }
     }
+    // A misplaced double letter (tommorow, succesfull) takes two edits.
+    // Keep these choices after all one-edit matches, even when more frequent.
+    const closer = new Set(hits);
+    if (word.length >= 5) {
+      for (let i = 1; i < word.length; i++) {
+        if (word[i] !== word[i - 1]) continue;
+        const single = word.slice(0, i) + word.slice(i + 1);
+        for (let j = 0; j < single.length; j++) {
+          const ch = single[j];
+          if (j !== i - 1 && ch !== single[j - 1] && ch !== single[j + 1] && /[a-z]/.test(ch))
+            add(single.slice(0, j) + ch + single.slice(j));
+        }
+      }
+    }
     return [...hits].sort((a, b) =>
+      Number(closer.has(b)) - Number(closer.has(a)) ||
       W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
   return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => word === "'n" ? "n" : ambiguous.get(word) };
