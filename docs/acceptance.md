@@ -592,3 +592,35 @@ Three local Chromium passes of 34 browser functions each included five new tests
 - Three file checks agreed on 90 unchanged data files totaling 25,671,805 bytes with matching build digests. The embedded manifest grew from 800 to 7,058 bytes. The existing lazy association downloads remain lazy.
 
 Open work includes paced low-bandwidth transfers, physical memory eviction, verifying optional definitions, and checking how retry affects focus and spoken feedback on a handset. The five-second choice can still interrupt a slow transfer. Main 337dbdc and its phone script inspected read-only. No deployment or readiness claim.
+
+### P64 · December 18, 2026 · Dictionary accuracy, offline repair and slower transfers
+
+At e4739d7 a substituted, syntactically valid definition for “regret” appeared with the WordNet attribution and persisted after reopening the row at 320, 360 and 412 CSS pixels. Separately, replacing the R, S and T files in a saved pack with empty JSON objects left the old panel reporting offline success and hiding the save button in all three checks. Checking a filename alone missed the damage.
+
+The loader now checks all 26 WordNet files against the build before displaying senses or offering synonyms. Three independent file comparisons verified all 116 digests against 39,537,392 unchanged bytes. The embedded manifest grew from 7,058 to 9,190 bytes. Pending lookups share a request independently of the three completed files kept in memory. The diagnostics panel distinguishes file presence from verified contents. Saving or explicitly checking verifies cached bodies and downloads only missing or damaged data. Checks use three workers and a 30-second fetch deadline per pack file. The full pack is not scanned on ordinary searches.
+
+Three local Chromium passes of 26 browser test functions each included these checks.
+
+- Offline rejection of an equal-size changed gloss, Enter to retry, focus retained in the definition, draft and expanded result retained, then another offline reload. An early test fixture fetched through the service worker and sometimes put the original response back after injecting damage. The failing snapshot showed the original gloss. Fixture setup now bypasses this competing cache write with no-store.
+- One R request across five expanded rows and four initials. Stalled synonym lookup followed by a successful touch retry with original lyric and selected word intact. Both retry controls measured at least 48 CSS pixels high.
+- A damaged pack failed verification offline. Reconnecting and retrying fetched only the damaged R file, then displayed the correct sense offline. Other checks covered upgrades, pressure simulation, damaged related data, opt-in external meanings with mocked responses, deep back navigation, songwriting tools, and Python search parity.
+
+#### Paced network experiment
+
+A local server sent 14 pieces over 6.5 seconds for the association vocabulary and the R definitions, and over 1.3 seconds for the query vectors. At three touch widths both parent attempts for “night” related-only failed near five seconds. With the revised retry budget the initial attempt still exposed the failure promptly. The next attempt returned 16 rows in 8.00, 8.27 and 8.21 seconds. Definition retries completed in 6.91, 6.76 and 7.15 seconds. These are wall times under simulated slow transfers. They do not measure warm search speed. The 30-second retry budget applies per failed file, so a second slow file may still need another attempt.
+
+#### Comparison with published results
+
+Compared RhymeZone's published rhyme pages retrieved December 18 with Rhymes only at flexibility zero. Counts use the page header and the local result array. The sites apply different rules for stress, names and compounds, so counts measure breadth under each setting and cannot establish accuracy.
+
+| Query | RhymeZone page count | Local strict count |
+| --- | ---: | ---: |
+| [forget](https://www.rhymezone.com/r/rhyme.cgi?Word=forget&typeofrhyme=perfect) | 1411 | 96 |
+| [orange](https://www.rhymezone.com/r/rhyme.cgi?Word=orange&typeofrhyme=perfect) | 3 | 0 |
+| [purple](https://www.rhymezone.com/r/rhyme.cgi?Word=purple&typeofrhyme=perfect) | 21 | 0 |
+| [silver](https://www.rhymezone.com/r/rhyme.cgi?Word=silver&typeofrhyme=perfect) | 8 | 1 |
+| [month](https://www.rhymezone.com/r/rhyme.cgi?Word=month&typeofrhyme=perfect) | 2 | 0 |
+
+For “forget” the same 11 directive examples were checked for exact case-insensitive membership, excluding the query itself. The published list contained five, all single words. The local strict list contained nine, including all five phrases ending with the same vowel and final T. The difference among single words was “internet”, classified locally as a stress shift (82). “Something I said” ranked as Close (89). All 11 appeared at flexibility 100. Three local passes agreed. This is a small preselected example set. The published pages were indexed snapshots, some up to four weeks old. It remains necessary to review missed rare forms, perceived usefulness, and additional competitors.
+
+Physical focus and screen reader behavior, real cellular conditions, memory limits, and cross-browser storage eviction remain open. Main 337dbdc and its separate phone script were inspected read-only. No deployment.

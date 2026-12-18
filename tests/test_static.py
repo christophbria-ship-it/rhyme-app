@@ -3315,3 +3315,122 @@ def test_wrong_emotion_and_phrase_content(browser, site_url):
     expect(page.locator('#results [data-w="regret"]').first).to_be_visible()
     expect(page.locator('#results [data-w="jet"]')).to_have_count(0)
     page.close()
+
+
+def test_definition_integrity_retry(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    row = page.locator('[data-w="regret"]').first
+    expect(row).to_be_visible(timeout=30000)
+    # A valid JSON response with the expected size and a changed gloss.
+    page.evaluate("""async () => {
+      const name = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+      const cache = await caches.open(name);
+      const url = 'data/definitions/r.json';
+      const text = await (await fetch(url, {cache:"no-store"})).text();
+      const altered = text.replace('sadness associated with some wrong', 'WRONG!! associated with some wrong');
+      if (text === altered || text.length !== altered.length) throw Error('fixture');
+      await cache.put(url, new Response(altered));
+    }""")
+    page.context.set_offline(True)
+    page.locator("#q").fill("unsent verse")
+    row.tap()
+    retry = page.get_by_role("button", name="Retry definition")
+    expect(retry).to_be_visible()
+    expect(page.locator(".senses")).not_to_contain_text("WRONG!!")
+    assert retry.bounding_box()["height"] >= 48
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.context.set_offline(False)
+    retry.press("Enter")
+    expect(page.locator(".senses")).to_contain_text("sadness associated")
+    expect(page.locator(".senses")).to_be_focused()
+    expect(row).to_have_attribute("aria-expanded", "true")
+    expect(page.locator("#q")).to_have_value("unsent verse")
+    page.context.set_offline(True)
+    page.reload()
+    expect(page.locator(".senses")).to_contain_text("sadness associated", timeout=30000)
+    page.close()
+
+
+def test_synonym_stall_retry(browser, site_url):
+    page = browser.new_page(service_workers="block", viewport={"width": 360, "height": 800}, has_touch=True)
+    held = []
+    page.route("**/definitions/l.json", lambda route: held.append(route))
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    page.locator("#t-pad").tap()
+    original = "Love in the night\nLight shines bright"
+    page.fill("#pad", original)
+    page.locator("#swapWords summary").first.tap()
+    retry = page.get_by_role("button", name="Retry synonyms")
+    expect(retry).to_be_visible(timeout=12000)
+    assert len(held) == 1
+    held[0].abort()
+    page.unroute("**/definitions/l.json")
+    assert retry.bounding_box()["height"] >= 48
+    retry.tap()
+    expect(page.locator("#swapResults")).to_contain_text("WordNet")
+    expect(page.locator("#pad")).to_have_value(original)
+    expect(page.locator("#swapPick")).to_have_value("love")
+    page.close()
+
+
+def test_shared_pending_definition(browser, site_url):
+    page = browser.new_page(service_workers="block")
+    held = []
+    page.route("**/definitions/r.json", lambda route: held.append(route))
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    # Start four letters in one event loop turn and request R again before
+    # any request finishes. The three-entry memory cache must not evict it.
+    page.evaluate("""() => {
+      for (const word of ['regret', 'upset', 'offset', 'quartet', 'reset'])
+        document.querySelector('[data-w="'+word+'"]').click();
+    }""")
+    expect(page.locator(".senses details").first).to_be_attached()
+    assert len(held) == 1
+    held[0].continue_()
+    expect(page.locator(".senses")).to_have_count(5)
+    expect(page.locator(".senses")).to_contain_text(["WordNet"] * 5)
+    assert len(held) == 1
+    page.close()
+
+
+def test_offline_pack_repairs_existing_entries(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.locator("#devicePanel summary").tap()
+    button = page.locator("#pack")
+    state = page.locator("#packState")
+    expect(state).to_contain_text("files left")
+    saved_message = "Saved for offline"
+    button.tap()
+    expect(state).to_contain_text(saved_message, timeout=60000)
+    repair_label = "Check and repair offline data"
+    expect(button).to_have_text(repair_label)
+    damage_cache = """async () => {
+      const name = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+      const cache = await caches.open(name);
+      const key = 'data/definitions/r.json';
+      const bytes = new Uint8Array(await (await cache.match(key)).arrayBuffer());
+      bytes[0] ^= 1;
+      await cache.put(key, new Response(bytes));
+    }"""
+    page.evaluate(damage_cache)
+    page.context.set_offline(True)
+    button.tap()
+    expect(state).to_contain_text("incomplete", timeout=30000)
+    page.context.set_offline(False)
+    fetched = []
+    page.on("request", lambda req: fetched.append(req.url) if "/data/" in req.url else None)
+    button.tap()
+    expect(state).to_contain_text(saved_message, timeout=30000)
+    assert fetched == [site_url + "data/definitions/r.json"], fetched
+    page.context.set_offline(True)
+    page.locator('[data-w="regret"]').first.tap()
+    expect(page.locator(".senses")).to_contain_text("sadness associated")
+    page.close()

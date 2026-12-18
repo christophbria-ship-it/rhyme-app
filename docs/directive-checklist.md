@@ -761,3 +761,11 @@ Based on 380788f. Three passes of 24 browser functions, three paired dictionary 
 ### P63 · December 18, 2026
 
 Based on ae415aa. Three passes of 34 Chromium test functions, three paired comparisons of 51 searches and three checks of 90 data files. See [acceptance evidence](acceptance.md). Items 17.87, 17.92 and 17.94 retain broader open requirements.
+
+- [x] 17.97 Verify the 26 WordNet files against the build, reject changed definitions, retry failed synonyms and definitions in place, and repair damaged pack entries without downloading intact files again. · **P64**
+- [x] 17.98 Measure slow sequential association transfers and definition retries at three touch widths, including a failed first attempt and recovery with a longer retry budget. · **P64**
+- [ ] 17.99 Review strict-match omissions in the five-query published comparison, separating rare forms, names, compounds and dialect-dependent pronunciations. Test serial slow files and real spoken retry feedback.
+
+### P64 · December 18, 2026
+
+Based on e4739d7. Three passes of 26 Chromium functions, 116 file comparisons per pass, paced transfers and local strict and creative searches at three widths. See [acceptance evidence](acceptance.md) for scope and the five-query RhymeZone comparison. 17.96 remains open for spoken feedback.

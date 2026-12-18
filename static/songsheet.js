@@ -850,28 +850,38 @@ window.songSheet = (() => {
       )
       .join(" · ");
   }
-  const dict = new Map();
+  // Share pending files across result rows and lyric alternatives. Evict
+  // only completed lookups so a fourth letter cannot duplicate a download.
+  const dict = new Map(), pendingDefinitions = new Map();
   async function sensesFor(word) {
     if (!/^[a-z]/.test(word)) return [];
-    try {
-      const letter = word[0];
-      if (!dict.has(letter)) {
+    const letter = word[0];
+    if (!dict.has(letter) && !pendingDefinitions.has(letter)) {
+      const request = soundData().optionalData(
+        "data/definitions/" + letter + ".json", "json", "WordNet definitions",
+      ).then(entries => {
         if (dict.size >= 3) dict.delete(dict.keys().next().value);
-        dict.set(
-          letter,
-          fetch("data/definitions/" + letter + ".json").then((r) => {
-            if (!r.ok) throw Error(r.status);
-            return r.json();
-          }),
-        );
-      }
-      const entries = await dict.get(letter);
-      const senses = Object.hasOwn(entries, word) ? entries[word] : [];
-      return senses;
-    } catch (e) {
-      dict.delete(word[0]);
-      throw e;
+        dict.set(letter, entries);
+        return entries;
+      }).finally(() => pendingDefinitions.delete(letter));
+      pendingDefinitions.set(letter, request);
     }
+    const entries = dict.get(letter) ?? await pendingDefinitions.get(letter);
+    return Object.hasOwn(entries, word) ? entries[word] : [];
+  }
+  function offerLookupRetry(box, label, lookup) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "ghost";
+    retry.style.minHeight = "48px";
+    retry.textContent = label;
+    retry.onclick = () => {
+      // Keep keyboard focus at this lookup as the button is replaced.
+      box.tabIndex = -1;
+      box.focus({ preventScroll: true });
+      lookup();
+    };
+    box.replaceChildren("WordNet unavailable. Check your connection. ", retry);
   }
   async function open(li, x, queryHint) {
     expanded.add(x.word);
@@ -964,7 +974,7 @@ window.songSheet = (() => {
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
       esc(x.word) +
-      '">Insert</button></div><div class="senses">Looking up senses…</div>';
+      '">Insert</button></div><div class="senses" aria-live="polite"></div>';
     if (x.strength) {
       const ranking = document.createElement("details");
       const title = document.createElement("summary");
@@ -1033,8 +1043,12 @@ window.songSheet = (() => {
       box.textContent = "From your lyrics · line " + x.record.lineNumber;
       return;
     }
+    await showSenses(box, x.word);
+  }
+  async function showSenses(box, word) {
+    box.textContent = "Looking up senses…";
     try {
-      const senses = await sensesFor(x.word);
+      const senses = await sensesFor(word);
       box.innerHTML = senses.length
         ? senses
             .map(
@@ -1059,9 +1073,8 @@ window.songSheet = (() => {
           '<a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a>'
         : "No WordNet entry for this form.";
     } catch (err) {
-      dict.delete(x.word[0]);
       console.warn("Definition", err);
-      box.textContent = "Definition unavailable. Reconnect and reopen.";
+      offerLookupRetry(box, "Retry definition", () => showSenses(box, word));
     }
   }
   document.addEventListener("click", (e) => {
@@ -1260,7 +1273,7 @@ window.songSheet = (() => {
         : "No synonyms with known pronunciations for this form.";
     } catch (err) {
       if (id === pickRequest)
-        box.textContent = "Dictionary unavailable. Reconnect and retry.";
+        offerLookupRetry(box, "Retry synonyms", showAlternatives);
       console.warn("Synonyms", err);
     }
   }

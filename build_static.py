@@ -38,7 +38,8 @@ build_lexicon.build(OUT, d["info"])
 # JSON object or a full-length vector can still contain the wrong data.
 associations = sorted(os.listdir(os.path.join(OUT, "data", "assoc")))
 for path in ["data/lex.json", "data/themes.json", "data/expressions.json", "data/feelings.json",
-             *("data/assoc/" + filename for filename in associations)]:
+             *("data/assoc/" + filename for filename in associations),
+             *(f"data/definitions/{letter}.json" for letter in "abcdefghijklmnopqrstuvwxyz")]:
     with open(os.path.join(OUT, path), "rb") as asset:
         integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(asset.read()).digest()).decode("ascii")
 manifest = json.dumps({"shards": SHARDS, "words": len(rows), "integrity": integrity})

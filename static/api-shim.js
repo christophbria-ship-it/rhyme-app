@@ -639,11 +639,14 @@ const failedAssets=new Set();
 // association request belongs to every waiting search, not just the first.
 async function optionalData(path,format,label){
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),5000);
+  // Give slow transfers more time after the first failure, while keeping
+  // the initial wait bounded for writers without a working connection.
+  const retry=failedAssets.has(path);
+  const timer=setTimeout(()=>controller.abort(),retry?30000:5000);
   try{
     const response=await realFetch(new URL(path,document.baseURI),{
       signal:controller.signal, integrity:manifest.integrity[path],
-      cache:failedAssets.has(path)?"reload":"default"
+      cache:retry?"reload":"default"
     });
     if(!response.ok)throw Error("HTTP "+response.status);
     const data=await response[format]();

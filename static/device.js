@@ -84,42 +84,57 @@
         ([path]) => !saved.has(new URL(path, document.baseURI).href),
       );
       const size = pending.reduce((sum, [, bytes]) => sum + bytes, 0);
-      if (pending.length && download) {
-        let done = files.length - pending.length;
-        const failures = [];
-        async function worker() {
-          while (pending.length) {
-            const [path, bytes, hash] = pending.shift();
-            try {
-              const response = await fetch(path, { cache: "no-store" });
-              if (!response.ok) throw Error("Download");
-              const data = await response.clone().arrayBuffer();
-              const digest = await crypto.subtle.digest("SHA-256", data);
-              const actual = Array.from(new Uint8Array(digest), (n) =>
-                n.toString(16).padStart(2, "0"),
-              ).join("");
-              if (data.byteLength !== bytes || actual !== hash)
-                throw Error("File mismatch");
-              await cache.put(path, response);
-              state.textContent =
-                "Saved " + ++done + " of " + files.length + " files";
-            } catch (e) {
-              failures.push(path);
-              log("Offline data", e);
+      if (!download) {
+        button.textContent = pending.length ? "Save offline data" : "Check and repair offline data";
+        state.textContent = pending.length
+          ? pending.length + " files left · " + (size / 1e6).toFixed(1) + " MB before compression"
+          : "All files present. Check their contents to verify offline use.";
+        return;
+      }
+      // Hash existing entries only on request. A cache key can still point
+      // to a truncated or outdated response after an interrupted update.
+      let done = 0;
+      const failures = [];
+      const queue = files.slice();
+      state.textContent = "Checking offline files…";
+      async function matches(response, bytes, hash) {
+        if (!response?.ok) return false;
+        const data = await response.arrayBuffer();
+        if (data.byteLength !== bytes) return false;
+        const digest = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(digest), n =>
+          n.toString(16).padStart(2, "0"),
+        ).join("") === hash;
+      }
+      async function worker() {
+        while (queue.length) {
+          const [path, bytes, hash] = queue.shift();
+          try {
+            const cached = await cache.match(path);
+            if (!(await matches(cached, bytes, hash))) {
+              const controller = new AbortController();
+              const timer = setTimeout(() => controller.abort(), 30000);
+              try {
+                const response = await fetch(path, { cache: "no-store", signal: controller.signal });
+                if (!(await matches(response.clone(), bytes, hash)))
+                  throw Error("File mismatch");
+                await cache.put(path, response);
+              } finally {
+                clearTimeout(timer);
+              }
             }
+            state.textContent = "Verified " + ++done + " of " + files.length + " files";
+          } catch (e) {
+            failures.push(path);
+            log("Offline data", e);
           }
         }
-        await Promise.all([worker(), worker(), worker()]);
-        if (failures.length) throw Error("Incomplete");
       }
-      const ready = download || !size;
-      button.hidden = ready;
-      state.textContent = ready
-        ? "Saved for offline use on this device. Browser storage can be cleared."
-        : pending.length +
-          " files left · " +
-          (size / 1e6).toFixed(1) +
-          " MB before compression";
+      await Promise.all([worker(), worker(), worker()]);
+      if (failures.length) throw Error("Incomplete");
+      if (!(await caches.has(cacheName))) throw Error("Version changed");
+      button.textContent = "Check and repair offline data";
+      state.textContent = "Saved for offline use on this device. Browser storage can be cleared.";
     } catch (e) {
       log("Offline storage", e);
       state.textContent =
