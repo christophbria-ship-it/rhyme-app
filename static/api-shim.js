@@ -75,27 +75,50 @@ let W=null;const ready=(async()=>{
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
-  const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)};
+  function decode(reading){
+    const ph=reading.split(" ");
+    for(let i=0;i<ph.length;i++){
+      const known=phones.get(ph[i]);
+      if(known===undefined)phones.set(ph[i],ph[i]);
+      else ph[i]=known;
+    }
+    return ph;
+  }
   function add(map,key,id){
     const ids=map.get(key);
     if(!ids)map.set(key,[id]);
-    else if(ids.at(-1)!==id)ids.push(id)
+    else if(ids[ids.length-1]!==id)ids.push(id)
   }
   // Build the four suffix keys and the coda groups in one pass over the phones.
   // Intern repeated phones and parts of speech instead of duplicating strings.
+  // The search box is already interactive. Let input and painting run while
+  // building the dictionary, keeping the partial index private until ready.
+  // Boosted scheduler continuations can starve ordinary timers such as
+  // autocomplete. Periodically resume at timer priority even on Chromium.
+  let slices=0;
+  function pause(){
+    if(++slices%3 && window.scheduler?.yield)return window.scheduler.yield();
+    return new Promise(done=>setTimeout(done,0));
+  }
+  let deadline=performance.now()+12;
   for(const part of parts)for(const [w,syl,freq,pos,raw,cf] of part){
+    if((words.length & 511)===0 && performance.now()>=deadline){
+      await pause();
+      deadline=performance.now()+12;
+    }
     const id=words.length;
     words.push(w);
     if(w.length>maxWordLength)maxWordLength=w.length;
     // Group eligible dictionary words in source order for rare unknown spellings.
     if(!cf && /^[a-z]{2,}$/.test(w))add(suffixBuckets,w.slice(-2),id);
     if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
-    const pl=raw.split("|").map(p=>p.split(" ").map(intern));
+    const pl=raw.includes("|")?raw.split("|").map(decode):[decode(raw)];
     info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
     for(const ph of pl){
       let primary=-1,secondary=-1,weak=-1,previous=-1,last=-1;
       for(let i=0;i<ph.length;i++){
-        switch(ph[i].at(-1)){
+        const phone=ph[i];
+        switch(phone[phone.length-1]){
           case "1":primary=i;break;
           case "2":secondary=i;break;
           case "0":weak=i;break;
@@ -111,7 +134,7 @@ let W=null;const ready=(async()=>{
       const start=primary>=0?primary:secondary>=0?secondary:weak;
       let perfect="",family="",asson="",conson="",gap="";
       for(let i=Math.max(0,start);i<ph.length;i++){
-        const phone=ph[i],last=phone.at(-1);
+        const phone=ph[i],last=phone[phone.length-1];
         const v=last==="0"||last==="1"||last==="2";
         const sound=v?phone.slice(0,-1):phone;
         perfect+=gap+sound;

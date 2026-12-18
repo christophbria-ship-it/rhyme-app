@@ -2914,3 +2914,51 @@ def test_offline_echo_index_coverage(browser, site_url):
       }
     }""")
     page.close()
+
+
+def test_search_during_dictionary_startup(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
+    # Pause the first cooperative yield so this does not depend on host timing.
+    page.add_init_script("""
+      Object.defineProperty(window, "scheduler", {configurable:true, value:{
+        yield() {
+          delete window.scheduler;
+          return new Promise(resolve => { window.resumeIndex = resolve });
+        }
+      }});
+    """)
+    page.goto(site_url + "?w=forget", wait_until="domcontentloaded")
+    page.wait_for_function("typeof window.resumeIndex === 'function'")
+    assert page.evaluate("soundData().W === null")
+    q = page.locator("#q")
+    q.fill("morning")
+    q.press("Enter")
+    q.fill("still writing")
+    expect(page.locator("#status")).to_have_attribute("data-state", "loading")
+    page.evaluate("window.resumeIndex()")
+    expect(page.locator("#status strong")).to_have_text("morning", timeout=30000)
+    expect(q).to_have_value("still writing")
+    assert page.evaluate("soundData().W.words.length === soundData().W.info.size")
+    page.close()
+
+
+def test_dictionary_startup_without_scheduler(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.add_init_script("""
+      Object.defineProperty(window, "scheduler", {value:undefined});
+      window.ticks = 0;
+      document.addEventListener("DOMContentLoaded", () => {
+        const timer = setInterval(() => window.ticks++, 16);
+        window.RHYME_READY.then(() => clearInterval(timer));
+      });
+    """)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    assert page.evaluate("window.ticks") > 0
+    page.context.set_offline(True)
+    assert page.evaluate("""async () => {
+      const {W} = soundData();
+      const result = await SoundSearch.run("forget");
+      return W.info.size === W.words.length && result.rows.some(row => row.word === "regret");
+    }""")
+    page.close()
