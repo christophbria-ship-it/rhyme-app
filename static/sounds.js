@@ -135,7 +135,8 @@ window.SoundSearch = (() => {
   }
   function resolve(text, W, words, fixed) {
     const choices = [];
-    const readingText = words ? text : window.soundData().heldReading(text, W, choices);
+    const data = window.soundData();
+    const readingText = words ? text : data.performedText(data.heldReading(text, W, choices));
     const stretched = readingText !== text;
     const written = words || lyricTokens(readingText, W);
     const tokens = written.map(word => W.lex.aliases.get(word) || word);
@@ -1122,5 +1123,5 @@ window.SoundSearch = (() => {
         a.slice(i + 2) === b.slice(i + 2))
     );
   }
-  return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => ambiguous.get(word) };
+  return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => word === "'n" ? "n" : ambiguous.get(word) };
 })();

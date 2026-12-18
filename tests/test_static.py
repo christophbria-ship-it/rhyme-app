@@ -2729,3 +2729,77 @@ def test_compound_elisions_offline(browser, site_url, engine):
     expect(pad).to_have_value(text)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()
+
+
+def test_spaced_music_connector_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=rock%20n%20roll")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    expect(page.locator("#status")).to_contain_text("Read as rock 'n' roll", timeout=30000)
+    expect(page.locator("#q")).to_have_value("rock n roll")
+    page.evaluate("""async () => {
+      const {W,chosenSpans} = soundData();
+      const read = s => SoundSearch.resolve(s,W);
+      for(const input of ["rock n roll","Rhythm n Blues","‘rock n roll’","I play rhythm n blues"]) {
+        const alt = input.replace(" n ", " ’n’ ");
+        const sig = async w => JSON.stringify((await SoundSearch.run(w)).rows.map(
+          x=>[x.word,x.type,x.strength,x.score]));
+        if(JSON.stringify(read(input).variants)!==JSON.stringify(read(alt).variants)
+           || await sig(input)!==await sig(alt))throw Error(input);
+      }
+      for(const raw of ["rock N roll","rock, n roll","A N Smith","rock n roll-call","R n B"])
+        if(!read(raw).tokens.includes("n")) throw Error(raw);
+      const pick = (norm,i=0) => ({norm,phones:W.info.get(norm).prons[i].join(" ")});
+      const lyric="rock n roll I read";
+      const spans=chosenSpans(lyric,{4:pick("read",1)});
+      if(spans.length!==2 || spans[0].norm!=="'n" || spans[1].start!==14)throw Error("Shifted readings");
+      for(const letter of [true,false]) {
+        const choice={4:pick("read",1)};
+        if(letter)choice[1]=pick("n");
+        const [row]=(await SoundSearch.run("seed",{kind:"My lyric lines",lyrics:lyric,
+          lyricReadings:{0:choice},range:0})).rows;
+        if(!row || row.record.tokens[1] !== (letter?"n":"'n"))throw Error("Wrong connector");
+      }
+    }""")
+    text = "rock n roll\nrhythm n blues\n‘cause and effect’\n’cause I can"
+    assert page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text) == engine.analyze(text)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    pad.fill("rock n roll")
+    page.locator("#padReadings summary").tap()
+    page.select_option("#readingWord", "1")
+    sound = page.locator("#readingSound")
+    expect(sound.locator("option").last).to_contain_text("EH1 N")
+    sound.select_option(index=2)
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+    page.reload()
+    expect(page.locator("#readingCount")).to_contain_text("1 chosen", timeout=30000)
+    expect(pad).to_have_value("rock n roll")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_offline_suffix_winners(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 360, "height": 780})
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.context.set_offline(True)
+    text = "rock n roll-call\nzzqxnight\nlight\nrhythm n blues"
+    assert page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text) == engine.analyze(text)
+    # Use one serialized argument so the browser driver needn't encode every key.
+    page.evaluate("""payload => {
+      const {W} = soundData();
+      for (const [ending, word] of Object.entries(JSON.parse(payload))) {
+        const actual = W.suffix.get(ending);
+        if (actual !== word || W.suffix.get(ending) !== word)
+          throw Error(ending + " expected " + word + " got " + actual);
+      }
+      if (W.suffix.get("9x") !== undefined) throw Error("Unrecognized suffix matched");
+    }""", json.dumps(engine.suffix))
+    page.close()

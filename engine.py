@@ -369,8 +369,22 @@ class Engine:
             return text
         return re.sub(r"[A-Za-z]+", self._held_word, text)
 
+    # Only restore a lowercase connector between these words on one line.
+    # A capital N, punctuation or an unrelated pair keeps the letter name.
+    _CONNECTOR = re.compile(
+        r"(?<![-‐‑])\b((?i:rock)[ \t]+)n(?=[ \t]+(?i:roll)\b(?![-‐‑]))|"
+        r"(?<![-‐‑])\b((?i:rhythm)[ \t]+)n(?=[ \t]+(?i:blues)\b(?![-‐‑]))", re.ASCII)
+
+    def performed_text(self, text):
+        return self._CONNECTOR.sub(lambda m: (m[1] or m[2]) + "'n'", text) if "n" in text else text
+
     def lookup_tokens(self, text):
-        return self.TOKEN.findall(expand_numbers(self._lyric_reading(text)))
+        # Tokenize before folding curly opening quotes into apostrophes.
+        text = self.performed_text(text)
+        if "‘" not in text:
+            return self.TOKEN.findall(expand_numbers(self._lyric_reading(text)))
+        tokens = self.TOKEN.findall(expand_numbers(text))
+        return [self._lyric_reading(token) for token in tokens]
 
     def lyric_key(self, raw):
         token = raw.lower()
@@ -463,12 +477,18 @@ class Engine:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None,
                               "section": sec.group(1).strip()})
                 continue
-            toks = self.TOKEN.findall(expand_numbers(raw))
+            expanded = expand_numbers(raw)
+            toks = self.TOKEN.findall(expanded)
             if not toks:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None})
                 if stanza: scheme_parts.append(format_scheme(stanza)); stanza = []; groups = []
                 continue
-            ws = [self.word_info(t) for t in toks]
+            performed = self.performed_text(expanded)
+            spoken = toks if performed == expanded else self.TOKEN.findall(performed)
+            ws = [self.word_info(t) for t in spoken]
+            if spoken is not toks:
+                for word, original in zip(ws, toks):
+                    word["word"] = original
             end = ws[-1]; pk, fk = set(end["keys"]), set(end["fkeys"])
             let = match = None
             for g in groups:

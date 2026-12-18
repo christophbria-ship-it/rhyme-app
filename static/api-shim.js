@@ -71,7 +71,7 @@ let W=null;const ready=(async()=>{
   const themeData=fetch(new URL('themes.json',base)).then(r=>r.ok?r.json():{}).catch(e=>{console.warn('Themes unavailable',e);return {}});
   const lexData=fetch(new URL('lex.json',base)).then(r=>r.json());
   const parts=await Promise.all([...Array(man.shards).keys()].map(async i=>{const r=await fetch(new URL(`words-${i}.json`,base));if(!r.ok)throw new Error('data load failed');return r.json()}));
-  const words=[],info=new Map(),alternate=new Map();
+  const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
   const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)};
@@ -85,6 +85,8 @@ let W=null;const ready=(async()=>{
   for(const part of parts)for(const [w,syl,freq,pos,raw,cf] of part){
     const id=words.length;
     words.push(w);
+    // Group eligible dictionary words in source order for rare unknown spellings.
+    if(!cf && /^[a-z]{2,}$/.test(w))add(suffixBuckets,w.slice(-2),id);
     if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
     const pl=raw.split("|").map(p=>p.split(" ").map(intern));
     info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
@@ -135,25 +137,29 @@ let W=null;const ready=(async()=>{
     assonsig.set(key,result);
     return result;
   }
-  let suffix;
-  function suffixIndex(){
-    if(suffix)return suffix;
-    suffix=new Map();
-    words.forEach(w=>{
-      if(!/^[a-z]+$/.test(w)||info.get(w).conf!=="dict")return;
-      for(let n=2;n<=Math.min(w.length,6);n++){
-        const s=w.slice(-n);
-        if(!suffix.has(s)||info.get(suffix.get(s)).freq<info.get(w).freq)suffix.set(s,w);
+  // A first miss used to build every 2–6 letter suffix on the UI thread.
+  // Each lookup needs just one bucket. Release its IDs once the winners exist.
+  const winners=new Map();
+  const suffix={get(key){
+    const ending=key.slice(-2), ids=suffixBuckets.get(ending);
+    if(ids){
+      for(const id of ids){
+        const word=words[id], freq=info.get(word).freq;
+        for(let n=2;n<=Math.min(word.length,6);n++){
+          const part=word.slice(-n), best=winners.get(part);
+          if(!best || info.get(best).freq<freq)winners.set(part,word);
+        }
       }
-    });
-    return suffix;
-  }
+      suffixBuckets.delete(ending);
+    }
+    return winners.get(key);
+  }};
   const sorted=words.slice().sort();
   const themes=await themeData;
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
   const lx=await lexData;
   const lex={examples:lx.reading_examples||{},supplements:lx.supplements||{},lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
-  W={words,info,idx,get suffix(){return suffixIndex()},sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
+  W={words,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
   for(let n=Math.min(w.length,6);n>1;n--){const s=W.suffix.get(w.slice(-n));if(s)return[W.info.get(s).prons,true,s]}return[[],true,null]}
@@ -323,7 +329,17 @@ function heldReading(text, W, choices) {
 
 const TOKEN=/(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
 const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
-const lookupTokens=text=>expandNumbers(heldReading(lookupText(text), W)).match(TOKEN)||[];
+// Match the two reviewed phrases without converting unrelated N initials.
+function performedText(text){
+  if(!text.includes("n"))return text;
+  return text.replace(/(?<![-‐‑])\b(rock[ \t]+)n(?=[ \t]+roll\b(?![-‐‑]))|(?<![-‐‑])\b(rhythm[ \t]+)n(?=[ \t]+blues\b(?![-‐‑]))/gi,
+    (match,rock,rhythm)=>match.endsWith("n")?(rock||rhythm)+"'n'":match);
+}
+function lookupTokens(text){
+  const spoken=performedText(text);
+  if(!spoken.includes("‘"))return expandNumbers(heldReading(lookupText(spoken), W)).match(TOKEN)||[];
+  return (expandNumbers(spoken).match(TOKEN)||[]).map(token=>heldReading(lookupText(token), W));
+}
 function lyricKey(raw){
   const token=raw.toLowerCase();
   if(token==="'n'")return "'n";
@@ -417,10 +433,16 @@ function analyzeText(text,plan,readings){if(text==null)throw new RangeError("mis
   const formatScheme=labels=>labels.join(labels.some(l=>l.length>1)?"·":"");
   for(const raw of text.split("\n")){const sec=SECTION.exec(raw);
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
-    const toks=expandNumbers(raw).match(TOKEN)||[];
+    const expanded=expandNumbers(raw), toks=expanded.match(TOKEN)||[];
+    const performed=performedText(expanded);
+    const spoken=performed===expanded?toks:performed.match(TOKEN);
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(formatScheme(stanza));stanza=[];groups=[]}continue}
     const choices=readings?.[lines.length];
-    const ws=toks.map((word,i)=>wordInfo(word,choices?.[i])),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
+    const ws=spoken.map((word,i)=>{
+      const item=wordInfo(word,choices?.[i]);
+      item.word=toks[i];
+      return item;
+    }),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     const inter=(a,b)=>[...a].some(x=>b.has(x));
     for(const g of groups){if(end.norm===g.end&&((!g.chosen&&end.selected==null)||!pk.size||inter(pk,g.pk))){let_=g.l;match="repeat";break}if(inter(pk,g.pk)){let_=g.l;match="perfect";break}}
     if(let_===null)for(const g of groups){if(inter(fk,g.fk)){let_=g.l;match="near";break}}
@@ -664,17 +686,20 @@ window.RHYME_READY=ready;
 // connected speech or splits hyphens, either of which can shift indices.
 function chosenSpans(text, readings) {
   const spans=[];
+  const performed=performedText(text);
+  const spoken=performed===text?null:performed.match(TOKEN);
   let i=0;
   for(const match of text.matchAll(TOKEN)){
+    const token=spoken?.[i]??match[0];
     const choice=readings[i++];
-    if(!choice)continue;
-    const word=wordInfo(match[0],choice);
-    if(word.selected!=null)spans.push({
+    if(!choice && token===match[0])continue;
+    const word=wordInfo(token,choice);
+    if(word.selected!=null || token!==match[0])spans.push({
       start:match.index,end:match.index+match[0].length,norm:word.norm,
-      phones:W.info.get(word.norm).prons[word.selected]
+      phones:W.info.get(word.norm).prons[word.selected??0]
     });
   }
   return spans;
 }
-window.soundData=()=>({W,chosenSpans,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,chosenSpans,performedText,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

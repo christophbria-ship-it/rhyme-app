@@ -234,3 +234,25 @@ def test_initial_elisions_in_lyrics(engine):
     words = engine.analyze("rock ’n’ roll")["lines"][0]["words"]
     assert [(x["norm"], x["stress"]) for x in words] == [("rock", "/"), ("'n", "u"), ("roll", "/")]
     assert engine.word_info("n")["stress"] == "/"
+
+
+@pytest.mark.parametrize("phrase", ["rock n roll", "Rhythm n Blues", "‘Rock n Roll’", "I play rhythm  n\tblues"])
+def test_spaced_music_connector(engine, phrase):
+    marked = phrase.replace(" n", " ’n’")
+    result = engine.analyze(phrase + "\nrun and hide")
+    other = engine.analyze(marked + "\nrun and hide")
+    assert result["rhyme_density"] == other["rhyme_density"]
+    line = result["lines"][0]
+    assert line["text"] == phrase
+    middle = line["words"][-2]
+    assert (middle["word"], middle["norm"], middle["stress"]) == ("n", "'n", "u")
+    assert engine.lookup_tokens(phrase) == engine.lookup_tokens(marked)
+
+
+def test_connector_boundaries_and_quoted_phrases(engine):
+    for raw in ["N", "rock N roll", "rock, n roll", "rock n roll-call",
+                "bed-rock n roll", "R n B", "A N Smith", "rock\nn roll", "rock n rollers"]:
+        assert engine.performed_text(raw) == raw
+    assert engine.lookup_tokens("‘cause and effect’")[0] == "cause"
+    assert engine.lookup_tokens("’cause I can")[0] == "'cause"
+    assert engine.analyze("‘cause and effect’")["lines"][0]["words"][0]["stress"] == "/"

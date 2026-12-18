@@ -681,8 +681,16 @@ Based on f526237. Three passes of 213 Python tests, 21 Chromium cases and 40 off
 Based on fa68ed9. Three passes each of 220 Python tests, 22 local Chromium cases, index comparisons and 18 offline search comparisons. See [acceptance evidence](acceptance.md). Check 17.67 covers the three named contractions and their missing marks. Broader reductions under 17.39 remain open.
 
 - [x] 17.70 Preserve initial apostrophes in pad analysis and compare the lookup spelling of all 15 dictionary elisions with static sound search across five punctuation cases. · **P53**
-- [ ] 17.71 Review bare spaced connectors such as rock n roll and rhythm n blues, preserving letter names and initials. Test quotation boundaries around multiple words and optional performance choices.
+- [x] 17.71 Review bare spaced connectors such as rock n roll and rhythm n blues, preserving letter names and initials. Test quotation boundaries around multiple words and optional performance choices. · **P54**
 
 ### P53 · December 17, 2026
 
 Based on 6c33bdf. Three passes of 222 Python tests, 23 Chromium cases, 75 spelling comparisons and 10 ranked alias comparisons each. See [acceptance evidence](acceptance.md). The compound rule covers five joined spellings. Additional context and device checks remain open.
+
+- [x] 17.72 Avoid building all browser suffix estimates on the first unknown token. Compare every suffix winner to the Python index and measure latency and memory before and after. · **P54**
+- [ ] 17.73 Compare startup and retained heap on slower devices and test alternatives to grouping suffix IDs during load. Check more varied endings under sustained typing.
+- [ ] 17.74 Review ambiguous straight quotes spanning multiple words and connector readings outside the two tested phrases, including mixed-case titles.
+
+### P54 · December 17, 2026
+
+Based on eb1c6dc. Three runs each of 227 Python tests, 28 Chromium cases, 200-line analysis, ranked connector comparisons and paired suffix timing and memory probes. See [acceptance evidence](acceptance.md). Check 17.71 covers rock n roll and rhythm n blues, curly quotation boundaries and the optional letter sound in the static pad. Physical measurements remain open.
