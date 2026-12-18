@@ -1,13 +1,18 @@
 """Build a fully static version into site/: UI + JSON data shards + in-browser rhyme engine (api-shim.js).
 Deployable to GitHub Pages; lookups run client-side, no server needed."""
-import os, json, pickle, shutil
+import base64, hashlib, os, json, pickle, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "site"); SHARDS = 8
 d = pickle.load(open(os.path.join(ROOT, "data", "index.pkl"), "rb"))
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(os.path.join(OUT, "data"))
 rows = [[w, d["info"][w]["syl"], d["info"][w]["freq"], ",".join(d["info"][w]["pos"]), "|".join(d["info"][w]["prons"]), {"dict": 0, "derived": 1, "g2p": 2}[d["info"][w]["conf"]]] for w in d["words"]]
 n = (len(rows) + SHARDS - 1) // SHARDS
+integrity = {}
 for i in range(SHARDS):
-    json.dump(rows[i*n:(i+1)*n], open(os.path.join(OUT, "data", f"words-{i}.json"), "w"), separators=(",", ":"))
+    path = f"data/words-{i}.json"
+    payload = json.dumps(rows[i*n:(i+1)*n], separators=(",", ":")).encode("utf-8")
+    with open(os.path.join(OUT, path), "wb") as shard:
+        shard.write(payload)
+    integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(payload).digest()).decode("ascii")
 shutil.copy(os.path.join(ROOT, "data", "themes.json"), os.path.join(OUT, "data", "themes.json"))
 # association shards (lazy-loaded by the browser only in "Related to my word" mode)
 import engine as E
@@ -27,7 +32,7 @@ json.dump({"reading_examples": reading_examples, "supplements": ADDITIONAL_READI
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
-json.dump({"shards": SHARDS, "words": len(rows)}, open(os.path.join(OUT, "data", "manifest.json"), "w"))
+json.dump({"shards": SHARDS, "words": len(rows), "integrity": integrity}, open(os.path.join(OUT, "data", "manifest.json"), "w"))
 for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
 shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
@@ -58,7 +63,6 @@ build_lexicon.build(OUT, d["info"])
 for asset in ("sounds.js","songsheet.js","songsheet.css","device.js"):
     shutil.copy(os.path.join(ROOT,"static",asset),OUT)
 # service worker: precache list + content-hash version
-import hashlib
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
 # association shards are fetched lazily and cached at runtime by the service worker (not precached)
 assets = ["./"] + [a for a in allfiles if not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
@@ -73,6 +77,7 @@ for a in allfiles: h.update(a.encode()); h.update(open(os.path.join(OUT, a), "rb
 html = html.replace('<script src="meanings.js">',f'<script src="device.js" data-build="{h.hexdigest()[:12]}"></script><script src="meanings.js">')
 open(os.path.join(OUT,"index.html"),"w").write(html)
 sw = open(os.path.join(ROOT, "static", "sw.js")).read().replace("__VERSION__", h.hexdigest()[:12]).replace("__ASSETS__", json.dumps(assets))
+sw = sw.replace("__WORD_INTEGRITY__", json.dumps(integrity))
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 print("sw version", h.hexdigest()[:12], "precache", len(assets), "files")
 print("site built:", sum(os.path.getsize(os.path.join(OUT, "data", f)) for f in os.listdir(os.path.join(OUT, "data"))) // 1024, "KB data")

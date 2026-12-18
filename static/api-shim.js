@@ -70,7 +70,27 @@ let W=null;const ready=(async()=>{
   const base=new URL('data/',document.baseURI),man=await(await fetch(new URL('manifest.json',base))).json();
   const themeData=fetch(new URL('themes.json',base)).then(r=>r.ok?r.json():{}).catch(e=>{console.warn('Themes unavailable',e);return {}});
   const lexData=fetch(new URL('lex.json',base)).then(r=>r.json());
-  const parts=await Promise.all([...Array(man.shards).keys()].map(async i=>{const r=await fetch(new URL(`words-${i}.json`,base));if(!r.ok)throw new Error('data load failed');return r.json()}));
+  async function loadWords(i){
+    const name=`words-${i}.json`,url=new URL(name,base);
+    const integrity=man.integrity?.["data/"+name];
+    if(man.integrity && !integrity)throw new Error("Missing checksum for "+name);
+    // Older cached manifests lack digests. Check row counts in both formats.
+    const size=Math.ceil(man.words/man.shards);
+    const expected=Math.min(size,man.words-i*size);
+    for(const cache of ["default","reload"]){
+      try{
+        const response=await fetch(url,{cache,integrity:integrity||""});
+        if(!response.ok)throw new Error("HTTP "+response.status);
+        const rows=await response.json();
+        if(!Array.isArray(rows)||rows.length!==expected)throw new Error("Incomplete dictionary");
+        return rows;
+      }catch(error){
+        window.deviceHealth?.log("Dictionary "+name+" "+cache,error);
+        if(cache==="reload")throw new Error("Cannot load "+name,{cause:error});
+      }
+    }
+  }
+  const parts=await Promise.all(Array.from({length:man.shards},(_,i)=>loadWords(i)));
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
@@ -100,60 +120,73 @@ let W=null;const ready=(async()=>{
     if(++slices%3 && window.scheduler?.yield)return window.scheduler.yield();
     return new Promise(done=>setTimeout(done,0));
   }
-  let deadline=performance.now()+12;
-  for(const part of parts)for(const [w,syl,freq,pos,raw,cf] of part){
-    if((words.length & 511)===0 && performance.now()>=deadline){
-      await pause();
-      deadline=performance.now()+12;
-    }
-    const id=words.length;
-    words.push(w);
-    if(w.length>maxWordLength)maxWordLength=w.length;
-    // Group eligible dictionary words in source order for rare unknown spellings.
-    if(!cf && /^[a-z]{2,}$/.test(w))add(suffixBuckets,w.slice(-2),id);
-    if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
-    const pl=raw.includes("|")?raw.split("|").map(decode):[decode(raw)];
-    info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
-    for(const ph of pl){
-      let primary=-1,secondary=-1,weak=-1,previous=-1,last=-1;
-      for(let i=0;i<ph.length;i++){
-        const phone=ph[i];
-        switch(phone[phone.length-1]){
-          case "1":primary=i;break;
-          case "2":secondary=i;break;
-          case "0":weak=i;break;
-          default:continue;
+  // Keep the hot loop synchronous. Release each batch of raw rows once
+  // its records have been indexed, including before a cooperative pause.
+  function indexBatch(part,first,end){
+    for(let row=first;row<end;row++){
+      const [w,syl,freq,pos,raw,cf]=part[row];
+      part[row]=null;
+      const id=words.length;
+      words.push(w);
+      if(w.length>maxWordLength)maxWordLength=w.length;
+      // Group eligible dictionary words in source order for rare unknown spellings.
+      if(!cf && /^[a-z]{2,}$/.test(w))add(suffixBuckets,w.slice(-2),id);
+      let tags=positions.get(pos);
+      if(!tags)positions.set(pos,tags=pos?pos.split(","):[]);
+      const pl=raw.includes("|")?raw.split("|").map(decode):[decode(raw)];
+      info.set(w,{syl,freq,pos:tags,len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
+      for(const ph of pl){
+        let primary=-1,secondary=-1,weak=-1,previous=-1,last=-1;
+        for(let i=0;i<ph.length;i++){
+          const phone=ph[i];
+          switch(phone[phone.length-1]){
+            case "1":primary=i;break;
+            case "2":secondary=i;break;
+            case "0":weak=i;break;
+            default:continue;
+          }
+          previous=last;
+          last=i;
         }
-        previous=last;
-        last=i;
+        // Echoes can cross the stressed boundary. Capture both vowels while
+        // scanning for stress so the first echo search needs no dictionary walk.
+        if(cf!==2&&previous>=0)add(idx.echo,ph[previous].slice(0,-1)+" "+ph[last].slice(0,-1),w);
+        if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
+        const start=primary>=0?primary:secondary>=0?secondary:weak;
+        let perfect="",family="",asson="",conson="",gap="";
+        for(let i=Math.max(0,start);i<ph.length;i++){
+          const phone=ph[i],last=phone[phone.length-1];
+          const v=last==="0"||last==="1"||last==="2";
+          const sound=v?phone.slice(0,-1):phone;
+          perfect+=gap+sound;
+          family+=gap+(v?sound:FAM[sound]||sound);
+          conson+=gap+(v?"*":sound);
+          if(v)asson+=(asson?" ":"")+sound;
+          gap=" ";
+        }
+        if(primary<0&&secondary<0)asson="u:"+asson;
+        add(idx.perfect,perfect,id);
+        add(idx.family,family,id);
+        add(idx.asson,asson,id);
+        add(idx.conson,conson,id);
+        let bucket=groups.get(asson);
+        if(!bucket)groups.set(asson,bucket=new Map());
+        // A vowel sequence and consonant mask fully determine the coda.
+        add(bucket,conson,id);
       }
-      // Echoes can cross the stressed boundary. Capture both vowels while
-      // scanning for stress so the first echo search needs no dictionary walk.
-      if(cf!==2&&previous>=0)add(idx.echo,ph[previous].slice(0,-1)+" "+ph[last].slice(0,-1),w);
-      if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
-      const start=primary>=0?primary:secondary>=0?secondary:weak;
-      let perfect="",family="",asson="",conson="",gap="";
-      for(let i=Math.max(0,start);i<ph.length;i++){
-        const phone=ph[i],last=phone[phone.length-1];
-        const v=last==="0"||last==="1"||last==="2";
-        const sound=v?phone.slice(0,-1):phone;
-        perfect+=gap+sound;
-        family+=gap+(v?sound:FAM[sound]||sound);
-        conson+=gap+(v?"*":sound);
-        if(v)asson+=(asson?" ":"")+sound;
-        gap=" ";
-      }
-      if(primary<0&&secondary<0)asson="u:"+asson;
-      add(idx.perfect,perfect,id);
-      add(idx.family,family,id);
-      add(idx.asson,asson,id);
-      add(idx.conson,conson,id);
-      let bucket=groups.get(asson);
-      if(!bucket)groups.set(asson,bucket=new Map());
-      // A vowel sequence and consonant mask fully determine the coda.
-      add(bucket,conson,id);
     }
   }
+  let deadline=performance.now()+12;
+  for(const part of parts){
+    for(let first=0;first<part.length;first+=512){
+      indexBatch(part,first,Math.min(first+512,part.length));
+      if(performance.now()>=deadline){
+        await pause();
+        deadline=performance.now()+12;
+      }
+    }
+  }
+  if(info.size!==man.words)throw new Error("Dictionary word count mismatch");
   const assonsig=new Map();
   function getSegments(key){
     if(assonsig.has(key))return assonsig.get(key);

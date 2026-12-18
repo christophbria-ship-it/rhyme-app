@@ -724,3 +724,11 @@ Based on eda5e9e. Three passes of 19 Chromium test functions, three paired compa
 ### P58 · December 18, 2026
 
 Based on 28ef9a8. Three passes of 22 Chromium functions, three full index comparisons, six paired startup measurements and three touch and typing probes. See [acceptance evidence](acceptance.md). The broader startup and device checks remain open.
+
+- [x] 17.85 Reject a damaged dictionary on update, retain the prior offline build, recover one interrupted shard and repair a same-size cache error after reconnection and reload. · **P59**
+- [x] 17.86 Profile decoding, indexing and sorting separately and verify full ordered word and index parity after batching. · **P59**
+- [ ] 17.87 Review manifest and optional data corruption, recovery without reloading, remaining long pauses and first result paint on constrained browsers.
+
+### P59 · December 18, 2026
+
+Based on 8345a13. Three passes of 24 Chromium functions, three rejected upgrade trials, three complete index comparisons and six paired startup probes. See [acceptance evidence](acceptance.md). The broader 17.84 goal remains open.

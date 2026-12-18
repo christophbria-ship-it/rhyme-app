@@ -2,6 +2,7 @@
 // to the app shell or data produces a new cache and old caches are deleted on activate.
 const VERSION = "__VERSION__";
 const CACHE = "rhymer-" + VERSION, FONTS = "rhymer-fonts";
+const WORD_INTEGRITY = __WORD_INTEGRITY__;
 const ASSETS = __ASSETS__;  // relative to the SW scope (/rhyme-app/)
 // Cache Storage is shared across the origin, including separately installed previews.
 const manifestURL = new URL("offline-files.json", self.registration.scope).href;
@@ -38,7 +39,7 @@ async function reuseOfflineData(cache) {
 async function install() {
   const cache = await caches.open(CACHE);
   try {
-    await cache.addAll(ASSETS.map(a => new Request(a, {cache: "reload"})));
+    await cache.addAll(ASSETS.map(a => new Request(a, {cache: "reload", integrity: WORD_INTEGRITY[a] || ""})));
     await reuseOfflineData(cache);
   } catch (error) {
     // A failed upgrade (e.g. insufficient storage) must leave the active pack intact.

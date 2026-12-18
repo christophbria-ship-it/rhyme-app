@@ -2962,3 +2962,53 @@ def test_dictionary_startup_without_scheduler(browser, site_url):
       return W.info.size === W.words.length && result.rows.some(row => row.word === "regret");
     }""")
     page.close()
+
+
+def test_dictionary_shard_recovery(browser, site_url):
+    page = browser.new_page(service_workers="block")
+    attempts = []
+
+    def transient(route):
+        attempts.append(route.request.url)
+        if len(attempts) == 1:
+            route.abort()
+        else:
+            route.continue_()
+
+    page.route("**/data/words-2.json", transient)
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    assert len(attempts) == 2
+    assert page.evaluate("soundData().W.info.size") > 200000
+    page.close()
+
+
+def test_dictionary_cache_repair(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 780})
+    page.goto(site_url + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    # Change one spelling without changing the size, JSON syntax or record count.
+    original = page.evaluate("""async () => {
+      const url = "data/words-2.json";
+      const name = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+      const cache = await caches.open(name);
+      const text = await (await cache.match(url)).text();
+      const word = JSON.parse(text)[0][0];
+      const changed = "~" + word.slice(1);
+      await cache.put(url, new Response(text.replace(word, changed)));
+      return word;
+    }""")
+    page.context.set_offline(True)
+    page.reload()
+    expect(page.locator(".err").first).to_contain_text("words-2.json", timeout=30000)
+    assert page.evaluate("soundData().W === null")
+    page.context.set_offline(False)
+    page.reload()
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    assert page.evaluate("word=>soundData().W.info.has(word)", original)
+    page.context.set_offline(True)
+    page.reload()
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    assert page.evaluate("word=>soundData().W.info.has(word)", original)
+    page.close()
