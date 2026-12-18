@@ -321,11 +321,13 @@ function heldReading(text, W, choices) {
   return text.replace(/[a-z]+/gi, word => held.test(word) ? heldWord(word, W) : word);
 }
 
-const TOKEN=/[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
+const TOKEN=/(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
 const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
 const lookupTokens=text=>expandNumbers(heldReading(lookupText(text), W)).match(TOKEN)||[];
 function lyricKey(raw){
   const token=raw.toLowerCase();
+  if(token==="'n'")return "'n";
+  if(token.startsWith("'")&&W.info.get(token)?.conf==="dict")return token;
   if(token.endsWith("in'")&&["dict","derived"].includes(W.info.get(token)?.conf))return token;
   const word=token.replace(/^'+|'+$/g,"");
   return W.lex.aliases.get(word)||word;

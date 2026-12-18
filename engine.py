@@ -118,7 +118,7 @@ LYRIC_SPELLINGS = frozenset("""
         comin' cookin' dancin' doin' feelin' fightin' gettin' givin' hangin' havin'
         livin' lookin' payin' playin' rockin' runnin' sayin' shootin' singin' sittin'
         somethin' standin' steppin' sweatin' takin' tellin' tryin' waitin' walkin'
-        watchin' workin' talkin' thinkin'
+        watchin' workin' talkin' thinkin' rock'n'roll
     """.split())
 
 
@@ -136,6 +136,11 @@ def lyric_aliases(info):
 def performed_aliases(info):
     """Restore reviewed informal endings only over absent or estimated readings."""
     aliases = {}
+    # Don't generalize this pattern to names with multiple apostrophes.
+    if info.get("rock'n'roll", {}).get("conf") == "dict":
+        for spelling in ("rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"):
+            if spelling not in info or info[spelling]["conf"] == "g2p":
+                aliases[spelling] = "rock'n'roll"
     for target, root in DOUBLE_CONTRACTIONS.items():
         if info.get(target, {}).get("conf") not in ("derived", "dict"):
             continue
@@ -325,7 +330,7 @@ class Engine:
 
     # ---------------- songwriting: lyrics analysis & line helper ----------------
     # Keep the writer's original spelling for display, fold only for lookups.
-    TOKEN = re.compile(r"[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*")
+    TOKEN = re.compile(r"(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*")
     _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
 
     _HELD = re.compile(r"([a-z])\1{2,}", re.I | re.ASCII)
@@ -369,6 +374,10 @@ class Engine:
 
     def lyric_key(self, raw):
         token = raw.lower()
+        if token == "'n'":
+            return "'n"
+        if token.startswith("'") and self.info.get(token, {}).get("conf") == "dict":
+            return token
         if token.endswith("in'") and self.info.get(token, {}).get("conf") in ("dict", "derived"):
             return token
         word = token.strip("'")

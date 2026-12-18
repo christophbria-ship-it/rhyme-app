@@ -83,7 +83,7 @@ window.SoundSearch = (() => {
     window.soundData().expandNumbers(s)
       .toLowerCase()
       .replace(/[‐‑]/g, "-")
-      .match(/['‘’ʼ]?[a-z]+(?:['‘’ʼ-][a-z]+)*['‘’ʼ]?/g) || [];
+      .match(/['‘’ʼ]?[a-z]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-z]+)*['‘’ʼ]?/g) || [];
 
   // Keep dictionary elisions (’em, ’cause) and dropped endings (walkin’).
   // A closing quote alone must not turn a known ending into an unknown word.
@@ -92,6 +92,8 @@ window.SoundSearch = (() => {
     return normalize(text).flatMap((raw) => {
       let word = raw.replace(/[’‘ʼ]/g, "'");
       if (word === "'n'") return "'n";
+      if (word.startsWith("'") && word.endsWith("'") && W.info.has(word.slice(1, -1)))
+        return word.slice(1, -1);
       if (word.startsWith("'") && (raw.startsWith("‘") ||
           (!quoted && !W.info.has(word)))) {
         quoted = true;
@@ -104,7 +106,7 @@ window.SoundSearch = (() => {
         if (!dropped && (quoted || !W.info.has(word))) word = bare;
         quoted = false;
       }
-      return W.info.has(word) ? [word] : word.split("-");
+      return W.info.has(word) || W.lex.aliases.has(word) ? [word] : word.split("-");
     });
   }
   // Match complete tokens, including hyphenated or quoted components.

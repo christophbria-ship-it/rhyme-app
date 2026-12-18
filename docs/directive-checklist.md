@@ -674,8 +674,15 @@ Based on 536b6f5. Three passes of 212 Python cases, 20 browser cases, index comp
 Based on f526237. Three passes of 213 Python tests, 21 Chromium cases and 40 offline comparisons per pass, plus touch checks at three widths. See [acceptance evidence](acceptance.md). Further vocabulary and context review under 17.38, 17.39 and 17.63 remains open.
 
 - [ ] 17.68 Review reduced syllable counts and omitted final /v/ in double contractions, with separate labels and explicit performance selection.
-- [ ] 17.69 Compare rocknroll and partially marked versions against the dictionary reading of rock'n'roll. Inspect spaced forms and proper-name collisions before expanding the rule.
+- [x] 17.69 Compare rocknroll and partially marked versions against the dictionary reading of rock'n'roll. Inspect spaced forms and proper-name collisions before expanding the rule. · **P53**
 
 ### P52 · December 17, 2026
 
 Based on fa68ed9. Three passes each of 220 Python tests, 22 local Chromium cases, index comparisons and 18 offline search comparisons. See [acceptance evidence](acceptance.md). Check 17.67 covers the three named contractions and their missing marks. Broader reductions under 17.39 remain open.
+
+- [x] 17.70 Preserve initial apostrophes in pad analysis and compare the lookup spelling of all 15 dictionary elisions with static sound search across five punctuation cases. · **P53**
+- [ ] 17.71 Review bare spaced connectors such as rock n roll and rhythm n blues, preserving letter names and initials. Test quotation boundaries around multiple words and optional performance choices.
+
+### P53 · December 17, 2026
+
+Based on 6c33bdf. Three passes of 222 Python tests, 23 Chromium cases, 75 spelling comparisons and 10 ranked alias comparisons each. See [acceptance evidence](acceptance.md). The compound rule covers five joined spellings. Additional context and device checks remain open.

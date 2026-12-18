@@ -2684,3 +2684,48 @@ def test_negative_perfect_offline(browser, site_url, engine):
     expect(page.locator("#scheme")).to_have_text("Scheme AA")
     expect(page.locator("#padStats")).not_to_contain_text("Read with apostrophes")
     page.close()
+
+
+def test_compound_elisions_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=rocknroll")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    expect(page.locator("#status")).to_contain_text("Read as rock'n'roll", timeout=30000)
+    expect(page.locator("#q")).to_have_value("rocknroll")
+    expect(page.locator('#results [data-w="soul"]').first).to_be_visible()
+    page.evaluate("""async () => {
+      const {W} = soundData();
+      const read = w => SoundSearch.resolve(w, W);
+      const sig = async w => JSON.stringify((await SoundSearch.run(w)).rows.map(
+        x => [x.word, x.type, x.strength, x.score]));
+      const canonical = "rock'n'roll", expected = await sig(canonical);
+      for (const word of ["rocknroll","rock’nroll","rockn'roll","rock-n-roll","rock‑’n’‑roll"]) {
+        if (read(word).last !== canonical || await sig(word) !== expected) throw Error(word);
+      }
+      for (const word of ["’em","’cause","’til","’tis","’twas","'cause'","‘cause’","‘n’"]) {
+        const result = await (await fetch("api/analyze", {
+          method:"POST", body:JSON.stringify({text:word})})).json();
+        if (result.lines[0].words[0].norm !== read(word).last) throw Error(word);
+      }
+    }""")
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    text = "rock‑n‑roll\nrocknroll\nsoul"
+    pad.fill(text)
+    expect(page.locator("#scheme")).to_have_text("Scheme AAA")
+    expect(page.locator("#padStats")).to_contain_text("Read with apostrophes")
+    text = "rock ’n’ roll\nsoul\ntell ’em\n’cause"
+    pad.fill(text)
+    expect(page.locator("#scheme")).to_have_text("Scheme AABC")
+    expect(page.locator("#padStats")).not_to_contain_text("Read with apostrophes")
+    assert page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text) == engine.analyze(text)
+    page.reload()
+    expect(page.locator("#scheme")).to_have_text("Scheme AABC", timeout=30000)
+    expect(pad).to_have_value(text)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()

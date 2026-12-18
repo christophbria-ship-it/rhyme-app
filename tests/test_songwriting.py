@@ -168,7 +168,8 @@ def test_reviewed_bare_performances(engine):
     forms = """drivin strivin ridin hidin cryin flyin dreamin screamin missin kissin
                turnin burnin breakin shakin leavin believin prayin stayin racin shovin""".split()
     double = {root + ending for root in ("could", "should", "would") for ending in ("ntve", "n'tve", "nt've")}
-    assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms) | double
+    compounds = {"rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"}
+    assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms) | double | compounds
     for raw in forms:
         target = raw + "'"
         assert engine.info.get(raw, {}).get("conf") in (None, "g2p")
@@ -204,3 +205,32 @@ def test_negative_perfect_forms(engine, ending):
         assert engine.word_info(word)["norm"] == target
         assert engine.word_info(root + "'ve")["syllables"] == 2
         assert not engine.word_info("zzqx" + ending)["known"]
+
+
+def test_rock_and_roll_dictionary_variants(engine):
+    from engine import lyric_aliases, performed_aliases
+    target = "rock'n'roll"
+    exact = engine.rhymes(target, verified_words=True)["perfect"]
+    assert "soul" in {x["word"] for x in exact}
+    for raw in ["rocknroll", "rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"]:
+        assert engine.rhymes(raw, verified_words=True)["perfect"] == exact
+        assert engine.word_info(raw)["stress"] == "/u/"
+        for conf in ("dict", "derived"):
+            info = {target: engine.info[target], raw: {"conf": conf}}
+            assert raw not in lyric_aliases(info) | performed_aliases(info)
+    for raw in ["rockne", "rockwell", "rock-and-roll", "n"]:
+        assert engine.word_info(raw)["norm"] == raw
+
+
+def test_initial_elisions_in_lyrics(engine):
+    for raw, norm in [("’cause", "'cause"), ("ʼem", "'em"), ("'til", "'til"),
+                      ("’tis", "'tis"), ("’twas", "'twas"), ("'cause'", "cause"),
+                      ("‘cause’", "cause"), ("'night'", "night")]:
+        line = engine.analyze(raw)["lines"][0]
+        assert line["text"] == raw and line["words"][0]["norm"] == norm
+        assert line["words"][0]["known"]
+    assert engine.analyze("’cause\nlaws")["scheme"] == "AB"
+    assert engine.analyze("cause\nlaws")["scheme"] == "AA"
+    words = engine.analyze("rock ’n’ roll")["lines"][0]["words"]
+    assert [(x["norm"], x["stress"]) for x in words] == [("rock", "/"), ("'n", "u"), ("roll", "/")]
+    assert engine.word_info("n")["stress"] == "/"
