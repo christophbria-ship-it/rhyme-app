@@ -665,3 +665,10 @@ Based on fd27dd5. Three local passes of 20 browser cases each, including overlap
 ### P50 · December 17, 2026
 
 Based on 536b6f5. Three passes of 212 Python cases, 20 browser cases, index comparison and single-worker replay. See [acceptance evidence](acceptance.md) for scope, latency distribution and unresolved performance work. Items 2.10, 3.8, 17.6 and 17.39 remain open.
+
+- [x] 17.66 Restore 20 missing final apostrophes from reviewed derived verbs while protecting established readings of Chasin and Lovin. Offer both alternatives in static search and preserve a chosen pad reading offline. · **P51**
+- [ ] 17.67 Check other spellings with multiple missing marks, including shouldntve, couldntve and wouldntve. Verify source readings before adding them and keep unknown forms distinct from trusted matches.
+
+### P51 · December 17, 2026
+
+Based on f526237. Three passes of 213 Python tests, 21 Chromium cases and 40 offline comparisons per pass, plus touch checks at three widths. See [acceptance evidence](acceptance.md). Further vocabulary and context review under 17.38, 17.39 and 17.63 remains open.

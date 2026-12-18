@@ -2583,3 +2583,52 @@ def test_informal_verb_readings_offline(browser, site_url, engine):
     expect(page.locator("#scheme")).to_have_text("Scheme AA")
     expect(page.locator("#pad")).to_have_value("ridin’\nhidin’")
     page.close()
+
+
+def test_bare_performances_offline(browser, site_url, engine):
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + "?w=ridin")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    expect(page.locator("#status")).to_contain_text("Read as ridin'", timeout=30000)
+    expect(page.locator("#q")).to_have_value("ridin")
+    expect(page.locator("#results [data-w=\"hidin'\"]").first).to_be_visible()
+    forms = sorted(engine.lookup_aliases.keys() - engine.lyric_aliases.keys())
+    page.evaluate("""async forms => {
+      const {W} = soundData();
+      for (const word of forms) {
+        const q = SoundSearch.resolve(word, W);
+        if (!q.informal || q.estimated || q.last !== word + "'" ||
+            q.variants[0].at(-1) !== "N") throw Error(word);
+      }
+      for (const word of ["lovin", "chasin"]) {
+        const original = await SoundSearch.run(word);
+        const readAs = original.spellingChoices[0].value;
+        const chosen = await SoundSearch.run(word, {readAs});
+        if (original.last !== word || readAs !== word + "'" ||
+            chosen.last !== readAs || !chosen.spellingChoices[0].reset) throw Error(word);
+      }
+    }""", forms)
+    text = "\n".join(forms + ["lovin", "chasin"])
+    assert page.evaluate("""async text => (await fetch('api/analyze', {
+        method:'POST', body:JSON.stringify({text})})).json()""", text) == engine.analyze(text)
+    page.locator("#t-pad").tap()
+    pad = page.locator("#pad")
+    pad.fill("ridin\nhidin")
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    expect(page.locator("#padStats")).to_contain_text("Read with apostrophes")
+    pad.fill("lovin\nshovin")
+    expect(page.locator("#scheme")).to_have_text("Scheme AB")
+    page.locator("#padReadings summary").tap()
+    sound = page.locator("#readingSound")
+    expect(sound.locator("option").last).to_contain_text("lovin'")
+    sound.select_option(index=sound.locator("option").count() - 1)
+    expect(page.locator("#scheme")).to_have_text("Scheme AA")
+    page.reload()
+    expect(page.locator("#scheme")).to_have_text("Scheme AA", timeout=30000)
+    expect(pad).to_have_value("lovin\nshovin")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()

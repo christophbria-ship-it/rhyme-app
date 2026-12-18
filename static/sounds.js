@@ -496,6 +496,7 @@ window.SoundSearch = (() => {
     ["cant", "can't"], ["wont", "won't"], ["ill", "i'll"], ["im", "i'm"],
     ["id", "i'd"], ["well", "we'll"], ["were", "we're"], ["wed", "we'd"],
     ["shell", "she'll"], ["hell", "he'll"], ["shed", "she'd"],
+    ["chasin", "chasin'"], ["lovin", "lovin'"],
     ["talkin", "talkin'"], ["whats", "what's"],
   ]);
 
@@ -508,7 +509,7 @@ window.SoundSearch = (() => {
     const choices = [];
     for (let i = 0; i < base.length; i++) {
       const other = ambiguous.get(base[i]);
-      if (!other || W.info.get(other)?.conf !== "dict") continue;
+      if (!other || !["dict", "derived"].includes(W.info.get(other)?.conf)) continue;
       // Keep long verses out of button labels. The ending still has a choice.
       if (base.length > 8 && i !== base.length - 1) continue;
       const next = current.slice();

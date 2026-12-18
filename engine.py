@@ -1,6 +1,6 @@
 """Rhyme engine: loads precomputed indices, answers queries."""
 import os, pickle, re, bisect, json, struct, math, operator
-from build_index import keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
+from build_index import INFORMAL_BASES, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
 import functools, copy
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
@@ -133,11 +133,24 @@ def lyric_aliases(info):
     return aliases
 
 
+def performed_aliases(info):
+    """Restore reviewed informal endings only over absent or estimated readings."""
+    aliases = {}
+    for base in sorted(INFORMAL_BASES):
+        bare = base[:-1]
+        target = bare + "'"
+        if (info.get(target, {}).get("conf") == "derived" and
+                (bare not in info or info[bare]["conf"] == "g2p")):
+            aliases[bare] = target
+    return aliases
+
+
 class Engine:
     def __init__(self, path=os.path.join(D, "index.pkl")):
         d = pickle.load(open(path, "rb"))
         self.words, self.info, self.idx, self.suffix = d["words"], d["info"], d["idx"], d["suffix"]
         self.lyric_aliases = lyric_aliases(self.info)
+        self.lookup_aliases = performed_aliases(self.info) | self.lyric_aliases
         self.assonsig = d["assonsig"]
         self.case_only = case_only_words()
         self.sorted_words = sorted(self.words)
@@ -260,7 +273,7 @@ class Engine:
         w = self.normalize(word)
         if not WORD_RE.match(w): raise ValueError("invalid word")
         original = w
-        w = self.lyric_aliases.get(w, w)
+        w = self.lookup_aliases.get(w, w)
         if min_match is not None and not (isinstance(min_match, int) and not isinstance(min_match, bool) and 1 <= min_match <= 8):
             raise ValueError("invalid min_match")
         if theme and theme != "related" and theme not in self.themes: raise ValueError("unknown theme")
@@ -352,7 +365,7 @@ class Engine:
         if token.endswith("in'") and self.info.get(token, {}).get("conf") in ("dict", "derived"):
             return token
         word = token.strip("'")
-        return self.lyric_aliases.get(word, word)
+        return self.lookup_aliases.get(word, word)
 
     def word_info(self, raw):
         w = self.lyric_key(self._lyric_reading(raw))

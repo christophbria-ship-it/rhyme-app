@@ -162,3 +162,22 @@ def test_informal_verb_readings(engine, a, b):
         exact = {row["word"] for row in result["perfect"]}
         assert right + "'" in exact and right + "g" not in exact
     assert "ceilin'" not in engine.info and "sprin'" not in engine.info
+
+
+def test_reviewed_bare_performances(engine):
+    forms = """drivin strivin ridin hidin cryin flyin dreamin screamin missin kissin
+               turnin burnin breakin shakin leavin believin prayin stayin racin shovin""".split()
+    assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms)
+    for raw in forms:
+        target = raw + "'"
+        assert engine.info.get(raw, {}).get("conf") in (None, "g2p")
+        assert engine.word_info(raw) == dict(engine.word_info(target), word=raw)
+        response = engine.rhymes(raw, verified_words=True)
+        assert response["reading"] == target and response["confidence"] == "derived"
+        assert response["perfect"] == engine.rhymes(target, verified_words=True)["perfect"]
+    for raw in ["lovin", "chasin", "talkin", "robin", "cousin", "within"]:
+        assert engine.word_info(raw)["norm"] == raw
+    assert not engine.word_info("zzqxridin")["known"]
+    for a, b in zip(forms[:18:2], forms[1:18:2]):
+        assert engine.analyze(f"{a}\n{b}")["scheme"] == "AA"
+        assert engine.analyze(f"{a} {b}")["lines"][0]["internal"][0]["tier"] == "perfect"
