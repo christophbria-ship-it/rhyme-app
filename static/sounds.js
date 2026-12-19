@@ -528,6 +528,7 @@ window.SoundSearch = (() => {
   }
   // Keep the explanation and the sort on the same arithmetic. Only build
   // the list of individual contributions when a writer opens a result.
+  const commonFunctionWord = (word, lex) => lex.func.has(word) && lex.stop.has(word);
   function rankScore(strength, fragment, variant, shared, type, functionWord, record,
                      m, sameMeter, on, favored, phrase, dropped, details) {
     const dropCost = dropped ? 3 : 0;
@@ -557,7 +558,7 @@ window.SoundSearch = (() => {
   function ranking(x) {
     const details = [];
     rankScore(x.strength, x.fragment, x.variant, x.shared, x.type,
-      window.soundData().W.lex.func.has(x.word), x.record, x.m,
+      commonFunctionWord(x.word, window.soundData().W.lex), x.record, x.m,
       pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.favored,
       x.record.conf === "phrase" || x.record.conf === "line", x.dropped, details);
     return details.filter(([, points]) => points !== 0);
@@ -1153,7 +1154,7 @@ window.SoundSearch = (() => {
           const favored = parts.some(w => genre.has(w));
           const dropped = strength && omitted ? omitted.at(-1) : "";
           const score = rankScore(strength, fragment, variant, shared, type,
-            W.lex.func.has(word), record, m, beat === meter, on, favored, phrase, dropped);
+            commonFunctionWord(word, W.lex), record, m, beat === meter, on, favored, phrase, dropped);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||
