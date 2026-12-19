@@ -722,7 +722,7 @@ window.songSheet = (() => {
       const more = document.createElement("button");
       more.className = "ghost next";
       more.textContent = "Show more";
-      const rareEntries = soundData().W.lex.rare;
+      const { rare: rareEntries, informalWords } = soundData().W.lex;
       let list, tier;
       function append(limit = 40) {
         const until = Math.min(rows.length, index + limit);
@@ -746,7 +746,7 @@ window.songSheet = (() => {
                     : "Sound matches",
                 related: "Related words",
               }[tier] +
-              '</h2><ol class="rhyme-list" start="' +
+              '</h2><ol class="rhyme-list" role="list" start="' +
               (index + 1) +
               '"></ol>';
             results.append(section);
@@ -756,6 +756,7 @@ window.songSheet = (() => {
           li.className = "rhyme-row";
           li.value = ++index;
           const rare = x.record.conf === "dict" && rareEntries.has(x.word);
+          const register = informalWords.get(x.word)?.register;
           const label = x.dropped && x.type === "Perfect"
             ? "Drop final " + x.dropped
             : x.emphasized
@@ -776,7 +777,7 @@ window.songSheet = (() => {
             w +
             '" aria-expanded="false"><span>' +
             w +
-            (rare || label ? "<small>" + [rare && "Rare", label].filter(Boolean).join(" · ") + "</small>" : "") +
+            (rare || label || register ? "<small>" + [rare && "Rare", esc(register || ""), label].filter(Boolean).join(" · ") + "</small>" : "") +
             "</span><small>" +
             (x.syl ? x.syl + " syll." : "No vowel") +
             '</small></button><button class="duplicate" aria-label="Copy ' +
@@ -801,6 +802,7 @@ window.songSheet = (() => {
             li.lastChild.remove();
             expanded.delete(x.word);
             li.querySelector(".w").setAttribute("aria-expanded", "false");
+            li.querySelector(".w").removeAttribute("aria-controls");
           } else open(li, x, queryExample(x.original));
           persist();
         }
@@ -880,8 +882,8 @@ window.songSheet = (() => {
   // Share pending files across result rows and lyric alternatives. Evict
   // only completed lookups so a fourth letter cannot duplicate a download.
   const dict = new Map(), pendingDefinitions = new Map();
-  async function sensesFor(word) {
-    if (!/^[a-z]/.test(word)) return [];
+  async function definitionEntries(word) {
+    if (!/^[a-z]/.test(word)) return {};
     const letter = word[0];
     if (!dict.has(letter) && !pendingDefinitions.has(letter)) {
       const request = soundData().optionalData(
@@ -893,9 +895,13 @@ window.songSheet = (() => {
       }).finally(() => pendingDefinitions.delete(letter));
       pendingDefinitions.set(letter, request);
     }
-    const entries = dict.get(letter) ?? await pendingDefinitions.get(letter);
+    return dict.get(letter) ?? await pendingDefinitions.get(letter);
+  }
+  async function sensesFor(word) {
+    const entries = await definitionEntries(word);
     return Object.hasOwn(entries, word) ? entries[word] : [];
   }
+  const partNames = { n: "noun", v: "verb", adj: "adjective", adv: "adverb", interj: "interjection" };
   function offerLookupRetry(box, label, lookup) {
     const retry = document.createElement("button");
     retry.type = "button";
@@ -912,12 +918,16 @@ window.songSheet = (() => {
   }
   async function open(li, x, queryHint) {
     expanded.add(x.word);
-    li.querySelector(".w").setAttribute("aria-expanded", "true");
+    const trigger = li.querySelector(".w");
     const info = document.createElement("div");
     info.className = "info";
+    info.id = `rhyme-details-${li.value}`;
+    trigger.setAttribute("aria-expanded", "true");
+    trigger.setAttribute("aria-controls", info.id);
     li.append(info);
-    const { tail, strip } = soundData(),
+    const { W, tail, strip } = soundData(),
       ending = (ph) => tail(ph).map(strip).join(" ");
+    const informal = W.lex.informalWords.get(x.word);
     const endingStress = SoundSearch.stress(tail(x.adjustedWord));
     const lengthLabel = { 2: "double", 3: "triple" }[endingStress.length];
     const endingLabel = [];
@@ -930,9 +940,11 @@ window.songSheet = (() => {
     const example = ph => readingExample(x.word, ph);
     function describe(ph) {
       const hint = example(ph);
-      const source = x.record.conf === "dict" && soundData().W.lex.supplements[x.word]
-        ? " · " + readingSource(x.word, ph) : "";
-      return (hint ? esc(hint) + " · " : "") + phones(ph) + source;
+      const source = informal && informal.phones === ph.join(" ")
+        ? " · " + informal.source
+        : x.record.conf === "dict" && (informal || W.lex.supplements[x.word])
+          ? " · " + readingSource(x.word, ph) : "";
+      return (hint ? esc(hint) + " · " : "") + phones(ph) + esc(source);
     }
     const alternatives = x.record.prons.filter(p => p !== x.raw);
     const why = x.strength
@@ -993,7 +1005,7 @@ window.songSheet = (() => {
       (alternatives.length
         ? "Other readings · " + alternatives.map(describe).join("<br>") + "<br>"
         : "") +
-      esc(x.record.pos.join(", ")) +
+      esc(x.record.pos.map(pos => partNames[pos] || pos).join(", ")) +
       " · " +
       esc(
         x.record.conf === "line"
@@ -1001,7 +1013,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? soundData().W.lex.rare.get(x.word)?.source ?? (soundData().W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? informal?.register ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       '<div class="actions"><button class="ghost" data-search="' +
@@ -1077,7 +1089,18 @@ window.songSheet = (() => {
       box.textContent = "From your lyrics · line " + x.record.lineNumber;
       return;
     }
-    const rare = soundData().W.lex.rare.get(x.word);
+    if (informal) {
+      const credit = document.createElement("a");
+      credit.href = informal.url;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      credit.textContent = informal.source;
+      const definition = document.createElement("p");
+      definition.textContent = informal.meaning;
+      box.append(definition, credit);
+      return;
+    }
+    const rare = W.lex.rare.get(x.word);
     if (rare) {
       box.textContent = rare.meaning;
       return;
@@ -1087,34 +1110,37 @@ window.songSheet = (() => {
   async function showSenses(box, word) {
     box.textContent = "Looking up senses…";
     try {
-      const senses = await sensesFor(word);
-      box.innerHTML = senses.length
-        ? senses
-            .map(
-              ([pos, gloss, syn, ant], i) =>
-                "<details " +
-                (!i ? "open" : "") +
-                "><summary>" +
-                esc(pos) +
-                " · " +
-                (i + 1) +
-                "</summary>" +
-                esc(gloss) +
-                (syn.length
-                  ? "<p>Synonyms · " + esc(syn.join(", ")) + "</p>"
-                  : "") +
-                (ant.length
-                  ? "<p>Opposites · " + esc(ant.join(", ")) + "</p>"
-                  : "") +
-                "</details>",
-            )
-            .join("") +
-          '<a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a>'
-        : "No WordNet entry for this form.";
+      const entries = await definitionEntries(word);
+      let blocks = formatSenses(Object.hasOwn(entries, word) ? entries[word] : []);
+      if (!blocks && Object.hasOwn(entries._forms || {}, word)) {
+        const references = await Promise.all(entries._forms[word].map(async ([part, root]) => {
+          const senses = (await sensesFor(root)).filter(sense => sense[0] === part);
+          const type = partNames[part] || part;
+          return senses.length ? `<h3>${esc(root)} · base ${esc(type)}</h3>${formatSenses(senses)}` : "";
+        }));
+        blocks = references.join("");
+      }
+      box.innerHTML = blocks
+        ? blocks + '<a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a>'
+        : "<p>No WordNet entry for this form.</p>";
+      if (!blocks) window.RhymerMeanings?.addResultLookup(box, word);
     } catch (err) {
       console.warn("Definition", err);
       offerLookupRetry(box, "Retry definition", () => showSenses(box, word));
     }
+  }
+  function formatSenses(senses) {
+    return senses.map(([pos, gloss, synonyms, antonyms, examples = []], i) => {
+      const terms = synonyms.filter(word => !word.includes(" "));
+      const phrases = synonyms.filter(word => word.includes(" "));
+      const list = (label, values) => values.length
+        ? `<p>${label} · ${esc(values.join(", "))}</p>` : "";
+      const use = examples.length
+        ? `<ul aria-label="Usage examples">${examples.map(text => `<li>${esc(text)}</li>`).join("")}</ul>` : "";
+      const name = partNames[pos] || pos;
+      return `<details${i ? "" : " open"}><summary>${esc(name)} · ${i + 1}</summary>${esc(gloss)}${
+        list("Synonyms", terms)}${list("Related expressions", phrases)}${list("Antonyms", antonyms)}${use}</details>`;
+    }).join("");
   }
   document.addEventListener("click", (e) => {
     const button = e.target.closest("[data-search]");

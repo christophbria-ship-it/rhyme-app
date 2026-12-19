@@ -16,7 +16,7 @@ for i in range(SHARDS):
 shutil.copy(os.path.join(ROOT, "data", "themes.json"), os.path.join(OUT, "data", "themes.json"))
 # association shards (lazy-loaded by the browser only in "Related to my word" mode)
 import engine as E
-from build_index import ADDITIONAL_READINGS, RARE_ENTRIES
+from build_index import ADDITIONAL_READINGS, INFORMAL_WORDS, RARE_ENTRIES
 
 # Key examples by phones so a dictionary reorder cannot swap meanings.
 with open(os.path.join(ROOT, "data", "reading-examples.json"), encoding="utf-8") as f:
@@ -29,7 +29,7 @@ shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "
 # word lists + tuning constants shared with engine.py, so the in-browser port can't drift from the Python engine
 rare = {word: {"meaning": gloss, "source": source}
         for word, (_, _, gloss, source) in RARE_ENTRIES.items()}
-json.dump({"rare": rare, "reading_examples": reading_examples, "supplements": ADDITIONAL_READINGS,
+json.dump({"rare": rare, "informal_words": INFORMAL_WORDS, "reading_examples": reading_examples, "supplements": ADDITIONAL_READINGS,
            "lyric_spellings": sorted(E.LYRIC_SPELLINGS), "lyric_aliases": E.performed_aliases(d["info"]) | E.lyric_aliases(d["info"]), "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},

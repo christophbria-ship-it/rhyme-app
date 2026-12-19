@@ -30,7 +30,7 @@
     a.target = '_blank'; a.rel = 'noopener noreferrer';
     return a;
   }
-  function render(word, data, sourceWord = word) {
+  function render(panel, word, data, sourceWord = word) {
     panel.replaceChildren(el('h2', 'Meaning of “' + word + '”'));
     const byLanguage = new Map();
     for (const [, entries] of Object.entries(data || {})) {
@@ -81,32 +81,37 @@
     license.href = BASE + '/wiki/Wiktionary:Copyrights';
     license.target = '_blank'; license.rel = 'noopener noreferrer'; credit.append(license); panel.append(credit);
   }
+  async function fetchEntry(word, signal) {
+    if (cache.has(word)) return cache.get(word);
+    const get = spelling => fetch(BASE + '/api/rest_v1/page/definition/' + encodeURIComponent(spelling), {
+      signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+      headers: {Accept: 'application/json'}
+    });
+    let used = word;
+    let response = await get(used);
+    const lower = word.toLowerCase();
+    if (response.status === 404 && lower !== word) { used = lower; response = await get(used); }
+    if (!response.ok && response.status !== 404) throw new Error('dictionary unavailable');
+    const data = response.status === 404 ? {} : await response.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('invalid response');
+    if (cache.size >= 40) cache.delete(cache.keys().next().value);
+    const entry = {data, used};
+    cache.set(word, entry);
+    return entry;
+  }
   async function lookup(raw) {
     const word = headword(raw);
     if (word && toggle.checked && word === lastWord && (active || !panel.hidden)) return;
     active?.abort(); active = null; lastWord = word;
     if (!word || !toggle.checked) { panel.hidden = true; panel.replaceChildren(); return; }
     panel.hidden = false; panel.replaceChildren(el('p', 'Looking up the meaning…'));
-    if (cache.has(word)) { const hit=cache.get(word); render(word, hit.data, hit.used); return; }
     const job = new AbortController(); active = job;
     let timedOut = false;
     const timeout = setTimeout(() => { timedOut = true; job.abort(); }, 7500);
     try {
-      const get = spelling => fetch(BASE + '/api/rest_v1/page/definition/' + encodeURIComponent(spelling), {
-        signal: job.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
-        headers: {Accept: 'application/json'}
-      });
-      let used = word;
-      let res = await get(used);
-      const lower = word.toLowerCase();
-      if (res.status === 404 && lower !== word) { used = lower; res = await get(used); }
-      if (!res.ok && res.status !== 404) throw new Error('dictionary unavailable');
-      const data = res.status === 404 ? {} : await res.json();
+      const {data, used} = await fetchEntry(word, job.signal);
       if (active !== job) return;
-      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('invalid response');
-      if (cache.size >= 40) cache.delete(cache.keys().next().value);
-      cache.set(word, {data, used});
-      render(word, data, used);
+      render(panel, word, data, used);
     } catch (err) {
       if (active !== job) return;
       lastWord = ''; // This search can retry after an outage.
@@ -117,11 +122,39 @@
       clearTimeout(timeout); if (active === job) active = null;
     }
   }
+  function addResultLookup(box, raw) {
+    const word = headword(raw);
+    if (!word) return;
+    const button = el('button', 'Look up on Wiktionary');
+    button.type = 'button';
+    button.className = 'ghost';
+    button.style.minHeight = '44px';
+    const output = el('div');
+    button.onclick = async () => {
+      button.disabled = true;
+      output.textContent = 'Looking up the meaning…';
+      const job = new AbortController();
+      const timeout = setTimeout(() => job.abort(), 7500);
+      try {
+        const entry = await fetchEntry(word, job.signal);
+        render(output, word, entry.data, entry.used);
+      } catch (error) {
+        window.deviceHealth?.log('Online meaning', error);
+        const message = job.signal.aborted ? 'Dictionary lookup timed out.' : 'Online dictionary unavailable.';
+        output.textContent = message + ' Try again when connected.';
+        button.textContent = 'Retry Wiktionary lookup';
+      } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
+      }
+    };
+    box.append(button, output);
+  }
   try { toggle.checked = localStorage.getItem(KEY) === '1'; } catch (_) {}
   toggle.addEventListener('change', () => {
     try { localStorage.setItem(KEY, toggle.checked ? '1' : '0'); } catch (_) {}
     if (!toggle.checked) cache.clear();
     lookup(input.value);
   });
-  window.RhymerMeanings = {lookup, headword};
+  window.RhymerMeanings = {lookup, headword, addResultLookup};
 })();

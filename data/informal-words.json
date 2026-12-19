@@ -1,0 +1,72 @@
+{
+  "aight": {
+    "phones": "AY1 T", "pos": ["interj"], "register": "Slang",
+    "meaning": "A spoken form of all right, used to agree or acknowledge something.",
+    "source": "Collins and Wiktionary", "url": "https://www.collinsdictionary.com/dictionary/english/aight"
+  },
+  "bussin'": {
+    "phones": "B AH1 S AH0 N", "pos": ["adj"], "register": "African American English slang",
+    "meaning": "Especially good or impressive, often said about food.",
+    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/bussin%27"
+  },
+  "deadass": {
+    "phones": "D EH1 D AE2 S", "pos": ["adv"], "register": "Slang",
+    "meaning": "Used to emphasize that something is meant seriously or completely.",
+    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/deadass"
+  },
+  "finna": {
+    "phones": "F IH1 N AH0", "pos": ["v"], "register": "African American English",
+    "meaning": "Marks something a person is preparing or about to do.",
+    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/finna"
+  },
+  "gonna": {
+    "phones": "G AA1 N AH0", "pos": ["v"], "register": "Informal",
+    "meaning": "The spoken form of going to when talking about a future action.",
+    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/gonna"
+  },
+  "gotta": {
+    "phones": "G AA1 T AH0", "pos": ["v"], "register": "Informal",
+    "meaning": "A spoken form of got to, used to express necessity.",
+    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/gotta"
+  },
+  "hella": {
+    "phones": "HH EH1 L AH0", "pos": ["adv"], "register": "US slang",
+    "meaning": "Intensifies an adjective or adverb, roughly equivalent to very.",
+    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/hella"
+  },
+  "kinda": {
+    "phones": "K AY1 N D AH0", "pos": ["adv"], "register": "Informal",
+    "meaning": "A spoken form of kind of, often used to soften a description.",
+    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/kinda"
+  },
+  "rizz": {
+    "phones": "R IH1 Z", "pos": ["n"], "register": "Slang",
+    "meaning": "Charm that makes someone appealing to a romantic interest.",
+    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/rizz"
+  },
+  "sesh": {
+    "phones": "S EH1 SH", "pos": ["n"], "register": "Informal",
+    "meaning": "A casual short form of session, such as time spent practicing or catching up.",
+    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/sesh"
+  },
+  "sorta": {
+    "phones": "S AO1 R T AH0", "pos": ["adv"], "register": "Informal",
+    "meaning": "A spoken form of sort of, often used to mean somewhat.",
+    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/sorta"
+  },
+  "sus": {
+    "phones": "S AH1 S", "pos": ["adj"], "register": "Slang",
+    "meaning": "Seeming questionable or giving someone reason for suspicion.",
+    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/sus"
+  },
+  "wanna": {
+    "phones": "W AA1 N AH0", "pos": ["v"], "register": "Informal",
+    "meaning": "A spoken form of want to, used before an action.",
+    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/wanna"
+  },
+  "yeet": {
+    "phones": "Y IY1 T", "pos": ["interj", "v"], "register": "Slang",
+    "meaning": "To fling something, or an exclamation of excitement.",
+    "source": "Merriam-Webster and Cambridge Dictionary", "url": "https://www.merriam-webster.com/dictionary/yeet"
+  }
+}

@@ -190,7 +190,6 @@ async function fetchThemes(retry){
   retryThemesButton.disabled=true;
   if(!retry)tSel.replaceChildren(new Option("Related to my word","related"));
   try{
-    if(retry)await window.ensureDictionary?.();
     const response=await fetch(retry?"api/themes?retry=1":"api/themes");
     if(!response.ok)throw new Error("Themes HTTP "+response.status);
     const data=await response.json();
@@ -363,12 +362,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)r
   copyText(b.dataset.copy,b.parentElement.querySelector('.banktxt'),b)});
 renderBank();
 // restore theme toggle + initial tab
-(async()=>{const on=deviceStore.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
-  if(on==='1'){retryThemesButton.hidden=!themesLoaded;tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value)}
+addEventListener('DOMContentLoaded',async()=>{
   showTab(location.hash.slice(1));
+  const on=deviceStore.getItem('rhymer-theme-on');
+  const optionsReady=loadThemes();
+  if(on==='1'){
+    await optionsReady;
+    retryThemesButton.hidden=themesLoaded;tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value);
+  }
   const restored=window.songSheet?.restore()??(init||recentSearches()[0]);
   if(restored&&!q.value){q.value=restored;search({lookupMeaning:!!init,initial:true})}
-})();
+});
 
 // ---------------- optional AI line writer ----------------
 const AI_BASE=window.RHYMER_AI_BASE||(window.RHYMER_AI_URL?window.RHYMER_AI_URL.replace(/lines$/,''):'api/ai/');

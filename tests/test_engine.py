@@ -117,7 +117,7 @@ def test_vocab_doubled(engine):
     for v in engine.info.values(): c[v["conf"]] = c.get(v["conf"], 0) + 1
     assert c["dict"] > 120000 and c["derived"] > 15000 and c["g2p"] > 80000
 
-@pytest.mark.parametrize("w,conf", [("covid", "g2p"), ("emojis", "g2p"), ("rizz", "g2p"), ("podcasts", "derived"),
+@pytest.mark.parametrize("w,conf", [("covid", "g2p"), ("emojis", "g2p"), ("rizz", "dict"), ("podcasts", "derived"),
                                     ("tweeting", "derived"), ("hashtags", "derived")])
 def test_new_words_present(engine, w, conf):
     assert engine.info[w]["conf"] == conf and engine.rhymes(w)["known"]

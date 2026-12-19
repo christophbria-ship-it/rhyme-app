@@ -1,5 +1,5 @@
 """Precompute rhyme indices from CMUdict + WordNet POS + frequency list -> data/index.pkl"""
-import re, pickle, math, os, collections
+import re, pickle, math, os, collections, json
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 VOWELS = {"AA","AE","AH","AO","AW","AY","EH","ER","EY","IH","IY","OW","OY","UH","UW"}
 # consonant families for slant ("family") rhymes
@@ -49,6 +49,9 @@ RARE_ENTRIES = {
     "curple": ("K ER1 P AH0 L", "n", "Scottish · The rear of a horse, or the strap that runs under its tail to hold a saddle in place.", "Wiktionary and Merriam-Webster"),
     "empurple": ("IH0 M P ER1 P AH0 L", "v", "To give something a purple hue or to turn purple.", "Merriam-Webster"),
 }
+
+with open(os.path.join(D, "informal-words.json"), encoding="utf-8") as source:
+    INFORMAL_WORDS = json.load(source)
 
 
 # Restrict the informal -ing variant to reviewed verb forms. Spelling
@@ -180,6 +183,14 @@ def build():
             continue
         prons[word] = [reading.split()]
         conf[word] = "dict"
+    for word, entry in INFORMAL_WORDS.items():
+        phones = entry["phones"].split()
+        if conf.get(word) == "dict":
+            if phones not in prons[word]:
+                prons[word].append(phones)
+        else:
+            prons[word] = [phones]
+            conf[word] = "dict"
     words, info = [], {}
     idx = {k: collections.defaultdict(list) for k in ("perfect","family","asson","conson")}
     assonsig = collections.defaultdict(dict)
@@ -190,10 +201,12 @@ def build():
         # Keep reviewed tags local to the exact spelling. Feeding them to
         # infer_pos would also retag existing names such as Chilvers.
         wp = {RARE_ENTRIES[w][1]} if w in RARE_ENTRIES else pos.get(w) or infer_pos(w, pos)
+        if w in INFORMAL_WORDS:
+            wp = wp | set(INFORMAL_WORDS[w]["pos"])
         informal = w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES
         if (informal or w in DOUBLE_CONTRACTIONS) and conf[w] == "derived":
             wp = {"v"}
-        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and w not in RARE_ENTRIES and bool(wp),
+        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and w not in RARE_ENTRIES and w not in INFORMAL_WORDS and bool(wp),
                        segs=[segments(ph) for ph in pl],
                        len=len(w), prons=[" ".join(ph) for ph in pl])
         seen = set()

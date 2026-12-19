@@ -108,11 +108,8 @@ async function buildDictionary(){
   const man=manifest,size=Math.ceil(man.words/man.shards);
   const shards=Array.from({length:man.shards},(_,i)=>
     dictionaryFile(`words-${i}.json`,Math.min(size,man.words-i*size)));
-  // Index required data while the optional mood list is still in flight.
-  const moods=dictionaryFile("themes.json").catch(error=>{
-    console.warn("Themes unavailable",error);
-    return {};
-  });
+  // Download mood data alongside the required files without gating sound search on it.
+  ensureThemes();
   const [parts,lx]=await Promise.all([Promise.all(shards),dictionaryFile("lex.json")]);
   for(const name of pendingFiles.keys())if(name!=="themes.json")pendingFiles.delete(name);
   let maxWordLength=0;
@@ -250,11 +247,8 @@ async function buildDictionary(){
     return winners.get(key);
   }};
   const sorted=words.slice().sort();
-  const themes=await moods;
-  pendingFiles.delete("themes.json");
-  const tsets=themeSets(themes);
-  const lex={rare:new Map(Object.entries(lx.rare||{})),examples:lx.reading_examples||{},supplements:lx.supplements||{},lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
-  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};
+  const lex={rare:new Map(Object.entries(lx.rare||{})),informalWords:new Map(Object.entries(lx.informal_words||{})),examples:lx.reading_examples||{},supplements:lx.supplements||{},lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
+  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,...moodData,lex};
 }
 function startDictionary(){
   failed=false;
@@ -594,15 +588,23 @@ function themeSets(themes){
   for(const key in themes)sets[key]=new Set(themes[key].words);
   return sets;
 }
-async function retryThemes(){
-  if(Object.keys(W.themes).length)return;
-  const themes=await dictionaryFile("themes.json");
-  const sets=themeSets(themes);
-  W.themes=themes;
-  W.tsets=sets;
-  pendingFiles.delete("themes.json");
+let moodData = {themes:{}, tsets:{}};
+let moodRequest;
+let moodFailed = false;
+function ensureThemes(retry = false) {
+  if (!moodRequest || (retry && moodFailed)) {
+    moodFailed = false;
+    moodRequest = dictionaryFile("themes.json").then(themes => {
+      moodData = {themes, tsets:themeSets(themes)};
+      if (W) Object.assign(W, moodData);
+    }).catch(error => {
+      moodFailed = true;
+      window.deviceHealth?.log("Mood themes",error);
+    }).finally(() => pendingFiles.delete("themes.json"));
+  }
+  return moodRequest;
 }
-function themesList(){return[200,{themes:Object.entries(W.themes).map(([id,t])=>({id,label:t.label,size:W.tsets[id].size}))}]}
+function themesList(){return[200,{themes:Object.entries(moodData.themes).map(([id,t])=>({id,label:t.label,size:moodData.tsets[id].size}))}]}
 // ---- shared phonetic helpers (port of engine.py: phrase_phones, vowel_match, tail_tier, coda_sim) ----
 const REDUCED=new Set(["AH","IH","UH"]),eqA=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 const nv=p=>{const s=strip(p);return REDUCED.has(s)&&p.endsWith("0")?"@":s==="AO"?"AA":s};
@@ -805,8 +807,10 @@ function rhymeDensity(text,lines){
 const realFetch=window.fetch.bind(window);
 window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input:input.url,location.href);
   const p=url.pathname.replace(/.*\/api\//,"/api/");if(url.origin!==location.origin||!url.pathname.includes("/api/"))return realFetch(input,init);
-  await ready;
-  if(p==="/api/themes" && url.searchParams.get("retry")==="1")await retryThemes();
+  if(p==="/api/themes")await ensureThemes(url.searchParams.get("retry")==="1");
+  else await ready;
+  const theme=url.searchParams.get("theme");
+  if((p==="/api/rhymes"||p==="/api/line")&&theme&&theme!=="related")await ensureThemes();
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
     const tk=p==="/api/line"?lookupTokens(url.searchParams.get("prev")||""):[];
     const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):lookupText(url.searchParams.get("word")||"").trim().toLowerCase();
@@ -824,13 +828,14 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
       else if(p!=="/api/analyze")r=[404,{error:"not found"}];
       else r=b&&typeof b.text==="string"?(()=>{try{return[200,analyzeText(b.text,typeof b.plan==="string"?b.plan:null,b.readings)]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];return[400,{error:e.message}]}})():[400,{error:"missing 'text'"}]}
     else r=p==="/api/related"?related(url.searchParams):p==="/api/themes"?themesList():p==="/api/analyze"?analyze(url.searchParams):p==="/api/line"?lineHelp(url.searchParams):p==="/api/rhymes"?rhymes(url.searchParams):p==="/api/suggest"?suggest(url.searchParams):p==="/api/health"?[200,{ok:true,words:W.words.length}]:[404,{error:"not found"}]}
-  catch(e){r=[500,{error:"internal error"}]}
+  catch(e){window.deviceHealth?.log("Static " + p,e);r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 startDictionary();
 window.ensureDictionary=()=>{
   if(failed)startDictionary();
   return ready;
 };
+window.ensureThemes=ensureThemes;
 // Use the pad's own token positions and validation before search applies
 // connected speech or splits hyphens, either of which can shift indices.
 function chosenSpans(text, readings) {

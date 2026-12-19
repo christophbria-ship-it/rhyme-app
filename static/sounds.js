@@ -117,7 +117,7 @@ window.SoundSearch = (() => {
   }
   // Match complete tokens, including hyphenated or quoted components.
   // Avoid substring bans on class, assume, cocktail, Dickens and swank.
-  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|cunts?|(?:bad|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?)\b/i;
+  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|cunts?|(?:bad|dead|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?)\b/i;
   const hasProfanity = text => coarse.test(text);
   function resolveLine(text, W, readings, compress) {
     const data = window.soundData();
@@ -157,6 +157,7 @@ window.SoundSearch = (() => {
     for (const [i, t] of tokens.entries()) {
       let record = W.info.get(t),
         drop = false;
+      informal ||= W.lex.informalWords.has(t);
       if (!record && /in'$/.test(t)) {
         record = W.info.get(t.slice(0, -1) + "g");
         drop = !!record;
@@ -527,13 +528,13 @@ window.SoundSearch = (() => {
   }
   // Keep the explanation and the sort on the same arithmetic. Only build
   // the list of individual contributions when a writer opens a result.
-  function rankScore(strength, fragment, variant, shared, type, stop, record,
+  function rankScore(strength, fragment, variant, shared, type, functionWord, record,
                      m, sameMeter, on, favored, phrase, dropped, details) {
     const dropCost = dropped ? 3 : 0;
     const fragmentCost = fragment ? 10 : 0;
     const variantCost = variant ? 16 : 0;
     const vowels = Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3);
-    const stopCost = stop ? 6 : 0;
+    const stopCost = functionWord ? 6 : 0;
     const derivedCost = record.conf === "derived" ? 1 : 0;
     const syllables = Math.min(3, m) * 2;
     const popularity = Math.min(5, record.freq) * 1.35;
@@ -556,7 +557,7 @@ window.SoundSearch = (() => {
   function ranking(x) {
     const details = [];
     rankScore(x.strength, x.fragment, x.variant, x.shared, x.type,
-      window.soundData().W.lex.stop.has(x.word), x.record, x.m,
+      window.soundData().W.lex.func.has(x.word), x.record, x.m,
       pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.favored,
       x.record.conf === "phrase" || x.record.conf === "line", x.dropped, details);
     return details.filter(([, points]) => points !== 0);
@@ -604,6 +605,7 @@ window.SoundSearch = (() => {
 
   async function run(text, o = {}) {
     await window.ensureDictionary();
+    if (o.theme && o.theme !== "related") await window.ensureThemes?.();
     const {
       W,
       keys,
@@ -1151,7 +1153,7 @@ window.SoundSearch = (() => {
           const favored = parts.some(w => genre.has(w));
           const dropped = strength && omitted ? omitted.at(-1) : "";
           const score = rankScore(strength, fragment, variant, shared, type,
-            W.lex.stop.has(word), record, m, beat === meter, on, favored, phrase, dropped);
+            W.lex.func.has(word), record, m, beat === meter, on, favored, phrase, dropped);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||

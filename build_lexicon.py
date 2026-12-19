@@ -7,6 +7,60 @@ ROOT = Path(__file__).parent
 DIGEST = 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59'
 URL = 'https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip'
 
+# Regular forms require a dictionary base and a matching spoken suffix.
+# WordNet's exception tables provide the irregular cases directly.
+_S = {'S', 'Z', 'IH Z', 'AH Z'}
+_ED = {'D', 'T', 'IH D', 'AH D'}
+_ING = {'IH NG', 'AH NG'}
+_STRESS_DIGITS = str.maketrans('', '', '012')
+_REGULAR = {
+    'noun': [('s', '', _S), ('es', '', _S), ('ies', 'y', _S)],
+    'verb': [('s', '', _S), ('es', '', _S), ('ies', 'y', _S),
+             ('ed', '', _ED), ('d', '', _ED), ('ied', 'y', _ED),
+             ('ing', '', _ING), ('ing', 'e', _ING)],
+}
+_TAGS = {'noun': 'n', 'verb': 'v', 'adj': 'adj', 'adv': 'adv'}
+
+
+def split_gloss(gloss):
+    examples = re.search(r'(?:; "[^"]+")+$', gloss)
+    if not examples:
+        return gloss, []
+    return gloss[:examples.start()], re.findall(r'"([^"]+)"', examples[0])
+
+
+def inflection_references(shards, info, exceptions):
+    def root_exists(root, part):
+        return any(row[0] == part for row in shards.get(root[0], {}).get(root, ()))
+
+    def regular_roots(word, part):
+        pronounced = [reading.translate(_STRESS_DIGITS).split() for reading in info[word]['prons']]
+        for suffix, ending, allowed in _REGULAR.get(part, ()):
+            if not word.endswith(suffix) or len(word) <= len(suffix) + 1:
+                continue
+            root = word[:-len(suffix)] + ending
+            if not root_exists(root, part):
+                continue
+            for reading in info[root]['prons']:
+                base = reading.translate(_STRESS_DIGITS).split()
+                if any(ph[:len(base)] == base and ' '.join(ph[len(base):]) in allowed for ph in pronounced):
+                    yield root
+                    break
+
+    aliases = defaultdict(dict)
+    for word, row in info.items():
+        if row['conf'] == 'g2p' or not re.fullmatch(r'[a-z]+', word) or word in shards.get(word[0], {}):
+            continue
+        roots = []
+        for part, tag in _TAGS.items():
+            listed = [root for root in exceptions[part].get(word, ()) if root_exists(root, part)]
+            if not listed and tag in row['pos']:
+                listed = list(regular_roots(word, part))
+            roots.extend((part, root) for root in dict.fromkeys(listed))
+        if roots:
+            aliases[word[0]][word] = roots
+    return aliases
+
 
 def build(out, info):
     out = Path(out) / 'data'
@@ -37,9 +91,15 @@ def build(out, info):
     dest = out / 'definitions'
     dest.mkdir()
     shards = defaultdict(dict)
+    exceptions = {}
     with zipfile.ZipFile(archive) as z:
         (out / 'WordNet-LICENSE.txt').write_bytes(z.read('wordnet/LICENSE'))
         for part in ['noun','verb','adj','adv']:
+            exceptions[part] = defaultdict(list)
+            for line in z.read(f'wordnet/{part}.exc').decode().splitlines():
+                if line.strip():
+                    word, *roots = line.split()
+                    exceptions[part][word].extend(root.replace('_', ' ') for root in roots)
             sets = {}
             for line in z.read('wordnet/data.'+part).decode().splitlines():
                 if not line[:1].isdigit():
@@ -65,7 +125,13 @@ def build(out, info):
                         src, dst = int(pair[:2],16),int(pair[2:],16)
                         if target in sets and src and dst and words[src-1].lower()==word:
                             opposites.append(sets[target][0][dst-1])
-                    senses.append([part,gloss,[w for w in words if w.lower()!=word],opposites])
+                    definition, examples = split_gloss(gloss)
+                    sense = [part, definition, [w for w in words if w.lower() != word], opposites]
+                    if examples:
+                        sense.append(examples)
+                    senses.append(sense)
+    for prefix, forms in inflection_references(shards, info, exceptions).items():
+        shards[prefix]["_forms"] = forms
     for prefix, entries in shards.items():
         if prefix.isalpha():
             (dest / (prefix+'.json')).write_text(json.dumps(entries,separators=(',',':')))
@@ -85,8 +151,9 @@ def build(out, info):
     for mood, seed in moods.items():
         terms = set(seed.split())
         for word in list(terms):
-            for _, gloss, synonyms, _ in shards[word[0]].get(word, []):
-                if re.search(r'\b'+mood.lower()+r'\b',gloss.lower()):
+            for _, gloss, synonyms, _, *examples in shards[word[0]].get(word, []):
+                context = ' '.join([gloss, *(examples[0] if examples else [])])
+                if re.search(r'\b'+mood.lower()+r'\b',context.lower()):
                     terms.update(t.lower() for t in synonyms if t.lower() in info)
         index[mood] = sorted(terms)
     (out / 'feelings.json').write_text(json.dumps(index))

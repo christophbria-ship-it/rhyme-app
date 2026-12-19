@@ -791,6 +791,14 @@ def test_keep_results_when_switching_tabs_and_reopening_offline(browser, site_ur
     expect(page.locator("#sort")).to_have_value("alpha")
     expect(page.locator(f'[data-w="{word}"]')).to_have_attribute("aria-expanded", "true")
     page.wait_for_function("Math.abs(scrollY - 2250) < 4")
+    page.close()
+    reopened = context.new_page()
+    reopened.goto(site_url)
+    expect(reopened.locator("#status strong")).to_have_text("forget", timeout=30000)
+    expect(reopened.locator("#q")).to_have_value("unfinished search")
+    expect(reopened.locator("#sort")).to_have_value("alpha")
+    expect(reopened.locator(f'[data-w="{word}"]')).to_have_attribute("aria-expanded", "true")
+    reopened.wait_for_function("Math.abs(scrollY - 2250) < 4")
     context.close()
 
 
@@ -3181,14 +3189,21 @@ def test_retry_mood_themes(browser, site_url):
 
 def test_stalled_mood_download(browser, site_url):
     page = browser.new_page(service_workers="block", viewport={"width": 360, "height": 780}, has_touch=True)
+    page.add_init_script("""const wait = window.setTimeout;
+        window.setTimeout = (fn, ms, ...args) => wait(fn, ms === 4000 ? 25000 : ms, ...args);""")
     held = []
     page.route("**/data/themes.json", lambda route: held.append(route))
     page.goto(site_url + "?w=forget", wait_until="domcontentloaded")
-    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=12000)
     assert len(held) == 1
-    held[0].abort()
     assert page.evaluate("Object.keys(soundData().W.themes).length === 0")
+    page.evaluate("document.querySelector('#t-pad').click()")
+    page.fill("#pad", "night\nlight")
+    expect(page.locator("#scheme b")).to_have_text("AA")
+    assert len(held) == 1
+    held[0].continue_()
     page.unroute("**/data/themes.json")
+    page.evaluate("document.querySelector('#t-rhymes').click()")
     page.locator("#themebar .switch").tap()
     expect(page.locator('#theme option[value="love"]')).to_have_count(1)
     expect(page.locator("#status strong")).to_have_text("forget")
@@ -3719,6 +3734,227 @@ def test_marked_and_possible_unmarked_broken_rhymes_offline(browser, site_url):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     pad.fill("I saw the king\ndom on the rise\nI noticed a bluff")
     expect(notes).to_have_text("")
+    context.close()
+
+
+def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, site_url):
+    context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "?w=sent")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+
+    def show(word, result):
+        page.fill("#q", word)
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text(word)
+        row = page.locator(f'[data-w="{result}"]')
+        row.tap(timeout=8000)
+        return row.locator("..").locator(".info")
+
+    go = show("sent", "went")
+    expect(go.locator(".senses")).to_contain_text("go · base verb")
+    expect(go.get_by_role("link", name="WordNet 3.0 · Princeton University")).to_be_visible()
+
+    plates = show("dates", "plates")
+    expect(plates.locator(".senses")).to_contain_text("plate · base noun")
+
+    hot = show("not", "hot")
+    expect(hot.locator(".senses")).to_contain_text("Antonyms · cold")
+    expect(hot.get_by_role("list", name="Usage examples").first).to_be_attached()
+    expect(hot.locator(".senses")).to_contain_text("Synonyms")
+    expect(hot.locator("strong").first).to_contain_text("100/100")
+
+    context.set_offline(True)
+    page.reload()
+    expect(page.locator('[data-w="hot"]')).to_have_attribute("aria-expanded", "true", timeout=30000)
+    expect(page.locator(".senses")).to_contain_text("Antonyms · cold")
+    expect(show("sent", "went").locator(".senses")).to_contain_text("go · base verb")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    context.close()
+
+
+def test_result_definition_lookup_sends_only_the_chosen_word(browser, site_url):
+    page = browser.new_page(viewport={"width": 320, "height": 800}, has_touch=True)
+    requests = []
+
+    def dictionary(route):
+        requests.append(route.request.url)
+        headers = {"access-control-allow-origin": "*"}
+        if len(requests) == 1:
+            route.fulfill(status=503, headers=headers)
+        else:
+            route.fulfill(status=200, headers=headers, json={"en": [{
+                "language": "English", "partOfSpeech": "Verb",
+                "definitions": [{"definition": "Contraction of cannot.<script>Do not show</script>"}],
+            }]})
+
+    page.route("https://en.wiktionary.org/api/rest_v1/page/definition/**", dictionary)
+    page.goto(site_url + "?w=plant")
+    expect(page.locator("#status strong")).to_have_text("plant", timeout=30000)
+    page.tap("#filters summary")
+    page.fill("#start", "K")
+    page.locator("#start").press("Tab")
+    expect(page.locator("#status")).to_contain_text("8 results")
+    result = page.locator("[data-w=\"can't\"]")
+    result.tap(timeout=8000)
+    box = result.locator("..").locator(".senses")
+    control = box.get_by_role("button", name="Look up on Wiktionary")
+    expect(control).to_be_visible()
+    assert not requests
+    control.tap()
+    retry = box.get_by_role("button", name="Retry Wiktionary lookup")
+    expect(retry).to_be_visible()
+    retry.tap()
+    expect(box).to_contain_text("Contraction of cannot.")
+    expect(box).not_to_contain_text("Do not show")
+    assert len(requests) == 2 and all(url.endswith("/can't") or url.endswith("/can%27t") for url in requests)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_common_lexical_matches_keep_their_place_as_search_widens(browser, site_url):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + "?w=sent")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.evaluate("""async () => {
+        const checks = [["sent", "went"], ["glove", "above"], ["night", "light"], ["forget", "regret"]];
+        for (const [word, expected] of checks) {
+            const {rows: exact} = await SoundSearch.run(word, {range:0});
+            const keys = new Set(exact.map(row => row.word));
+            for (const range of [0, 24, 46, 100]) {
+                const {rows} = await SoundSearch.run(word, {range});
+                const match = rows.find(x => x.word === expected);
+                if (!rows.slice(0,12).includes(match) || match.strength !== 100)
+                    throw Error(`Buried exact result ${word} / ${expected} at ${range}`);
+                if (rows.filter(x => x.strength === 100).some(x => !keys.has(x.word)) ||
+                    rows.filter(x => x.strength === 100).length !== keys.size ||
+                    rows.slice(0,keys.size).some(x => x.strength !== 100))
+                    throw Error(`Exact matches changed after widening ${word} at ${range}`);
+                if (SoundSearch.ranking(match).some(([label]) => label === "Common function word"))
+                    throw Error(`Function-word penalty on ${expected}`);
+            }
+        }
+    }""")
+    page.close()
+
+
+def test_phone_layout_and_numbered_reference_words(browser, site_url):
+    context = browser.new_context(viewport={"width": 360, "height": 800}, is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    layout = page.evaluate(r"""() => {
+        for (let i = 0; i < 25; i++) {
+            const further = document.querySelector('#results .next');
+            if (!further) break;
+            further.click();
+        }
+        const result = [...document.querySelectorAll('#results .rhyme-row')];
+        const sample = {};
+        let sequential = true, fit = true;
+        for (const [i, row] of result.entries()) {
+            const word = row.querySelector('.w'), count = word.querySelector(':scope > small');
+            const box = word.getBoundingClientRect(), label = count.getBoundingClientRect();
+            fit &&= label.left >= box.left && label.right <= box.right + 1;
+            sequential &&= row.value === i + 1 && row.firstElementChild.textContent === String(i + 1);
+            sample[word.dataset.w] = count.textContent;
+        }
+        const luminance = rgb => rgb.match(/[\d.]+/g).slice(0,3).map(Number)
+            .map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v+.055)/1.055)**2.4)
+            .reduce((a,v,i) => a+v*[.2126,.7152,.0722][i],0);
+        const contrast = (a,b) => {
+            const light = [luminance(a),luminance(b)].sort((x,y) => y-x);
+            return (light[0]+.05)/(light[1]+.05);
+        };
+        const background = getComputedStyle(document.body).backgroundColor;
+        const wordStyle = getComputedStyle(result[0].querySelector('.w'));
+        const cardStyle = getComputedStyle(result[0]);
+        return {count: result.length, sample, sequential, fit, background,
+            border: cardStyle.borderTopStyle, contrast: contrast(wordStyle.color,cardStyle.backgroundColor)};
+    }""")
+    assert layout["count"] > 60 and layout["sequential"] and layout["fit"]
+    assert layout["background"] == "rgb(238, 227, 209)"
+    assert layout["border"] == "solid" and layout["contrast"] >= 4.5
+    counts = {"regret": "2 syll.", "upset": "2 syll.", "debt": "1 syll.",
+              "cigarette": "3 syll.", "silhouette": "3 syll.", "better yet": "3 syll."}
+    assert {word: layout["sample"].get(word) for word in counts} == counts
+    result = page.locator('[data-w="regret"]')
+    result.tap()
+    detail_id = result.get_attribute("aria-controls")
+    expect(page.locator(f"#{detail_id}")).to_contain_text("100/100")
+    page.tap("#filters summary")
+    page.check("#large")
+    page.check("#night")
+    for width, height in [(320, 740), (800, 360), (360, 800)]:
+        page.set_viewport_size({"width": width, "height": height})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for control in ["#go", "#filters summary", "#themebar .switch", "#t-pad"]:
+            box = page.locator(control).bounding_box()
+            assert box["height"] >= 44, (control, width, box)
+    page.tap("#t-pad")
+    page.fill("#pad", "A dark night\nA bright light\nWords that rhyme inside the line")
+    expect(page.locator("#scheme b")).to_contain_text("AA")
+    page.set_viewport_size({"width": 800, "height": 360})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.tap("#t-line")
+    page.fill("#prevLine", "The last line ends at night")
+    page.tap("#lineGo")
+    expect(page.locator("#lineStatus")).to_contain_text("night")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    context.close()
+
+
+def test_documented_slang_works_in_search_analysis_and_reference_offline(browser, site_url, engine):
+    from build_index import INFORMAL_WORDS
+
+    context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "?w=fresh")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    context.set_offline(True)
+    row = page.locator('#results [data-w="sesh"]')
+    row.tap(timeout=8000)
+    expect(row).to_contain_text("Informal")
+    box = row.locator("..").locator(".senses")
+    expect(box).to_contain_text("time spent practicing")
+    expect(box.get_by_role("link", name="Cambridge Dictionary")).to_have_attribute(
+        "href", INFORMAL_WORDS["sesh"]["url"])
+
+    pairs = [("aight", "night"), ("sesh", "fresh"), ("yeet", "beat"), ("rizz", "fizz"),
+             ("sus", "fuss"), ("hella", "umbrella"), ("gonna", "wanna"), ("gotta", "sonata"),
+             ("sorta", "aorta")]
+    for word, peer in pairs:
+        for a, b in [(word, peer), (peer, word)]:
+            result = engine.rhymes(a, limit=5000, verified_words=True)
+            assert b in {record["word"] for record in result["perfect"]}, (a, b)
+    for word, data in INFORMAL_WORDS.items():
+        assert engine.verified_result_word(word)
+        assert data["phones"] in engine.info[word]["prons"]
+    page.evaluate(r"""async ({pairs, entries}) => {
+        for (const [a, b] of pairs) for (const [query, peer] of [[a,b],[b,a]]) {
+            const {rows} = await SoundSearch.run(query, {kind:"Words", range:0});
+            if (!rows.some(x => x.word === peer && x.strength === 100))
+                throw Error(`Missing documented rhyme ${query} / ${peer}`);
+        }
+        for (const [word, entry] of Object.entries(entries)) {
+            const result = await SoundSearch.run(word, {kind:"Words", range:0});
+            if (result.estimated || !result.informal || !result.variants.some(p => p.join(" ") === entry.phones))
+                throw Error(`Incorrect informal reading ${word}`);
+        }
+        const alias = await SoundSearch.run("bussin", {kind:"Words"});
+        if (alias.reading !== "bussin'" || alias.estimated) throw Error("Missing apostrophe alias");
+        const clean = await SoundSearch.run("dead ass", {kind:"Words", range:100, clean:true});
+        if (clean.rows.some(x => x.word === "deadass")) throw Error("Explicit word leaked");
+        if (SoundSearch.hasProfanity('class') || !SoundSearch.hasProfanity('deadass'))
+            throw Error("Wrong profanity word boundary");
+    }""", {"pairs": pairs, "entries": INFORMAL_WORDS})
+    page.tap("#t-pad")
+    song = "We said aight\nWe walked at night\n\nThis dinner is bussin"
+    page.fill("#pad", song)
+    expect(page.locator("#scheme")).to_contain_text("AA")
+    expect(page.locator("#padStats")).to_contain_text("Read with apostrophes: bussin'")
+    expect(page.locator("#pad")).to_have_value(song)
     context.close()
 
 

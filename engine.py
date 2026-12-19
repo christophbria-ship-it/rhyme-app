@@ -1,6 +1,6 @@
 """Rhyme engine: loads precomputed indices, answers queries."""
 import os, pickle, re, bisect, json, struct, math, operator
-from build_index import DOUBLE_CONTRACTIONS, INFORMAL_BASES, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
+from build_index import DOUBLE_CONTRACTIONS, INFORMAL_BASES, INFORMAL_WORDS, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
 import functools, copy
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
@@ -8,7 +8,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 def case_only_words():
     path = os.path.join(D, "wordnet", "case_only.txt")
     with open(path, encoding="ascii") as source:
-        return {line.strip() for line in source if line.strip() and not line.startswith("#")}
+        return {line.strip() for line in source if line.strip() and not line.startswith("#")} - INFORMAL_WORDS.keys()
 
 
 _SMALL = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -110,7 +110,7 @@ def close_coda_score(a, b):
 
 # Reviewed contractions and informal spellings that can lack WordNet tags.
 LYRIC_SPELLINGS = frozenset("""
-        ain't couldn't didn't doesn't don't hadn't hasn't haven't isn't mightn't
+        ain't bussin' couldn't didn't doesn't don't hadn't hasn't haven't isn't mightn't
         mustn't needn't oughtn't shouldn't wasn't weren't wouldn't
         could've i've might've must've should've would've we've they've you've who've
         how're they're you're what're where're why're there're
