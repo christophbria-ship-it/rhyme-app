@@ -44,6 +44,35 @@ def test_parity_with_python_engine(browser, site_url, engine):
         st = pg.evaluate("async q => (await fetch('api/rhymes?word='+q)).status", bad); assert st == 400, bad
     pg.close()
 
+
+def test_dictionary_phone_codebook_round_trips(browser, site_url, engine):
+    import hashlib
+
+    # Hash a canonical inventory in each engine to check every reading in order
+    # without sending hundreds of thousands of entries through Playwright.
+    expected = hashlib.sha256()
+    for word in engine.words:
+        entry = engine.info[word]
+        fields = [word, str(entry["syl"]), entry["conf"], ",".join(entry["pos"]), "|".join(entry["prons"])]
+        expected.update(("\t".join(fields) + "\n").encode("utf-8"))
+
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.goto(site_url)
+    actual = page.evaluate("""async () => {
+        await window.RHYME_READY;
+        const { W } = soundData();
+        const rows = W.words.map(word => {
+            const { syl, conf, pos, prons } = W.info.get(word);
+            return [word, syl, conf, pos.join(','), prons.map(p => p.join(' ')).join('|')].join('\\t');
+        });
+        const bytes = new TextEncoder().encode(rows.join('\\n') + '\\n');
+        const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        return Array.from(hash, value => value.toString(16).padStart(2, '0')).join('');
+    }""")
+    assert actual == expected.hexdigest()
+    page.close()
+
+
 @pytest.mark.parametrize("size", list(SIZES))
 def test_static_ui(browser, site_url, size):
     w, h = SIZES[size]; ctx = browser.new_context(viewport={"width": w, "height": h}); pg = ctx.new_page()
@@ -2039,6 +2068,51 @@ def test_long_plan_and_internal_parity_offline(browser, site_url, engine):
         assert result["rhyme_density"] == expected["rhyme_density"]
         assert result["scheme"] == expected["scheme"]
     page.close()
+
+
+def test_offline_internal_phrase_rhymes(browser, site_url, engine):
+    context = browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "#pad")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    context.set_offline(True)
+    verse = ("[Verse 1]\nWe said ‘aight’ when we left at night\n"
+             "Cold ice cream melts while I scream in the gloom\n"
+             "That vibration sounds like ‘vie bray shun’ in the room\n"
+             "They can't tell who's bussin' in the light\n\n"
+             "I read while an eye red with dust looks on\n"
+             "The band was 'bout to play a song")
+    cases = [verse, "motion mow shun", "ice qzx cream I scream", "I aye eye", "I scream I scream",
+             "ice cream\nI scream", "ice cream " + "the " * 15 + "I scream"]
+    for i, text in enumerate(cases):
+        offline = page.evaluate("""async text => (await fetch('api/analyze', {
+            method:'POST', body:JSON.stringify({text})})).json()""", text)
+        assert offline == engine.analyze(text)
+        pairs = [pair for line in offline["lines"] for pair in line.get("internal", [])
+                 if "matched_syllables" in pair]
+        if i == 0:
+            assert {(p["left"], p["right"], p["matched_syllables"]) for p in pairs} >= {
+                ("ice cream", "i scream", 2), ("vibration", "vie bray shun", 3), ("i read", "eye red", 2)}
+            assert all(p["start"] <= p["left_end"] < p["right_start"] <= p["end"] for p in pairs)
+        elif i == 1:
+            assert [(p["left"], p["right"], p["matched_syllables"]) for p in pairs] == [("motion", "mow shun", 2)]
+        else:
+            assert pairs == [], text
+
+    page.locator("#pad").fill(verse)
+    page.locator("#internalBox summary").tap()
+    expect(page.locator("#internalList")).to_contain_text("ice cream / i scream")
+    expect(page.locator("#internalList")).to_contain_text("3 matching syllables")
+    expect(page.locator("#internalList")).to_contain_text("i read / eye red")
+    page.locator("#padReadings summary").tap()
+    page.locator("#readingLine").select_option("6")
+    page.locator("#readingWord").select_option("1")
+    page.locator("#readingSound").select_option(value='{"norm":"read","phones":"R IY1 D"}')
+    expect(page.locator("#internalList")).not_to_contain_text("i read / eye red")
+    expect(page.locator("#internalList")).to_contain_text("ice cream / i scream")
+    expect(page.locator("#pad")).to_have_value(verse)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    context.close()
 
 
 def test_offline_scheme_guide(browser, site_url):

@@ -438,6 +438,56 @@ class Engine:
                 continue
             seen.add(pair)
             unique.append({"left": left, "right": right, "tier": tier, "start": i, "end": j})
+        return unique + self._internal_phrase_pairs(words)
+
+    def _internal_phrase_pairs(self, words):
+        """Find distinct, nonoverlapping spans sharing two or three final vowel sounds and their consonants."""
+        if len(words) < 3:
+            return []
+        readings = [self.info[w["norm"]]["prons"][0].split() if w["known"] else [] for w in words]
+        matches = {}
+        recent = {}
+        for end in range(len(words)):
+            phones = []
+            count = 0
+            stressed = False
+            for start in range(end, max(-1, end - 3), -1):
+                if not readings[start] or count == 3:
+                    break
+                for phone in reversed(readings[start]):
+                    sound = strip(phone)
+                    phones.append(sound)
+                    if sound not in VOWELS:
+                        continue
+                    count += 1
+                    stressed |= phone[-1] in "12"
+                    if count >= 2 and stressed:
+                        key = tuple(reversed(phones))
+                        label = " ".join(word["norm"] for word in words[start:end + 1])
+                        prior = recent.get(key, [])
+                        nearby = [span for span in prior if end - span[0] <= 14]
+                        for left_start, left_end, left_label in nearby:
+                            if left_end >= start or left_label == label:
+                                continue
+                            if left_start == left_end and start == end:
+                                continue
+                            pair = (left_end, end)
+                            old = matches.get(pair)
+                            if old is None or old["matched_syllables"] < count:
+                                matches[pair] = {"left": left_label, "right": label, "tier": "perfect",
+                                                 "start": left_start, "end": end, "left_end": left_end,
+                                                 "right_start": start, "matched_syllables": count}
+                        recent[key] = nearby + [(start, end, label)]
+                    if count == 3:
+                        break
+        ordered = sorted(matches.values(), key=lambda p: (-p["matched_syllables"], p["end"] - p["start"], p["start"], p["end"]))
+        seen = set()
+        unique = []
+        for pair in ordered:
+            key = tuple(sorted((pair["left"], pair["right"])))
+            if key not in seen:
+                seen.add(key)
+                unique.append(pair)
         return unique
 
     def analyze(self, text, plan=None):

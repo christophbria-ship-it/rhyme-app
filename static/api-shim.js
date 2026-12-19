@@ -115,14 +115,10 @@ async function buildDictionary(){
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={embedded:new Map(),echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
-  const groups=new Map(),phones=new Map(),positions=new Map();
+  const groups=new Map(),positions=new Map();
   function decode(reading){
-    const ph=reading.split(" ");
-    for(let i=0;i<ph.length;i++){
-      const known=phones.get(ph[i]);
-      if(known===undefined)phones.set(ph[i],ph[i]);
-      else ph[i]=known;
-    }
+    const ph=new Array(reading.length);
+    for(let i=0;i<ph.length;i++)ph[i]=man.phones[reading[i]];
     return ph;
   }
   function add(map,key,id){
@@ -131,7 +127,7 @@ async function buildDictionary(){
     else if(ids[ids.length-1]!==id)ids.push(id)
   }
   // Build the four suffix keys and the coda groups in one pass over the phones.
-  // Intern repeated phones and parts of speech instead of duplicating strings.
+  // Use the shared phone codebook and reuse the arrays of parts of speech.
   // The search box is already interactive. Let input and painting run while
   // building the dictionary, keeping the partial index private until ready.
   // Boosted scheduler continuations can starve ordinary timers such as
@@ -517,7 +513,51 @@ function internalPairs(words){
   }
   pairs.sort((a,b)=>(a.tier!=="perfect")-(b.tier!=="perfect")||(a.end-a.start)-(b.end-b.start)||a.start-b.start||a.end-b.end);
   for(const p of pairs){const key=[p.left,p.right].sort().join(":");if(seen.has(key))continue;seen.add(key);out.push(p)}
-  return out;
+  return out.concat(internalPhrasePairs(words));
+}
+function internalPhrasePairs(words){
+  if(words.length<3)return [];
+  // Use the same reading shown in the pad. An unknown word breaks the span.
+  const readings=words.map(w=>w.known ? W.info.get(w.norm).prons[w.selected??0] : []);
+  const recent=new Map(), matches=new Map();
+  for(let end=0;end<words.length;end++){
+    const phones=[];
+    let count=0,stressed=false;
+    for(let start=end;start>=Math.max(0,end-2)&&count<3;start--){
+      const reading=readings[start];
+      if(!reading.length)break;
+      for(let k=reading.length-1;k>=0;k--){
+        const phone=reading[k],sound=strip(phone);
+        phones.push(sound);
+        if(!VOWELS.has(sound))continue;
+        count++;
+        stressed ||= /[12]$/.test(phone);
+        if(count>=2&&stressed){
+          const key=phones.slice().reverse().join(" "),label=words.slice(start,end+1).map(w=>w.norm).join(" ");
+          const nearby=(recent.get(key)||[]).filter(span=>end-span.start<=14);
+          for(const left of nearby){
+            if(left.end>=start||left.label===label||(left.start===left.end&&start===end))continue;
+            const pair=left.end+":"+end,old=matches.get(pair);
+            if(!old||old.matched_syllables<count)
+              matches.set(pair,{left:left.label,right:label,tier:"perfect",start:left.start,end,
+                               left_end:left.end,right_start:start,matched_syllables:count});
+          }
+          nearby.push({start,end,label});
+          recent.set(key,nearby);
+        }
+        if(count===3)break;
+      }
+    }
+  }
+  const ordered=[...matches.values()].sort((a,b)=>b.matched_syllables-a.matched_syllables||
+    (a.end-a.start)-(b.end-b.start)||a.start-b.start||a.end-b.end);
+  const seen=new Set();
+  return ordered.filter(pair=>{
+    const key=[pair.left,pair.right].sort().join(":");
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+  });
 }
 function analyzeText(text,plan,readings){if(text==null)throw new RangeError("missing text");
   // Bound DOM work separately from text size, including blank lines.

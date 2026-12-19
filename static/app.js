@@ -272,7 +272,10 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
     const estimateNote=estimates ? "Estimated readings for "+estimates+" word"+(estimates===1?"":"s")+". Check syllable counts. Unknown sounds do not count toward rhyme matches." : "";
     const internal=d.lines.flatMap((l,i)=>(l.internal||[]).map(x=>({...x,line:i+1})));
     $('#internalCount').textContent=String(internal.length);
-    $('#internalList').innerHTML=internal.length?internal.map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join(''):'<li>No internal rhymes found yet.</li>';
+    $('#internalList').innerHTML=internal.length?internal.map(x=>{
+      const match=x.matched_syllables?`${x.matched_syllables} matching syllables`:x.tier==='perfect'?'Perfect':'Near';
+      return `<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${match}</span></li>`;
+    }).join(''):'<li>No internal rhymes found yet.</li>';
     const words=d.lines.reduce((a,l)=>a+l.words.length,0);
     const restored=new Set();
     for(const line of d.lines)for(const {word,norm} of line.words){

@@ -5,6 +5,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "sit
 d = pickle.load(open(os.path.join(ROOT, "data", "index.pkl"), "rb"))
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(os.path.join(OUT, "data"))
 rows = [[w, d["info"][w]["syl"], d["info"][w]["freq"], ",".join(d["info"][w]["pos"]), "|".join(d["info"][w]["prons"]), {"dict": 0, "derived": 1, "g2p": 2}[d["info"][w]["conf"]]] for w in d["words"]]
+# A short code per phone reduces bytes on the wire and repeated string splitting
+# on the device. The loader and all shards share the same versioned codebook.
+alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-./:;<=>?@[]^_{}~"
+phones = sorted({phone for row in rows for phone in row[4].replace("|", " ").split()})
+if len(phones) > len(alphabet):
+    raise ValueError("Dictionary phone codebook is full")
+codes = dict(zip(phones, alphabet))
+for row in rows:
+    row[4] = "|".join("".join(codes[phone] for phone in reading.split()) for reading in row[4].split("|"))
 n = (len(rows) + SHARDS - 1) // SHARDS
 integrity = {}
 for i in range(SHARDS):
@@ -44,7 +53,8 @@ for path in ["data/lex.json", "data/themes.json", "data/expressions.json", "data
              *(f"data/definitions/{letter}.json" for letter in "abcdefghijklmnopqrstuvwxyz")]:
     with open(os.path.join(OUT, path), "rb") as asset:
         integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(asset.read()).digest()).decode("ascii")
-manifest = json.dumps({"shards": SHARDS, "words": len(rows), "integrity": integrity})
+manifest = json.dumps({"shards": SHARDS, "words": len(rows), "phones": {code: phone for phone, code in codes.items()},
+                       "integrity": integrity})
 with open(os.path.join(OUT, "data", "manifest.json"), "w") as metadata:
     metadata.write(manifest)
 for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
