@@ -61,6 +61,7 @@ self.addEventListener("fetch", e => {
     // Cache first so the shell opens offline. If that entry is missing and the network fails,
     // fall back to any cached copy instead of rejecting the fetch (which blanks the app).
     const scopePath = new URL(self.registration.scope).pathname;
+    if (url.pathname.startsWith(scopePath + "phone/")) return;
     const key = req.mode === "navigate" ? new URL("./", self.registration.scope).href : req;
     e.respondWith((async () => {
       const c = await caches.open(CACHE);

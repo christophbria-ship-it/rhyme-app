@@ -73,12 +73,12 @@ ai_url = os.environ.get("RHYMER_AI_URL") or (open(os.path.join(ROOT, "worker", "
 ai_base = ai_url.rstrip("/") + "/" if ai_url else ""
 open(os.path.join(OUT, "config.js"), "w").write(f"window.RHYMER_AI_BASE={json.dumps(ai_base)};window.RHYMER_AI_URL={json.dumps(ai_base + 'lines' if ai_base else '')};\n")
 html = html.replace('<script src="api-shim.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script>').replace('<script src="/app.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script><script src="app.js"></script>')
-html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script></body>')
+html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script><script src="drafts.js"></script></body>')
 shutil.copy(os.path.join(ROOT, "data", "CMUdict-LICENSE.txt"), os.path.join(OUT, "data"))
 html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE.txt">CMU Pronouncing Dictionary license</a>')
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-for asset in ("sounds.js","songsheet.js","songsheet.css","device.js"):
+for asset in ("sounds.js","songsheet.js","songsheet.css","device.js","drafts.js"):
     shutil.copy(os.path.join(ROOT,"static",asset),OUT)
 # service worker: precache list + content-hash version
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
@@ -99,3 +99,7 @@ sw = sw.replace("__WORD_INTEGRITY__", json.dumps(integrity))
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 print("sw version", h.hexdigest()[:12], "precache", len(assets), "files")
 print("site built:", sum(os.path.getsize(os.path.join(OUT, "data", f)) for f in os.listdir(os.path.join(OUT, "data"))) // 1024, "KB data")
+
+# Assemble the preview after hashing the main build so its cache remains independent.
+from build_phone import build as build_phone
+build_phone(ROOT, OUT)

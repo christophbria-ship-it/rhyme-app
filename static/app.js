@@ -159,7 +159,9 @@ const init=new URLSearchParams(location.search).get('w');
 
 // ---------------- tabs ----------------
 const TABS=['rhymes','line','pad'];
-function showTab(t){if(!TABS.includes(t))t='rhymes';TABS.forEach(x=>{const tab=$('#t-'+x),selected=x===t;$('#tab-'+x).hidden=!selected;tab.setAttribute('aria-selected',selected);tab.tabIndex=selected?0:-1});
+function showTab(t){if(!TABS.includes(t))t='rhymes';
+  window.songSheet?.beforeTabChange?.(document.body.dataset.tab,t);
+  TABS.forEach(x=>{const tab=$('#t-'+x),selected=x===t;$('#tab-'+x).hidden=!selected;tab.setAttribute('aria-selected',selected);tab.tabIndex=selected?0:-1});
   document.body.dataset.tab=t;if(t==='pad')padAnalyze()}
 addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 $('.tabs').addEventListener('keydown',e=>{

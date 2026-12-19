@@ -343,7 +343,7 @@ def test_theme_filter_intersects_sound_and_meaning(browser, site_url, width):
     ctx.close()
 
 
-def test_sound_sheet(browser, site_url):
+def test_sound_sheet(browser, site_url, record_property):
     session = browser.new_context(viewport={"width": 360, "height": 800})
     page = session.new_page()
     page.goto(site_url + "?w=forget")
@@ -364,7 +364,14 @@ def test_sound_sheet(browser, site_url):
     page.check("#night")
     for width in [320, 360, 375, 412, 768, 1280]:
         page.set_viewport_size({"width": width, "height": 800})
-        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        measured = page.evaluate("document.documentElement.scrollWidth")
+        if measured > width:
+            record_property("expected_max_width", width)
+            record_property("observed_document_width", measured)
+            elements = page.evaluate("""() => [...document.querySelectorAll('body *')]
+              .filter(node => node.getBoundingClientRect().right > innerWidth + 1)
+              .slice(0, 12).map(node => [node.tagName, node.id, node.getAttribute('class')])""")
+            pytest.fail(f"{width}px layout expanded to {measured}px with these elements: {elements}")
     session.close()
 
 
@@ -742,6 +749,49 @@ def test_back_recovers_deep_result_offline(browser, site_url):
     expect(result).to_have_attribute("aria-expanded", "true")
     page.wait_for_function("Math.abs(scrollY - 2200) < 4", timeout=5000)
     page.close()
+
+
+def test_keep_results_when_switching_tabs_and_reopening_offline(browser, site_url):
+    context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
+    page = context.new_page()
+    page.goto(site_url + "?w=forget")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.tap("#filters summary")
+    page.select_option("#sort", "alpha")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    page.tap("#filters summary")
+    page.evaluate("document.querySelector('#results .next').click()")
+    row = page.locator("#results .w").nth(39)
+    row.tap()
+    word = row.get_attribute("data-w")
+    expect(row).to_have_attribute("aria-expanded", "true")
+    page.evaluate("""() => {
+        const field = document.querySelector('#q');
+        field.value = 'unfinished search';
+        field.dispatchEvent(new Event('input'));
+        window.scrollTo(0, 2250);
+    }""")
+    page.wait_for_function("Math.abs(scrollY - 2250) < 4")
+    context.set_offline(True)
+    page.evaluate("document.querySelector('#t-pad').click()")
+    expect(page.locator("#t-pad")).to_have_attribute("aria-selected", "true")
+    page.fill("#pad", "night\nlight")
+    page.go_back()
+    expect(page.locator("#t-rhymes")).to_have_attribute("aria-selected", "true")
+    page.wait_for_function("Math.abs(scrollY - 2250) < 4")
+    page.go_forward()
+    expect(page.locator("#t-pad")).to_have_attribute("aria-selected", "true")
+    page.reload()
+    expect(page.locator("#pad")).to_have_value("night\nlight", timeout=30000)
+    page.wait_for_function("document.querySelector('#status').dataset.state === 'done'")
+    page.evaluate("document.querySelector('#t-rhymes').click()")
+    expect(page.locator("#status")).to_contain_text("forget")
+    expect(page.locator("#q")).to_have_value("unfinished search")
+    expect(page.locator("#sort")).to_have_value("alpha")
+    expect(page.locator(f'[data-w="{word}"]')).to_have_attribute("aria-expanded", "true")
+    page.wait_for_function("Math.abs(scrollY - 2250) < 4")
+    context.close()
 
 
 def test_accent_search_uses_index_and_keeps_variants(browser, site_url):
@@ -3602,3 +3652,151 @@ def test_embedded_index_offline(browser, site_url):
       }
     }""")
     page.close()
+
+
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_opening_vowel_and_first_syllable_offline(browser, site_url, width):
+    context = browser.new_context(viewport={"width": width, "height": 800}, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "?w=cat")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    context.set_offline(True)
+    page.tap("#filters summary")
+    page.select_option("#focusSound", "Opening vowel")
+    expect(page.locator('[data-w="cab"]')).to_be_visible()
+    page.select_option("#focusSound", "First syllable")
+    row = page.locator('[data-w="cattle"]')
+    row.tap()
+    expect(row.locator("..").locator(".info")).to_contain_text("K AE T · estimated boundary")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate(r"""async () => {
+        const list = async (word, focus, settings) => (await SoundSearch.run(word,
+           {focus, kind:"Words", ...settings})).rows;
+        const check = (rows, include, exclude, label) => {
+            const words = new Set(rows.map(row => row.word));
+            if (!include.every(w=>words.has(w)) || exclude.some(w=>words.has(w)))
+                throw Error("Unexpected opening matches for " + label);
+        };
+        check(await list("cat", "Opening vowel"), ["cab","catnip"], ["kit"], "cat/vowel");
+        check(await list("cat", "First syllable"), ["catnip","cattle"], ["cab","cater"], "cat/syllable");
+        check(await list("pack", "First syllable"), ["packet"], ["path"], "lax vowel");
+        check(await list("read", "First syllable", {pron:"0"}), ["red"], ["reed"], "chosen reading");
+        check(await list("read", "First syllable"), ["red","reed"], [], "alternate readings");
+        check(await list("pin", "Opening vowel", {accent:"PinPen"}), ["pen"], [], "merger");
+        check(await list("pin", "Opening vowel"), ["pink"], ["pen"], "separate vowels");
+        check(await list("cats cry", "First syllable", {kind:"My lyric lines",
+              lyrics:"cats sleep\ncat sleeps\ncab parked"}), ["cats sleep"],
+              ["cat sleeps","cab parked"], "first word boundary");
+        check(await list("cat", "Opening vowel", {mode:"Related words only"}),
+              [], ["cab"], "related only");
+        const restricted = await list("cat", "First syllable", {kind:"Words", syl:"2"});
+        if (!restricted.length || restricted.some(row => row.syl !== 2 || row.type !== "First syllable"))
+            throw Error("Syllable filter or result label failed");
+    }""")
+    context.close()
+
+
+def test_marked_and_possible_unmarked_broken_rhymes_offline(browser, site_url):
+    context = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "#pad")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    context.set_offline(True)
+    pad = page.locator("#pad")
+    song = ("I saw the king-\ndom on the rise\nI heard a wing\n\n"
+            "We watch the cat\nnip growing wild\nI wear a hat\n\n"
+            "The cool day\nlight across the hills\n\nAfter the rain came the bay\n\n"
+            "I drew some-\nthing in the mud")
+    pad.fill(song)
+    page.locator("#beats summary").tap()
+    notes = page.locator("#beats .links")
+    expect(notes).to_contain_text("Broken rhyme on lines 1–2 · king-dom · “king” rhymes with “wing” on line 3")
+    expect(notes).to_contain_text("Possible broken rhyme on lines 5–6 · cat-nip · “cat” rhymes with “hat” on line 7")
+    expect(notes).not_to_contain_text("day-light")
+    expect(notes).to_contain_text("Broken word on lines 14–15 · some-thing")
+    expect(pad).to_have_value(song)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    pad.fill("I saw the king\ndom on the rise\nI noticed a bluff")
+    expect(notes).to_have_text("")
+    context.close()
+
+
+def test_isolated_phone_preview(browser, site_url):
+    ctx=browser.new_context(viewport={"width":360,"height":800},has_touch=True,is_mobile=True)
+    pg=ctx.new_page()
+    errors=[]
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.goto(site_url+"#pad")
+    pg.evaluate("navigator.serviceWorker.ready")
+    pg.wait_for_function("!!navigator.serviceWorker.controller")
+    pg.fill("#pad","Original song")
+    pg.tap("#versions summary")
+    pg.tap("#snapshot")
+    pg.goto(site_url+"phone/?w=forget")
+    expect(pg.locator(".testflag")).to_be_visible()
+    expect(pg.locator("[data-w=regret]")).to_be_visible(timeout=30000)
+    pg.wait_for_function("navigator.serviceWorker.controller?.scriptURL.endsWith('/phone/sw.js')",timeout=30000)
+    pg.tap("#t-pad")
+    expect(pg.locator("#pad")).to_have_value("")
+    assert pg.evaluate("JSON.parse(localStorage.getItem('rhymer-snapshots-v1'))[0].text") == "Original song"
+    assert pg.evaluate("localStorage.getItem('phone-rhymer-snapshots-v1')") is None
+    pg.fill("#pad","A song of my own\nI walked home alone")
+    pg.tap("#versions summary")
+    pg.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    expect(pg.locator("#versions details summary")).to_contain_text("Auto")
+    pg.tap("#snapshot")
+    expect(pg.locator("#versions details summary")).to_contain_text("Saved")
+    pg.on("dialog",lambda dialog:dialog.accept())
+    pg.set_input_files("#importLyrics",{"name":"test.txt","mimeType":"text/plain","buffer":b"Another song"})
+    expect(pg.locator("#pad")).to_have_value("Another song")
+    pg.tap("#versions details summary")
+    pg.tap("#versions details button")
+    expect(pg.locator("#pad")).to_have_value("A song of my own\nI walked home alone")
+    ctx.set_offline(True)
+    pg.reload()
+    expect(pg.locator("#pad")).to_have_value("A song of my own\nI walked home alone",timeout=30000)
+    pg.goto(site_url+"#pad")
+    expect(pg.locator("#pad")).to_have_value("Original song",timeout=30000)
+    pg.tap("#versions summary")
+    expect(pg.locator("#versions details summary")).to_contain_text("Saved · Original song")
+    pg.goto(site_url+"phone/#pad")
+    pg.evaluate("""() => {
+      for(let i=0;i<22;i++) {
+        document.querySelector('#pad').value='Song '+i;
+        window.dispatchEvent(new Event('pagehide'));
+      }
+    }""")
+    pg.tap("#versions summary")
+    expect(pg.locator("#versions")).to_contain_text("A song of my own")
+    expect(pg.locator("#versions details summary").filter(has_text="Auto ·")).to_have_count(20)
+    assert not errors,errors
+    ctx.close()
+
+
+@pytest.mark.parametrize("fault", ["corrupt", "quota"])
+def test_draft_import_requires_a_saved_backup(browser, site_url, fault):
+    context = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "#pad")
+    page.fill("#pad", "Original lyrics\nKeep these exact words")
+    page.tap("#versions summary")
+    page.evaluate("""fault => {
+        const key = 'rhymer-snapshots-v1';
+        const setItem = Storage.prototype.setItem;
+        if (fault === 'corrupt') localStorage.setItem(key, '{unreadable');
+        else Storage.prototype.setItem = function(name, value) {
+            if (name === key) throw new DOMException('Full', 'QuotaExceededError');
+            return setItem.call(this, name, value);
+        };
+    }""", fault)
+    incoming = {"name": "song.txt", "mimeType": "text/plain", "buffer": b"Verse\nNew line"}
+    page.on("dialog", lambda dialog: dialog.accept())
+    page.set_input_files("#importLyrics", incoming)
+    warning = "Cannot read draft history" if fault == "corrupt" else "Version not saved"
+    expect(page.locator("#versions [role=status]")).to_contain_text(warning)
+    expect(page.locator("#pad")).to_have_value("Original lyrics\nKeep these exact words")
+    stored = page.evaluate("localStorage.getItem('rhymer-snapshots-v1')")
+    assert stored == ("{unreadable" if fault == "corrupt" else None)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    context.close()

@@ -43,6 +43,8 @@ window.songSheet = (() => {
     select("focusSound", "Match", [
       "End rhyme",
       "Beginning",
+      ["Opening vowel", "Opening through first vowel"],
+      ["First syllable", "First syllable (estimated)"],
       "Alliteration",
       "Assonance",
       "Vowel echoes",
@@ -193,6 +195,8 @@ window.songSheet = (() => {
     expanded = new Set(),
     restoreFirst = true,
     listener;
+  let resultScroll = saved.query === prior && Number.isFinite(saved.y) ? saved.y : 0;
+  history.scrollRestoration = "manual";
   // Keep drafts separate from submitted searches so reload never submits typed lyrics.
   let draft = null;
   const lineFields = ["prevLine", "curLine", "padPlan"];
@@ -213,13 +217,15 @@ window.songSheet = (() => {
       history.replaceState({ visit }, "");
   }
   function snapshot() {
+    if (document.body.dataset.tab === "rhymes" && status.dataset.state === "done")
+      resultScroll = scrollY;
     return {
       query: prior,
       filters: prefs(),
       view: rhymeView,
       theme: tSel.value,
       themed: tToggle.checked,
-      y: scrollY,
+      y: resultScroll,
       expanded: [...expanded],
       index,
       open: [...document.querySelectorAll(".drawer details[open]")].map(
@@ -250,6 +256,19 @@ window.songSheet = (() => {
       draft: q.value !== prior ? q.value : null,
       lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
       tab: location.hash,
+    });
+  }
+  function beforeTabChange(previous, next) {
+    if (previous === next) return;
+    if (previous === "rhymes" && status.dataset.state === "done") resultScroll = scrollY;
+    if (next !== "rhymes") return;
+    const request = ctrl;
+    requestAnimationFrame(() => {
+      if (document.body.dataset.tab === "rhymes" && request === ctrl &&
+          status.dataset.state === "done") {
+        scrollTo({ top: resultScroll, behavior: "instant" });
+        persist();
+      }
     });
   }
   function restore() {
@@ -283,6 +302,7 @@ window.songSheet = (() => {
       rememberVisit();
       visit = nextVisit();
       prior = "";
+      resultScroll = 0;
       index = 0;
       expanded.clear();
       $("#readAs").value = "";
@@ -816,11 +836,16 @@ window.songSheet = (() => {
         }
         requestAnimationFrame(() => {
           if (signal.aborted) return;
-          scrollTo({ top: resume.y || 0, behavior: "instant" });
+          resultScroll = resume.y || 0;
+          if (document.body.dataset.tab === "rhymes")
+            scrollTo({ top: resultScroll, behavior: "instant" });
           persist();
         });
       }
-      if (!restoring) persist();
+      if (!restoring) {
+        if (changed) resultScroll = 0;
+        persist();
+      }
     } catch (e) {
       if (!signal.aborted) {
         window.deviceHealth?.log("Search", e);
@@ -915,7 +940,9 @@ window.songSheet = (() => {
         " · " +
         x.strength +
         "/100 · " +
-        (["Beginning", "Alliteration"].includes(x.type)
+        (x.opening
+          ? x.opening + (x.type === "First syllable" ? " · estimated boundary" : "")
+          : x.type === "Beginning"
           ? x.original[0] + " → " + x.raw[0]
           : x.type === "Embedded"
           ? ending(x.adjustedQuery) + " within " + x.adjustedWord.map(strip).join(" ")
@@ -1506,6 +1533,57 @@ window.songSheet = (() => {
     $("#readingFeedback").textContent = "Line " + (+i+1) + ", word " + (+j+1) + " · " + soundPick.selectedOptions[0].text;
     padAnalyze();
   };
+  function brokenLineNotes(stanza, W, isV, strip, tail) {
+    const splits = [];
+    for (let i = 1; i < stanza.length; i++) {
+      const [previous, number] = stanza[i - 1];
+      const left = previous.text.match(/\b([a-z]+)([-‐‑])?\s*$/i);
+      const right = stanza[i][0].text.match(/^\s*([a-z]+)\b/i);
+      if (!left || !right) continue;
+      const before = left[1].toLowerCase(), after = right[1].toLowerCase();
+      const marked = !!left[2];
+      const entry = W.info.get(before + after);
+      if (entry?.conf !== "dict" || (!marked && (!entry.pos.length || before.length < 2 || after.length < 2)))
+        continue;
+      splits.push({ before, after, entry, marked, number });
+    }
+    if (!splits.length) return [];
+    const rhymeKey = reading => tail(reading).map(strip).join(" ") + "/" +
+      SoundSearch.stress(tail(reading)).replaceAll("2", "1");
+    const ends = new Map();
+    for (const [line, number] of stanza) {
+      const word = line.words.at(-1);
+      if (!word?.known) continue;
+      const prons = W.info.get(word.norm)?.prons || [];
+      const active = word.selected == null ? prons : prons.slice(word.selected, word.selected + 1);
+      for (const reading of active) {
+        if (!reading.some(isV)) continue;
+        const key = rhymeKey(reading);
+        if (!ends.has(key)) ends.set(key, []);
+        // Two different spellings are enough to find a non-repeated peer.
+        const peers = ends.get(key);
+        if (peers.length < 2 && !peers.some(peer => peer.word === word.norm))
+          peers.push({ word: word.norm, number });
+      }
+    }
+    const notes = [];
+    for (const { before, after, entry, marked, number } of splits) {
+      const fragment = W.info.get(before);
+      const readings = fragment?.conf === "dict" ? fragment.prons : [];
+      let peer;
+      for (const reading of readings) {
+        if (!reading.some(isV) || !entry.prons.some(whole =>
+          whole.length > reading.length && whole.slice(reading.length).some(isV) &&
+          reading.every((phone, i) => strip(phone) === strip(whole[i])))) continue;
+        peer = ends.get(rhymeKey(reading))?.find(other => other.word !== before && other.number !== number);
+        if (peer) break;
+      }
+      const split = `lines ${number}–${number + 1} · ${before}-${after}`;
+      if (peer) notes.push(`${marked ? "Broken rhyme" : "Possible broken rhyme"} on ${split} · “${before}” rhymes with “${peer.word}” on line ${peer.number}`);
+      else if (marked) notes.push(`Broken word on ${split}`);
+    }
+    return notes;
+  }
   function scan(lines) {
     if (analyzedText !== pad.value) $("#readingFeedback").textContent = "";
     analyzedText = pad.value;
@@ -1527,8 +1605,11 @@ window.songSheet = (() => {
     // A repeated hook should yield a line list instead of every pair.
     const groups = new Map();
     const links = [];
-    const { W, isV, strip } = soundData();
+    const { W, isV, strip, tail } = soundData();
+    let stanza = [];
     function flushGroups() {
+      links.push(...brokenLineNotes(stanza, W, isV, strip, tail));
+      stanza = [];
       const seen = new Set();
       for (const group of [...groups.values()].reverse()) {
         if (!group.distinct) continue;
@@ -1544,24 +1625,8 @@ window.songSheet = (() => {
         flushGroups();
         continue;
       }
+      stanza.push([line, i + 1]);
       const last = line.words.at(-1).norm;
-      const next = lines[i + 1]?.words?.[0]?.norm;
-      if (
-        next &&
-        /-\s*$/.test(line.text) &&
-        W.info.get(last + next)?.conf === "dict"
-      ) {
-        links.push(
-          "Broken word on lines " +
-            (i + 1) +
-            "–" +
-            (i + 2) +
-            " · " +
-            last +
-            "-" +
-            next,
-        );
-      }
       // A missing reading breaks the suffix. Skipping it would splice
       // separate sounds together or even rhyme the wrong final word.
       const suffix = [];
@@ -1631,5 +1696,5 @@ window.songSheet = (() => {
       bars.join("");
     return estimates;
   }
-  return { find, restore, beforeBank, scan, padReadings };
+  return { find, restore, beforeTabChange, beforeBank, scan, padReadings };
 })();

@@ -41,6 +41,9 @@ window.SoundSearch = (() => {
           tokens = word.split(" ");
         if (tokens.some((t) => !W.info.has(t) || W.info.get(t).conf === "g2p"))
           continue;
+        const firstReading = W.info.get(tokens[0]).prons.find(p =>
+          p.length < ph.length && p.every((phone, i) =>
+            phone.replace(/[012]$/, "") === ph[i].replace(/[012]$/, "")));
         add(index, keys(ph).asson, [
           word,
           {
@@ -48,6 +51,7 @@ window.SoundSearch = (() => {
             freq: Math.min(...tokens.map((t) => W.info.get(t).freq)),
             pos: [],
             conf: "phrase",
+            firstEnd: firstReading?.length,
           },
         ]);
       }
@@ -149,7 +153,7 @@ window.SoundSearch = (() => {
     let informal = stretched || restored,
       missing = [],
       variants = [],
-      estimated = false;
+      estimated = false, firstEnd;
     for (const [i, t] of tokens.entries()) {
       let record = W.info.get(t),
         drop = false;
@@ -170,9 +174,12 @@ window.SoundSearch = (() => {
       const prons = fixed?.has(i) ? [fixed.get(i)] : record.prons;
       if (i === tokens.length - 1)
         variants = prons.map((raw) => prefix.concat(reading(raw)));
-      else prefix.push(...reading(prons[0]));
+      else {
+        prefix.push(...reading(prons[0]));
+        if (!i) firstEnd = prefix.length;
+      }
     }
-    const result = { tokens, last, variants, missing, informal, estimated };
+    const result = { tokens, last, variants, missing, informal, estimated, firstEnd };
     // All final-word alternatives share this prefix. Keep its boundary even
     // when the writer overrides the spelling with a different word count.
     result.finalStart = missing.length ? 0 : prefix.length;
@@ -437,6 +444,40 @@ window.SoundSearch = (() => {
     firstPhones.set(W, buckets);
     return buckets;
   }
+
+  // English onsets are limited to clusters attested at the start of common
+  // dictionary words. The boundary remains an estimate for compounds and
+  // other words whose morphological boundary differs from the sound pattern.
+  const onsetInventories = new WeakMap();
+  function knownOnsets(W) {
+    if (onsetInventories.has(W)) return onsetInventories.get(W);
+    const onsets = new Set();
+    for (const record of W.info.values()) {
+      if (record.conf !== "dict" || record.freq < 3 || !record.pos.length) continue;
+      for (const phones of record.prons) {
+        const vowel = phones.findIndex(p => /[012]$/.test(p));
+        if (vowel > 1) onsets.add(phones.slice(0, vowel).join(" "));
+      }
+    }
+    onsetInventories.set(W, onsets);
+    return onsets;
+  }
+  function openingKey(phones, focus, isV, strip, onsets) {
+    const vowel = phones.findIndex(isV);
+    if (vowel < 0) return "";
+    if (focus === "Alliteration") return phones.slice(0, vowel).join(" ");
+    let stop = vowel + 1;
+    if (focus === "First syllable") {
+      const next = phones.findIndex((p, i) => i > vowel && isV(p));
+      if (next === -1) stop = phones.length;
+      else {
+        // Keep the first consonant after a stressed lax vowel in the coda.
+        if (stop < next && /^(AE|AH|EH|IH|UH)[12]$/.test(phones[vowel])) stop++;
+        while (next - stop > 1 && !onsets.has(phones.slice(stop, next).join(" "))) stop++;
+      }
+    }
+    return phones.slice(0, stop).map(strip).join(" ");
+  }
   // Echoes can start after the stressed vowel or before it. The stressed
   // rhyme index cannot retrieve both. Share one unadjusted index across accents.
   const phraseEchoes = new WeakMap();
@@ -608,6 +649,7 @@ window.SoundSearch = (() => {
       }
       query.variants = alt.variants;
       query.finalStart = alt.finalStart;
+      query.firstEnd = alt.firstEnd;
       query.estimated = false;
       query.informal = true;
       query.missing = [];
@@ -627,12 +669,20 @@ window.SoundSearch = (() => {
     const vowelMinimum = o.match === "v2" ? 2 : o.match === "v3" ? 3 : 0;
     const strictMinimum = vowelMinimum ? 0 : Number(o.match || 0);
     const queryText = query.tokens.join(" ");
-    const beginning = focus === "Beginning" || focus === "Alliteration";
-    const onset = p => p.slice(0, p.findIndex(isV)).join(" ");
+    const syllableOpening = focus === "First syllable";
+    const detailedOpening = syllableOpening || focus === "Opening vowel" || focus === "Alliteration";
+    const beginning = focus === "Beginning" || detailedOpening;
     const allowHalf = minimum <= HALF;
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
+    const onsets = syllableOpening ? knownOnsets(W) : null;
+    // A word boundary caps the first syllable of a phrase, even if part of
+    // the first word could otherwise form an onset with the next word.
+    const opening = (raw, adjusted, firstEnd) => openingKey(
+      syllableOpening && firstEnd ? adapt(raw.slice(0, firstEnd)) : adjusted,
+      focus, isV, strip, onsets,
+    );
     const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false };
     if (!alt && (query.missing.length || query.estimated)) {
       // Keep source offsets even when numbers or performed spellings expand.
@@ -714,7 +764,8 @@ window.SoundSearch = (() => {
       const echoTarget = echo && echoKey(target);
       if (echo && !echoTarget && mode === "Rhymes only") continue;
       const initial = beginning ? strip(target[0]) : "";
-      const cluster = focus === "Alliteration" ? onset(target) : "";
+      const targetOpening = detailedOpening ? opening(original, target, query.firstEnd) : "";
+      if (detailedOpening && !targetOpening && mode === "Rhymes only") continue;
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
         secondary > 0 ? end.slice(secondary).map(strip).join(" ") : "";
@@ -766,6 +817,7 @@ window.SoundSearch = (() => {
               freq: 0,
               conf: "line",
               tokens: chunk.tokens,
+              firstEnd: chunk.firstEnd,
               finalStart: chunk.finalStart,
             }]);
           }
@@ -892,8 +944,9 @@ window.SoundSearch = (() => {
         if (o.only && o.theme && !on) continue;
         for (const raw of record.prons) {
           const ph = adapt(raw);
-          const initialMatch = beginning && strip(ph[0]) === initial &&
-            (focus !== "Alliteration" || (cluster && onset(ph) === cluster));
+          let initialMatch = beginning && strip(ph[0]) === initial;
+          if (initialMatch && detailedOpening)
+            initialMatch = !!targetOpening && opening(raw, ph, record.firstEnd) === targetOpening;
           if (beginning && !initialMatch && !related.has(word)) continue;
           const echoMatch = echoTarget && echoKey(ph) === echoTarget;
           if (echo && !echoMatch && !related.has(word)) continue;
@@ -932,10 +985,10 @@ window.SoundSearch = (() => {
                        strip(target.at(-1 - run)) === strip(ph.at(-1 - run))) run++;
                 strength = 35 + 5 * run + (beat.slice(-2) === meter.slice(-2) ? 8 : 0);
               }
-            } else if (focus === "Alliteration") {
+            } else if (detailedOpening) {
               if (initialMatch) {
                 strength = 86;
-                type = "Alliteration";
+                type = focus;
               }
             } else if (focus === "Beginning") {
               if (initialMatch) {
@@ -1113,6 +1166,7 @@ window.SoundSearch = (() => {
               syl,
               m,
               shared,
+              opening: initialMatch ? targetOpening : "",
               mosaic,
               crossWord,
               on,
