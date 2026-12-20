@@ -3880,6 +3880,36 @@ def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, sit
     context.close()
 
 
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_closed_compound_spellings_and_senses_offline(browser, site_url, engine, width):
+    with browser.new_context(viewport={"width": width, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=worker")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        assert page.evaluate("async () => (await fetch('data/definitions/c.json')).ok")
+        context.set_offline(True)
+
+        for query, closed, hyphenated in [
+            ("worker", "coworker", "co-worker"),
+            ("fire", "ceasefire", "cease-fire"),
+        ]:
+            rows = page.evaluate("""async query => (await SoundSearch.run(query, {
+                kind: "Words", range: 0, pos: "n"
+            })).rows.map(({word, strength}) => [word, strength])""", query)
+            assert rows.count([closed, 100]) == rows.count([hyphenated, 100]) == 1
+            result = engine.rhymes(query, limit=5000, verified_words=True)
+            assert {closed, hyphenated} <= {row["word"] for row in result["perfect"]}
+            assert engine.info[closed]["prons"] == engine.info[hyphenated]["prons"]
+
+        row = page.locator('#results [data-w="coworker"]')
+        row.tap(timeout=15000)
+        senses = row.locator("..").locator(".senses")
+        expect(senses).to_contain_text("Also spelled co-worker")
+        expect(senses).to_contain_text("colleague")
+        expect(senses.get_by_role("link", name="WordNet 3.0 · Princeton University")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def test_result_definition_lookup_sends_only_the_chosen_word(browser, site_url):
     page = browser.new_page(viewport={"width": 320, "height": 800}, has_touch=True)
     requests = []

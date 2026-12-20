@@ -799,3 +799,9 @@ Based on e2e022d. Three vocabulary audits, index counts, offline comparisons and
 ### P68 · December 20, 2026
 
 Based on 91d9a2e. Three focused runs each passed nine browser cases, including the new offline regression at 320, 360 and 412 CSS pixels. See [acceptance evidence](acceptance.md) for covered fixtures and the dictionary size comparison.
+
+- [x] 17.110 Recover ceasefire and coworker as verified nouns with offline WordNet senses and exact search results at the tested phone widths. · **P69**
+
+### P69 · December 20, 2026
+
+Based on 559ec84. Three focused runs passed nine browser cases each. The complete index comparison found two changed noun tags. The rest of 17.106 remains open for contextual and dialect review.

@@ -50,6 +50,13 @@ RARE_ENTRIES = {
     "empurple": ("IH0 M P ER1 P AH0 L", "v", "To give something a purple hue or to turn purple.", "Merriam-Webster"),
 }
 
+# Reviewed noun spelling variants with identical bundled readings. The source
+# supplies WordNet senses, but both spellings keep their original frequencies.
+CLOSED_COMPOUNDS = {
+    "ceasefire": "cease-fire",
+    "coworker": "co-worker",
+}
+
 with open(os.path.join(D, "informal-words.json"), encoding="utf-8") as source:
     INFORMAL_WORDS = json.load(source)
 
@@ -174,6 +181,10 @@ def zipf(count, total):  # zipf-like scale 0..~8
 
 def build():
     prons, freq, pos, conf = load()
+    for closed, hyphenated in CLOSED_COMPOUNDS.items():
+        if (conf.get(closed) != "dict" or conf.get(hyphenated) != "dict"
+                or prons[closed] != prons[hyphenated] or "n" not in pos.get(hyphenated, ())):
+            raise ValueError(f"Review the compound spelling {closed} and its reference {hyphenated}")
     for word, (reading, _, _, _) in RARE_ENTRIES.items():
         if word in prons:
             # A reviewed gloss can supply a missing part of speech without
@@ -201,12 +212,14 @@ def build():
         # Keep reviewed tags local to the exact spelling. Feeding them to
         # infer_pos would also retag existing names such as Chilvers.
         wp = {RARE_ENTRIES[w][1]} if w in RARE_ENTRIES else pos.get(w) or infer_pos(w, pos)
+        if w in CLOSED_COMPOUNDS:
+            wp = wp | {"n"}
         if w in INFORMAL_WORDS:
             wp = wp | set(INFORMAL_WORDS[w]["pos"])
         informal = w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES
         if (informal or w in DOUBLE_CONTRACTIONS) and conf[w] == "derived":
             wp = {"v"}
-        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and w not in RARE_ENTRIES and w not in INFORMAL_WORDS and bool(wp),
+        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and w not in RARE_ENTRIES and w not in INFORMAL_WORDS and w not in CLOSED_COMPOUNDS and bool(wp),
                        segs=[segments(ph) for ph in pl],
                        len=len(w), prons=[" ".join(ph) for ph in pl])
         seen = set()

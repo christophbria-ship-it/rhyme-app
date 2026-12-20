@@ -1120,6 +1120,9 @@ window.songSheet = (() => {
         }));
         blocks = references.join("");
       }
+      const spelling = entries._spellings?.[word];
+      if (blocks && spelling)
+        blocks = "<p>Also spelled " + esc(spelling) + "</p>" + blocks;
       box.innerHTML = blocks
         ? blocks + '<a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a>'
         : "<p>No WordNet entry for this form.</p>";
