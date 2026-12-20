@@ -30,7 +30,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 1.11 Compound rhymes · **P30**
 - [x] 1.12 Internal rhymes late in a line · **M**
 - [x] 1.13 Mosaic rhymes · **P30**
-- [ ] 1.14 Broken rhymes including unmarked breaks
+- [x] 1.14 Broken rhymes including unmarked breaks · **P68**
 - [x] 1.15 Additive rhymes · **L**
 - [x] 1.16 Subtractive rhymes · **L**
 - [x] 1.17 Assonance · **F**
@@ -174,10 +174,10 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 5.6 Verify complete-song behavior at and beyond documented limits · **P38**
 - [x] 5.7 Recognize the tested AA rhyme pattern · **U**
 - [x] 5.8 Identify potential internal rhymes within a line · **M**
-- [ ] 5.9 Identify multisyllabic opportunities
-- [ ] 5.10 Identify lyric syllable counts
-- [ ] 5.11 Identify lyric cadence
-- [ ] 5.12 Identify repeated vocabulary
+- [x] 5.9 Identify multisyllabic opportunities · **P68**
+- [x] 5.10 Identify lyric syllable counts · **P68**
+- [x] 5.11 Identify lyric cadence · **P68**
+- [x] 5.12 Identify repeated vocabulary · **P68**
 - [x] 5.13 Offer compatible replacement words by dictionary sense · **D**
 - [ ] 5.14 Identify possible rhyme combinations
 - [ ] 5.15 Keep intelligent suggestions optional
@@ -267,7 +267,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 8.13 Avoid cheap-looking gradients
 - [ ] 8.14 Avoid generic AI-generated aesthetics
 - [x] 8.15 Clean vertical numbering from 1 through 30 in the common view · **O**
-- [ ] 8.16 Verify displayed counts for the six sample rows and word and syllable alignment in every row
+- [x] 8.16 Verify displayed counts for the six sample rows and word and syllable alignment in every row · **P68**
 - [x] 8.17 Verify Regret has an engine count of 2 syllables · **T**
 - [x] 8.18 Verify Upset has an engine count of 2 syllables · **T**
 - [x] 8.19 Verify Debt has an engine count of 1 syllable · **T**
@@ -361,7 +361,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.22 Test misspelling fogret · **S**
 - [x] 12.23 Test regional pronunciation adjustments · **I**
 - [x] 12.24 Test multisyllabic lyrics · **P28**
-- [ ] 12.25 Check quoted lyrics, elisions and slang in full verses
+- [x] 12.25 Check quoted lyrics, elisions and slang in full verses · **P68**
 - [x] 12.26 Check misspellings and regional variants in multisyllabic lyrics · **P28**
 - [x] 12.27 Measure exact-ending consistency · **A**
 - [ ] 12.28 Measure actual rhyme accuracy against independently reviewed examples
@@ -793,3 +793,9 @@ Based on 0b6001d. Three runs each of 227 cases and 25 browser functions, three p
 ### P67 · December 18, 2026
 
 Based on e2e022d. Three vocabulary audits, index counts, offline comparisons and regression passes are recorded in [acceptance evidence](acceptance.md). The audit verifies the omissions analysis only. Individual tag corrections and representative mobile timings remain open.
+
+- [x] 17.109 Find distinct multisyllabic line endings that share a final word while excluding repeated phrases, unknown readings and matches across blank stanzas. · **P68**
+
+### P68 · December 20, 2026
+
+Based on 91d9a2e. Three focused runs each passed nine browser cases, including the new offline regression at 320, 360 and 412 CSS pixels. See [acceptance evidence](acceptance.md) for covered fixtures and the dictionary size comparison.

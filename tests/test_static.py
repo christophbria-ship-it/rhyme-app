@@ -2024,6 +2024,39 @@ def test_estimated_cadence_and_density_offline(browser, site_url, engine):
     page.close()
 
 
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_multisyllable_suffix_with_same_last_word_offline(browser, site_url, width):
+    with browser.new_context(viewport={"width": width, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "#pad")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        pad = page.locator("#pad")
+        notes = page.locator("#beats .links")
+        page.locator("#beats summary").tap()
+
+        verse = "[Verse]\nTake it back\nMake it back\nWe take it back"
+        pad.fill(verse)
+        expect(notes).to_have_text("Lines 2, 3, 4 · 3 matching syllables")
+        expect(pad).to_have_value(verse)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        expect(page.locator("#padLines [data-n='2'] .syl")).to_have_text("3")
+        expect(page.locator("#padLines [data-n='4'] .syl")).to_have_text("4")
+        expect(page.locator("#beats div")).to_contain_text("back ×3")
+        expect(page.locator("#beats div")).to_contain_text("4 · ● ● ● ●")
+
+        for verse, analysis in [
+            ("Just take it back\nPlease take it back", "2 lines · 8 words"),
+            ("Take it back\n\nMake it back", "Scheme A A"),
+            ("Take zzqx back\nMake zzqx back", "Estimated readings for 2 words"),
+        ]:
+            pad.fill(verse)
+            expect(page.locator("#padStats")).to_contain_text(analysis)
+            expect(notes).to_be_empty()
+            expect(pad).to_have_value(verse)
+
+
 def test_consistent_stanza_readings_offline(browser, site_url, engine):
     page = browser.new_page()
     page.goto(site_url + "?w=forget")

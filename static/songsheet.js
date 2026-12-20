@@ -1652,25 +1652,31 @@ window.songSheet = (() => {
         continue;
       }
       stanza.push([line, i + 1]);
-      const last = line.words.at(-1).norm;
       // A missing reading breaks the suffix. Skipping it would splice
       // separate sounds together or even rhyme the wrong final word.
       const suffix = [];
       for (let j = line.words.length - 1; j >= Math.max(0, line.words.length - 5); j--) {
         const word = line.words[j], record = W.info.get(word.norm);
         if (!word.known || record?.conf === "g2p" || !record?.prons[word.selected ?? 0]?.length) break;
-        suffix.unshift(record.prons[word.selected ?? 0]);
+        suffix.unshift({ word: word.norm, phones: record.prons[word.selected ?? 0] });
       }
-      const ph = suffix.flat();
-      let count = 0;
-      for (let j = ph.length - 1; j >= 0; j--) {
-        if (!isV(ph[j]) || ++count < 2) continue;
-        const key = ph.slice(j).map(strip).join(" ");
-        if (!groups.has(key))
-          groups.set(key, { count, last, lines: [], distinct: false });
-        const group = groups.get(key);
-        group.lines.push(i + 1);
-        if (last !== group.last) group.distinct = true;
+      const phones = suffix.flatMap(reading => reading.phones);
+      let count = 0, offset = phones.length;
+      for (let j = suffix.length - 1; j >= 0; j--) {
+        const reading = suffix[j];
+        offset -= reading.phones.length;
+        for (let k = reading.phones.length - 1; k >= 0; k--) {
+          if (!isV(reading.phones[k]) || ++count < 2) continue;
+          const key = phones.slice(offset + k).map(strip).join(" ");
+          // Compare the words contributing to this sound, so a common last
+          // word does not hide a rhyme or turn a repeated phrase into one.
+          const words = suffix.slice(j).map(reading => reading.word).join(" ");
+          if (!groups.has(key))
+            groups.set(key, { count, words, lines: [], distinct: false });
+          const group = groups.get(key);
+          group.lines.push(i + 1);
+          if (words !== group.words) group.distinct = true;
+        }
       }
     }
     flushGroups();
