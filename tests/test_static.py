@@ -3575,12 +3575,16 @@ def test_offline_pack_repairs_existing_entries(browser, site_url):
     page.goto(site_url + "?w=forget")
     page.evaluate("navigator.serviceWorker.ready")
     page.wait_for_function("!!navigator.serviceWorker.controller")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.locator("#devicePanel summary").tap()
     button = page.locator("#pack")
     state = page.locator("#packState")
     expect(state).to_contain_text("files left")
     saved_message = "Saved for offline"
-    button.tap()
+    # Set up the complete pack before testing repair with touch.
+    expect(button).to_be_enabled()
+    button.click()
+    expect(state).to_contain_text(re.compile(r"Checking offline files|Verified \d+ of|Saved for offline"))
     expect(state).to_contain_text(saved_message, timeout=60000)
     repair_label = "Check and repair offline data"
     expect(button).to_have_text(repair_label)
@@ -4152,8 +4156,12 @@ def test_isolated_phone_preview(browser, site_url):
     pg.evaluate("navigator.serviceWorker.ready")
     pg.wait_for_function("!!navigator.serviceWorker.controller")
     pg.fill("#pad","Original song")
+    expect(pg.locator("#padStats")).to_contain_text("1 line")
     pg.tap("#versions summary")
-    pg.tap("#snapshot")
+    # Confirm the manual stable-site fixture before a navigation can autosave it.
+    pg.locator("#snapshot").click()
+    expect(pg.locator("#versions p[role=status]")).to_have_text("Version saved.")
+    expect(pg.locator("#versions details summary")).to_contain_text("Saved · Original song")
     pg.goto(site_url+"phone/?w=forget")
     expect(pg.locator(".testflag")).to_be_visible()
     expect(pg.locator("[data-w=regret]")).to_be_visible(timeout=30000)
