@@ -3844,6 +3844,49 @@ def test_marked_and_possible_unmarked_broken_rhymes_offline(browser, site_url):
     context.close()
 
 
+def test_match_details_explain_the_selected_sound_offline(browser, site_url):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=cat")
+        expect(page.locator("#status strong")).to_have_text("cat", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.locator("#filters summary").tap()
+
+        for focus, word, sound in [
+            ("Assonance", "hat", "Shared ending vowels · AE"),
+            ("Consonance", "hat", "Shared ending consonants · T"),
+            ("Beginning", "cap", "Shared first sounds · K AE"),
+            ("End rhyme", "hat", "AE T → AE T"),
+        ]:
+            page.select_option("#focusSound", focus)
+            row = page.locator(f'#results [data-w="{word}"]')
+            row.tap(timeout=8000)
+            info = row.locator("..").locator(".info")
+            expect(info.locator("strong").first).to_contain_text(sound)
+            expect(info.locator("strong").first).to_contain_text("/100")
+            expect(info.locator(".pronunciation")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        page.fill("#q", "forget")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("forget")
+        regret = page.locator('#results [data-w="regret"]')
+        regret.tap(timeout=8000)
+        pronunciation = regret.locator("..").locator(".pronunciation")
+        expect(pronunciation).to_have_attribute("title", "Estimated syllable breaks")
+        assert len(pronunciation.inner_text().split(" · ")) == 2
+        expect(regret).to_contain_text("2 syll.")
+
+        page.evaluate("""async () => {
+          for (const [query, word] of [["bet", "debt"], ["night", "knight"], ["right", "write"]]) {
+            const {rows} = await SoundSearch.run(query, {kind:"Words", range:0});
+            const match = rows.find(row => row.word === word);
+            if (match?.strength !== 100) throw Error("Missing silent-letter match " + query + " / " + word);
+          }
+        }""")
+
+
 def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, site_url):
     context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True)
     page = context.new_page()
@@ -3870,7 +3913,12 @@ def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, sit
     expect(hot.get_by_role("list", name="Usage examples").first).to_be_attached()
     expect(hot.locator(".senses")).to_contain_text("Synonyms")
     expect(hot.locator("strong").first).to_contain_text("100/100")
+    expect(hot).to_contain_text("adjective")
 
+    cat = show("hat", "cat")
+    expect(cat.locator(".senses")).to_contain_text("Related expressions · true cat")
+
+    show("not", "hot")
     context.set_offline(True)
     page.reload()
     expect(page.locator('[data-w="hot"]')).to_have_attribute("aria-expanded", "true", timeout=30000)

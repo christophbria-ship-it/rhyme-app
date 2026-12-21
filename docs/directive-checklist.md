@@ -87,7 +87,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.19 Acronyms
 - [ ] 2.20 Compound words
 - [ ] 2.21 Hyphenated words
-- [ ] 2.22 Numbers pronounced aloud across formats
+- [x] 2.22 Numbers pronounced aloud across formats · **P70**
 - [ ] 2.23 Recognizable non-dictionary expressions
 - [ ] 2.24 Commonly spoken phonetic variations
 - [ ] 2.25 American English coverage
@@ -113,7 +113,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 3.4 Match syllable stress · **F**
 - [x] 3.5 Account for sound placement at both ends · **F**
 - [x] 3.6 Account for alternate pronunciations · **S**
-- [ ] 3.7 Handle silent letters
+- [x] 3.7 Handle silent letters · **P70**
 - [ ] 3.8 Handle dropped consonants
 - [x] 3.9 Recognize stretched vowels · **P28**
 - [x] 3.10 Handle connected speech in tested contractions · **L**
@@ -137,7 +137,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 3.28 Return Something I said for Forget · **S**
 - [x] 3.29 Evaluate the relative order of all eleven examples by phonetic compatibility · **P35**
 - [x] 3.30 Widen matches incrementally at tested slider boundaries · **B**
-- [ ] 3.31 Keep the strongest initial suggestions useful as searches widen
+- [x] 3.31 Keep the strongest initial suggestions useful as searches widen · **P70**
 
 ## 4. Optional search controls
 
@@ -157,7 +157,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 4.14 Part of speech · **F**
 - [x] 4.15 Emotional tone with the grief fixture · **M**
 - [ ] 4.16 Musical genre
-- [ ] 4.17 Thematic relevance
+- [x] 4.17 Thematic relevance · **P70**
 - [x] 4.18 Rhythmic compatibility · **F**
 - [x] 4.19 Exact to creative slider with tested thresholds · **B**
 - [ ] 4.20 Validate continuous perceived strength across the full slider
@@ -190,19 +190,19 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 ## 6. Dictionary, thesaurus and modes
 
 - [x] 6.1 Expand available WordNet definitions in one tap · **H**
-- [ ] 6.2 Pronunciation for each result where available
+- [x] 6.2 Pronunciation for each result where available · **P70**
 - [ ] 6.3 Audio pronunciation where available
-- [ ] 6.4 Syllable breakdown
+- [x] 6.4 Syllable breakdown · **P70**
 - [x] 6.5 Stressed syllables · **P29**
-- [ ] 6.6 Parts of speech
-- [ ] 6.7 Synonyms
-- [ ] 6.8 Antonyms
-- [ ] 6.9 Example usage
-- [ ] 6.10 Related expressions
+- [x] 6.6 Parts of speech · **P70**
+- [x] 6.7 Synonyms · **P70**
+- [x] 6.8 Antonyms · **P70**
+- [x] 6.9 Example usage · **P70**
+- [x] 6.10 Related expressions · **P70**
 - [x] 6.11 Alternative pronunciations · **P29**
-- [ ] 6.12 Rhyme classification
-- [ ] 6.13 Rhyme strength
-- [ ] 6.14 Explain why a match rhymes
+- [x] 6.12 Rhyme classification · **P70**
+- [x] 6.13 Rhyme strength · **P70**
+- [x] 6.14 Explain why a match rhymes · **P70**
 - [ ] 6.15 Expose all available details in a single tap
 - [x] 6.16 Rhymes only mode · **S**
 - [x] 6.17 Related words only mode · **S**
@@ -212,7 +212,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 ## 7. Mobile experience and continuity
 
 - [ ] 7.1 Design primarily for smartphones including Samsung Galaxy A16
-- [ ] 7.2 Verify mobile-first layout in portrait and landscape
+- [x] 7.2 Verify mobile-first layout in portrait and landscape · **P70**
 - [ ] 7.3 Effortless one-handed operation
 - [ ] 7.4 Large comfortable touch targets throughout
 - [ ] 7.5 Immediate search response
@@ -241,21 +241,21 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.28 Undo saved-word and collection changes · **P34**
 - [x] 7.29 Offline search after service-worker reload · **O**
 - [ ] 7.30 Verify offline coverage of every feasible tool
-- [ ] 7.31 Restore the submitted search automatically
-- [ ] 7.32 Restore filters automatically
-- [ ] 7.33 Restore scroll position automatically
+- [x] 7.31 Restore the submitted search automatically · **P70**
+- [x] 7.32 Restore filters automatically · **P70**
+- [x] 7.33 Restore scroll position automatically · **P70**
 - [x] 7.34 Restore expanded results after reload · **H**
-- [ ] 7.35 Verify all four states when navigating between screens
+- [x] 7.35 Verify all four states when navigating between screens · **P70**
 - [ ] 7.36 Verify all four states when switching applications
-- [ ] 7.37 Verify all four states on refresh
+- [x] 7.37 Verify all four states on refresh · **P70**
 - [ ] 7.38 Verify all four states on returning later
 
 ## 8. Visual design
 
 - [ ] 8.1 Polished, timeless professional interface
-- [ ] 8.2 Warm dark-cream or beige background
+- [x] 8.2 Warm dark-cream or beige background · **P70**
 - [ ] 8.3 Rich readable brown typography
-- [ ] 8.4 Subtle borders around individual results
+- [x] 8.4 Subtle borders around individual results · **P70**
 - [ ] 8.5 Comfortable spacing
 - [ ] 8.6 Excellent contrast in every state
 - [ ] 8.7 Clear visual hierarchy
@@ -357,7 +357,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.18 Butterfly returns fly · **S**
 - [x] 12.19 Underground returns ground · **S**
 - [x] 12.20 Test complete phrases · **S**
-- [ ] 12.21 Test slang
+- [x] 12.21 Test slang · **P70**
 - [x] 12.22 Test misspelling fogret · **S**
 - [x] 12.23 Test regional pronunciation adjustments · **I**
 - [x] 12.24 Test multisyllabic lyrics · **P28**
@@ -805,3 +805,7 @@ Based on 91d9a2e. Three focused runs each passed nine browser cases, including t
 ### P69 · December 20, 2026
 
 Based on 559ec84. Three focused runs passed nine browser cases each. The complete index comparison found two changed noun tags. The rest of 17.106 remains open for contextual and dialect review.
+
+### P70 · December 21, 2026
+
+Based on 9953e42. Three focused runs each passed 15 browser cases covering sound explanations, word references, search ranking, theme filtering, spoken numbers, slang, phone layouts and restoration. See [acceptance evidence](acceptance.md) for the tested fixtures and limits.

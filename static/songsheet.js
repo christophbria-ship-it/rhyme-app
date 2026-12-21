@@ -916,6 +916,24 @@ window.songSheet = (() => {
     };
     box.replaceChildren("WordNet unavailable. Check your connection. ", retry);
   }
+  function matchSounds(x, tail, strip, isV) {
+    if (x.opening)
+      return x.opening + (x.type === "First syllable" ? " · estimated boundary" : "");
+    if (x.type === "Beginning") {
+      const first = x.adjustedWord.slice(0, 2).map(strip);
+      const secondMatches = first.length === 2 && first[1] === strip(x.adjustedQuery[1] || "");
+      return "Shared first sounds · " + first.slice(0, secondMatches ? 2 : 1).join(" ");
+    }
+    const queryEnd = tail(x.adjustedQuery);
+    const wordEnd = tail(x.adjustedWord);
+    if (x.type === "Assonance")
+      return "Shared ending vowels · " + wordEnd.filter(isV).map(strip).join(" ");
+    if (x.type === "Consonance" || x.type === "Half rhyme")
+      return "Shared ending consonants · " + wordEnd.filter(p => !isV(p)).map(strip).join(" ");
+    if (x.type === "Embedded")
+      return queryEnd.map(strip).join(" ") + " within " + x.adjustedWord.map(strip).join(" ");
+    return queryEnd.map(strip).join(" ") + " → " + wordEnd.map(strip).join(" ");
+  }
   async function open(li, x, queryHint) {
     expanded.add(x.word);
     const trigger = li.querySelector(".w");
@@ -925,8 +943,7 @@ window.songSheet = (() => {
     trigger.setAttribute("aria-expanded", "true");
     trigger.setAttribute("aria-controls", info.id);
     li.append(info);
-    const { W, tail, strip } = soundData(),
-      ending = (ph) => tail(ph).map(strip).join(" ");
+    const { W, tail, strip, isV } = soundData();
     const informal = W.lex.informalWords.get(x.word);
     const endingStress = SoundSearch.stress(tail(x.adjustedWord));
     const lengthLabel = { 2: "double", 3: "triple" }[endingStress.length];
@@ -948,17 +965,7 @@ window.songSheet = (() => {
     }
     const alternatives = x.record.prons.filter(p => p !== x.raw);
     const why = x.strength
-      ? x.type +
-        " · " +
-        x.strength +
-        "/100 · " +
-        (x.opening
-          ? x.opening + (x.type === "First syllable" ? " · estimated boundary" : "")
-          : x.type === "Beginning"
-          ? x.original[0] + " → " + x.raw[0]
-          : x.type === "Embedded"
-          ? ending(x.adjustedQuery) + " within " + x.adjustedWord.map(strip).join(" ")
-          : ending(x.adjustedQuery) + " → " + ending(x.adjustedWord))
+      ? x.type + " · " + x.strength + "/100 · " + matchSounds(x, tail, strip, isV)
       : "Meaning association only";
     const meter = SoundSearch.stress(x.raw)
       .split("")
@@ -976,8 +983,9 @@ window.songSheet = (() => {
         ? "Adjusted result · " + phones(x.adjustedWord) + "<br>Original · "
         : "") +
       (x.strength && queryHint ? "Search as in “" + esc(queryHint) + "”<br>" : "") +
+      '<span class="pronunciation" title="Estimated syllable breaks">' +
       describe(x.raw) +
-      "<br>" +
+      "</span><br>" +
       (meter || "No vowel in this reading") +
       endingLabel.map(label => " · " + label).join("") +
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
