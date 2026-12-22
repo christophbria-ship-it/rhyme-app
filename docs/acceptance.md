@@ -922,3 +922,11 @@ Three audits used the official [New General Service List 1.2 data](https://www.n
 Of the headwords, 2,744 qualify as verified result words under today’s lexical filters. The other 65 remain available as dictionary queries. This includes short functional words such as “you,” “the” and “they,” whose parts of speech are absent from the packaged WordNet tags. Whether those terms should surface as rhyme results is separate work under 9.9. Item 12.30 still requires the other vocabulary categories.
 
 Reproduce after building the static site with `python tools/audit_common_words.py NGSL_12_stats.csv` using the [official stats CSV](https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv).
+
+### P99 · December 22, 2026 · Prevent automatic re-anchoring in the static result document
+
+The unchanged full-results regression reproduced the hosted offset failure locally. It captured 107,156 px at the expanded result. During the same document’s final save, Chromium had moved the viewport to 107,083 px. The next page restored that lower persisted value. The primary static stylesheet now disables native scroll anchoring at the document level while the Rhymes tab is active, leaving the app’s explicit restoration in control.
+
+Three runs with only the stylesheet change passed the four original scroll tests in 48.20, 47.09 and 57.03 seconds. The cases include all 1,589 rows, the original exact offset tolerance, a browser-process restart with a saved filter and expanded result, browser Back and tab switching.
+
+A separate deterministic test withheld an expanded result’s definition during reload, leaving a temporarily shorter document near its end. Its strict position assertion still failed after the definition completed. A second application of the saved position alone did not make that case reliable. The existing 7.33 and 7.38 checks remain open while the delayed-layout case and corrected hosted workflow are verified.

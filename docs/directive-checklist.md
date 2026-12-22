@@ -926,3 +926,7 @@ Three passes of eight Chromium checks verified the fixed search form, first-tap 
 ### P98 · December 22, 2026
 
 Three full comparisons against the 2,809 ranked NGSL 1.2 headwords found a dictionary pronunciation for every common-English headword and identical browser and Python readings. See [acceptance evidence](acceptance.md) for result eligibility and the wider audits under 9.9 and 12.30.
+
+### P99 · December 22, 2026
+
+Three passes of the four original Chromium regressions verified the primary static scroll-anchor correction. A delayed-definition test still fails its exact offset check. Items 7.33 and 7.38 stay open while that case and the updated hosted run are verified.
