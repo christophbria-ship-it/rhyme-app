@@ -865,3 +865,7 @@ Three passes of 11 Chromium 158 cases at `1f5044e` verified interrupted transfer
 ### P84 · December 22, 2026
 
 Three passes of seven Chromium 158 cases verified 48 CSS pixel touch targets across the tested controls at 320, 360 and 412 CSS pixels with larger text. The lyric analysis row also contains the full height of its end-word button. See [acceptance evidence](acceptance.md).
+
+### P85 · December 22, 2026
+
+Three passes of five Chromium cases covered packaged data-source notices, offline document navigation and preview isolation. See [acceptance evidence](acceptance.md). The wider source and licensing audit in 2.1 remains open.

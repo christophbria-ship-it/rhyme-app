@@ -195,6 +195,29 @@ def test_service_worker_version_changes_with_content():
     sw = open(os.path.join(ROOT, "site", "sw.js")).read()
     assert "__VERSION__" not in sw and "__ASSETS__" not in sw and '"./"' in sw and "words-0.json" in sw
 
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_source_notices_open_offline_as_documents(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        base = site_url + scope
+        page.goto(base + "?w=forget")
+        page.wait_for_function("script => navigator.serviceWorker.controller?.scriptURL === script",
+                               arg=base + "sw.js")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        context.set_offline(True)
+        page.get_by_role("link", name="Data sources and licenses").tap()
+        expect(page).to_have_url(base + "data-sources.html")
+        expect(page.get_by_role("heading", name="Data sources and licenses")).to_be_visible()
+        expect(page.get_by_role("main")).to_contain_text("Luminoso Technologies, Inc.")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.get_by_role("link", name="Back to rhymes").tap()
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        if not scope:
+            page.get_by_role("link", name="CMU Pronouncing Dictionary license").tap()
+            expect(page).to_have_url(base + "data/CMUdict-LICENSE.txt")
+            expect(page.locator("body")).to_contain_text("Carnegie Mellon University")
+
 def test_service_worker_update_replaces_old_cache(browser, site_url):
     path = os.path.join(ROOT, "site", "sw.js"); orig = open(path).read()
     old = orig.split('const VERSION = "')[1].split('"')[0]

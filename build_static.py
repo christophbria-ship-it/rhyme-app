@@ -57,7 +57,8 @@ manifest = json.dumps({"shards": SHARDS, "words": len(rows), "phones": {code: ph
                        "integrity": integrity})
 with open(os.path.join(OUT, "data", "manifest.json"), "w") as metadata:
     metadata.write(manifest)
-for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
+for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest", "data-sources.html"):
+    shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
 # Bind the dictionary metadata to this loader, even during an offline upgrade.
 with open(os.path.join(ROOT, "static", "api-shim.js")) as source:

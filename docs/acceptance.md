@@ -812,3 +812,11 @@ Three separate cold `forget` measurements used gzip, 80 ms latency, a 10 Mbps do
 The coarse-pointer stylesheet uses 48 CSS pixel minimums for the tested tabs, search form, filters, autocomplete, theme switch, result actions, recent searches, Line helper, Lyrics Pad and draft-history controls. Mobile result columns reserve that width for copy and save. A lyric-analysis row now grows to fit its end-word button, so the row no longer clips the button vertically.
 
 Three Chromium 158 runs each passed seven cases in 42.04, 43.36 and 44.20 seconds. At 320, 360 and 412 CSS pixels, offline checks with Larger text enabled measured the controls and verified that the layout fit the viewport. An earlier 320-pixel run timed out waiting for a saved version after a tap while the pad was still laying out its analysis. The final test waits for the analysis and verifies the save confirmation after one tap. Native input pickers, physical thumb reach and real handset input remain part of the Galaxy A16 acceptance work.
+
+### P85 · December 22, 2026 · Data-source notices and offline document navigation
+
+The development builds provide an in-app data-source notice crediting the source and describing how the app uses each packaged dataset. The notice is included in the stable-format and separate phone-preview build outputs. The service workers now use the app-shell cache entry only for the corresponding app directory and its index page. Other document requests keep their own cache entries. Previously the service worker could display the search page when the writer opened the bundled CMUdict license.
+
+Three Chromium 158 runs passed five cases each in 53.77, 53.39 and 54.05 seconds. Both development formats opened the notice offline at 320 CSS pixels, showed the notice heading and credit, and returned to the saved word. The stable-format build also opened the bundled CMUdict text as a separate document offline. The same runs checked service-worker offline behavior, cache replacement and preview isolation.
+
+Item 2.1 stays open. The build notes and source links support attribution, but this work did not verify the precise extraction revision and redistribution terms of every published phrase, imported vocabulary list and derived dataset. Before expanding those datasets, recover the original source versions and audit their packaged outputs.

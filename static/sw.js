@@ -62,15 +62,17 @@ self.addEventListener("fetch", e => {
     // fall back to any cached copy instead of rejecting the fetch (which blanks the app).
     const scopePath = new URL(self.registration.scope).pathname;
     if (url.pathname.startsWith(scopePath + "phone/")) return;
-    const key = req.mode === "navigate" ? new URL("./", self.registration.scope).href : req;
+    const shell = req.mode === "navigate" &&
+      (url.pathname === scopePath || url.pathname === scopePath + "index.html");
+    const key = shell ? self.registration.scope : req;
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
-      const hit = await c.match(key, {ignoreSearch: req.mode === "navigate"});
+      const hit = await c.match(key);
       if (hit && req.cache !== "reload") return hit;
       try {
         const r = await fetch(req);
         if (r.ok && url.pathname.startsWith(scopePath)) {
-          c.put(req.mode === "navigate" ? new Request("./") : req, r.clone()).catch(() => {});
+          c.put(key, r.clone()).catch(() => {});
         }
         if (r.ok || !hit) return r;
         return hit;
