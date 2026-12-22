@@ -129,9 +129,9 @@
     if (area.selectionStart === 0 && area.selectionEnd === area.value.length)
       save(area.value);
   });
-  document
-    .querySelector("#padClear")
-    .addEventListener("click", () => save(area.value), true);
+  area.addEventListener("beforelyricsclear", event => {
+    if (!save(area.value)) event.preventDefault();
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) save(area.value);
   });

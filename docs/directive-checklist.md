@@ -450,7 +450,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 16.7 Maintain this numbered checklist and record evidence for each completed item
 - [ ] 16.8 Triple-check changes and regressions before checking them off
 - [ ] 16.9 Resolve all independently achievable work before requesting a phone test
-- [ ] 16.10 Reconcile preview-only features including protected draft versions on development
+- [x] 16.10 Reconcile preview-only features including protected draft versions on development · **P71**
 - [ ] 16.11 Verify the exact candidate and a phone-accessible path without changing protected deployments
 - [ ] 16.12 Withhold routine updates and readiness claims until only the handset test remains
 - [ ] 16.13 Perform the final physical Samsung Galaxy A16 test with the user
@@ -625,7 +625,7 @@ Based on b876e15. Three runs of 39 browser tests plus dictionary and repeated-li
 - [x] 17.50 Add six missing readings for house, mouth, entrance, refuse, row and does. Preserve previous indices, check reciprocal rhymes, offline selection, Python and static rankings and bundle the CMUdict notice. · **P46**
 - [ ] 17.51 Investigate Python generation 1 and 2 collection stalls during dictionary searches without hiding latency or disabling collection across the host.
 - [ ] 17.52 Distinguish uncommon senses in the pronunciation picker and review default ranking for does and row with writers.
-- [ ] 17.53 Triple-check failure annotations from 1b1d5c2 with synthetic test, fixture and browser errors, including sensitive data handling.
+- [x] 17.53 Triple-check failure annotations from 1b1d5c2 with synthetic test, fixture and browser errors, including sensitive data handling. · **P71**
 
 ### P46 · December 16, 2026
 
@@ -809,3 +809,7 @@ Based on 559ec84. Three focused runs passed nine browser cases each. The complet
 ### P70 · December 21, 2026
 
 Based on 9953e42. Three focused runs each passed 15 browser cases covering sound explanations, word references, search ranking, theme filtering, spoken numbers, slang, phone layouts and restoration. See [acceptance evidence](acceptance.md) for the tested fixtures and limits.
+
+### P71 · December 22, 2026
+
+Based on `61b110e`. Three runs of eight Chromium cases covered protected history, import, clear, restore, undo and preview isolation. Three diagnostic harness runs each injected test, fixture and browser failures. See [acceptance evidence](acceptance.md) for the scenarios and limits.

@@ -309,7 +309,18 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
   }
 }
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});
-$('#padClear').addEventListener('click',()=>{if(!pad.value||confirm('Clear the lyrics pad?')){pad.value='';$('#padSaved').textContent=deviceStore.removeItem('rhymer-pad')?'':'Earlier draft may still be saved.';padAnalyze()}});
+$('#padClear').addEventListener('click', () => {
+  if (pad.value) {
+    if (!confirm('Clear the lyrics pad?')) return;
+    if (!pad.dispatchEvent(new Event('beforelyricsclear', {cancelable: true}))) {
+      $('#padSaved').textContent = 'Lyrics kept. Draft history could not save a version.';
+      return;
+    }
+  }
+  pad.value = '';
+  $('#padSaved').textContent = deviceStore.removeItem('rhymer-pad') ? '' : 'Earlier draft may still be saved.';
+  padAnalyze();
+});
 async function copyPad(label){
   const text=pad.value;
   try {

@@ -4229,3 +4229,56 @@ def test_draft_import_requires_a_saved_backup(browser, site_url, fault):
     assert stored == ("{unreadable" if fault == "corrupt" else None)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     context.close()
+
+
+@pytest.mark.parametrize("fault", ["corrupt", "quota"])
+def test_clear_preserves_draft_when_history_cannot_be_saved(browser, site_url, fault):
+    context = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True)
+    page = context.new_page()
+    page.goto(site_url + "#pad")
+    page.wait_for_function("navigator.serviceWorker.controller !== null")
+    context.set_offline(True)
+    original = "Keep the exact first line\nKeep the whole song"
+    pad = page.locator("#pad")
+    clear = page.locator("#padClear")
+    pad.fill(original)
+    expect(page.locator("#padSaved")).to_have_text("Saved")
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    clear.tap()
+    expect(pad).to_have_value(original)
+
+    page.evaluate("""fault => {
+        const key = 'rhymer-snapshots-v1';
+        const setItem = Storage.prototype.setItem;
+        if (fault === 'corrupt') localStorage.setItem(key, '{unreadable');
+        else Storage.prototype.setItem = function(name, value) {
+            if (name === key) throw new DOMException('Full', 'QuotaExceededError');
+            return setItem.call(this, name, value);
+        };
+        if (fault === 'quota') localStorage.removeItem(key);
+        window.repairTestStorage = () => {
+            Storage.prototype.setItem = setItem;
+            localStorage.removeItem(key);
+        };
+    }""", fault)
+    page.on("dialog", lambda dialog: dialog.accept())
+    clear.tap()
+    expect(page.locator("#padSaved")).to_contain_text("Lyrics kept")
+    expect(pad).to_have_value(original)
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") == original
+    assert page.evaluate("localStorage.getItem('rhymer-snapshots-v1')") == (
+        "{unreadable" if fault == "corrupt" else None)
+
+    page.evaluate("repairTestStorage()")
+    clear.tap()
+    expect(pad).to_have_value("")
+    assert page.evaluate("localStorage.getItem('rhymer-pad')") is None
+    page.reload()
+    expect(pad).to_have_value("")
+    page.tap("#versions summary")
+    saved = page.locator("#versions details")
+    expect(saved.locator("summary")).to_contain_text("Auto · Keep the exact first line")
+    saved.locator("summary").tap()
+    saved.get_by_role("button", name="Restore version").tap()
+    expect(pad).to_have_value(original)
+    context.close()
