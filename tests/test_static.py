@@ -582,22 +582,22 @@ def test_sparse_result_widens_in_steps(browser, site_url):
     pg.close()
 
 
-@pytest.mark.parametrize("fault", ["blocked", "full"])
+@pytest.mark.parametrize("fault", ["blocked", "blocked-empty", "full"])
 def test_storage_failure_preserves_editor(browser, site_url, fault):
     page = browser.new_page(viewport={"width": 360, "height": 800})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.add_init_script("""
-        localStorage.setItem('rhymer-pad', 'Original');
+        if (FAULT !== 'blocked-empty') localStorage.setItem('rhymer-pad', 'Original');
         window.realStore = localStorage;
         window.restoreWrites = Storage.prototype.setItem;
         Object.defineProperty(navigator, 'clipboard', {value: undefined});
         document.execCommand = () => false;
-    """ + ("""
+    """.replace("FAULT", json.dumps(fault)) + ("""
         Object.defineProperty(window, 'localStorage', {configurable:true, get(){
           throw new DOMException('Denied','SecurityError')
         }});
-    """ if fault == "blocked" else """
+    """ if fault.startswith("blocked") else """
         Storage.prototype.setItem = () => {throw new DOMException('Full','QuotaExceededError')};
     """))
     page.goto(site_url + "?w=forget")
@@ -606,7 +606,7 @@ def test_storage_failure_preserves_editor(browser, site_url, fault):
     page.click('#results .star[data-save=regret]')
     expect(page.locator("#bankCount")).to_have_text("1")
     page.click("#t-pad")
-    expect(page.locator("#pad")).to_have_value("" if fault == "blocked" else "Original")
+    expect(page.locator("#pad")).to_have_value("" if fault.startswith("blocked") else "Original")
     page.fill("#pad", "night\nlight")
     expect(page.locator("#scheme")).to_contain_text("AA")
     expect(page.locator("#padSaved")).to_contain_text("Not saved")
@@ -620,7 +620,7 @@ def test_storage_failure_preserves_editor(browser, site_url, fault):
         Storage.prototype.setItem=window.restoreWrites;
         if (!window.realStore) throw Error('missing test storage');
     }""")
-    if fault == "blocked":
+    if fault.startswith("blocked"):
         page.evaluate("Object.defineProperty(window,'localStorage',{value:window.realStore})")
     page.fill("#pad", "new line")
     expected = "Original" if fault == "blocked" else "new line"
@@ -4365,3 +4365,39 @@ def test_recent_search_history_stays_current_offline(browser, site_url):
         recent.tap("#t-pad")
         expect(recent.locator("#pad")).to_have_value("Keep my chorus")
         expect(recent.locator("#padBankCount")).to_have_text("1")
+
+
+def test_an_older_tab_cannot_overwrite_or_clear_a_newer_draft(browser, site_url):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        writer = context.new_page()
+        writer.goto(site_url + "#pad")
+        writer.wait_for_function("navigator.serviceWorker.controller !== null")
+        writer.fill("#pad", "Shared chorus")
+        expect(writer.locator("#padSaved")).to_have_text("Saved")
+        context.set_offline(True)
+
+        stale = context.new_page()
+        stale.goto(site_url + "#pad")
+        expect(stale.locator("#pad")).to_have_value("Shared chorus")
+        writer.fill("#pad", "New chorus in the first tab")
+        expect(writer.locator("#padSaved")).to_have_text("Saved")
+
+        private_edit = "Different edit in the other tab"
+        stale.fill("#pad", private_edit)
+        expect(stale.locator("#padSaved")).to_contain_text("different draft is saved")
+        assert stale.evaluate("localStorage.getItem('rhymer-pad')") == "New chorus in the first tab"
+        stale.once("dialog", lambda dialog: dialog.accept())
+        stale.tap("#padClear")
+        expect(stale.locator("#pad")).to_have_value(private_edit)
+        expect(stale.locator("#padSaved")).to_contain_text("different draft is saved")
+
+        stale.tap("#versions summary")
+        stale.tap("#snapshot")
+        expect(stale.locator("#versions [role=status]")).to_have_text("Version saved.")
+        stale.reload()
+        expect(stale.locator("#pad")).to_have_value("New chorus in the first tab")
+        stale.tap("#versions summary")
+        expect(stale.locator("#versions details summary").first).to_contain_text("Saved · Different edit")
+        stale.fill("#pad", "Edit after reviewing the saved draft")
+        expect(stale.locator("#padSaved")).to_have_text("Saved")
+        assert stale.evaluate("localStorage.getItem('rhymer-pad')") == "Edit after reviewing the saved draft"

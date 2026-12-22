@@ -393,7 +393,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 13.10 Continue through refinement
 - [ ] 13.11 Deliver the working product beyond plans, mockups, prototypes and partial implementations
 - [ ] 13.12 Handle routine technical decisions without repeated interruptions
-- [ ] 13.13 Commit meaningful verified improvements to the connected development branch
+- [x] 13.13 Commit meaningful verified improvements to the connected development branch · **P75**
 - [ ] 13.14 Deploy to the live application only if later authorized
 - [ ] 13.15 Maintain version history
 - [ ] 13.16 Maintain backups
@@ -825,3 +825,7 @@ Three Chromium runs each passed nine opening-sound and regression cases. See [ac
 ### P74 · December 22, 2026
 
 [Competitor review](songwriter-release.md#competitor-review--december-22-2026) covers eight products and documents recurring user reports. Based on `24d30cd`, three development measurements agreed on all 18 reference pairs and every result count. Both public exact-rhyme lists also returned all 18. The review records the limits on use of the remaining competitors for matching tests.
+
+### P75 · December 22, 2026
+
+Three targeted runs each passed ten cases for stale-tab saves, draft clear and restore, storage failures and recovery, undo and preview isolation. Ten combined cases passed with the final conflict message. [Acceptance evidence](acceptance.md) records the connected development commits, the full local P72 run and the remaining cross-tab race.

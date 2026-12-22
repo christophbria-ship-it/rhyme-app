@@ -14,8 +14,13 @@ const deviceStore = (() => {
     failed.add(key);
     warning.hidden = false;
   }
-  function write(key, value) {
+  function write(key, value, expected) {
     try {
+      if (expected !== undefined) {
+        const current = localStorage.getItem(key);
+        if (current !== expected && current !== value) return 'conflict';
+        unreadable.delete(key);
+      }
       if (!unreadable.has(key)) {
         if (value === null) localStorage.removeItem(key);
         else localStorage.setItem(key, value);
@@ -39,7 +44,7 @@ const deviceStore = (() => {
       }
     },
     setItem: write,
-    removeItem: key => write(key, null)
+    removeItem: (key, expected) => write(key, null, expected)
   };
 })();
 let sugIdx=-1,sugTimer,sugSeq=0,ctrl,lastRhymes;
@@ -108,7 +113,7 @@ function rememberSearch(w){
 $('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
 $('#historyClear').addEventListener('click',()=>{try{deviceStore.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
 addEventListener('storage', event => {
-  if(event.storageArea===localStorage && (event.key===HISTORY_KEY || event.key===null)) displayRecent();
+  if((event.key===HISTORY_KEY || event.key===null) && event.storageArea===localStorage) displayRecent();
 });
 displayRecent();
 async function search({lookupMeaning=true,initial=false}={}){closeSug();ctrl?.abort();lastRhymes=undefined;
@@ -252,9 +257,25 @@ $('#lineGo').addEventListener('click',lineHelp);
 ['#prevLine','#curLine'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lineHelp()}}));
 $('#lineSample').addEventListener('click',()=>{$('#prevLine').value='The waves were crashing at my feet';$('#curLine').value='My heart was skipping';lineHelp()});
 // ---------------- lyrics pad ----------------
-const pad=$('#pad'),padLines=$('#padLines');let padTimer,padSeq=0;
-pad.value=deviceStore.getItem('rhymer-pad')||'';
-pad.addEventListener('input',()=>{$('#padSaved').textContent=deviceStore.setItem('rhymer-pad',pad.value)?'Saved':'Not saved. Download your lyrics.';scheduleAnalysis()});
+const pad=$('#pad'),padLines=$('#padLines'),padKey='rhymer-pad';let padTimer,padSeq=0;
+let persistedPad=deviceStore.getItem(padKey);
+pad.value=persistedPad||'';
+function persistPadDraft(value) {
+  const status = $('#padSaved');
+  const clearing = value === null;
+  const saved = clearing
+    ? deviceStore.removeItem(padKey, persistedPad)
+    : deviceStore.setItem(padKey, value, persistedPad);
+  if (saved === 'conflict') {
+    status.textContent = 'Not saved. A different draft is saved on this device. Download these lyrics before reopening.';
+    return false;
+  }
+  if (saved) persistedPad = value;
+  if (clearing) status.textContent = saved ? '' : 'Earlier draft may still be saved.';
+  else status.textContent = saved ? 'Saved' : 'Not saved. Download your lyrics.';
+  return true;
+}
+pad.addEventListener('input',()=>{persistPadDraft(pad.value);scheduleAnalysis()});
 const LCOL=['#7A3E1D','#2F6B5E','#6B4C9A','#9A3B52','#3E6A9A','#8A6A1F','#4F7A2E','#A0522D'];
 function padPlanValue(){const raw=($('#padPlan').value||'').trim();if(!raw||raw.toLowerCase()==='free')return{plan:'',note:''};
   const plan=raw.toUpperCase();if(!/^[A-H]{2,8}$/.test(plan))return{plan:'',note:'Target scheme should be 2–8 letters, A through H.'};return{plan,note:''}}
@@ -325,8 +346,8 @@ $('#padClear').addEventListener('click', () => {
       return;
     }
   }
+  if (!persistPadDraft(null)) return;
   pad.value = '';
-  $('#padSaved').textContent = deviceStore.removeItem('rhymer-pad') ? '' : 'Earlier draft may still be saved.';
   padAnalyze();
 });
 async function copyPad(label){
