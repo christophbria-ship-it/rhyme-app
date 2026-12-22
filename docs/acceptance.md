@@ -898,3 +898,9 @@ With service workers disabled, the new test reproduced the line in the earlier a
 The index recognizes the closed spelling “offline” as a verified adjective. It retains the identical bundled phone sequence used by “off-line.” The definition build selects the reviewed computing sense by its WordNet part of speech and gloss. The older hyphenated spelling still retains its original transport and computing senses. [Cambridge documents both spellings in computing use](https://dictionary.cambridge.org/us/dictionary/english/offline).
 
 Three Chromium 158 runs passed five cases each in 41.59, 42.28 and 46.82 seconds. The browser and server found each spelling once for its counterpart with the adjective filter, and the offline definition matched the reviewed computing sense. The earlier five closed-spelling fixtures continued to pass. The full comparison of 251,344 entries found only the added adjective tag. The remaining candidates and an independently credited adverb sense stay open under 17.106.
+
+### P95 · December 22, 2026 · Device-local search history in the phone-format build
+
+Both local static build formats now share the same helper for submitted multiword searches. Each build retains its own storage namespace. The phone-format interface restores the last submitted phrase after a reload and walks private entries with Back and Forward without adding the phrase to the URL. Stable and preview caches remain independent.
+
+Three Chromium 158 runs passed six cases each in 83.22, 77.13 and 78.22 seconds. With service workers disabled, both builds passed the forced-network reload, Back, Forward, tab-switch and existing-link regression. The same runs checked the separate preview’s storage and cache isolation, its local source notices and the primary build’s offline spelling repairs. The wider navigation requirement 7.23 and the broader contextual spelling requirement 17.77 remain open.

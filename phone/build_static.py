@@ -44,8 +44,12 @@ open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 import build_lexicon
 build_lexicon.build(OUT, d["info"])
-for asset in ("sounds.js","songsheet.js","songsheet.css","device.js","drafts.js"):
-    shutil.copy(os.path.join(ROOT,"static",asset),OUT)
+for asset in ("sounds.js", "songsheet.css", "device.js", "drafts.js"):
+    shutil.copy(os.path.join(ROOT, "static", asset), OUT)
+with open(os.path.join(OUT, "songsheet.js"), "wb") as sheet:
+    for asset in ("search-history.js", "songsheet.js"):
+        with open(os.path.join(ROOT, "static", asset), "rb") as source:
+            shutil.copyfileobj(source, sheet)
 # service worker: precache list + content-hash version
 import hashlib
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))

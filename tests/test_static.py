@@ -446,7 +446,8 @@ def test_core_songwriting_tools_only_request_local_assets(browser, site_url):
     assert any(path.endswith("/data/words-7.json") for path in local_paths)
 
 
-def test_submitted_lyrics_stay_out_of_network_navigation(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_submitted_lyrics_stay_out_of_network_navigation(browser, site_url, scope):
     from urllib.parse import parse_qs, urlsplit
 
     first = "we watched the fires glow"
@@ -458,7 +459,7 @@ def test_submitted_lyrics_stay_out_of_network_navigation(browser, site_url):
         page.on("request", lambda request: (
             navigations.append(request.url) if request.is_navigation_request() else None
         ))
-        page.goto(site_url + "?w=forget")
+        page.goto(site_url + scope + "?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
         query = page.locator("#q")
         for lyrics in (first, second):
@@ -484,7 +485,7 @@ def test_submitted_lyrics_stay_out_of_network_navigation(browser, site_url):
         page.locator("#t-pad").click()
         page.go_back()
         expect(page.locator("#status strong")).to_have_text(second, timeout=30000)
-        page.goto(site_url + "?w=never+met")
+        page.goto(site_url + scope + "?w=never+met")
         expect(page.locator("#status strong")).to_have_text("never met", timeout=30000)
         assert not urlsplit(page.url).query
         page.reload()

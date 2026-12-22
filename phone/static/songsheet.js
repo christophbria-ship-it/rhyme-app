@@ -18,6 +18,14 @@ window.songSheet = (() => {
       $("#saveWarning").hidden = false;
     }
   }
+  const { isPrivateQuery, privateQuery, rememberPrivateQuery } = createPrivateSearchHistory(key);
+  const startingQuery = init ?? privateQuery(history.state?.visit);
+  let serial = 0;
+  const nextVisit = () => performance.timeOrigin + "-" + ++serial;
+  let visit = history.state?.visit || nextVisit();
+  function tagVisit() {
+    if (history.state?.visit !== visit) history.replaceState({ visit }, "");
+  }
   const select = (id, label, choices) =>
     "<label>" +
     label +
@@ -179,8 +187,8 @@ window.songSheet = (() => {
     document.documentElement.style.fontSize = $("#large").checked ? "118%" : "";
   }
   apply(saved.filters || {});
-  if (init && init !== saved.query) $("#readAs").value = "";
-  let prior = init || saved.query || "",
+  if (startingQuery && startingQuery !== saved.query) $("#readAs").value = "";
+  let prior = startingQuery || saved.query || "",
     index = 0,
     expanded = new Set(),
     restoreFirst = true,
@@ -209,24 +217,25 @@ window.songSheet = (() => {
     });
   }
   function restore() {
-    if (!init && saved.tab && !location.hash) {
+    if (!startingQuery && saved.tab && !location.hash) {
       history.replaceState(null, "", saved.tab);
       showTab(saved.tab.slice(1));
     }
-    if (!init || init === saved.query)
+    tagVisit();
+    if (!startingQuery || startingQuery === saved.query)
       for (const id of saved.open || []) {
         const el = document.getElementById(id);
         if (el?.tagName === "DETAILS") el.open = true;
       }
-    if ((!init || saved.query === init) && saved.draft) {
+    if ((!startingQuery || saved.query === startingQuery) && saved.draft) {
       draft = saved.draft;
-      if (!init && !saved.query) {
+      if (!startingQuery && !saved.query) {
         q.value = draft;
         draft = null;
         return "";
       }
     }
-    return init ?? saved.query ?? recentSearches()[0];
+    return startingQuery ?? saved.query ?? recentSearches()[0];
   }
   q.addEventListener("input", () => {
     draft = null;
@@ -236,15 +245,19 @@ window.songSheet = (() => {
       ctrl?.abort();
       results.replaceChildren();
       status.replaceChildren();
-      history.replaceState(null, "", location.pathname + location.hash);
+      visit = nextVisit();
+      history.replaceState({ visit }, "", location.pathname + location.hash);
     }
   });
   addEventListener("pagehide", persist);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) persist();
   });
-  addEventListener("popstate", () => {
-    const word = new URLSearchParams(location.search).get("w") || "";
+  addEventListener("popstate", (event) => {
+    const linkedQuery = new URLSearchParams(location.search).get("w");
+    const word = linkedQuery ?? privateQuery(event.state?.visit) ?? (event.state?.visit ? "" : prior);
+    visit = event.state?.visit || visit;
+    tagVisit();
     if (word !== prior) {
       prior = word;
       q.value = word;
@@ -347,9 +360,13 @@ window.songSheet = (() => {
       return;
     }
     if (restoring) filter.pron = saved.filters?.pron || "";
-    if (changed || (!init && restoreFirst)) {
-      const url = "?" + new URLSearchParams({ w: word }) + location.hash;
-      history[prior && changed ? "pushState" : "replaceState"](null, "", url);
+    const privateSearch = isPrivateQuery(word);
+    if (changed || (!startingQuery && restoreFirst) || (privateSearch && location.search)) {
+      const push = prior && changed;
+      if (push) visit = nextVisit();
+      const url = privateSearch ? location.pathname : "?" + new URLSearchParams({ w: word });
+      if (privateSearch) rememberPrivateQuery(visit, word);
+      history[push ? "pushState" : "replaceState"]({ visit }, "", url + location.hash);
     }
     prior = word;
     restoreFirst = false;
