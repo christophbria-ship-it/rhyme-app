@@ -904,3 +904,7 @@ The spelling-suffix comparison preserved all tested winners and improved the thr
 ### P93 · December 22, 2026
 
 Three passes of six Chromium tests verified device-local multiword navigation in the development static interface and preserved Back, Forward and existing lookup links. See [acceptance evidence](acceptance.md). The wider navigation and spelling review remains open.
+
+### P94 · December 22, 2026
+
+Three passes verified the closed “offline” adjective in both engines and the computing sense in the local definition pack. Item 17.106 remains open for the remaining candidates and additional senses.

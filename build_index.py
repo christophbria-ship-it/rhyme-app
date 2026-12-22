@@ -1,6 +1,7 @@
 """Precompute rhyme indices from CMUdict + WordNet POS + frequency list -> data/index.pkl"""
 import re, pickle, math, os, collections, json
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+WORDNET_POS = {"noun": "n", "verb": "v", "adj": "adj", "adv": "adv"}
 VOWELS = {"AA","AE","AH","AO","AW","AY","EH","ER","EY","IH","IY","OW","OY","UH","UW"}
 # consonant families for slant ("family") rhymes
 FAM = {}
@@ -50,14 +51,15 @@ RARE_ENTRIES = {
     "empurple": ("IH0 M P ER1 P AH0 L", "v", "To give something a purple hue or to turn purple.", "Merriam-Webster"),
 }
 
-# Reviewed noun spelling variants with identical bundled readings. The source
-# supplies WordNet senses, but both spellings keep their original frequencies.
+# Review the pronunciation, part of speech and exact shared WordNet sense
+# for each spelling. Keep the original dictionary readings and frequencies.
 CLOSED_COMPOUNDS = {
-    "ceasefire": "cease-fire",
-    "coworker": "co-worker",
-    "coverup": "cover-up",
-    "nondiscrimination": "non-discrimination",
-    "timeout": "time-out",
+    "ceasefire": ("cease-fire", "noun", "a state of peace agreed to between opponents so they can discuss peace terms"),
+    "coworker": ("co-worker", "noun", "an associate that one works with"),
+    "coverup": ("cover-up", "noun", "concealment that attempts to prevent something scandalous from becoming public"),
+    "nondiscrimination": ("non-discrimination", "noun", "fairness in treating people without prejudice"),
+    "offline": ("off-line", "adj", "not connected to a computer network"),
+    "timeout": ("time-out", "noun", "a brief suspension of play"),
 }
 
 with open(os.path.join(D, "informal-words.json"), encoding="utf-8") as source:
@@ -100,7 +102,7 @@ def load():
     for line in open(os.path.join(D, "zipf.tsv"), encoding="utf-8"):
         w, z = line.rstrip("\n").split("\t"); freq[w] = float(z)
     pos = collections.defaultdict(set)
-    for f, tag in (("noun","n"),("verb","v"),("adj","adj"),("adv","adv")):
+    for f, tag in WORDNET_POS.items():
         for line in open(os.path.join(D, "wordnet", "index." + f), encoding="utf-8"):
             if line.startswith(" "): continue
             pos[line.split(" ", 1)[0].replace("_", " ")].add(tag)
@@ -184,9 +186,9 @@ def zipf(count, total):  # zipf-like scale 0..~8
 
 def build():
     prons, freq, pos, conf = load()
-    for closed, hyphenated in CLOSED_COMPOUNDS.items():
+    for closed, (hyphenated, part, _) in CLOSED_COMPOUNDS.items():
         if (conf.get(closed) != "dict" or conf.get(hyphenated) != "dict"
-                or prons[closed] != prons[hyphenated] or "n" not in pos.get(hyphenated, ())):
+                or prons[closed] != prons[hyphenated] or WORDNET_POS[part] not in pos.get(hyphenated, ())):
             raise ValueError(f"Review the compound spelling {closed} and its reference {hyphenated}")
     for word, (reading, _, _, _) in RARE_ENTRIES.items():
         if word in prons:
@@ -216,7 +218,7 @@ def build():
         # infer_pos would also retag existing names such as Chilvers.
         wp = {RARE_ENTRIES[w][1]} if w in RARE_ENTRIES else pos.get(w) or infer_pos(w, pos)
         if w in CLOSED_COMPOUNDS:
-            wp = wp | {"n"}
+            wp = wp | {WORDNET_POS[CLOSED_COMPOUNDS[w][1]]}
         if w in INFORMAL_WORDS:
             wp = wp | set(INFORMAL_WORDS[w]["pos"])
         informal = w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES

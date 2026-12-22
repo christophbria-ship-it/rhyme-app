@@ -130,16 +130,16 @@ def build(out, info):
                     if examples:
                         sense.append(examples)
                     senses.append(sense)
-    # Use only noun senses documented for the verified hyphenated spelling.
+    # Use the reviewed sense of each verified hyphenated spelling.
     from build_index import CLOSED_COMPOUNDS
 
-    for closed, hyphenated in CLOSED_COMPOUNDS.items():
+    for closed, (hyphenated, part, gloss) in CLOSED_COMPOUNDS.items():
         entries = shards[closed[0]]
-        noun_senses = [sense for sense in entries.get(hyphenated, ()) if sense[0] == "noun"]
-        if not noun_senses:
-            raise ValueError(f"Missing WordNet noun reference for {closed}")
+        reviewed = [sense for sense in entries.get(hyphenated, ()) if sense[:2] == [part, gloss]]
+        if len(reviewed) != 1:
+            raise ValueError(f"Expected one reviewed WordNet sense for {closed}")
         if closed not in entries:
-            entries[closed] = noun_senses
+            entries[closed] = reviewed
             entries.setdefault("_spellings", {})[closed] = hyphenated
     for prefix, forms in inflection_references(shards, info, exceptions).items():
         shards[prefix]["_forms"] = forms
