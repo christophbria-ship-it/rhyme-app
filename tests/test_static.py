@@ -780,6 +780,86 @@ def test_back_recovers_deep_result_offline(browser, site_url):
     page.close()
 
 
+def test_full_results_can_reach_every_rank_offline(browser, site_url):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=night")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.select_option("#kind", "Words")
+        page.locator("#range").press("End")
+        expect(page.locator("#range")).to_have_value("100")
+        expected = page.evaluate("""async () => (await SoundSearch.run('night', {
+            kind: 'Words', range: 100
+        })).rows.map(row => row.word)""")
+        assert len(expected) > 1000 and len(set(expected)) == len(expected)
+        expect(page.locator("#status")).to_contain_text(f"{len(expected)} results")
+
+        common = page.get_by_role("button", name="30 common rhymes")
+        common.tap()
+        expect(page.locator("#results .w")).to_have_count(30)
+        page.get_by_role("button", name="Full results").tap()
+        expect(page.locator("#status")).to_contain_text(f"{len(expected)} results")
+        actual = page.evaluate("""async () => {
+            const more = () => document.querySelector('#results .next');
+            const appendTimes = [];
+            while (more()) {
+                const before = document.querySelectorAll('#results .rhyme-row').length;
+                const start = performance.now();
+                more().click();
+                appendTimes.push(performance.now() - start);
+                if (document.querySelectorAll('#results .rhyme-row').length <= before)
+                    throw Error('Show more did not advance the results');
+            }
+            return {
+                rows: [...document.querySelectorAll('#results .rhyme-row')].map(
+                    row => [row.value, row.querySelector('[data-w]').dataset.w]),
+                batches: appendTimes.length,
+                maxMillis: Math.round(Math.max(...appendTimes)),
+            };
+        }""")
+        assert actual["rows"] == [[i, word] for i, word in enumerate(expected, 1)]
+        assert actual["batches"] > 20
+        print(f"Full results: {len(expected)} rows, {actual['batches']} explicit batches, max {actual['maxMillis']} ms")
+        last = page.locator("#results .rhyme-row").last
+        last.locator(".w").tap()
+        expect(last.locator(".w")).to_have_attribute("aria-expanded", "true")
+        offset = page.evaluate("scrollY")
+        assert offset > 10000
+        page.reload()
+        expect(last.locator(".w")).to_have_attribute("data-w", expected[-1], timeout=30000)
+        expect(last.locator(".w")).to_have_attribute("aria-expanded", "true")
+        page.wait_for_function("offset => Math.abs(scrollY - offset) < 5", arg=offset)
+
+
+def test_performed_phrase_echo_is_separate_from_exact_rhymes(browser, site_url):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=orange")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("orange", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.select_option("#kind", "Phrases")
+        page.locator("#range").press("Home")
+        expect(page.locator("#range")).to_have_value("0")
+        expect(page.locator("#status")).to_have_attribute("data-state", "empty")
+        match = page.locator('#results [data-w="door hinge"]')
+        expect(match).to_have_count(0)
+        page.get_by_role("button", name="Try vowel echoes").tap()
+        expect(page.locator("#focusSound")).to_have_value("Vowel echoes")
+        expect(match).to_be_visible()
+        expect(match).to_contain_text("Vowel echo")
+        match.tap()
+        expect(match.locator("..").locator(".info")).to_contain_text("Vowel echo")
+        expect(page.locator("#q")).to_have_value("orange")
+        page.select_option("#focusSound", "End rhyme")
+        expect(page.locator("#status")).to_have_attribute("data-state", "empty")
+        expect(match).to_have_count(0)
+
+
 def test_keep_results_when_switching_tabs_and_reopening_offline(browser, site_url):
     context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
     page = context.new_page()

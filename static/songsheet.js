@@ -639,7 +639,7 @@ window.songSheet = (() => {
       }
       const canEcho = !rows.length && !offline && !phraseError && filter.mode === "Rhymes only" &&
         filter.focusSound === "End rhyme" && !filter.classification &&
-        +filter.range === 100 && readings.some(p => SoundSearch.stress(p).length >= 2);
+        readings.some(p => SoundSearch.stress(p).length >= 2);
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +

@@ -53,7 +53,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 1.34 Phonetic similarity across different spellings · **S**
 - [x] 1.35 Accent-dependent matching for tested sound changes · **I**
 - [x] 1.36 Pronunciation-dependent rhymes for alternate readings · **S**
-- [ ] 1.37 Creative forced rhymes
+- [x] 1.37 Creative forced rhymes · **P76**
 - [x] 1.38 Phrases that rhyme with individual words · **S**
 - [x] 1.39 Individual words that rhyme with phrases · **S**
 - [x] 1.40 Match complete lines against the writer’s lyrics with known readings · **L**
@@ -287,7 +287,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 9.5 Flag unconventional pronunciations
 - [ ] 9.6 Never fabricate definitions
 - [ ] 9.7 Never fabricate pronunciation data
-- [ ] 9.8 Remove arbitrary result limits and verify paths beyond the 30-common shortcut
+- [x] 9.8 Remove arbitrary result limits and verify paths beyond the 30-common shortcut · **P76**
 - [ ] 9.9 Make every legitimate match discoverable
 - [x] 9.10 Best-match ranking with varied equally strong endings · **V**
 - [x] 9.11 Sort by syllables · **F**
@@ -829,3 +829,7 @@ Three Chromium runs each passed nine opening-sound and regression cases. See [ac
 ### P75 · December 22, 2026
 
 Three targeted runs each passed ten cases for stale-tab saves, draft clear and restore, storage failures and recovery, undo and preview isolation. Ten combined cases passed with the final conflict message. [Acceptance evidence](acceptance.md) records the connected development commits, the full local P72 run and the remaining cross-tab race.
+
+### P76 · December 22, 2026
+
+Three local runs confirmed the explicit “orange” / “door hinge” vowel-echo path and the complete 1,589-row `night` search through the static interface. See [acceptance evidence](acceptance.md) for classification, numbering, reload and scope.
