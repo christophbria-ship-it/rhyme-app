@@ -820,3 +820,19 @@ The development builds provide an in-app data-source notice crediting the source
 Three Chromium 158 runs passed five cases each in 53.77, 53.39 and 54.05 seconds. Both development formats opened the notice offline at 320 CSS pixels, showed the notice heading and credit, and returned to the saved word. The stable-format build also opened the bundled CMUdict text as a separate document offline. The same runs checked service-worker offline behavior, cache replacement and preview isolation.
 
 Item 2.1 stays open. The build notes and source links support attribution, but this work did not verify the precise extraction revision and redistribution terms of every published phrase, imported vocabulary list and derived dataset. Before expanding those datasets, recover the original source versions and audit their packaged outputs.
+
+### P86 · December 22, 2026 · Reuse ending index entries during browser startup
+
+The browser groups identical encoded pronunciation endings once, including their stress, and reuses the same perfect, family, vowel, consonant and coda index arrays. The transient descriptor map is cleared after construction. The first prototype increased retained heap by about 12.7 MiB. Creating each new index array with its first ID restored the original retained heap profile.
+
+The paired measurements used the original loader at `4a8453b`, a separate build with the new loader, fresh Chromium 158 browser contexts, 4× CPU throttling, a loopback server and service workers disabled. The final word-shard completion provides the transfer marker. Heap is the reported JavaScript heap after forced collection in the test profile.
+
+| Viewport / first search | Dictionary ready before / after | Post-transfer time before / after | Heap before / after |
+| --- | ---: | ---: | ---: |
+| 320 px / forget | 11,958 / 8,549 ms | 11,718 / 8,417 ms | 81.01 / 81.03 MiB |
+| 360 px / orange | 11,389 / 10,608 ms | 11,195 / 10,425 ms | 81.22 / 81.24 MiB |
+| 412 px / motion | 14,686 / 11,394 ms | 14,549 / 11,245 ms | 81.07 / 81.07 MiB |
+
+Every pair produced the same complete index digest, including all six search maps, alternate readings, and coda grouping. Three targeted passes yielded six tests each in 42.93, 43.05 and 41.81 seconds, covering parity with Python, the full phone codebook, searches submitted during startup, startup without the modern scheduler, offline spelling suffix winners and the embedded-sound index.
+
+Items 10.4 and 17.73 remain open. Timing stayed above two seconds even on loopback. This optimization reuses pronunciation endings. It leaves the spelling suffix candidate structure intact. The next startup comparison should evaluate a different spelling suffix structure and measure varied endings while typing.

@@ -115,16 +115,48 @@ async function buildDictionary(){
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
   const idx={embedded:new Map(),echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
-  const groups=new Map(),positions=new Map();
+  const groups=new Map(),positions=new Map(),suffixIndexes=new Map();
+  const confidence=["dict","derived","g2p"];
   function decode(reading){
     const ph=new Array(reading.length);
     for(let i=0;i<ph.length;i++)ph[i]=man.phones[reading[i]];
     return ph;
   }
+  function bucket(map,key,id){
+    let ids=map.get(key);
+    if(!ids)map.set(key,ids=[id]);
+    return ids;
+  }
+  function append(ids,id){
+    if(ids[ids.length-1]!==id)ids.push(id);
+  }
   function add(map,key,id){
-    const ids=map.get(key);
-    if(!ids)map.set(key,[id]);
-    else if(ids[ids.length-1]!==id)ids.push(id)
+    append(bucket(map,key,id),id);
+  }
+  function endingIndexes(encoded,ph,start,id){
+    // The encoded ending includes stress. All occurrences reuse the same index arrays.
+    const from=Math.max(0,start),key=encoded.slice(from);
+    let targets=suffixIndexes.get(key);
+    if(targets)return targets;
+    let perfect="",family="",asson="",conson="",gap="";
+    for(let i=from;i<ph.length;i++){
+      const phone=ph[i],mark=phone[phone.length-1];
+      const vowel=mark==="0"||mark==="1"||mark==="2";
+      const sound=vowel?phone.slice(0,-1):phone;
+      perfect+=gap+sound;
+      family+=gap+(vowel?sound:FAM[sound]||sound);
+      conson+=gap+(vowel?"*":sound);
+      if(vowel)asson+=(asson?" ":"")+sound;
+      gap=" ";
+    }
+    if(start<0||ph[start].endsWith("0"))asson="u:"+asson;
+    let grouped=groups.get(asson);
+    if(!grouped)groups.set(asson,grouped=new Map());
+    // A vowel sequence and consonant mask fully determine the coda.
+    targets=[bucket(idx.perfect,perfect,id),bucket(idx.family,family,id),
+      bucket(idx.asson,asson,id),bucket(idx.conson,conson,id),bucket(grouped,conson,id)];
+    suffixIndexes.set(key,targets);
+    return targets;
   }
   // Build the four suffix keys and the coda groups in one pass over the phones.
   // Use the shared phone codebook and reuse the arrays of parts of speech.
@@ -150,9 +182,11 @@ async function buildDictionary(){
       if(!cf && /^[a-z]{2,}$/.test(w))add(suffixBuckets,w.slice(-2),id);
       let tags=positions.get(pos);
       if(!tags)positions.set(pos,tags=pos?pos.split(","):[]);
-      const pl=raw.includes("|")?raw.split("|").map(decode):[decode(raw)];
-      info.set(w,{syl,freq,pos:tags,len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
-      for(const ph of pl){
+      const encoded=raw.includes("|")?raw.split("|"):[raw];
+      const pl=encoded.map(decode);
+      info.set(w,{syl,freq,pos:tags,len:w.length,prons:pl,segs:null,conf:confidence[cf||0]});
+      for(let reading=0;reading<pl.length;reading++){
+        const ph=pl[reading];
         let primary=-1,secondary=-1,weak=-1,previous=-1,last=-1;
         for(let i=0;i<ph.length;i++){
           const phone=ph[i];
@@ -177,26 +211,7 @@ async function buildDictionary(){
         if(cf!==2&&previous>=0)add(idx.echo,ph[previous].slice(0,-1)+" "+ph[last].slice(0,-1),w);
         if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
         const start=primary>=0?primary:secondary>=0?secondary:weak;
-        let perfect="",family="",asson="",conson="",gap="";
-        for(let i=Math.max(0,start);i<ph.length;i++){
-          const phone=ph[i],last=phone[phone.length-1];
-          const v=last==="0"||last==="1"||last==="2";
-          const sound=v?phone.slice(0,-1):phone;
-          perfect+=gap+sound;
-          family+=gap+(v?sound:FAM[sound]||sound);
-          conson+=gap+(v?"*":sound);
-          if(v)asson+=(asson?" ":"")+sound;
-          gap=" ";
-        }
-        if(primary<0&&secondary<0)asson="u:"+asson;
-        add(idx.perfect,perfect,id);
-        add(idx.family,family,id);
-        add(idx.asson,asson,id);
-        add(idx.conson,conson,id);
-        let bucket=groups.get(asson);
-        if(!bucket)groups.set(asson,bucket=new Map());
-        // A vowel sequence and consonant mask fully determine the coda.
-        add(bucket,conson,id);
+        for(const ids of endingIndexes(encoded[reading],ph,start,id))append(ids,id);
       }
     }
   }
@@ -210,6 +225,7 @@ async function buildDictionary(){
       }
     }
   }
+  suffixIndexes.clear();
   if(info.size!==man.words)throw new Error("Dictionary word count mismatch");
   const assonsig=new Map();
   function getSegments(key){

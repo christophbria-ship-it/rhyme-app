@@ -869,3 +869,7 @@ Three passes of seven Chromium 158 cases verified 48 CSS pixel touch targets acr
 ### P85 · December 22, 2026
 
 Three passes of five Chromium cases covered packaged data-source notices, offline document navigation and preview isolation. See [acceptance evidence](acceptance.md). The wider source and licensing audit in 2.1 remains open.
+
+### P86 · December 22, 2026
+
+Three paired profiles found matching complete indices and lower dictionary construction times with effectively unchanged retained heap. Three passes of six Chromium cases confirmed the behavior. See [acceptance evidence](acceptance.md) for timings. The two-second target and the spelling-suffix comparison in 10.4 and 17.73 remain open.
