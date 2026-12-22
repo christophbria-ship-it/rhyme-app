@@ -784,3 +784,19 @@ Three isolated local Python 3.12.16 runs of `python tests/stress.py` at `19a1d0b
 | Server master and four workers total PSS, MiB | 2,264 | 2,263 | 2,277 | — |
 
 Rechecked the old failed and passed runs on the same `4935592` commit. Cold engine p95 changed from 11.37 to 5.62 ms and cold HTTP p99 changed from 213.94 to 50.11 ms, with server process memory near 2,277 MiB in both attempts. The logs lack per-request phases and scheduling telemetry for the shared runner. The current measurements establish variability and the server’s current memory footprint. The historical cause remains unconfirmed, so 17.6 stays open. Browser memory and device testing remain separate. [Original workflow and rerun](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/49705115155).
+
+### P82 · December 22, 2026 · Spoken pronunciation and standalone collection pauses
+
+At `19a1d0b`, three new browser passes each agreed with all 32 strict expectations based on American English pronunciations from an independent dictionary. The 18 expected hits covered irregular spellings, silent letters, and both readings of two homographs. The 14 expected exclusions covered similarly spelled nonrhymes and explicitly selected homograph readings. “Colonel” and “kernel” match in both directions. “Height” and “weight” stay separate. “Wound” matches “bound” with all readings and loses it when the injury reading is selected. The test checks 100/100 entries in both directions for the symmetric pairs. This is an exact-rhyme sample for documented speech, with sung and rapped delivery still open. [Colonel](https://www.merriam-webster.com/dictionary/colonel), [kernel](https://www.merriam-webster.com/dictionary/kernel), [cough](https://www.merriam-webster.com/dictionary/cough), [bough](https://www.merriam-webster.com/dictionary/bough), [height](https://www.merriam-webster.com/dictionary/height), [weight](https://www.merriam-webster.com/dictionary/weight), [wound](https://www.merriam-webster.com/dictionary/wound), [bound](https://www.merriam-webster.com/dictionary/bound), [read](https://www.merriam-webster.com/dictionary/read), [red](https://www.merriam-webster.com/dictionary/red).
+
+Four offline Chromium 158 tests passed per run in 41.03, 42.93 and 41.53 seconds, including result explanations, the two stress choices and Python/browser parity.
+
+A standalone Python 3.12.16 profile timed the fixed-seed 10,000-query stress sample with `gc.callbacks`, without changing the `(700, 10, 10)` thresholds. Each fresh process saw 13,158 generation-0, 1,196 generation-1 and two generation-2 collections during a lookup. The second and third generation timings were consistent by fixture index. Callback times below measure elapsed time inside those collections, including any host scheduling delays.
+
+| Lookup number | Generation | Run 1 elapsed / collection, ms | Run 2 elapsed / collection, ms | Run 3 elapsed / collection, ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 1 | 993.88 / 992.55 | 977.66 / 975.68 | 1,068.96 / 1,067.08 |
+| 93 | 2 | 1,135.91 / 1,125.85 | 1,253.92 / 1,241.09 | 1,251.04 / 1,237.56 |
+| 9,168 | 2 | 1,250.31 / 1,239.27 | 1,205.06 / 1,190.05 | 1,451.32 / 1,438.69 |
+
+These collections explain the three longest standalone lookups in each run. Some shorter outliers had no timed collection or a substantially smaller collection. The serving process already freezes its startup objects before forking. The shared-runner HTTP variance in 17.6 therefore remains a separate investigation. A standalone representation that reduces the tracked index graph would require a compatibility and memory review before changing the engine.

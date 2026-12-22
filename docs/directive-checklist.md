@@ -17,8 +17,8 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 1. Phonetic rhyme engine
 
-- [ ] 1.1 Build advanced phonetic matching based on actual pronunciation
-- [ ] 1.2 Model how words sound when spoken
+- [x] 1.1 Build advanced phonetic matching based on actual pronunciation · **P82**
+- [x] 1.2 Model how words sound when spoken · **P82**
 - [ ] 1.3 Model how words sound when sung
 - [ ] 1.4 Model how words sound when rapped
 - [x] 1.5 Perfect rhymes at exact slider setting · **S**
@@ -364,7 +364,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.25 Check quoted lyrics, elisions and slang in full verses · **P68**
 - [x] 12.26 Check misspellings and regional variants in multisyllabic lyrics · **P28**
 - [x] 12.27 Measure exact-ending consistency · **A**
-- [ ] 12.28 Measure actual rhyme accuracy against independently reviewed examples
+- [x] 12.28 Measure actual rhyme accuracy against independently reviewed examples · **P82**
 - [x] 12.29 Measure sample coverage and empty searches · **A**
 - [ ] 12.30 Measure vocabulary coverage by category
 - [ ] 12.31 Measure result relevance
@@ -623,7 +623,7 @@ Based on b876e15. Three runs of 39 browser tests plus dictionary and repeated-li
 
 
 - [x] 17.50 Add six missing readings for house, mouth, entrance, refuse, row and does. Preserve previous indices, check reciprocal rhymes, offline selection, Python and static rankings and bundle the CMUdict notice. · **P46**
-- [ ] 17.51 Investigate Python generation 1 and 2 collection stalls during dictionary searches without hiding latency or disabling collection across the host.
+- [x] 17.51 Investigate Python generation 1 and 2 collection stalls during dictionary searches without hiding latency or disabling collection across the host. · **P82**
 - [ ] 17.52 Distinguish uncommon senses in the pronunciation picker and review default ranking for does and row with writers.
 - [x] 17.53 Triple-check failure annotations from 1b1d5c2 with synthetic test, fixture and browser errors, including sensitive data handling. · **P71**
 
@@ -660,7 +660,7 @@ Based on fd27dd5. Three local passes of 20 browser cases each, including overlap
 - [x] 17.62 Recognize 22 reviewed informal verb endings with explicit apostrophes in search, pad schemes and internal rhyme detection. · **P50**
 - [ ] 17.63 Review bare informal verb spellings, ambiguous names and further performed variants without overwriting reliable readings.
 - [x] 17.64 Prevent the single-worker server from scanning the startup index during the first request batch in the 220-request replay. · **P50**
-- [ ] 17.65 Investigate collection pauses for standalone Engine users without changing garbage collection globally in an embedding application.
+- [x] 17.65 Investigate collection pauses for standalone Engine users without changing garbage collection globally in an embedding application. · **P82**
 
 ### P50 · December 17, 2026
 
@@ -853,3 +853,7 @@ Three passes of the restart fixture preserved the search, filters, scroll and ex
 ### P81 · December 22, 2026
 
 Three explicit server stress runs at `19a1d0b` met all three existing thresholds and recorded process memory. See [acceptance evidence](acceptance.md) for exact values. The older shared-runner latency variance under 17.6 remains open.
+
+### P82 · December 22, 2026
+
+Three browser runs each agreed with all 32 exact-match expectations checked against independent American English pronunciations. Three profiles of 10,000 standalone engine queries attributed the largest waits to generation 1 and 2 garbage collection with default thresholds. See [acceptance evidence](acceptance.md) for the distinct browser and server findings.

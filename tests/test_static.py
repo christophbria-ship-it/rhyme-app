@@ -79,6 +79,44 @@ def test_dictionary_phone_codebook_round_trips(browser, site_url, engine):
     page.close()
 
 
+def test_exact_rhymes_follow_spoken_readings_rather_than_spelling(browser, site_url):
+    positives = [("colonel", "kernel"), ("bough", "cow"), ("rough", "tough"),
+                 ("through", "blue"), ("height", "night"), ("sew", "go"),
+                 ("debt", "bet"), ("knight", "night")]
+    negatives = [("cough", "bough"), ("though", "through"), ("love", "move"),
+                 ("height", "weight"), ("now", "know"), ("said", "paid")]
+    chosen = [("wound", "W UW1 N D", "bound"), ("read", "R IY1 D", "red")]
+
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=debt")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("debt", timeout=30000)
+        context.set_offline(True)
+        results = page.evaluate("""async ({positives, negatives, chosen}) => {
+            const exact = async (word, pron = "") => (await SoundSearch.run(word, {
+                kind: "Words", range: 0, pron
+            })).rows;
+            const strength = (rows, word) => rows.find(row => row.word === word)?.strength ?? 0;
+            const tested = [];
+            for (const [pairs, expected] of [[positives, 100], [negatives, 0]])
+                for (const [a, b] of pairs) {
+                    tested.push([a, b, expected, strength(await exact(a), b)]);
+                    tested.push([b, a, expected, strength(await exact(b), a)]);
+                }
+            const { W } = soundData();
+            for (const [word, phones, other] of chosen) {
+                const index = W.info.get(word).prons.findIndex(p => p.join(" ") === phones);
+                if (index < 0) throw Error("No documented reading for " + word);
+                tested.push([word, other, 0, strength(await exact(word, String(index)), other)]);
+                tested.push([word, other, 100, strength(await exact(word), other)]);
+            }
+            return tested;
+        }""", {"positives": positives, "negatives": negatives, "chosen": chosen})
+        assert len(results) == 32
+        assert all(expected == observed for _, _, expected, observed in results), results
+
+
 @pytest.mark.parametrize("size", list(SIZES))
 def test_static_ui(browser, site_url, size):
     w, h = SIZES[size]; ctx = browser.new_context(viewport={"width": w, "height": h}); pg = ctx.new_page()
