@@ -1,6 +1,6 @@
 # Songwriter acceptance checkpoint
 
-December 22, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) still contains 509 requirements. At P97, 282 are checked and 227 remain. The production branch was verified at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. This work used detached local builds and development commits only.
+December 22, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) still contains 509 requirements. At P98, 283 are checked and 226 remain. The production branch was verified at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. This work used detached local builds and development commits only.
 
 ## Next action
 

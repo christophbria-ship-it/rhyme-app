@@ -914,3 +914,11 @@ The server outline test now requires the exact existing beige color with no back
 ### P97 · December 22, 2026 · Search remains reachable deep in a result list
 
 At `e0b31a2`, three Chromium 158 runs passed eight cases each in 46.88, 48.75 and 46.20 seconds. The test enabled Larger text and scrolled beyond 1,000 CSS pixels into results before checking that the search field and submit button remained in the viewport. It measured a minimum 48-pixel height and verified that each center point hit the expected control. A first-tap submission replaced “night” with “forget” while disconnected. All checks ran in both locally built formats at portrait widths of 320, 360 and 412 CSS pixels and at 800 × 360 in landscape. This verifies access to the form while browsing results. The physical keyboard and handset obstruction checks in 7.17 remain open.
+
+### P98 · December 22, 2026 · Common-English vocabulary coverage
+
+Three audits used the official [New General Service List 1.2 data](https://www.newgeneralservicelist.com/new-general-service-list) by Charles Browne, Brent Culligan and Joseph Phillips. The list is published under CC BY-SA 4.0. The audit pins the official stats CSV and uses its 2,809 distinct headwords. At `db07c8d`, every headword produced a known dictionary pronunciation in Python. The browser index agreed with every ordered reading and with each word’s verified-result eligibility. Each run also submitted 49 evenly spaced headwords through the offline browser search route and checked that their pronunciations matched the server dictionary.
+
+Of the headwords, 2,744 qualify as verified result words under today’s lexical filters. The other 65 remain available as dictionary queries. This includes short functional words such as “you,” “the” and “they,” whose parts of speech are absent from the packaged WordNet tags. Whether those terms should surface as rhyme results is separate work under 9.9. Item 12.30 still requires the other vocabulary categories.
+
+Reproduce after building the static site with `python tools/audit_common_words.py NGSL_12_stats.csv` using the [official stats CSV](https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv).

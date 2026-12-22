@@ -67,7 +67,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 ## 2. Vocabulary and pronunciation coverage
 
 - [ ] 2.1 Audit licensing and expand to the widest legally available vocabulary
-- [ ] 2.2 Common English
+- [x] 2.2 Common English · **P98**
 - [ ] 2.3 Uncommon English
 - [ ] 2.4 Slang
 - [ ] 2.5 Street terminology
@@ -921,3 +921,8 @@ The full suite found a stale server expectation for a background gradient. The c
 ### P97 · December 22, 2026
 
 Three passes of eight Chromium checks verified the fixed search form, first-tap targets and a new offline search while deep in results in both development builds. See [acceptance evidence](acceptance.md). Native keyboard obstruction stays open under 7.17.
+
+
+### P98 · December 22, 2026
+
+Three full comparisons against the 2,809 ranked NGSL 1.2 headwords found a dictionary pronunciation for every common-English headword and identical browser and Python readings. See [acceptance evidence](acceptance.md) for result eligibility and the wider audits under 9.9 and 12.30.
