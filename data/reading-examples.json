@@ -104,5 +104,37 @@
   "excuse": {
     "IH0 K S K Y UW1 S": "an excuse",
     "IH0 K S K Y UW1 Z": "excuse me"
+  },
+  "conduct": {
+    "K AA1 N D AH0 K T": "professional conduct",
+    "K AA0 N D AH1 K T": "conduct the choir"
+  },
+  "content": {
+    "K AA1 N T EH0 N T": "song content",
+    "K AH0 N T EH1 N T": "content with the take"
+  },
+  "contest": {
+    "K AA1 N T EH0 S T": "a singing contest",
+    "K AH0 N T EH1 S T": "contest the result"
+  },
+  "contract": {
+    "K AA1 N T R AE2 K T": "sign a contract",
+    "K AH0 N T R AE1 K T": "contract the muscles"
+  },
+  "digest": {
+    "D AY0 JH EH1 S T": "digest the notes",
+    "D AY1 JH EH0 S T": "a weekly digest"
+  },
+  "permit": {
+    "P ER0 M IH1 T": "permit a change",
+    "P ER1 M IH2 T": "a work permit"
+  },
+  "project": {
+    "P R AA1 JH EH0 K T": "a new project",
+    "P R AH0 JH EH1 K T": "project your voice"
+  },
+  "subject": {
+    "S AH0 B JH EH1 K T": "subject it to a test",
+    "S AH1 B JH IH0 K T": "the subject of the song"
   }
 }

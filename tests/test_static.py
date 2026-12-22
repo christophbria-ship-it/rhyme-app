@@ -2656,6 +2656,50 @@ def test_reading_examples_offline(browser, site_url):
     page.close()
 
 
+def test_context_examples_for_stress_pairs_offline(browser, site_url):
+    with browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=project")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("project", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.select_option("#kind", "Words")
+        page.locator("#range").press("Home")
+        readings = page.locator("#pron")
+        expect(readings.locator('option[value="0"]')).to_contain_text("a new project")
+        expect(readings.locator('option[value="1"]')).to_contain_text("project your voice")
+        match = page.locator('#results [data-w="reject"]')
+        page.select_option("#pron", "0")
+        expect(match).to_have_count(0)
+        page.select_option("#pron", "1")
+        expect(match).to_be_visible()
+        match.tap()
+        expect(page.locator(".info")).to_contain_text("Search as in “project your voice”")
+        page.tap("#t-pad")
+
+        cases = [
+            ("conduct", "professional conduct", "conduct the choir"),
+            ("content", "song content", "content with the take"),
+            ("contest", "a singing contest", "contest the result"),
+            ("contract", "sign a contract", "contract the muscles"),
+            ("digest", "a weekly digest", "digest the notes"),
+            ("permit", "a work permit", "permit a change"),
+            ("project", "a new project", "project your voice"),
+            ("subject", "the subject of the song", "subject it to a test"),
+        ]
+        lyrics = "\n".join(word for word, _, _ in cases)
+        page.fill("#pad", lyrics)
+        page.tap("#padReadings summary")
+        for index, (_, first, second) in enumerate(cases):
+            page.select_option("#readingLine", str(index))
+            options = page.locator("#readingSound")
+            expect(options).to_contain_text(first)
+            expect(options).to_contain_text(second)
+        expect(page.locator("#pad")).to_have_value(lyrics)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def test_personal_line_voice_offline(browser, site_url):
     page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
     page.add_init_script("""

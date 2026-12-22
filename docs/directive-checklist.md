@@ -60,8 +60,8 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 1.41 Research additional useful rhyme classifications
 - [ ] 1.42 Implement and verify each additional useful variation
 - [x] 1.43 Avoid spelling-only matching in sound searches · **I**
-- [ ] 1.44 Verify multiple independent dictionary sources
-- [ ] 1.45 Verify multiple data sources beyond a single database
+- [x] 1.44 Verify multiple independent dictionary sources · **P77**
+- [x] 1.45 Verify multiple data sources beyond a single database · **P77**
 - [x] 1.46 Core offline rhyme search without a remote API · **O**
 
 ## 2. Vocabulary and pronunciation coverage
@@ -833,3 +833,7 @@ Three targeted runs each passed ten cases for stale-tab saves, draft clear and r
 ### P76 · December 22, 2026
 
 Three local runs confirmed the explicit “orange” / “door hinge” vowel-echo path and the complete 1,589-row `night` search through the static interface. See [acceptance evidence](acceptance.md) for classification, numbering, reload and scope.
+
+### P77 · December 22, 2026
+
+Verified eight contrastive stress pairs against the bundled CMU readings and independent dictionary entries. Three browser runs passed four cases each, including the search picker, lyric picker and engine parity. [Acceptance evidence](acceptance.md) records source checks and the remaining license and provenance work.
