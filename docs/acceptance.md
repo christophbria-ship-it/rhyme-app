@@ -769,3 +769,18 @@ Three runs passed all seven offline Chromium 158 cases in 49.36, 43.31 and 48.04
 Three fresh runs of three Chromium cases passed in 41.70, 39.96 and 40.52 seconds. A 360 × 800 browser process saved a submitted “forget” search, alphabetical sorting, an expanded result at position 46 and scroll position 2,250. After navigating away and closing Chromium, a new process opened the same profile offline at the app root. The test verified all four values and the active service-worker controller. The first harness attempt failed before navigating because it tried to start a second Playwright driver inside an active synchronous fixture. The corrected harness shares the driver and launches separate browser processes. Storage eviction and OS app switching remain handset checks.
 
 Three other runs each passed three cases in 31.71, 31.53 and 34.30 seconds. With the service worker disabled in the network observation case, the browser could use rhyme search, result definitions, Word bank, related words, Line helper and Lyrics Pad when only same-origin files were allowed. The observed requests included the local pronunciation, association and WordNet data. No cross-origin request was recorded during the core workflow. The static bundle has no font or remote manifest dependency in that path. Separate mocked cases verified opt-in Wiktionary and AI features. This check covers dependency and request destinations for the exercised flows. It does not measure production hosting or handset network performance.
+
+### P81 · December 22, 2026 · Server stress and memory follow-up
+
+Three isolated local Python 3.12.16 runs of `python tests/stress.py` at `19a1d0b` passed the existing limits. The same fixed-seed fixture exercised 10,000 cold and 10,000 warm in-process queries, 2,000 cold and 2,000 warm HTTP queries at concurrency 16, and 309 related-word HTTP queries at concurrency 16.
+
+| Measurement | Run 1 | Run 2 | Run 3 | Existing limit |
+| --- | ---: | ---: | ---: | ---: |
+| Cold engine p95, ms | 9.03 | 9.46 | 10.06 | < 50 |
+| Cold HTTP p99, ms | 154.72 | 189.53 | 132.81 | < 200 |
+| Warm HTTP p99, ms | 55.76 | 71.96 | 63.03 | — |
+| Related HTTP p95, ms | 763.97 | 917.87 | 883.71 | < 2,000 |
+| Standalone engine peak RSS, MiB | 662.4 | 662.3 | 662.4 | — |
+| Server master and four workers total PSS, MiB | 2,264 | 2,263 | 2,277 | — |
+
+Rechecked the old failed and passed runs on the same `4935592` commit. Cold engine p95 changed from 11.37 to 5.62 ms and cold HTTP p99 changed from 213.94 to 50.11 ms, with server process memory near 2,277 MiB in both attempts. The logs lack per-request phases and scheduling telemetry for the shared runner. The current measurements establish variability and the server’s current memory footprint. The historical cause remains unconfirmed, so 17.6 stays open. Browser memory and device testing remain separate. [Original workflow and rerun](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/49705115155).

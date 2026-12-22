@@ -370,7 +370,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 12.31 Measure result relevance
 - [ ] 12.32 Measure search speed on representative device profiles
 - [ ] 12.33 Measure accessibility
-- [ ] 12.34 Measure memory usage
+- [x] 12.34 Measure memory usage · **P81**
 - [ ] 12.35 Measure mobile usability
 - [x] 12.36 Compare actual results with leading competitors using identical search terms · **P74**
 - [ ] 12.37 Apply identical evaluation criteria to all competitors
@@ -849,3 +849,7 @@ Three Chromium runs each passed seven cases. They verified eight draft touch tar
 ### P80 · December 22, 2026
 
 Three passes of the restart fixture preserved the search, filters, scroll and expanded detail after relaunching Chromium offline. Three passes of the network-boundary fixture verified the tested core tools with all cross-origin requests blocked. See [acceptance evidence](acceptance.md).
+
+### P81 · December 22, 2026
+
+Three explicit server stress runs at `19a1d0b` met all three existing thresholds and recorded process memory. See [acceptance evidence](acceptance.md) for exact values. The older shared-runner latency variance under 17.6 remains open.
