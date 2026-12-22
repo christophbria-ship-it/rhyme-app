@@ -93,8 +93,13 @@ function recentSearches(){
 }
 function displayRecent(){
   const prior=recentSearches(), box=$('#historyList');
+  const focused=box.contains(document.activeElement) && document.activeElement.dataset.history;
   box.innerHTML=prior.length?prior.map(w=>`<button type="button" class="ghost recent-word" data-history="${esc(w)}">${esc(w)}</button>`).join(''):'<p class="hint">Search for a word to start a list.</p>';
   $('#historyCount').textContent=String(prior.length);$('#historyClear').hidden=!prior.length;
+  if(focused){
+    const restored=[...box.querySelectorAll('[data-history]')].find(button=>button.dataset.history===focused);
+    (restored||$('#historyBox summary')).focus({preventScroll:true});
+  }
 }
 function rememberSearch(w){
   if(!w||w.length>80)return;
@@ -102,6 +107,9 @@ function rememberSearch(w){
 }
 $('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
 $('#historyClear').addEventListener('click',()=>{try{deviceStore.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
+addEventListener('storage', event => {
+  if(event.storageArea===localStorage && (event.key===HISTORY_KEY || event.key===null)) displayRecent();
+});
 displayRecent();
 async function search({lookupMeaning=true,initial=false}={}){closeSug();ctrl?.abort();lastRhymes=undefined;
   const request=new AbortController();ctrl=request;

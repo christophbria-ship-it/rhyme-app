@@ -230,7 +230,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.17 No keyboard obstruction
 - [ ] 7.18 Easily accessible search bar
 - [ ] 7.19 Smooth continuous scrolling
-- [ ] 7.20 Persistent search history
+- [x] 7.20 Persistent search history · **P72**
 - [x] 7.21 Restore unsent search and line drafts after reload · **D**
 - [x] 7.22 Recover deep result position with browser Back offline · **R**
 - [ ] 7.23 Verify Back and Forward across all navigation paths
@@ -813,3 +813,7 @@ Based on 9953e42. Three focused runs each passed 15 browser cases covering sound
 ### P71 · December 22, 2026
 
 Based on `61b110e`. Three runs of eight Chromium cases covered protected history, import, clear, restore, undo and preview isolation. Three diagnostic harness runs each injected test, fixture and browser failures. See [acceptance evidence](acceptance.md) for the scenarios and limits.
+
+### P72 · December 22, 2026
+
+Based on `a2cb6be`. Three fresh runs of eight browser cases each confirmed recent-search persistence, synchronization and isolation from drafts and saved words. See [acceptance evidence](acceptance.md) for offline, focus and legacy server coverage.

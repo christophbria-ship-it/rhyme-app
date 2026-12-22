@@ -4282,3 +4282,42 @@ def test_clear_preserves_draft_when_history_cannot_be_saved(browser, site_url, f
     saved.get_by_role("button", name="Restore version").tap()
     expect(pad).to_have_value(original)
     context.close()
+
+
+def test_recent_search_history_stays_current_offline(browser, site_url):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        writer = context.new_page()
+        writer.goto(site_url + "?w=forget")
+        writer.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(writer.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+        writer.tap('#results .star[data-save="regret"]')
+        writer.tap("#t-pad")
+        writer.fill("#pad", "Keep my chorus")
+        writer.tap("#t-rhymes")
+        context.set_offline(True)
+
+        recent = context.new_page()
+        recent.goto(site_url)
+        expect(recent.locator("#status strong")).to_have_text("forget", timeout=30000)
+        box = recent.locator("#historyBox")
+        box.locator("summary").tap()
+        expect(box.locator("[data-history]")).to_have_text(["forget"])
+        box.get_by_role("button", name="forget", exact=True).focus()
+
+        for word in ("silver", "orange", "silver"):
+            writer.fill("#q", word)
+            writer.press("#q", "Enter")
+            expect(writer.locator("#status strong")).to_have_text(word)
+        expect(box.locator("[data-history]")).to_have_text(["silver", "orange", "forget"])
+        expect(box.get_by_role("button", name="forget", exact=True)).to_be_focused()
+
+        writer.locator("#historyBox summary").tap()
+        writer.get_by_role("button", name="Clear recent searches").tap()
+        expect(box.locator("[data-history]")).to_have_count(0)
+        expect(box.locator("summary")).to_be_focused()
+        recent.reload()
+        expect(recent.locator("#status strong")).to_have_text("forget", timeout=30000)
+        expect(recent.locator("#historyCount")).to_have_text("0")
+        recent.tap("#t-pad")
+        expect(recent.locator("#pad")).to_have_value("Keep my chorus")
+        expect(recent.locator("#padBankCount")).to_have_text("1")
