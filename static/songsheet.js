@@ -18,6 +18,28 @@ window.songSheet = (() => {
       $("#saveWarning").hidden = false;
     }
   }
+  const privateQueries = new Map();
+  const isPrivateQuery = word => /\s/u.test(word);
+  function privateQuery(visit) {
+    if (!visit) return null;
+    if (privateQueries.has(visit)) return privateQueries.get(visit);
+    try {
+      return sessionStorage.getItem(key + ":query:" + visit);
+    } catch (error) {
+      window.deviceHealth?.log("Private search history read", error);
+      return null;
+    }
+  }
+  function rememberPrivateQuery(visit, word) {
+    privateQueries.set(visit, word);
+    try {
+      sessionStorage.setItem(key + ":query:" + visit, word);
+    } catch (error) {
+      window.deviceHealth?.log("Private search history write", error);
+    }
+  }
+  const startingQuery = init ?? privateQuery(history.state?.visit);
+
   const select = (id, label, choices) =>
     "<label>" +
     label +
@@ -189,8 +211,8 @@ window.songSheet = (() => {
     document.documentElement.style.fontSize = $("#large").checked ? "118%" : "";
   }
   apply(saved.filters || {});
-  if (init && init !== saved.query) $("#readAs").value = "";
-  let prior = init || saved.query || "",
+  if (startingQuery && startingQuery !== saved.query) $("#readAs").value = "";
+  let prior = startingQuery || saved.query || "",
     index = 0,
     expanded = new Set(),
     restoreFirst = true,
@@ -272,26 +294,26 @@ window.songSheet = (() => {
     });
   }
   function restore() {
-    if (!init && saved.tab && !location.hash) {
+    if (!startingQuery && saved.tab && !location.hash) {
       history.replaceState(null, "", saved.tab);
       showTab(saved.tab.slice(1));
     }
     tagVisit();
-    if ((!init || init === saved.query) && saved.view) applyVisit(saved);
-    if (!init || init === saved.query)
+    if ((!startingQuery || startingQuery === saved.query) && saved.view) applyVisit(saved);
+    if (!startingQuery || startingQuery === saved.query)
       for (const id of saved.open || []) {
         const el = document.getElementById(id);
         if (el?.tagName === "DETAILS") el.open = true;
       }
-    if ((!init || saved.query === init) && saved.draft) {
+    if ((!startingQuery || saved.query === startingQuery) && saved.draft) {
       draft = saved.draft;
-      if (!init && !saved.query) {
+      if (!startingQuery && !saved.query) {
         q.value = draft;
         draft = null;
         return "";
       }
     }
-    return init ?? saved.query ?? recentSearches()[0];
+    return startingQuery ?? saved.query ?? recentSearches()[0];
   }
   q.addEventListener("input", () => {
     draft = null;
@@ -322,7 +344,8 @@ window.songSheet = (() => {
     if (document.hidden) persist();
   });
   addEventListener("popstate", (event) => {
-    const word = new URLSearchParams(location.search).get("w") || "";
+    const linkedQuery = new URLSearchParams(location.search).get("w");
+    const word = linkedQuery ?? privateQuery(event.state?.visit) ?? (event.state?.visit ? "" : prior);
     if (word === prior && !event.state?.visit) {
       tagVisit();
       return;
@@ -493,10 +516,13 @@ window.songSheet = (() => {
       return;
     }
     if (restoring) filter.pron = resume.filters?.pron || "";
-    if (changed || (!init && restoreFirst)) {
-      const url = "?" + new URLSearchParams({ w: word }) + location.hash;
-      if (prior && changed) visit = nextVisit();
-      history[prior && changed ? "pushState" : "replaceState"]({ visit }, "", url);
+    const privateSearch = isPrivateQuery(word);
+    if (changed || (!startingQuery && restoreFirst) || (privateSearch && location.search)) {
+      const push = prior && changed;
+      if (push) visit = nextVisit();
+      const url = privateSearch ? location.pathname : "?" + new URLSearchParams({ w: word });
+      if (privateSearch) rememberPrivateQuery(visit, word);
+      history[push ? "pushState" : "replaceState"]({ visit }, "", url + location.hash);
     }
     prior = word;
     restoreFirst = false;

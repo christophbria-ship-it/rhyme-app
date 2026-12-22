@@ -886,3 +886,9 @@ Three paired runs used fresh Chromium contexts, loopback, 4× CPU throttling and
 | 412 px | 10,534 / 9,831 ms | 10,388 / 9,657 ms | 81.08 / 81.07 MiB | 82.74 / 82.73 MiB |
 
 The longest observed keydown times were 168/144, 88/120 and 80/128 ms before/after. Event counts at the sampled threshold were 112/98, 87/87 and 85/85. These paired observations show improved startup with mixed typing tail times. Browser Event Timing rounds durations, and the measurements do not establish a typing-speed improvement. Check 17.73 still requires slower-device confirmation. The two-second gate in 10.4 remains open.
+
+### P93 · December 22, 2026 · Keep static lyric searches out of navigation URLs
+
+The development static search previously wrote a submitted line to the address bar. A forced network reload could send the complete line with the app URL. The static interface now keeps submitted multiword searches in the current tab’s memory and session storage. Browser history receives an opaque visit identifier. Single-word search links are preserved. An existing multiword link still opens, then the app removes the line from the address before the next navigation.
+
+With service workers disabled, the new test reproduced the line in the earlier address and then confirmed that the revised static app omitted it from network reloads. It also restored two searches through Back, Forward and reload, retained navigation after a pad tab change and accepted an existing multiword link. Three Chromium 158 runs passed six focused cases each in 57.35, 64.47 and 57.99 seconds. The other cases covered local-only core tools, offline return to deep results, spelling repairs and opt-in meaning requests. The separate phone-preview source still uses its prior history implementation. Items 7.23 and 17.77 remain open for their broader requirements.

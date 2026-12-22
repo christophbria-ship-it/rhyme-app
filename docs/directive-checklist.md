@@ -900,3 +900,7 @@ GitHub Actions runs 124–126 reproduced two scroll-restoration failures after r
 ### P92 · December 22, 2026
 
 The spelling-suffix comparison preserved all tested winners and improved the three emulated startup observations. Search and startup tests passed three times. The device comparison and the two-second target remain open under 17.73 and 10.4.
+
+### P93 · December 22, 2026
+
+Three passes of six Chromium tests verified device-local multiword navigation in the development static interface and preserved Back, Forward and existing lookup links. See [acceptance evidence](acceptance.md). The wider navigation and spelling review remains open.
