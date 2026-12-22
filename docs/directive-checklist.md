@@ -321,17 +321,17 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 11. Competitive research
 
-- [ ] 11.1 Research RhymeZone
-- [ ] 11.2 Research Rhymer
-- [ ] 11.3 Research RapPad
-- [ ] 11.4 Research MasterWriter
-- [ ] 11.5 Research LyricStudio
-- [ ] 11.6 Research B-Rhymes
-- [ ] 11.7 Research additional leading rhyme and songwriting products
-- [ ] 11.8 Document each competitor’s strengths
-- [ ] 11.9 Document each competitor’s weaknesses
+- [x] 11.1 Research RhymeZone · **P74**
+- [x] 11.2 Research Rhymer · **P74**
+- [x] 11.3 Research RapPad · **P74**
+- [x] 11.4 Research MasterWriter · **P74**
+- [x] 11.5 Research LyricStudio · **P74**
+- [x] 11.6 Research B-Rhymes · **P74**
+- [x] 11.7 Research additional leading rhyme and songwriting products · **P74**
+- [x] 11.8 Document each competitor’s strengths · **P74**
+- [x] 11.9 Document each competitor’s weaknesses · **P74**
 - [ ] 11.10 Document missing features per competitor
-- [ ] 11.11 Document recurring user complaints with evidence
+- [x] 11.11 Document recurring user complaints with evidence · **P74**
 - [ ] 11.12 Independently develop and evaluate better solutions
 - [ ] 11.13 Continue investigating overlooked needs of experienced songwriters
 
@@ -372,7 +372,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 12.33 Measure accessibility
 - [ ] 12.34 Measure memory usage
 - [ ] 12.35 Measure mobile usability
-- [ ] 12.36 Compare actual results with leading competitors using identical search terms
+- [x] 12.36 Compare actual results with leading competitors using identical search terms · **P74**
 - [ ] 12.37 Apply identical evaluation criteria to all competitors
 - [ ] 12.38 Investigate each failure including empty searches
 - [ ] 12.39 Correct root causes
@@ -821,3 +821,7 @@ Based on `a2cb6be`. Three fresh runs of eight browser cases each confirmed recen
 ### P73 · December 22, 2026
 
 Three Chromium runs each passed nine opening-sound and regression cases. See [acceptance evidence](acceptance.md) for first-word boundaries, the two explicit readings of “read night” and the retained end-rhyme control.
+
+### P74 · December 22, 2026
+
+[Competitor review](songwriter-release.md#competitor-review--december-22-2026) covers eight products and documents recurring user reports. Based on `24d30cd`, three development measurements agreed on all 18 reference pairs and every result count. Both public exact-rhyme lists also returned all 18. The review records the limits on use of the remaining competitors for matching tests.
