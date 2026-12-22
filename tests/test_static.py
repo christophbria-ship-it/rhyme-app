@@ -3823,6 +3823,50 @@ def test_opening_vowel_and_first_syllable_offline(browser, site_url, width):
     context.close()
 
 
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_opening_matches_require_first_word_reading(browser, site_url, width):
+    with browser.new_context(viewport={"width": width, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=night")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.select_option("#focusSound", "First syllable")
+        page.fill("#q", "qxzqzq cat")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("qxzqzq cat")
+        expect(page.locator("#status")).to_have_attribute("data-state", "empty")
+        expect(page.locator("#empty")).to_contain_text("first word")
+        expect(page.locator("#status")).to_contain_text("Unknown words: qxzqzq")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.evaluate("""async () => {
+            const search = (query, focus, readAs) => SoundSearch.run(query, {
+                focus, readAs, kind: 'Words', range: 100
+            });
+            for (const focus of ['Beginning', 'Alliteration', 'Opening vowel', 'First syllable']) {
+                const missing = await search('qxzqzq cat', focus);
+                if (missing.rows.length || !missing.missing.includes('qxzqzq'))
+                    throw Error('Used a later word as the opening: ' + focus);
+                const fixed = await search('qxzqzq cat', focus, 'cat night');
+                if (!fixed.rows.some(r => r.word === 'catnip'))
+                    throw Error('Explicit reading did not recover the opening: ' + focus);
+            }
+            const end = await search('qxzqzq cat', 'End rhyme');
+            if (!end.rows.some(r => r.word === 'hat' && r.strength === 100))
+                throw Error('The valid ending was lost');
+            for (const [readAs, match, other, opening] of [
+                ['red night', 'red', 'reed', 'R EH D'],
+                ['reed night', 'reed', 'red', 'R IY D'],
+            ]) {
+                const {rows} = await search('read night', 'First syllable', readAs);
+                if (!rows.some(r => r.word === match && r.opening === opening) ||
+                    rows.some(r => r.word === other))
+                    throw Error('First word boundary ignored for ' + readAs);
+            }
+        }""")
+
+
 def test_marked_and_possible_unmarked_broken_rhymes_offline(browser, site_url):
     context = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True)
     page = context.new_page()

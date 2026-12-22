@@ -787,7 +787,7 @@ Based on 0b6001d. Three runs each of 227 cases and 25 browser functions, three p
 
 - [x] 17.105 Index embedded vowel positions, verify every bucket and compare ordered results with full scans across adjustments and vowelless readings. · **P67**
 - [ ] 17.106 Verify closed compound spellings against the 43 hyphenated definition candidates, including pronunciation, context and duplicate handling.
-- [ ] 17.107 Evaluate explicit onset-through-vowel and first-syllable searches with ambiguous syllable boundaries and mixed readings.
+- [x] 17.107 Evaluate explicit onset-through-vowel and first-syllable searches with ambiguous syllable boundaries and mixed readings. · **P73**
 - [ ] 17.108 Measure embedded index startup cost, single-vowel rendering and contention on representative mobile hardware.
 
 ### P67 · December 18, 2026
@@ -817,3 +817,7 @@ Based on `61b110e`. Three runs of eight Chromium cases covered protected history
 ### P72 · December 22, 2026
 
 Based on `a2cb6be`. Three fresh runs of eight browser cases each confirmed recent-search persistence, synchronization and isolation from drafts and saved words. See [acceptance evidence](acceptance.md) for offline, focus and legacy server coverage.
+
+### P73 · December 22, 2026
+
+Three Chromium runs each passed nine opening-sound and regression cases. See [acceptance evidence](acceptance.md) for first-word boundaries, the two explicit readings of “read night” and the retained end-rhyme control.

@@ -680,13 +680,14 @@ window.SoundSearch = (() => {
       ? accents[o.accent]
       : (p) => p;
     const onsets = syllableOpening ? knownOnsets(W) : null;
-    // A word boundary caps the first syllable of a phrase, even if part of
-    // the first word could otherwise form an onset with the next word.
+    // A word boundary caps the opening of a phrase. In particular, the
+    // second word cannot supply a vowel or the next syllable's onset.
     const opening = (raw, adjusted, firstEnd) => openingKey(
-      syllableOpening && firstEnd ? adapt(raw.slice(0, firstEnd)) : adjusted,
+      firstEnd ? adapt(raw.slice(0, firstEnd)) : adjusted,
       focus, isV, strip, onsets,
     );
-    const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false };
+    const openingMissing = beginning && query.tokens.length > 1 && !query.firstEnd;
+    const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false, openingMissing };
     if (!alt && (query.missing.length || query.estimated)) {
       // Keep source offsets even when numbers or performed spellings expand.
       // Try each distinct miss once, starting at the end of the line.
@@ -717,9 +718,10 @@ window.SoundSearch = (() => {
         }
       }
     }
-    if (!last || !variants.length) return result;
+    if (!last || !variants.length || (openingMissing && mode === "Rhymes only")) return result;
     const wantsPhrases =
       mode !== "Related words only" &&
+      !openingMissing &&
       o.kind !== "Words" &&
       o.kind !== "My lyric lines";
     const phrases = wantsPhrases ? await phraseIndex(W, keys) : null;
@@ -766,8 +768,8 @@ window.SoundSearch = (() => {
       const echo = focus === "Vowel echoes";
       const echoTarget = echo && echoKey(target);
       if (echo && !echoTarget && mode === "Rhymes only") continue;
-      const initial = beginning ? strip(target[0]) : "";
-      const targetOpening = detailedOpening ? opening(original, target, query.firstEnd) : "";
+      const initial = beginning && !openingMissing ? strip(target[0]) : "";
+      const targetOpening = detailedOpening && !openingMissing ? opening(original, target, query.firstEnd) : "";
       if (detailedOpening && !targetOpening && mode === "Rhymes only") continue;
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
@@ -795,7 +797,7 @@ window.SoundSearch = (() => {
             pool.set(w, record);
           }
       }
-      if (mode !== "Related words only") {
+      if (mode !== "Related words only" && !openingMissing) {
         if (o.kind === "My lyric lines") {
           for (const [index, line] of (o.lyrics || "").split(/\r?\n/).entries()) {
             const word = line.trim();

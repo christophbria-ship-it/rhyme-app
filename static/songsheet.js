@@ -527,6 +527,7 @@ window.songSheet = (() => {
         spelling,
         offline,
         phraseError,
+        openingMissing,
       } = data;
       const queryExample = ph => readingExample(data.performedLast, ph.slice(data.finalStart));
       $("#pron").innerHTML =
@@ -646,6 +647,8 @@ window.songSheet = (() => {
             ? "Related words could not load. Check your connection and retry."
             : phraseError && filter.kind === "Phrases"
             ? "Phrase download failed. Check your connection and search again."
+            : openingMissing && filter.mode !== "Related words only"
+            ? "No pronunciation for the first word. Check its spelling or use Read as."
             : !variants.length
             ? "No pronunciation found. Check spelling."
             : filter.mode === "Related words only"
