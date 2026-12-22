@@ -397,7 +397,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 13.14 Deploy to the live application only if later authorized
 - [ ] 13.15 Maintain version history
 - [ ] 13.16 Maintain backups
-- [ ] 13.17 Verify rollback capability
+- [x] 13.17 Verify rollback capability · **P88**
 - [ ] 13.18 Never deploy known broken functionality
 
 ## 14. Final acceptance and reporting
@@ -877,3 +877,8 @@ Three paired profiles found matching complete indices and lower dictionary const
 ### P87 · December 22, 2026
 
 Three runs of five cases verified “coverup,” “nondiscrimination” and “timeout” as offline and server rhyme results with one row per spelling and the matching packaged noun senses. The full index comparison found three added noun tags. Item 17.106 remains open for the other spellings and sense coverage.
+
+
+### P88 · December 22, 2026
+
+Three loopback rehearsals upgraded between two actual development builds and rolled back to the previous build. Each verified the exact cached loader, the retained offline data pack, saved lyrics and both manual versions. See [acceptance evidence](acceptance.md) for the revisions and reproduction command.
