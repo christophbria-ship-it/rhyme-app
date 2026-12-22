@@ -912,3 +912,7 @@ Three passes verified the closed “offline” adjective in both engines and the
 ### P95 · December 22, 2026
 
 Three passes of six cases verified private multiword search navigation in both development build formats, preview isolation and offline spelling repair. The broader 7.23 and 17.77 audits remain open.
+
+### P96 · December 22, 2026
+
+The full suite found a stale server expectation for a background gradient. The corrected test asserts the solid cream color and retains the word-outline checks. Three runs passed 15 targeted tests each. The separately tracked scroll failure remains open.

@@ -133,7 +133,10 @@ def assert_word_outline(loc):
 
 def test_beige_word_outlines(page, base_url):
     page.goto(base_url)
-    assert "linear-gradient" in page.locator("body").evaluate("el => getComputedStyle(el).backgroundImage")
+    assert page.locator("body").evaluate("""el => {
+      const {backgroundColor, backgroundImage} = getComputedStyle(el);
+      return [backgroundColor, backgroundImage];
+    }""") == ["rgb(216, 198, 171)", "none"]
     page.fill("#q", "nigh")
     suggestion = page.locator('#sug li[data-w="night"]')
     expect(suggestion).to_be_visible()

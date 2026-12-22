@@ -904,3 +904,9 @@ Three Chromium 158 runs passed five cases each in 41.59, 42.28 and 46.82 seconds
 Both local static build formats now share the same helper for submitted multiword searches. Each build retains its own storage namespace. The phone-format interface restores the last submitted phrase after a reload and walks private entries with Back and Forward without adding the phrase to the URL. Stable and preview caches remain independent.
 
 Three Chromium 158 runs passed six cases each in 83.22, 77.13 and 78.22 seconds. With service workers disabled, both builds passed the forced-network reload, Back, Forward, tab-switch and existing-link regression. The same runs checked the separate preview’s storage and cache isolation, its local source notices and the primary build’s offline spelling repairs. The wider navigation requirement 7.23 and the broader contextual spelling requirement 17.77 remain open.
+
+### P96 · December 22, 2026 · Update the server outline check for solid cream
+
+The combined local run at `d6fe53e` passed 475 Python and Chromium tests and failed four. Three failures were the same legacy server assertion expecting a gradient after P90 switched to solid cream. The fourth failure was the already reopened full-results scroll case. The worker suite passed all 12 tests.
+
+The server outline test now requires the exact existing beige color with no background image. It retains the assertions for visible borders on autocomplete suggestions, selected suggestions, result rows and recent words. Three corrected runs passed 15 cases each in 10.87, 11.17 and 12.70 seconds across the mobile, tablet and desktop fixtures. The full-results scroll and the combined acceptance run remain open work.
