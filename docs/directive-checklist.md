@@ -312,7 +312,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 10.7 Measure and minimize memory consumption
 - [ ] 10.8 Measure and minimize mobile data consumption
 - [ ] 10.9 Reliable slow-connection operation
-- [ ] 10.10 Graceful recovery from interrupted connections
+- [x] 10.10 Graceful recovery from interrupted connections · **P83**
 - [x] 10.11 Review and eliminate unnecessary external dependencies · **P80**
 - [x] 10.12 Core rhyme engine without paid AI · **O**
 - [ ] 10.13 Verify installable progressive web app
@@ -857,3 +857,7 @@ Three explicit server stress runs at `19a1d0b` met all three existing thresholds
 ### P82 · December 22, 2026
 
 Three browser runs each agreed with all 32 exact-match expectations checked against independent American English pronunciations. Three profiles of 10,000 standalone engine queries attributed the largest waits to generation 1 and 2 garbage collection with default thresholds. See [acceptance evidence](acceptance.md) for the distinct browser and server findings.
+
+### P83 · December 22, 2026
+
+Three passes of 11 Chromium 158 cases at `1f5044e` verified interrupted transfers, cache repair and retry from the active page. See [acceptance evidence](acceptance.md) for the recovery cases and the cold-start measurements. 10.4 and 17.73 remain open.
