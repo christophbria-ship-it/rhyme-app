@@ -248,7 +248,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.35 Verify all four states when navigating between screens · **P70**
 - [ ] 7.36 Verify all four states when switching applications
 - [x] 7.37 Verify all four states on refresh · **P70**
-- [ ] 7.38 Verify all four states on returning later
+- [x] 7.38 Verify all four states on returning later · **P80**
 
 ## 8. Visual design
 
@@ -313,7 +313,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 10.8 Measure and minimize mobile data consumption
 - [ ] 10.9 Reliable slow-connection operation
 - [ ] 10.10 Graceful recovery from interrupted connections
-- [ ] 10.11 Review and eliminate unnecessary external dependencies
+- [x] 10.11 Review and eliminate unnecessary external dependencies · **P80**
 - [x] 10.12 Core rhyme engine without paid AI · **O**
 - [ ] 10.13 Verify installable progressive web app
 - [ ] 10.14 Verify home-screen icon
@@ -845,3 +845,7 @@ Three Chromium runs each passed six search and keyboard cases across mobile, tab
 ### P79 · December 22, 2026
 
 Three Chromium runs each passed seven cases. They verified eight draft touch targets and controlled changes to all five ranking components. See [acceptance evidence](acceptance.md). The full-application touch-target audit under 7.4 remains open.
+
+### P80 · December 22, 2026
+
+Three passes of the restart fixture preserved the search, filters, scroll and expanded detail after relaunching Chromium offline. Three passes of the network-boundary fixture verified the tested core tools with all cross-origin requests blocked. See [acceptance evidence](acceptance.md).

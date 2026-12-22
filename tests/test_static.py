@@ -17,9 +17,15 @@ def site_url():
     yield f"http://127.0.0.1:{s.server_address[1]}/rhyme-app/"; s.shutdown()
 
 @pytest.fixture(scope="module")
-def browser():
+def playwright_driver():
     with sync_playwright() as p:
-        b = p.chromium.launch(); yield b; b.close()
+        yield p
+
+@pytest.fixture(scope="module")
+def browser(playwright_driver):
+    b = playwright_driver.chromium.launch()
+    yield b
+    b.close()
 
 def test_parity_with_python_engine(browser, site_url, engine):
     pg = browser.new_page(); pg.goto(site_url); pg.evaluate("window.RHYME_READY")
@@ -265,6 +271,50 @@ def test_related_and_rank_parity(browser, site_url, engine):
     loaded = pg.evaluate("performance.getEntriesByType('resource').map(e => e.name).filter(n => n.includes('/assoc/'))")
     assert any(n.endswith("vocab.json") for n in loaded) and len([n for n in loaded if ".bin" in n]) <= 40
     pg.close()
+
+def test_core_songwriting_tools_only_request_local_assets(browser, site_url):
+    from urllib.parse import urlsplit
+
+    origin = urlsplit(site_url).netloc
+    external_requests = []
+    local_paths = set()
+
+    def allow_local(route):
+        url = urlsplit(route.request.url)
+        if url.netloc == origin:
+            local_paths.add(url.path)
+            route.continue_()
+        else:
+            external_requests.append(url.netloc)
+            route.abort()
+
+    with browser.new_context(viewport={"width": 360, "height": 800},
+                             has_touch=True, service_workers="block") as context:
+        context.route("**/*", allow_local)
+        page = context.new_page()
+        page.goto(site_url + "?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        expect(page.locator("#meaningMode")).not_to_be_checked()
+        page.tap('[data-w="regret"]')
+        expect(page.locator(".senses")).to_contain_text("WordNet")
+        page.tap('#results .star[data-save="regret"]')
+        expect(page.locator("#bankCount")).to_have_text("1")
+
+        page.select_option("#mode", "Related words only")
+        expect(page.locator("#results h2")).to_have_text("Related words")
+        page.tap("#t-line")
+        page.tap("#lineSample")
+        expect(page.locator("#lineStatus")).to_contain_text("needs 3 more syllables")
+        page.tap("#t-pad")
+        page.fill("#pad", "Carry the light\nFollow the night")
+        expect(page.locator("#scheme")).to_contain_text("AA")
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+
+    assert not external_requests, external_requests
+    assert any(path.endswith("/data/definitions/r.json") for path in local_paths)
+    assert any("/data/assoc/" in path and path.endswith(".bin") for path in local_paths)
+    assert any(path.endswith("/data/words-7.json") for path in local_paths)
+
 
 def test_static_ai_mocked_worker(browser, site_url):
     import json as J
@@ -858,6 +908,40 @@ def test_performed_phrase_echo_is_separate_from_exact_rhymes(browser, site_url):
         page.select_option("#focusSound", "End rhyme")
         expect(page.locator("#status")).to_have_attribute("data-state", "empty")
         expect(match).to_have_count(0)
+
+
+def test_offline_return_after_browser_restart_restores_saved_search(playwright_driver, site_url, tmp_path):
+    profile = str(tmp_path / "rhyme-profile")
+    device = dict(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
+    with playwright_driver.chromium.launch_persistent_context(profile, **device) as first:
+        page = first.pages[0]
+        page.goto(site_url + "?w=forget")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        page.tap("#filters summary")
+        page.select_option("#sort", "alpha")
+        expect(page.locator("#status")).to_have_attribute("data-state", "done")
+        page.tap("#filters summary")
+        page.locator("#results .next").evaluate("button => button.click()")
+        result = page.locator("#results .w").nth(45)
+        word = result.get_attribute("data-w")
+        result.tap()
+        expect(result).to_have_attribute("aria-expanded", "true")
+        page.evaluate("scrollTo({top: 2250, behavior: 'instant'})")
+        page.wait_for_function("Math.abs(scrollY - 2250) < 4")
+        page.goto("about:blank")
+
+    with playwright_driver.chromium.launch_persistent_context(profile, offline=True, **device) as reopened:
+        page = reopened.pages[0]
+        page.goto(site_url)
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        expect(page.locator("#q")).to_have_value("forget")
+        expect(page.locator("#sort")).to_have_value("alpha")
+        result = page.locator("#results .w").nth(45)
+        expect(result).to_have_attribute("data-w", word)
+        expect(result).to_have_attribute("aria-expanded", "true")
+        page.wait_for_function("Math.abs(scrollY - 2250) < 4")
+        assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
 
 
 def test_keep_results_when_switching_tabs_and_reopening_offline(browser, site_url):
