@@ -896,3 +896,7 @@ Three passes of 13 Chromium checks covered the development cream and dark palett
 ### P91 · December 22, 2026
 
 GitHub Actions runs 124–126 reproduced two scroll-restoration failures after reload or browser restart. The expected final result, filter or expanded word was present before the position assertion timed out. Reopened 7.33 and 7.38. See the [development checkpoint](development-checkpoint.md) for the exact tests and next action.
+
+### P92 · December 22, 2026
+
+The spelling-suffix comparison preserved all tested winners and improved the three emulated startup observations. Search and startup tests passed three times. The device comparison and the two-second target remain open under 17.73 and 10.4.

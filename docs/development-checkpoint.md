@@ -15,7 +15,7 @@ In the hosted failures the saved word and expanded row had already restored. The
 
 ## Independent work
 
-- **17.73.** The dense two-letter spelling-bucket prototype passed the exhaustive suffix-winner regression and three other focused checks once. Finish the before/after profile at 320, 360 and 412 CSS pixels with 18 varied typed endings, compare complete results and retained heap, and repeat the focused checks on the selected implementation. Keep 10.4 open until the two-second gate passes.
+- **17.73.** P92 verified the fixed two-letter spelling buckets in three focused runs and profiled 18 varied typed endings at 320, 360 and 412 CSS pixels. Confirm the mixed typing tail on slower hardware and keep 10.4 open until the two-second gate passes.
 - **17.106.** P69 and P87 establish five of the original 43 closed spellings. Review “offline” next. The bundled “off-line” transport sense must stay separate from the computing sense. Verify the documented closed spelling, exact bundled reading and part-of-speech eligibility in both engines.
 - **7.23 and 17.77.** The back/forward audit identified that a submitted phrase is placed in the static app’s `?w=` parameter. A hard reload can send that URL back to the host. The regression reproduces that behavior with service workers disabled. In development, test a device-local history entry for submitted multiword searches. Preserve existing links and repeat navigation through both static build formats before considering the fix verified.
 - **17.6.** P89 added phase data with the existing 200 ms cold p99 gate. The original 2026 run lacked equivalent request and scheduling data. Record scheduler or context-switch evidence during the same fixed workload before attributing its historic variance.

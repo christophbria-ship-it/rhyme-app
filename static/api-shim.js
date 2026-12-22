@@ -113,7 +113,8 @@ async function buildDictionary(){
   const [parts,lx]=await Promise.all([Promise.all(shards),dictionaryFile("lex.json")]);
   for(const name of pendingFiles.keys())if(name!=="themes.json")pendingFiles.delete(name);
   let maxWordLength=0;
-  const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Map();
+  const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Array(26*26);
+  const spelling=/^[a-z]{2,}$/;
   const idx={embedded:new Map(),echo:new Map(),perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),positions=new Map(),suffixIndexes=new Map();
   const confidence=["dict","derived","g2p"];
@@ -179,7 +180,12 @@ async function buildDictionary(){
       words.push(w);
       if(w.length>maxWordLength)maxWordLength=w.length;
       // Group eligible dictionary words in source order for rare unknown spellings.
-      if(!cf && /^[a-z]{2,}$/.test(w))add(suffixBuckets,w.slice(-2),id);
+      if(!cf && spelling.test(w)){
+        const ending=(w.charCodeAt(w.length-2)-97)*26 + w.charCodeAt(w.length-1)-97;
+        const ids=suffixBuckets[ending];
+        if(ids)ids.push(id);
+        else suffixBuckets[ending]=[id];
+      }
       let tags=positions.get(pos);
       if(!tags)positions.set(pos,tags=pos?pos.split(","):[]);
       const encoded=raw.includes("|")?raw.split("|"):[raw];
@@ -245,7 +251,9 @@ async function buildDictionary(){
   // Each lookup needs just one bucket. Release its IDs once the winners exist.
   const winners=new Map();
   const suffix={get(key){
-    const ending=key.slice(-2), ids=suffixBuckets.get(ending);
+    const first=key.charCodeAt(key.length-2)-97,last=key.charCodeAt(key.length-1)-97;
+    if(!(first>=0&&first<26&&last>=0&&last<26))return;
+    const ending=first*26+last,ids=suffixBuckets[ending];
     if(ids){
       for(const id of ids){
         const word=words[id], freq=info.get(word).freq;
@@ -254,7 +262,7 @@ async function buildDictionary(){
           if(!best || info.get(best).freq<freq)winners.set(part,word);
         }
       }
-      suffixBuckets.delete(ending);
+      suffixBuckets[ending]=undefined;
     }
     return winners.get(key);
   }};

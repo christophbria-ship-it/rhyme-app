@@ -872,3 +872,17 @@ The slowest request in every run was “pindari.” Total time was 473.77, 437.1
 The development stylesheet uses solid cream surfaces for the shell, suggestions, saved words and loading placeholders. It keeps the lyric pad’s sharply separated rules. The previous decorative background, chip and loading gradients were removed. The server UI contrast test now uses the actual computed background.
 
 Three Chromium 158 runs passed 13 cases each in 41.51, 38.43 and 40.13 seconds. At 360 CSS pixels, the locally built static app and phone preview were audited in both cream and dark appearances across Rhymes, Line helper and Lyrics pad. The test examined rendered text, backgrounds, borders and SVG fills and strokes, including generated elements. It checked manifest icon pixels and excluded only the intentional pad rulings from the gradient check. The bright-yellow audit used HSV hue 43–70 degrees, saturation at least 65% and brightness at least 200/255. The adjacent tests also verified server contrast, loading state and reduced-motion behavior. Full-state contrast, eye fatigue and displayed colors on the physical handset remain separate work.
+
+### P92 · December 22, 2026 · Spelling suffix buckets and typing profile
+
+The static dictionary now assigns two-letter ASCII spelling endings to a fixed table. It still groups only dictionary-backed alphabetic spellings, builds longer suffix winners when a bucket is first needed and releases that bucket after use. Three Chromium 158 runs passed four focused tests each in 40.56, 41.69 and 37.87 seconds. The tests compare every published spelling-suffix winner with Python, cover a search submitted during startup, exercise startup without the modern scheduler and confirm the broader result parity.
+
+Three paired runs used fresh Chromium contexts, loopback, 4× CPU throttling and no service worker. The typing sequence submitted 18 distinct unusual endings after startup and compared all five possible suffix lookups per input between both loaders. Every lookup agreed. Heap below is measured after forced collection.
+
+| Width | Dictionary ready before / after | After transfer before / after | Initial heap before / after | Post-typing heap before / after |
+| --- | ---: | ---: | ---: | ---: |
+| 320 px | 12,670 / 11,146 ms | 12,177 / 10,984 ms | 81.04 / 81.03 MiB | 82.66 / 82.66 MiB |
+| 360 px | 11,845 / 10,320 ms | 11,444 / 10,177 ms | 81.25 / 81.24 MiB | 82.92 / 82.91 MiB |
+| 412 px | 10,534 / 9,831 ms | 10,388 / 9,657 ms | 81.08 / 81.07 MiB | 82.74 / 82.73 MiB |
+
+The longest observed keydown times were 168/144, 88/120 and 80/128 ms before/after. Event counts at the sampled threshold were 112/98, 87/87 and 85/85. These paired observations show improved startup with mixed typing tail times. Browser Event Timing rounds durations, and the measurements do not establish a typing-speed improvement. Check 17.73 still requires slower-device confirmation. The two-second gate in 10.4 remains open.
