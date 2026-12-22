@@ -214,7 +214,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.1 Design primarily for smartphones including Samsung Galaxy A16
 - [x] 7.2 Verify mobile-first layout in portrait and landscape · **P70**
 - [ ] 7.3 Effortless one-handed operation
-- [ ] 7.4 Large comfortable touch targets throughout
+- [x] 7.4 Large comfortable touch targets throughout · **P79**, **P84**
 - [ ] 7.5 Immediate search response
 - [ ] 7.6 Minimal typing
 - [ ] 7.7 Logical navigation
@@ -861,3 +861,7 @@ Three browser runs each agreed with all 32 exact-match expectations checked agai
 ### P83 · December 22, 2026
 
 Three passes of 11 Chromium 158 cases at `1f5044e` verified interrupted transfers, cache repair and retry from the active page. See [acceptance evidence](acceptance.md) for the recovery cases and the cold-start measurements. 10.4 and 17.73 remain open.
+
+### P84 · December 22, 2026
+
+Three passes of seven Chromium 158 cases verified 48 CSS pixel touch targets across the tested controls at 320, 360 and 412 CSS pixels with larger text. The lyric analysis row also contains the full height of its end-word button. See [acceptance evidence](acceptance.md).

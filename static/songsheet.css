@@ -518,9 +518,27 @@ body.night .result-views [aria-pressed="true"] {
 #versions input { max-width: 100%; }
 
 @media (pointer: coarse) {
-  .padtools button,
+  .tabs [role="tab"],
+  #q, #go, #range, .modes select, .result-views button,
+  #tab-rhymes .switch, #themebar .chk, #theme,
+  .drawer summary, .drawer .tick, .drawer select,
+  .drawer input:not([type="checkbox"]),
+  #historyBox button, #bankList button, #padBank button,
+  #sug [role="option"],
+  #results .w, #results .duplicate, #results .star,
+  .info summary, .info .actions button, .next,
+  #tab-line :is(input, button, summary),
+  #tab-pad :is(button, select, summary), #padPlan,
+  #devicePanel summary, #devicePanel button,
   #versions :is(summary, button, input[type="file"]) {
     min-width: 48px;
+    min-height: 48px;
+  }
+  #results .rhyme-row {
+    grid-template-columns: 3.5ch minmax(0, 1fr) 48px 48px;
+  }
+  #padLines li:has(.endw) {
+    height: auto;
     min-height: 48px;
   }
   #versions input[type="file"] {

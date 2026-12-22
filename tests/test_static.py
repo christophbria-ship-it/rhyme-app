@@ -4708,8 +4708,10 @@ def test_draft_controls_keep_touch_targets_with_larger_text(browser, site_url, w
         page.locator("#large").check()
         page.tap("#t-pad")
         page.fill("#pad", "One original line\nKeep this rhyme")
+        expect(page.locator("#scheme")).to_be_visible()
         page.tap("#versions summary")
         page.tap("#snapshot")
+        expect(page.locator("#versions p[role=status]")).to_have_text("Version saved.")
         page.tap("#versions details summary")
 
         targets = ["#padCopy", "#padDownload", "#padClear", "#versions > summary", "#snapshot",
@@ -4720,3 +4722,48 @@ def test_draft_controls_keep_touch_targets_with_larger_text(browser, site_url, w
             getComputedStyle(el, '::file-selector-button').minHeight === '48px'""")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         expect(page.locator("#pad")).to_have_value("One original line\nKeep this rhyme")
+
+
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_search_and_line_touch_targets_with_larger_text(browser, site_url, width):
+    with browser.new_context(viewport={"width": width, "height": 800}, has_touch=True, is_mobile=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=forget")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.locator("#large").check()
+
+        def check(selectors):
+            sizes = {selector: page.locator(selector).first.bounding_box() for selector in selectors}
+            assert all(size and size["height"] >= 48 and size["width"] >= 48 for size in sizes.values()), sizes
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        check(["#t-rhymes", "#t-line", "#t-pad", "#q", "#go", "#mode", "#range",
+               ".result-views button", "#themebar .switch", "#filters summary", "#syl",
+               "#results .w", "#results .duplicate", "#results .star"])
+        page.tap("#filters summary")
+        page.fill("#q", "oran")
+        expect(page.locator('#sug li[data-w="orange"]')).to_be_visible()
+        check(['#sug li[data-w="orange"]'])
+        page.press("#q", "Escape")
+        page.tap("#historyBox summary")
+        check(["#historyBox summary", "#historyBox .recent-word", "#historyClear"])
+
+        page.tap("#t-line")
+        page.tap("#lineSample")
+        expect(page.locator("#lineStatus")).to_contain_text("needs 3 more syllables")
+        check(["#prevLine", "#curLine", "#lineGo", "#aiGo", "#lineSample",
+               "#lineOut .sugw", "#lineOut .star"])
+
+        page.tap("#t-pad")
+        page.fill("#pad", "Love the night\nHold the light")
+        expect(page.locator("#scheme")).to_contain_text("AA")
+        check(["#padPlan", "#padGuide summary", "#internalBox summary", "#padBankBox summary",
+               "#swapWords summary", "#padLines .endw"])
+        assert page.locator("#padLines .endw").first.evaluate("""word => {
+            const button = word.getBoundingClientRect();
+            const row = word.closest('li').getBoundingClientRect();
+            return row.top <= button.top && row.bottom >= button.bottom;
+        }""")
