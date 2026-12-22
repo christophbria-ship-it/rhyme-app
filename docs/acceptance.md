@@ -852,3 +852,17 @@ Three fresh Chromium 158 runs at 320, 360 and 412 CSS pixels installed the built
 Use separate detached worktrees for the two revisions. Build their indexes and static bundles with identical configuration, then run `python tools/verify_rollback.py PRIOR_WORKTREE/site CURRENT_WORKTREE/site` with Playwright and Chromium installed. The loopback harness serves the active version without a conditional last-modified response. An earlier attempt got stale service-worker responses because the two local copies shared a one-second file modification timestamp. The final runs served the selected build and used the resulting worker’s version message to verify activation.
 
 The rehearsal verifies development rollback capability. The release checklist still requires a rehearsal for the actual candidate and publication environment when release is authorized.
+
+### P89 · December 22, 2026 · Phase measurements for cold HTTP tail latency
+
+The development Python rhyme endpoint now sends its existing elapsed time and the serving thread’s CPU time in a Server-Timing header. Its JSON response still includes the same elapsed-time field. The stress harness compares those values with time to response headers and time to read the body. It reports the five longest cold requests and preserves the original p99 gate of 200 ms. Related requests now surface an HTTP error directly in the harness.
+
+Three complete stress runs based on `52371e4` met the existing gates. Three API test runs passed 26 cases each in 6.78, 6.67 and 5.46 seconds.
+
+| Run | Cold engine p95 | Cold HTTP p99 | Engine wall / CPU p99 within cold HTTP | Before headers outside engine p99 | After headers p99 | Related p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10.29 ms | 155.91 ms | 118.31 / 40.58 ms | 49.71 ms | 18.28 ms | 601.62 ms |
+| 2 | 9.53 ms | 137.91 ms | 109.80 / 33.34 ms | 45.16 ms | 22.68 ms | 628.06 ms |
+| 3 | 8.11 ms | 123.67 ms | 95.19 / 33.22 ms | 58.35 ms | 28.68 ms | 807.17 ms |
+
+The slowest request in every run was “pindari.” Total time was 473.77, 437.18 and 353.15 ms. Engine wall time was 415.91, 380.47 and 331.85 ms, while engine thread CPU was 89.92, 79.69 and 110.80 ms. A separate “carver” request in run 2 spent 131.51 ms after headers. The CPU gap indicates time outside the serving thread’s execution during the longest search cases. It does not distinguish host scheduling, interpreter waits or another source of blocking. The older `4935592` GitHub run did not collect these phases, so its precise cause under 17.6 remains open. The next controlled comparison should collect worker scheduling or context-switch evidence and repeat the same request corpus on an isolated runner.

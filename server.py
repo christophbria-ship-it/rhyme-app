@@ -17,9 +17,11 @@ class Server(ThreadingHTTPServer):
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
-    def send(self, code, body, ctype="application/json"):
+    def send(self, code, body, ctype="application/json", *, timing=None):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code); self.send_header("Content-Type", ctype)
+        if timing is not None:
+            self.send_header("Server-Timing", timing)
         self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def do_POST(self):
         """POST /api/analyze {"text"}, /api/rank_lines {"line", "lines"}, /api/verify {"word", "items"},
@@ -73,6 +75,7 @@ class H(BaseHTTPRequestHandler):
                 pos = q.get("pos", "").split(",") if q.get("pos") else None
                 if pos and not set(pos) <= POS: return self.send(400, {"error": "invalid pos"})
                 t = time.perf_counter()
+                cpu_start = time.thread_time()
                 mm = int(q["min_match"]) if q.get("min_match") else None
                 r = ENGINE.rhymes(q["word"], syllables=ints(q.get("syllables")), pos=pos,
                                   min_len=int(q["min_len"]) if q.get("min_len") else None,
@@ -81,8 +84,11 @@ class H(BaseHTTPRequestHandler):
                                   sort=sort, limit=min(int(q.get("limit", 300)), 5000),
                                   theme=q.get("theme") or None, theme_only=q.get("theme_only") in ("1", "true"),
                                   min_match=mm, verified_words=q.get("verified_words") in ("1", "true"))
-                r["elapsed_ms"] = round((time.perf_counter() - t) * 1000, 2)
-                return self.send(200, r)
+                cpu_ms = (time.thread_time() - cpu_start) * 1000
+                elapsed_ms = round((time.perf_counter() - t) * 1000, 2)
+                r["elapsed_ms"] = elapsed_ms
+                timing = f"rhyme;dur={elapsed_ms:.2f}, rhyme-cpu;dur={cpu_ms:.2f}"
+                return self.send(200, r, timing=timing)
             if u.path == "/api/themes":
                 return self.send(200, {"themes": [{"id": k, "label": v, "size": len(ENGINE.themes[k])} for k, v in ENGINE.theme_labels.items()]})
             if u.path == "/api/related":

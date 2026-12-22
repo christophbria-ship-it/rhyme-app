@@ -7,8 +7,12 @@ def get(base, path):
 def test_health(base_url):
     c, b, _ = get(base_url, "/api/health"); assert c == 200 and json.loads(b)["words"] > 120000
 def test_rhymes(base_url):
-    c, b, _ = get(base_url, "/api/rhymes?word=Silver&syllables=3&limit=10"); d = json.loads(b)
+    c, b, headers = get(base_url, "/api/rhymes?word=Silver&syllables=3&limit=10"); d = json.loads(b)
     assert c == 200 and d["word"] == "silver" and "elapsed_ms" in d
+    wall, cpu = headers["Server-Timing"].split(", ")
+    assert wall == f"rhyme;dur={d['elapsed_ms']:.2f}"
+    assert cpu.startswith("rhyme-cpu;dur=")
+    assert 0 <= float(cpu.removeprefix("rhyme-cpu;dur=")) <= d["elapsed_ms"] + 0.1
     assert all(x["syllables"] == 3 for x in d["perfect"] + d["near"] + d["slant"])
 def test_suggest(base_url):
     c, b, _ = get(base_url, "/api/suggest?q=ora"); assert c == 200 and "orange" in json.loads(b)["suggestions"]

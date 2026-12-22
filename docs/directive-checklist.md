@@ -882,3 +882,7 @@ Three runs of five cases verified “coverup,” “nondiscrimination” and “
 ### P88 · December 22, 2026
 
 Three loopback rehearsals upgraded between two actual development builds and rolled back to the previous build. Each verified the exact cached loader, the retained offline data pack, saved lyrics and both manual versions. See [acceptance evidence](acceptance.md) for the revisions and reproduction command.
+
+### P89 · December 22, 2026
+
+Three server stress runs met the existing gates and three API runs passed 26 checks each. The harness now distinguishes engine wall time, engine CPU time and the two client-side intervals around receipt of headers. See [acceptance evidence](acceptance.md) for exact timings and the unresolved historical cause in 17.6.
