@@ -228,7 +228,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.15 No frustrating double taps
 - [ ] 7.16 No accidental loss of searches
 - [ ] 7.17 No keyboard obstruction
-- [ ] 7.18 Easily accessible search bar
+- [x] 7.18 Easily accessible search bar · **P97**
 - [ ] 7.19 Smooth continuous scrolling
 - [x] 7.20 Persistent search history · **P72**
 - [x] 7.21 Restore unsent search and line drafts after reload · **D**
@@ -916,3 +916,8 @@ Three passes of six cases verified private multiword search navigation in both d
 ### P96 · December 22, 2026
 
 The full suite found a stale server expectation for a background gradient. The corrected test asserts the solid cream color and retains the word-outline checks. Three runs passed 15 targeted tests each. The separately tracked scroll failure remains open.
+
+
+### P97 · December 22, 2026
+
+Three passes of eight Chromium checks verified the fixed search form, first-tap targets and a new offline search while deep in results in both development builds. See [acceptance evidence](acceptance.md). Native keyboard obstruction stays open under 7.17.

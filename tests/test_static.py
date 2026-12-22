@@ -175,6 +175,37 @@ def test_manifest_valid(browser, site_url):
         assert pg.evaluate(f"document.querySelector('meta[name=\"{name}\"]').content") == val
     pg.close()
 
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width,height", [(320, 800), (360, 800), (412, 800), (800, 360)])
+def test_search_remains_reachable_in_long_results(browser, site_url, scope, width, height):
+    with browser.new_context(viewport={"width": width, "height": height}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=night")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        page.locator("#filters summary").click()
+        page.locator("#large").check()
+        page.locator("#filters summary").click()
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        context.set_offline(True)
+        page.evaluate("scrollTo({top: 1600, behavior: 'instant'})")
+        page.wait_for_function("scrollY >= 1000")
+        query = page.get_by_role("combobox", name="Word", exact=True)
+        submit = page.get_by_role("button", name="Find rhymes")
+        for control in (query, submit):
+            assert control.evaluate("""el => {
+                const rect = el.getBoundingClientRect();
+                const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                return rect.top >= 0 && rect.bottom <= innerHeight && rect.height >= 48 &&
+                    (hit === el || el.contains(hit));
+            }"""), (scope, width, height, control)
+        query.tap()
+        query.fill("forget")
+        submit.tap()
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        expect(query).to_have_value("forget")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def test_service_worker_offline(browser, site_url):
     ctx = browser.new_context(); pg = ctx.new_page(); pg.goto(site_url)
     scope = pg.evaluate("navigator.serviceWorker.ready.then(r => r.scope)"); assert scope == site_url
