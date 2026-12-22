@@ -46,7 +46,10 @@ summary{cursor:pointer;color:var(--copper);font-weight:600;list-style-position:i
 footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px;border-top:1px solid var(--line);margin-top:20px}
 .fgrid select,.fgrid input,#theme,.planlab input{max-width:100%;min-width:0}
 @media (max-width:600px){.hero{padding:28px 12px 12px}h1{font-size:2rem}.logo{width:34px;height:34px}main{padding:4px 12px 32px}#go{padding:10px 14px}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid select,.fgrid input{width:100%}.tier{padding:14px}.tabs{max-width:calc(100% - 16px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
 /* ---- tabs ---- */
 .tabs{display:flex;justify-content:center;gap:6px;margin:0 auto 8px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:calc(100% - 24px);box-shadow:var(--shadow)}
 .tabs a{padding:8px 18px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;transition:background .2s,color .2s;white-space:nowrap}

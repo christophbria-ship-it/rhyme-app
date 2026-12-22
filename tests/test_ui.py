@@ -52,6 +52,26 @@ def test_loading_state(page, base_url):
     page.wait_for_function("true"); assert held; held[0].continue_()
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=10000)
 
+
+def test_reduced_motion_in_search_and_suggestions(page, base_url):
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(base_url + "/?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    assert page.locator("html").evaluate("el => getComputedStyle(el).scrollBehavior") == "auto"
+    tier = page.locator(".tier").first
+    assert tier.evaluate("el => getComputedStyle(el).animationName") == "none"
+
+    page.fill("#q", "oran")
+    expect(page.locator('#sug li[data-w="orange"]')).to_be_visible()
+    assert page.locator("#sug").evaluate("el => getComputedStyle(el).animationName") == "none"
+    page.keyboard.press("ArrowDown")
+    expect(page.locator("#sug li[aria-selected=true]")).to_have_count(1)
+
+    page.emulate_media(reduced_motion="no-preference")
+    assert page.locator("html").evaluate("el => getComputedStyle(el).scrollBehavior") == "smooth"
+    assert tier.evaluate("el => getComputedStyle(el).animationName") == "fade"
+
+
 def test_empty_state(page, base_url):
     page.goto(base_url); page.locator("#filters summary").click(); page.fill("#maxl", "2"); page.fill("#q", "orange"); page.click("#go")
     expect(page.locator("#empty")).to_be_visible(); shot(page, "empty")

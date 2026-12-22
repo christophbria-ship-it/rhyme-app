@@ -223,7 +223,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
 - [ ] 7.11 No horizontal scrolling in remaining states including zoom
 - [ ] 7.12 No clutter
-- [ ] 7.13 No excessive animations
+- [x] 7.13 No excessive animations · **P78**
 - [ ] 7.14 No intrusive pop-ups
 - [ ] 7.15 No frustrating double taps
 - [ ] 7.16 No accidental loss of searches
@@ -837,3 +837,7 @@ Three local runs confirmed the explicit “orange” / “door hinge” vowel-ec
 ### P77 · December 22, 2026
 
 Verified eight contrastive stress pairs against the bundled CMU readings and independent dictionary entries. Three browser runs passed four cases each, including the search picker, lyric picker and engine parity. [Acceptance evidence](acceptance.md) records source checks and the remaining license and provenance work.
+
+### P78 · December 22, 2026
+
+Three Chromium runs each passed six search and keyboard cases across mobile, tablet and desktop. The reduced-motion preference now disables smooth scroll as well as animation and transitions. See [acceptance evidence](acceptance.md).
