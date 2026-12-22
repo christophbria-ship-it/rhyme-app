@@ -4294,24 +4294,41 @@ def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, sit
 
 @pytest.mark.parametrize("width", [320, 360, 412])
 def test_closed_compound_spellings_and_senses_offline(browser, site_url, engine, width):
+    pairs = [
+        ("worker", "coworker", "co-worker", "an associate that one works with"),
+        ("fire", "ceasefire", "cease-fire", "a state of peace agreed to between opponents"),
+        ("cover-up", "coverup", "cover-up", "concealment that attempts"),
+        ("nation", "nondiscrimination", "non-discrimination", "fairness in treating people"),
+        ("time-out", "timeout", "time-out", "a brief suspension of play"),
+    ]
     with browser.new_context(viewport={"width": width, "height": 800}, has_touch=True) as context:
         page = context.new_page()
         page.goto(site_url + "?w=worker")
         page.wait_for_function("!!navigator.serviceWorker.controller")
-        assert page.evaluate("async () => (await fetch('data/definitions/c.json')).ok")
+        page.wait_for_function("""async () => (await Promise.all(
+            ['c', 'n', 't'].map(async initial => (await fetch('data/definitions/' + initial + '.json')).ok)
+        )).every(Boolean)""")
         context.set_offline(True)
 
-        for query, closed, hyphenated in [
-            ("worker", "coworker", "co-worker"),
-            ("fire", "ceasefire", "cease-fire"),
-        ]:
-            rows = page.evaluate("""async query => (await SoundSearch.run(query, {
-                kind: "Words", range: 0, pos: "n"
-            })).rows.map(({word, strength}) => [word, strength])""", query)
-            assert rows.count([closed, 100]) == rows.count([hyphenated, 100]) == 1
-            result = engine.rhymes(query, limit=5000, verified_words=True)
-            assert {closed, hyphenated} <= {row["word"] for row in result["perfect"]}
+        for query, closed, hyphenated, definition in pairs:
+            # A word is excluded from its own result list. Where only two
+            # exact spellings exist, search each form to verify the other.
+            searches = [(query, closed), (closed if query == hyphenated else query, hyphenated)]
+            for head, result_word in searches:
+                rows = page.evaluate("""async query => (await SoundSearch.run(query, {
+                    kind: "Words", range: 0, pos: "n"
+                })).rows.map(({word, strength}) => [word, strength])""", head)
+                assert rows.count([result_word, 100]) == 1, (head, result_word)
+                result = engine.rhymes(head, limit=5000, verified_words=True, pos=["n"])
+                assert [row["word"] for row in result["perfect"]].count(result_word) == 1
             assert engine.info[closed]["prons"] == engine.info[hyphenated]["prons"]
+            senses = page.evaluate("""async term => {
+                const data = await (await fetch('data/definitions/' + term[0] + '.json')).json();
+                return [data[term], data._spellings?.[term]];
+            }""", closed)
+            assert senses[1] == hyphenated
+            assert len(senses[0]) == 1 and senses[0][0][0] == "noun"
+            assert definition in senses[0][0][1]
 
         row = page.locator('#results [data-w="coworker"]')
         row.tap(timeout=15000)

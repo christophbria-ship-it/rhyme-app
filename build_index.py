@@ -55,6 +55,9 @@ RARE_ENTRIES = {
 CLOSED_COMPOUNDS = {
     "ceasefire": "cease-fire",
     "coworker": "co-worker",
+    "coverup": "cover-up",
+    "nondiscrimination": "non-discrimination",
+    "timeout": "time-out",
 }
 
 with open(os.path.join(D, "informal-words.json"), encoding="utf-8") as source:

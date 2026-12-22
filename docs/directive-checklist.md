@@ -873,3 +873,7 @@ Three passes of five Chromium cases covered packaged data-source notices, offlin
 ### P86 · December 22, 2026
 
 Three paired profiles found matching complete indices and lower dictionary construction times with effectively unchanged retained heap. Three passes of six Chromium cases confirmed the behavior. See [acceptance evidence](acceptance.md) for timings. The two-second target and the spelling-suffix comparison in 10.4 and 17.73 remain open.
+
+### P87 · December 22, 2026
+
+Three runs of five cases verified “coverup,” “nondiscrimination” and “timeout” as offline and server rhyme results with one row per spelling and the matching packaged noun senses. The full index comparison found three added noun tags. Item 17.106 remains open for the other spellings and sense coverage.
