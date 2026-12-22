@@ -262,9 +262,9 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 8.8 Refined typography
 - [x] 8.9 Optional dark mode control · **H**
 - [x] 8.10 Adjustable text size control · **H**
-- [ ] 8.11 Avoid bright yellow
+- [x] 8.11 Avoid bright yellow · **P90**
 - [ ] 8.12 Avoid excessive decoration
-- [ ] 8.13 Avoid cheap-looking gradients
+- [x] 8.13 Avoid cheap-looking gradients · **P90**
 - [ ] 8.14 Avoid generic AI-generated aesthetics
 - [x] 8.15 Clean vertical numbering from 1 through 30 in the common view · **O**
 - [x] 8.16 Verify displayed counts for the six sample rows and word and syllable alignment in every row · **P68**
@@ -886,3 +886,8 @@ Three loopback rehearsals upgraded between two actual development builds and rol
 ### P89 · December 22, 2026
 
 Three server stress runs met the existing gates and three API runs passed 26 checks each. The harness now distinguishes engine wall time, engine CPU time and the two client-side intervals around receipt of headers. See [acceptance evidence](acceptance.md) for exact timings and the unresolved historical cause in 17.6.
+
+
+### P90 · December 22, 2026
+
+Three passes of 13 Chromium checks covered the development cream and dark palettes, installed icon artwork, solid surfaces, ruled pad, loading state and contrast at the tested widths. See [acceptance evidence](acceptance.md) for the exact audit and its scope.

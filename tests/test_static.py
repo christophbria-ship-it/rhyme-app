@@ -218,6 +218,75 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
             expect(page).to_have_url(base + "data/CMUdict-LICENSE.txt")
             expect(page.locator("body")).to_contain_text("Carnegie Mellon University")
 
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("night", [False, True])
+def test_cream_palette_without_saturated_yellow_or_decorative_gradients(browser, site_url, scope, night):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        page.evaluate("""() => {
+            window.isBrightYellow = (r, g, b) => {
+                const max = Math.max(r, g, b), min = Math.min(r, g, b), range = max - min;
+                if (max < 200 || range / max < 0.65 || max === b) return false;
+                const hue = max === r ? 60 * (g - b) / range : 60 * (2 + (b - r) / range);
+                return hue >= 43 && hue <= 70;
+            };
+        }""")
+        if night:
+            page.locator("#filters summary").click()
+            page.locator("#night").check()
+        assert page.locator("body").evaluate("el => el.classList.contains('night')") is night
+        for tab in ("#t-rhymes", "#t-line", "#t-pad"):
+            page.locator(tab).tap()
+            findings = page.evaluate(r"""() => {
+                const outcomes = [];
+                const properties = ['color', 'backgroundColor', 'borderTopColor', 'accentColor', 'fill', 'stroke'];
+                for (const node of [document.body, ...document.body.querySelectorAll('*')]) {
+                    if (!node.getClientRects().length) continue;
+                    for (const pseudo of [null, '::before', '::after']) {
+                        const style = getComputedStyle(node, pseudo);
+                        if (pseudo && style.content === 'none') continue;
+                        if (style.backgroundImage.includes('gradient(') &&
+                            !(node.id === 'pad' && style.backgroundImage.startsWith('repeating-linear-gradient('))) {
+                            outcomes.push([node.id || node.tagName, style.backgroundImage]);
+                        }
+                        for (const property of properties) {
+                            const rgb = style[property].match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
+                            if (rgb && (rgb[4] === undefined || +rgb[4] > 0.5) &&
+                                window.isBrightYellow(...rgb.slice(1, 4).map(Number))) {
+                                outcomes.push([node.id || node.tagName, property, style[property]]);
+                            }
+                        }
+                    }
+                }
+                return outcomes;
+            }""")
+            assert not findings, (scope, night, tab, findings)
+        icons = page.evaluate("""async () => {
+            const manifest = await (await fetch('manifest.webmanifest')).json();
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d', {willReadFrequently: true});
+            const icons = [...new Set(manifest.icons.map(icon => icon.src))];
+            for (const src of icons) {
+                const image = new Image();
+                image.src = src;
+                await image.decode();
+                canvas.width = image.width;
+                canvas.height = image.height;
+                context.drawImage(image, 0, 0);
+                const {data} = context.getImageData(0, 0, image.width, image.height);
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data[i + 3] > 127 && window.isBrightYellow(data[i], data[i + 1], data[i + 2])) {
+                        throw new Error('Bright yellow in ' + src);
+                    }
+                }
+            }
+            return icons.length;
+        }""")
+        assert icons >= 2
+
+
 def test_service_worker_update_replaces_old_cache(browser, site_url):
     path = os.path.join(ROOT, "site", "sw.js"); orig = open(path).read()
     old = orig.split('const VERSION = "')[1].split('"')[0]

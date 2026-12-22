@@ -93,16 +93,14 @@ def test_beige_contrast_at_360(page, base_url):
       const L = css => { const [r,g,b] = css.match(/\\d+/g).map(Number).slice(0,3).map(v => { v/=255; return v<=0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*r+0.7152*g+0.0722*b; };
       const ratio = (fg, bg) => { const a=L(fg), b=L(bg); return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05); };
       const cs = el => getComputedStyle(el);
-      const bg = cs(document.body).getPropertyValue("--back-sheen").trim();
-      const brightest = "rgb(" + bg.slice(1).match(/../g).map(x => parseInt(x,16)).join(",") + ")";
       const word = cs(document.querySelector(".tier .w"));
       const rows = [...document.querySelectorAll(".tier .rhyme-row")].slice(0, 2);
       const outlines = rows.map(cs), ordinalColors = rows.map(r => cs(r.querySelector(".rhyme-rank")).color);
       const body = cs(document.body), h1 = cs(document.querySelector('h1')), sub = cs(document.querySelector('.sub')), go = cs(document.querySelector('#go'));
       return {
-        text: ratio(body.color, brightest),
-        title: ratio(h1.color, brightest),
-        muted: ratio(sub.color, brightest),
+        text: ratio(body.color, body.backgroundColor),
+        title: ratio(h1.color, body.backgroundColor),
+        muted: ratio(sub.color, body.backgroundColor),
         button: ratio(go.color, go.backgroundColor),
         wordOutline: Math.min(...outlines.map(r => ratio(r.borderTopColor, r.backgroundColor))),
         wordText: Math.min(...outlines.map(r => ratio(word.color, r.backgroundColor))),

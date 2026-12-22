@@ -34,7 +34,6 @@ body.night {
   --fill: #644728;
   --chip-hover: #523c2c;
   --card-low: #493526;
-  --word-bg: var(--chip);
 }
 [hidden] {
   display: none !important;
