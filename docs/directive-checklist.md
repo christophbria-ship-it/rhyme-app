@@ -243,12 +243,12 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.30 Verify offline coverage of every feasible tool
 - [x] 7.31 Restore the submitted search automatically · **P70**
 - [x] 7.32 Restore filters automatically · **P70**
-- [x] 7.33 Restore scroll position automatically · **P70**
+- [ ] 7.33 Restore scroll position automatically · Reopened in **P91**
 - [x] 7.34 Restore expanded results after reload · **H**
 - [x] 7.35 Verify all four states when navigating between screens · **P70**
 - [ ] 7.36 Verify all four states when switching applications
 - [x] 7.37 Verify all four states on refresh · **P70**
-- [x] 7.38 Verify all four states on returning later · **P80**
+- [ ] 7.38 Verify all four states on returning later · Reopened in **P91**
 
 ## 8. Visual design
 
@@ -891,3 +891,8 @@ Three server stress runs met the existing gates and three API runs passed 26 che
 ### P90 · December 22, 2026
 
 Three passes of 13 Chromium checks covered the development cream and dark palettes, installed icon artwork, solid surfaces, ruled pad, loading state and contrast at the tested widths. See [acceptance evidence](acceptance.md) for the exact audit and its scope.
+
+
+### P91 · December 22, 2026
+
+GitHub Actions runs 124–126 reproduced two scroll-restoration failures after reload or browser restart. The expected final result, filter or expanded word was present before the position assertion timed out. Reopened 7.33 and 7.38. See the [development checkpoint](development-checkpoint.md) for the exact tests and next action.
