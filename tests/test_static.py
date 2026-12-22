@@ -1979,6 +1979,53 @@ def test_reduced_stress_shift_offline(browser, site_url):
     page.close()
 
 
+def test_sound_components_contribute_to_strength_and_ranking(browser, site_url):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=cat")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("cat", timeout=30000)
+        context.set_offline(True)
+        report = page.evaluate("""async () => {
+            const run = async (term, settings = {}) => (await SoundSearch.run(term, {
+                kind: 'Words', range: 100, ...settings
+            })).rows;
+            const get = (rows, word) => rows.find(row => row.word === word);
+            const ending = await run('cat');
+            const vowels = await run('cat', {focus: 'Assonance'});
+            const consonants = await run('cat', {focus: 'Consonance'});
+            const weak = get(await run('can'), 'fun');
+            const secondary = get(await run('forget'), 'internet');
+            const landing = get(await run('internet'), 'forget');
+            const wide = await run('forget', {range: 0});
+            const same = get(await run('forget', {range: 0, cadence: true}), 'regret');
+            const echoes = get(await run('never met', {focus: 'Vowel echoes', kind: 'Phrases'}), 'better yet');
+            const factors = row => Object.fromEntries(SoundSearch.ranking(row));
+            return {
+                distance: ['hat', 'cap', 'cot'].map(word => get(ending, word)?.strength),
+                vowels: ['hat', 'cap', 'cot'].map(word => get(vowels, word)?.strength ?? 0),
+                consonants: ['hat', 'cap', 'cot'].map(word => get(consonants, word)?.strength ?? 0),
+                weak: [weak.type, weak.strength, factors(weak)['Sound strength']],
+                secondary: [secondary.type, secondary.strength, factors(secondary)['Sound strength']],
+                landing: [landing.type, landing.strength, factors(landing)['Sound strength']],
+                rhythm: [same.strength, factors(same)['Same stress pattern'],
+                         get(wide, 'debt').strength, factors(get(wide, 'debt'))['Same stress pattern'] ?? 0,
+                         !!get(await run('forget', {range: 0, cadence: true}), 'debt')],
+                shared: [echoes.shared, factors(echoes)['Extra matching vowels']],
+            };
+        }""")
+        exact, close, half = report["distance"]
+        assert exact == 100 and 48 < close < 100 and half == 48
+        assert report["vowels"] == [100, 70, 0]
+        assert report["consonants"] == [100, 0, 64]
+        assert report["weak"] == ["Stress shift", 55, 55]
+        assert report["secondary"] == ["Stress shift", 82, 82]
+        assert report["landing"] == ["Secondary stress", 82, 82]
+        assert report["rhythm"] == [100, 3, 100, 0, False]
+        assert report["shared"][0] >= 2 and report["shared"][1] > 0
+        print(f"Component checks: {report}")
+
+
 def test_optional_final_emphasis_offline(browser, site_url):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
     page.goto(site_url + "?w=internet")
@@ -4525,3 +4572,29 @@ def test_an_older_tab_cannot_overwrite_or_clear_a_newer_draft(browser, site_url)
         stale.fill("#pad", "Edit after reviewing the saved draft")
         expect(stale.locator("#padSaved")).to_have_text("Saved")
         assert stale.evaluate("localStorage.getItem('rhymer-pad')") == "Edit after reviewing the saved draft"
+
+
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_draft_controls_keep_touch_targets_with_larger_text(browser, site_url, width):
+    with browser.new_context(viewport={"width": width, "height": 800}, has_touch=True, is_mobile=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=forget")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.locator("#large").check()
+        page.tap("#t-pad")
+        page.fill("#pad", "One original line\nKeep this rhyme")
+        page.tap("#versions summary")
+        page.tap("#snapshot")
+        page.tap("#versions details summary")
+
+        targets = ["#padCopy", "#padDownload", "#padClear", "#versions > summary", "#snapshot",
+                   "#importLyrics", "#versions details summary", "#versions details button"]
+        sizes = {selector: page.locator(selector).bounding_box() for selector in targets}
+        assert all(size["height"] >= 48 and size["width"] >= 48 for size in sizes.values()), sizes
+        assert page.locator("#importLyrics").evaluate("""el =>
+            getComputedStyle(el, '::file-selector-button').minHeight === '48px'""")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        expect(page.locator("#pad")).to_have_value("One original line\nKeep this rhyme")

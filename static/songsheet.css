@@ -517,6 +517,20 @@ body.night .result-views [aria-pressed="true"] {
 #versions pre { white-space: pre-wrap; max-height: 12rem; overflow: auto; font: inherit; }
 #versions input { max-width: 100%; }
 
+@media (pointer: coarse) {
+  .padtools button,
+  #versions :is(summary, button, input[type="file"]) {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  #versions input[type="file"] {
+    padding-block: 0;
+  }
+  #versions input::file-selector-button {
+    min-height: 48px;
+  }
+}
+
 .spelling-options {
   overflow-wrap: anywhere;
   margin-block: 12px;

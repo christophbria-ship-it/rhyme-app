@@ -295,11 +295,11 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 9.13 Sort by popularity · **F**
 - [x] 9.14 Sort by rhyme strength · **F**
 - [x] 9.15 Explain the original ranking system to the writer · **P35**
-- [ ] 9.16 Verify phonetic distance contributions
-- [ ] 9.17 Verify stress alignment contributions
-- [ ] 9.18 Verify vowel similarity contributions
-- [ ] 9.19 Verify consonant similarity contributions
-- [ ] 9.20 Verify rhythmic compatibility contributions
+- [x] 9.16 Verify phonetic distance contributions · **P79**
+- [x] 9.17 Verify stress alignment contributions · **P79**
+- [x] 9.18 Verify vowel similarity contributions · **P79**
+- [x] 9.19 Verify consonant similarity contributions · **P79**
+- [x] 9.20 Verify rhythmic compatibility contributions · **P79**
 
 ## 10. Performance and reliability
 
@@ -841,3 +841,7 @@ Verified eight contrastive stress pairs against the bundled CMU readings and ind
 ### P78 · December 22, 2026
 
 Three Chromium runs each passed six search and keyboard cases across mobile, tablet and desktop. The reduced-motion preference now disables smooth scroll as well as animation and transitions. See [acceptance evidence](acceptance.md).
+
+### P79 · December 22, 2026
+
+Three Chromium runs each passed seven cases. They verified eight draft touch targets and controlled changes to all five ranking components. See [acceptance evidence](acceptance.md). The full-application touch-target audit under 7.4 remains open.
