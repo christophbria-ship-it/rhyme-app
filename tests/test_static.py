@@ -176,6 +176,39 @@ def test_manifest_valid(browser, site_url):
     pg.close()
 
 @pytest.mark.parametrize("scope", ["", "phone/"])
+def test_full_brand_across_development_surfaces(browser, site_url, scope):
+    brand = "Words That Kind of Sound Similar . Com"
+    base = site_url + scope
+    with browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(base + "?w=forget")
+        page.wait_for_function("script => navigator.serviceWorker.controller?.scriptURL === script",
+                               arg=base + "sw.js")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        context.set_offline(True)
+        expect(page).to_have_title(brand)
+        expect(page.get_by_role("heading", level=1)).to_have_text(brand)
+        for selector in ['meta[property="og:title"]', 'meta[name="application-name"]',
+                         'meta[name="apple-mobile-web-app-title"]']:
+            expect(page.locator(selector)).to_have_attribute("content", brand)
+        manifest = page.evaluate("async () => (await fetch('manifest.webmanifest')).json()")
+        assert manifest["name"] == brand + (" · Test" if scope else "")
+        assert manifest["short_name"] == ("Sound Similar Test" if scope else "Sound Similar")
+        assert manifest["id"] == manifest["scope"] == manifest["start_url"] == "./"
+        if scope:
+            expect(page.locator(".testflag")).to_contain_text("Phone test")
+        for tab in ("#t-line", "#t-pad", "#t-rhymes"):
+            page.locator(tab).tap()
+            expect(page.get_by_role("heading", level=1)).to_have_text(brand)
+        page.get_by_role("link", name="Data sources and licenses").tap()
+        expect(page).to_have_title("Data sources and licenses · " + brand)
+        expect(page.get_by_role("main")).to_contain_text(brand)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.get_by_role("link", name="Back to rhymes").tap()
+        expect(page).to_have_title(brand)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
 @pytest.mark.parametrize("width,height", [(320, 800), (360, 800), (412, 800), (800, 360)])
 def test_search_remains_reachable_in_long_results(browser, site_url, scope, width, height):
     with browser.new_context(viewport={"width": width, "height": height}, has_touch=True) as context:

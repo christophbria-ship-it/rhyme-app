@@ -22,6 +22,6 @@ def build(root, out):
         html = js / "index.html"
         html.write_text(html.read_text().replace("<body>", '<body><div class="testflag">Phone test · Separate drafts</div>').replace('</body>', '<script src="drafts.js"></script></body>'))
         manifest = js / "manifest.webmanifest"
-        manifest.write_text(manifest.read_text().replace('Sound Similar"', 'Rhyme Test"').replace('Similar . Com"', 'Similar . Com · Test"'))
+        manifest.write_text(manifest.read_text().replace('Sound Similar"', 'Sound Similar Test"').replace('Similar . Com"', 'Similar . Com · Test"'))
         subprocess.run([sys.executable, str(work / "build_static.py")], cwd=work, check=True)
         shutil.copytree(work / "site", out / "phone")

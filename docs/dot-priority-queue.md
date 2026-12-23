@@ -6,7 +6,7 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 
 | Queue number | Master ID | Scope |
 |---:|---|---|
-| 1 | 0.1 | Verify app name across development surfaces |
+| 1 | 0.1 | ✅ P108 — verified app name across development surfaces |
 | 2 | 6.15 | Verify word details in one tap |
 | 3 | 6.19 | Prevent thematic leakage across rhyme-only filters |
 | 4 | 17.74 | Straight quotes and additional spoken connectors |

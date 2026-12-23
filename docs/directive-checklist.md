@@ -8,7 +8,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 0. Product and scope
 
-- [ ] 0.1 Name the application Words That Kind of Sound Similar . Com across all surfaces
+- [x] 0.1 Name the application Words That Kind of Sound Similar . Com across all surfaces · **P108**
 - [ ] 0.2 Complete the existing app to a flagship commercial standard
 - [ ] 0.3 Make it comprehensive, accurate, intelligent, intuitive and enjoyable
 - [ ] 0.4 Review every feature for usefulness to songwriters

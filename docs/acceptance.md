@@ -1,5 +1,9 @@
 # Songwriter release acceptance
 
+### P108 · December 23, 2026 · Full application branding (queue 1 / 0.1)
+
+The development primary and isolated phone-preview builds now visibly use the requested name on the data-source screen too. The preview short install label retains the brand (“Sound Similar Test”) while its full manifest name explicitly identifies it as a test build. The primary long and short names, app identity, storage keys and start URL are unchanged. A new offline 320px touch test verifies the title, heading across all tool tabs, share metadata, application and Apple metadata, full and short manifest labels, identity/scope, separate-preview indicator, data-source document and back navigation for both builds. Existing dynamic branding/keyboard access, saved lyric and word-bank migration, manifest and offline source notices were included. Three repeats passed all 33 cases in 117.93s (Chromium headless 158.0.8127.0, Playwright 1.65.0). This verifies the development surfaces, not actual handset installation or production publishing. Physical installation checks remain open.
+
 ### P107 · December 23, 2026 · Deterministic cache-eviction regression fixture
 
 P106 hosted run 51328433741 reported 500 passed and one failure in test_offline_cache_loss_reconnect: expected a missing words-2.json error, observed successful rhyme results. The unchanged focused case passed locally. Cache Storage deletion alone does not remove the separate Chromium HTTP cache; the prior fixture could therefore succeed without proving the intended failure path. The fixture now waits for the correct service worker controller, clears the HTTP cache after each simulated eviction and explicitly verifies the Cache Storage entry is absent before offline reload. It still requires the original error, online retry and subsequent offline results. No production code or acceptance threshold was removed.
