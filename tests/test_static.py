@@ -1092,6 +1092,56 @@ def test_full_results_can_reach_every_rank_offline(browser, site_url):
         page.wait_for_function("offset => Math.abs(scrollY - offset) < 5", arg=offset)
 
 
+@pytest.mark.parametrize("action", ["restore", "move"])
+def test_delayed_offline_definition_at_end_of_results(browser, site_url, action):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=night")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        page.tap("#filters summary")
+        page.select_option("#kind", "Words")
+        page.locator("#range").press("End")
+        page.wait_for_function("document.querySelector('#status').dataset.state === 'done' && document.querySelector('[data-w=light]')")
+        page.locator('#results [data-w="light"]').tap()
+        expect(page.locator(".senses")).to_contain_text("WordNet")
+        context.set_offline(True)
+        offset = page.evaluate("""() => {
+            while (document.querySelector('#results .next')) document.querySelector('#results .next').click();
+            if (document.querySelectorAll('.rhyme-row').length < 1000) throw Error('Short result list');
+            scrollTo(0, document.scrollingElement.scrollHeight - innerHeight - 10);
+            return scrollY;
+        }""")
+        page.add_init_script("""(() => {
+            const fetchFile = window.fetch;
+            window.fetch = async function (...args) {
+                const response = await fetchFile.apply(this, args);
+                if (response.ok && response.url.endsWith('/definitions/l.json'))
+                    await new Promise(resolve => { window.releaseDefinition = resolve; });
+                return response;
+            };
+        })()""")
+        page.reload()
+        page.wait_for_function("!!window.releaseDefinition")
+        page.wait_for_function("scrollY > 10000")
+        state = """() => [scrollY, document.scrollingElement.scrollHeight - innerHeight,
+            JSON.parse(localStorage.getItem('sound-sheet-1')).y]"""
+        before = page.evaluate(state)
+        assert before[1] < offset - 5, (before, offset)
+        target = offset
+        if action == "move":
+            page.mouse.wheel(0, -600)
+            page.wait_for_function("y => scrollY < y - 100", arg=before[0])
+            target = page.evaluate("scrollY")
+        page.evaluate("window.releaseDefinition()")
+        expect(page.locator(".senses")).to_contain_text("WordNet")
+        page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
+        after = page.evaluate(state)
+        assert abs(after[0] - target) < 5, (offset, before, after, target)
+        if action == "restore":
+            assert before[2] == after[2] == offset, (before, after, offset)
+
+
 def test_performed_phrase_echo_is_separate_from_exact_rhymes(browser, site_url):
     with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
         page = context.new_page()

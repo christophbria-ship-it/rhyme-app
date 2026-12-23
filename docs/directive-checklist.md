@@ -243,12 +243,12 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.30 Verify offline coverage of every feasible tool
 - [x] 7.31 Restore the submitted search automatically · **P70**
 - [x] 7.32 Restore filters automatically · **P70**
-- [ ] 7.33 Restore scroll position automatically · Reopened in **P91**
+- [x] 7.33 Restore scroll position automatically · Reopened in **P91**, verified in **P101**
 - [x] 7.34 Restore expanded results after reload · **H**
 - [x] 7.35 Verify all four states when navigating between screens · **P70**
 - [ ] 7.36 Verify all four states when switching applications
 - [x] 7.37 Verify all four states on refresh · **P70**
-- [ ] 7.38 Verify all four states on returning later · Reopened in **P91**
+- [x] 7.38 Verify all four states on returning later · Reopened in **P91**, verified in **P101**
 
 ## 8. Visual design
 
@@ -934,3 +934,7 @@ Three full comparisons against the 2,809 ranked NGSL 1.2 headwords found a dicti
 ### P99 · December 22, 2026
 
 Three passes of the four original Chromium regressions verified the primary static scroll-anchor correction. A delayed-definition test still fails its exact offset check. Items 7.33 and 7.38 stay open while that case and the updated hosted run are verified.
+
+### P101 · December 23, 2026
+
+Three local passes each verified the four original cases and two delayed-definition cases in the primary static build. See [acceptance evidence](acceptance.md) for the reload, restart and manual scrolling checks. Physical app switching remains open.

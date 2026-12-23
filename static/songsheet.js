@@ -199,6 +199,52 @@ window.songSheet = (() => {
     restoreFirst = true,
     listener;
   let resultScroll = saved.query === prior && Number.isFinite(saved.y) ? saved.y : 0;
+  let pendingPosition = null, lastVisibleY = 0;
+  function cancelPosition() {
+    pendingPosition = null;
+  }
+  function capturePosition(leaving = false) {
+    // The browser may have clamped a pending restore to the temporary
+    // document height. Never replace its destination with that limit.
+    if (pendingPosition && pendingPosition.at === scrollY) return;
+    // On teardown Chromium can relayout the whole page at a different
+    // width before pagehide. Keep the last visible offset if it no longer fits.
+    cancelPosition();
+    resultScroll = leaving && lastVisibleY > scrollY &&
+      scrollY + innerHeight >= document.scrollingElement.scrollHeight - 1
+      ? lastVisibleY : scrollY;
+  }
+  addEventListener("scroll", () => {
+    if (!document.hidden && document.body.dataset.tab === "rhymes" &&
+        status.dataset.state === "done") lastVisibleY = scrollY;
+  }, { passive: true });
+  function resumePosition(y, details, signal) {
+    resultScroll = y;
+    const attempt = { at: scrollY };
+    pendingPosition = attempt;
+    const place = (final) => {
+      if (signal.aborted || pendingPosition !== attempt) return;
+      if (document.body.dataset.tab !== "rhymes") {
+        cancelPosition();
+        persist();
+        return;
+      }
+      if (!attempt.placed || scrollY === attempt.at) scrollTo({ top: y, behavior: "instant" });
+      else cancelPosition();
+      attempt.placed = true;
+      attempt.at = scrollY;
+      if (final || Math.abs(scrollY - y) < 1) cancelPosition();
+      persist();
+    };
+    requestAnimationFrame(() => {
+      place(!details.length);
+      if (pendingPosition === attempt)
+        Promise.allSettled(details).then(() => requestAnimationFrame(() => place(true)));
+    });
+  }
+  // User input takes priority, even if it precedes the next animation frame.
+  for (const type of ["wheel", "pointerdown", "keydown"])
+    addEventListener(type, cancelPosition, { capture: true, passive: true });
   history.scrollRestoration = "manual";
   // Keep drafts separate from submitted searches so reload never submits typed lyrics.
   let draft = null;
@@ -219,9 +265,9 @@ window.songSheet = (() => {
     if (history.state?.visit !== visit)
       history.replaceState({ visit }, "");
   }
-  function snapshot() {
+  function snapshot(leaving = false) {
     if (document.body.dataset.tab === "rhymes" && status.dataset.state === "done")
-      resultScroll = scrollY;
+      capturePosition(leaving);
     return {
       query: prior,
       filters: prefs(),
@@ -253,9 +299,9 @@ window.songSheet = (() => {
     for (const el of document.querySelectorAll(".drawer > details"))
       el.open = state.open.includes(el.id);
   }
-  function persist() {
+  function persist(leaving = false) {
     save(key, {
-      ...snapshot(),
+      ...snapshot(leaving === true),
       draft: q.value !== prior ? q.value : null,
       lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
       tab: location.hash,
@@ -263,7 +309,7 @@ window.songSheet = (() => {
   }
   function beforeTabChange(previous, next) {
     if (previous === next) return;
-    if (previous === "rhymes" && status.dataset.state === "done") resultScroll = scrollY;
+    if (previous === "rhymes" && status.dataset.state === "done") capturePosition();
     if (next !== "rhymes") return;
     const request = ctrl;
     requestAnimationFrame(() => {
@@ -303,6 +349,7 @@ window.songSheet = (() => {
     const clearing = prior && !q.value;
     if (clearing) {
       rememberVisit();
+      cancelPosition();
       visit = nextVisit();
       prior = "";
       resultScroll = 0;
@@ -320,9 +367,9 @@ window.songSheet = (() => {
         history.pushState({ visit }, "", location.pathname + location.hash);
     }
   });
-  addEventListener("pagehide", persist);
+  addEventListener("pagehide", () => persist(true));
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
   });
   addEventListener("popstate", (event) => {
     const linkedQuery = new URLSearchParams(location.search).get("w");
@@ -471,6 +518,8 @@ window.songSheet = (() => {
     returning = null;
     const restoring = !!resume;
     if (word !== prior) rememberVisit();
+    cancelPosition();
+    lastVisibleY = 0;
     if (!restoring) draft = null;
     if (document.activeElement === q) q.blur();
     const changed = word !== prior;
@@ -732,6 +781,7 @@ window.songSheet = (() => {
       const more = document.createElement("button");
       more.className = "ghost next";
       more.textContent = "Show more";
+      const restoredDetails = [];
       const { rare: rareEntries, informalWords } = soundData().W.lex;
       let list, tier;
       function append(limit = 40) {
@@ -795,7 +845,7 @@ window.songSheet = (() => {
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
             starBtn(x.word, x.record.conf === "line" ? "line" : "word");
           list.append(li);
-          if (expanded.has(x.word)) open(li, x, queryExample(x.original));
+          if (expanded.has(x.word)) restoredDetails.push(open(li, x, queryExample(x.original)));
         }
         if (index < rows.length) results.append(more);
         else {
@@ -846,13 +896,7 @@ window.songSheet = (() => {
           q.value = draft;
           draft = null;
         }
-        requestAnimationFrame(() => {
-          if (signal.aborted) return;
-          resultScroll = resume.y || 0;
-          if (document.body.dataset.tab === "rhymes")
-            scrollTo({ top: resultScroll, behavior: "instant" });
-          persist();
-        });
+        resumePosition(resume.y || 0, restoredDetails, signal);
       }
       if (!restoring) {
         if (changed) resultScroll = 0;
