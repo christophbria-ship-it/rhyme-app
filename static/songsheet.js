@@ -673,7 +673,7 @@ window.songSheet = (() => {
         .filter(choice => choice !== (filter.readAs || data.reading))
         .map(choice => ({label:choice, value:choice}));
       choices.push(...(data.spellingChoices || []));
-      for (const {label, value:choice, reset} of choices) {
+      for (const {label, value:choice, reset, hint} of choices) {
         if (filter.clean && SoundSearch.hasProfanity(label)) continue;
         const button = document.createElement("button");
         button.className = "ghost";
@@ -686,6 +686,13 @@ window.songSheet = (() => {
           $("#readAs").dispatchEvent(new Event("input"));
           search({ lookupMeaning: false });
         };
+        if (hint) {
+          const note = document.createElement("div");
+          note.textContent = hint;
+          note.id = "reading-hint-" + status.querySelectorAll("button").length;
+          button.setAttribute("aria-describedby", note.id);
+          status.append(note);
+        }
         status.append(" ", button);
       }
       const canEcho = !rows.length && !offline && !phraseError && filter.mode === "Rhymes only" &&

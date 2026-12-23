@@ -1,5 +1,9 @@
 # Songwriter release acceptance
 
+### P104 · December 23, 2026 · Reading examples for ambiguous lyrics
+
+The primary search pairs the written and performed examples with the word position. Cant and wont share their recorded sounds with their contractions. Ill and talkin have different recorded alternatives. The choice is optional and its description is available to assistive technology. The build checks the eight example readings against the index. Five local browser tests passed, including all four phrases offline at 320 px, selection, reload, original capitalization, reset, existing reading examples and line ranking. Examples illustrate meanings and do not infer intent.
+
 ### P103 · December 23, 2026 · Dropped endings and performed lines
 
 Both offline builds identify the omitted sound on each side of a match. Six pairs including cold/goal and gift/if matched both ways only with cluster reduction in strict search. Six controls preserved their endings or internal consonants. The dictionary inventory was unchanged. The initial beltway control had no strict partner so winter and hunter exercise internal NT instead. Three personal line comparisons verified complete endings first, a three-point reduction only when competing readings exist and agreement with the score explanation. P52 multiple-mark contractions were retested. This covers the specified sound rules. Dialect and subjective listening checks remain separate.

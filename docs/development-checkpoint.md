@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P103, 288 are checked and 221 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
+December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P104, 289 are checked and 220 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
 
-Check P103 hosted tests and continue 17.38 with contextual examples for cant, wont, ill and talkin. Preserve the original line and distinguish identical recorded sounds.
+Check hosted runs for P103 and P104. Continue 7.23 by comparing mixed private phrase, personal lines, theme and pad history across Back, Forward and restart.
 
 ## Independent work
 

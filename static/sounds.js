@@ -585,7 +585,13 @@ window.SoundSearch = (() => {
       const next = current.slice();
       next[i] = current[i] === other ? base[i] : other;
       const reset = next.every((word, j) => word === base[j]);
-      choices.push({ label: base.length > 8 ? next[i] : next.join(" "),
+      const example = word => Object.values(W.lex.examples[word] || {})[0];
+      const from = example(current[i]), to = example(next[i]);
+      const same = from && to && W.info.get(current[i]).prons[0].join(" ") ===
+        W.info.get(next[i]).prons[0].join(" ");
+      const hint = from && to ? "Word " + (i + 1) + " · “" + from + "” → “" + to + "”" +
+        (same ? " · same recorded sounds" : " · different recorded sounds") : "";
+      choices.push({ hint, label: base.length > 8 ? next[i] : next.join(" "),
         value: reset ? "" : next.join(" "), reset });
     }
     if (!choices.length) return;

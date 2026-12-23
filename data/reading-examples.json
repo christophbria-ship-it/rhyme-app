@@ -1,4 +1,28 @@
 {
+  "cant": {
+    "K AE1 N T": "the cant of the deck"
+  },
+  "can't": {
+    "K AE1 N T": "I can't stay"
+  },
+  "wont": {
+    "W OW1 N T": "as was his wont"
+  },
+  "won't": {
+    "W OW1 N T": "I won't leave"
+  },
+  "ill": {
+    "IH1 L": "feeling ill"
+  },
+  "i'll": {
+    "AY1 L": "i'll be there"
+  },
+  "talkin": {
+    "T AA1 K AH0 N": "keep talkin"
+  },
+  "talkin'": {
+    "T AO1 K IH0 N": "keep talkin'"
+  },
   "house": {
     "HH AW1 S": "a brick house",
     "HH AW1 Z": "house the band"

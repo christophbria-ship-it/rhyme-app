@@ -5153,3 +5153,37 @@ def test_performed_line_final_consonant_ranking_offline(browser, site_url):
                 }
             }
         }""")
+
+
+def test_context_examples_keep_written_line_offline(browser, site_url):
+    with browser.new_context(viewport={"width": 320, "height": 740}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=ill")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("ill", timeout=30000)
+        context.set_offline(True)
+        query = page.locator("#q")
+        for written, performed, example, sound in [
+            ("I cant stay", "i can't stay", "I can't stay", "same"),
+            ("I wont leave", "i won't leave", "I won't leave", "same"),
+            ("Now ill go", "now i'll go", "i'll be there", "different"),
+            ("Keep talkin", "keep talkin'", "keep talkin'", "different"),
+        ]:
+            query.fill(written)
+            query.press("Enter")
+            choice = page.get_by_role("button", name="Read as " + performed, exact=True)
+            expect(choice).to_have_accessible_description(
+                re.compile("Word 2 .*" + re.escape(example) + ".*" + sound + " recorded sounds"))
+            choice.tap()
+            expect(query).to_have_value(written)
+            expect(page.locator("#readAs")).to_have_value(performed)
+            reset = page.get_by_role("button", name="Use original reading", exact=True)
+            expect(reset).to_be_visible()
+            page.reload()
+            expect(reset).to_be_visible(timeout=30000)
+            expect(query).to_have_value(written)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            reset.tap()
+            expect(choice).to_be_visible()
+            expect(query).to_have_value(written)
+            expect(page.locator("#readAs")).to_have_value("")
