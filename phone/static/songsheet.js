@@ -88,7 +88,7 @@ window.songSheet = (() => {
         ["Merged", "Cot = caught · Canada / US"],
         ["PinPen", "Pin / pen merger · before nasals"],
         ["Flap", "Intervocalic T ≈ D · North America"],
-        ["Cluster", "Drop final T or D after a consonant"],
+        ["Cluster", "Drop final T/D after S, Z, N, F, K or L"],
         ["Sung", "Sing or rap · -ing → -in’"],
       ]) +
       select("stress", "Ending stress", [
@@ -681,8 +681,15 @@ window.songSheet = (() => {
       "<strong>" +
       esc(why) +
       "</strong><br>" +
-      (x.regional
-        ? "Adjusted · " + phones(x.adjustedWord) + "<br>Dictionary · "
+      (value("accent") === "Cluster" && x.adjustedQuery.length < x.original.length
+        ? "Search omits final " + esc(x.original.at(-1)) + " in this sound adjustment.<br>" : "") +
+      (value("accent") === "Cluster" && x.adjustedWord.length < x.raw.length
+        ? "Result omits final " + esc(x.raw.at(-1)) + " in this sound adjustment.<br>" : "") +
+      (x.regional && x.adjustedQuery.join(" ") !== x.original.join(" ")
+        ? "Adjusted search · " + phones(x.original) + " → " + phones(x.adjustedQuery) + "<br>"
+        : "") +
+      (x.regional && x.adjustedWord.join(" ") !== x.raw.join(" ")
+        ? "Adjusted result · " + phones(x.adjustedWord) + "<br>Dictionary · "
         : "") +
       x.record.prons.map(phones).join("<br>") +
       "<br>" +

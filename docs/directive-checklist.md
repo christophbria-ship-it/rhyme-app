@@ -114,7 +114,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 3.5 Account for sound placement at both ends · **F**
 - [x] 3.6 Account for alternate pronunciations · **S**
 - [x] 3.7 Handle silent letters · **P70**
-- [ ] 3.8 Handle dropped consonants
+- [x] 3.8 Handle dropped consonants · **P103**
 - [x] 3.9 Recognize stretched vowels · **P28**
 - [x] 3.10 Handle connected speech in tested contractions · **L**
 - [x] 3.11 Apply selected regional sound changes · **I**
@@ -583,7 +583,7 @@ Based on 6293fab. Three passes of 185 Python cases, focused browser suites, long
 - [x] 17.36 Resolve 73 missing-apostrophe spellings to CMUdict readings without overriding established bare spellings. Identify the reading and preserve original pad text offline. · **P41**
 - [x] 17.37 Distinguish dictionary alternatives that drop a final consonant in End rhyme. Prefer retaining that sound in otherwise tied Best match results and respect explicit pronunciation selection. · **P41**
 - [ ] 17.38 Review ambiguous bare spellings such as cant, wont, ill and talkin. Offer explicit, context-sensitive alternatives without changing the original text.
-- [ ] 17.39 Check other forms of consonant reduction, contractions with multiple omitted marks and the effect of ranking adjustments on performed lines.
+- [x] 17.39 Check other forms of consonant reduction, contractions with multiple omitted marks and the effect of ranking adjustments on performed lines. · **P103**
 
 ### P41 · December 16, 2026
 

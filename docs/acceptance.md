@@ -1,5 +1,11 @@
 # Songwriter release acceptance
 
+### P103 · December 23, 2026 · Dropped endings and performed lines
+
+Both offline builds identify the omitted sound on each side of a match. Six pairs including cold/goal and gift/if matched both ways only with cluster reduction in strict search. Six controls preserved their endings or internal consonants. The dictionary inventory was unchanged. The initial beltway control had no strict partner so winter and hunter exercise internal NT instead. Three personal line comparisons verified complete endings first, a three-point reduction only when competing readings exist and agreement with the score explanation. P52 multiple-mark contractions were retested. This covers the specified sound rules. Dialect and subjective listening checks remain separate.
+
+P101 hosted run 51319734313 failed on a 47.99999237060547 viewport measurement. P102 run 51320475443 passed. The local check now verifies layout dimensions and rounds viewport coordinates to four decimals at a 48px minimum. All 12 focused Chromium tests and 12 worker tests passed locally.
+
 ### P102 · December 23, 2026 · Optional musical genre preferences
 
 The two development formats share ten genre cue lists. Bluegrass, Blues, Metal, Pop, Reggae and Soul join Rap, Country, Rock and Folk. Any remains the default. A result receives at most three extra ranking points for a matching cue, and its expanded details identify the cue. Both interfaces disclose the limited vocabulary preference. No dictionary pronunciation, rhyme strength or eligibility rule changes.

@@ -5022,7 +5022,15 @@ def test_search_and_line_touch_targets_with_larger_text(browser, site_url, width
 
         def check(selectors):
             sizes = {selector: page.locator(selector).first.bounding_box() for selector in selectors}
-            assert all(size and size["height"] >= 48 and size["width"] >= 48 for size in sizes.values()), sizes
+            # Mobile viewport coordinates can report a 48px layout box as
+            # 47.99999237060547. Check layout dimensions independently and
+            # round only that coordinate noise, well below a layout subpixel.
+            layout = {selector: page.locator(selector).first.evaluate(
+                "el => ({height: el.offsetHeight, width: el.offsetWidth})"
+            ) for selector in selectors}
+            assert all(size["height"] >= 48 and size["width"] >= 48 for size in layout.values()), layout
+            assert all(size and round(size["height"], 4) >= 48 and
+                       round(size["width"], 4) >= 48 for size in sizes.values()), sizes
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
         check(["#t-rhymes", "#t-line", "#t-pad", "#q", "#go", "#mode", "#range",
@@ -5051,4 +5059,97 @@ def test_search_and_line_touch_targets_with_larger_text(browser, site_url, width
             const button = word.getBoundingClientRect();
             const row = word.closest('li').getBoundingClientRect();
             return row.top <= button.top && row.bottom >= button.bottom;
+        }""")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_final_cluster_adjustment_is_explicit_reciprocal_and_offline(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=cold")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("cold", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.locator("#range").fill("0")
+        page.locator("#accent").select_option("Cluster")
+        expect(page.locator("#status")).to_contain_text("Adjusted sounds")
+        page.locator('#results [data-w="goal"]').tap()
+        expect(page.locator("#results .info")).to_contain_text("Search omits final D in this sound adjustment.")
+        expect(page.locator("#results .info")).to_contain_text("Adjusted search")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.fill("#q", "goal")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("goal")
+        page.locator('#results [data-w="cold"]').tap()
+        expect(page.locator("#results .info")).to_contain_text("Result omits final D in this sound adjustment.")
+        expect(page.locator("#results .info")).to_contain_text("Adjusted result")
+        page.reload()
+        expect(page.locator("#results .info")).to_contain_text("Result omits final D", timeout=30000)
+        page.evaluate("""async () => {
+            const {W} = soundData();
+            const before = JSON.stringify(Array.from(W.info, ([w, r]) => [w, r.prons]));
+            const search = async (q, accent) => (await SoundSearch.run(q, {
+                accent, kind: 'Words', range: 0
+            })).rows;
+            const pairs = [['cold', 'goal'], ['best', 'less'], ['mind', 'line'],
+                           ['fact', 'back'], ['gift', 'if'], ['sent', 'pen']];
+            for (const [a, b] of pairs) {
+                for (const [query, word] of [[a, b], [b, a]]) {
+                    const row = (await search(query, 'Cluster')).find(r => r.word === word);
+                    if (!row || row.strength !== 100 || !row.regional)
+                        throw Error('Missing reciprocal reduction: ' + query + '/' + word);
+                    if ((await search(query, '')).some(r => r.word === word))
+                        throw Error('Reduction enabled by default: ' + query + '/' + word);
+                }
+            }
+            for (const query of ['cat', 'seed', 'lamp', 'ask', 'help', 'winter', 'hunter']) {
+                const rows = await search(query, 'Cluster');
+                if (!rows.length) throw Error('Empty negative control: ' + query);
+                if (rows.some(r => r.original.join() !== r.adjustedQuery.join()))
+                    throw Error('Invalid consonant deletion: ' + query);
+            }
+            const after = JSON.stringify(Array.from(W.info, ([w, r]) => [w, r.prons]));
+            if (after !== before) throw Error('Dictionary pronunciations mutated');
+        }""")
+        page.locator("#accent").select_option("")
+        expect(page.locator("#status")).not_to_contain_text("Adjusted sounds")
+        expect(page.locator('#results [data-w="cold"]')).to_have_count(0)
+
+
+def test_performed_line_final_consonant_ranking_offline(browser, site_url):
+    with browser.new_context(viewport={"width": 360, "height": 800}) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=last")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("last", timeout=30000)
+        context.set_offline(True)
+        page.evaluate(r"""async () => {
+            for (const [query, full, reduced] of [
+                ["we don't", "I won't", "well known"],
+                ["the last", "too fast", "my class"],
+                ["what comes next", "my text", "sex"]
+            ]) {
+                const run = pron => SoundSearch.run(query, {
+                    kind: "My lyric lines", range: 0, lyrics: reduced + "\n" + full, pron
+                });
+                const {rows, variants} = await run("");
+                const [first, second] = rows;
+                if (rows.length !== 2 || first.word !== full || second.word !== reduced ||
+                    first.dropped || second.dropped !== "T" || first.score <= second.score ||
+                    rows.some(x => x.strength !== 100)) throw Error("Line order " + query);
+                for (const row of rows) {
+                    const index = variants.indexOf(row.original);
+                    if (index < 0) throw Error("Missing reading " + query);
+                    const selected = (await run(String(index))).rows;
+                    const expected = row.score + (row.dropped ? 3 : 0);
+                    if (selected.length !== 1 || selected[0].word !== row.word ||
+                        selected[0].dropped || Math.abs(selected[0].score - expected) > 1e-6)
+                        throw Error("Explicit line reading " + query + " / " + row.word);
+                    for (const hit of [row, selected[0]]) {
+                        const total = SoundSearch.ranking(hit).reduce((sum, [,v]) => sum + v, 0);
+                        if (Math.abs(total - hit.score) > 1e-6) throw Error("Score " + hit.word);
+                    }
+                }
+            }
         }""")
