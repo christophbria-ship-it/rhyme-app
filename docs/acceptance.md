@@ -1,5 +1,11 @@
 # Songwriter release acceptance
 
+### P107 · December 23, 2026 · Deterministic cache-eviction regression fixture
+
+P106 hosted run 51328433741 reported 500 passed and one failure in test_offline_cache_loss_reconnect: expected a missing words-2.json error, observed successful rhyme results. The unchanged focused case passed locally. Cache Storage deletion alone does not remove the separate Chromium HTTP cache; the prior fixture could therefore succeed without proving the intended failure path. The fixture now waits for the correct service worker controller, clears the HTTP cache after each simulated eviction and explicitly verifies the Cache Storage entry is absent before offline reload. It still requires the original error, online retry and subsequent offline results. No production code or acceptance threshold was removed.
+
+Three consecutive repetitions of test_offline_cache_loss_reconnect, test_dictionary_cache_repair and test_service_worker_offline passed (9 cases, 72.01s, Chromium headless 158.0.8127.0 / Playwright 1.65.0 on the Dot development host). This establishes deterministic simulated eviction recovery in that environment, not genuine OS eviction; the hosted rerun and physical-device gates remain open. No new master checkbox is claimed.
+
 ### P106 · December 23, 2026 · Spelling choices in context
 
 Short unknown pairs can offer a reversed dictionary word after longer errors. Existing words remain untouched. Among equally close choices a spelling present in the submitted line comes first. Closer choices still win, so ddable favors doable even beside dabble. Replacements preserve mixed capitals positionally and align unchanged suffixes after insertions or deletions.

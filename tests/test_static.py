@@ -3908,15 +3908,24 @@ def test_offline_cache_loss_reconnect(browser, site_url):
     page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
     page.goto(site_url + "?w=forget")
     page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.wait_for_function("script => navigator.serviceWorker.controller?.scriptURL === script",
+                           arg=site_url + "sw.js")
     expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
     # Apply a Chromium pressure notification and deterministically model
-    # eviction. The notification alone does not guarantee a cache miss.
+    # eviction. Clear the separate HTTP cache too; a successful HTTP-cache
+    # fallback is not evidence that the app's Cache Storage entry survived.
     session = page.context.new_cdp_session(page)
+    session.send("Network.enable")
     for name in ("words-2.json", "lex.json"):
         session.send("Memory.simulatePressureNotification", {"level": "critical"})
         assert page.evaluate("""async file => {
           const key = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
           return (await caches.open(key)).delete("data/" + file);
+        }""", name)
+        session.send("Network.clearBrowserCache")
+        assert page.evaluate("""async file => {
+          const key = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+          return !(await (await caches.open(key)).match("data/" + file));
         }""", name)
         page.context.set_offline(True)
         page.reload()

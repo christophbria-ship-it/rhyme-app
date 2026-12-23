@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P106, 290 are checked and 219 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
+December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P107, 290 are checked and 219 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
 
-Verify P104–P106 workflows. Review 17.74 straight quotes and additional spoken connectors. The P56 sample identity remains unresolved for 17.80.
+Dot takeover: see [priority queue](dot-priority-queue.md). P106 hosted cache-eviction failure reproduced as a fixture ambiguity; P107 strengthens eviction setup and passes three focused regression repetitions locally. Verify hosted rerun. Start queue item 1 (0.1 app naming). The P56 sample identity remains unresolved for 17.80.
 
 ## Independent work
 
