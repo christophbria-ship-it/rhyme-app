@@ -3594,6 +3594,8 @@ def test_multiple_spelling_errors_offline(browser, site_url):
         ("Beatiful zz", "Beautiful zz", "Beautiful"),
         ("Tommorow!", "Tomorrow!", "Tomorrow"),
         ("So succesfull", "So successful", "successful"),
+        ("The FoGrEt", "The FoRgEt", "FoRgEt"),
+        ("BeatIful", "BeautIful", "BeautIful"),
         ("Fogret fogret", "Fogret forget", "forget"),
     ]:
         query.fill(original)
@@ -5240,3 +5242,46 @@ def test_mixed_visits_survive_offline_reload(browser, site_url, scope):
                 navigate()
                 check(*state)
                 expect(page.locator("#pad")).to_have_value(lyrics)
+
+
+def test_spelling_context_and_short_reversals_offline(browser, site_url):
+    with browser.new_context(viewport={"width": 320, "height": 760}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=night")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        context.set_offline(True)
+        requests = []
+        page.on("request", lambda req: requests.append(req.url))
+        page.evaluate("""async () => {
+            const run = async q => (await SoundSearch.run(q)).spelling || [];
+            for (const [q, expected] of [["od", "do"], ["fo", "of"], ["tommorow fo", "tomorrow"],
+                    ["dabble ddable", "doable"], ["doable ddable", "doable"]]) {
+                const options = await run(q);
+                if (options[0] !== expected) throw Error(q + " / " + options.join());
+            }
+            for (const q of ["on", "no", "as", "is", "it", "I", "zz", "x", "talkin", "cant"])
+                if ((await run(q)).length) throw Error("Unwanted replacement " + q);
+            const all = await run("xat"), contextual = await run("rat xat");
+            if (contextual[0] !== "rat" || all[0] === "rat" ||
+                all.sort().join() !== contextual.sort().join()) throw Error("Context changed eligibility");
+        }""")
+        field = page.locator("#q")
+        field.fill("Tommorow, FO course!")
+        field.press("Enter")
+        panel = page.locator(".spelling-options")
+        for before, suggestion, after in [
+            ("Tommorow, FO course!", "Tomorrow", "Tomorrow, FO course!"),
+            ("Tomorrow, FO course!", "OF", "Tomorrow, OF course!"),
+        ]:
+            choice = panel.get_by_text(suggestion, exact=True)
+            expect(choice).to_be_visible()
+            expect(field).to_have_value(before)
+            choice.tap()
+            expect(field).to_have_value(after)
+            expect(page.locator("#status strong")).to_have_text(after)
+            assert not page.evaluate("location.search")
+        expect(panel).to_have_count(0)
+        page.go_back()
+        expect(field).to_have_value("Tomorrow, FO course!")
+        assert not [url for url in requests if "tommorow" in url.lower() or "course" in url.lower()]

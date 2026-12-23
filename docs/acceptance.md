@@ -1,5 +1,11 @@
 # Songwriter release acceptance
 
+### P106 · December 23, 2026 · Spelling choices in context
+
+Short unknown pairs can offer a reversed dictionary word after longer errors. Existing words remain untouched. Among equally close choices a spelling present in the submitted line comes first. Closer choices still win, so ddable favors doable even beside dabble. Replacements preserve mixed capitals positionally and align unchanged suffixes after insertions or deletions.
+
+Five local browser tests passed after correcting the ddable expectation. The offline sequence “Tommorow, FO course!” needed two explicit taps and Back restored the intermediate version. Two reconstructions of P56 at stride 7919, over eligible entries and over the full index respectively, recovered 500/500 each with 468 and 454 first. A repeated target moved 2 and 8 more to first. Neither sample reproduced the exact historical 55, leaving 17.80 open. Two 500-token unknown pastes yielded to timers 39 and 49 times in 382 and 571 ms on this host. P103 hosted run 51326206887 passed.
+
 ### P105 · December 23, 2026 · Restore filters after offline history navigation
 
 Before this fix, Back after reload restored “all night” with Words and the next search's theme, losing “hold the light” from My lyric lines. Each tab now retains the settings for earlier visits in session storage. The phone build also preserves the previous visit when clearing the field. History state contains only a visit ID. Expanded rows and offsets for earlier visits are retained in memory only.

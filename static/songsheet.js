@@ -455,6 +455,23 @@ window.songSheet = (() => {
     search();
     scrollTo(0, 0);
   }
+  function matchSpellingCase(typed, suggestion) {
+    if (typed === typed.toUpperCase()) return suggestion.toUpperCase();
+    if (!/[A-Z]/.test(typed.slice(1)))
+      return /^[A-Z]/.test(typed) ? suggestion[0].toUpperCase() + suggestion.slice(1) : suggestion;
+    // Keep capitals at their positions for swaps and replacements. When a
+    // letter is inserted or removed, align the unchanged suffix first.
+    const lower = typed.toLowerCase();
+    let prefix = 0;
+    while (prefix < lower.length && lower[prefix] === suggestion[prefix]) prefix++;
+    const shift = typed.length - suggestion.length;
+    return Array.from(suggestion, (letter, i) => {
+      const source = i < prefix || !i ? i : i + shift;
+      if (i && (source <= 0 || (i >= prefix && source < prefix))) return letter;
+      const upper = /[A-Z]/.test(typed[source] || "");
+      return upper ? letter.toUpperCase() : letter;
+    }).join("");
+  }
   function readingExample(word, ph) {
     return soundData().W.lex.examples[word]?.[ph.join(" ")] || "";
   }
@@ -733,8 +750,7 @@ window.songSheet = (() => {
         const shown = rows.length ? 1 : 5;
         more.append(summary);
         spelling.forEach((suggestion, i) => {
-          if (typed === typed.toUpperCase()) suggestion = suggestion.toUpperCase();
-          else if (/^[A-Z][a-z]/.test(typed)) suggestion = suggestion[0].toUpperCase() + suggestion.slice(1);
+          suggestion = matchSpellingCase(typed, suggestion);
           const button = document.createElement("button");
           button.className = "ghost";
           button.dataset.search = suggestion;

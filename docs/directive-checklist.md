@@ -697,7 +697,7 @@ Based on eb1c6dc. Three runs each of 227 Python tests, 28 Chromium cases, 200-li
 
 - [x] 17.75 Keep surrounding search text intact for five offline spelling repairs, restore the original with Back and hide stale suggestions for an edited draft. · **P55**
 - [x] 17.76 Recover 2,000 sampled one-edit misses offline and compare nine full suggestion sets against exhaustive search without truncating the choices. · **P55**
-- [ ] 17.77 Review multiple errors, short tokens and contextual ranking, including tommorow, without changing valid readings or exposing drafts to external services.
+- [x] 17.77 Review multiple errors, short tokens and contextual ranking, including tommorow, without changing valid readings or exposing drafts to external services. · **P106**
 
 ### P55 · December 17, 2026
 

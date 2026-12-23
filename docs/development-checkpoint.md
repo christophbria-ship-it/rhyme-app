@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P105, 289 are checked and 220 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
+December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P106, 290 are checked and 219 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
 
-Check hosted P103–P105 tests. Continue 17.77 with swapped short tokens and contextual tie breaking. Then cover the remaining navigation paths under 7.23.
+Verify P104–P106 workflows. Review 17.74 straight quotes and additional spoken connectors. The P56 sample identity remains unresolved for 17.80.
 
 ## Independent work
 

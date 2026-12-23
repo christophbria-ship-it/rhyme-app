@@ -692,19 +692,22 @@ window.SoundSearch = (() => {
       // Try each distinct miss once, starting at the end of the line.
       const missing = new Set(query.missing);
       const estimates = new Set(query.tokens.filter(t => W.info.get(t)?.conf === "g2p"));
-      const spans = new Map();
+      const spans = new Map(), writtenWords = new Set();
       for (const match of text.matchAll(/[a-z]+(?:['’‘ʼ‐‑-][a-z]+)*/gi)) {
         const key = match[0].toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[‐‑]/g, "-");
-        if (key.length > 2 && key.length <= W.maxWordLength + 1 &&
+        writtenWords.add(key);
+        if (key.length >= 2 && key.length <= W.maxWordLength + 1 &&
             (missing.has(key) || estimates.has(key))) {
           spans.delete(key);
           spans.set(key, { start: match.index, word: match[0] });
         }
       }
       const targets = [...spans.keys()].reverse();
+      // Short fragments are often intentional. Offer them only after longer misses.
+      const ordered = targets.filter(t => missing.has(t)).concat(targets.filter(t => !missing.has(t)));
       let sliceStart = performance.now();
-      for (const target of targets.filter(t => missing.has(t)).concat(targets.filter(t => !missing.has(t)))) {
-        const choices = corrections(target, W, verifiedResultWord, o.clean);
+      for (const target of ordered.filter(t => t.length > 2).concat(ordered.filter(t => t.length === 2))) {
+        const choices = corrections(target, W, verifiedResultWord, o.clean, writtenWords);
         if (choices.length) {
           result.correction = spans.get(target);
           result.spelling = choices;
@@ -1214,7 +1217,16 @@ window.SoundSearch = (() => {
     return result;
   }
   // Probe the index for local spelling edits without scanning the vocabulary.
-  function corrections(word, W, verified, clean) {
+  function corrections(word, W, verified, clean, writtenWords) {
+    // For two letters, restrict the suggestion to a swapped pair. Function
+    // words such as "of" have dictionary readings but no WordNet entry.
+    if (word.length === 2) {
+      const swapped = word[1] + word[0];
+      const record = W.info.get(swapped);
+      return swapped !== word && record?.conf === "dict" &&
+        (verified(swapped) || W.lex.func.has(swapped)) &&
+        (!clean || !hasProfanity(swapped)) ? [swapped] : [];
+    }
     const hits = new Set();
     function add(candidate) {
       if (candidate !== word && W.info.has(candidate) && verified(candidate) &&
@@ -1245,6 +1257,7 @@ window.SoundSearch = (() => {
     }
     return [...hits].sort((a, b) =>
       Number(closer.has(b)) - Number(closer.has(a)) ||
+      Number(writtenWords.has(b)) - Number(writtenWords.has(a)) ||
       W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
   return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => word === "'n" ? "n" : ambiguous.get(word) };
