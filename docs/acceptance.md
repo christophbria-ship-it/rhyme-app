@@ -1,5 +1,11 @@
 # Songwriter release acceptance
 
+### P110 · December 23, 2026 · Theme-independent phonetic result gate (queue 3 / 6.19)
+
+Both engines now explicitly reject a zero-strength candidate in Rhymes only mode at the sole sound-result insertion path, irrespective of all other filter values. Only modes that explicitly allow associations can admit a zero-strength Related row. This is an unconditional code invariant rather than a finite list of permitted option combinations. The new browser test compares all 21 themes and both highlight/intersection states with an unthemed exact-match reference, crosses each available sound-focus option with all four result kinds and both related-theme states, exercises individual values of the other select controls and numeric/boolean boundaries, checks alternate readings and verifies actual UI mode transitions. Positive control requires Related-only to contain a zero-strength association.
+
+Three repetitions covered 209 filter scenarios (173 nonempty) on the primary engine and 181 (161 nonempty) on the separate preview per repetition: 1,170 scenario checks total. All 15 test cases passed in 112.74s, including theme intersection and Python association/ranking parity. Initial four focused tests also passed in 51.59s. Chromium headless 158.0.8127.0 / Playwright 1.65.0; junit reporting emitted six non-failing record_property warnings. The invariant covers all combinations logically; the matrix is not a literal exhaustive Cartesian search of arbitrary free-text inputs. P107 hosted tests succeeded (run 51351860608). P108 later hosted run 51352960850 failed a separate existing 320px touch-size test, with 502 passing; investigate without weakening the 48px requirement.
+
 ### P109 · December 23, 2026 · Single-tap word details (queue 2 / 6.15)
 
 Opening a result now reveals every available local sense and ranking explanation without another tap; sections remain individually collapsible and the whole row can close. The isolated preview also separates sourced WordNet usage examples, synonyms, phrases, antonyms, pronunciation and alternate readings, and shows the actual ranking total. Its definition builder preserves the original mood-indexing text when splitting examples. Nothing is fetched from a third-party dictionary without the writer's optional lookup. Audio remains a deliberate playback action, not automatic.

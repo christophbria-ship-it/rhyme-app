@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P109, 292 are checked and 217 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
+December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P110, 293 are checked and 216 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
 
-Dot takeover: see [priority queue](dot-priority-queue.md). P106 hosted cache-eviction failure reproduced as a fixture ambiguity; P107 strengthens eviction setup and passes three focused regression repetitions locally. Verify hosted rerun. Queue items 1 (0.1 app naming) and 2 (6.15 one-tap details) verified. Continue queue item 3 (6.19 thematic leakage). The P56 sample identity remains unresolved for 17.80.
+Dot takeover queue items 1–3 verified. P107 hosted test run 51351860608 passed; P108 run 51352960850 has one failure in the existing 320px touch-size regression. Investigate the failure without reducing the 48px acceptance gate. User requested prioritizing completion of intelligent sound matching, competitor research and dictionary/thesaurus (see [priority queue](dot-priority-queue.md)). Next work: 3.12 singing pronunciation, 3.13 rapped pronunciation; then 11.10, 11.12, 11.13; 6.3 remains device-dependent where a real voice is unavailable. The P56 sample identity remains unresolved for 17.80.
 
 ## Independent work
 

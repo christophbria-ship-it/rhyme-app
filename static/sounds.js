@@ -1114,7 +1114,9 @@ window.SoundSearch = (() => {
             if (focus === "End rhyme" && strength < minimum) strength = 0;
           }
           if (!strength) {
-            if (!related.has(word)) continue;
+            // Mandatory mode gate, regardless of every other search option.
+            // A theme may mark/filter/rank a sound match, never create one.
+            if (mode === "Rhymes only" || !related.has(word)) continue;
             type = "Related";
             strength = 0;
           }

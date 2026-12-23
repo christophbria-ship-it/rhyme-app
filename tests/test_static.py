@@ -663,6 +663,75 @@ def test_theme_filter_intersects_sound_and_meaning(browser, site_url, width):
     ctx.close()
 
 
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_rhymes_only_cannot_admit_association_rows(browser, site_url, scope, record_property):
+    base = site_url + scope
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(base + "?w=night")
+        page.wait_for_function("script => navigator.serviceWorker.controller?.scriptURL === script",
+                               arg=base + "sw.js")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        counts = page.evaluate(r"""async () => {
+          const run = async (query, options) => (await SoundSearch.run(query, options)).rows;
+          const fields = id => Array.from(document.querySelector('#' + id).options, opt => opt.value);
+          const themeBaseline = await run("night", {mode:"Related words only", kind:"Words", range:0});
+          if (!themeBaseline.some(row => row.type === "Related" && !row.strength))
+              throw Error("Association-only control has no non-rhyme meaning match");
+          const strict = await run("night", {mode:"Rhymes only", kind:"Words", range:0});
+          const ref = new Map(strict.map(row => [row.word, row.strength]));
+          const themes = ["related", ...Object.keys(soundData().W.tsets)];
+          if (themes.length < 2) throw Error("Mood themes did not load");
+          let tested = 0, nonempty = 0;
+          async function check(query, opts, compare = false) {
+              const rows = await run(query, {mode:"Rhymes only", kind:"Words", range:0, ...opts});
+              tested++;
+              if (rows.length) nonempty++;
+              if (rows.some(row => row.type === "Related" || !Number.isFinite(row.strength) || row.strength <= 0))
+                  throw Error("Non-phonetic row admitted: " + JSON.stringify(opts));
+              if (opts.only && opts.theme && rows.some(row => !row.on))
+                  throw Error("Theme intersection bypassed: " + JSON.stringify(opts));
+              if (compare && rows.some(row => ref.get(row.word) !== row.strength))
+                  throw Error("Theme manufactured a sound match: " + JSON.stringify(opts));
+          }
+          // Exhaust all shipped themes and both annotation/intersection states.
+          for (const theme of themes)
+              for (const only of [false,true]) await check("night", {theme, only}, true);
+          // Cross every sound focus with every result kind and both theme states.
+          // Other filter dimensions are checked individually below, while the
+          // unconditional insertion gate covers their full Cartesian product.
+          for (const focus of fields("focusSound"))
+              for (const kind of ["Words","Phrases","My lyric lines","All"])
+                  for (const only of [false,true])
+                      await check("night", {theme:"related", only, focus, kind, range:24,
+                          lyrics:"evening comes\nI seek the light\nI saw the moon"});
+          for (const [id, key] of [["classification","classification"],["endingSize","endingSize"],
+              ["accent","accent"],["stress","stress"],["emotion","emotion"],["genre","genre"],
+              ["syl","syl"],["pos","pos"],["freq","freq"],["sort","sort"],["match","match"]]) {
+              for (const val of fields(id))
+                  await check("night", {theme:"related", [key]:val, range:100});
+          }
+          for (const opts of [{range:100},{range:24},{range:0},{start:"L"},{end:"T"},
+              {minl:2,maxl:7},{count:2,kind:"Phrases"},{names:true},{clean:true},{rare:true},
+              {cadence:true},{connected:true},{emphasize:true},{names:true,clean:true,rare:true,
+              cadence:true,connected:true,emphasize:true,range:100}])
+              await check("night", {theme:"related", ...opts});
+          for (const pron of ["","0","1"])
+              await check("read", {theme:"related", pron, readAs:"red", range:100});
+          if (!nonempty) throw Error("All filters accidentally produce empty results");
+          return [tested,nonempty,themes.length];
+        }""")
+        assert counts[0] >= 100 and counts[1] > 10 and counts[2] > 2
+        for label, count in zip(("filter_cases", "nonempty_cases", "theme_count"), counts):
+            record_property(label, count)
+        # Verify the actual mode control after switching away from semantic results.
+        page.select_option("#mode", "Related words only")
+        expect(page.locator("#results .tier[data-tier='related']")).to_be_visible(timeout=30000)
+        page.select_option("#mode", "Rhymes only")
+        expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+        expect(page.locator("#results .tier[data-tier='related']")).to_have_count(0)
+
+
 def test_sound_sheet(browser, site_url, record_property):
     session = browser.new_context(viewport={"width": 360, "height": 800})
     page = session.new_page()

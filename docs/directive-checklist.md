@@ -207,7 +207,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 6.16 Rhymes only mode · **S**
 - [x] 6.17 Related words only mode · **S**
 - [x] 6.18 Rhymes and related words mode · **S**
-- [ ] 6.19 Verify no thematic leakage into rhymes-only results for every filter combination
+- [x] 6.19 Verify no thematic leakage into rhymes-only results for every filter combination · **P110**
 
 ## 7. Mobile experience and continuity
 

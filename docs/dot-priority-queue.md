@@ -8,7 +8,7 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 |---:|---|---|
 | 1 | 0.1 | ✅ P108 — verified app name across development surfaces |
 | 2 | 6.15 | ✅ P109 — verified word details in one tap |
-| 3 | 6.19 | Prevent thematic leakage across rhyme-only filters |
+| 3 | 6.19 | ✅ P110 — verified theme-independent phonetic result gate |
 | 4 | 17.74 | Straight quotes and additional spoken connectors |
 | 5 | 7.14 | No intrusive pop-ups |
 | 6 | 8.3 | Readable brown typography |
@@ -20,3 +20,18 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 | 12 | 17.46 | Repeated chorus identity through cut/paste |
 
 After this queue, rank the remaining unchecked items from `directive-checklist.md` using independently verifiable vocabulary, pronunciation, spelling, editing, relatedness and accessibility test gaps first, then performance, coverage and broad release gates. Preserve all blocked items; the physical Galaxy A16 acceptance stays last. Never check off a requirement merely because a similar feature exists.
+
+## User reprioritization, December 23
+
+After queue 3, preserve the original queue numbers but prioritize closing intelligent sound matching, competitor research and dictionary/thesaurus. Address any newly discovered regression first without checking off unrelated boxes.
+
+| Queue number | Master ID | Scope |
+|---:|---|---|
+| 13 | 3.12 | Singing pronunciation |
+| 14 | 3.13 | Rapped pronunciation |
+| 15 | 11.10 | Missing features per competitor |
+| 16 | 11.12 | Develop and evaluate better solutions |
+| 17 | 11.13 | Overlooked songwriter needs |
+| 18 | 6.3 | Audio pronunciation on supported real voice providers |
+
+Queue 4 (17.74) may be necessary for performance pronunciations. Do not claim actual voice playback on an environment without a real English voice. All earlier queue items remain required.
