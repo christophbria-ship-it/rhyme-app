@@ -734,13 +734,16 @@ window.songSheet = (() => {
       (x.regional && x.adjustedWord.join(" ") !== x.raw.join(" ")
         ? "Adjusted result · " + phones(x.adjustedWord) + "<br>Dictionary · "
         : "") +
-      x.record.prons.map(phones).join("<br>") +
-      "<br>" +
+      '<span class="pronunciation" title="Estimated syllable breaks">' +
+      phones(x.raw) + "</span><br>" +
+      (x.record.prons.some(p => p !== x.raw)
+        ? "Other readings · " + x.record.prons.filter(p => p !== x.raw).map(phones).join("<br>") + "<br>"
+        : "") +
       meter +
       (x.strength === 100 ? " · " + classification : "") +
       (x.m > 1 ? " · " + x.m + " matching vowels in the ending" : "") +
       "<br>" +
-      esc(x.record.pos.join(", ")) +
+      esc(x.record.pos.map(p => ({n:"noun", v:"verb", adj:"adjective", adv:"adverb", interj:"interjection"})[p] || p).join(", ")) +
       " · " +
       esc(
         x.record.conf === "line"
@@ -752,6 +755,7 @@ window.songSheet = (() => {
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
+      (x.strength ? '<br><strong>Best match points · ' + Number(x.score.toFixed(4)) + '</strong>' : "") +
       '<div class="actions"><button class="ghost" data-search="' +
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
@@ -780,20 +784,24 @@ window.songSheet = (() => {
       box.innerHTML = senses.length
         ? senses
             .map(
-              ([pos, gloss, syn, ant], i) =>
-                "<details " +
-                (!i ? "open" : "") +
-                "><summary>" +
-                esc(pos) +
+              ([pos, gloss, syn, ant, examples = []], i) =>
+                "<details open><summary>" +
+                esc(({n:"noun", v:"verb", adj:"adjective", adv:"adverb", interj:"interjection"})[pos] || pos) +
                 " · " +
                 (i + 1) +
                 "</summary>" +
                 esc(gloss) +
-                (syn.length
-                  ? "<p>Synonyms · " + esc(syn.join(", ")) + "</p>"
+                (syn.some(word => !word.includes(" "))
+                  ? "<p>Synonyms · " + esc(syn.filter(word => !word.includes(" ")).join(", ")) + "</p>"
+                  : "") +
+                (syn.some(word => word.includes(" "))
+                  ? "<p>Related expressions · " + esc(syn.filter(word => word.includes(" ")).join(", ")) + "</p>"
                   : "") +
                 (ant.length
-                  ? "<p>Opposites · " + esc(ant.join(", ")) + "</p>"
+                  ? "<p>Antonyms · " + esc(ant.join(", ")) + "</p>"
+                  : "") +
+                (examples.length
+                  ? '<ul aria-label="Usage examples">' + examples.map(text => "<li>" + esc(text) + "</li>").join("") + "</ul>"
                   : "") +
                 "</details>",
             )

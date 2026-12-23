@@ -2288,8 +2288,9 @@ def test_common_sort_and_ranking_offline(browser, site_url):
         }""", [visible, order]), order
         assert list(map(int, page.locator("#results .rhyme-rank").all_text_contents())) == list(range(1, 31))
     page.locator('#results .w[data-w="regret"]').tap()
-    page.get_by_text("How this ranks", exact=True).tap()
     info = page.locator("#results .info")
+    expect(info.locator("details").filter(has_text="How this ranks")).to_have_attribute("open", "")
+    expect(info.get_by_text("Best match points", exact=False)).to_be_visible()
     expect(info).to_contain_text("Same stress pattern +3")
     expect(info).to_contain_text("Sound strength +100")
     expect(info).to_contain_text("Best match points")
@@ -4536,6 +4537,58 @@ def test_match_details_explain_the_selected_sound_offline(browser, site_url):
             if (match?.strength !== 100) throw Error("Missing silent-letter match " + query + " / " + word);
           }
         }""")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_all_available_word_details_open_in_one_tap(browser, site_url, scope):
+    base = site_url + scope
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(base + "?w=not")
+        page.wait_for_function("script => navigator.serviceWorker.controller?.scriptURL === script",
+                               arg=base + "sw.js")
+        expect(page.locator("#status strong")).to_have_text("not", timeout=30000)
+        hot = page.locator('#results .w[data-w="hot"]')
+        # Load the reference on the first tap, not by an extra button.
+        hot.tap()
+        info = hot.locator("..").locator(".info")
+        senses = info.locator(".senses")
+        expect(senses.get_by_role("link", name="WordNet 3.0 · Princeton University")).to_be_visible(timeout=30000)
+        expected = page.evaluate("async () => (await (await fetch('data/definitions/h.json')).json()).hot.length")
+        assert expected > 1
+        expect(senses.locator("details[open]")).to_have_count(expected)
+        expect(senses.locator("details")).to_have_count(expected)
+        expect(info.locator(".pronunciation")).to_be_visible()
+        expect(info.locator("strong").first).to_contain_text("100/100")
+        expect(info).to_contain_text("adjective")
+        expect(info.get_by_text("Best match points", exact=False)).to_be_visible()
+        assert senses.get_by_text("Antonyms · cold", exact=True).count() >= 1
+        assert all(node.is_visible() for node in senses.get_by_text("Antonyms · cold", exact=True).all())
+        expect(senses.get_by_role("list", name="Usage examples").first).to_be_visible()
+        expect(senses.get_by_text("Synonyms", exact=False).first).to_be_visible()
+        # Collapsing an individual sense or the entire word remains optional.
+        senses.locator("summary").last.tap()
+        expect(senses.locator("details[open]")).to_have_count(expected - 1)
+        hot.tap()
+        expect(info).to_have_count(0)
+        # An already downloaded word exposes every available sense offline too.
+        context.set_offline(True)
+        hot.tap()
+        expect(senses.locator("details[open]")).to_have_count(expected)
+        expect(info.get_by_text("Best match points", exact=False)).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        hot.tap()
+        expect(info).to_have_count(0)
+        page.fill("#q", "go")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("go")
+        bow = page.locator('#results .w[data-w="bow"]')
+        bow.tap()
+        details = bow.locator("..").locator(".info")
+        expect(details.locator(".pronunciation")).to_be_visible()
+        expect(details.get_by_text("Other readings", exact=False)).to_be_visible()
+        expect(details.get_by_text("Best match points", exact=False)).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, site_url):

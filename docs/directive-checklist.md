@@ -203,7 +203,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 6.12 Rhyme classification · **P70**
 - [x] 6.13 Rhyme strength · **P70**
 - [x] 6.14 Explain why a match rhymes · **P70**
-- [ ] 6.15 Expose all available details in a single tap
+- [x] 6.15 Expose all available details in a single tap · **P109**
 - [x] 6.16 Rhymes only mode · **S**
 - [x] 6.17 Related words only mode · **S**
 - [x] 6.18 Rhymes and related words mode · **S**

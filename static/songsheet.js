@@ -1108,6 +1108,9 @@ window.songSheet = (() => {
       '">Insert</button></div><div class="senses" aria-live="polite"></div>';
     if (x.strength) {
       const ranking = document.createElement("details");
+      // A result tap reveals its available details, including how it ranks.
+      // Each section remains collapsible for scanning long definitions.
+      ranking.open = true;
       const title = document.createElement("summary");
       title.textContent = "How this ranks";
       const description = document.createElement("p");
@@ -1226,7 +1229,7 @@ window.songSheet = (() => {
       const use = examples.length
         ? `<ul aria-label="Usage examples">${examples.map(text => `<li>${esc(text)}</li>`).join("")}</ul>` : "";
       const name = partNames[pos] || pos;
-      return `<details${i ? "" : " open"}><summary>${esc(name)} · ${i + 1}</summary>${esc(gloss)}${
+      return `<details open><summary>${esc(name)} · ${i + 1}</summary>${esc(gloss)}${
         list("Synonyms", terms)}${list("Related expressions", phrases)}${list("Antonyms", antonyms)}${use}</details>`;
     }).join("");
   }
