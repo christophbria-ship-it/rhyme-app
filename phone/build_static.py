@@ -44,7 +44,11 @@ open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 import build_lexicon
 build_lexicon.build(OUT, d["info"])
-for asset in ("sounds.js", "songsheet.css", "device.js", "drafts.js"):
+with open(os.path.join(OUT, "sounds.js"), "wb") as sounds:
+    for asset in ("genre-words.js", "sounds.js"):
+        with open(os.path.join(ROOT, "static", asset), "rb") as source:
+            shutil.copyfileobj(source, sounds)
+for asset in ("songsheet.css", "device.js", "drafts.js"):
     shutil.copy(os.path.join(ROOT, "static", asset), OUT)
 with open(os.path.join(OUT, "songsheet.js"), "wb") as sheet:
     for asset in ("search-history.js", "songsheet.js"):

@@ -113,13 +113,6 @@ window.SoundSearch = (() => {
       .map((x) => x.at(-1))
       .join("");
   const pattern = (p) => stress(p).replaceAll("2", "1");
-  const genres = {
-    Rap: "street flow beat mic crew bars block track freestyle money grind hustle bass verse hip hop rap stage",
-    Country:
-      "truck road river dirt home town whiskey guitar bar train country farm boots beer horse",
-    Rock: "fire scream rage guitar night heart break loud blood wild rock stage electric",
-    Folk: "mountain water valley trees wood road earth moon wind river sea rain stone sky",
-  };
   const accents = {
     Nonrhotic: (p) =>
       p
@@ -252,7 +245,6 @@ window.SoundSearch = (() => {
       }
     }
     const mood = await emotionalWords(o.emotion);
-    const genre = new Set((genres[o.genre] || "").split(" "));
     const active =
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
@@ -567,6 +559,7 @@ window.SoundSearch = (() => {
             shared++;
           const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
           const variant = last.length >= 4 && root(last) === root(parts.at(-1));
+          const genreWord = genreWords.match(o.genre, parts);
           const score =
             strength -
             (variant ? 16 : 0) +
@@ -577,7 +570,7 @@ window.SoundSearch = (() => {
             Math.min(5, record.freq) * 1.35 +
             (beat === meter ? 3 : 0) +
             (on ? 1.25 : 0) +
-            (parts.some((w) => genre.has(w)) ? 3 : 0) -
+            (genreWord ? 3 : 0) -
             (phrase ? 1 : 0);
           if (
             !rows.has(word) ||
@@ -596,6 +589,7 @@ window.SoundSearch = (() => {
               type,
               strength,
               score,
+              genreWord,
               variant,
               adjustedQuery: target,
               adjustedWord: ph,

@@ -1,5 +1,11 @@
 # Songwriter release acceptance
 
+### P102 · December 23, 2026 · Optional musical genre preferences
+
+The two development formats share ten genre cue lists. Bluegrass, Blues, Metal, Pop, Reggae and Soul join Rap, Country, Rock and Folk. Any remains the default. A result receives at most three extra ranking points for a matching cue, and its expanded details identify the cue. Both interfaces disclose the limited vocabulary preference. No dictionary pronunciation, rhyme strength or eligibility rule changes.
+
+Three local passes covered both offline interfaces and ten strict-search fixtures each, verifying identical word sets, classification and strength against Any, the exact score difference for every result, Bluegrass train details, 320 px layout, reload persistence and reset. Existing ranking arithmetic and filter matrix tests passed each time. The final pytest run passed 15 cases including all six scroll regressions, both visit paths and theme intersections. The other two passes ran four focused browser functions each against the isolated build. Genre usefulness remains subjective and the cue lists are editorial rather than a comprehensive corpus.
+
 **Decision — development only.** The main branch builds the regular application and a separate phone preview. Changes here are not automatically published. A public URL or a passing build cannot establish product acceptance. The requirements below remain open unless the specific behavior and test scope are stated. The test evidence applies to the GitHub Pages build. The Python server UI is a separate legacy interface.
 
 | Directive | What is implemented | What still needs proof or work |

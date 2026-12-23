@@ -2282,6 +2282,52 @@ def test_common_sort_and_ranking_offline(browser, site_url):
     page.close()
 
 
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_genre_ranking_preserves_rhyme_inventory_offline(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=rain")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("rain", timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        genre = page.get_by_role("combobox", name="Musical genre", exact=True)
+        genre.select_option("Bluegrass")
+        expect(page.locator("#status")).to_contain_text("Bluegrass vocabulary favored")
+        page.locator('#results [data-w="train"]').tap()
+        expect(page.locator("#results .info")).to_contain_text("Bluegrass vocabulary · train (+3 points)")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.reload()
+        expect(page.locator("#results .info")).to_contain_text("Bluegrass vocabulary · train", timeout=30000)
+        expect(genre).to_have_value("Bluegrass")
+        page.evaluate("""async () => {
+            const fixtures = {
+                Rap: ["snow", "flow"], Country: ["load", "road"], Rock: ["light", "night"],
+                Folk: ["soon", "moon"], Bluegrass: ["rain", "train"], Blues: ["train", "pain"],
+                Metal: ["feel", "steel"], Pop: ["dove", "love"], Reggae: ["fun", "sun"],
+                Soul: ["part", "heart"]
+            };
+            const choices = Array.from(document.querySelector('#genre').options, o => o.value);
+            if (choices.join() !== ["Any", ...Object.keys(fixtures)].join()) throw Error("Genre list");
+            for (const [genre, [query, target]] of Object.entries(fixtures)) {
+                const search = async genre => (await SoundSearch.run(query, {genre, kind:"Words", range:0})).rows;
+                const base = new Map((await search("Any")).map(x => [x.word, x]));
+                const ranked = await search(genre);
+                if (base.size !== ranked.length || !ranked.some(x => x.genreWord === target))
+                    throw Error(genre + " missing " + target);
+                for (const row of ranked) {
+                    const old = base.get(row.word);
+                    if (!old || old.genreWord || old.type !== row.type || old.strength !== row.strength ||
+                        Math.abs(row.score - old.score - (row.genreWord ? 3 : 0)) > 1e-8)
+                        throw Error(genre + " changed " + row.word);
+                }
+            }
+        }""")
+        page.locator("#resetSound").tap()
+        expect(genre).to_have_value("Any")
+        expect(page.locator("#status")).not_to_contain_text("vocabulary favored")
+
+
 def test_reduced_stress_shift_offline(browser, site_url):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
     page.goto(site_url + "?w=can")

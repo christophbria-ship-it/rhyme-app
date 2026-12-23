@@ -156,7 +156,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 4.13 Phrases only · **S**
 - [x] 4.14 Part of speech · **F**
 - [x] 4.15 Emotional tone with the grief fixture · **M**
-- [ ] 4.16 Musical genre
+- [x] 4.16 Musical genre · **P102**
 - [x] 4.17 Thematic relevance · **P70**
 - [x] 4.18 Rhythmic compatibility · **F**
 - [x] 4.19 Exact to creative slider with tested thresholds · **B**
@@ -938,3 +938,7 @@ Three passes of the four original Chromium regressions verified the primary stat
 ### P101 · December 23, 2026
 
 Three local passes each verified the four original cases and two delayed-definition cases in the primary static build. See [acceptance evidence](acceptance.md) for the reload, restart and manual scrolling checks. Physical app switching remains open.
+
+### P102 · December 23, 2026
+
+Ten optional genre vocabulary preferences work in both development formats. Three local passes verified unchanged strict rhyme inventories and strengths, ranking bonuses, offline reload and reset. The cue lists are editorial writing aids with no claim of exhaustive genre vocabulary.

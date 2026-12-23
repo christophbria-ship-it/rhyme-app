@@ -207,13 +207,6 @@ window.SoundSearch = (() => {
       p.every((phone, i) => strip(phone) === strip(raw[raw.length - p.length + i])));
     return Math.max(...(matches.length ? matches : readings).map(p => stress(p).length));
   }
-  const genres = {
-    Rap: "street flow beat mic crew bars block track freestyle money grind hustle bass verse hip hop rap stage",
-    Country:
-      "truck road river dirt home town whiskey guitar bar train country farm boots beer horse",
-    Rock: "fire scream rage guitar night heart break loud blood wild rock stage electric",
-    Folk: "mountain water valley trees wood road earth moon wind river sea rain stone sky",
-  };
   const accents = {
     Nonrhotic: (p) =>
       p
@@ -741,7 +734,6 @@ window.SoundSearch = (() => {
       }
     }
     const mood = await emotionalWords(o.emotion);
-    const genre = new Set((genres[o.genre] || "").split(" "));
     const active =
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
@@ -1153,7 +1145,8 @@ window.SoundSearch = (() => {
             !W.lex.stop.has(word) && !word.includes("'");
           const fragment = shortForm ||
             (!phrase && word.endsWith("'") && !word.endsWith("in'"));
-          const favored = parts.some(w => genre.has(w));
+          const genreWord = genreWords.match(o.genre, parts);
+          const favored = !!genreWord;
           const dropped = strength && omitted ? omitted.at(-1) : "";
           const score = rankScore(strength, fragment, variant, shared, type,
             commonFunctionWord(word, W.lex), record, m, beat === meter, on, favored, phrase, dropped);
@@ -1180,6 +1173,7 @@ window.SoundSearch = (() => {
               score,
               fragment,
               favored,
+              genreWord,
               dropped,
               variant,
               emphasized: strength === EMPHASIZED,

@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P101, 285 are checked and 224 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
+December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P102, 286 are checked and 223 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
 
-Check the hosted workflow for P101. Continue 4.16 with a shared genre list, explicit ranking explanations, unchanged rhyme strength and offline tests for both formats. Retain the original scroll tolerances and delayed-definition regressions.
+Verify the hosted workflows for P101 and P102. Continue the dropped-consonant review under 3.8 and 17.39, including reciprocal results, untouched dictionary phones, explicit labels and invalid deletion controls.
 
 ## Independent work
 

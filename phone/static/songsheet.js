@@ -108,13 +108,7 @@ window.songSheet = (() => {
         "Hope",
         "Calm",
       ]) +
-      select("genre", "Favor vocabulary", [
-        "Any",
-        "Rap",
-        "Country",
-        "Rock",
-        "Folk",
-      ]) +
+      select("genre", "Musical genre", genreWords.choices) +
       '<label>Word count<input id="count" type="number" min="1"></label><label>Starts with sound<input id="start" placeholder="SH" maxlength="2"></label><label>Ends with sound<input id="end" placeholder="T" maxlength="2"></label>' +
       check("connected", "Compress common phrases in input and lyrics") +
       check("cadence", "Same stress pattern") +
@@ -129,7 +123,7 @@ window.songSheet = (() => {
   $("#filters").append($(".sound-mode"));
   $("#filters").insertAdjacentHTML(
     "beforeend",
-    '<p class="hint">Sound codes use CMU phones. Regional adjustments approximate one feature at a time. Genre favors a small set of associated words.</p><div class="prefs">' +
+    '<p class="hint">Sound codes use CMU phones. Regional adjustments approximate one feature at a time. Genre adds 3 ranking points for matching vocabulary. Rhyme strength stays the same.</p><div class="prefs">' +
       check("night", "Dark mode") +
       check("large", "Larger text") +
       '<button class="ghost" id="resetSound">Reset filters</button></div>',
@@ -441,6 +435,7 @@ window.songSheet = (() => {
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
         filter.accent ? "Adjusted sounds" : "",
+        filter.genre && filter.genre !== "Any" ? filter.genre + " vocabulary favored" : "",
         offline ? "Related data unavailable. Reconnect to retry." : "",
         phraseError ? "Phrases unavailable. Reload to retry." : "",
       ].filter(Boolean);
@@ -706,6 +701,7 @@ window.songSheet = (() => {
               ? "CMUdict"
               : "Derived reading",
       ) +
+      (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
       '<div class="actions"><button class="ghost" data-search="' +
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
