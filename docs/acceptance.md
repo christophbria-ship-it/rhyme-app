@@ -1,5 +1,11 @@
 # Songwriter release acceptance
 
+### P105 · December 23, 2026 · Restore filters after offline history navigation
+
+Before this fix, Back after reload restored “all night” with Words and the next search's theme, losing “hold the light” from My lyric lines. Each tab now retains the settings for earlier visits in session storage. The phone build also preserves the previous visit when clearing the field. History state contains only a visit ID. Expanded rows and offsets for earlier visits are retained in memory only.
+
+Eleven focused local Chromium tests passed. Both builds crossed four entries backwards and forwards offline after a reload, checking theme, result type, pad content, private URL and query. The primary build also passed restart and deep scroll regressions. Keep 7.23 open for other paths, including the line helper and repeated visits with different settings.
+
 ### P104 · December 23, 2026 · Reading examples for ambiguous lyrics
 
 The primary search pairs the written and performed examples with the word position. Cant and wont share their recorded sounds with their contractions. Ill and talkin have different recorded alternatives. The choice is optional and its description is available to assistive technology. The build checks the eight example readings against the index. Five local browser tests passed, including all four phrases offline at 320 px, selection, reload, original capitalization, reset, existing reading examples and line ranking. Examples illustrate meanings and do not infer intent.

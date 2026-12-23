@@ -18,7 +18,7 @@ window.songSheet = (() => {
       $("#saveWarning").hidden = false;
     }
   }
-  const { isPrivateQuery, privateQuery, rememberPrivateQuery } = createPrivateSearchHistory(key);
+  const { isPrivateQuery, privateQuery, rememberPrivateQuery, storeVisit, visitSettings } = createPrivateSearchHistory(key);
   const startingQuery = init ?? privateQuery(history.state?.visit);
   let serial = 0;
   const nextVisit = () => performance.timeOrigin + "-" + ++serial;
@@ -195,19 +195,39 @@ window.songSheet = (() => {
     if (typeof saved.lines?.[id] === "string") input.value = saved.lines[id];
     input.addEventListener("input", () => persist());
   }
+  let returning = null;
+  function snapshot() {
+    return {
+      query: prior, filters: prefs(), view: rhymeView,
+      theme: tSel.value, themed: tToggle.checked,
+      y: scrollY, expanded: [...expanded], index,
+      open: [...document.querySelectorAll(".drawer details[open]")].map(n => n.id),
+    };
+  }
+  function rememberVisit() {
+    if (!prior || status.dataset.state === "loading") return;
+    const state = snapshot();
+    storeVisit(visit, state);
+  }
+  function applyVisit(state) {
+    // Text size and night mode are device preferences, not search filters.
+    apply({ ...state.filters, large: $("#large").checked, night: $("#night").checked });
+    setRhymeView(state.view);
+    saveView();
+    tSel.value = state.theme;
+    tToggle.checked = state.themed;
+    tToggle.setAttribute("aria-checked", String(state.themed));
+    tSel.disabled = tOnly.disabled = !state.themed;
+    document.body.classList.toggle("themed", state.themed && !!state.theme);
+    for (const el of document.querySelectorAll(".drawer > details"))
+      el.open = state.open.includes(el.id);
+  }
   function persist() {
     save(key, {
-      query: prior,
+      ...snapshot(),
       draft: q.value !== prior ? q.value : null,
       lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
-      filters: prefs(),
-      y: scrollY,
-      expanded: [...expanded],
-      index,
       tab: location.hash,
-      open: [...document.querySelectorAll(".drawer details[open]")].map(
-        (n) => n.id,
-      ),
     });
   }
   function restore() {
@@ -233,14 +253,22 @@ window.songSheet = (() => {
   }
   q.addEventListener("input", () => {
     draft = null;
-    if (!q.value) prior = "";
+    const clearing = prior && !q.value;
+    if (clearing) {
+      rememberVisit();
+      visit = nextVisit();
+      prior = "";
+      index = 0;
+      expanded.clear();
+      $("#readAs").value = "";
+      $("#pron").value = "";
+    }
     persist();
     if (!q.value) {
       ctrl?.abort();
       results.replaceChildren();
       status.replaceChildren();
-      visit = nextVisit();
-      history.replaceState({ visit }, "", location.pathname + location.hash);
+      if (clearing) history.pushState({ visit }, "", location.pathname + location.hash);
     }
   });
   addEventListener("pagehide", persist);
@@ -250,9 +278,21 @@ window.songSheet = (() => {
   addEventListener("popstate", (event) => {
     const linkedQuery = new URLSearchParams(location.search).get("w");
     const word = linkedQuery ?? privateQuery(event.state?.visit) ?? (event.state?.visit ? "" : prior);
-    visit = event.state?.visit || visit;
-    tagVisit();
-    if (word !== prior) {
+    if (word === prior && !event.state?.visit) {
+      tagVisit();
+      return;
+    }
+    if (word !== prior || event.state?.visit !== visit) {
+      rememberVisit();
+      visit = event.state?.visit || nextVisit();
+      tagVisit();
+      returning = visitSettings(visit, word);
+      if (returning?.query === word) applyVisit(returning);
+      else {
+        returning = null;
+        $("#readAs").value = "";
+        $("#pron").value = "";
+      }
       prior = word;
       q.value = word;
       if (word) search({ lookupMeaning: false });
@@ -327,7 +367,10 @@ window.songSheet = (() => {
   }
   async function find(word, signal) {
     const started = performance.now();
-    const restoring = restoreFirst && saved.query === word;
+    const resume = returning || (restoreFirst && saved.query === word ? saved : null);
+    returning = null;
+    const restoring = !!resume;
+    if (word !== prior) rememberVisit();
     if (!restoring) draft = null;
     if (document.activeElement === q) q.blur();
     const changed = word !== prior;
@@ -353,7 +396,7 @@ window.songSheet = (() => {
       showErr("Choose Rhymes only or change Results from My lyric lines.");
       return;
     }
-    if (restoring) filter.pron = saved.filters?.pron || "";
+    if (restoring) filter.pron = resume.filters?.pron || "";
     const privateSearch = isPrivateQuery(word);
     if (changed || (!startingQuery && restoreFirst) || (privateSearch && location.search)) {
       const push = prior && changed;
@@ -490,7 +533,7 @@ window.songSheet = (() => {
         };
         results.append(explore);
       }
-      expanded = new Set(restoring ? saved.expanded : []);
+      expanded = new Set(restoring ? resume.expanded : []);
       index = 0;
       const more = document.createElement("button");
       more.className = "ghost next";
@@ -592,7 +635,7 @@ window.songSheet = (() => {
         { rootMargin: "400px" },
       );
       more.onclick = () => append();
-      append(restoring ? Math.max(32, saved.index || 0) : 32);
+      append(restoring ? Math.max(32, resume.index || 0) : 32);
       if (more.isConnected) listener.observe(more);
       window.deviceHealth?.measure(performance.now() - started);
       if (restoring) {
@@ -600,7 +643,7 @@ window.songSheet = (() => {
           q.value = draft;
           draft = null;
         }
-        requestAnimationFrame(() => scrollTo(0, saved.y || 0));
+        requestAnimationFrame(() => scrollTo(0, resume.y || 0));
       }
       if (!restoring) persist();
     } catch (e) {

@@ -18,7 +18,7 @@ window.songSheet = (() => {
       $("#saveWarning").hidden = false;
     }
   }
-  const { isPrivateQuery, privateQuery, rememberPrivateQuery } = createPrivateSearchHistory(key);
+  const { isPrivateQuery, privateQuery, rememberPrivateQuery, storeVisit, visitSettings } = createPrivateSearchHistory(key);
   const startingQuery = init ?? privateQuery(history.state?.visit);
 
   const select = (id, label, choices) =>
@@ -250,7 +250,6 @@ window.songSheet = (() => {
   }
   // Only store an opaque key in browser history. Keep search details in
   // this page, separate from the live lyric pad and unsent line drafts.
-  const visits = new Map();
   let serial = 0;
   const nextVisit = () => performance.timeOrigin + "-" + ++serial;
   let visit = history.state?.visit || nextVisit();
@@ -277,8 +276,9 @@ window.songSheet = (() => {
     };
   }
   function rememberVisit() {
-    if (prior && status.dataset.state !== "loading")
-      visits.set(visit, snapshot());
+    if (!prior || status.dataset.state === "loading") return;
+    const state = snapshot();
+    storeVisit(visit, state);
   }
   function applyVisit(state) {
     // Text size and night mode are device preferences, not search filters.
@@ -376,7 +376,7 @@ window.songSheet = (() => {
       rememberVisit();
       visit = event.state?.visit || nextVisit();
       tagVisit();
-      returning = visits.get(visit);
+      returning = visitSettings(visit, word);
       if (returning?.query === word) applyVisit(returning);
       else {
         returning = null;

@@ -5187,3 +5187,56 @@ def test_context_examples_keep_written_line_offline(browser, site_url):
             expect(choice).to_be_visible()
             expect(query).to_have_value(written)
             expect(page.locator("#readAs")).to_have_value("")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_mixed_visits_survive_offline_reload(browser, site_url, scope):
+    site_url += scope
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=rain")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        lyrics = "hold the light\nride the train"
+
+        def check(query, kind, themed, tab="rhymes"):
+            expect(page.locator("body")).to_have_attribute("data-tab", tab)
+            expect(page.locator("#status strong")).to_have_text(query, timeout=30000)
+            expect(page.locator("#q")).to_have_value(query)
+            expect(page.locator("#kind")).to_have_value(kind)
+            expect(page.locator("#themeToggle")).to_have_attribute("aria-checked", str(themed).lower())
+            assert page.evaluate("Object.keys(history.state)") == ["visit"]
+            if kind == "My lyric lines":
+                expect(page.locator("#results .w").first).to_have_attribute("data-w", "hold the light")
+                assert not page.evaluate("location.search")
+
+        check("rain", "All", False)
+        page.tap("#t-pad")
+        page.fill("#pad", lyrics)
+        page.tap("#t-rhymes")
+        page.fill("#q", "all night")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("all night")
+        page.tap("#filters summary")
+        page.select_option("#kind", "My lyric lines")
+        check("all night", "My lyric lines", False)
+        page.fill("#q", "")
+        page.fill("#q", "pain")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("pain")
+        page.select_option("#kind", "Words")
+        page.tap("#themebar .switch")
+        page.wait_for_function("document.querySelector('#theme').options.length > 1")
+        check("pain", "Words", True)
+        context.set_offline(True)
+        page.reload()
+        check("pain", "Words", True)
+        for navigate, states in [
+            (page.go_back, [("all night", "My lyric lines", False), ("rain", "All", False),
+                            ("rain", "All", False, "pad"), ("rain", "All", False)]),
+            (page.go_forward, [("rain", "All", False, "pad"), ("rain", "All", False),
+                               ("all night", "My lyric lines", False), ("pain", "Words", True)])
+        ]:
+            for state in states:
+                navigate()
+                check(*state)
+                expect(page.locator("#pad")).to_have_value(lyrics)
