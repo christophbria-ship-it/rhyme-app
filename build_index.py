@@ -58,8 +58,18 @@ CLOSED_COMPOUNDS = {
     "coworker": ("co-worker", "noun", "an associate that one works with"),
     "coverup": ("cover-up", "noun", "concealment that attempts to prevent something scandalous from becoming public"),
     "nondiscrimination": ("non-discrimination", "noun", "fairness in treating people without prejudice"),
+    "nonnegotiable": ("non-negotiable", "adj", "cannot be bought or sold"),
     "offline": ("off-line", "adj", "not connected to a computer network"),
     "timeout": ("time-out", "noun", "a brief suspension of play"),
+}
+
+# Reviewed senses that are documented for a closed spelling but absent from
+# the bundled WordNet release. Keep these separate from the WordNet gloss used
+# above to validate pronunciation and part-of-speech eligibility.
+EXTERNAL_COMPOUND_SENSES = {
+    "nonnegotiable": [
+        ["adj", "cannot be changed by discussion", [], []],
+    ],
 }
 
 with open(os.path.join(D, "informal-words.json"), encoding="utf-8") as source:

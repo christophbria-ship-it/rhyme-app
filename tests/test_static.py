@@ -4446,6 +4446,7 @@ def test_closed_compound_spellings_and_senses_offline(browser, site_url, engine,
         ("fire", "ceasefire", "cease-fire", "a state of peace agreed to between opponents", "noun", "n"),
         ("cover-up", "coverup", "cover-up", "concealment that attempts", "noun", "n"),
         ("nation", "nondiscrimination", "non-discrimination", "fairness in treating people", "noun", "n"),
+        ("non-negotiable", "nonnegotiable", "non-negotiable", "cannot be changed by discussion", "adj", "adj"),
         ("time-out", "timeout", "time-out", "a brief suspension of play", "noun", "n"),
         ("off-line", "offline", "off-line", "not connected to a computer network", "adj", "adj"),
     ]
@@ -4475,8 +4476,8 @@ def test_closed_compound_spellings_and_senses_offline(browser, site_url, engine,
                 return [data[term], data._spellings?.[term]];
             }""", closed)
             assert senses[1] == hyphenated
-            assert len(senses[0]) == 1 and senses[0][0][0] == part
-            assert definition in senses[0][0][1]
+            assert senses[0] and all(sense[0] == part for sense in senses[0])
+            assert any(definition in sense[1] for sense in senses[0])
 
         row = page.locator('#results [data-w="coworker"]')
         row.tap(timeout=15000)

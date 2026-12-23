@@ -110,6 +110,15 @@ def test_inflected_pos(engine, w, tag): assert tag in engine.info[w]["pos"]
 def test_pos_coverage(engine):
     assert sum(1 for v in engine.info.values() if v["pos"]) > 50000
 
+def test_nonnegotiable_closed_spelling_is_a_verified_adjective(engine):
+    closed = engine.info["nonnegotiable"]
+    hyphenated = engine.info["non-negotiable"]
+    assert closed["conf"] == hyphenated["conf"] == "dict"
+    assert closed["prons"] == hyphenated["prons"]
+    assert "adj" in closed["pos"]
+    rows = engine.rhymes("non-negotiable", limit=5000, verified_words=True, pos=["adj"])["perfect"]
+    assert [row["word"] for row in rows].count("nonnegotiable") == 1
+
 # ---- expanded vocabulary (wordfreq + derived / g2p pronunciations) ----
 def test_vocab_doubled(engine):
     assert len(engine.words) > 240000

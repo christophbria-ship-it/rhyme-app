@@ -131,7 +131,7 @@ def build(out, info):
                         sense.append(examples)
                     senses.append(sense)
     # Use the reviewed sense of each verified hyphenated spelling.
-    from build_index import CLOSED_COMPOUNDS
+    from build_index import CLOSED_COMPOUNDS, EXTERNAL_COMPOUND_SENSES
 
     for closed, (hyphenated, part, gloss) in CLOSED_COMPOUNDS.items():
         entries = shards[closed[0]]
@@ -141,6 +141,9 @@ def build(out, info):
         if closed not in entries:
             entries[closed] = reviewed
             entries.setdefault("_spellings", {})[closed] = hyphenated
+        for sense in EXTERNAL_COMPOUND_SENSES.get(closed, ()):
+            if sense not in entries[closed]:
+                entries[closed].append(sense)
     for prefix, forms in inflection_references(shards, info, exceptions).items():
         shards[prefix]["_forms"] = forms
     for prefix, entries in shards.items():

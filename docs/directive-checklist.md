@@ -909,6 +909,10 @@ Three passes of six Chromium tests verified device-local multiword navigation in
 
 Three passes verified the closed “offline” adjective in both engines and the computing sense in the local definition pack. Item 17.106 remains open for the remaining candidates and additional senses.
 
+### P100 · December 23, 2026
+
+Three focused engine and generated-data passes verified the closed “nonnegotiable” adjective, identical bundled readings and both the financial and no-discussion senses. The expanded browser regression still needs a Chromium run. Item 17.106 remains open.
+
 ### P95 · December 22, 2026
 
 Three passes of six cases verified private multiword search navigation in both development build formats, preview isolation and offline spelling repair. The broader 7.23 and 17.77 audits remain open.

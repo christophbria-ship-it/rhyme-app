@@ -899,6 +899,12 @@ The index recognizes the closed spelling “offline” as a verified adjective. 
 
 Three Chromium 158 runs passed five cases each in 41.59, 42.28 and 46.82 seconds. The browser and server found each spelling once for its counterpart with the adjective filter, and the offline definition matched the reviewed computing sense. The earlier five closed-spelling fixtures continued to pass. The full comparison of 251,344 entries found only the added adjective tag. The remaining candidates and an independently credited adverb sense stay open under 17.106.
 
+### P100 · December 23, 2026 · Reviewed senses for “nonnegotiable”
+
+The closed spelling “nonnegotiable” now keeps the exact bundled dictionary reading of “non-negotiable” and is eligible for verified adjective searches. Its offline reference preserves WordNet's financial-product sense and adds the ordinary no-discussion sense documented by [Cambridge](https://dictionary.cambridge.org/us/dictionary/english/non-negotiable) and [Collins](https://www.collinsdictionary.com/us/dictionary/english/non-negotiable). The source-backed sense is kept separate from the bundled WordNet gloss rather than presenting the financial definition as the common meaning.
+
+The static build completed and exposed both adjective senses with the alternate spelling reference. Three focused Python runs verified the identical readings, dictionary confidence, adjective tag, single exact result and generated definition data. The browser fixture was expanded to cover the closed and hyphenated spellings, but the local runner could not download its Chromium binary because the execution network returned HTTP 403 from Playwright's CDN. Browser confirmation remains open; item 17.106 is not complete.
+
 ### P95 · December 22, 2026 · Device-local search history in the phone-format build
 
 Both local static build formats now share the same helper for submitted multiword searches. Each build retains its own storage namespace. The phone-format interface restores the last submitted phrase after a reload and walks private entries with Back and Forward without adding the phrase to the URL. Stable and preview caches remain independent.
