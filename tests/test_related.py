@@ -216,7 +216,8 @@ def test_association_candidates_require_current_pronunciation(engine):
                 accepted+=1
             else:
                 rejected.add(text)
-    assert (audited,accepted)==(15448,15246)
+    assert (audited,accepted)==(15448,15245)
+    assert "off-the-cuff" in rejected  # older AO1 compound sequence superseded by the reviewed AA2 reading
     assert {"we'll get throught it","ala pend that note","hittin every stop"}<=rejected
     assert association_phrase_reading("from the get-go","F R AH1 M DH AH0 G EH1 T G OW1".split(),engine.info)
     assert not association_phrase_reading("from the get-go","F R AH1 M DH AH0 G EH1 T G AA1".split(),engine.info)

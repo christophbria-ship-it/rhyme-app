@@ -601,5 +601,226 @@
     "meaning": "Record additional sound over an existing recording.",
     "source": "Oxford Advanced American Dictionary (US pronunciation)",
     "url": "https://www.oxfordlearnersdictionaries.com/definition/american_english/overdub"
+  },
+  "lo-fi": {
+    "phones": "L OW1 F AY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Music or audio with deliberately or incidentally low fidelity.",
+    "source": "Collins English Dictionary; Cambridge US low-fi reading",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/lo-fi"
+  },
+  "low-fi": {
+    "phones": "L OW1 F AY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Audio reproduction of low fidelity, including a recording style that embraces imperfections.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/low-fi"
+  },
+  "singer-songwriter": {
+    "phones": "S IH2 NG ER0 S AO1 NG R AY0 T ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "A musician who writes and performs their own songs.",
+    "source": "Oxford Learner’s Dictionaries (North American pronunciation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/singer-songwriter"
+  },
+  "old-school": {
+    "phones": "OW2 L D S K UW1 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Traditional in method, style or values.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/old-school"
+  },
+  "high-pitched": {
+    "phones": "HH AY2 P IH1 CH T",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Producing sound relatively high in frequency.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/high-pitched"
+  },
+  "low-pitched": {
+    "phones": "L OW2 P IH1 CH T",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Producing sound relatively low in frequency.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/low-pitched"
+  },
+  "one-liner": {
+    "phones": "W AH2 N L AY1 N ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "A short joke or witty remark of one line.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/one-liner"
+  },
+  "hard-hitting": {
+    "phones": "HH AA2 R D HH IH1 T IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Forceful, direct or strongly critical.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/hard-hitting"
+  },
+  "life-changing": {
+    "phones": "L AY1 F CH EY2 N JH IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Having a substantial effect on someone’s life.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/life-changing"
+  },
+  "heart-wrenching": {
+    "phones": "HH AA1 R T R EH2 N CH IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Causing intense emotional distress or sorrow.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/heart-wrenching"
+  },
+  "mind-blowing": {
+    "phones": "M AY1 N D B L OW2 IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Extremely surprising or impressive.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/mind-blowing"
+  },
+  "jaw-dropping": {
+    "phones": "JH AA1 D R AA2 P IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "So surprising or impressive as to cause astonishment.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/jaw-dropping"
+  },
+  "off-the-cuff": {
+    "phones": "AA2 F DH AH0 K AH1 F",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Impromptu; made without prior preparation.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/off-the-cuff"
+  },
+  "hand-me-down": {
+    "phones": "HH AE1 N D M IY0 D AW2 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "An item passed from one person to another for reuse.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/hand-me-down"
+  },
+  "make-believe": {
+    "phones": "M EY1 K B IH0 L IY2 V",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Pretending that something imaginary is real, or relating to such fantasy.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/make-believe"
+  },
+  "back-to-back": {
+    "phones": "B AE2 K T AH0 B AE1 K",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Consecutive without a break, or arranged with backs touching.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/back-to-back"
+  },
+  "sun-baked": {
+    "phones": "S AH1 N B EY0 K T",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Dried or heated by prolonged exposure to the sun.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sun-baked"
+  },
+  "over-the-top": {
+    "phones": "OW2 V ER0 DH AH0 T AA1 P",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Excessive or exaggerated beyond what is appropriate.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/over-the-top"
+  },
+  "self-esteem": {
+    "phones": "S EH2 L F IH0 S T IY1 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "A sense of one’s own worth.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/self-esteem"
+  },
+  "self-doubt": {
+    "phones": "S EH2 L F D AW1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Uncertainty about one’s own ability or judgment.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/self-doubt"
+  },
+  "finger-picking": {
+    "phones": "F IH1 NG G ER0 P IH2 K IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Playing a stringed instrument by plucking individual strings with the fingers.",
+    "source": "Cambridge Dictionary (US pronunciation; noted alternate spelling)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/fingerpicking"
+  },
+  "fingerpicking": {
+    "phones": "F IH1 NG G ER0 P IH2 K IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "Playing a stringed instrument by plucking individual strings with the fingers.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/fingerpicking"
   }
 }

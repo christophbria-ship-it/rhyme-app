@@ -71,4 +71,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 41 | 2.18 | ✅ P144 — 12 common written abbreviations, source-backed readings and examples, dotted/undotted lookup, selected-reading isolation |
 | 42 | 2.19 | ✅ P145 — 13 reviewed acronyms and initialisms, four upper/lowercase collisions separated, dotted lookup and source labels |
 | 43 | 2.20 | ✅ P146 — 17 verified closed compounds, corrected heartstrings/overdub, stress-sensitive spelling contrast and source details |
-| 44 | 2.21 | Hyphenated words: verify correct phonetics, lexical eligibility and hyphen normalization |
+| 44 | 2.21 | ✅ P147 — 21 hyphenated entries plus fingerpicking, three hyphen spellings preserved, repaired prior abbreviation-ranking regression |
+| 45 | 2.23 | Recognizable non-dictionary expressions: documented speech sounds, interjections and vocalizations |

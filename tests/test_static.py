@@ -6939,12 +6939,13 @@ def test_reviewed_explicit_vocabulary_and_neutral_terms_offline(browser, site_ur
            "tits titties titty pussy pussies cock cocks dick dicks balls testicular semen sperm cum cumming condom condoms "
            "fetish fetishes kink kinky arousal aroused arouse libido lubricate lubricant").split()
     slang={w:INFORMAL_WORDS[w] for w in "handjob handjobs rimjob rim-job titty titties cumming blowjob".split()}
-    assert len(terms)==92 and len(REVIEWED_WORDS)==4
+    reviewed={w:entry for w,entry in REVIEWED_WORDS.items() if w in terms}
+    assert len(terms)==92 and {"orgasmic","clitoral","scrotum","kink"}<=reviewed.keys()
     expected={}
     for word in terms:
         assert engine.verified_result_word(word),word
         expected[word]=engine.info[word]["prons"]
-    for word,entry in (slang|REVIEWED_WORDS).items():
+    for word,entry in (slang|reviewed).items():
         assert entry["phones"] in expected[word]
         assert entry["url"].startswith("https://") and entry["source"]
     for word,base in [("handjobs","handjob"),("titties","titty")]:
@@ -6985,7 +6986,7 @@ def test_reviewed_explicit_vocabulary_and_neutral_terms_offline(browser, site_ur
             }
             for(const word of ["tittivate","blow","hand","rim","kink","scrotum","breast","condom","sexual"])
                 if(SoundSearch.hasProfanity(word))throw Error("Neutral word suppressed "+word);
-        }""",{"expected":expected,"pairs":pairs,"slang":slang,"reviewed":REVIEWED_WORDS})
+        }""",{"expected":expected,"pairs":pairs,"slang":slang,"reviewed":reviewed})
         page.tap("#filters summary")
         page.locator("#range").fill("0")
         row=page.locator('#results [data-w="kink"]')
@@ -7474,3 +7475,66 @@ def test_compound_vocabulary_source_readings_offline(browser, site_url, engine, 
         assert "\n".join(row["text"] for row in data["lines"])==raw
         assert all(row["words"][-1]["known"] for row in data["lines"])
         expect(page.locator("#pad")).to_have_value(raw)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_hyphenated_vocabulary_across_formats(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="lo-fi low-fi singer-songwriter old-school high-pitched low-pitched one-liner hard-hitting life-changing heart-wrenching mind-blowing jaw-dropping off-the-cuff hand-me-down make-believe back-to-back sun-baked over-the-top self-esteem self-doubt finger-picking fingerpicking".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=lo-fi")
+        expect(page.locator("#status strong")).to_have_text("lo-fi",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            if(!W.lex.reviewedWords.get(word)?.source||W.info.get(word)?.conf!=="dict")throw Error("Missing "+word)
+            for(const sep of ["-","‐","‑"]){
+              const query=word.replaceAll("-",sep),r=await SoundSearch.run(query,{kind:"Words",range:0});
+              if(r.last!==word||r.estimated||r.missing.length||!r.variants.some(p=>p.join(" ")===entry.phones))throw Error(query)
+              const data=await(await fetch('api/rhymes?verified_words=1&word='+encodeURIComponent(query))).json();
+              if(!data.pronunciations.includes(entry.phones))throw Error("API "+query)
+            }
+          }
+          for(const pair of [["lo-fi","low-fi"],["finger-picking","fingerpicking"],["high-pitched","low-pitched"]])
+            for(const [a,b] of [pair,[pair[1],pair[0]]]){
+              const result=await SoundSearch.run(a,{kind:"Words",range:0});
+              if(!result.rows.some(row=>row.word===b&&row.strength===100))throw Error(a+" / "+b)
+            }
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        row=page.locator('#results [data-w="low-fi"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Hyphenated compound")
+        details=row.locator("..").locator(".senses")
+        expect(details).to_contain_text("Audio reproduction of low fidelity")
+        expect(details.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["low-fi"]["url"])
+        original="That old‑school singer‐songwriter\nA one-liner, off‑the‑cuff\nFinger‑picking through self‐doubt"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(row["text"] for row in data["lines"])==original
+        assert [r["words"][-1]["norm"] for r in data["lines"]]==["singer-songwriter","off-the-cuff","self-doubt"]
+        assert all(r["words"][-1]["known"] for r in data["lines"])
+        expect(page.locator("#pad")).to_have_value(original)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_documented_abbreviation_ranking_in_both_formats(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=beat")
+        expect(page.locator("#status strong")).to_have_text("beat",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async ()=>{
+          for(const word of ["ain't","beat"]){
+            const rows=(await SoundSearch.run(word,{sort:"score"})).rows;
+            const st=rows.find(x=>x.word==="st");
+            if(!st||st.strength!==100||rows[0].word==="st"||st.fragment)throw Error("Written abbreviation ranking "+word);
+            if(SoundSearch.ranking){
+              const breakdown=SoundSearch.ranking(st);
+              if(!breakdown.some(([name,points])=>name==="Written abbreviation"&&points===-10))throw Error("Missing ranking explanation");
+            }
+          }
+        }""")

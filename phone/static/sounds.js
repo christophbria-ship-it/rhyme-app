@@ -637,8 +637,10 @@ window.SoundSearch = (() => {
           const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
           const variant = last.length >= 4 && root(last) === root(parts.at(-1));
           const genreWord = genreWords.match(o.genre, parts);
+          const abbreviation = !phrase && W.lex.reviewedWords.get(word)?.register === "Written abbreviation";
           const score =
             strength -
+            (abbreviation ? 10 : 0) -
             (variant ? 16 : 0) +
             Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3) -
             (W.lex.stop.has(word) ? 6 : 0) -

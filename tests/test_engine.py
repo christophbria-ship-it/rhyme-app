@@ -261,3 +261,23 @@ def test_reviewed_compound_vocabulary(engine):
     for pair in [("babysit","baby-sit"),("nonwhite","non-white"),("nonpaying","non-paying"),("overdub","club")]:
         for a,b in [pair,pair[::-1]]:
             assert b in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]},(a,b)
+
+def test_verified_hyphenated_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    entries="lo-fi low-fi singer-songwriter old-school high-pitched low-pitched one-liner hard-hitting life-changing heart-wrenching mind-blowing jaw-dropping off-the-cuff hand-me-down make-believe back-to-back sun-baked over-the-top self-esteem self-doubt finger-picking fingerpicking".split()
+    for word in entries:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word) and entry["phones"] in engine.info[word]["prons"]
+        assert entry["pos"] and set(entry["pos"])<=set(engine.info[word]["pos"])
+        for sep in ("-","‐","‑"):
+            written=word.replace("-",sep)
+            assert engine.word_info(written)["norm"]==word
+            assert engine.word_info(written)["known"]
+            assert engine.rhymes(written,verified_words=True)["pronunciations"]==engine.info[word]["prons"]
+    for pair in [("lo-fi","low-fi"),("finger-picking","fingerpicking"),("high-pitched","low-pitched")]:
+        for a,b in [pair,pair[::-1]]:
+            assert b in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]},(a,b)
+    original="That old‑school singer‐songwriter\nA one-liner, off‑the‑cuff\nFinger‑picking through self‐doubt"
+    analyzed=engine.analyze(original)
+    assert "\n".join(r["text"] for r in analyzed["lines"])==original
+    assert [r["words"][-1]["norm"] for r in analyzed["lines"]]==["singer-songwriter","off-the-cuff","self-doubt"]
