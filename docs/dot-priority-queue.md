@@ -155,4 +155,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 116 | 9.1 | ✅ P222 — same-strength ending diversification with explicit six-point limit in both engines; 224 paired cohorts, phone never mind variety 2→10, 51 final browser checks |
 | 117 | 9.3 | P223 partial — three actual malformed imported phrases removed, five documented spoken forms restored, 12,500 existing readings unchanged; broader contextual quality still open. No checkbox. |
 | 118 | 12.35 | ✅ P224 — 18 touch-enabled offline mobile workflow cohorts, 162/162 steps, 378 taps, 44 px minimum target, 240 px immediately visible editor; slow cold search/reload recorded, physical device pending. |
-| 119 | prerequisite | Investigate intermittent hosted contrast check: stale detached marker during asynchronous analysis redraw; verify exact cause and preserve contrast threshold. |
+| 119 | prerequisite | P225 — reproduced detached-marker empty CSSOM color in both formats using actual analysis redraw; fresh unique visible marker read after paint, 18 focused checks and 309 nonbrowser. No additional box. |
+| 120 | 10.7 | Profile retained JS heap and DOM nodes across repeated searches, tab changes, drafts and offline reload; investigate measurable unnecessary growth. |

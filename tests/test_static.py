@@ -8855,11 +8855,18 @@ def test_near_rhyme_marker_contrast_and_combination_keyboard_access(browser, sit
             marker=page.locator("#padLines .let.m-near")
             expect(marker).to_have_count(1,timeout=30000)
             expect(marker).to_be_visible()
-            check=marker.evaluate("""async el=>{
-                // Let the newly visible analysis paint. CSSOM can serialize
-                // colors as rgb(), rgba(), or color(srgb ...); do not parse
-                // numeric substrings or assume an opaque ancestor exists.
+            check=marker.evaluate("""async old=>{
+                // Exercise the real asynchronous analysis redraw. A handle
+                // captured before painting can become detached and CSSOM then
+                // returns an empty color (P220 hosted failure).
+                await padAnalyze();
+                const detached=!old.isConnected, oldColor=getComputedStyle(old).color;
                 await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                const matches=document.querySelectorAll('#padLines .let.m-near');
+                if(matches.length!==1)throw Error('Expected exactly one rendered near marker');
+                const el=matches[0];
+                if(!el.isConnected||!el.getClientRects().length)throw Error('Near marker not rendered');
+                // CSSOM may serialize colors as rgb(), rgba(), or color(srgb ...).
                 const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
                 const ctx=canvas.getContext('2d',{willReadFrequently:true});
                 const rgba=s=>{
@@ -8877,8 +8884,9 @@ def test_near_rhyme_marker_contrast_and_combination_keyboard_access(browser, sit
                 const fg=blend(rgba(style.color),bg);
                 return {ratio:(Math.max(lum(fg),lum(bg))+.05)/(Math.min(lum(fg),lum(bg))+.05),
                   border:style.borderTopStyle,text:el.textContent,description:el.title,
-                  fg,bg,layers,foreground:style.color};
+                  fg,bg,layers,foreground:style.color,detached,oldColor};
             }""")
+            assert check["detached"] and check["oldColor"]=="",check
             assert check["ratio"]>=4.5 and check["border"]=="dashed" and check["text"] and "rhyme" in check["description"],check
             summary=page.locator("#combinationBox summary")
             if page.locator("#combinationBox").evaluate("e=>e.open"):
