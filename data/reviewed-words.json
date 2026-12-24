@@ -1515,5 +1515,154 @@
     "meaning": "A woman campaigning for women’s suffrage, particularly in the early twentieth-century British movement.",
     "source": "Cambridge Dictionary; CMUdict",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/suffragette"
+  },
+  "forsooth": {
+    "phones": "F AO0 R S UW1 TH",
+    "pos": [
+      "adv"
+    ],
+    "register": "Archaic · literary",
+    "meaning": "Indeed or truly, sometimes used ironically.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/forsooth"
+  },
+  "alack": {
+    "phones": "AH0 L AE1 K",
+    "pos": [
+      "interj"
+    ],
+    "register": "Archaic exclamation",
+    "meaning": "An expression of sorrow or regret.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/alack"
+  },
+  "prithee": {
+    "phones": "P R IH1 DH IY0",
+    "pos": [
+      "interj"
+    ],
+    "register": "Archaic · literary",
+    "meaning": "A polite please or I pray thee.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/prithee"
+  },
+  "sooth": {
+    "phones": "S UW1 TH",
+    "pos": [
+      "n"
+    ],
+    "register": "Archaic · literary",
+    "meaning": "Truth or reality, as in in sooth.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/sooth"
+  },
+  "mayhap": {
+    "phones": "M EY1 HH AE0 P",
+    "pos": [
+      "adv"
+    ],
+    "register": "Archaic · literary",
+    "meaning": "Perhaps or possibly.",
+    "source": "Collins English Dictionary; Cambridge pronunciation",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/mayhap"
+  },
+  "gadzooks": {
+    "phones": "G AE2 D Z UW1 K S",
+    "pos": [
+      "interj"
+    ],
+    "register": "Archaic · humorous exclamation",
+    "meaning": "An exclamation of shock, annoyance or surprise.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/gadzooks"
+  },
+  "fie": {
+    "phones": "F AY1",
+    "pos": [
+      "interj"
+    ],
+    "register": "Archaic exclamation",
+    "meaning": "An expression of disapproval or disgust.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/fie"
+  },
+  "methinks": {
+    "phones": "M IH0 TH IH1 NG K S",
+    "pos": [],
+    "register": "Archaic · humorous expression",
+    "meaning": "It seems to me; I think.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/methinks",
+    "override_pos": true
+  },
+  "dost": {
+    "phones": "D AH1 S T",
+    "pos": [
+      "v"
+    ],
+    "register": "Archaic verb form · other readings retained",
+    "meaning": "Second-person singular present of do after thou.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dost"
+  },
+  "doth": {
+    "phones": "D AH1 TH",
+    "pos": [
+      "v"
+    ],
+    "register": "Archaic verb form · other readings retained",
+    "meaning": "Third-person singular present of do.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/doth"
+  },
+  "hath": {
+    "phones": "HH AE1 TH",
+    "pos": [
+      "v"
+    ],
+    "register": "Archaic verb form",
+    "meaning": "Third-person singular present of have.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/hath"
+  },
+  "wast": {
+    "phones": "W AH1 S T",
+    "pos": [
+      "v"
+    ],
+    "register": "Archaic verb form",
+    "meaning": "Second-person singular past tense of be after thou.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/wast"
+  },
+  "verily": {
+    "phones": "V EH1 R AH0 L IY0",
+    "pos": [
+      "adv"
+    ],
+    "register": "Archaic · literary",
+    "meaning": "Truly; with certainty.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/verily"
+  },
+  "victuals": {
+    "phones": "V IH1 T AH0 L Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Old-fashioned · literary",
+    "meaning": "Food or provisions.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/victuals"
+  },
+  "forfend": {
+    "phones": "F AO0 R F EH1 N D",
+    "pos": [
+      "v"
+    ],
+    "register": "Archaic · literary",
+    "meaning": "To ward off or prevent something.",
+    "source": "Collins English Dictionary; Cambridge pronunciation",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/forfend"
   }
 }

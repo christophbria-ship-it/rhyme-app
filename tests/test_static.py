@@ -7870,3 +7870,48 @@ def test_verified_historical_vocabulary_offline(browser, site_url, engine, scope
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         assert data["lines"][0]["words"][-1]["norm"]=="corvée"
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_archaic_vocabulary_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="forsooth alack prithee sooth mayhap gadzooks fie methinks dost doth hath wast verily victuals forfend".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=truth")
+        expect(page.locator("#status strong")).to_have_text("truth",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word)||
+               (entry.override_pos&&W.info.get(word).pos.length))
+              throw Error("Unverified archaic vocabulary "+word);
+          }
+          for(const [a,b] of [["forsooth","truth"],["sooth","truth"],["alack","back"],["gadzooks","dukes"],["fie","fly"],["forfend","end"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        page.tap("#filters summary")
+        page.fill("#maxl","8")
+        page.fill("#q","truth")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("truth",timeout=30000)
+        row=page.locator('#results [data-w="forsooth"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Archaic · literary")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Indeed or truly")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["forsooth"]["url"])
+        original="Prithee, forsooth, methinks\nHe doth forfend\nAlack, no victuals"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

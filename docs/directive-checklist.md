@@ -77,7 +77,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.9 Contractions · **P133**
 - [x] 2.10 Informal pronunciations · **P134**
 - [x] 2.11 Historical words · **P154**
-- [ ] 2.12 Archaic words
+- [x] 2.12 Archaic words · **P155**
 - [ ] 2.13 Scientific terminology
 - [ ] 2.14 Medical terminology
 - [ ] 2.15 Technical terminology

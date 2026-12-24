@@ -438,3 +438,27 @@ def test_verified_historical_vocabulary(engine):
     assert "\n".join(r["text"] for r in data["lines"])==original
     assert all(w["known"] for r in data["lines"] for w in r["words"])
     assert data["lines"][0]["words"][-1]["norm"]=="corvée"
+
+def test_verified_archaic_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    words="forsooth alack prithee sooth mayhap gadzooks fie methinks dost doth hath wast verily victuals forfend".split()
+    for word in words:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert entry["phones"] in engine.info[word]["prons"]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["prithee"]["prons"]==["P R IH1 DH IY0"]
+    assert engine.info["victuals"]["prons"]==["V IH1 T AH0 L Z"]
+    assert engine.info["gadzooks"]["prons"]==["G AE2 D Z UW1 K S"]
+    assert engine.info["methinks"]["prons"]==["M IH0 TH IH1 NG K S"]
+    assert not engine.info["methinks"]["pos"]
+    assert "D AA1 S T" in engine.info["dost"]["prons"] and "D AH1 S T" in engine.info["dost"]["prons"]
+    for a,b in [("forsooth","truth"),("sooth","truth"),("alack","back"),("gadzooks","dukes"),("fie","fly"),("forfend","end")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+    original="Prithee, forsooth, methinks\nHe doth forfend\nAlack, no victuals"
+    data=engine.analyze(original)
+    assert "\n".join(r["text"] for r in data["lines"])==original
+    assert all(w["known"] for r in data["lines"] for w in r["words"])
