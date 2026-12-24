@@ -624,6 +624,10 @@ window.songSheet = (() => {
       more.textContent = "Show more";
       const restoredDetails = [];
       const lex = soundData().W.lex;
+      const queryCaveats = [
+        estimated ? "The query pronunciation is estimated; these sound comparisons are provisional." : "",
+        missing.length ? "Unrecognized words in the query were not compared." : "",
+      ].filter(Boolean);
       let list, tier;
       function append(limit = 40) {
         const until = Math.min(rows.length, index + limit);
@@ -667,6 +671,8 @@ window.songSheet = (() => {
             x.record.conf === "derived" ? "Derived reading" : "",
             lex.caseOnly.has(x.word) ? "Capitalized entry" : "",
             x.fragment ? "Spelling fragment" : "",
+            x.strength && estimated ? "Estimated query" : "",
+            x.strength && missing.length ? "Partial query" : "",
             x.regional ? "Adjusted · " + adjustmentName(filter.accent) : "",
             x.dropped ? "Drop final " + x.dropped : "",
             x.emphasized ? "Extra emphasis" : "",
@@ -691,7 +697,7 @@ window.songSheet = (() => {
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
             starBtn(x.word, x.record.conf === "line" ? "line" : "word");
           list.append(li);
-          if (expanded.has(x.word)) restoredDetails.push(open(li, x));
+          if (expanded.has(x.word)) restoredDetails.push(open(li, x, queryCaveats));
         }
         if (index < rows.length) results.append(more);
         else {
@@ -708,7 +714,7 @@ window.songSheet = (() => {
             li.lastChild.remove();
             expanded.delete(x.word);
             li.querySelector(".w").setAttribute("aria-expanded", "false");
-          } else open(li, x);
+          } else open(li, x, queryCaveats);
           persist();
         }
         const copy = e.target.closest(".duplicate");
@@ -810,7 +816,7 @@ window.songSheet = (() => {
     credit.textContent = reference.source;
     box.prepend(explanation, credit);
   }
-  async function open(li, x) {
+  async function open(li, x, queryCaveats = []) {
     expanded.add(x.word);
     li.querySelector(".w").setAttribute("aria-expanded", "true");
     const info = document.createElement("div");
@@ -844,6 +850,7 @@ window.songSheet = (() => {
       "<strong>" +
       esc(why) +
       "</strong><br>" +
+      (x.strength && queryCaveats.length ? esc(queryCaveats.join(" ")) + "<br>" : "") +
       (["Cluster", "Rap"].includes(value("accent")) && x.adjustedQuery.length < x.original.length
         ? "Search omits final " + esc(x.original.at(-1)) + " in this sound adjustment.<br>" : "") +
       (["Cluster", "Rap"].includes(value("accent")) && x.adjustedWord.length < x.raw.length

@@ -284,7 +284,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 9.2 Exclude duplicate result strings across the 5,000-query sample · **A**
 - [ ] 9.3 Remove remaining meaningless results
 - [x] 9.4 Distinguish rhymes from loose associations · **S**
-- [ ] 9.5 Flag unconventional pronunciations
+- [x] 9.5 Flag unconventional pronunciations · **P138**
 - [ ] 9.6 Never fabricate definitions
 - [ ] 9.7 Never fabricate pronunciation data
 - [x] 9.8 Remove arbitrary result limits and verify paths beyond the 30-common shortcut · **P76**
@@ -958,3 +958,7 @@ Verified 73 common profane words and variants, 12 individually sourced entries, 
 ### P137 · Explicit and neutral vocabulary
 
 Verified the 92-word explicit/general/anatomical review set, 12 sourced vocabulary records, correct derived forms and optional filtering distinct from neutral terms. Three repetitions of ten browser cases passed 30/30; 228 Python/API cases passed. See [acceptance evidence](acceptance.md).
+
+### P138 · Explicit pronunciation caveats
+
+Estimated and partially unresolved queries carry clear row and detail warnings, including after offline reload. Verified alternatives clear provisional warnings. Three repetitions of nine tests passed 27/27. See [acceptance evidence](acceptance.md).
