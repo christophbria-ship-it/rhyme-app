@@ -11753,13 +11753,16 @@ def test_best_match_tradeoffs_are_bounded_and_inventory_unchanged(browser, site_
 
 @pytest.mark.parametrize("scope", ["", "phone/"])
 def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(browser, site_url, scope):
+    from pathlib import Path
     with browser.new_context(viewport={"width":360,"height":780},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=sky")
         expect(page.locator("#status strong")).to_have_text("sky",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         context.set_offline(True)
-        result=page.evaluate("""async ()=>{
+        additions=json.loads(Path(ROOT,"docs/names-phrases-p253.json").read_text())["phrases_added"]
+        assert set(additions)=={"bad debt","chess set","cold sweat","not yet"}
+        result=page.evaluate("""async additions=>{
           const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
           const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla'];
           const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
@@ -11771,9 +11774,11 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
             result.cases.push({q,leaked:rows.filter(r=>bad.includes(r.word)).map(r=>r.word),
                restored:rows.filter(r=>restored.includes(r.word)).map(r=>r.word)});
           }
+          result.added=Object.fromEntries(Object.keys(additions).map(w=>[w,data[w]]));
           return result;
-        }""")
-        assert not result["missing"] and not result["leaked"] and result["count"]==12505,result
+        }""",additions)
+        assert result["added"]==additions,result
+        assert not result["missing"] and not result["leaked"] and result["count"]==12505+len(additions),result
         assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}
         assert not any(x["leaked"] for x in result["cases"])
         case={x["q"]:x["restored"] for x in result["cases"]}
@@ -12441,3 +12446,43 @@ def test_ai_pad_stale_suggestion_cannot_insert_into_changed_vocabulary(browser,s
         ai.locator(".ins").first.tap()
         expect(pad).to_have_value(changed+"\n"+inserted)
         assert pad.input_value().splitlines()[:-1]==changed.splitlines()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_tail_key_direct_callback_and_reused_anchor_equivalence(browser,site_url,scope,engine):
+    with browser.new_context(viewport={"width":360,"height":800},service_workers="block") as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        count=page.evaluate("""()=>{
+          const {W,keys,tail,segments,isV,strip}=soundData();
+          const family={};
+          for(const [key,phones] of Object.entries({STOP_V:"B D G",STOP_U:"P T K",FRIC_V:"V DH Z ZH",FRIC_U:"F TH S SH HH",NAS:"M N NG",LIQ:"L R",AFF:"CH JH",GLD:"W Y"}))
+            for(const phone of phones.split(" "))family[phone]=key;
+          const oldTail=ph=>{
+            for(const marker of ["1","2"]){let i=-1;ph.forEach((p,j)=>{if(p.endsWith(marker))i=j});if(i>=0)return ph.slice(i)}
+            let i=-1;ph.forEach((p,j)=>{if(isV(p))i=j});return i>=0?ph.slice(i):ph;
+          };
+          const oldKeys=ph=>{
+            const raw=oldTail(ph),t=raw.map(strip);
+            return {perfect:t.join(" "),family:t.map(p=>isV(p)?p:(family[p]||p)).join(" "),
+              asson:(raw.some(p=>/[12]$/.test(p))?"":"u:")+t.filter(isV).join(" "),
+              conson:t.map(p=>isV(p)?"*":p).join(" ")};
+          };
+          const oldSegments=ph=>{let out=[];for(const p of oldTail(ph).map(strip)){if(isV(p))out.push([]);else if(out.length)out.at(-1).push(p)}return out};
+          const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+          let n=0;
+          for(const [word,r] of W.info){
+            // Map callbacks supply index and array as extra parameters.
+            const keyCallbacks=r.prons.map(keys),segmentCallbacks=r.prons.map(segments);
+            for(const [i,ph] of r.prons.entries()){
+              const raw=tail(ph),k=oldKeys(ph),sg=oldSegments(ph);
+              if(!equal(raw,oldTail(ph))||!equal(keys(ph),k)||!equal(keyCallbacks[i],k)||
+                !equal(keys(ph,raw),k)||!equal(segments(ph),sg)||!equal(segmentCallbacks[i],sg)||
+                !equal(segments(ph,raw),sg))throw Error("Rhyme key differs: "+word+" "+i);
+              n++;
+            }
+          }
+          return n;
+        }""")
+        assert count==sum(len(row["prons"]) for row in engine.info.values())

@@ -187,4 +187,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 148 | 12.38–12.40 | Partial P254 — actual 35-minute test-stage timeout identified; 1,022 exact disjoint collected tests in staged workflow, three partition checks, 326 core and 94 server browser passed; corrected hosted run pending. |
 | 149 | 5.18 | Partial P255 — two reproduced stale AI pad insertions corrected; fresh context resets pools/scores and no extra transmitted data; author-diction prompt improved, 24 static +6 server +326 core +42 worker; live semantic preference open. |
 | 150 | 17.6 | Partial P256 — three current baseline full local failures, 6,462 exact paired signature-cache responses, three candidate full regressions rejected; unchanged gate and production source. |
-| 151 | 10.3 | Profile high-latency typical warm mobile search and assess an exact safe reduction; keep original physical and timing requirements. |
+| 151 | 10.3 | Partial P257 — corrected callback regression, 162 exact paired cases, primary UI median 44.85→31.25ms/p95 87.9; adverse phone candidate rejected. 260747-reading oracle and P253 historical phrase count delta fixed. 21 static +326 core. |
+| 152 | 9.3 | Review specific high-ranked unverifiable forms without dropping legitimate slang, names or dialect; improve evidence-based filtering where possible. |

@@ -188,11 +188,11 @@ window.SoundSearch = (() => {
     if (choices.length > 1) result.heldChoices = choices;
     return result;
   }
-  const stress = (p) =>
-    p
-      .filter((x) => /\d/.test(x))
-      .map((x) => x.at(-1))
-      .join("");
+  const stress = (p) => {
+    let out = "";
+    for (const x of p) if (/\d/.test(x)) out += x.at(-1);
+    return out;
+  };
   const pattern = (p) => stress(p).replaceAll("2", "1");
   const accents = {
     Nonrhotic: (p) =>
@@ -714,6 +714,7 @@ window.SoundSearch = (() => {
         adjusted = target !== original && target.join(" ") !== original.join(" "),
         queryFinal = CompoundBoundaryReview.recordedFinal(original,query.finalStart),
         suffix = end.map(strip).join(" ");
+      const endingPattern = pattern(end), endingBeat = beat.slice(-2);
       // An empty vowel sequence cannot be assonance. Combined mode still
       // needs its independent association results.
       if (!beat && focus === "Assonance" && mode === "Rhymes only") continue;
@@ -942,13 +943,13 @@ window.SoundSearch = (() => {
             (o.end && strip(ph.at(-1)) !== o.end.toUpperCase())
           )
             continue;
-          const ck = focus === "Embedded" ? null : keys(ph),
+          const ct = tail(ph),
+            ck = focus === "Embedded" ? null : keys(ph,ct),
             m = matched(target, ph),
-            ct = tail(ph),
             same = (ck ? ck.perfect : ct.map(strip).join(" ")) === k.perfect,
             asson = !!beat && !!meter && k.asson === ck?.asson,
             cons = k.conson === ck?.conson && /[^* ]/.test(k.conson),
-            exact = same && pattern(ct) === pattern(end);
+            exact = same && pattern(ct) === endingPattern;
           if (m < strictMinimum) continue;
           if (o.endingSize) {
             const count=ct.filter(isV).length;
@@ -972,7 +973,7 @@ window.SoundSearch = (() => {
                 let run = 0;
                 while (run < Math.min(target.length, ph.length, 7) &&
                        strip(target.at(-1 - run)) === strip(ph.at(-1 - run))) run++;
-                strength = 35 + 5 * run + (beat.slice(-2) === meter.slice(-2) ? 8 : 0);
+                strength = 35 + 5 * run + (endingBeat === meter.slice(-2) ? 8 : 0);
               }
             } else if (detailedOpening) {
               if (initialMatch) {
@@ -1037,13 +1038,13 @@ window.SoundSearch = (() => {
               cons &&
               sig.length > 1 &&
               strip(ct[0]) === strip(end[0]) &&
-              pattern(ct) === pattern(end) &&
+              pattern(ct) === endingPattern &&
               ct.every((x, i) => strip(x) === strip(end[i]) || x.endsWith("0"))
             ) {
               type = "Weak vowel shift";
               strength = WEAK_VOWEL;
             } else if (asson) {
-              const candidateSegments = segments(ph);
+              const candidateSegments = segments(ph,ct);
               const close = closeCodaScore(sig, candidateSegments);
               if (close) {
                 type = "Close";

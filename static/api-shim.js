@@ -4,12 +4,12 @@ const VOWELS=new Set("AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW".split(" ")),
 Object.entries({STOP_V:"B D G",STOP_U:"P T K",FRIC_V:"V DH Z ZH",FRIC_U:"F TH S SH HH",NAS:"M N NG",LIQ:"L R",AFF:"CH JH",GLD:"W Y"}).forEach(([g,ps])=>ps.split(" ").forEach(p=>FAM[p]=g));
 Object.entries({stop:"B D G P T K",fric:"V DH Z ZH F TH S SH HH",aff:"CH JH",nas:"M N NG",liq:"L R",gld:"W Y"}).forEach(([g,ps])=>ps.split(" ").forEach(p=>MANNER[p]=g));
 const strip=p=>p.replace(/\d/g,""),isV=p=>VOWELS.has(strip(p)),SLANT_MIN=0.6,WORD_RE=/^[a-zà-öø-ÿ][a-zà-öø-ÿ'.\-]{0,44}$/;
-function tail(ph){for(const m of["1","2"]){let i=-1;ph.forEach((p,j)=>{if(p.endsWith(m))i=j});if(i>=0)return ph.slice(i)}
-  let i=-1;ph.forEach((p,j)=>{if(isV(p))i=j});return i>=0?ph.slice(i):ph}
-function keys(ph){const raw=tail(ph),t=raw.map(strip),stressed=raw.some(p=>/[12]$/.test(p));
+function tail(ph){for(const m of["1","2"]){for(let i=ph.length-1;i>=0;i--)if(ph[i].endsWith(m))return ph.slice(i)}
+  for(let i=ph.length-1;i>=0;i--)if(isV(ph[i]))return ph.slice(i);return ph}
+function keys(ph,raw){if(!Array.isArray(raw))raw=tail(ph);const t=raw.map(strip),stressed=raw.some(p=>/[12]$/.test(p));
   return{perfect:t.join(" "),family:t.map(p=>VOWELS.has(p)?p:(FAM[p]||p)).join(" "),
     asson:(stressed?"":"u:")+t.filter(p=>VOWELS.has(p)).join(" "),conson:t.map(p=>VOWELS.has(p)?"*":p).join(" ")}}
-function segments(ph){const s=[];for(const p of tail(ph).map(strip)){if(VOWELS.has(p))s.push([]);else if(s.length)s[s.length-1].push(p)}return s}
+function segments(ph,raw){if(!Array.isArray(raw))raw=tail(ph);const s=[];for(const p of raw.map(strip)){if(VOWELS.has(p))s.push([]);else if(s.length)s[s.length-1].push(p)}return s}
 // Called only for matching vowel sequences.
 function oneInnerCodaChange(a,b){if(!a.length||a.length!==b.length||a.slice(0,-1).some((x,i)=>x.join(' ')!==b[i].join(' ')))return false;
   const [short,long]=[a.at(-1),b.at(-1)].sort((x,y)=>x.length-y.length);
