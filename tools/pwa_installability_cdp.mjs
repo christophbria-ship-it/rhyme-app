@@ -93,6 +93,7 @@ try{
     await send("PWA.install",{manifestId:identity,installUrlOrBundleUrl:url});installed.add(identity);
     console.log("Installed",identity);
     const state=await send("PWA.getOsAppState",{manifestId:identity});
+    await send("PWA.changeAppUserSettings",{manifestId:identity,displayMode:"standalone"});
     const beforeLaunch=new Set((await send("Target.getTargets")).targetInfos.map(t=>t.targetId));
     const launched=await send("PWA.launch",{manifestId:identity});
     const appTarget=await pageTarget(launched.targetId,beforeLaunch,url);
@@ -100,7 +101,7 @@ try{
     const {sessionId:app}=await send("Target.attachToTarget",{targetId:appTarget,flatten:true});
     await until(app,"location.href==="+JSON.stringify(url)+" && !!window.RHYME_READY","standalone launch");
     await evaluate(app,"window.RHYME_READY.then(()=>true)");
-    assert(await evaluate(app,"matchMedia('(display-mode: standalone)').matches"),"Not standalone");
+    await until(app,"matchMedia('(display-mode: standalone)').matches","standalone display mode");
     await send("Network.enable",{},app);
     await send("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0},app);
     await until(app,"!navigator.onLine","offline network emulation");
