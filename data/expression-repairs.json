@@ -1,0 +1,17 @@
+{
+  "withhold": {
+    "e mc": {"source":"https://en.wiktionary.org/wiki/E%3Dmc%C2%B2","reason":"The punctuation and exponent were lost by the old text cleaner; MC was then read as a single unrelated token."},
+    "th commandment": {"source":"https://en.wiktionary.org/wiki/11th_commandment","reason":"The ordinal digits were lost, leaving a standalone letter pair."},
+    "th reason why": {"source":"https://en.wiktionary.org/wiki/13th_reason_why","reason":"The ordinal digits were lost. The complete spelled-out expression already exists."},
+    "-ounce curls": {"source":"https://en.wiktionary.org/wiki/12-ounce_curls","reason":"The number was lost, leaving a malformed leading hyphen; original raw record retained."},
+    "-pound gorilla": {"source":"https://en.wiktionary.org/wiki/800-pound_gorilla","reason":"The number was lost, leaving a malformed leading hyphen; original raw record retained."}
+  },
+  "spoken": {
+    "e equals m c squared": {"source":"https://en.wiktionary.org/wiki/E%3Dmc%C2%B2","reason":"Explicit spoken form of the complete formula, using existing verified dictionary token pronunciations."},
+    "eleventh commandment": {"source":"https://en.wiktionary.org/wiki/11th_commandment","reason":"Documented spelled-out variant."},
+    "thirteenth reason why": {"source":"https://en.wiktionary.org/wiki/13th_reason_why","reason":"Documented complete form; preserve existing verified expression reading."},
+    "twelve ounce curls": {"source":"https://en.wiktionary.org/wiki/12-ounce_curls","reason":"Spoken token representation of the documented twelve-ounce variant."},
+    "eight hundred pound gorilla": {"source":"https://en.wiktionary.org/wiki/800-pound_gorilla","reason":"Spoken token representation of the documented numeric idiom."},
+    "fifteen minutes of fame": {"source":"https://en.wiktionary.org/wiki/fifteen_minutes_of_fame","reason":"Documented spelled-out variant; the ordinary meaningful phrase minutes of fame is not withheld."}
+  }
+}

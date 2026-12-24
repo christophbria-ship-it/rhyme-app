@@ -11,6 +11,12 @@ BAD_END = set("a an the of to and or but for with at by from as than that my you
               "into onto upon very".split())
 PLACEHOLDER = re.compile(r"\b(one's|someone|someone's|something|oneself|somebody|sb|sth|etc)\b")
 def clean(s):
+    # Do not manufacture an unrelated pronunciation by deleting a digit,
+    # exponent or mathematical operator from an imported title. Numeric
+    # and symbolic expressions need a reviewed spoken form instead. The
+    # retained source archive and expression-repairs.json supply those.
+    if any(c.isdigit() or c in "=+×÷^" for c in s):
+        return ""
     s = s.lower().replace("’", "'").replace("‘", "'").strip()
     s = re.sub(r"[^a-z' \-]", " ", s); s = re.sub(r"\s+", " ", s).strip()
     return s

@@ -11617,3 +11617,42 @@ def test_best_match_tradeoffs_are_bounded_and_inventory_unchanged(browser, site_
         page.locator("#results .w").first.tap()
         expect(page.locator("#results .info")).to_contain_text("within six ranking points")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=sky")
+        expect(page.locator("#status strong")).to_have_text("sky",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate("""async ()=>{
+          const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
+          const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla'];
+          const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
+          const genuine=['x marks the spot','e ticket','john q public','f in the chat','on the q t','nudge nudge wink wink','nearly never bulled a cow','a closed mouth gathers no feet','minutes of fame',"there's nowt so queer as folk"];
+          const result={count:Object.keys(data).length,missing:restored.concat(genuine).filter(w=>!data[w]),
+             leaked:bad.filter(w=>data[w]),withheld:lex.withheld_expressions,cases:[]};
+          for(const q of ['sick','mick','quick','thick','sky','high','amendment','girls','vanilla','name','shared','cared']){
+            const rows=(await SoundSearch.run(q,{kind:'Phrases',range:100})).rows;
+            result.cases.push({q,leaked:rows.filter(r=>bad.includes(r.word)).map(r=>r.word),
+               restored:rows.filter(r=>restored.includes(r.word)).map(r=>r.word)});
+          }
+          return result;
+        }""")
+        assert not result["missing"] and not result["leaked"] and result["count"]==12505,result
+        assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}
+        assert not any(x["leaked"] for x in result["cases"])
+        case={x["q"]:x["restored"] for x in result["cases"]}
+        for q,phrase in {"sky":"thirteenth reason why","amendment":"eleventh commandment","girls":"twelve ounce curls",
+                         "vanilla":"eight hundred pound gorilla","name":"fifteen minutes of fame"}.items():
+            assert phrase in case[q],case
+        assert "e equals m c squared" in case["shared"] or "e equals m c squared" in case["cared"],case
+        # The dictionary repair must not censor or rewrite personal lyrics.
+        page.locator("#t-pad").tap()
+        original="e mc\nth commandment\nth reason why"
+        page.fill("#pad",original)
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        expect(page.locator("#pad")).to_have_value(original)
+        print("reviewed expression repairs",scope or "primary",result["count"],case)

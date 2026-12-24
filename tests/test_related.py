@@ -216,7 +216,10 @@ def test_association_candidates_require_current_pronunciation(engine):
                 accepted+=1
             else:
                 rejected.add(text)
-    assert (audited,accepted)==(15448,15248)
+    assert (audited,accepted)==(15448,15245)
+    # Three previously phonetic-valid but malformed normalized entries were
+    # withheld in P223; two leading-hyphen artifacts were already rejected.
+    assert {"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"} <= rejected
     # P202 independently reviewed offence and restored this exact existing UK expression.
     assert association_phrase_reading("hanging offence","HH AE1 NG IH0 NG AH0 F EH1 N S".split(),engine.info,engine.lookup_aliases)
     # Restored documented Northern idiom following the reviewed nowt reading.
@@ -272,3 +275,23 @@ def test_association_relevance_uses_current_sound_and_filtered_semantics(engine)
     # Grammar words remain useful as rhymes, just not as topical evidence.
     assert "thus" in {r["word"] for r in engine.rhymes("bus",limit=5000,verified_words=True)["perfect"]}
     assert "farmland" in engine.related("fields")["associations"]
+
+
+def test_phrase_import_does_not_erase_meaningful_numbers_or_symbols():
+    # The historical one-off importer also reads cached source corpora at
+    # module import time. Exercise its pure cleaner without rebuilding or
+    # overwriting the preserved raw source corpus.
+    import ast
+    import re
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "build_phrases.py"
+    tree = ast.parse(path.read_text())
+    fn = next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=="clean")
+    namespace = {"re":re}
+    exec(compile(ast.Module(body=[fn],type_ignores=[]),str(path),"exec"),namespace)
+    clean=namespace["clean"]
+    for original in ("E=mc²","11th commandment","13th reason why","12-ounce curls","800-pound gorilla","15 minutes of fame"):
+        assert clean(original)==""
+    assert clean("X marks the spot")=="x marks the spot"
+    assert clean("Nudge nudge, wink wink")=="nudge nudge wink wink"
+    assert clean("There’s nowt so queer as folk")=="there's nowt so queer as folk"

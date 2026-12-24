@@ -153,4 +153,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 **Prerequisite before #116:** ✅ P221 restored #110 (8.25) after reproducing exact hosted wider-font long-word break and correcting it in both formats. 63 final static + 308 nonbrowser; hosted confirmation pending.
 
 | 116 | 9.1 | ✅ P222 — same-strength ending diversification with explicit six-point limit in both engines; 224 paired cohorts, phone never mind variety 2→10, 51 final browser checks |
-| 117 | 9.3 | Review remaining meaningless or misleading results using documented evidence and preserve legitimate rare/informal forms. |
+| 117 | 9.3 | P223 partial — three actual malformed imported phrases removed, five documented spoken forms restored, 12,500 existing readings unchanged; broader contextual quality still open. No checkbox. |
+| 118 | 12.35 | Measure actual mobile core workflows on multiple emulated screen sizes, including taps, reachability, recovery and offline use; record adverse observations and distinguish handset acceptance. |

@@ -5,6 +5,9 @@ import functools, copy, threading
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+with open(os.path.join(D, "expression-repairs.json"), encoding="utf-8") as _source:
+    EXPRESSION_REPAIRS = json.load(_source)
+WITHHELD_EXPRESSIONS = frozenset(EXPRESSION_REPAIRS["withhold"])
 CASE_FORMS = {form: word for word, entry in DOCUMENTED_WORDS.items() for form in entry.get("case_forms", ())}
 
 PAD_ALTERNATES = {"cant":"can't", "wont":"won't", "ill":"i'll", "im":"i'm",
@@ -1036,6 +1039,8 @@ def association_phrase_reading(text, phones, info, aliases=None):
     Preserve attested compound spellings or verified components; never use
     a phonetic guess for a missing component. Verify the entire sequence.
     """
+    if text in WITHHELD_EXPRESSIONS:
+        return None
     tokens = []
     aliases = aliases or {}
     for written in text.split():

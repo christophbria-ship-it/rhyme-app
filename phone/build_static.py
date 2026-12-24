@@ -33,7 +33,7 @@ shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "
 rare = {word: {"meaning": gloss, "source": source}
         for word, (_, _, gloss, source) in RARE_ENTRIES.items()}
 json.dump({"rare": rare, "supplements": ADDITIONAL_READINGS, "reading_examples": reading_examples, "contextual_readings": CONTEXTUAL_READINGS, "performance_readings": PERFORMANCE_READINGS, "informal_spelling_choices": INFORMAL_SPELLING_CHOICES, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS,
-           "lyric_spellings": sorted(E.LYRIC_SPELLINGS),
+           "withheld_expressions": sorted(E.WITHHELD_EXPRESSIONS), "lyric_spellings": sorted(E.LYRIC_SPELLINGS),
            "lyric_aliases": E.performed_aliases(d["info"]) | E.lyric_aliases(d["info"]), "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},

@@ -279,7 +279,7 @@ async function buildDictionary(){
     return winners.get(key);
   }};
   const sorted=words.slice().sort();
-  const lex={contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},rare:new Map(Object.entries(lx.rare||{})),informalWords:new Map(Object.entries(lx.informal_words||{})),reviewedWords:new Map(Object.entries(lx.reviewed_words||{})),examples:lx.reading_examples||{},supplements:lx.supplements||{},contextual:Object.assign(Object.create(null),lx.contextual_readings||{}),performance:Object.assign(Object.create(null),lx.performance_readings||{}),informalChoices:Object.assign(Object.create(null),lx.informal_spelling_choices||{}),lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
+  const lex={contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},rare:new Map(Object.entries(lx.rare||{})),informalWords:new Map(Object.entries(lx.informal_words||{})),reviewedWords:new Map(Object.entries(lx.reviewed_words||{})),withheldExpressions:new Set(lx.withheld_expressions||[]),examples:lx.reading_examples||{},supplements:lx.supplements||{},contextual:Object.assign(Object.create(null),lx.contextual_readings||{}),performance:Object.assign(Object.create(null),lx.performance_readings||{}),informalChoices:Object.assign(Object.create(null),lx.informal_spelling_choices||{}),lyricSpellings:new Set(lx.lyric_spellings),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
   W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,...moodData,lex};
 }
 function startDictionary(){
@@ -830,6 +830,7 @@ function alookup(v,w){if(!Array.isArray(AG[v]))return null;if(!AGM[v])AGM[v]=new
 function cos(a,na,b,nb){if(!na||!nb)return 0;let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s/(na*nb)}
 const r4=x=>Math.round(x*1e4)/1e4,r3=x=>Math.round(x*1e3)/1e3;
 function associationPhraseReading(text,phones){
+  if(W.lex.withheldExpressions.has(text))return false;
   const known=t=>["dict","derived"].includes(W.info.get(t)?.conf);
   const tokens=[];
   for(const written of text.split(/\s+/)){

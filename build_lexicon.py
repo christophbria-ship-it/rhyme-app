@@ -89,6 +89,9 @@ def expression_has_verified_phones(text, raw, info):
 
 def reviewed_expression(text, raw, info):
     """Preserve an attested reading or recombine only current verified tokens."""
+    from engine import WITHHELD_EXPRESSIONS
+    if text in WITHHELD_EXPRESSIONS:
+        return None
     tokens = text.split()
     if len(tokens) < 2 or any(t not in info or info[t]["conf"] not in ("dict", "derived") for t in tokens):
         return None
@@ -106,10 +109,11 @@ def reviewed_expression(text, raw, info):
 
 def build(out, info):
     out = Path(out) / 'data'
+    from engine import EXPRESSION_REPAIRS, WITHHELD_EXPRESSIONS
     phrases = {}
     for file in sorted((ROOT / 'data/assoc').glob('p-*.json')):
         for text, phones, src in json.loads(file.read_text()):
-            if src == 'wikt' and re.fullmatch("[a-z'-]+( [a-z'-]+)+", text):
+            if src == 'wikt' and text not in WITHHELD_EXPRESSIONS and re.fullmatch("[a-z'-]+( [a-z'-]+)+", text):
                 reviewed = reviewed_expression(text, phones, info)
                 if reviewed is not None:
                     phrases[text] = reviewed
@@ -122,6 +126,13 @@ def build(out, info):
                  "i never thought we'd meet again|you left me standing in the rain").split('|'):
         if all(w in info and info[w]["conf"] in ("dict", "derived") for w in text.split()):
             phrases[text] = " ".join(info[w]["prons"][0] for w in text.split())
+    for text in EXPRESSION_REPAIRS['spoken']:
+        if text in phrases:
+            continue
+        verified = reviewed_expression(text, None, info)
+        if verified is None:
+            raise ValueError(f"Reviewed spoken expression lost a verified token: {text}")
+        phrases[text] = verified
     (out / 'expressions.json').write_text(json.dumps(phrases, separators=(',', ':')))
     archive = ROOT / 'data/wordnet.zip'
     if not archive.exists():
