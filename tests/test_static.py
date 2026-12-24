@@ -6238,3 +6238,41 @@ def test_first_time_search_and_on_demand_advanced_filters(browser, site_url, sco
         expect(page.locator("#syl")).to_have_value("2")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.locator("#mode").is_visible()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_zoom_filter_range_intrinsic_font_variation(browser, site_url, scope):
+    # Different system fonts produce different intrinsic minimum text widths.
+    # P120 hosted Chromium found a one-pixel overflow at 640px; DejaVu Sans
+    # reproduced the precise failure locally before the range layout correction.
+    with browser.new_context(viewport={"width":640,"height":900},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.evaluate("document.documentElement.style.zoom='2'")
+        page.tap("#filters summary")
+        page.check("#large")
+        for face in ("Inter, system-ui, sans-serif","DejaVu Sans, sans-serif","monospace"):
+            page.evaluate("(face)=>document.body.style.fontFamily=face",face)
+            for width in (620,638,639,640,641,642,660,720,824):
+                page.set_viewport_size({"width":width,"height":900})
+                layout=page.evaluate("""()=>{
+                    const root=document.scrollingElement;
+                    const range=document.querySelector('.modes .range');
+                    const slider=document.querySelector('#range');
+                    window.scrollTo(1e6,scrollY);
+                    const x=scrollX;
+                    window.scrollTo(0,scrollY);
+                    return {width:root.scrollWidth,client:root.clientWidth,x,
+                        rangeScroll:range.scrollWidth,rangeClient:range.clientWidth,
+                        sliderWidth:slider.getBoundingClientRect().width}
+                }""")
+                assert layout["width"]<=layout["client"] and layout["x"]==0,(scope,face,width,layout)
+                assert layout["rangeScroll"]<=layout["rangeClient"],(scope,face,width,layout)
+                assert layout["sliderWidth"]>=90,(scope,face,width,layout)
+        page.locator("#range").press("Home")
+        expect(page.locator("#range")).to_have_value("0")
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+        page.locator("#range").press("End")
+        expect(page.locator("#range")).to_have_value("100")
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible()

@@ -78,6 +78,10 @@ main {
 }
 .tabs a {
   flex: 1;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
   justify-content: center;
   padding: 6px 2px;
   min-height: 46px;
@@ -143,9 +147,14 @@ summary {
   color: var(--muted);
   font-size: 0.78rem;
   flex: 1.4;
+  /* Keep the two labels and the thumb in the same available track.
+     Native range controls otherwise retain an intrinsic width at zoom. */
+  min-width: min(100%, 175px);
 }
 .range input {
-  width: 100%;
+  flex: 1 1 0;
+  width: 0;
+  max-width: 100%;
   min-width: 45px;
   padding: 0;
   accent-color: var(--copper);

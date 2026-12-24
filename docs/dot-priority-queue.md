@@ -13,7 +13,7 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 | 5 | 7.14 | ✅ P116 — no unsolicited dialogs or windows in tested ordinary workflow |
 | 6 | 8.3 | ✅ P118 — verified brown typography on primary writing surfaces in both themes |
 | 7 | 8.6 | ✅ P119 — 120 contrast state audits, no unresolved nodes or violations |
-| 8 | 7.11 | Reopened: P120 hosted primary filters overflowed 1px; investigating before rechecking |
+| 8 | 7.11 | Reopened: P120 hosted primary filters overflowed 1px; P125 local correction passed, hosted confirmation pending |
 | 9 | 7.17 | Deferred actual native keyboard obstruction to handset acceptance; simulated layout coverage remains evidence only |
 | 10 | 7.23 | ✅ P121 — verified word detail and line-helper Back/Forward, mixed visits and offline reload |
 | 11 | 17.49 | Deferred selected-reading real speech; automatic refresh passed three repeated primary tests (P122) |
@@ -49,4 +49,4 @@ Queue 4 (17.74) may be necessary for performance pronunciations. Do not claim ac
 | 24 | 4.21 | ✅ P124 — first-time blank search and default rhyme-only mode |
 | 25 | 4.22 | ✅ P124 — advanced controls hidden until opened, settings retained at three phone widths |
 
-Next: fix reopened queue 8; then queue 26 (7.16, prevent accidental search loss), 27 (7.30, offline tools coverage), 28 (7.6, minimal typing).
+Next: confirm queue 8 on hosted CI; correct reopened 7.33/7.37 delayed-definition scroll restore; then queue 26 (7.16, prevent accidental search loss), 27 (7.30, offline tools coverage), 28 (7.6, minimal typing).

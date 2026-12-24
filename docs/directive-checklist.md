@@ -221,7 +221,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.8 No unnecessary screens
 - [x] 7.9 No horizontal scrolling across six tested result widths · **H**
 - [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
-- [ ] 7.11 No horizontal scrolling in remaining states including zoom · Reopened after P120 hosted 1px overflow; correction pending
+- [ ] 7.11 No horizontal scrolling in remaining states including zoom · Reopened after P120 hosted 1px overflow; P125 local correction verified, hosted confirmation pending
 - [ ] 7.12 No clutter
 - [x] 7.13 No excessive animations · **P78**
 - [x] 7.14 No intrusive pop-ups · **P116**
@@ -243,11 +243,11 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.30 Verify offline coverage of every feasible tool
 - [x] 7.31 Restore the submitted search automatically · **P70**
 - [x] 7.32 Restore filters automatically · **P70**
-- [x] 7.33 Restore scroll position automatically · Reopened in **P91**, verified in **P101**
+- [ ] 7.33 Restore scroll position automatically · Reopened after P122 hosted delayed-definition restore failure
 - [x] 7.34 Restore expanded results after reload · **H**
 - [x] 7.35 Verify all four states when navigating between screens · **P70**
 - [ ] 7.36 Verify all four states when switching applications
-- [x] 7.37 Verify all four states on refresh · **P70**
+- [ ] 7.37 Verify all four states on refresh · Reopened after P122 hosted delayed-definition restore failure
 - [x] 7.38 Verify all four states on returning later · Reopened in **P91**, verified in **P101**
 
 ## 8. Visual design
