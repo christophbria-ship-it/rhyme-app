@@ -114,4 +114,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 82 | 17.25 | ✅ P186 — unknown readings, held-note parity, alternate reading comparison and explicit analysis caveat |
 | 83 | 17.82 | ✅ P187 — six eager/lazy startup and echo profiles, 39 matching probes, quantified memory/first-use tradeoff and PinPen outliers |
-| 84 | 17.84 | Isolate remaining cold-load and render phases, including long main-thread tasks |
+| 84 | 17.84 | ✅ P188 — twelve phase traces; yielded preview dictionary construction, input median 12,986→2,061 ms |
+| 85 | 17.108 | Measure embedded index memory/startup and single-vowel render/load contention |

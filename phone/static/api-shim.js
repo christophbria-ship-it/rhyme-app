@@ -92,58 +92,80 @@ let W=null;const ready=(async()=>{
   }
   // Build the four suffix keys and the coda groups in one pass over the phones.
   // Intern repeated phones and parts of speech instead of duplicating strings.
-  for(const part of parts)for(const [w,syl,freq,pos,raw,cf] of part){
-    const id=words.length;
-    words.push(w);
-    // Group eligible dictionary words in source order for rare unknown spellings.
-    if(!cf && spelling.test(w)){
-      const key=w.slice(-2),first=key.charCodeAt(0)-97,last=key.charCodeAt(1)-97;
-      if(first>=0&&first<26&&last>=0&&last<26){
-        const ending=first*26+last,ids=suffixBuckets[ending];
-        if(ids)ids.push(id);
-        else suffixBuckets[ending]=[id];
-      }else{
-        const ids=extendedSuffixBuckets.get(key);
-        if(ids)ids.push(id);
-        else extendedSuffixBuckets.set(key,[id]);
-      }
-    }
-    if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
-    const pl=raw.split("|").map(p=>p.split(" ").map(intern));
-    info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
-    for(const ph of pl){
-      let primary=-1,secondary=-1,weak=-1;
-      for(let i=0;i<ph.length;i++){
-        switch(ph[i].at(-1)){
-          case "1":primary=i;break;
-          case "2":secondary=i;break;
-          case "0":weak=i;break;
+  let slices=0;
+  function pause(){
+    if(++slices%3 && window.scheduler?.yield)return window.scheduler.yield();
+    return new Promise(done=>setTimeout(done,0));
+  }
+  function indexBatch(part,first,end){
+    for(let row=first;row<end;row++){
+      const [w,syl,freq,pos,raw,cf]=part[row];
+      part[row]=null;
+      const id=words.length;
+      words.push(w);
+      // Group eligible dictionary words in source order for rare unknown spellings.
+      if(!cf && spelling.test(w)){
+        const key=w.slice(-2),first=key.charCodeAt(0)-97,last=key.charCodeAt(1)-97;
+        if(first>=0&&first<26&&last>=0&&last<26){
+          const ending=first*26+last,ids=suffixBuckets[ending];
+          if(ids)ids.push(id);
+          else suffixBuckets[ending]=[id];
+        }else{
+          const ids=extendedSuffixBuckets.get(key);
+          if(ids)ids.push(id);
+          else extendedSuffixBuckets.set(key,[id]);
         }
       }
-      if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
-      const start=primary>=0?primary:secondary>=0?secondary:weak;
-      let perfect="",family="",asson="",conson="",gap="";
-      for(let i=Math.max(0,start);i<ph.length;i++){
-        const phone=ph[i],last=phone.at(-1);
-        const v=last==="0"||last==="1"||last==="2";
-        const sound=v?phone.slice(0,-1):phone;
-        perfect+=gap+sound;
-        family+=gap+(v?sound:FAM[sound]||sound);
-        conson+=gap+(v?"*":sound);
-        if(v)asson+=(asson?" ":"")+sound;
-        gap=" ";
+      if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
+      const pl=raw.split("|").map(p=>p.split(" ").map(intern));
+      info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
+      for(const ph of pl){
+        let primary=-1,secondary=-1,weak=-1;
+        for(let i=0;i<ph.length;i++){
+          switch(ph[i].at(-1)){
+            case "1":primary=i;break;
+            case "2":secondary=i;break;
+            case "0":weak=i;break;
+          }
+        }
+        if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
+        const start=primary>=0?primary:secondary>=0?secondary:weak;
+        let perfect="",family="",asson="",conson="",gap="";
+        for(let i=Math.max(0,start);i<ph.length;i++){
+          const phone=ph[i],last=phone.at(-1);
+          const v=last==="0"||last==="1"||last==="2";
+          const sound=v?phone.slice(0,-1):phone;
+          perfect+=gap+sound;
+          family+=gap+(v?sound:FAM[sound]||sound);
+          conson+=gap+(v?"*":sound);
+          if(v)asson+=(asson?" ":"")+sound;
+          gap=" ";
+        }
+        if(primary<0&&secondary<0)asson="u:"+asson;
+        add(idx.perfect,perfect,id);
+        add(idx.family,family,id);
+        add(idx.asson,asson,id);
+        add(idx.conson,conson,id);
+        let bucket=groups.get(asson);
+        if(!bucket)groups.set(asson,bucket=new Map());
+        // A vowel sequence and consonant mask fully determine the coda.
+        add(bucket,conson,id);
       }
-      if(primary<0&&secondary<0)asson="u:"+asson;
-      add(idx.perfect,perfect,id);
-      add(idx.family,family,id);
-      add(idx.asson,asson,id);
-      add(idx.conson,conson,id);
-      let bucket=groups.get(asson);
-      if(!bucket)groups.set(asson,bucket=new Map());
-      // A vowel sequence and consonant mask fully determine the coda.
-      add(bucket,conson,id);
     }
   }
+  // Keep partial data private, release each processed row and let input
+  // and paint run between short batches. Match the primary builder's yield budget.
+  let deadline=performance.now()+12;
+  for(const part of parts){
+    for(let first=0;first<part.length;first+=512){
+      indexBatch(part,first,Math.min(first+512,part.length));
+      if(performance.now()>=deadline){
+        await pause();
+        deadline=performance.now()+12;
+      }
+    }
+  }
+  if(info.size!==man.words)throw Error("Dictionary word count mismatch");
   const assonsig=new Map();
   function getSegments(key){
     if(assonsig.has(key))return assonsig.get(key);

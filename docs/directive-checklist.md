@@ -719,7 +719,7 @@ Based on c4c1ce1. Three passes on 9254887d7e78 covered ten Chromium test functio
 Based on eda5e9e. Three passes of 19 Chromium test functions, three paired comparisons of 85,900 rows and paired timing and heap probes. See [acceptance evidence](acceptance.md). The broader 17.14 review remains open.
 
 - [x] 17.83 Yield during static dictionary indexing, preserve the newer search and draft during a paused load, and verify timer fallback and full word-index parity. · **P58**
-- [ ] 17.84 Isolate remaining startup delays from shard decoding through first paint, including pauses over 100 ms and first results over two seconds.
+- [x] 17.84 Isolate remaining startup delays from shard decoding through first paint, including pauses over 100 ms and first results over two seconds. · **P188**
 
 ### P58 · December 18, 2026
 

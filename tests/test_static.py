@@ -3840,7 +3840,8 @@ def test_offline_echo_index_coverage(browser, site_url):
     page.close()
 
 
-def test_search_during_dictionary_startup(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_search_during_dictionary_startup(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
     # Pause the first cooperative yield so this does not depend on host timing.
     page.add_init_script("""
@@ -3851,7 +3852,7 @@ def test_search_during_dictionary_startup(browser, site_url):
         }
       }});
     """)
-    page.goto(site_url + "?w=forget", wait_until="domcontentloaded")
+    page.goto(site_url + scope + "?w=forget", wait_until="domcontentloaded")
     page.wait_for_function("typeof window.resumeIndex === 'function'")
     assert page.evaluate("soundData().W === null")
     q = page.locator("#q")
@@ -3866,7 +3867,8 @@ def test_search_during_dictionary_startup(browser, site_url):
     page.close()
 
 
-def test_dictionary_startup_without_scheduler(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_dictionary_startup_without_scheduler(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
     page.add_init_script("""
       Object.defineProperty(window, "scheduler", {value:undefined});
@@ -3876,7 +3878,7 @@ def test_dictionary_startup_without_scheduler(browser, site_url):
         window.RHYME_READY.then(() => clearInterval(timer));
       });
     """)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
     assert page.evaluate("window.ticks") > 0
     page.context.set_offline(True)

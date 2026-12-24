@@ -1,0 +1,1890 @@
+{
+  "browser": "158.0.8127.0",
+  "protocol": "Fresh cold loopback contexts under 4x CPU proxy, instrumented temporary copies, no network throttling. Mark JSON completion, index, sort, readiness, first input and rendered result frame proxy; retain long-task observations. Not physical phone performance.",
+  "rows": [
+    {
+      "width": 320,
+      "format": "primary",
+      "input_ms": 3229.699999999255,
+      "result_frame_observed_ms": 11971,
+      "marks": [
+        {
+          "name": "dictionary-start",
+          "ms": 887.8000000007451
+        },
+        {
+          "name": "file-start:words-0.json",
+          "ms": 890
+        },
+        {
+          "name": "file-start:words-1.json",
+          "ms": 900.9000000022352
+        },
+        {
+          "name": "file-start:words-2.json",
+          "ms": 902
+        },
+        {
+          "name": "file-start:words-3.json",
+          "ms": 903.1999999992549
+        },
+        {
+          "name": "file-start:words-4.json",
+          "ms": 904.6999999992549
+        },
+        {
+          "name": "file-start:words-5.json",
+          "ms": 905
+        },
+        {
+          "name": "file-start:words-6.json",
+          "ms": 905.1999999992549
+        },
+        {
+          "name": "file-start:words-7.json",
+          "ms": 905.5
+        },
+        {
+          "name": "file-start:themes.json",
+          "ms": 906.4000000022352
+        },
+        {
+          "name": "file-start:lex.json",
+          "ms": 906.6999999992549
+        },
+        {
+          "name": "file-headers:words-1.json",
+          "ms": 1005.6999999992549
+        },
+        {
+          "name": "file-headers:words-3.json",
+          "ms": 1137.1000000014901
+        },
+        {
+          "name": "file-headers:words-2.json",
+          "ms": 1250.5
+        },
+        {
+          "name": "file-headers:words-5.json",
+          "ms": 1368
+        },
+        {
+          "name": "file-headers:words-4.json",
+          "ms": 1505.9000000022352
+        },
+        {
+          "name": "file-headers:words-0.json",
+          "ms": 1627.9000000022352
+        },
+        {
+          "name": "file-json:words-1.json",
+          "ms": 1874.4000000022352
+        },
+        {
+          "name": "file-json:words-3.json",
+          "ms": 1875.5
+        },
+        {
+          "name": "file-json:words-2.json",
+          "ms": 1875.5
+        },
+        {
+          "name": "file-json:words-5.json",
+          "ms": 1875.5
+        },
+        {
+          "name": "file-json:words-4.json",
+          "ms": 1875.5
+        },
+        {
+          "name": "file-json:words-0.json",
+          "ms": 1875.5
+        },
+        {
+          "name": "file-headers:words-6.json",
+          "ms": 1897.699999999255
+        },
+        {
+          "name": "file-headers:words-7.json",
+          "ms": 2099.800000000745
+        },
+        {
+          "name": "file-headers:themes.json",
+          "ms": 2358.300000000745
+        },
+        {
+          "name": "file-headers:lex.json",
+          "ms": 2400.199999999255
+        },
+        {
+          "name": "file-json:words-6.json",
+          "ms": 2606.10000000149
+        },
+        {
+          "name": "file-json:words-7.json",
+          "ms": 2607.199999999255
+        },
+        {
+          "name": "file-json:themes.json",
+          "ms": 2607.199999999255
+        },
+        {
+          "name": "file-json:lex.json",
+          "ms": 2620.800000000745
+        },
+        {
+          "name": "shards-decoded",
+          "ms": 2620.800000000745
+        },
+        {
+          "name": "index-built",
+          "ms": 10920
+        },
+        {
+          "name": "sort-start",
+          "ms": 10920
+        },
+        {
+          "name": "sort-end",
+          "ms": 11257.199999999255
+        },
+        {
+          "name": "dictionary-ready",
+          "ms": 11280.900000002235
+        }
+      ],
+      "tasks": [
+        {
+          "start": 781.4000000022352,
+          "duration": 90
+        },
+        {
+          "start": 979.6999999992549,
+          "duration": 114
+        },
+        {
+          "start": 1113.4000000022352,
+          "duration": 106
+        },
+        {
+          "start": 1223.1000000014901,
+          "duration": 120
+        },
+        {
+          "start": 1346.4000000022352,
+          "duration": 126
+        },
+        {
+          "start": 1475.1000000014901,
+          "duration": 114
+        },
+        {
+          "start": 1593.800000000745,
+          "duration": 129
+        },
+        {
+          "start": 1729,
+          "duration": 131
+        },
+        {
+          "start": 1875.6000000014901,
+          "duration": 153
+        },
+        {
+          "start": 2029,
+          "duration": 314
+        },
+        {
+          "start": 2374.5,
+          "duration": 56
+        },
+        {
+          "start": 2431.400000002235,
+          "duration": 105
+        },
+        {
+          "start": 2876.10000000149,
+          "duration": 81
+        },
+        {
+          "start": 3411.300000000745,
+          "duration": 99
+        },
+        {
+          "start": 4898.699999999255,
+          "duration": 103
+        },
+        {
+          "start": 6954.60000000149,
+          "duration": 142
+        },
+        {
+          "start": 7113.900000002235,
+          "duration": 73
+        },
+        {
+          "start": 7857.10000000149,
+          "duration": 50
+        },
+        {
+          "start": 8080.199999999255,
+          "duration": 55
+        },
+        {
+          "start": 8237,
+          "duration": 76
+        },
+        {
+          "start": 8792.5,
+          "duration": 58
+        },
+        {
+          "start": 9014.10000000149,
+          "duration": 111
+        },
+        {
+          "start": 9762.900000002235,
+          "duration": 269
+        },
+        {
+          "start": 10912.300000000745,
+          "duration": 1008
+        }
+      ],
+      "resources": [
+        {
+          "file": "words-0.json",
+          "start": 900.9000000022352,
+          "headers": 912.6000000014901,
+          "end": 955.6999999992549,
+          "bytes": 1113140
+        },
+        {
+          "file": "words-1.json",
+          "start": 902,
+          "headers": 911.3000000007451,
+          "end": 946.1000000014901,
+          "bytes": 1091798
+        },
+        {
+          "file": "words-2.json",
+          "start": 903.1999999992549,
+          "headers": 914.9000000022352,
+          "end": 940.1000000014901,
+          "bytes": 1105638
+        },
+        {
+          "file": "words-3.json",
+          "start": 904.6999999992549,
+          "headers": 914.6999999992549,
+          "end": 940.9000000022352,
+          "bytes": 1093686
+        },
+        {
+          "file": "words-4.json",
+          "start": 904.9000000022352,
+          "headers": 916.3000000007451,
+          "end": 953.6000000014901,
+          "bytes": 1083271
+        },
+        {
+          "file": "words-5.json",
+          "start": 905.1999999992549,
+          "headers": 915,
+          "end": 949.6000000014901,
+          "bytes": 1079548
+        },
+        {
+          "file": "words-6.json",
+          "start": 905.5,
+          "headers": 956.6000000014901,
+          "end": 977.1999999992549,
+          "bytes": 1078599
+        },
+        {
+          "file": "words-7.json",
+          "start": 906.3000000007451,
+          "headers": 957.1999999992549,
+          "end": 975,
+          "bytes": 1077787
+        },
+        {
+          "file": "themes.json",
+          "start": 906.6999999992549,
+          "headers": 957.5,
+          "end": 963.8000000007451,
+          "bytes": 249463
+        },
+        {
+          "file": "lex.json",
+          "start": 910.1999999992549,
+          "headers": 966.1000000014901,
+          "end": 974.1000000014901,
+          "bytes": 315629
+        },
+        {
+          "file": "expressions.json",
+          "start": 929.5,
+          "headers": 966.3000000007451,
+          "end": 978.8000000007451,
+          "bytes": 560880
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "ms": 340
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 716
+        }
+      ],
+      "rows": 32
+    },
+    {
+      "width": 320,
+      "format": "preview",
+      "input_ms": 2110.39999999851,
+      "result_frame_observed_ms": 10802.099999997765,
+      "marks": [
+        {
+          "name": "dictionary-start",
+          "ms": 186.69999999925494
+        },
+        {
+          "name": "file-start:data/themes.json",
+          "ms": 187.59999999776483
+        },
+        {
+          "name": "file-start:data/lex.json",
+          "ms": 189.79999999701977
+        },
+        {
+          "name": "file-start:data/words-0.json",
+          "ms": 190.69999999925494
+        },
+        {
+          "name": "file-start:data/words-1.json",
+          "ms": 191.69999999925494
+        },
+        {
+          "name": "file-start:data/words-2.json",
+          "ms": 192.5
+        },
+        {
+          "name": "file-start:data/words-3.json",
+          "ms": 193.09999999776483
+        },
+        {
+          "name": "file-start:data/words-4.json",
+          "ms": 193.5
+        },
+        {
+          "name": "file-start:data/words-5.json",
+          "ms": 193.59999999776483
+        },
+        {
+          "name": "file-start:data/words-6.json",
+          "ms": 193.59999999776483
+        },
+        {
+          "name": "file-start:data/words-7.json",
+          "ms": 193.79999999701977
+        },
+        {
+          "name": "file-headers:data/themes.json",
+          "ms": 236.79999999701977
+        },
+        {
+          "name": "file-headers:data/lex.json",
+          "ms": 287.5
+        },
+        {
+          "name": "file-headers:data/words-1.json",
+          "ms": 342.0999999977648
+        },
+        {
+          "name": "file-headers:data/words-4.json",
+          "ms": 476.69999999925494
+        },
+        {
+          "name": "file-headers:data/words-0.json",
+          "ms": 579.2999999970198
+        },
+        {
+          "name": "file-headers:data/words-2.json",
+          "ms": 676.0999999977648
+        },
+        {
+          "name": "file-headers:data/words-3.json",
+          "ms": 781
+        },
+        {
+          "name": "file-json:data/themes.json",
+          "ms": 885.2999999970198
+        },
+        {
+          "name": "file-headers:data/words-5.json",
+          "ms": 916.8999999985099
+        },
+        {
+          "name": "file-json:data/lex.json",
+          "ms": 977.5
+        },
+        {
+          "name": "file-json:data/words-1.json",
+          "ms": 977.5999999977648
+        },
+        {
+          "name": "file-json:data/words-4.json",
+          "ms": 978.2999999970198
+        },
+        {
+          "name": "file-json:data/words-0.json",
+          "ms": 978.2999999970198
+        },
+        {
+          "name": "file-json:data/words-2.json",
+          "ms": 978.2999999970198
+        },
+        {
+          "name": "file-json:data/words-3.json",
+          "ms": 978.2999999970198
+        },
+        {
+          "name": "file-headers:data/words-6.json",
+          "ms": 1008.5999999977648
+        },
+        {
+          "name": "file-headers:data/words-7.json",
+          "ms": 1201.2999999970198
+        },
+        {
+          "name": "file-json:data/words-5.json",
+          "ms": 1346.8999999985099
+        },
+        {
+          "name": "file-json:data/words-6.json",
+          "ms": 1354.2999999970198
+        },
+        {
+          "name": "file-json:data/words-7.json",
+          "ms": 1357
+        },
+        {
+          "name": "shards-decoded",
+          "ms": 1357
+        },
+        {
+          "name": "index-built",
+          "ms": 9727.199999999255
+        },
+        {
+          "name": "sort-start",
+          "ms": 9727.199999999255
+        },
+        {
+          "name": "sort-end",
+          "ms": 9980.89999999851
+        },
+        {
+          "name": "dictionary-ready",
+          "ms": 10023.29999999702
+        }
+      ],
+      "tasks": [
+        {
+          "start": 114,
+          "duration": 62
+        },
+        {
+          "start": 302.19999999925494,
+          "duration": 114
+        },
+        {
+          "start": 440.5,
+          "duration": 108
+        },
+        {
+          "start": 550.5,
+          "duration": 97
+        },
+        {
+          "start": 647.8999999985099,
+          "duration": 81
+        },
+        {
+          "start": 729.1999999992549,
+          "duration": 151
+        },
+        {
+          "start": 888,
+          "duration": 85
+        },
+        {
+          "start": 978.2999999970198,
+          "duration": 172
+        },
+        {
+          "start": 1156.199999999255,
+          "duration": 121
+        },
+        {
+          "start": 1728.7999999970198,
+          "duration": 257
+        },
+        {
+          "start": 6275.29999999702,
+          "duration": 96
+        },
+        {
+          "start": 9721.199999999255,
+          "duration": 319
+        },
+        {
+          "start": 10064.699999999255,
+          "duration": 70
+        },
+        {
+          "start": 10136,
+          "duration": 600
+        }
+      ],
+      "resources": [
+        {
+          "file": "themes.json",
+          "start": 189.69999999925494,
+          "headers": 192.5,
+          "end": 193.59999999776483,
+          "bytes": 249463
+        },
+        {
+          "file": "lex.json",
+          "start": 190.59999999776483,
+          "headers": 197.19999999925494,
+          "end": 214.09999999776483,
+          "bytes": 311841
+        },
+        {
+          "file": "words-0.json",
+          "start": 191.69999999925494,
+          "headers": 199.69999999925494,
+          "end": 236.79999999701977,
+          "bytes": 1483038
+        },
+        {
+          "file": "words-1.json",
+          "start": 192.39999999850988,
+          "headers": 198.19999999925494,
+          "end": 222.89999999850988,
+          "bytes": 1453384
+        },
+        {
+          "file": "words-2.json",
+          "start": 192.5,
+          "headers": 199.89999999850988,
+          "end": 237,
+          "bytes": 1471498
+        },
+        {
+          "file": "words-3.json",
+          "start": 193.19999999925494,
+          "headers": 200.59999999776483,
+          "end": 237.39999999850988,
+          "bytes": 1434095
+        },
+        {
+          "file": "words-4.json",
+          "start": 193.5,
+          "headers": 198.89999999850988,
+          "end": 237.19999999925494,
+          "bytes": 1425737
+        },
+        {
+          "file": "words-5.json",
+          "start": 193.59999999776483,
+          "headers": 226.69999999925494,
+          "end": 248.59999999776483,
+          "bytes": 1425695
+        },
+        {
+          "file": "words-6.json",
+          "start": 193.69999999925494,
+          "headers": 235.09999999776483,
+          "end": 251,
+          "bytes": 1425844
+        },
+        {
+          "file": "words-7.json",
+          "start": 194.89999999850988,
+          "headers": 252,
+          "end": 257.19999999925494,
+          "bytes": 1426664
+        },
+        {
+          "file": "expressions.json",
+          "start": 10038.599999997765,
+          "headers": 10042.79999999702,
+          "end": 10044,
+          "bytes": 0
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "ms": 188
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 188
+        }
+      ],
+      "rows": 32
+    },
+    {
+      "width": 360,
+      "format": "primary",
+      "input_ms": 2169.2999999970198,
+      "result_frame_observed_ms": 9621,
+      "marks": [
+        {
+          "name": "dictionary-start",
+          "ms": 346.19999999925494
+        },
+        {
+          "name": "file-start:words-0.json",
+          "ms": 347.0999999977648
+        },
+        {
+          "name": "file-start:words-1.json",
+          "ms": 354.0999999977648
+        },
+        {
+          "name": "file-start:words-2.json",
+          "ms": 355.5
+        },
+        {
+          "name": "file-start:words-3.json",
+          "ms": 356.5
+        },
+        {
+          "name": "file-start:words-4.json",
+          "ms": 358.8999999985099
+        },
+        {
+          "name": "file-start:words-5.json",
+          "ms": 360.79999999701977
+        },
+        {
+          "name": "file-start:words-6.json",
+          "ms": 362.5999999977648
+        },
+        {
+          "name": "file-start:words-7.json",
+          "ms": 364.19999999925494
+        },
+        {
+          "name": "file-start:themes.json",
+          "ms": 365.3999999985099
+        },
+        {
+          "name": "file-start:lex.json",
+          "ms": 367.29999999701977
+        },
+        {
+          "name": "file-headers:words-0.json",
+          "ms": 442.79999999701977
+        },
+        {
+          "name": "file-headers:words-1.json",
+          "ms": 556.2999999970198
+        },
+        {
+          "name": "file-headers:words-2.json",
+          "ms": 695.8999999985099
+        },
+        {
+          "name": "file-headers:words-3.json",
+          "ms": 803.8999999985099
+        },
+        {
+          "name": "file-json:words-0.json",
+          "ms": 947.5
+        },
+        {
+          "name": "file-json:words-1.json",
+          "ms": 948.3999999985099
+        },
+        {
+          "name": "file-json:words-2.json",
+          "ms": 948.3999999985099
+        },
+        {
+          "name": "file-json:words-3.json",
+          "ms": 948.5
+        },
+        {
+          "name": "file-headers:words-4.json",
+          "ms": 978.7999999970198
+        },
+        {
+          "name": "file-headers:words-5.json",
+          "ms": 1088.199999999255
+        },
+        {
+          "name": "file-headers:words-6.json",
+          "ms": 1204.199999999255
+        },
+        {
+          "name": "file-headers:words-7.json",
+          "ms": 1355.5
+        },
+        {
+          "name": "file-headers:themes.json",
+          "ms": 1488.5
+        },
+        {
+          "name": "file-headers:lex.json",
+          "ms": 1515
+        },
+        {
+          "name": "file-json:words-4.json",
+          "ms": 1641.3999999985099
+        },
+        {
+          "name": "file-json:words-5.json",
+          "ms": 1644.5
+        },
+        {
+          "name": "file-json:words-6.json",
+          "ms": 1644.5999999977648
+        },
+        {
+          "name": "file-json:words-7.json",
+          "ms": 1645.3999999985099
+        },
+        {
+          "name": "file-json:themes.json",
+          "ms": 1645.3999999985099
+        },
+        {
+          "name": "file-json:lex.json",
+          "ms": 1659.8999999985099
+        },
+        {
+          "name": "shards-decoded",
+          "ms": 1659.8999999985099
+        },
+        {
+          "name": "index-built",
+          "ms": 8619
+        },
+        {
+          "name": "sort-start",
+          "ms": 8619
+        },
+        {
+          "name": "sort-end",
+          "ms": 8881.099999997765
+        },
+        {
+          "name": "dictionary-ready",
+          "ms": 8894
+        }
+      ],
+      "tasks": [
+        {
+          "start": 117,
+          "duration": 60
+        },
+        {
+          "start": 417.3999999985099,
+          "duration": 105
+        },
+        {
+          "start": 528.7999999970198,
+          "duration": 136
+        },
+        {
+          "start": 668.3999999985099,
+          "duration": 107
+        },
+        {
+          "start": 777,
+          "duration": 126
+        },
+        {
+          "start": 955.2999999970198,
+          "duration": 105
+        },
+        {
+          "start": 1063.3999999985099,
+          "duration": 110
+        },
+        {
+          "start": 1175.199999999255,
+          "duration": 149
+        },
+        {
+          "start": 1324.5,
+          "duration": 157
+        },
+        {
+          "start": 2428.599999997765,
+          "duration": 71
+        },
+        {
+          "start": 4336.099999997765,
+          "duration": 100
+        },
+        {
+          "start": 6485.5,
+          "duration": 58
+        },
+        {
+          "start": 7690.79999999702,
+          "duration": 116
+        },
+        {
+          "start": 7834.099999997765,
+          "duration": 55
+        },
+        {
+          "start": 8619,
+          "duration": 944
+        }
+      ],
+      "resources": [
+        {
+          "file": "words-0.json",
+          "start": 354,
+          "headers": 357.8999999985099,
+          "end": 380.5,
+          "bytes": 1113140
+        },
+        {
+          "file": "words-1.json",
+          "start": 355.5,
+          "headers": 359.3999999985099,
+          "end": 364.0999999977648,
+          "bytes": 1091798
+        },
+        {
+          "file": "words-2.json",
+          "start": 356.3999999985099,
+          "headers": 365.29999999701977,
+          "end": 383.5,
+          "bytes": 1105638
+        },
+        {
+          "file": "words-3.json",
+          "start": 358.79999999701977,
+          "headers": 368,
+          "end": 383.79999999701977,
+          "bytes": 1093686
+        },
+        {
+          "file": "words-4.json",
+          "start": 360.69999999925494,
+          "headers": 385.5999999977648,
+          "end": 407.79999999701977,
+          "bytes": 1083271
+        },
+        {
+          "file": "words-5.json",
+          "start": 362.5,
+          "headers": 385.79999999701977,
+          "end": 406.3999999985099,
+          "bytes": 1079548
+        },
+        {
+          "file": "words-6.json",
+          "start": 364.0999999977648,
+          "headers": 386.5,
+          "end": 409.19999999925494,
+          "bytes": 1078599
+        },
+        {
+          "file": "words-7.json",
+          "start": 365.29999999701977,
+          "headers": 395.19999999925494,
+          "end": 410.5999999977648,
+          "bytes": 1077787
+        },
+        {
+          "file": "themes.json",
+          "start": 366.3999999985099,
+          "headers": 395.29999999701977,
+          "end": 402,
+          "bytes": 249463
+        },
+        {
+          "file": "lex.json",
+          "start": 369.19999999925494,
+          "headers": 396.0999999977648,
+          "end": 403.3999999985099,
+          "bytes": 315629
+        },
+        {
+          "file": "expressions.json",
+          "start": 387.5999999977648,
+          "headers": 411.5,
+          "end": 413.79999999701977,
+          "bytes": 560880
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "ms": 192
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 192
+        }
+      ],
+      "rows": 32
+    },
+    {
+      "width": 360,
+      "format": "preview",
+      "input_ms": 2061.199999999255,
+      "result_frame_observed_ms": 10822.599999997765,
+      "marks": [
+        {
+          "name": "dictionary-start",
+          "ms": 215.30000000074506
+        },
+        {
+          "name": "file-start:data/themes.json",
+          "ms": 215.39999999850988
+        },
+        {
+          "name": "file-start:data/lex.json",
+          "ms": 218.89999999850988
+        },
+        {
+          "name": "file-start:data/words-0.json",
+          "ms": 220.59999999776483
+        },
+        {
+          "name": "file-start:data/words-1.json",
+          "ms": 222.80000000074506
+        },
+        {
+          "name": "file-start:data/words-2.json",
+          "ms": 224.5
+        },
+        {
+          "name": "file-start:data/words-3.json",
+          "ms": 225.30000000074506
+        },
+        {
+          "name": "file-start:data/words-4.json",
+          "ms": 225.39999999850988
+        },
+        {
+          "name": "file-start:data/words-5.json",
+          "ms": 226.59999999776483
+        },
+        {
+          "name": "file-start:data/words-6.json",
+          "ms": 228.39999999850988
+        },
+        {
+          "name": "file-start:data/words-7.json",
+          "ms": 229.30000000074506
+        },
+        {
+          "name": "file-headers:data/themes.json",
+          "ms": 266
+        },
+        {
+          "name": "file-headers:data/lex.json",
+          "ms": 296.19999999925494
+        },
+        {
+          "name": "file-headers:data/words-0.json",
+          "ms": 361
+        },
+        {
+          "name": "file-headers:data/words-1.json",
+          "ms": 604.3000000007451
+        },
+        {
+          "name": "file-headers:data/words-2.json",
+          "ms": 722.8000000007451
+        },
+        {
+          "name": "file-headers:data/words-4.json",
+          "ms": 863.1999999992549
+        },
+        {
+          "name": "file-headers:data/words-3.json",
+          "ms": 961.3000000007451
+        },
+        {
+          "name": "file-json:data/themes.json",
+          "ms": 1062.699999999255
+        },
+        {
+          "name": "file-headers:data/words-5.json",
+          "ms": 1098
+        },
+        {
+          "name": "file-json:data/lex.json",
+          "ms": 1161.199999999255
+        },
+        {
+          "name": "file-json:data/words-0.json",
+          "ms": 1161.199999999255
+        },
+        {
+          "name": "file-json:data/words-1.json",
+          "ms": 1163.199999999255
+        },
+        {
+          "name": "file-json:data/words-2.json",
+          "ms": 1164.699999999255
+        },
+        {
+          "name": "file-json:data/words-4.json",
+          "ms": 1213.5999999977648
+        },
+        {
+          "name": "file-json:data/words-3.json",
+          "ms": 1213.699999999255
+        },
+        {
+          "name": "file-headers:data/words-7.json",
+          "ms": 1248.199999999255
+        },
+        {
+          "name": "file-headers:data/words-6.json",
+          "ms": 1341.5
+        },
+        {
+          "name": "file-json:data/words-5.json",
+          "ms": 1402
+        },
+        {
+          "name": "file-json:data/words-7.json",
+          "ms": 1407.8999999985099
+        },
+        {
+          "name": "file-json:data/words-6.json",
+          "ms": 1407.8999999985099
+        },
+        {
+          "name": "shards-decoded",
+          "ms": 1407.8999999985099
+        },
+        {
+          "name": "index-built",
+          "ms": 9301.300000000745
+        },
+        {
+          "name": "sort-start",
+          "ms": 9301.39999999851
+        },
+        {
+          "name": "sort-end",
+          "ms": 9554.699999999255
+        },
+        {
+          "name": "dictionary-ready",
+          "ms": 9582.300000000745
+        }
+      ],
+      "tasks": [
+        {
+          "start": 125.80000000074506,
+          "duration": 63
+        },
+        {
+          "start": 312.80000000074506,
+          "duration": 245
+        },
+        {
+          "start": 567.8000000007451,
+          "duration": 118
+        },
+        {
+          "start": 688,
+          "duration": 92
+        },
+        {
+          "start": 829.6999999992549,
+          "duration": 97
+        },
+        {
+          "start": 928.8999999985099,
+          "duration": 128
+        },
+        {
+          "start": 1063.3999999985099,
+          "duration": 96
+        },
+        {
+          "start": 1217.0999999977648,
+          "duration": 89
+        },
+        {
+          "start": 1309.5999999977648,
+          "duration": 91
+        },
+        {
+          "start": 1809.5,
+          "duration": 243
+        },
+        {
+          "start": 3969.300000000745,
+          "duration": 81
+        },
+        {
+          "start": 4875.89999999851,
+          "duration": 107
+        },
+        {
+          "start": 5230,
+          "duration": 132
+        },
+        {
+          "start": 5879.199999999255,
+          "duration": 81
+        },
+        {
+          "start": 9294.599999997765,
+          "duration": 302
+        },
+        {
+          "start": 9620.39999999851,
+          "duration": 63
+        },
+        {
+          "start": 9687.39999999851,
+          "duration": 521
+        }
+      ],
+      "resources": [
+        {
+          "file": "themes.json",
+          "start": 218.80000000074506,
+          "headers": 222.09999999776483,
+          "end": 223.09999999776483,
+          "bytes": 249463
+        },
+        {
+          "file": "lex.json",
+          "start": 220.5,
+          "headers": 223.39999999850988,
+          "end": 225,
+          "bytes": 311841
+        },
+        {
+          "file": "words-0.json",
+          "start": 222.80000000074506,
+          "headers": 226.59999999776483,
+          "end": 261.30000000074506,
+          "bytes": 1483038
+        },
+        {
+          "file": "words-1.json",
+          "start": 224.39999999850988,
+          "headers": 226.89999999850988,
+          "end": 255.69999999925494,
+          "bytes": 1453384
+        },
+        {
+          "file": "words-2.json",
+          "start": 225.30000000074506,
+          "headers": 228.30000000074506,
+          "end": 263.30000000074506,
+          "bytes": 1471498
+        },
+        {
+          "file": "words-3.json",
+          "start": 225.39999999850988,
+          "headers": 232.09999999776483,
+          "end": 263.5999999977648,
+          "bytes": 1434095
+        },
+        {
+          "file": "words-4.json",
+          "start": 226.59999999776483,
+          "headers": 230.39999999850988,
+          "end": 252.89999999850988,
+          "bytes": 1425737
+        },
+        {
+          "file": "words-5.json",
+          "start": 228.19999999925494,
+          "headers": 241.09999999776483,
+          "end": 266.30000000074506,
+          "bytes": 1425695
+        },
+        {
+          "file": "words-6.json",
+          "start": 229.09999999776483,
+          "headers": 266.69999999925494,
+          "end": 276.69999999925494,
+          "bytes": 1425844
+        },
+        {
+          "file": "words-7.json",
+          "start": 229.5,
+          "headers": 266.5,
+          "end": 275.0999999977648,
+          "bytes": 1426664
+        },
+        {
+          "file": "expressions.json",
+          "start": 9595.199999999255,
+          "headers": 9602.39999999851,
+          "end": 9604.89999999851,
+          "bytes": 0
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "ms": 208
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 208
+        }
+      ],
+      "rows": 32
+    },
+    {
+      "width": 412,
+      "format": "primary",
+      "input_ms": 1902.800000000745,
+      "result_frame_observed_ms": 9190.400000002235,
+      "marks": [
+        {
+          "name": "dictionary-start",
+          "ms": 198.40000000223517
+        },
+        {
+          "name": "file-start:words-0.json",
+          "ms": 200.60000000149012
+        },
+        {
+          "name": "file-start:words-1.json",
+          "ms": 207.30000000074506
+        },
+        {
+          "name": "file-start:words-2.json",
+          "ms": 208.40000000223517
+        },
+        {
+          "name": "file-start:words-3.json",
+          "ms": 208.5
+        },
+        {
+          "name": "file-start:words-4.json",
+          "ms": 208.60000000149012
+        },
+        {
+          "name": "file-start:words-5.json",
+          "ms": 208.69999999925494
+        },
+        {
+          "name": "file-start:words-6.json",
+          "ms": 208.90000000223517
+        },
+        {
+          "name": "file-start:words-7.json",
+          "ms": 208.90000000223517
+        },
+        {
+          "name": "file-start:themes.json",
+          "ms": 209.10000000149012
+        },
+        {
+          "name": "file-start:lex.json",
+          "ms": 209.40000000223517
+        },
+        {
+          "name": "file-headers:words-0.json",
+          "ms": 341.5
+        },
+        {
+          "name": "file-headers:words-1.json",
+          "ms": 427.4000000022352
+        },
+        {
+          "name": "file-headers:words-2.json",
+          "ms": 523.8000000007451
+        },
+        {
+          "name": "file-headers:words-4.json",
+          "ms": 646.1000000014901
+        },
+        {
+          "name": "file-headers:words-3.json",
+          "ms": 760.1999999992549
+        },
+        {
+          "name": "file-headers:words-5.json",
+          "ms": 867.8000000007451
+        },
+        {
+          "name": "file-headers:words-6.json",
+          "ms": 983.6999999992549
+        },
+        {
+          "name": "file-json:words-0.json",
+          "ms": 1141.6000000014901
+        },
+        {
+          "name": "file-json:words-1.json",
+          "ms": 1142.4000000022352
+        },
+        {
+          "name": "file-json:words-2.json",
+          "ms": 1142.4000000022352
+        },
+        {
+          "name": "file-json:words-4.json",
+          "ms": 1142.4000000022352
+        },
+        {
+          "name": "file-json:words-3.json",
+          "ms": 1142.4000000022352
+        },
+        {
+          "name": "file-json:words-5.json",
+          "ms": 1142.4000000022352
+        },
+        {
+          "name": "file-headers:lex.json",
+          "ms": 1253
+        },
+        {
+          "name": "file-headers:words-7.json",
+          "ms": 1299.199999999255
+        },
+        {
+          "name": "file-headers:themes.json",
+          "ms": 1392.800000000745
+        },
+        {
+          "name": "file-json:words-6.json",
+          "ms": 1452.800000000745
+        },
+        {
+          "name": "file-json:lex.json",
+          "ms": 1472.699999999255
+        },
+        {
+          "name": "file-json:words-7.json",
+          "ms": 1472.699999999255
+        },
+        {
+          "name": "shards-decoded",
+          "ms": 1472.699999999255
+        },
+        {
+          "name": "file-json:themes.json",
+          "ms": 1532.800000000745
+        },
+        {
+          "name": "index-built",
+          "ms": 8530.10000000149
+        },
+        {
+          "name": "sort-start",
+          "ms": 8530.199999999255
+        },
+        {
+          "name": "sort-end",
+          "ms": 8695.60000000149
+        },
+        {
+          "name": "dictionary-ready",
+          "ms": 8699
+        }
+      ],
+      "tasks": [
+        {
+          "start": 121.80000000074506,
+          "duration": 63
+        },
+        {
+          "start": 314.9000000022352,
+          "duration": 79
+        },
+        {
+          "start": 404.6000000014901,
+          "duration": 93
+        },
+        {
+          "start": 498.30000000074506,
+          "duration": 123
+        },
+        {
+          "start": 622.8000000007451,
+          "duration": 113
+        },
+        {
+          "start": 738.3000000007451,
+          "duration": 108
+        },
+        {
+          "start": 846.8000000007451,
+          "duration": 99
+        },
+        {
+          "start": 953.1000000014901,
+          "duration": 187
+        },
+        {
+          "start": 1142.5,
+          "duration": 68
+        },
+        {
+          "start": 1211.4000000022352,
+          "duration": 60
+        },
+        {
+          "start": 1271.6000000014901,
+          "duration": 114
+        },
+        {
+          "start": 3028,
+          "duration": 82
+        },
+        {
+          "start": 3320.699999999255,
+          "duration": 78
+        },
+        {
+          "start": 5056.5,
+          "duration": 91
+        },
+        {
+          "start": 7959.900000002235,
+          "duration": 201
+        },
+        {
+          "start": 8521.699999999255,
+          "duration": 614
+        }
+      ],
+      "resources": [
+        {
+          "file": "words-0.json",
+          "start": 207.30000000074506,
+          "headers": 212.80000000074506,
+          "end": 220.40000000223517,
+          "bytes": 1113140
+        },
+        {
+          "file": "words-1.json",
+          "start": 208.30000000074506,
+          "headers": 222.40000000223517,
+          "end": 252.10000000149012,
+          "bytes": 1091798
+        },
+        {
+          "file": "words-2.json",
+          "start": 208.5,
+          "headers": 222.80000000074506,
+          "end": 252.80000000074506,
+          "bytes": 1105638
+        },
+        {
+          "file": "words-3.json",
+          "start": 208.60000000149012,
+          "headers": 223.40000000223517,
+          "end": 257,
+          "bytes": 1093686
+        },
+        {
+          "file": "words-4.json",
+          "start": 208.69999999925494,
+          "headers": 223.10000000149012,
+          "end": 255.19999999925494,
+          "bytes": 1083271
+        },
+        {
+          "file": "words-5.json",
+          "start": 208.90000000223517,
+          "headers": 223.69999999925494,
+          "end": 258.6000000014901,
+          "bytes": 1079548
+        },
+        {
+          "file": "words-6.json",
+          "start": 208.90000000223517,
+          "headers": 232.69999999925494,
+          "end": 264.9000000022352,
+          "bytes": 1078599
+        },
+        {
+          "file": "words-7.json",
+          "start": 209,
+          "headers": 266.4000000022352,
+          "end": 276.9000000022352,
+          "bytes": 1077787
+        },
+        {
+          "file": "themes.json",
+          "start": 209.40000000223517,
+          "headers": 274.6000000014901,
+          "end": 276.69999999925494,
+          "bytes": 249463
+        },
+        {
+          "file": "lex.json",
+          "start": 209.60000000149012,
+          "headers": 266.19999999925494,
+          "end": 270.80000000074506,
+          "bytes": 315629
+        },
+        {
+          "file": "expressions.json",
+          "start": 230.10000000149012,
+          "headers": 265.9000000022352,
+          "end": 274,
+          "bytes": 560880
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "ms": 200
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 200
+        }
+      ],
+      "rows": 32
+    },
+    {
+      "width": 412,
+      "format": "preview",
+      "input_ms": 1922.5,
+      "result_frame_observed_ms": 11630.199999999255,
+      "marks": [
+        {
+          "name": "dictionary-start",
+          "ms": 234.60000000149012
+        },
+        {
+          "name": "file-start:data/themes.json",
+          "ms": 235.40000000223517
+        },
+        {
+          "name": "file-start:data/lex.json",
+          "ms": 238.19999999925494
+        },
+        {
+          "name": "file-start:data/words-0.json",
+          "ms": 240.80000000074506
+        },
+        {
+          "name": "file-start:data/words-1.json",
+          "ms": 241.40000000223517
+        },
+        {
+          "name": "file-start:data/words-2.json",
+          "ms": 242.69999999925494
+        },
+        {
+          "name": "file-start:data/words-3.json",
+          "ms": 243.60000000149012
+        },
+        {
+          "name": "file-start:data/words-4.json",
+          "ms": 243.69999999925494
+        },
+        {
+          "name": "file-start:data/words-5.json",
+          "ms": 243.80000000074506
+        },
+        {
+          "name": "file-start:data/words-6.json",
+          "ms": 245.30000000074506
+        },
+        {
+          "name": "file-start:data/words-7.json",
+          "ms": 248.19999999925494
+        },
+        {
+          "name": "file-headers:data/themes.json",
+          "ms": 299.9000000022352
+        },
+        {
+          "name": "file-headers:data/lex.json",
+          "ms": 329.9000000022352
+        },
+        {
+          "name": "file-headers:data/words-1.json",
+          "ms": 407.69999999925494
+        },
+        {
+          "name": "file-headers:data/words-3.json",
+          "ms": 546.6000000014901
+        },
+        {
+          "name": "file-headers:data/words-2.json",
+          "ms": 655.6000000014901
+        },
+        {
+          "name": "file-headers:data/words-4.json",
+          "ms": 792.5
+        },
+        {
+          "name": "file-headers:data/words-5.json",
+          "ms": 927.1999999992549
+        },
+        {
+          "name": "file-headers:data/words-0.json",
+          "ms": 1073.9000000022352
+        },
+        {
+          "name": "file-json:data/themes.json",
+          "ms": 1134.9000000022352
+        },
+        {
+          "name": "file-json:data/lex.json",
+          "ms": 1137.800000000745
+        },
+        {
+          "name": "file-headers:data/words-6.json",
+          "ms": 1173.199999999255
+        },
+        {
+          "name": "file-json:data/words-1.json",
+          "ms": 1261.4000000022352
+        },
+        {
+          "name": "file-json:data/words-3.json",
+          "ms": 1261.5
+        },
+        {
+          "name": "file-json:data/words-2.json",
+          "ms": 1261.6000000014901
+        },
+        {
+          "name": "file-json:data/words-4.json",
+          "ms": 1261.6000000014901
+        },
+        {
+          "name": "file-json:data/words-5.json",
+          "ms": 1261.6000000014901
+        },
+        {
+          "name": "file-json:data/words-0.json",
+          "ms": 1264.9000000022352
+        },
+        {
+          "name": "file-headers:data/words-7.json",
+          "ms": 1307.9000000022352
+        },
+        {
+          "name": "file-json:data/words-6.json",
+          "ms": 1419.6000000014901
+        },
+        {
+          "name": "file-json:data/words-7.json",
+          "ms": 1444.1000000014901
+        },
+        {
+          "name": "shards-decoded",
+          "ms": 1445.5
+        },
+        {
+          "name": "index-built",
+          "ms": 10120.900000002235
+        },
+        {
+          "name": "sort-start",
+          "ms": 10120.900000002235
+        },
+        {
+          "name": "sort-end",
+          "ms": 10322.400000002235
+        },
+        {
+          "name": "dictionary-ready",
+          "ms": 10343.300000000745
+        }
+      ],
+      "tasks": [
+        {
+          "start": 108.69999999925494,
+          "duration": 72
+        },
+        {
+          "start": 374.5,
+          "duration": 108
+        },
+        {
+          "start": 511.69999999925494,
+          "duration": 108
+        },
+        {
+          "start": 622.6000000014901,
+          "duration": 108
+        },
+        {
+          "start": 731.1999999992549,
+          "duration": 153
+        },
+        {
+          "start": 889.4000000022352,
+          "duration": 144
+        },
+        {
+          "start": 1033.5,
+          "duration": 96
+        },
+        {
+          "start": 1138.300000000745,
+          "duration": 109
+        },
+        {
+          "start": 1264.9000000022352,
+          "duration": 110
+        },
+        {
+          "start": 2749.900000002235,
+          "duration": 127
+        },
+        {
+          "start": 3270.199999999255,
+          "duration": 62
+        },
+        {
+          "start": 4788.900000002235,
+          "duration": 68
+        },
+        {
+          "start": 5586.60000000149,
+          "duration": 82
+        },
+        {
+          "start": 6812,
+          "duration": 93
+        },
+        {
+          "start": 8226.400000002235,
+          "duration": 51
+        },
+        {
+          "start": 8277.699999999255,
+          "duration": 55
+        },
+        {
+          "start": 10114.60000000149,
+          "duration": 260
+        },
+        {
+          "start": 10404.5,
+          "duration": 75
+        },
+        {
+          "start": 10485.800000000745,
+          "duration": 535
+        }
+      ],
+      "resources": [
+        {
+          "file": "themes.json",
+          "start": 238.19999999925494,
+          "headers": 240.5,
+          "end": 242.60000000149012,
+          "bytes": 249463
+        },
+        {
+          "file": "lex.json",
+          "start": 239.30000000074506,
+          "headers": 243.10000000149012,
+          "end": 245.5,
+          "bytes": 311841
+        },
+        {
+          "file": "words-0.json",
+          "start": 241.40000000223517,
+          "headers": 260.19999999925494,
+          "end": 305.6000000014901,
+          "bytes": 1483038
+        },
+        {
+          "file": "words-1.json",
+          "start": 242.69999999925494,
+          "headers": 248.10000000149012,
+          "end": 268.1000000014901,
+          "bytes": 1453384
+        },
+        {
+          "file": "words-2.json",
+          "start": 243.60000000149012,
+          "headers": 249.80000000074506,
+          "end": 292.30000000074506,
+          "bytes": 1471498
+        },
+        {
+          "file": "words-3.json",
+          "start": 243.69999999925494,
+          "headers": 248.40000000223517,
+          "end": 290.4000000022352,
+          "bytes": 1434095
+        },
+        {
+          "file": "words-4.json",
+          "start": 243.80000000074506,
+          "headers": 250.19999999925494,
+          "end": 282.6000000014901,
+          "bytes": 1425737
+        },
+        {
+          "file": "words-5.json",
+          "start": 244.80000000074506,
+          "headers": 260,
+          "end": 302.4000000022352,
+          "bytes": 1425695
+        },
+        {
+          "file": "words-6.json",
+          "start": 245.80000000074506,
+          "headers": 278.1000000014901,
+          "end": 311.19999999925494,
+          "bytes": 1425844
+        },
+        {
+          "file": "words-7.json",
+          "start": 248.40000000223517,
+          "headers": 295.1000000014901,
+          "end": 314.30000000074506,
+          "bytes": 1426664
+        },
+        {
+          "file": "expressions.json",
+          "start": 10362.10000000149,
+          "headers": 10377.10000000149,
+          "end": 10377.199999999255,
+          "bytes": 0
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "ms": 200
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 200
+        }
+      ],
+      "rows": 32
+    }
+  ]
+}
