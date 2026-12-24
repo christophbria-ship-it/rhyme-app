@@ -191,4 +191,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 152 | 9.3 | Partial P258 — 114 query cases; fixed incorrect didgeridoo OW1, verified alternate spelling/plurals and reciprocal UW rhymes. Removed fields’ self-possessive duplicate only; 22 static +326 core. Remaining unclassified provenance open. |
 | 153 | 9.9 | Partial P259 — 14 reviewed musical words, 11 corrected/expanded readings, 2 new spellings, 57 exact historic query sets unchanged; legitimate alternate spellings retained/ labeled, 24 static +327 core. |
 | 154 | 7.19 / 10.5 | Partial P260 — all 1,620 ranks in exact order in six 4× offline runs; both CSS variants fail original frame gate, rejected; unchanged source and thresholds. |
-| 155 | 5.16 / 5.17 / 5.19 | Inspect concrete author-meaning, emotion and personality preservation safeguards in writer/editor; keep semantic claims separate from live human review. |
+| 155 | 5.16 / 5.17 / 5.19 | Partial P261 — repaired erased apostrophes, curly contractions and copied author vocabulary; unverified endings still rejected; 45 worker +16 static +327 core. Meaning/emotion/personality judgement remains open. |
+| 156 | 9.9 / 2.1 | Identify higher-frequency legitimate words missing from the current index, cross-check source/phonetics, and expand only verified terms. |

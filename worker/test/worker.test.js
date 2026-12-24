@@ -208,3 +208,38 @@ test("continuation and editor use the author's vocabulary and bounded context wi
   assert.doesNotMatch(writer[0].content,/broken door|kitchen floor|city lights/);
   assert.match(writer[1].content,/same stressed vowel AND same ending sound/);
 });
+
+
+test("author punctuation and intentional unfamiliar internal words survive continuation without admitting new invented rhyme endings", async ()=>{
+  _resetRate();
+  const context="I’m not ashamed of xylovance";
+  const kept=["'Cause I won't let that go", "I ain’t ready to let go", "Xylovance is all I know",
+    "I keep my xylovance, and watch it flow"];
+  const rejected=["I keep blarxovance and watch it flow","I know xylovance","I keep my hope\nthen let it go"];
+  const input="I refuse to let the memories go";
+  const mixed=[...kept,...rejected];
+  assert.deepEqual(parseLines(JSON.stringify(mixed),input),[...kept,...rejected.slice(0,2)]);
+  assert.deepEqual(parseLines(JSON.stringify(["I keep on talkin’","'Cause I'm still here,","I know,  I know"]),input),
+    ["I keep on talkin’","'Cause I'm still here,","I know,  I know"]);
+  assert.deepEqual(parseLines("1. \"I keep on talkin’\"\n2. 'Cause I won't go",input),
+    ["I keep on talkin’","'Cause I won't go"]);
+  assert.deepEqual(filterLines([...kept,...rejected.slice(0,2)],input,context),kept);
+  assert.equal(keepText("I know xylovance",input,context),false);
+  assert.equal(keepText("I keep blarxovance and watch it flow",input,context),false);
+  assert.equal(keepText("'Cause I ain’t lettin’ xylovance go","I keep on lettin’ the memories flow",context),true);
+  assert.equal(lastWord("I can’t"),"can't");
+  assert.equal(lastWord("I’m still here"),"here");
+  const e=env(JSON.stringify(mixed));
+  const r=await worker.fetch(req({line:input,context,count:8}),e);
+  assert.equal(r.status,200);
+  const reply=await r.json();
+  assert.deepEqual(reply.lines,kept);
+  assert.deepEqual(reply.sense,[9,8,7,6]);
+  assert.equal(e.calls,2);
+  const [writer,judge]=e.inputs.map(x=>x.input.messages);
+  assert.match(writer[0].content,/Do not reverse an explicit denial/);
+  assert.match(judge[1].content,/reversed negation/);
+  assert.ok(writer[1].content.includes(context) && judge[1].content.includes(context));
+  for(const line of kept)assert.ok(judge[1].content.includes(line));
+  assert.equal(filterBrainstorm({perfect:["xylovance"]}, "snow").perfect.length,0);
+});

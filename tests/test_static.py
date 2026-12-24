@@ -12561,3 +12561,38 @@ def test_reviewed_music_terms_p259_offline(browser,site_url,scope):
           }
         }""",readings)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_writer_retains_authored_punctuation_and_internal_vocabulary_p261(browser,site_url,scope):
+    calls=[]
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        candidate="'Cause I ain’t lettin’ xylovance go"
+        def mock_worker(route):
+            if route.request.method=="OPTIONS":
+                return route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*",
+                    "Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Content-Type"})
+            calls.append(json.loads(route.request.post_data))
+            route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},
+                body=json.dumps({"lines":[candidate],"sense":[9],"model":"synthetic-fixture"}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock_worker)
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.tap("#t-pad")
+        original="I’m not ashamed of xylovance\nI keep on lettin’ the memories flow"
+        pad=page.locator("#pad")
+        pad.fill(original)
+        pad.evaluate("el=>el.setSelectionRange(el.value.length,el.value.length)")
+        assert calls==[]
+        page.tap("#padAI")
+        box=page.locator("#aiPad")
+        expect(box).to_have_attribute("data-state","done",timeout=30000)
+        expect(pad).to_have_value(original)
+        assert len(calls)==1 and calls[0]["context"]==original.split("\n")[0]
+        assert calls[0]["line"]==original.split("\n")[1]
+        insert=box.locator(".ins").first
+        expect(insert).to_be_visible()
+        assert insert.get_attribute("data-t")==candidate
+        insert.tap()
+        expect(pad).to_have_value(original+"\n"+candidate)

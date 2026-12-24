@@ -18,7 +18,7 @@ const BAD_END = [
 ];
 
 export function wordTokens(text) {
-  return String(text || "").toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || [];
+  return String(text || "").toLowerCase().replace(/[‘’]/g,"'").match(/[a-z]+(?:'[a-z]+)?/g) || [];
 }
 // Missing words are rare nouns and not adjectives: tow and woe need no entry.
 function meta(word) {
@@ -61,17 +61,21 @@ export function meaninglessPadding(text,source=""){
   if(DANGLING.has(tokens.at(-1))&&original.at(-1)!==tokens.at(-1))return true;
   return paddedTail(tokens)&&!(fillerOnly(original)||paddedTail(original));
 }
-export function keepText(text, source = "") {
+export function keepText(text, source = "", context = "") {
   const toks = wordTokens(text);
   if (!toks.length || isForced(text, source) || meaninglessPadding(text,source)) return false;
-  return toks.every(isRealWord);
+  // Allow an unusual word already supplied by the writer inside an
+  // optional continuation, but never let it invent an unverified rhyme
+  // ending. The exact candidate spelling/punctuation is left untouched.
+  const knownFromAuthor = new Set(wordTokens(source + "\n" + context));
+  return toks.every((word,i) => isRealWord(word) || (i < toks.length-1 && knownFromAuthor.has(word)));
 }
-export function filterLines(lines, source = "") {
+export function filterLines(lines, source = "", context = "") {
   const out = [];
   const seen = new Set();
   for (const line of lines || []) {
     const k = String(line).trim().toLowerCase();
-    if (!k || seen.has(k) || !keepText(line, source)) continue;
+    if (!k || seen.has(k) || !keepText(line, source, context)) continue;
     seen.add(k); out.push(line);
   }
   return out;
