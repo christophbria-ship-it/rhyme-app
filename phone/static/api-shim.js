@@ -230,6 +230,42 @@ function suggest(q){const v=caseKey(lookupText((q.get("q")||"").trim())),lim=par
   const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i]))out.push(W.sorted[i]);
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
 // ---- songwriting: lyrics analysis & line helper (port of Engine.analyze / Engine.line_help) ----
+const small =
+  "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(
+    " ",
+  );
+function number(n) {
+  if (n < 20) return small[n];
+  if (n < 100)
+    return (
+      "x x twenty thirty forty fifty sixty seventy eighty ninety".split(" ")[
+        Math.floor(n / 10)
+      ] + (n % 10 ? " " + small[n % 10] : "")
+    );
+  for (const [unit, name] of [
+    [1e9, "billion"],
+    [1e6, "million"],
+    [1000, "thousand"],
+    [100, "hundred"],
+  ])
+    if (n >= unit)
+      return (
+        number(Math.floor(n / unit)) +
+        " " +
+        name +
+        (n % unit ? " " + number(n % unit) : "")
+      );
+}
+// Match engine.expand_numbers. Read codes digit by digit without rounding.
+const digits = s => Array.from(s, d => small[d]).join(" ");
+function expandNumbers(text) {
+  return text.replace(/\b(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\b/g,
+    (_, whole, fraction) => {
+      const n = whole.replaceAll(",", "");
+      const spoken = n.length > 12 || n.startsWith("0") ? digits(n) : number(+n);
+      return fraction ? spoken + " point " + digits(fraction) : spoken;
+    });
+}
 const TOKEN=/(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-zÀ-ÖØ-öø-ÿ])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-zÀ-ÖØ-öø-ÿ])))?[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]*(?:[-‐‑][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]+)*)/g;
 // Preserve capital N, unrelated initials, punctuation and hyphen boundaries.
 function quoteTitles(text){
@@ -323,9 +359,9 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
   const formatScheme=labels=>labels.join(labels.some(l=>l.length>1)?"·":"");
   for(const raw of text.split("\n")){const sec=SECTION.exec(raw);
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
-    const toks=raw.match(TOKEN)||[];
+    const expanded=expandNumbers(raw),toks=expanded.match(TOKEN)||[];
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(formatScheme(stanza));stanza=[];groups=[]}if(endings.length){endingStanzas.push(endings);endings=[]}continue}
-    const spoken=performedText(raw).match(TOKEN)||[];
+    const spoken=performedText(expanded).match(TOKEN)||[];
     const choices=readings?.[lines.length];
     const ws=spoken.map((token,i)=>({...wordInfo(token,choices?.[i]),word:toks[i]})),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     if(combinations&&end.known){
@@ -546,13 +582,13 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   const src=analyzeText(line.trim()).lines[0];if(!src.words.length)throw new RangeError("line has no words");
   const end=src.end,ew=wordInfo(end),tiers=new Map();
   if(ew.known&&WORD_RE.test(end)){const cd=candidates(end);for(const t of["slant","near","perfect"])for(const[c]of cd[t])tiers.set(c,t)}
-  const sv=stressedVowels(end),stoks=line.match(TOKEN)||[],sph=linePhones(stoks),ep=ew.known?prons(end)[0]:[],tailV=ep.length?tailVowels(ep[0]):1;
-  const qa=ew.known&&WORD_RE.test(end)?aquery(end):null,evs=qa?svowelsPh(ep):[],allow=new Set((line.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]));
+  const sv=stressedVowels(end),stoks=expandNumbers(line).match(TOKEN)||[],sph=linePhones(stoks),ep=ew.known?prons(end)[0]:[],tailV=ep.length?tailVowels(ep[0]):1;
+  const qa=ew.known&&WORD_RE.test(end)?aquery(end):null,evs=qa?svowelsPh(ep):[],allow=new Set((expandNumbers(line).toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]));
   const out=lines.map((text,i)=>{const a=text.trim()?analyzeText(text.trim()).lines[0]:{words:[]};
     if(!a.words.length)return{text,end:null,tier:"none",syllables:0,syllable_diff:src.syllables,multi:0,internal:0,filler:false,cliche:false,forced:false,assoc:null,sense:null,score:0,_i:i};
     const e=a.end;let t;if(e===end)t="repeat";else if(!ew.known||!wordInfo(e).known)t="none";else if(tiers.has(e))t=tiers.get(e);else if(wordInfo(e).keys.some(k=>ew.keys.includes(k)))t="perfect";
     else if([...stressedVowels(e)].some(v=>sv.has(v)))t="assonant";else t="none";
-    const toks=text.match(TOKEN)||[],filler=LX().filler.has(e)&&!LX().filler.has(end);
+    const toks=expandNumbers(text).match(TOKEN)||[],filler=LX().filler.has(e)&&!LX().filler.has(end);
     const vm=["perfect","near","slant","assonant"].includes(t)?vowelMatch(sph,linePhones(toks)):0;
     const parrot=toks.length>=2&&stoks.length>=2&&toks[toks.length-2].toLowerCase()===stoks[stoks.length-2].toLowerCase()&&t!=="repeat",multi=parrot?0:Math.max(0,vm-tailV);
     const inl=internal([...toks.slice(0,-1),e]);
@@ -569,7 +605,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
     if(badEnding(text,allow)||meaninglessPadding(text,line)){forced=true;sc=0}
     return{text:text.trim(),end:e,tier:t,syllables:a.syllables,syllable_diff:sd,multi,internal:inl,filler,cliche,forced,assoc:coh===null?null:r3(coh),sense:sn,score:Math.max(0,Math.min(100,pyRound(sc))),_i:i}});
   out.sort((a,b)=>b.score-a.score||a._i-b._i);const ends=new Map(),bags=[];
-  for(const x of out){if(x.end===null)continue;const bag=new Set((x.text.match(TOKEN)||[]).map(t=>t.toLowerCase()).filter(t=>!LX().stop.has(t)));let pen=0;
+  for(const x of out){if(x.end===null)continue;const bag=new Set((expandNumbers(x.text).match(TOKEN)||[]).map(t=>t.toLowerCase()).filter(t=>!LX().stop.has(t)));let pen=0;
     if(ends.get(x.end))pen+=15*ends.get(x.end);
     if(bags.some(b=>{if(!bag.size)return false;let i=0;for(const t of bag)if(b.has(t))i++;const u=new Set([...bag,...b]).size;return i/u>=0.6}))pen+=25;
     x.score=Math.max(0,x.score-pen);ends.set(x.end,(ends.get(x.end)||0)+1);bags.push(bag)}
@@ -577,7 +613,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none"&&!x.forced;delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text){const seq=[],ends=[];for(const raw of(text||"").match(TOKEN)||[]){const w=lyricKey(raw);const entry=W.info.get(w);if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}const pl=entry.prons;
+function rhymeDensity(text){const seq=[],ends=[];for(const raw of expandNumbers(text||"").match(TOKEN)||[]){const w=lyricKey(raw);const entry=W.info.get(w);if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}const pl=entry.prons;
     const vs=pl.length?pl[0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
@@ -588,14 +624,14 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   const p=url.pathname.replace(/.*\/api\//,"/api/");if(url.origin!==location.origin||!url.pathname.includes("/api/"))return realFetch(input,init);
   await ready;
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
-    const tk=p==="/api/line"?((url.searchParams.get("prev")||"").trim().match(TOKEN)||[]):[];
+    const tk=p==="/api/line"?(expandNumbers((url.searchParams.get("prev")||"").trim()).match(TOKEN)||[]):[];
     const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):(url.searchParams.get("word")||"").trim().toLowerCase();
     try{if(WORD_RE.test(ww))await assocEnsure(ww)}catch(e){if(p==="/api/related")return new Response(JSON.stringify({error:navigator.onLine===false?"offline — association data not cached yet":e.message}),{status:503,headers:{"Content-Type":"application/json"}});
       url.searchParams.delete("theme");url.searchParams.delete("theme_only")}}  // rhymes still work without association data
   if(init&&init.signal&&init.signal.aborted)throw new DOMException("aborted","AbortError");
   let r;try{
     if(init&&init.method==="POST"){let b;try{b=JSON.parse(init.body||"{}")}catch(e){b=null}
-      if(p==="/api/rank_lines"&&b&&typeof b.line==="string"){const tk=b.line.match(TOKEN)||[];const ew=tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):"";
+      if(p==="/api/rank_lines"&&b&&typeof b.line==="string"){const tk=expandNumbers(b.line).match(TOKEN)||[];const ew=tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):"";
         if(WORD_RE.test(ew))try{await assocEnsure(ew)}catch(e){}}
       if(p.startsWith("/api/ai/"))return realFetch(input,init);
       const guard=f=>{try{return[200,f()]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];throw e}};
@@ -607,5 +643,5 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,caseKey,optionalData,performedText,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,caseKey,optionalData,performedText,expandNumbers,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

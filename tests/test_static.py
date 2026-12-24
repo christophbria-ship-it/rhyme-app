@@ -1603,10 +1603,12 @@ def test_quoted_rhymes_and_lyric_elisions_offline(browser, site_url):
     page.close()
 
 
-def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+    page.wait_for_function("!!navigator.serviceWorker.controller")
     page.context.set_offline(True)
     page.click("#t-pad")
     song = "[Verse 2]\nWait till 8\nI am late\n21\nThe sun\n007\nHeaven"
@@ -1614,9 +1616,12 @@ def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine):
     expect(page.locator("#scheme")).to_have_text("Scheme AABBCC", timeout=10000)
     expect(page.locator("#padLines .syl")).to_have_text(["3", "3", "3", "2", "6", "2"])
     expect(page.locator("#pad")).to_have_value(song)
-    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+    assert page.evaluate("key=>localStorage.getItem(key)", "phone-rhymer-pad" if scope else "rhymer-pad") == song
 
     examples = {
+        "3.14": "three point one four", "2026": "two thousand twenty six",
+        "1,234": "one thousand two hundred thirty four",
+        "Wait for 3.14": "Wait for three point one four",
         "0": "zero", "007": "zero zero seven", "21": "twenty one",
         "1,008": "one thousand eight", "3.05": "three point zero five",
         "1,200.50": "one thousand two hundred point five zero",
@@ -1635,6 +1640,10 @@ def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine):
             || JSON.stringify(resolve(input)) !== JSON.stringify(resolve(spoken)))
           throw Error('Reading mismatch for ' + input)
       }
+      const found = await SoundSearch.run("3.14")
+      const normal = await SoundSearch.run("three point one four")
+      if (!found.rows.length || JSON.stringify(found.rows) !== JSON.stringify(normal.rows))
+        throw Error("Numeric search did not match spoken form")
       const helper = await (await fetch('api/line?prev=Wait+till+8')).json()
       return [await analyze(song), helper.end_word, helper.target_syllables]
     }""", [song, examples])
@@ -8823,3 +8832,29 @@ def test_filter_focus_reveals_controls_under_sticky_form(browser, site_url, scop
         page.tap("#filters summary")
         assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="sticky"
         expect(page.locator("#status strong")).to_have_text("forget")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_numeric_search_and_rank_ui_offline(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=forget")
+        expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.fill("#q", "3.14")
+        page.press("#q", "Enter")
+        expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+        expect(page.locator("#q")).to_have_value("3.14")
+        assert page.evaluate("""async () => {
+            const summary = x => Object.fromEntries(
+                ['end', 'tier', 'syllables', 'syllable_diff', 'multi', 'internal']
+                .map(k => [k, x[k]]));
+            const rank = async (line, lines) => (await (await fetch('api/rank_lines',
+                {method:'POST', body:JSON.stringify({line,lines})})).json());
+            const a=await rank("Wait till 8",["I am late","The 8","Wait till 4"]);
+            const b=await rank("Wait till eight",["I am late","The eight","Wait till four"]);
+            return a.end==="eight" && a.syllables===3 &&
+                JSON.stringify(a.lines.map(summary).sort((x,y)=>x.end.localeCompare(y.end))) ===
+                JSON.stringify(b.lines.map(summary).sort((x,y)=>x.end.localeCompare(y.end)));
+        }""")

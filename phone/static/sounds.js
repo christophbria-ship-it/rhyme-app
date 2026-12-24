@@ -31,39 +31,9 @@ window.SoundSearch = (() => {
     if (!map.has(k)) map.set(k, []);
     map.get(k).push(v);
   };
-  const small =
-    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(
-      " ",
-    );
-  function number(n) {
-    if (n < 20) return small[n];
-    if (n < 100)
-      return (
-        "x x twenty thirty forty fifty sixty seventy eighty ninety".split(" ")[
-          Math.floor(n / 10)
-        ] + (n % 10 ? " " + small[n % 10] : "")
-      );
-    for (const [unit, name] of [
-      [1e9, "billion"],
-      [1e6, "million"],
-      [1000, "thousand"],
-      [100, "hundred"],
-    ])
-      if (n >= unit)
-        return (
-          number(Math.floor(n / unit)) +
-          " " +
-          name +
-          (n % unit ? " " + number(n % unit) : "")
-        );
-  }
   const normalize = (s) =>
-    s.replace(/[‐‑]/g, "-")
-      .replace(/\b\d+\b/g, (x) =>
-        x.length > 12 || x.startsWith("0")
-          ? Array.from(x, (d) => small[d]).join(" ")
-          : number(+x),
-      )
+    window.soundData().expandNumbers(s)
+      .replace(/[‐‑]/g, "-")
       .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-zà-öø-ÿ])|['‘’ʼ]?[a-zà-öø-ÿ]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-zà-öø-ÿ]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
   function lyricTokens(text,W) {
     let quoted = false;

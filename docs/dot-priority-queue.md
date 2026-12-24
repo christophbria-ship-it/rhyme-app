@@ -101,4 +101,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 71 | 12.41 | ✅ P174 — fixed 50-workflow cohort, all 17 adverse and four incomplete outcomes retained, impartial evidence rules |
 | 72 | 12.33 | ✅ P175 — 96 audited states, 1,944 reviewed contrast samples, fixed marker/filter/checkbox accessibility failures |
 | 73 | 12.30 | ✅ P176 — 32 categories measured with fixed samples and actual offline membership/definition data; reopened 2.22 |
-| 74 | 2.22 | Repair reopened numeric pronunciation parity in the isolated phone preview |
+| 74 | 2.22 | ✅ P177 — three clean category audits, numbers/search/rank/pad across formats |
+| 75 | 12.31 | Measure result relevance from a frozen, independently labeled set of songwriter queries |
