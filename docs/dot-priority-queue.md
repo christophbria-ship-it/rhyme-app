@@ -106,4 +106,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 76 | 12.37 | ✅ P179 — all eight assessed under same fixed rubric; four accessible, four unmeasured, mixed/strict separate |
 | 77 | 17.17 | ✅ P180 — serialized collection writes, pending per-name recovery, conflicts retained/downloadable, 57 final repeated browser tests |
 | 78 | 17.61 | ✅ P181 — preserve full saved lyric lines, concurrent/failure-safe word bank, preview refresh and stale undo; 96 browser checks |
-| 79 | 12.32 | Measure search speed on fixed representative simulated device profiles; retain adverse latency |
+| 79 | 12.32 | ✅ P182 — 288 measured offline UI lookups on three CPU/viewport proxies; all adverse latencies retained |
+| 80 | 17.34 | Profile rendering and editing 2,000 lines, long uninterrupted input, repeated plan errors and keyboard navigation |
