@@ -2827,7 +2827,7 @@ def test_offline_scheme_guide(browser, site_url):
     expect(summary).to_be_visible()
     assert summary.bounding_box()["height"] >= 48
     summary.tap()
-    example = page.locator("#padGuide p").nth(1)
+    example = page.locator("#padGuide p").filter(has_text="Rhyme density measures vowel echoes.")
     expect(example).to_be_visible()
     for phrase, score in [("night light", "1.00"), ("walking talking", "2.00")]:
         page.fill("#pad", phrase)
@@ -8854,18 +8854,30 @@ def test_near_rhyme_marker_contrast_and_combination_keyboard_access(browser, sit
             page.fill("#pad",text)
             marker=page.locator("#padLines .let.m-near")
             expect(marker).to_have_count(1,timeout=30000)
-            check=marker.evaluate("""el=>{
-                const num=s=>(s.match(/[\\d.]+/g)||[]).map(Number);
+            expect(marker).to_be_visible()
+            check=marker.evaluate("""async el=>{
+                // Let the newly visible analysis paint. CSSOM can serialize
+                // colors as rgb(), rgba(), or color(srgb ...); do not parse
+                // numeric substrings or assume an opaque ancestor exists.
+                await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
+                const ctx=canvas.getContext('2d',{willReadFrequently:true});
+                const rgba=s=>{
+                  if(!CSS.supports('color',s))throw Error('Unsupported computed color: '+s);
+                  ctx.clearRect(0,0,1,1);ctx.fillStyle=s;ctx.fillRect(0,0,1,1);
+                  return [...ctx.getImageData(0,0,1,1).data];
+                };
+                const blend=(foreground,background)=>foreground.slice(0,3).map((v,i)=>
+                  v*(foreground[3]/255)+background[i]*(1-foreground[3]/255));
                 const lum=a=>a.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
                   .reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-                const style=getComputedStyle(el),fg=num(style.color);
-                let bg;
-                for(let p=el;p;p=p.parentElement){
-                  const c=num(getComputedStyle(p).backgroundColor);
-                  if(c.length===3||c[3]===1){bg=c;break}
-                }
+                const style=getComputedStyle(el), layers=[];
+                for(let p=el;p;p=p.parentElement)layers.unshift(getComputedStyle(p).backgroundColor);
+                const bg=layers.reduce((color,layer)=>blend(rgba(layer),color),[255,255,255]);
+                const fg=blend(rgba(style.color),bg);
                 return {ratio:(Math.max(lum(fg),lum(bg))+.05)/(Math.min(lum(fg),lum(bg))+.05),
-                  border:style.borderTopStyle,text:el.textContent,description:el.title};
+                  border:style.borderTopStyle,text:el.textContent,description:el.title,
+                  fg,bg,layers,foreground:style.color};
             }""")
             assert check["ratio"]>=4.5 and check["border"]=="dashed" and check["text"] and "rhyme" in check["description"],check
             summary=page.locator("#combinationBox summary")

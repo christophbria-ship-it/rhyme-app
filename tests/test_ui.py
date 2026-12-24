@@ -426,6 +426,12 @@ def test_recent_searches_persist_and_clear_without_touching_lyrics(page, base_ur
     box.get_by_role("button", name="silver", exact=True).click()
     expect(page.locator("#q")).to_have_value("silver")
     expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    # Direct history search deliberately closes the drawer and puts focus
+    # on visible results navigation (P211). Reopen to clear history.
+    expect(box).not_to_have_attribute("open", "")
+    expect(page.locator("#t-rhymes")).to_be_focused()
+    box.locator("summary").click()
+    expect(box.get_by_role("button", name="Clear recent searches")).to_be_visible()
     box.get_by_role("button", name="Clear recent searches").click()
     expect(page.locator("#historyCount")).to_have_text("0")
     assert page.evaluate("localStorage.getItem('rhymer-pad')") == "Keep this line"

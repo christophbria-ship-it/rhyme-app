@@ -143,6 +143,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 110 | 8.25 | ✅ P214 — 4,432 rendered row-state observations per comparison; 13 avoidable mid-word breaks removed, multi-line spellings 533→251, all ranks and metadata preserved; 60 repeated static browser checks |
 | 111 | 8.5 | ✅ P215 — aligned result choices, separated adjacent groups, readable side-by-side checkbox captions, 24 paired geometry states, 63 repeated static checks |
 
-**Prerequisite before #112:** Repair five hosted P211 test failures (two color-parsing errors and three stale history-drawer assumptions); retain all functional and contrast assertions. No checklist credit for repair.
+**Prerequisite before #112:** P216 corrected P211/P212 hosted test failures: robust contrast normalization, semantic density-guide locator and explicit history drawer reopen. 43 static + 18 legacy UI + 308 nonbrowser passed locally; full hosted rerun pending. No checklist credit.
 
 | 112 | 8.7 | Audit and refine visual hierarchy across search and writing panels after hosted regression repair. |
