@@ -237,6 +237,7 @@ window.SoundSearch = (() => {
       p.map((x, i) =>
         i === p.length - 1 && x === "NG" && p[i - 1] === "IH0" ? "N" : x,
       ),
+    Rap: (p) => accents.Cluster(accents.Sung(p)),
   };
   // Search existing vowel buckets before applying context-sensitive rules.
   // Keep both possible source vowels. The scoring pass checks stress,
@@ -264,7 +265,7 @@ window.SoundSearch = (() => {
       include(key);
       if (source && key === source[0]) include(source[1]);
       if (accent === "Flap" && key === "D") include("T");
-      if (accent === "Sung" && key === "N") include("NG");
+      if ((accent === "Sung" || accent === "Rap") && key === "N") include("NG");
       return tokens;
     }
     const first = possible(end[0]);
@@ -323,8 +324,8 @@ window.SoundSearch = (() => {
       if (last === "TH") allowed.add("S");
     }
     if (accent === "Nonrhotic") allowed.add("R");
-    if (accent === "Cluster") { allowed.add("D"); allowed.add("T"); }
-    if (accent === "Sung") allowed.add("NG");
+    if (accent === "Cluster" || accent === "Rap") { allowed.add("D"); allowed.add("T"); }
+    if (accent === "Sung" || accent === "Rap") allowed.add("NG");
     return (raw) => {
       const phone = raw.at(-1);
       return /[012]$/.test(phone) ? !last : allowed.has(phone);
@@ -603,6 +604,27 @@ window.SoundSearch = (() => {
     }
   }
 
+  // The vowel normally available to sustain is the last primary-stressed
+  // nucleus, or the last secondary-stressed nucleus if there is no primary.
+  // A held vowel is not proof of an exact rhyme, nor a prediction of melody.
+  const sustainedVowel = p => (p.findLast(x => x.endsWith("1")) ||
+    p.findLast(x => x.endsWith("2")) || "").replace(/[12]$/, "");
+  const sustainedMatch = (a, b) => {
+    const x = sustainedVowel(a), y = sustainedVowel(b);
+    if (!x || !y) return 0;
+    if (x === y) return 86;
+    return [x, y].sort().join(" ") === "AW AY" ? 70 : 0;
+  };
+  // The index is unadjusted: include both source vowels for mergers.
+  // Context-dependent adjustments are then checked on the full reading.
+  function sustainedBucket(key, anchor, accent) {
+    if (!anchor || key.startsWith("u:")) return false;
+    const raw = key.split(" ")[0];
+    const pair = ({Nonrhotic:["AH","ER"], North:["UH","AH"],
+      PinPen:["IH","EH"], Merged:["AA","AO"]})[accent];
+    return !!sustainedMatch([anchor+"1"], [raw+"1"]) ||
+      !!(pair && raw === pair[1] && sustainedMatch([anchor+"1"], [pair[0]+"1"]));
+  }
   async function run(text, o = {}) {
     await window.ensureDictionary();
     if (o.theme && o.theme !== "related") await window.ensureThemes?.();
@@ -829,6 +851,11 @@ window.SoundSearch = (() => {
           }
         } else if (o.kind === "Phrases") {
           // Only the expression index can supply these results.
+        } else if (focus === "Singing") {
+          // The index key starts at the same stress anchor as sustainedVowel.
+          const anchor = sustainedVowel(target);
+          if (anchor) for (const [key, ids] of W.idx.asson)
+            if (sustainedBucket(key, anchor, o.accent)) collect(ids);
         } else if (echo) {
           if (echoTarget) collectEchoes(W, pool, backing, o.accent);
         } else if (eligibleVowels) {
@@ -881,7 +908,12 @@ window.SoundSearch = (() => {
               pool.set(w, W.info.get(w));
           }
         }
-        if (phrases && echo) {
+        if (phrases && focus === "Singing") {
+          const anchor = sustainedVowel(target);
+          if (anchor) for (const [key, items] of phrases)
+            if (sustainedBucket(key, anchor, o.accent))
+              for (const [w, inf] of items) pool.set(w, inf);
+        } else if (phrases && echo) {
           if (echoTarget) collectEchoes(W, pool, backing, o.accent, phrases);
         } else if (phrases) {
           // Phrase endings can land on a later stressed syllable or have
@@ -982,7 +1014,10 @@ window.SoundSearch = (() => {
           let type = "",
             strength = 0;
           if (mode !== "Related words only") {
-            if (echo) {
+            if (focus === "Singing") {
+              strength = sustainedMatch(target, ph);
+              if (strength) type = strength === 86 ? "Sustained vowel" : "Approximate vowel glide";
+            } else if (echo) {
               if (echoMatch) {
                 type = "Vowel echo";
                 // Favor a longer uninterrupted ending and a similar cadence.

@@ -3238,7 +3238,8 @@ def test_context_examples_for_stress_pairs_offline(browser, site_url):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
-def test_personal_line_voice_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_personal_line_voice_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
     page.add_init_script("""
       window.spoken = [];
@@ -3251,7 +3252,7 @@ def test_personal_line_voice_offline(browser, site_url):
       }});
       window.SpeechSynthesisUtterance = class {constructor(text){this.text=text}};
     """)
-    page.goto(site_url + "?w=night")
+    page.goto(site_url + scope + "?w=night")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.tap("#t-pad")
@@ -3261,7 +3262,7 @@ def test_personal_line_voice_offline(browser, site_url):
     page.select_option("#kind", "My lyric lines")
     page.tap("#filters summary")
     page.tap("[data-w='my light']")
-    button = page.locator(".info .actions button").last
+    button = page.get_by_role("button", name="Hear line")
     button.tap()
     assert page.evaluate("spoken") == []
     expect(page.locator(".info [role=status]")).to_contain_text("local English voice")
@@ -5194,9 +5195,12 @@ def test_search_and_line_touch_targets_with_larger_text(browser, site_url, width
             layout = {selector: page.locator(selector).first.evaluate(
                 "el => ({height: el.offsetHeight, width: el.offsetWidth})"
             ) for selector in selectors}
-            assert all(size["height"] >= 48 and size["width"] >= 48 for size in layout.values()), layout
-            assert all(size and round(size["height"], 4) >= 48 and
-                       round(size["width"], 4) >= 48 for size in sizes.values()), sizes
+            for selector in selectors:
+                size, box = layout[selector], sizes[selector]
+                assert size["height"] >= 48 and size["width"] >= 48, (
+                    f"{selector}: layout {size}, bounding box {box}")
+                assert box and round(box["height"], 4) >= 48 and round(box["width"], 4) >= 48, (
+                    f"{selector}: layout {size}, bounding box {box}")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
         check(["#t-rhymes", "#t-line", "#t-pad", "#q", "#go", "#mode", "#range",
@@ -5449,3 +5453,152 @@ def test_spelling_context_and_short_reversals_offline(browser, site_url):
         page.go_back()
         expect(field).to_have_value("Tomorrow, FO course!")
         assert not [url for url in requests if "tommorow" in url.lower() or "course" in url.lower()]
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_singing_vowel_and_rap_performance_options(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=night")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.select_option("#focusSound", "Singing")
+        page.select_option("#kind", "Words")
+        page.locator("#results .w").first.tap()
+        expect(page.locator("#results .info")).to_contain_text("not exact rhyme")
+        page.evaluate("""async () => {
+            const before = JSON.stringify(Array.from(soundData().W.info, ([w,r]) => [w,r.prons]));
+            const search = async (q, options={}) => (await SoundSearch.run(q, {
+                kind: 'Words', ...options
+            })).rows;
+            const vowel = async (q, w, strength) => {
+              const row = (await search(q, {focus:'Singing'})).find(r => r.word === w);
+              if (row?.strength !== strength) throw Error(q + '/' + w + ':' + row?.strength);
+            };
+            await vowel('night', 'time', 86);
+            await vowel('night', 'loud', 70);
+            await vowel('loud', 'night', 70);
+            await vowel('time', 'rain', undefined);
+            await vowel('beautiful', 'music', 86);
+            const merged = (await search('thought', {focus:'Singing', accent:'Merged'})).find(r => r.word === 'cot');
+            if (merged?.strength !== 86) throw Error('Missing merged sustained vowel');
+            const normal = await search('night', {range:0});
+            if (normal.some(r => r.word === 'time')) throw Error('Default changed');
+            const pairs = [['cold','goal'], ['best','less'], ['mind','line'],
+                           ['gift','if']];
+            for (const [a,b] of pairs) for (const [q,w] of [[a,b],[b,a]]) {
+                const options = {accent:'Rap', range:0, kind:w.includes(' ') ? 'Phrases' : 'Words'};
+                const row = (await search(q,options)).find(r => r.word === w);
+                if (row?.strength !== 100 || !row.regional) throw Error(q + '/' + w + ':' + row?.strength);
+            }
+            const phrase = (await search('singing', {accent:'Rap',kind:'Phrases'})).find(r => r.word === 'bring in');
+            if (!phrase?.regional) throw Error('Missing performed phrase');
+            for (const q of ['cat','seed','lamp','help','winter']) {
+                const rows = await search(q, {accent:'Rap',range:0});
+                if (!rows.length || rows.some(r => r.original.join() !== r.adjustedQuery.join()))
+                    throw Error('Unexpected reduction: '+q);
+            }
+            const after = JSON.stringify(Array.from(soundData().W.info, ([w,r]) => [w,r.prons]));
+            if (before !== after) throw Error('Source pronunciations mutated');
+        }""")
+        page.select_option("#focusSound", "End rhyme")
+        page.fill("#q", "cold")
+        page.press("#q", "Enter")
+        page.select_option("#accent", "Rap")
+        page.locator("#range").fill("0")
+        page.locator('#results [data-w="goal"]').tap()
+        expect(page.locator("#results .info")).to_contain_text("Adjusted search")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_private_offline_songwriter_workflow_without_subscription(browser, site_url, scope):
+    original = "[Verse]\n[Voice A]\nI wait for light\n[Voice B]\nI hear the rain\n[Voice A]\nI search at night\n[Voice B]\nI feel the strain"
+    revised = original.replace("I wait for light", "I still wait for light")
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=night")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        requests = []
+        page.on("request", lambda req: requests.append(req.url))
+        page.tap("#t-pad")
+        page.fill("#pad", original)
+        expect(page.locator("#pad")).to_have_value(original)
+        page.tap("#versions summary")
+        page.tap("#snapshot")
+        expect(page.locator("#versions [role=status]")).to_have_text("Version saved.")
+        page.tap("#t-rhymes")
+        page.fill("#q", "hold the light")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("hold the light")
+        page.tap("#filters summary")
+        page.select_option("#kind", "My lyric lines")
+        expect(page.locator('#results [data-w="I search at night"]')).to_be_visible()
+        assert not page.evaluate("location.search")
+        page.tap("#t-pad")
+        expect(page.locator("#pad")).to_have_value(original)
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(original, timeout=30000)
+        page.fill("#pad", revised)
+        versions = page.locator("#versions")
+        if not versions.evaluate("el => el.open"):
+            page.tap("#versions summary")
+        saved = versions.locator("details").filter(has_text="Saved · [Verse]").first
+        expect(saved).to_be_visible()
+        if not saved.evaluate("el => el.open"):
+            saved.locator("summary").tap()
+        restore = saved.get_by_role("button", name="Restore version")
+        page.once("dialog", lambda dialog: dialog.dismiss())
+        restore.tap()
+        expect(page.locator("#pad")).to_have_value(revised)
+        page.once("dialog", lambda dialog: dialog.accept())
+        restore.tap()
+        expect(page.locator("#pad")).to_have_value(original)
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(original, timeout=30000)
+        from urllib.parse import urlsplit, unquote
+        assert all(urlsplit(url).netloc == urlsplit(site_url).netloc for url in requests), requests
+        assert not any("hold the light" in unquote(url) or "I wait for light" in unquote(url) for url in requests)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_ordinary_songwriting_never_opens_modal(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        dialogs, popups = [], []
+        def observe(dialog):
+            dialogs.append(dialog.type)
+            dialog.dismiss()
+        page.on("dialog", observe)
+        context.on("page", lambda p: popups.append(p))
+        page.goto(site_url + scope + "?w=night")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.tap("#filters summary")
+        page.select_option("#kind", "Words")
+        page.tap("#filters summary")
+        page.locator('#results [data-w="light"]').tap()
+        expect(page.locator("#results .info")).to_be_visible()
+        page.tap("#t-line")
+        page.tap("#lineSample")
+        expect(page.locator("#lineStatus")).to_contain_text("needs")
+        page.tap("#t-pad")
+        page.fill("#pad", "I seek the light\nI walk at night")
+        expect(page.locator("#pad")).to_have_value("I seek the light\nI walk at night")
+        page.tap("#versions summary")
+        page.tap("#snapshot")
+        expect(page.locator("#versions [role=status]")).to_have_text("Version saved.")
+        context.set_offline(True)
+        page.reload()
+        expect(page.locator("#pad")).to_have_value("I seek the light\nI walk at night", timeout=30000)
+        assert dialogs == [] and popups == [], (dialogs, len(popups))
+        # A deliberate destructive action must remain protected; dismissing
+        # its confirmation is not an intrusive unsolicited popup.
+        page.tap("#padClear")
+        assert dialogs == ["confirm"]
+        expect(page.locator("#pad")).to_have_value("I seek the light\nI walk at night")

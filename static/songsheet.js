@@ -45,6 +45,7 @@ window.songSheet = (() => {
     "afterbegin",
     select("focusSound", "Match", [
       "End rhyme",
+      ["Singing", "Singing · sustained vowel"],
       "Beginning",
       ["Opening vowel", "Opening through first vowel"],
       ["First syllable", "First syllable (estimated)"],
@@ -90,6 +91,7 @@ window.songSheet = (() => {
         ["Flap", "Intervocalic T ≈ D · North America"],
         ["Cluster", "Drop final T/D after S, Z, N, F, K or L"],
         ["Sung", "Sing or rap · -ing → -in’"],
+        ["Rap", "Rap · -ing to -in’ and final cluster reduction"],
       ]) +
       select("stress", "Ending stress", [
         ["", "Any"],
@@ -991,6 +993,11 @@ window.songSheet = (() => {
   function matchSounds(x, tail, strip, isV) {
     if (x.opening)
       return x.opening + (x.type === "First syllable" ? " · estimated boundary" : "");
+    if (["Sustained vowel", "Approximate vowel glide"].includes(x.type)) {
+      const nucleus = p => p.findLast(v => v.endsWith("1")) || p.findLast(v => v.endsWith("2"));
+      return "Held vowel estimate · " + strip(nucleus(x.adjustedQuery)) + " → " +
+        strip(nucleus(x.adjustedWord)) + " · not exact rhyme";
+    }
     if (x.type === "Beginning") {
       const first = x.adjustedWord.slice(0, 2).map(strip);
       const secondMatches = first.length === 2 && first[1] === strip(x.adjustedQuery[1] || "");
@@ -1048,9 +1055,9 @@ window.songSheet = (() => {
       esc(why) +
       "</strong><br>" +
       (x.dropped ? "Uses a reading of your search without the final " + esc(x.dropped) + " sound.<br>" : "") +
-      (value("accent") === "Cluster" && x.adjustedQuery.length < x.original.length
+      (["Cluster", "Rap"].includes(value("accent")) && x.adjustedQuery.length < x.original.length
         ? "Search omits final " + esc(x.original.at(-1)) + " in this sound adjustment.<br>" : "") +
-      (value("accent") === "Cluster" && x.adjustedWord.length < x.raw.length
+      (["Cluster", "Rap"].includes(value("accent")) && x.adjustedWord.length < x.raw.length
         ? "Result omits final " + esc(x.raw.at(-1)) + " in this sound adjustment.<br>" : "") +
       (x.regional && x.adjustedQuery.join(" ") !== x.original.join(" ")
         ? "Adjusted search · " + phones(x.original) + " → " + phones(x.adjustedQuery) + "<br>"

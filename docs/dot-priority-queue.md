@@ -9,8 +9,8 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 | 1 | 0.1 | ✅ P108 — verified app name across development surfaces |
 | 2 | 6.15 | ✅ P109 — verified word details in one tap |
 | 3 | 6.19 | ✅ P110 — verified theme-independent phonetic result gate |
-| 4 | 17.74 | Straight quotes and additional spoken connectors |
-| 5 | 7.14 | No intrusive pop-ups |
+| 4 | 17.74 | Open: straight quotes, mixed-case titles and additional spoken connectors; preview search and pad tokenize differently. Continue independently. |
+| 5 | 7.14 | ✅ P116 — no unsolicited dialogs or windows in tested ordinary workflow |
 | 6 | 8.3 | Readable brown typography |
 | 7 | 8.6 | Contrast across interface states |
 | 8 | 7.11 | No horizontal scroll at zoomed sizes |
@@ -27,11 +27,11 @@ After queue 3, preserve the original queue numbers but prioritize closing intell
 
 | Queue number | Master ID | Scope |
 |---:|---|---|
-| 13 | 3.12 | Singing pronunciation |
-| 14 | 3.13 | Rapped pronunciation |
-| 15 | 11.10 | Missing features per competitor |
-| 16 | 11.12 | Develop and evaluate better solutions |
-| 17 | 11.13 | Overlooked songwriter needs |
-| 18 | 6.3 | Audio pronunciation on supported real voice providers |
+| 13 | 3.12 | ✅ P115 — recovered sustained vowel matching |
+| 14 | 3.13 | ✅ P115 — recovered combined reduction matching |
+| 15 | 11.10 | ✅ P114 — recovered eight-product feature-gap register |
+| 16 | 11.12 | ✅ P114 — verified private offline songwriting workflow |
+| 17 | 11.13 | ✅ P114 — researched five evidence-backed workflow needs |
+| 18 | 6.3 | Deferred: real English voice unavailable in headless Chromium; both formats verified local-only personal speech behavior with simulated voices (P115). Requires supported handset audio. |
 
 Queue 4 (17.74) may be necessary for performance pronunciations. Do not claim actual voice playback on an environment without a real English voice. All earlier queue items remain required.

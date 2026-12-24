@@ -66,6 +66,41 @@ All three products returned 18 of 18 reference words. Development counts and str
 
 Equivalent result lists still require access to the other named products. An independent listener panel and a fixed near-rhyme and phrase rubric remain necessary before comparing relevance, vocal delivery or creative ranking. The evidence so far supports testing easy access to a shorter list, visible sound distinctions, draft recovery and offline operation. These are distinct product behaviors to verify directly.
 
+## Feature-gap register by product · December 23, 2026
+
+The scope is public documentation and the observed free web paths above, not an exhaustive audit of subscription software. “Not established” is a research gap, not proof of absence.
+
+| Product | Confirmed gap or constraint | Additional behavior not established | Evaluation direction and source |
+| --- | --- | --- | --- |
+| RhymeZone | Exact list groups results by syllable; near and related results use separate search modes. | One-tap all-sense offline result inspection. | Compare access steps on small screens, not raw result count. [Help](https://www.rhymezone.com/help/) |
+| Rhymer | The sampled forget list did not contain the six brief-supplied phrases. | Personal lyric-line search and draft recovery. | Compare the same reference phrases in equivalent modes. [Forget results](https://www.rhymer.com/forget.html) |
+| RapPad | Blueprint guidance asks writers to use conventional spelling and line punctuation. | Explicit reversible performed-reading overrides that preserve written words. | Test dictionary and opt-in reductions on the same lyric. [Blueprint FAQ](https://www.rappad.co/blueprints/faq) |
+| MasterWriter | Web availability requires internet; tools and dictionaries are unavailable after subscription expiry. | Offline, account-free version recovery. | Test private draft, search and restores with network disconnected. [FAQ](https://masterwriter.com/songwriters/faqs/) |
+| LyricStudio | Suggestions may vary; selection guidance uses part of the draft as context. | Deterministic offline phonetic results with independent semantic gate. | Prove no automatic edits and no semantic-only leaks. [Selection guide](https://blog.lyricstudio.net/2021/02/14/lyricstudio-hidden-tricks/) |
+| B-Rhymes | Archived listing and anecdotal search failure reports; current live tool was not retrieved. | Current offline and accessibility capabilities. | Do not attribute current defects without a live equivalent workflow. [Archived listing](https://www.appbrain.com/app/b-rhymes-dictionary/com.brhymes.android) |
+| Songcraft | Public free plan limits songs to five; version history is documented as a Pro feature. | Local offline version recovery and explicit performed-reading search. | Test the same draft, snapshots and lookup without subscriptions. [Feature/plan overview](https://songcraft.io/) |
+| RhymeBrain | API warns generated readings may be inaccurate. | A complete mobile editor or local personal draft workflow. | Distinguish verified dictionary readings from estimates. [API](https://rhymebrain.com/api.html) |
+
+No claim of universal superiority follows from these public gaps; current paid experiences, listener assessment and handset performance remain outside this comparison.
+
+### Evaluated alternatives
+
+The P109 one-tap result expansion exposes 21 documented senses of “hot” together instead of leaving 20 collapsed after opening the first. P110 blocks every semantic-only result in rhyme-only mode across its 390 filter combinations. Neither metric claims comparable artistic relevance. The P114 320px private offline workflow was executed in both browser formats in three fresh contexts: enter and save the same tagged draft, run a private personal-line rhyme search, reopen offline, revise one line, decline a restore (keep the revision), approve a restore (recover the exact original), reload and verify no nonlocal request or lyric-bearing URL. This confirms device-local independent lookup and version recovery on the tested browsers. The public MasterWriter FAQ and Songcraft free-plan limits above are the documented constraints this workflow addresses, not a head-to-head evaluation of paid subscriptions. Actual Galaxy A16 performance and real voice playback remain unverified.
+
+## Overlooked songwriter workflows · December 23, 2026
+
+Qualitative evidence from experienced writers and educators identifies needs that vocabulary count alone does not establish. Convert each into a reproducible acceptance probe, not a claim that the feature is complete.
+
+| Need | Evidence and rationale | Acceptance direction |
+| --- | --- | --- |
+| Meaning first, rhyme second | [Stephen Sondheim interview](https://www.knau.org/2020-03-20/fresh-air-celebrates-broadway-legend-stephen-sondheim) describes selecting words by scanning dictionary lists and serving the thought. [Berklee lyric-writing guidance](https://online.berklee.edu/takenote/how-to-write-song-lyrics/) warns against forcing a rhyme. | Preserve the draft, surface alternatives with explicit definitions, allow optional exclusions and check whether the intended meaning survives revisions. |
+| Rhyme strength as an expressive choice | [Pat Pattison on prosody](https://online.berklee.edu/takenote/prosody-in-music-and-songwriting/) relates rhyme choices to stability and emotion. | Offer clear distinctions among exact, close and vowel-only matches; independent listener ratings of emotional fit remain open. |
+| Sung sound rather than page spelling | [Jonathan Meiburg interview](https://www.songwritersonprocess.com/blog/2011/04/13/jonathan-meiburg-shearwater) discusses vowel and consonant placement in singing. [Nicole Atkins interview](https://www.songwritersonprocess.com/blog/2011/03/02/nicole-atkins) describes placeholder sounds before words. | Test explicit sustained-vowel and performed-reading searches. Do not present a dictionary estimate as actual sung delivery. Preserve placeholders and punctuation. |
+| Iteration without losing alternatives | [Carl Newman interview](https://www.songwritersonprocess.com/blog/2015/2/5/carl-newman) discusses alternate verses and revisions around performance; [Alicia Witt interview](https://www.songwritingmagazine.co.uk/interviews/alicia-witt) describes fitting phrases to melodies. | Verify saved versions and restoration of exact original text offline; assess meter and word-count changes line by line rather than automatically replacing lyrics. |
+| Performer-dependent cadence | [Kyle Adams, rap flow analysis](https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.php) examines interactions between rhythm, rhyme and performance. | Use standalone performer tags, alternate lines, and test spoken variants without treating tags as lyric lines or changing the original. Audio interpretation and listener validation remain distinct requirements. |
+
+These are researched workflow opportunities, not a representative survey or a completed implementation. A tag-aware five-line alternating-rhyme exercise can compare a fifth ending matching either preceding pair, an incorrect ending, and a one-line word-count mismatch. Use synthetic text for the fixture, preserve the actual source verbatim, and distinguish failures from writer-selected exceptions.
+
 ## Release and recovery
 
 The main-branch workflow verifies tests before rebuilding Pages. Confirm the release by comparing the deployed service worker version and scripts against a fresh production build. Revert the release commits in reverse order to restore the previous UI without changing the app ID or clearing user storage. The previous production revision is 90f601bf47d2b256411bccbc715fdf39a2b900bc.

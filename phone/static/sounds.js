@@ -143,7 +143,29 @@ window.SoundSearch = (() => {
       p.map((x, i) =>
         i === p.length - 1 && x === "NG" && p[i - 1] === "IH0" ? "N" : x,
       ),
+    Rap: (p) => accents.Cluster(accents.Sung(p)),
   };
+  // The vowel normally available to sustain is the last primary-stressed
+  // nucleus, or the last secondary-stressed nucleus if there is no primary.
+  // A held vowel is not proof of an exact rhyme, nor a prediction of melody.
+  const sustainedVowel = p => (p.findLast(x => x.endsWith("1")) ||
+    p.findLast(x => x.endsWith("2")) || "").replace(/[12]$/, "");
+  const sustainedMatch = (a, b) => {
+    const x = sustainedVowel(a), y = sustainedVowel(b);
+    if (!x || !y) return 0;
+    if (x === y) return 86;
+    return [x, y].sort().join(" ") === "AW AY" ? 70 : 0;
+  };
+  // The index is unadjusted: include both source vowels for mergers.
+  // Context-dependent adjustments are then checked on the full reading.
+  function sustainedBucket(key, anchor, accent) {
+    if (!anchor || key.startsWith("u:")) return false;
+    const raw = key.split(" ")[0];
+    const pair = ({Nonrhotic:["AH","ER"], North:["UH","AH"],
+      PinPen:["IH","EH"], Merged:["AA","AO"]})[accent];
+    return !!sustainedMatch([anchor+"1"], [raw+"1"]) ||
+      !!(pair && raw === pair[1] && sustainedMatch([anchor+"1"], [pair[0]+"1"]));
+  }
   async function run(text, o = {}) {
     await window.RHYME_READY;
     const {
@@ -291,6 +313,11 @@ window.SoundSearch = (() => {
               tokens: chunk.tokens,
             });
           }
+        } else if (focus === "Singing") {
+          // The phone index also starts at the final stressed anchor.
+          const anchor = sustainedVowel(target);
+          if (anchor) for (const [key, ids] of W.idx.asson)
+            if (sustainedBucket(key, anchor, o.accent)) collect(ids);
         } else if (
           focus === "Beginning" ||
           focus === "Alliteration" ||
@@ -425,7 +452,10 @@ window.SoundSearch = (() => {
           let type = "",
             strength = 0;
           if (mode !== "Related words only") {
-            if (focus === "Alliteration") {
+            if (focus === "Singing") {
+              strength = sustainedMatch(target, ph);
+              if (strength) type = strength === 86 ? "Sustained vowel" : "Approximate vowel glide";
+            } else if (focus === "Alliteration") {
               const onset = (p) => p.slice(0, p.findIndex(isV)).join(" ");
               if (onset(target) && onset(ph) === onset(target)) {
                 strength = 86;

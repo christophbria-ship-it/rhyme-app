@@ -50,6 +50,7 @@ window.songSheet = (() => {
     "afterbegin",
     select("focusSound", "Match", [
       "End rhyme",
+      ["Singing", "Singing · sustained vowel"],
       "Beginning",
       "Alliteration",
       "Assonance",
@@ -90,6 +91,7 @@ window.songSheet = (() => {
         ["Flap", "Intervocalic T ≈ D · North America"],
         ["Cluster", "Drop final T/D after S, Z, N, F, K or L"],
         ["Sung", "Sing or rap · -ing → -in’"],
+        ["Rap", "Rap · -ing to -in’ and final cluster reduction"],
       ]) +
       select("stress", "Ending stress", [
         ["", "Any"],
@@ -712,7 +714,9 @@ window.songSheet = (() => {
         " · " +
         x.strength +
         "/100 · " +
-        (["Beginning", "Alliteration"].includes(x.type)
+        (["Sustained vowel", "Approximate vowel glide"].includes(x.type)
+          ? "Held vowel estimate · not exact rhyme"
+          : ["Beginning", "Alliteration"].includes(x.type)
           ? x.original[0] + " → " + x.raw[0]
           : ending(x.adjustedQuery) + " → " + ending(x.adjustedWord))
       : "Meaning association only";
@@ -724,9 +728,9 @@ window.songSheet = (() => {
       "<strong>" +
       esc(why) +
       "</strong><br>" +
-      (value("accent") === "Cluster" && x.adjustedQuery.length < x.original.length
+      (["Cluster", "Rap"].includes(value("accent")) && x.adjustedQuery.length < x.original.length
         ? "Search omits final " + esc(x.original.at(-1)) + " in this sound adjustment.<br>" : "") +
-      (value("accent") === "Cluster" && x.adjustedWord.length < x.raw.length
+      (["Cluster", "Rap"].includes(value("accent")) && x.adjustedWord.length < x.raw.length
         ? "Result omits final " + esc(x.raw.at(-1)) + " in this sound adjustment.<br>" : "") +
       (x.regional && x.adjustedQuery.join(" ") !== x.original.join(" ")
         ? "Adjusted search · " + phones(x.original) + " → " + phones(x.adjustedQuery) + "<br>"
@@ -764,15 +768,43 @@ window.songSheet = (() => {
     if ("speechSynthesis" in window) {
       const audio = document.createElement("button");
       audio.className = "ghost";
-      audio.textContent = "Hear word";
+      const personal = x.record.conf === "line";
+      audio.textContent = personal ? "Hear line" : "Hear word";
+      const feedback = document.createElement("small");
+      feedback.setAttribute("role", "status");
+      let attempt = 0;
       audio.onclick = () => {
-        const u = new SpeechSynthesisUtterance(x.word);
-        u.lang = "en-US";
-        u.onerror = () => (audio.textContent = "Voice unavailable");
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
+        const id = ++attempt;
+        feedback.textContent = "";
+        try {
+          // Recheck on every tap because mobile voice lists can load late.
+          const local = speechSynthesis.getVoices().filter(v =>
+            v.localService && /^en(?:[-_]|$)/i.test(v.lang));
+          const voice = local.find(v => /^en-US$/i.test(v.lang)) || local[0];
+          if (personal && !voice) {
+            feedback.textContent = "Your lyrics need a local English voice. Try again when one is available.";
+            return;
+          }
+          const u = new SpeechSynthesisUtterance(x.word);
+          if (voice) u.voice = voice;
+          u.lang = voice?.lang || "en-US";
+          u.onerror = event => {
+            if (id === attempt && !["interrupted", "canceled"].includes(event.error))
+              feedback.textContent = "Voice unavailable. Try again.";
+          };
+          speechSynthesis.cancel();
+          speechSynthesis.speak(u);
+        } catch (error) {
+          feedback.textContent = "Voice unavailable. Try again.";
+          console.warn("Speech playback failed", error.name);
+        }
       };
-      info.querySelector(".actions").append(audio);
+      info.querySelector(".actions").append(audio, feedback);
+      if (x.record.prons.some(p => p !== x.raw) || personal) {
+        const note = document.createElement("small");
+        note.textContent = "Your device may pronounce this differently.";
+        audio.after(note);
+      }
     }
     const box = info.lastChild;
     if (x.record.conf === "line") {

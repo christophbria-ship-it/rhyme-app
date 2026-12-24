@@ -118,8 +118,8 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 3.9 Recognize stretched vowels · **P28**
 - [x] 3.10 Handle connected speech in tested contractions · **L**
 - [x] 3.11 Apply selected regional sound changes · **I**
-- [ ] 3.12 Handle singing pronunciation
-- [ ] 3.13 Handle rap pronunciation
+- [x] 3.12 Handle singing pronunciation · **P115**
+- [x] 3.13 Handle rap pronunciation · **P115**
 - [x] 3.14 Handle natural speech compression in the tested phrase · **L**
 - [x] 3.15 Compare cadence and rhythmic compatibility · **F**
 - [x] 3.16 Let writers deliberately bend pronunciation with Read as · **L**
@@ -224,7 +224,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.11 No horizontal scrolling in remaining states including zoom
 - [ ] 7.12 No clutter
 - [x] 7.13 No excessive animations · **P78**
-- [ ] 7.14 No intrusive pop-ups
+- [x] 7.14 No intrusive pop-ups · **P116**
 - [ ] 7.15 No frustrating double taps
 - [ ] 7.16 No accidental loss of searches
 - [ ] 7.17 No keyboard obstruction
@@ -330,10 +330,10 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 11.7 Research additional leading rhyme and songwriting products · **P74**
 - [x] 11.8 Document each competitor’s strengths · **P74**
 - [x] 11.9 Document each competitor’s weaknesses · **P74**
-- [ ] 11.10 Document missing features per competitor
+- [x] 11.10 Document missing features per competitor · **P114**
 - [x] 11.11 Document recurring user complaints with evidence · **P74**
-- [ ] 11.12 Independently develop and evaluate better solutions
-- [ ] 11.13 Continue investigating overlooked needs of experienced songwriters
+- [x] 11.12 Independently develop and evaluate better solutions · **P114**
+- [x] 11.13 Continue investigating overlooked needs of experienced songwriters · **P114**
 
 ## 12. Testing and quality assurance
 

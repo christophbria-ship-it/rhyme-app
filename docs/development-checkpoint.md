@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-December 23, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P110, 293 are checked and 216 remain. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
+December 24, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P116, 299 are checked and 210 remain. Recovered after cloud workspace reset; this local checkpoint is based on remote P110. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
 
-Dot takeover queue items 1–3 verified. P107 hosted test run 51351860608 passed; P108 run 51352960850 has one failure in the existing 320px touch-size regression. Investigate the failure without reducing the 48px acceptance gate. User requested prioritizing completion of intelligent sound matching, competitor research and dictionary/thesaurus (see [priority queue](dot-priority-queue.md)). Next work: 3.12 singing pronunciation, 3.13 rapped pronunciation; then 11.10, 11.12, 11.13; 6.3 remains device-dependent where a real voice is unavailable. The P56 sample identity remains unresolved for 17.80.
+Queue 1–3, 5, and 13–17 are verified. P114 verifies competitor research (13/13), with 35 focused cases passing in two runs including three passes each for the new private offline workflow and all three larger-text touch widths. P115 passed all six final singing/rap cases. The preview voice-notice overflow is corrected; all 12 final performance and voice safeguard trials passed. Queue 18 (6.3) is blocked on a real English voice provider: headless Chromium reports an empty voice list. No deployment. P116 verified the no-unsolicited-dialog workflow in both formats. Continue queue 4, then 6–12; actual Galaxy A16 speech stays deferred to device acceptance; the P56 sample identity remains unresolved for 17.80.
 
 ## Independent work
 

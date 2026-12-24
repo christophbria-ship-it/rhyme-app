@@ -303,8 +303,11 @@ summary {
   font: 400 0.8rem/1.4 system-ui;
   white-space: nowrap;
 }
-#results span small {
+#results span small,
+#results .info small {
   white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .duplicate,
 #results .star {
