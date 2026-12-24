@@ -12252,3 +12252,28 @@ def test_compact_primary_and_phone_dictionary_bytes_match(site_url):
         digest="sha256-"+base64.b64encode(hashlib.sha256(data).digest()).decode("ascii")
         assert primary["integrity"][name]==phone["integrity"][name]==digest
         assert primary["bytes"][name]==phone["bytes"][name]==len(data)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
+    import hashlib
+    from pathlib import Path
+    ledger=json.loads((Path(ROOT)/"docs/echo-optimization-p250.json").read_text())
+    fmt="phone" if scope else "primary"
+    reference=next(r for r in ledger["skip_keys"] if r["format"]==fmt and r["variant"]=="baseline" and r["width"]==320)
+    pages=[(r["query"],r["options"]) for r in reference["rows"]]
+    with browser.new_context(viewport={"width":320,"height":780},service_workers="block") as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        result=page.evaluate("""async cases=>{
+            const out=[];
+            for(const [q,opts] of cases){
+                const r=await SoundSearch.run(q,{focus:"Vowel echoes",...opts});
+                out.push(r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]));
+            }
+            return out;
+        }""",pages)
+        for observed,expected in zip(result,reference["rows"],strict=True):
+            digest=hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()
+            assert len(observed)==expected["count"] and digest==expected["sha256"],(scope,expected["query"],expected["options"])

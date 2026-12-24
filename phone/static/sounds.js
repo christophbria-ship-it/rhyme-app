@@ -159,7 +159,8 @@ window.SoundSearch = (() => {
   function echoKey(ph) {
     let last = -1;
     for (let i = ph.length - 1; i >= 0; i--) {
-      if (!/[012]$/.test(ph[i])) continue;
+      const phone=ph[i], stress=phone[phone.length-1];
+      if (stress!=="0" && stress!=="1" && stress!=="2") continue;
       if (last >= 0)
         return ph[i].slice(0, -1) + " " + ph[last].slice(0, -1) +
           " " + ph.slice(last + 1).join(" ");
@@ -784,12 +785,15 @@ window.SoundSearch = (() => {
             (o.end && strip(ph.at(-1)) !== o.end.toUpperCase())
           )
             continue;
-          const ck = keys(ph),
+          // Vowel echoes have their own exact two-vowel-and-coda test above.
+          // Do not derive unused end-rhyme keys or stress anchors; retain the
+          // tail whenever the writer explicitly requests an ending-size filter.
+          const ck = echo ? null : keys(ph),
             m = matched(target, ph),
-            ct = tail(ph),
-            same = ck.perfect === k.perfect,
-            asson = k.asson === ck.asson,
-            cons = k.conson === ck.conson && /[^* ]/.test(k.conson),
+            ct = echo && !o.endingSize ? null : tail(ph),
+            same = !echo && ck.perfect === k.perfect,
+            asson = !echo && k.asson === ck.asson,
+            cons = !echo && k.conson === ck.conson && /[^* ]/.test(k.conson),
             exact = same && pattern(ct) === pattern(end);
           if (m < strictMinimum) continue;
           if (o.endingSize) {
