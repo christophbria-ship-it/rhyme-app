@@ -4162,11 +4162,12 @@ def test_corrupt_related_vectors_offline(browser, site_url):
     page.close()
 
 
-def test_wrong_emotion_and_phrase_content(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_wrong_emotion_and_phrase_content(browser, site_url, scope):
     page = browser.new_page(service_workers="block")
     page.route("**/data/feelings.json", lambda r: r.fulfill(json={"Grief": ["jet"]}))
     page.route("**/data/expressions.json", lambda r: r.fulfill(json={"never met": "IH1 T"}))
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     retry = page.get_by_role("button", name="Retry search")
     expect(retry).to_be_visible(timeout=30000)
     expect(page.locator("#status")).to_contain_text("Phrases unavailable")
@@ -5222,17 +5223,20 @@ def test_search_and_line_touch_targets_with_larger_text(browser, site_url, width
 
         def check(selectors):
             sizes = {selector: page.locator(selector).first.bounding_box() for selector in selectors}
-            # Mobile viewport coordinates can report a 48px layout box as
-            # 47.99999237060547. Check layout dimensions independently and
-            # round only that coordinate noise, well below a layout subpixel.
+            # Mobile viewport coordinates can report an actual 48px box as
+            # 47.99993896484375. Browser layout granularity is ~1/64 CSS px;
+            # reserve only 1/1024px for coordinate noise, not a smaller target.
+            epsilon = 1 / 1024
             layout = {selector: page.locator(selector).first.evaluate(
-                "el => ({height: el.offsetHeight, width: el.offsetWidth})"
+                "el => ({height:el.offsetHeight,width:el.offsetWidth,rectHeight:el.getBoundingClientRect().height,rectWidth:el.getBoundingClientRect().width})"
             ) for selector in selectors}
             for selector in selectors:
                 size, box = layout[selector], sizes[selector]
                 assert size["height"] >= 48 and size["width"] >= 48, (
                     f"{selector}: layout {size}, bounding box {box}")
-                assert box and round(box["height"], 4) >= 48 and round(box["width"], 4) >= 48, (
+                assert size["rectHeight"] >= 48-epsilon and size["rectWidth"] >= 48-epsilon, (
+                    f"{selector}: DOM layout {size}")
+                assert box and box["height"] >= 48-epsilon and box["width"] >= 48-epsilon, (
                     f"{selector}: layout {size}, bounding box {box}")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -7167,3 +7171,63 @@ def test_phone_definition_source_bytes_and_embedded_digests(site_url):
         payload=(root/"phone"/path).read_bytes()
         digest="sha256-"+base64.b64encode(hashlib.sha256(payload).digest()).decode("ascii")
         assert manifest["integrity"][path]==digest and digest in shim,path
+
+def test_expression_bank_contains_only_verified_token_readings(site_url, engine):
+    from pathlib import Path
+    from build_lexicon import expression_has_verified_phones, reviewed_expression
+    root=Path(ROOT)/"site"
+    primary=json.loads((root/"data/expressions.json").read_text())
+    preview=json.loads((root/"phone/data/expressions.json").read_text())
+    assert primary==preview
+    assert len(primary)>=12000
+    for phrase,reading in primary.items():
+        assert all(engine.info[token]["conf"] in ("dict","derived") for token in phrase.split()),phrase
+        assert expression_has_verified_phones(phrase,reading,engine.info),(phrase,reading)
+        assert reviewed_expression(phrase,reading,engine.info)==reading,(phrase,reading)
+    assert primary["go batshit"].endswith("B AE1 T SH IH2 T")
+    assert "EH1 M" not in primary["shoot 'em up"]
+    assert reviewed_expression("made zzqxnight","M EY1 D N AY1 T",engine.info) is None
+    assert reviewed_expression("go vlog","G OW1 V L AA1 G",engine.info) is None
+    assert reviewed_expression("go batshit","G OW1 B AE1 CH AH0 T",engine.info)==primary["go batshit"]
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_no_invented_lexical_results_or_phrases_offline(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        context.set_offline(True)
+        page.evaluate("""async ()=>{
+            const {W}=soundData();
+            const queries=["forget","night","purple","silver","month","truth","love","vlog","loooove","aight","shite","zzqxnight"];
+            for(const query of queries){
+                for(const kind of ["Words","Phrases"]){
+                    const result=await SoundSearch.run(query,{kind,range:24});
+                    for(const row of result.rows){
+                        if(row.record.conf==="phrase"){
+                            if(row.word.split(" ").some(w=>!["dict","derived"].includes(W.info.get(w)?.conf)))
+                                throw Error("Unverified phrase "+row.word);
+                        }else if(!["dict","derived"].includes(row.record.conf)||!W.info.has(row.word)){
+                            throw Error("Unverified lexical result "+row.word);
+                        }
+                    }
+                }
+            }
+            const data=await SoundSearch.run("night",{kind:"My lyric lines",range:100,
+                lyrics:"blue zzqxnight\\nbright light\\nwe vlog tonight\\nI know the light"});
+            if(data.rows.some(row=>row.word.includes("zzqxnight")||row.word.includes("vlog")))
+                throw Error("Unverified personal line admitted");
+            const suggestions=await (await fetch("api/suggest?verified_words=1&q=zzqx")).json();
+            if(suggestions.suggestions.length)throw Error("Invented word in autocomplete");
+            const verified=await (await fetch("api/verify",{method:"POST",body:JSON.stringify({
+                word:"night",items:["zzqxnight","vlog light","light","we went bright"]
+            })})).json();
+            if(verified.items.some(row=>row.text.includes("zzqx")||row.text.includes("vlog"))||
+                !verified.items.some(row=>row.text==="light"))throw Error("Unverified brainstorm result");
+        }""")
+        page.fill("#q","zzqxnight")
+        page.press("#q","Enter")
+        expect(page.locator("#status")).to_contain_text("Unknown words")
+        expect(page.locator("#results .w")).to_have_count(0)
+        expect(page.locator("#q")).to_have_value("zzqxnight")

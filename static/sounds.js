@@ -39,7 +39,7 @@ window.SoundSearch = (() => {
           throw Error("Invalid phrase pronunciation");
         const ph = raw.split(" "),
           tokens = word.split(" ");
-        if (tokens.some((t) => !W.info.has(t) || W.info.get(t).conf === "g2p"))
+        if (tokens.length < 2 || tokens.some(t => !W.info.has(t) || !["dict", "derived"].includes(W.info.get(t).conf)))
           continue;
         const firstReading = W.info.get(tokens[0]).prons.find(p =>
           p.length < ph.length && p.every((phone, i) =>

@@ -62,13 +62,57 @@ def inflection_references(shards, info, exceptions):
     return aliases
 
 
+def expression_has_verified_phones(text, raw, info):
+    """Can every phone be accounted for by the exact known token spellings?"""
+    tokens = text.split()
+    if len(tokens) < 2 or any(t not in info or info[t]["conf"] not in ("dict", "derived") for t in tokens):
+        return False
+    if not isinstance(raw, str) or not raw.strip():
+        return False
+    phones = raw.split()
+    if any(not re.fullmatch(r"[A-Z]+[012]?", p) for p in phones):
+        return False
+    plain = [p.translate(_STRESS_DIGITS) for p in phones]
+    offsets = {0}
+    for token in tokens:
+        following = set()
+        for offset in offsets:
+            for reading in info[token]["prons"]:
+                base = reading.translate(_STRESS_DIGITS).split()
+                if plain[offset:offset+len(base)] == base:
+                    following.add(offset+len(base))
+        offsets = following
+        if not offsets:
+            break
+    return len(plain) in offsets
+
+
+def reviewed_expression(text, raw, info):
+    """Preserve an attested reading or recombine only current verified tokens."""
+    tokens = text.split()
+    if len(tokens) < 2 or any(t not in info or info[t]["conf"] not in ("dict", "derived") for t in tokens):
+        return None
+    if expression_has_verified_phones(text, raw, info):
+        return raw
+    # Preserve the exact dictionary spelling, including leading apostrophes.
+    # The generic phrase helper otherwise strips 'em to the unrelated em.
+    from engine import phrase_phones
+    current = phrase_phones(tokens, info, lyric_key=lambda token: token)
+    result = " ".join(current) if current else None
+    if not expression_has_verified_phones(text, result, info):
+        raise ValueError(f"Cannot verify expression reading: {text}")
+    return result
+
+
 def build(out, info):
     out = Path(out) / 'data'
     phrases = {}
     for file in sorted((ROOT / 'data/assoc').glob('p-*.json')):
         for text, phones, src in json.loads(file.read_text()):
             if src == 'wikt' and re.fullmatch("[a-z'-]+( [a-z'-]+)+", text):
-                phrases[text] = phones
+                reviewed = reviewed_expression(text, phones, info)
+                if reviewed is not None:
+                    phrases[text] = reviewed
     for text in ("better yet|never met|place your bet|heavy debt|breaking a sweat|something i said|"
                  "hard to forget|no regret|not quite yet|out of breath|ready set|door hinge|"
                  "four inch|spilled ink|still hurt|in the middle|out of time|on the run|"
@@ -76,8 +120,8 @@ def build(out, info):
                  "all around|set me free|let it be|over the hill|under the sun|"
                  "i remember every word you said|we danced until the morning light|"
                  "i never thought we'd meet again|you left me standing in the rain").split('|'):
-        if all(w in info for w in text.split()):
-            phrases[text] = ' '.join(info[w]['prons'][0] for w in text.split())
+        if all(w in info and info[w]["conf"] in ("dict", "derived") for w in text.split()):
+            phrases[text] = " ".join(info[w]["prons"][0] for w in text.split())
     (out / 'expressions.json').write_text(json.dumps(phrases, separators=(',', ':')))
     archive = ROOT / 'data/wordnet.zip'
     if not archive.exists():

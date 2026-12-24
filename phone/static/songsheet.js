@@ -447,6 +447,20 @@ window.songSheet = (() => {
     search();
     scrollTo(0, 0);
   }
+  function offerRetry(word) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "ghost";
+    retry.textContent = "Retry search";
+    retry.style.minHeight = "48px";
+    retry.onclick = () => {
+      ctrl?.abort();
+      ctrl = new AbortController();
+      returning = snapshot();
+      find(word, ctrl.signal);
+    };
+    status.append(retry);
+  }
   async function find(word, signal) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
@@ -564,7 +578,7 @@ window.songSheet = (() => {
         filter.accent ? "Adjusted sounds · " + adjustmentName(filter.accent) + " (approximate rule)" : "",
         filter.genre && filter.genre !== "Any" ? filter.genre + " vocabulary favored" : "",
         offline ? "Related data unavailable. Reconnect to retry." : "",
-        phraseError ? "Phrases unavailable. Reload to retry." : "",
+        phraseError ? "Phrases unavailable." : "",
       ].filter(Boolean);
       status.dataset.state = rows.length ? "done" : "empty";
       status.innerHTML =
@@ -580,6 +594,7 @@ window.songSheet = (() => {
             " syll."
           : "") +
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
+      if (offline || phraseError) offerRetry(word);
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
@@ -756,7 +771,8 @@ window.songSheet = (() => {
       if (!signal.aborted) {
         window.deviceHealth?.log("Search", e);
         console.error(new Date().toISOString(), e);
-        showErr("Search unavailable. Reload to retry. " + e.message);
+        if(window.soundData().W){showErr("Search unavailable. "+e.message);offerRetry(word)}
+        else showErr("Dictionary unavailable. Reload to retry. "+e.message);
       }
     }
   }

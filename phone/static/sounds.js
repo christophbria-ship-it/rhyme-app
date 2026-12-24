@@ -1,27 +1,32 @@
 // Search the static dictionary by sound. Keep the original API for line and pad tools.
 window.SoundSearch = (() => {
-  const expressions = fetch("data/expressions.json")
-    .then((r) => r.json())
-    .catch((e) => {
-      console.error("Phrase index", e);
-      return null;
-    });
-  let moodData;
+  let extras, phraseRequest, moodData;
+  async function phraseIndex(W,keys) {
+    if(extras)return extras;
+    if(!phraseRequest){
+      phraseRequest=window.soundData().optionalData("data/expressions.json","json","Phrases").then(data=>{
+        if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Invalid phrase index");
+        const index=new Map();
+        for(const [word,raw] of Object.entries(data)){
+          if(typeof raw!=="string"||!raw.trim())throw Error("Invalid phrase pronunciation");
+          const tokens=word.split(" "),ph=raw.split(" ");
+          if(tokens.length<2||tokens.some(t=>!W.info.has(t)||!["dict","derived"].includes(W.info.get(t).conf)))continue;
+          add(index,keys(ph).asson,[word,{prons:[ph],freq:Math.min(...tokens.map(t=>W.info.get(t).freq)),pos:[],conf:"phrase"}]);
+        }
+        if(!index.size)throw Error("Empty phrase index");
+        extras=index;return extras;
+      }).catch(error=>{window.deviceHealth?.log("Phrase index",error);return null}).finally(()=>{phraseRequest=null});
+    }
+    return phraseRequest;
+  }
   async function emotionalWords(name) {
     if (!name) return null;
     if (!moodData) {
-      const response = await fetch("data/feelings.json");
-      if (!response.ok) throw Error("Emotion vocabulary unavailable");
-      const data = await response.json();
-      moodData = new Map(
-        Object.entries(data).map(([name, words]) => [name, new Set(words)]),
-      );
+      const data=await window.soundData().optionalData("data/feelings.json","json","Emotion vocabulary");
+      moodData = new Map(Object.entries(data).map(([name, words]) => [name, new Set(words)]));
     }
     return moodData.get(name);
   }
-  let extras,
-    alternate,
-    phraseError = false;
   const add = (map, k, v) => {
     if (!map.has(k)) map.set(k, []);
     map.get(k).push(v);
@@ -221,27 +226,7 @@ window.SoundSearch = (() => {
       relatedCore,
       tail,
     } = window.soundData();
-    if (!extras) {
-      const data = await expressions;
-      phraseError = !data;
-      extras = new Map();
-      alternate = W.alternate;
-      for (const [word, raw] of Object.entries(data || {})) {
-        const ph = raw.split(" "),
-          tokens = word.split(" ");
-        if (tokens.some((t) => !W.info.has(t) || W.info.get(t).conf === "g2p"))
-          continue;
-        add(extras, keys(ph).asson, [
-          word,
-          {
-            prons: [ph],
-            freq: Math.min(...tokens.map((t) => W.info.get(t).freq)),
-            pos: [],
-            conf: "phrase",
-          },
-        ]);
-      }
-    }
+    const alternate=W.alternate;
     const connected = (input) =>
       input
         .replace(/\bgoing to\b/gi, "gonna")
@@ -275,7 +260,7 @@ window.SoundSearch = (() => {
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
-    const result = { ...query, rows: [], phraseError };
+    const result = { ...query, rows: [], phraseError:false };
     if (!last || !variants.length) {
       if (last.length > 2)
         result.spelling = W.words
@@ -291,6 +276,9 @@ window.SoundSearch = (() => {
           .slice(0, 5);
       return result;
     }
+    const wantsPhrases=mode!=="Related words only"&&o.kind!=="Words"&&o.kind!=="My lyric lines";
+    const phrases=wantsPhrases?await phraseIndex(W,keys):null;
+    result.phraseError=wantsPhrases&&!phrases;
     let themed = W.tsets[o.theme],
       related = new Set();
     if (mode !== "Rhymes only" || o.theme === "related") {
@@ -420,8 +408,8 @@ window.SoundSearch = (() => {
               pool.set(w, W.info.get(w));
           }
         }
-        if (o.kind !== "Words" && o.kind !== "My lyric lines")
-          for (const [v, items] of extras)
+        if (phrases)
+          for (const [v, items] of phrases)
             if (
               v === k.asson ||
               (wide >= 18 && v === strip(end[secondary] || "")) ||

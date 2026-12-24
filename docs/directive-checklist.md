@@ -102,7 +102,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.34 Clearly identify regional matches · **P131**
 - [x] 2.35 Clearly identify unconventional matches · **P135**
 - [ ] 2.36 Exclude meaningless padding
-- [ ] 2.37 Exclude invented words
+- [x] 2.37 Exclude invented words · **P141**
 - [ ] 2.38 Exclude irrelevant results
 
 ## 3. Intelligent sound matching
@@ -214,7 +214,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.1 Design primarily for smartphones including Samsung Galaxy A16
 - [x] 7.2 Verify mobile-first layout in portrait and landscape · **P70**
 - [ ] 7.3 Effortless one-handed operation
-- [x] 7.4 Large comfortable touch targets throughout · **P79**, **P84**
+- [x] 7.4 Large comfortable touch targets throughout · **P79**, **P84**, **P141** coordinate precision correction
 - [ ] 7.5 Immediate search response
 - [x] 7.6 Minimal typing · **P130**
 - [ ] 7.7 Logical navigation
@@ -970,3 +970,7 @@ Unknown or estimated readings remain explicit estimates for search exploration, 
 ### P140 · Source-backed and integrity-checked definitions
 
 The preview uses the exact same canonical WordNet definition shards and reviewed form references, with embedded hashes. Both formats reject modified data and distinguish absent entries from source outages. Three repetitions of ten cases passed 30/30, and six additional offline/source regressions passed. See [acceptance evidence](acceptance.md).
+
+### P141 · Verified lexical and phrase membership
+
+Audit of 12,781 expression records removed 289 unknown/estimated-token entries from the exported bank and replaced six obsolete sequences using only verified token readings. Final 12,492 phrases all pass exact token/phoneme checks. Both formats reject modified phrase data and unverified lexical results. 21 repeated tests, four offline/source regressions and nine touch-target measurement checks passed. See [acceptance evidence](acceptance.md).
