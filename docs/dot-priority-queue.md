@@ -173,4 +173,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 134 | 14.12 | ✅ P240 — direct one-tap empty-filter/shortlist recovery, preserves query/draft/bank/appearance; 54/54 core tasks, 60 static +312 nonbrowser. |
 | 135 | 14.13 | ✅ P241 — strict 30,000 query oracle /814,038 matched rows; restored 1,855 omitted adjusted embedded matches across four phone queries, 72 oracle cases exact, 51 static +312 nonbrowser. |
 | 136 | 14.14 | ✅ P242 — padded and aligned rank explanation, 216 responsive detail states across both formats, 44 final static +312 nonbrowser, physical eye-fatigue still open. |
-| 137 | 14.15 | Repeat songwriter frustration review: inspect actual save/insert/edit/recovery workflows and repair reproducible obstacles. |
+| 137 | 14.15 | ✅ P243 — ten actual punctuation insertion failures repaired; 132 exact insertions/undos, 36/36 final songwriter workflows, 28 static +312 nonbrowser. |
+| 138 | 14.16 | Evaluate songwriter choice against existing competitor evidence and actual tested product workflows; no blanket superiority claim. |

@@ -415,8 +415,8 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 14.11 Repeat the speed review · **P239**
 - [x] 14.12 Repeat the simplicity review · **P240**
 - [x] 14.13 Repeat the accuracy review · **P241**
-- [x] 14.14 Repeat the readability review
-- [ ] 14.15 Repeat the songwriter frustration review
+- [x] 14.14 Repeat the readability review · **P242**
+- [x] 14.15 Repeat the songwriter frustration review · **P243**
 - [ ] 14.16 Evaluate why a songwriter would choose this app over competing products
 - [ ] 14.17 Implement and verify every worthwhile improvement reasonably achievable
 - [ ] 14.18 Avoid claims of perfection or worldwide superiority without supporting measurements

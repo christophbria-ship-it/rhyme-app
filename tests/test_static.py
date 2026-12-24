@@ -12086,3 +12086,57 @@ def test_rank_explanation_readable_at_phone_widths(browser, site_url, scope, fon
                     assert ranking.inner_text()==original
         ranking.locator("summary").tap()
         expect(ranking).not_to_have_attribute("open","")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_writer_insert_preserves_existing_punctuation_and_undo(browser,site_url,scope):
+    """A saved/selected rhyme must not introduce embarrassing punctuation edits."""
+    fixtures=[
+        ("I remember the night.","night","I remember the regret."),
+        ("I remember (night).","night","I remember (regret)."),
+        ("I remember “night”.","night","I remember “regret”."),
+        ('I remember "night".',"night",'I remember "regret".'),
+        ("I remember night, then light","night","I remember regret, then light"),
+        ("I remember night’s ending","night","I remember regret’s ending"),
+        ("I remember night—then light","night","I remember regret—then light"),
+        ("I remember the night","night","I remember the regret"),
+        ("Keep original","","Keep original regret"),
+        ('I said "night"',"",'I said "night" regret'),
+        ("[Verse]\nI remember night!\nKeep the light","night","[Verse]\nI remember regret!\nKeep the light"),
+    ]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        row=page.locator('#results .w[data-w="regret"]')
+        page.locator('#results .star[data-save="regret"]').tap()
+        expect(page.locator("#bankCount")).to_have_text("1")
+        for source in ("result","bank"):
+            for original,selected,expected in fixtures:
+                if page.locator("body").get_attribute("data-tab")!="pad":
+                    page.locator("#t-pad").tap()
+                pad=page.locator("#pad")
+                pad.fill(original)
+                expect(page.locator("#padSaved")).to_have_text("Saved")
+                start=original.index(selected) if selected else len(original)
+                pad.evaluate("(e,r)=>e.setSelectionRange(...r)",[start,start+len(selected)])
+                if source=="result":
+                    page.locator("#t-rhymes").tap()
+                    if row.get_attribute("aria-expanded")!="true":
+                        row.tap()
+                    row.locator("..").locator('[data-insert="regret"]').tap()
+                else:
+                    if not page.locator("#padBankBox").evaluate("e=>e.open"):
+                        page.locator("#padBankBox summary").tap()
+                    page.locator('#padBank [data-insert="regret"]').tap()
+                expect(pad).to_be_visible()
+                expect(pad).to_have_value(expected)
+                expect(page.locator("#padSaved")).to_have_text("Saved")
+                page.get_by_role("button",name="Undo edit",exact=True).tap()
+                expect(pad).to_have_value(original)
+                expect(page.locator("#padSaved")).to_have_text("Saved")
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(fixtures[-1][0],timeout=30000)
+        expect(page.locator("#padBankCount")).to_have_text("1")

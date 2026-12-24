@@ -73,7 +73,7 @@ def review(browser,url,scope,i):
             # The prior common shortlist intentionally restricts to words;
             # follow the visible Full results recovery before evaluating phrases.
             if page.locator('[data-rhyme-view="common"]').get_attribute("aria-pressed")=="true":
-                tap(page.get_by_role("button",name="Full results"))
+                tap(page.get_by_role("button",name="Full results",exact=True))
             target=page.locator('#results .w[data-w="better yet"]')
             tap(target)
             expect(page.locator("#results .info").first).to_contain_text("3 matching ending vowels (EH ER EH)")

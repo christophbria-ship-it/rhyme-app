@@ -482,7 +482,16 @@ function bankWrite(a){return bankState.replace(a,(next,previous)=>window.songShe
 function bankToggle(text,kind){return bankState.toggle(text,kind,(next,previous)=>window.songSheet?.beforeBank(next,previous))}
 function starBtn(text,kind){const on=bankHas(text,kind);return `<button type="button" class="star${on?' on':''}" data-save="${esc(text)}" data-kind="${kind||'word'}" aria-pressed="${on}" aria-label="${on?'Remove from word bank':'Save to word bank'}">★</button>`}
 function insertIntoPad(text,kind){const el=pad;const i=el.selectionStart??el.value.length,j=el.selectionEnd??i;const before=el.value.slice(0,i),after=el.value.slice(j);let chunk;
-  if(kind==='word'){const L=before&&!/\s$/.test(before)?' ':'';const R=after&&!/^\s/.test(after)?' ':'';chunk=L+text+R}
+  if(kind==='word'){
+    // Preserve lyric punctuation when replacing a selected word or phrase.
+    // Straight quotes are directional only when replacing text between them;
+    // appending after a closed quote must still add the ordinary word space.
+    const replacement=i<j;
+    const leftJoined=/[\s\p{Ps}\p{Pi}—–-]$/u.test(before)||(replacement&&/["']$/.test(before));
+    const rightJoined=/^[\s\p{Pe}\p{Pf},.!?;:%…—–-]/u.test(after)||(replacement&&/^["']/.test(after));
+    const L=before&&!leftJoined?' ':'',R=after&&!rightJoined?' ':'';
+    chunk=L+text+R;
+  }
   else{const lead=before&&!before.endsWith('\n')?'\n':'';const trail=after===''||after.startsWith('\n')?'':'\n';chunk=lead+text+trail}
   el.value=before+chunk+after;const pos=(before+chunk).length;el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}
   el.dispatchEvent(new Event('input'));if(location.hash!=='#pad')location.hash='#pad'}
