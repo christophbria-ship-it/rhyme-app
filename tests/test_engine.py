@@ -462,3 +462,21 @@ def test_verified_archaic_vocabulary(engine):
     data=engine.analyze(original)
     assert "\n".join(r["text"] for r in data["lines"])==original
     assert all(w["known"] for r in data["lines"] for w in r["words"])
+
+def test_verified_scientific_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    words="enthalpy chiral magnetosphere heliosphere bioluminescence perihelion perigee chromosphere lepton boson graviton tachyon chemiluminescence nucleosynthesis phototropism abiogenesis synthesis genesis".split()
+    for word in words:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert engine.info[word]["prons"]==[entry["phones"],*entry.get("alternate_phones",[])]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["chiral"]["prons"]==["K AY1 R AH0 L"]
+    assert engine.info["tachyon"]["prons"]==["T AE1 K IY0 AA2 N"]
+    assert engine.info["boson"]["prons"]==["B OW1 S AH0 N","B OW1 S AA0 N"]
+    for a,b in [("chiral","viral"),("bioluminescence","chemiluminescence"),("nucleosynthesis","synthesis"),("abiogenesis","genesis")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)

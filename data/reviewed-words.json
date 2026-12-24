@@ -1664,5 +1664,215 @@
     "meaning": "To ward off or prevent something.",
     "source": "Collins English Dictionary; Cambridge pronunciation",
     "url": "https://www.collinsdictionary.com/us/dictionary/english/forfend"
+  },
+  "enthalpy": {
+    "phones": "EH0 N TH AE1 L P IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Thermodynamics",
+    "meaning": "A system’s internal energy plus its pressure multiplied by its volume.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/enthalpy",
+    "alternate_phones": [
+      "EH1 N TH AH0 L P IY0",
+      "EH1 N TH AE0 L P IY0"
+    ]
+  },
+  "chiral": {
+    "phones": "K AY1 R AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "Chemistry · geometry",
+    "meaning": "Not superimposable on its own mirror image.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/chiral"
+  },
+  "magnetosphere": {
+    "phones": "M AE0 G N IY1 T OW0 S F IH2 R",
+    "pos": [
+      "n"
+    ],
+    "register": "Space physics",
+    "meaning": "The region where an astronomical body’s magnetic field governs charged-particle motion.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/magnetosphere",
+    "alternate_phones": [
+      "M AE0 G N IY1 T AH0 S F IH2 R",
+      "M AE0 G N EH1 T OW0 S F IH2 R",
+      "M AE0 G N EH1 T AH0 S F IH2 R"
+    ]
+  },
+  "heliosphere": {
+    "phones": "HH IY1 L IY0 OW0 S F IH2 R",
+    "pos": [
+      "n"
+    ],
+    "register": "Space physics",
+    "meaning": "The region of space shaped by the solar wind and the Sun’s magnetic field.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/heliosphere"
+  },
+  "bioluminescence": {
+    "phones": "B AY2 OW0 L UW2 M AH0 N EH1 S AH0 N S",
+    "pos": [
+      "n"
+    ],
+    "register": "Biology",
+    "meaning": "Light produced by chemical reactions in a living organism.",
+    "source": "Cambridge Dictionary; NOAA Ocean Exploration",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bioluminescence"
+  },
+  "perihelion": {
+    "phones": "P EH2 R IH0 HH IY1 L IY0 AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Astronomy",
+    "meaning": "The closest point to the Sun in an orbit around it.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/perihelion"
+  },
+  "perigee": {
+    "phones": "P EH1 R IH0 JH IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Astronomy",
+    "meaning": "The nearest point to Earth in an orbit around Earth.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/perigee"
+  },
+  "chromosphere": {
+    "phones": "K R OW1 M AH0 S F IH0 R",
+    "pos": [
+      "n"
+    ],
+    "register": "Astronomy",
+    "meaning": "The thin layer of the Sun’s atmosphere above the photosphere.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/chromosphere"
+  },
+  "lepton": {
+    "phones": "L EH1 P T AA0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Particle physics",
+    "meaning": "An elementary fermion not participating in the strong interaction, such as an electron or neutrino.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/lepton",
+    "alternate_phones": [
+      "L EH1 P T AA2 N"
+    ]
+  },
+  "boson": {
+    "phones": "B OW1 S AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Particle physics",
+    "meaning": "A particle with integer-valued quantum spin.",
+    "source": "Cambridge Dictionary; Collins English Dictionary; DOE particle classification",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/boson",
+    "alternate_phones": [
+      "B OW1 S AA0 N"
+    ]
+  },
+  "graviton": {
+    "phones": "G R AE1 V AH0 T AA2 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Theoretical physics",
+    "meaning": "A hypothetical quantum particle associated with gravity; not established as observed.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/graviton",
+    "alternate_phones": [
+      "G R AE1 V IH0 T AA2 N"
+    ]
+  },
+  "tachyon": {
+    "phones": "T AE1 K IY0 AA2 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Theoretical physics",
+    "meaning": "A hypothetical faster-than-light particle; not established as observed.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/tachyon"
+  },
+  "chemiluminescence": {
+    "phones": "K EH2 M IH0 L UW2 M AH0 N EH1 S AH0 N S",
+    "pos": [
+      "n"
+    ],
+    "register": "Chemistry",
+    "meaning": "Emission of light as a result of chemical reactions.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/chemiluminescence",
+    "alternate_phones": [
+      "K EH2 M AH0 L UW2 M AH0 N EH1 S AH0 N S"
+    ]
+  },
+  "nucleosynthesis": {
+    "phones": "N UW2 K L IY0 OW0 S IH1 N TH AH0 S IH0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Nuclear physics · astronomy",
+    "meaning": "The formation of new atomic nuclei through nuclear reactions.",
+    "source": "Dictionary.com; NASA Science glossary",
+    "url": "https://www.dictionary.com/browse/nucleosynthesis",
+    "alternate_phones": [
+      "N Y UW2 K L IY0 OW0 S IH1 N TH AH0 S IH0 S"
+    ]
+  },
+  "phototropism": {
+    "phones": "F OW0 T OW0 T R OW1 P IH0 Z AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Biology",
+    "meaning": "Directional growth in response to light.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/phototropism"
+  },
+  "abiogenesis": {
+    "phones": "EY2 B AY0 OW0 JH EH1 N AH0 S IH0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Biology · origin of life",
+    "meaning": "The emergence of life from nonliving matter through natural processes.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/abiogenesis"
+  },
+  "synthesis": {
+    "phones": "S IH1 N TH AH0 S AH0 S",
+    "alternate_phones": [
+      "S IH1 N TH AH0 S IH0 S"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "General English · scientific usage",
+    "meaning": "The combination of components into a whole; in chemistry, formation of a substance.",
+    "source": "CMUdict; Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/synthesis"
+  },
+  "genesis": {
+    "phones": "JH EH1 N AH0 S AH0 S",
+    "alternate_phones": [
+      "JH EH1 N AH0 S IH0 S"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "General English · scientific usage",
+    "meaning": "The origin or beginning of something.",
+    "source": "CMUdict; Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/genesis"
   }
 }

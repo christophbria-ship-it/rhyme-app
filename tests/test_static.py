@@ -7915,3 +7915,43 @@ def test_verified_archaic_vocabulary_offline(browser, site_url, engine, scope):
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_scientific_vocabulary_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="enthalpy chiral magnetosphere heliosphere bioluminescence perihelion perigee chromosphere lepton boson graviton tachyon chemiluminescence nucleosynthesis phototropism abiogenesis synthesis genesis".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=viral")
+        expect(page.locator("#status strong")).to_have_text("viral",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            const readings=[entry.phones,...(entry.alternate_phones||[])];
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               q.variants.map(p=>p.join(" ")).join("|")!==readings.join("|")||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word))
+              throw Error("Unverified scientific vocabulary "+word);
+          }
+          for(const [a,b] of [["chiral","viral"],["bioluminescence","chemiluminescence"],["nucleosynthesis","synthesis"],["abiogenesis","genesis"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        row=page.locator('#results [data-w="chiral"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Chemistry · geometry")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("mirror image")
+        expect(box.get_by_role("link",name=re.compile("Collins English Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["chiral"]["url"])
+        original="Chiral bioluminescence\nEntropy and enthalpy\nAbiogenesis and nucleosynthesis"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

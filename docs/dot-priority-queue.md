@@ -80,4 +80,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 50 | 2.8 | ✅ P153 — 17 region-labeled expressions, true pronoun eligibility, one restored idiom |
 | 51 | 2.11 | ✅ P154 — 13 historical forms and bounded accented-Latin lookup/pad support |
 | 52 | 2.12 | ✅ P155 — 15 literary and archaic forms with verified sound and historical usage labels |
-| 53 | 2.13 | Scientific terminology: verify pronunciation, meaning, and source of selected scientific vocabulary |
+| 53 | 2.13 | ✅ P156 — 16 verified scientific terms and 2 documented matching variants |
+| 54 | 2.14 | Medical terminology: audit pronunciation and non-advisory definitions from reliable sources |
