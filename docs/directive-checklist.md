@@ -771,7 +771,7 @@ Based on ae415aa. Three passes of 34 Chromium test functions, three paired compa
 Based on e4739d7. Three passes of 26 Chromium functions, 116 file comparisons per pass, paced transfers and local strict and creative searches at three widths. See [acceptance evidence](acceptance.md) for scope and the five-query RhymeZone comparison. 17.96 remains open for spoken feedback.
 
 - [x] 17.100 Index curple, empurple and chilver with documented readings and offline glosses. Verify both directions of strict matches, labels and filtering while preserving every prior serialized entry. · **P65**
-- [ ] 17.101 Review competing regional readings for the remaining rare forms and names, including the estimated ending of Gorringe. Evaluate how new strict matches affect the grouping of nearby phrases.
+- [x] 17.101 Review competing regional readings for the remaining rare forms and names, including the estimated ending of Gorringe. Evaluate how new strict matches affect the grouping of nearby phrases. · **P196**
 
 ### P65 · December 18, 2026
 

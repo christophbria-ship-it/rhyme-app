@@ -878,3 +878,16 @@ def test_bare_informal_verb_and_name_collisions(engine):
     # Preserve both independently attested readings of ambiguous base verbs.
     assert engine.info["puttin'"]["prons"]==["P AH1 T IH0 N","P UH1 T IH0 N"]
     assert engine.info["carryin'"]["prons"]==["K AE1 R IY0 IH0 N","K EH1 R IY0 IH0 N"]
+
+def test_reviewed_rare_regional_readings(engine):
+    assert engine.info["orange"]["prons"][:2] == ["AO1 R AH0 N JH", "AO1 R IH0 N JH"]
+    assert "AA1 R IH0 N JH" in engine.info["orange"]["prons"]
+    assert engine.info["gorringe"]["prons"] == ["G AA1 R IH0 N JH"]
+    assert engine.info["hirple"]["prons"] == ["HH IH1 R P AH0 L", "HH ER1 P AH0 L"]
+    for w in ("gorringe","sporange","hirple","impurple","bepurple","hacksilver"):
+        assert engine.verified_result_word(w)
+    exact=lambda w: words(engine.rhymes(w,verified_words=True,limit=100000),"perfect")
+    assert "gorringe" in exact("orange") and "orange" in exact("gorringe")
+    assert "sporange" not in exact("orange")
+    assert {"curple","empurple","hirple","impurple","bepurple"} <= exact("purple")
+    assert "chinthe" not in exact("month")

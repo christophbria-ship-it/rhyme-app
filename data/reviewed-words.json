@@ -4869,5 +4869,113 @@
     "meaning": "Informal spelling of fucking, used as a verb form or emphatic modifier.",
     "source": "Wiktionary (English); CMUdict",
     "url": "https://en.wiktionary.org/wiki/fuckin"
+  },
+  "orange": {
+    "phones": "AO1 R AH0 N JH",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US and UK pronunciation variants",
+    "meaning": "A citrus fruit; also its characteristic color.",
+    "source": "CMUdict; Cambridge Dictionary (UK /ɒ/)",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/orange",
+    "alternate_phones": [
+      "AA1 R IH0 N JH"
+    ],
+    "expanded_readings": {
+      "AO1 R AH0 N JH": "US dictionary reading",
+      "AO1 R IH0 N JH": "US dictionary reading",
+      "AA1 R IH0 N JH": "UK LOT-vowel reading"
+    }
+  },
+  "gorringe": {
+    "phones": "G AA1 R IH0 N JH",
+    "pos": [
+      "n"
+    ],
+    "register": "Rare surname · documented UK reading",
+    "meaning": "An English surname; individual families may pronounce it differently.",
+    "source": "Wiktionary (UK IPA; surname)",
+    "url": "https://en.wiktionary.org/wiki/Gorringe",
+    "expanded_readings": {
+      "G AA1 R IH0 N JH": "Documented UK reading"
+    },
+    "display": "Gorringe"
+  },
+  "hirple": {
+    "phones": "HH IH1 R P AH0 L",
+    "pos": [
+      "v",
+      "n"
+    ],
+    "register": "Scots and English dialect",
+    "meaning": "To walk with a limp; a limping gait.",
+    "source": "Collins; Dictionary of the Scots Language; Wiktionary (English UK variant)",
+    "url": "https://www.collinsdictionary.com/dictionary/english/hirple",
+    "alternate_phones": [
+      "HH ER1 P AH0 L"
+    ],
+    "expanded_readings": {
+      "HH IH1 R P AH0 L": "Scots reading",
+      "HH ER1 P AH0 L": "English UK reading"
+    }
+  },
+  "impurple": {
+    "phones": "IH0 M P ER1 P AH0 L",
+    "pos": [
+      "v"
+    ],
+    "register": "Rare literary English",
+    "meaning": "To color purple or become purple.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/impurple"
+  },
+  "bepurple": {
+    "phones": "B IH0 P ER1 P AH0 L",
+    "pos": [
+      "v"
+    ],
+    "register": "Rare historical English",
+    "meaning": "To make purple.",
+    "source": "Webster 1913 definition; Wiktionary rhyme tail and unstressed be- prefix (compositional reading)",
+    "url": "https://en.wiktionary.org/wiki/bepurple",
+    "expanded_readings": {
+      "B IH0 P ER1 P AH0 L": "Compositional reading from documented ending"
+    }
+  },
+  "sporange": {
+    "phones": "S P AH0 R AE1 N JH",
+    "pos": [
+      "n"
+    ],
+    "register": "Rare botanical term",
+    "meaning": "A sporangium, a structure producing spores. Humorous alternative pronunciation not included as strict evidence.",
+    "source": "Wiktionary (ordinary US/RP pronunciations); Dictionary.com",
+    "url": "https://en.wiktionary.org/wiki/sporange",
+    "alternate_phones": [
+      "S P OW1 R AE0 N JH"
+    ],
+    "expanded_readings": {
+      "S P AH0 R AE1 N JH": "Stress on second syllable",
+      "S P OW1 R AE0 N JH": "Stress on first syllable"
+    }
+  },
+  "hacksilver": {
+    "phones": "HH AE1 K S IH2 L V ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical archaeology term",
+    "meaning": "Silver cut into pieces and used for exchange by weight.",
+    "source": "Wiktionary (optional secondary stress); Cambridge Archaeological Journal",
+    "url": "https://en.wiktionary.org/wiki/hacksilver",
+    "alternate_phones": [
+      "HH AE1 K S IH0 L V ER0"
+    ],
+    "expanded_readings": {
+      "HH AE1 K S IH2 L V ER0": "Secondary stress on silver",
+      "HH AE1 K S IH0 L V ER0": "Unstressed silver"
+    }
   }
 }

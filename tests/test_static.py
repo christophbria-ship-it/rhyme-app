@@ -128,7 +128,8 @@ def test_static_ui(browser, site_url, size):
     for r in held: r.continue_()
     pg.unroute("**/data/words-*.json")
     expect(pg.locator('#results .tier[data-tier="near"] [data-w="porridge"]')).to_be_visible(timeout=20000)
-    expect(pg.locator('#results .tier[data-tier="perfect"], #showSlant')).to_have_count(0)
+    expect(pg.locator('#results .tier[data-tier="perfect"] [data-w="gorringe"]')).to_be_visible()
+    expect(pg.locator("#showSlant")).to_have_count(0)
     pg.fill("#q", "banjo"); pg.click("#go")
     expect(pg.locator('#results .tier[data-tier="near"] [data-w="tango"]')).to_be_visible()
     pg.fill("#q", "tickets"); pg.click("#go")
@@ -9735,4 +9736,43 @@ def test_bare_informal_choices_preserve_names_and_words(browser,site_url,engine,
             page.tap("#t-pad")
             expect(page.locator("#pad")).to_have_value(original)
             expect(page.locator("#scheme")).to_have_text("Scheme AA",timeout=30000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_rare_regional_readings_offline(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=orange")
+        expect(page.locator("#status strong")).to_have_text("orange",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async () => {
+          const {W,verifiedResultWord}=soundData();
+          const exact=async (word, reading) => {
+            const prons=W.info.get(word).prons.map(p=>p.join(" "));
+            if(reading&&!prons.includes(reading))throw Error("Missing "+reading);
+            const q=await SoundSearch.run(word,{kind:"Words",range:0,...(reading?{pron:String(prons.indexOf(reading))}:{})});
+            return new Set(q.rows.filter(r=>r.strength===100).map(r=>r.word));
+          };
+          for(const w of ["gorringe","sporange","hirple","impurple","bepurple","hacksilver"])
+            if(!verifiedResultWord(w))throw Error("Missing reviewed word "+w);
+          if(!(await exact("orange","AA1 R IH0 N JH")).has("gorringe"))throw Error("UK surname match absent");
+          for(const p of ["AO1 R AH0 N JH","AO1 R IH0 N JH"])
+            if((await exact("orange",p)).has("gorringe"))throw Error("UK surname forced into US choice");
+          if(!(await exact("gorringe")).has("orange"))throw Error("Missing reverse surname match");
+          if((await exact("orange")).has("sporange"))throw Error("Jocular sporange forced into strict results");
+          if(!(await exact("hirple","HH ER1 P AH0 L")).has("purple")||
+             (await exact("hirple","HH IH1 R P AH0 L")).has("purple"))throw Error("Hirple regional readings collapsed");
+          const purple=await exact("purple");
+          for(const w of ["curple","empurple","impurple","bepurple","hirple"])
+            if(!purple.has(w))throw Error("Missing purple match "+w);
+          if((await exact("month")).has("chinthe"))throw Error("Unverified month match");
+          const silver=await exact("silver");
+          for(const w of ["chilver","quicksilver"])
+            if(!silver.has(w))throw Error("Original silver match lost");
+        }""")
+        row=page.locator('#results [data-w="gorringe"]')
+        expect(row).to_be_visible()
+        row.tap()
+        expect(row.locator("..").locator(".info")).to_contain_text("Documented UK reading")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
