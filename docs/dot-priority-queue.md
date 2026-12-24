@@ -177,4 +177,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 138 | 14.16 | ✅ P244 — conditional songwriter choice evaluation, eight dated comparator observations and 36 current reference queries, 108 reviewed workflows; 21 focused +315 nonbrowser. |
 | 139 | 14.18 | ✅ P245 — corrected inflated coverage/AI claims, actual shown/returned candidate counts, no average for empty view; 22 static +6 claim guards +317 nonbrowser. P239 hosted 983+13 and stress passed. |
 | 140 | 17.96 | Partial P246 — 24 identical slow-v-fast sequential comparisons, 72 progressing slow association transfers; phone live-region restored and AX/focus/definition recovery verified. 25 static +317 nonbrowser; real spoken feedback open. |
-| 141 | 17.52 | Improve explicit uncommon reading sense labels and inspect default ranks for does/row; keep real writer judgments open. |
+| 141 | 17.52 | Partial P247 — observed actual mixed default results, added explicit sense labels/direct reading choice, 108 identical ranking comparisons, 18 static +317 nonbrowser; human ranking review remains open. |
+| 142 | 10.1 / 10.4 | Profile and test cold startup CPU/memory alternatives without sacrificing exact search, metadata or slow-link behavior. Physical and timing gates remain unchanged. |

@@ -12152,3 +12152,52 @@ def test_writer_insert_preserves_existing_punctuation_and_undo(browser,site_url,
         page.reload()
         expect(page.locator("#pad")).to_have_value(fixtures[-1][0],timeout=30000)
         expect(page.locator("#padBankCount")).to_have_text("1")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_homograph_sense_choice_directly_reachable_offline(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=does")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        for query,note,choices in (
+            ("does","female deer", [("0","verb, stressed","buzz","rose"),
+                                  ("2","female deer","rose","buzz")]),
+            ("row","an argument",[("0","rowing or line of things","show","cow"),
+                                ("1","argument","cow","show")])):
+            page.fill("#q",query);page.press("#q","Enter")
+            expect(page.locator("#status strong")).to_have_text(query)
+            if not page.locator("#filters").evaluate("e=>e.open"):page.locator("#filters summary").tap()
+            page.select_option("#kind","Words")
+            page.locator("#range").press("Home")
+            page.select_option("#pron","")
+            page.locator("#filters summary").tap()
+            expect(page.locator("#status")).to_contain_text(note)
+            choose=page.get_by_role("button",name="Choose pronunciation",exact=True)
+            for pron,label,hit,miss in choices:
+                expect(choose).to_be_visible()
+                assert choose.bounding_box()["height"]>=48
+                choose.tap()
+                expect(page.locator("#pron")).to_be_focused()
+                expect(page.locator(f'#pron option[value="{pron}"]')).to_contain_text(label)
+                page.select_option("#pron",pron)
+                # Compare the complete exact set; do not rely on first-page rank.
+                words=page.evaluate("""async ([q,pron])=>(await SoundSearch.run(q,{kind:"Words",range:0,pron})).rows.map(r=>r.word)""",[query,pron])
+                assert hit in words and miss not in words,(query,pron,words)
+                expect(choose).to_have_count(0)
+                expect(page.locator("#q")).to_have_value(query)
+                page.select_option("#pron","")
+                page.locator("#filters summary").tap()
+                expect(choose).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.locator("#t-pad").tap()
+        page.locator("#pad").fill("does\nrow")
+        page.locator("#padReadings summary").tap()
+        page.select_option("#readingLine","0")
+        expect(page.locator("#readingSound")).to_contain_text("female deer")
+        expect(page.locator("#readingSound")).to_contain_text("verb, unstressed")
+        page.select_option("#readingLine","1")
+        expect(page.locator("#readingSound")).to_contain_text("argument")
+        expect(page.locator("#pad")).to_have_value("does\nrow")

@@ -731,6 +731,27 @@ window.songSheet = (() => {
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "") +
         (data.activePerformance ? '<br><a target="_blank" rel="noopener noreferrer" href="'+esc(data.activePerformance.url)+'">Pronunciation evidence</a>' : "");
       if (offline || phraseError) offerRetry(word);
+      // These homographs have very different meanings and sound families.
+      // Keep All readings comprehensive, but make the intended-sense choice
+      // reachable directly when those sound families are mixed.
+      if (!filter.pron && variants.length > 1 && filter.mode !== "Related words only" &&
+          ["does", "row"].includes(data.performedLast)) {
+        const note = document.createElement("div");
+        note.textContent = data.performedLast === "does"
+          ? "All readings mixes the verb with female deer."
+          : "All readings mixes rowing or a line with an argument.";
+        const choose = document.createElement("button");
+        choose.className = "ghost";
+        choose.type = "button";
+        choose.textContent = "Choose pronunciation";
+        choose.style.minHeight = "48px";
+        choose.onclick = () => {
+          $("#filters").open = true;
+          $("#pron").focus({preventScroll:true});
+          $("#pron").scrollIntoView({block:"nearest"});
+        };
+        status.append(note, choose);
+      }
       const choices = (data.heldChoices || [])
         .filter(choice => choice !== (filter.readAs || data.reading))
         .map(choice => ({label:choice, value:choice}));
