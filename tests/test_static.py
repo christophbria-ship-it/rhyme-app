@@ -6527,3 +6527,49 @@ def test_short_prefix_and_one_tap_songwriter_navigation(browser, site_url, scope
         expect(page.locator("#status strong")).to_have_text("orange")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         expect(page.locator("#pad")).to_have_value("Keep original regret")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_adjusted_matches_name_the_specific_sound_rule_offline(browser, site_url, scope):
+    # An adjusted match must identify the actual rule rather than imply a
+    # complete regional accent or silently label it an ordinary exact rhyme.
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=thought")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("thought",timeout=30000)
+        context.set_offline(True)
+        page.tap("#filters summary")
+        cases=[("Merged","thought","cot","Cot/caught merger"),
+               ("North","luck","book","STRUT → FOOT"),
+               ("Flap","writer","rider","T/D flap"),
+               ("PinPen","pen","pin","Pin/pen merger"),
+               ("Nonrhotic","car","la","Post-vowel R dropped"),
+               ("Cluster","cold","goal","Final cluster reduction"),
+               ("Sung","singing","bring in","Sung -in’"),
+               ("Rap","cold","goal","Rapped ending reduction")]
+        for accent,query,match,label in cases:
+            page.fill("#q",query)
+            page.press("#q","Enter")
+            expect(page.locator("#status strong")).to_have_text(query)
+            page.select_option("#accent",accent)
+            expect(page.locator("#status")).to_contain_text("Adjusted sounds · "+label)
+            row=page.locator(f'#results [data-w="{match}"]')
+            expect(row).to_be_visible(timeout=15000)
+            expect(row).to_contain_text("Adjusted · "+label)
+            if row.get_attribute("aria-expanded")!="true":
+                row.tap()
+            info=row.locator("..").locator(".info")
+            expect(info).to_contain_text("Approximate sound adjustment · "+label)
+            assert "Adjusted search" in info.inner_text() or "Adjusted result" in info.inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.fill("#q","cat")
+        page.press("#q","Enter")
+        page.select_option("#accent","Merged")
+        expect(page.locator("#status")).to_contain_text("Adjusted sounds · Cot/caught merger")
+        row=page.locator('#results [data-w="hat"]')
+        expect(row).to_be_visible()
+        expect(row).not_to_contain_text("Adjusted")
+        page.select_option("#accent","")
+        expect(page.locator("#status")).not_to_contain_text("Adjusted sounds")
+        expect(row).not_to_contain_text("Adjusted")

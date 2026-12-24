@@ -30,7 +30,7 @@ After queue 3, preserve the original queue numbers but prioritize closing intell
 | 13 | 3.12 | ✅ P115 — recovered sustained vowel matching |
 | 14 | 3.13 | ✅ P115 — recovered combined reduction matching |
 | 15 | 11.10 | ✅ P114 — recovered eight-product feature-gap register |
-| 16 | 11.12 | ✅ P114 — verified private offline songwriting workflow |
+| 16 | 11.12 | Reopened: P127 hosted private offline workflow failed to reveal draft-history row; diagnose before rechecking |
 | 17 | 11.13 | ✅ P114 — researched five evidence-backed workflow needs |
 | 18 | 6.3 | Deferred: real English voice unavailable in headless Chromium; both formats verified local-only personal speech behavior with simulated voices (P115). Requires supported handset audio. |
 
@@ -56,6 +56,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 26 | 7.16 | ✅ P127 — typing and Escape do not discard submitted results; real offline restart and invalid-query recovery |
 | 27 | 7.30 | ✅ P128 — full asset integrity audit and offline local tools |
 | 28 | 7.6 | ✅ P130 — short-prefix autocomplete, existing word navigation, recent search, one-tap insert and sample |
-| 29 | 2.34 | Explicit identification of regional adjustments |
-| 30 | 2.9 | Conventional contractions and verified readings |
+| 29 | 2.34 | ✅ P131 — explicit rule labels and approximate adjusted reading details |
+| 30 | 2.9 | Conventional contractions and verified readings (after reopened #16 history interaction) |
 | 31 | 2.10 | Informal pronunciation coverage |

@@ -99,7 +99,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.31 New Zealand English coverage
 - [ ] 2.32 Yorkshire English coverage
 - [ ] 2.33 Other English pronunciation variations
-- [ ] 2.34 Clearly identify regional matches
+- [x] 2.34 Clearly identify regional matches · **P131**
 - [ ] 2.35 Clearly identify unconventional matches
 - [ ] 2.36 Exclude meaningless padding
 - [ ] 2.37 Exclude invented words
@@ -332,7 +332,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 11.9 Document each competitor’s weaknesses · **P74**
 - [x] 11.10 Document missing features per competitor · **P114**
 - [x] 11.11 Document recurring user complaints with evidence · **P74**
-- [x] 11.12 Independently develop and evaluate better solutions · **P114**
+- [ ] 11.12 Independently develop and evaluate better solutions · Reopened after P127 hosted private-workflow draft-history failure
 - [x] 11.13 Continue investigating overlooked needs of experienced songwriters · **P114**
 
 ## 12. Testing and quality assurance

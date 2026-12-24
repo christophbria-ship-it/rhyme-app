@@ -1,6 +1,19 @@
 window.songSheet = (() => {
   const key = "sound-sheet-1",
     value = (id) => document.getElementById(id).value;
+  // These describe the actual optional phonetic transformation, not a
+  // claim that an entire regional accent or performance has been modeled.
+  const adjustmentNames = Object.freeze({
+    Nonrhotic: "Post-vowel R dropped",
+    North: "STRUT → FOOT",
+    Merged: "Cot/caught merger",
+    PinPen: "Pin/pen merger",
+    Flap: "T/D flap",
+    Cluster: "Final cluster reduction",
+    Sung: "Sung -in’",
+    Rap: "Rapped ending reduction",
+  });
+  const adjustmentName = accent => adjustmentNames[accent] || "Sound adjustment";
   function read(k, fallback) {
     try {
       return JSON.parse(deviceStore.getItem(k)) ?? fallback;
@@ -657,7 +670,7 @@ window.songSheet = (() => {
         estimated ? "Estimated pronunciation" : "",
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
-        filter.accent ? "Adjusted sounds" : "",
+        filter.accent ? "Adjusted sounds · " + adjustmentName(filter.accent) + " (approximate rule)" : "",
         filter.genre && filter.genre !== "Any" ? filter.genre + " vocabulary favored" : "",
         filter.emphasize && filter.focusSound === "End rhyme" && filter.mode !== "Related words only"
           ? "Final secondary beats favored. Exact matches stay first in Best match."
@@ -835,17 +848,18 @@ window.songSheet = (() => {
           li.value = ++index;
           const rare = x.record.conf === "dict" && rareEntries.has(x.word);
           const register = informalWords.get(x.word)?.register;
-          const label = x.dropped && x.type === "Perfect"
-            ? "Drop final " + x.dropped
-            : x.emphasized
-            ? "Extra emphasis"
-            : x.variant
-            ? "Similar spelling"
-            : x.regional
-              ? "Adjusted"
+          const label = [
+            x.regional ? "Adjusted · " + adjustmentName(filter.accent) : "",
+            x.dropped && x.type === "Perfect"
+              ? "Drop final " + x.dropped
+              : x.emphasized
+              ? "Extra emphasis"
+              : x.variant
+              ? "Similar spelling"
               : x.type === "Perfect"
                 ? (x.word.endsWith("in'") ? "Informal" : "")
-                : x.type;
+                : x.type,
+          ].filter(Boolean).join(" · ");
           li.innerHTML =
             '<span class="rhyme-rank" aria-hidden="true">' +
             index +
@@ -1060,6 +1074,7 @@ window.songSheet = (() => {
         ? "Search omits final " + esc(x.original.at(-1)) + " in this sound adjustment.<br>" : "") +
       (["Cluster", "Rap"].includes(value("accent")) && x.adjustedWord.length < x.raw.length
         ? "Result omits final " + esc(x.raw.at(-1)) + " in this sound adjustment.<br>" : "") +
+      (x.regional ? "Approximate sound adjustment · " + esc(adjustmentName(value("accent"))) + "<br>" : "") +
       (x.regional && x.adjustedQuery.join(" ") !== x.original.join(" ")
         ? "Adjusted search · " + phones(x.original) + " → " + phones(x.adjustedQuery) + "<br>"
         : "") +
