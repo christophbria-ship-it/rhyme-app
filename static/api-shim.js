@@ -680,12 +680,12 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
   return out}
 function analyze(q){if(!q.has("text"))return[400,{error:"missing 'text' parameter"}];try{return[200,analyzeText(q.get("text"),q.get("plan"),undefined,q.get("combinations")==="1")]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];throw e}}
 function lineHelp(q){const prev=q.get("prev")||"";if(!prev.trim())return[400,{error:"missing 'prev' parameter"}];
-  const theme=q.get("theme")||null,limit=Math.min(parseInt(q.get("limit")||"40",10),500);
+  const theme=q.get("theme")||null,themeOnly=["1","true"].includes(q.get("theme_only")),limit=Math.min(parseInt(q.get("limit")||"40",10),500);
   const a=analyzeText(prev.trim()+"\n"+(q.get("line")||"").trim()),p=a.lines[0],l=a.lines[1];
   if(!p.words.length)return[400,{error:"previous line has no words"}];
   if(theme&&theme!=="related"&&!W.tsets[theme])return[400,{error:"unknown theme"}];
   const needed=p.syllables-l.syllables,known=p.words.at(-1).known,tiers=["perfect","near","slant"];
-  const call=syl=>{const u=new URLSearchParams({word:p.end,min_freq:"2",limit:String(limit),sort:"score"});if(theme)u.set("theme",theme);if(syl)u.set("syllables",String(syl));return rhymes(u)};
+  const call=syl=>{const u=new URLSearchParams({word:p.end,min_freq:"2",limit:String(limit),sort:"score"});if(theme)u.set("theme",theme);if(themeOnly)u.set("theme_only","1");if(syl)u.set("syllables",String(syl));return rhymes(u)};
   const verified=r=>Object.fromEntries(tiers.map(t=>[t,r[t].filter(x=>["dict","derived"].includes(x.conf)&&/[aeiouy]/.test(x.word))]));
   let fit=needed>=1&&known,sug=Object.fromEntries(tiers.map(t=>[t,[]]));
   if(known){let[st,r]=call(fit?needed:null);if(st!==200)return[st,r];sug=verified(r);
@@ -970,12 +970,19 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   if(p==="/api/themes")await ensureThemes(url.searchParams.get("retry")==="1");
   else await ready;
   const theme=url.searchParams.get("theme");
-  if((p==="/api/rhymes"||p==="/api/line")&&theme&&theme!=="related")await ensureThemes();
+  let relatedUnavailable=false;
+  if((p==="/api/rhymes"||p==="/api/line")&&theme&&theme!=="related"){
+    await ensureThemes();
+    if(moodFailed)return new Response(JSON.stringify({error:"Mood themes unavailable. Reconnect and retry."}),{status:503,headers:{"Content-Type":"application/json"}});
+  }
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
     const tk=p==="/api/line"?lookupTokens(url.searchParams.get("prev")||""):[];
     const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):lookupText(url.searchParams.get("word")||"").trim().toLowerCase();
-    try{if(WORD_RE.test(ww))await assocEnsure(ww)}catch(e){if(p==="/api/related")return new Response(JSON.stringify({error:navigator.onLine===false?"offline — association data not cached yet":e.message}),{status:503,headers:{"Content-Type":"application/json"}});
-      url.searchParams.delete("theme");url.searchParams.delete("theme_only")}}  // rhymes still work without association data
+    try{if(WORD_RE.test(ww))await assocEnsure(ww)}catch(e){
+      if(p==="/api/related"||["1","true"].includes(url.searchParams.get("theme_only")))
+        return new Response(JSON.stringify({error:"Related data unavailable. Reconnect and retry."}),{status:503,headers:{"Content-Type":"application/json"}});
+      relatedUnavailable=true;
+      url.searchParams.delete("theme");url.searchParams.delete("theme_only")}}  // optional ranking only; never relax a required filter
   if(init&&init.signal&&init.signal.aborted)throw new DOMException("aborted","AbortError");
   let r;try{
     if(init&&init.method==="POST"){let b;try{b=JSON.parse(init.body||"{}")}catch(e){b=null}
@@ -989,6 +996,7 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
       else r=b&&typeof b.text==="string"?(()=>{try{return[200,analyzeText(b.text,typeof b.plan==="string"?b.plan:null,b.readings,b.combinations===true)]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];return[400,{error:e.message}]}})():[400,{error:"missing 'text'"}]}
     else r=p==="/api/related"?related(url.searchParams):p==="/api/themes"?themesList():p==="/api/analyze"?analyze(url.searchParams):p==="/api/line"?lineHelp(url.searchParams):p==="/api/rhymes"?rhymes(url.searchParams):p==="/api/suggest"?suggest(url.searchParams):p==="/api/health"?[200,{ok:true,words:W.words.length}]:[404,{error:"not found"}]}
   catch(e){window.deviceHealth?.log("Static " + p,e);r=[500,{error:"internal error"}]}
+  if(relatedUnavailable && r[0]===200)r[1].related_unavailable=true;
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 startDictionary();
 window.ensureDictionary=()=>{

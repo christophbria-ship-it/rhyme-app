@@ -121,7 +121,7 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/api/line":
                 if not q.get("prev", "").strip(): return self.send(400, {"error": "missing 'prev' parameter"})
                 return self.send(200, ENGINE.line_help(q["prev"], q.get("line", ""), theme=q.get("theme") or None,
-                                                       limit=min(int(q.get("limit", 40)), 500)))
+                                                       limit=min(int(q.get("limit", 40)), 500), theme_only=q.get("theme_only") in ("1","true")))
             if u.path.startswith("/api/"): return self.send(404, {"error": "not found"})
             path = "index.html" if u.path in ("/", "") else u.path.lstrip("/")
             f = os.path.normpath(os.path.join(ROOT, "static", path))

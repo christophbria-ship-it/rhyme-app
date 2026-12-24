@@ -180,3 +180,14 @@ def test_analyze_api_explicit_occurrence_readings(base_url):
     assert c==200 and d["scheme"]=="AAAB" and "selected" not in d["lines"][0]["words"][0]
     c,d=post(base_url,"/api/analyze",json.dumps({"text":"ill\nstyle","readings":{"0":{"0":{"norm":"i'll","phones":"AY1 L"}}}}).encode())
     assert c==200 and d["scheme"]=="AA" and d["lines"][0]["words"][0]["word"]=="ill"
+
+
+@pytest.mark.parametrize("theme",["love","related"])
+def test_line_helper_honors_required_theme(base_url,engine,theme):
+    query={"prev":"I walk alone at night","line":"I search","theme":theme,"theme_only":"1"}
+    status,body,_=get(base_url,"/api/line?"+urllib.parse.urlencode(query))
+    assert status==200
+    actual=json.loads(body)
+    assert actual==engine.line_help(query["prev"],query["line"],theme=theme,theme_only=True)
+    rows=[row for tier in actual["suggestions"].values() for row in tier]
+    assert rows and all(row["themed"] for row in rows)

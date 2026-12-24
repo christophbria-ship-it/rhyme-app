@@ -636,7 +636,7 @@ class Engine:
             for i, mark in marks.items(): lines[i]["plan"] = mark
         return out
 
-    def line_help(self, prev, line="", theme=None, limit=40):
+    def line_help(self, prev, line="", theme=None, limit=40, theme_only=False):
         """Suggest end words that rhyme with the previous line and complete `line` to the same syllable count."""
         a = self.analyze((prev or "").strip() + "\n" + (line or "").strip())
         p, l = a["lines"][0], a["lines"][1]
@@ -644,7 +644,7 @@ class Engine:
         if theme and theme != "related" and theme not in self.themes: raise ValueError("unknown theme")
         needed = p["syllables"] - l["syllables"]
         tiers = ("perfect", "near", "slant")
-        base = dict(theme=theme, limit=limit, sort="score")
+        base = dict(theme=theme, limit=limit, sort="score", theme_only=theme_only)
         def verified(r):
             return {t: [x for x in r[t] if x["conf"] in ("dict", "derived")
                         and re.search(r"[aeiouy]", x["word"])] for t in tiers}

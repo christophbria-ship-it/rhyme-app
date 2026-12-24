@@ -246,12 +246,40 @@ tSel.addEventListener('change',themeChanged);tOnly.addEventListener('change',the
 // ---------------- line helper ----------------
 const lineStatus=$('#lineStatus'),lineOut=$('#lineOut');
 const meter=l=>!l||!l.words.length?'<span class="meta">—</span>':l.words.map(w=>`<span class="mw${w.known?'':' unk'}" title="${esc(w.stress.replace(/\//g,'DUM ').replace(/u/g,'da ').trim())}"><b>${esc(w.word)}</b><i>${esc(w.stress.replace(/\//g,'●').replace(/u/g,'○'))}</i></span>`).join('');
-let lastLineResult=null;
-async function lineHelp(){lastLineResult=null;const prev=$('#prevLine').value.trim();if(!prev){lineStatus.dataset.state='error';lineStatus.innerHTML='<div class="err" role="alert">Write the line you want to rhyme with first.</div>';lineOut.innerHTML='';return}
+let lastLineResult=null,lineSeq=0,lastLineQuery=null;
+function offerLineRetry(query,message){
+  if(!query)return;
+  const warning=document.createElement("div");
+  warning.className="err";warning.setAttribute("role","status");warning.textContent=message;
+  const button=document.createElement("button");
+  button.type="button";button.className="ghost";button.textContent="Retry line helper";
+  button.style.minHeight="48px";button.style.maxWidth="100%";
+  button.onclick=()=>runLine(new URLSearchParams(query),true);
+  lineStatus.append(warning,button);
+}
+function lineHelp(){
+  const prev=$('#prevLine').value.trim();
+  if(!prev){lineSeq++;lastLineResult=null;lastLineQuery=null;lineStatus.dataset.state='error';lineStatus.innerHTML='<div class="err" role="alert">Write the line you want to rhyme with first.</div>';lineOut.innerHTML='';return}
+  return runLine(themeParams(new URLSearchParams({prev,line:$('#curLine').value,limit:'60'})));
+}
+async function runLine(p,retry=false){
+  const seq=++lineSeq;
+  lastLineResult=null;lastLineQuery=new URLSearchParams(p);
   lineStatus.dataset.state='loading';lineStatus.innerHTML='<span class="spinner"></span>Counting syllables…';
-  const p=themeParams(new URLSearchParams({prev,line:$('#curLine').value,limit:'60'}));
-  try{const r=await fetch('api/line?'+p);const d=await r.json();if(!r.ok)throw new Error(d.error||('HTTP '+r.status));renderLine(d)}
-  catch(e){lineStatus.dataset.state='error';lineStatus.innerHTML=`<div class="err" role="alert">Something went wrong: ${esc(e.message)}</div>`;lineOut.innerHTML=''}}
+  try{
+    if(retry)await window.ensureDictionary?.();
+    if(retry&&p.get("theme")&&p.get("theme")!=="related")await window.ensureThemes?.(true);
+    const r=await fetch('api/line?'+p),d=await r.json();
+    if(seq!==lineSeq)return;
+    if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+    renderLine(d);
+  }catch(e){
+    if(seq!==lineSeq)return;
+    window.deviceHealth?.log("Line helper",e);
+    lineStatus.dataset.state='error';lineStatus.replaceChildren();
+    lineOut.replaceChildren();offerLineRetry(p,e.message);
+  }
+}
 function renderLine(result){lastLineResult=result;
   const d={...result,suggestions:Object.fromEntries(Object.entries(result.suggestions)
     .map(([tier,rows])=>[tier,rows.filter(row=>allowSuggestion(row.word))]))};
@@ -260,6 +288,7 @@ function renderLine(result){lastLineResult=result;
   lineStatus.dataset.state=all.length?'done':'empty';
   const endingKnown=d.prev.words.at(-1)?.known,estimatedCount=[...d.prev.words,...d.line.words].some(w=>!w.known);
   lineStatus.innerHTML=!endingKnown?`<span class="meta">No verified pronunciation for “${esc(d.end_word)}”. Check spelling or use the rhyme search to explore estimated sounds.</span>`:`<span class="meta">Rhyming with “${esc(d.end_word)}” · ${d.target_syllables} syllables${estimatedCount?" (estimated count)":""} · your line ${need}${d.needed&&!d.fits_count?' — no rhymes fit exactly, showing any length':''}</span>`;
+  if(d.related_unavailable)offerLineRetry(lastLineQuery,"Related data unavailable. Showing sound matches without the optional related ranking.");
   lineOut.innerHTML=`<div class="card meters"><div class="mrow"><span class="ml">${d.prev.syllables}</span><div class="mws">${meter(d.prev)}</div></div>
     <div class="mrow"><span class="ml">${d.line.syllables}</span><div class="mws">${meter(d.line)}</div></div></div>`+
     (all.length?['perfect','near','slant'].filter(t=>d.suggestions[t].length).map(t=>`<section class="tier" data-tier="${t}"><h2>${{perfect:'Perfect endings',near:'Near endings',slant:'Slant endings'}[t]}<span class="badge b-${t}">${d.suggestions[t].length}</span></h2><div class="words">`+

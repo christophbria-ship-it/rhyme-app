@@ -742,7 +742,7 @@ Based on 8345a13. Three passes of 24 Chromium functions, three rejected upgrade 
 Based on 0692281. Three passes each of 24 Chromium functions, paired index comparisons, failed upgrade simulations and touch retries with corrupted cached lexicons. See [acceptance evidence](acceptance.md). The broader 17.87 review remains open.
 
 - [x] 17.91 Preserve pad text and target scheme through a manual dictionary retry, restore offline mood filtering without submitting the search draft and check both retry controls at 48 CSS pixels. · **P61**
-- [ ] 17.92 Test repeated disconnections, hanging optional data requests and recovery after eviction under memory pressure.
+- [x] 17.92 Test repeated disconnections, hanging optional data requests and recovery after eviction under memory pressure. · **P201**
 
 ### P61 · December 18, 2026
 

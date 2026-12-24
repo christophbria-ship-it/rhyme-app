@@ -1,0 +1,44 @@
+{
+  "scope": "Synthetic Chromium disconnect, stalled request and deterministic Cache Storage eviction. Not actual OS eviction or Galaxy device evidence.",
+  "baseline": {
+    "line_required_related_failure_bypassed_filter": {
+      "formats": [
+        "primary",
+        "phone"
+      ],
+      "failures": 2,
+      "actual_status": "Rhyming with night \u00b7 6 syllables \u00b7 your line needs 4 more syllables"
+    }
+  },
+  "initial_browser_passes": 10,
+  "nonbrowser_cases_passed": 300,
+  "direct_rhyme_endpoint_repeated_passes": 6,
+  "pressure_cycle_faults": [
+    "evicted",
+    "same-size altered",
+    "evicted"
+  ],
+  "per_fault": "Simulated critical-memory-pressure notification, deterministic cache edit and HTTP cache clear, hard offline reload, explicit in-place retry and another disconnected reload; preserve original related words and unsent text.",
+  "p199_hosted_runs_success": [
+    51596694449,
+    51596090302
+  ],
+  "final_browser_repeat_cases_passed": 51,
+  "final_browser_seconds": 712.32,
+  "required_shard_deadline_cycles": {
+    "format_trials": 6,
+    "stalls_per_trial": 2,
+    "deadline_ms": 30000,
+    "stalls_total": 12,
+    "retry_preserves_other_shards_and_draft": true
+  },
+  "optional_line_hang_cycles": {
+    "format_trials": 6,
+    "stalls_per_trial": 2,
+    "actual_first_deadline_ms": 5000,
+    "second_deadline_test_proxy_ms": 3500,
+    "production_retry_deadline_ms": 30000,
+    "older_delayed_response_ignored": true
+  },
+  "simulated_pressure_cache_fault_cycles": 18
+}

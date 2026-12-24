@@ -10121,3 +10121,181 @@ def test_offline_pack_manifest_pinned_to_shell_and_worker(site_url, scope):
         data=(root/path).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==sha,path
     assert len(rows)>=103 and sum(size for _,size,_ in rows)>26_000_000
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_line_helper_theme_failure_never_drops_requested_filter(browser, site_url, scope):
+    page=browser.new_page(service_workers="block",viewport={"width":320,"height":740},has_touch=True)
+    page.route("**/assoc/q-*.bin",lambda route:route.abort())
+    page.goto(site_url+scope+"#line")
+    page.evaluate("RHYME_READY")
+    page.locator("#themebar .switch").tap()
+    page.locator("#theme").select_option("related")
+    page.locator("#themeOnly").check()
+    prev,cur="I walk alone at night","I search"
+    page.fill("#prevLine",prev);page.fill("#curLine",cur)
+    page.tap("#lineGo")
+    expect(page.locator("#lineStatus")).to_contain_text("Related data unavailable")
+    retry=page.get_by_role("button",name="Retry line helper")
+    expect(retry).to_be_visible()
+    expect(page.locator("#lineOut .sugw")).to_have_count(0)
+    assert retry.bounding_box()["height"]>=48
+    page.evaluate("window.lineRetryPage=true")
+    page.unroute("**/assoc/q-*.bin")
+    retry.tap()
+    expect(page.locator("#lineOut .sugw").first).to_be_visible(timeout=15000)
+    assert page.evaluate("""()=>[...document.querySelectorAll('#lineOut .sugw')].every(b=>b.classList.contains('on')) && window.lineRetryPage""")
+    expect(page.locator("#prevLine")).to_have_value(prev)
+    expect(page.locator("#curLine")).to_have_value(cur)
+    expect(page.locator("#themeOnly")).to_be_checked()
+    expect(retry).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_line_helper_optional_related_retry_preserves_draft_and_newer_request(browser, site_url, scope):
+    page=browser.new_page(service_workers="block",viewport={"width":360,"height":780},has_touch=True)
+    page.add_init_script("""const wait=setTimeout;
+      window.setTimeout=(fn,ms,...args)=>wait(fn,ms===30000?3500:ms,...args);""")
+    held=[]
+    page.route("**/assoc/q-*.bin",lambda route:held.append(route))
+    page.goto(site_url+scope+"#line")
+    page.evaluate("RHYME_READY")
+    page.locator("#themebar .switch").tap()
+    page.locator("#theme").select_option("related")
+    prev,cur="I walk alone at night","I search"
+    page.fill("#prevLine",prev);page.fill("#curLine",cur)
+    page.tap("#lineGo")
+    retry=page.get_by_role("button",name="Retry line helper")
+    for attempt in (1,2):
+        expect(retry).to_be_visible(timeout=12000)
+        expect(page.locator("#lineStatus")).to_contain_text("Showing sound matches without the optional related ranking")
+        expect(page.locator("#lineOut .sugw").first).to_be_visible()
+        assert len(held)==attempt
+        held[-1].abort()
+        if attempt==1:
+            page.fill("#curLine","unsent revisions")
+            retry.tap()
+    page.unroute("**/assoc/q-*.bin")
+    retry.tap()
+    expect(retry).to_have_count(0)
+    expect(page.locator("#lineStatus")).to_contain_text("night")
+    expect(page.locator("#curLine")).to_have_value("unsent revisions")
+    # A delayed optional response for an older submission cannot overwrite a
+    # newer one. Use a different ending whose query shard is not yet loaded.
+    held.clear()
+    page.route("**/assoc/q-*.bin",lambda route:held.append(route))
+    page.fill("#prevLine","A memory I will forget")
+    page.fill("#curLine","I search")
+    page.tap("#lineGo")
+    # The source vocabulary puts night in q-00 and forget in q-02.
+    for _ in range(50):
+        if held:break
+        page.wait_for_timeout(100)
+    assert any("/q-02.bin" in req.request.url for req in held)
+    page.fill("#prevLine","A different ending in light")
+    page.locator("#themebar .switch").tap()
+    expect(page.locator("#lineStatus")).to_contain_text("light")
+    before=page.locator("#lineStatus").inner_text()
+    for req in held:req.continue_()
+    page.unroute("**/assoc/q-*.bin")
+    page.wait_for_timeout(800)
+    expect(page.locator("#lineStatus")).to_have_text(before)
+    expect(retry).to_have_count(0)
+    page.close()
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_repeated_related_eviction_under_pressure(browser,site_url,scope):
+    page=browser.new_page(viewport={"width":360,"height":780},has_touch=True)
+    page.goto(site_url+scope+"?w=night")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.wait_for_function("navigator.serviceWorker.controller!==null")
+    expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+    page.select_option("#mode","Related words only")
+    words=page.locator("#results .w")
+    expect(words.first).to_be_visible(timeout=15000)
+    original=words.all_inner_texts()
+    prefix="phone-rhymer-" if scope else "rhymer-"
+    cdp=page.context.new_cdp_session(page);cdp.send("Network.enable")
+    for fault in ("evicted","corrupt","evicted"):
+        cdp.send("Memory.simulatePressureNotification",{"level":"critical"})
+        affected=page.evaluate("""async ([prefix,fault])=>{
+          const cache=await caches.open((await caches.keys()).find(k=>new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k)));
+          const requests=(await cache.keys()).filter(r=>r.url.includes('/assoc/q-'));
+          if(!requests.length)throw Error("No association data cached");
+          for(const req of requests){
+            if(fault==="evicted")await cache.delete(req);
+            else {
+                const bytes=new Uint8Array(await (await cache.match(req)).arrayBuffer());
+                bytes[0]^=1;await cache.put(req,new Response(bytes));
+            }
+          }
+          return requests.length;
+        }""",[prefix,fault])
+        assert affected>0
+        cdp.send("Network.clearBrowserCache")
+        page.context.set_offline(True);page.reload()
+        expect(page.locator("#empty")).to_contain_text("could not load",timeout=30000)
+        expect(words).to_have_count(0)
+        page.evaluate("window.repeatRecovery=true")
+        page.locator("#q").fill("draft not submitted")
+        page.context.set_offline(False)
+        page.get_by_role("button",name="Retry search").tap()
+        expect(words.first).to_be_visible(timeout=15000)
+        assert words.all_inner_texts()==original
+        expect(page.locator("#q")).to_have_value("draft not submitted")
+        assert page.evaluate("window.repeatRecovery")
+        page.context.set_offline(True);page.reload()
+        expect(words.first).to_be_visible(timeout=30000)
+        assert words.all_inner_texts()==original
+        page.context.set_offline(False)
+    cdp.detach();page.close()
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+@pytest.mark.parametrize("theme",["love","related"])
+def test_static_line_helper_required_theme_api(browser,site_url,scope,theme,engine):
+    page=browser.new_page(service_workers="block")
+    page.goto(site_url+scope)
+    actual=page.evaluate("""async theme=>{
+        const response=await fetch('api/line?'+new URLSearchParams({
+          prev:'I walk alone at night',line:'I search',theme,theme_only:'1'}));
+        if(!response.ok)throw Error('HTTP '+response.status);
+        return response.json();
+    }""",theme)
+    expected=engine.line_help("I walk alone at night","I search",theme=theme,theme_only=True)
+    rows=[row for tier in actual["suggestions"].values() for row in tier]
+    assert rows and all(row["themed"] for row in rows)
+    # Preview may rank some identical matches differently; strict membership
+    # and verified theme labels may not differ.
+    assert {x["word"] for x in rows}=={x["word"] for tier in expected["suggestions"].values() for x in tier}
+    assert actual["theme"]==theme
+    page.close()
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_direct_rhyme_api_reports_optional_and_required_theme_failures(browser,site_url,scope):
+    page=browser.new_page(service_workers="block")
+    page.route("**/assoc/q-*.bin",lambda route:route.abort())
+    page.goto(site_url+scope)
+    page.evaluate("RHYME_READY")
+    cases=page.evaluate("""async ()=>{
+      const urls=['api/rhymes?word=night&theme=related&limit=20',
+        'api/rhymes?word=night&theme=related&theme_only=1&limit=20','api/related?word=night'];
+      const replies=[];
+      for(const url of urls){const r=await fetch(url);replies.push([r.status,await r.json()]);}
+      return replies;
+    }""")
+    assert cases[0][0]==200 and cases[0][1]["related_unavailable"] is True
+    assert cases[0][1]["perfect"]
+    assert all(status==503 and "Related data unavailable" in result["error"] for status,result in cases[1:])
+    page.unroute("**/assoc/q-*.bin")
+    result=page.evaluate("""async ()=>{
+      const r=await fetch('api/rhymes?word=night&theme=related&theme_only=1&limit=20');
+      return [r.status,await r.json()];
+    }""")
+    assert result[0]==200 and not result[1].get("related_unavailable")
+    rows=result[1]["perfect"]+result[1]["near"]+result[1]["slant"]
+    assert rows and all(row["themed"] for row in rows)
+    page.close()
