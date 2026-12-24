@@ -413,7 +413,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 14.9 Correct every significant weakness discovered
 - [x] 14.10 Repeat the missing-feature review · **P238**
 - [x] 14.11 Repeat the speed review · **P239**
-- [ ] 14.12 Repeat the simplicity review
+- [x] 14.12 Repeat the simplicity review · **P240**
 - [ ] 14.13 Repeat the accuracy review
 - [ ] 14.14 Repeat the readability review
 - [ ] 14.15 Repeat the songwriter frustration review

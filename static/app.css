@@ -319,3 +319,8 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
     white-space:normal;overflow-wrap:anywhere;margin:0;padding-inline:8px;
   }
 }
+
+/* Provide direct recovery from an empty filtered search. The normal
+   successful result list stays uncluttered. */
+.empty-recovery{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 12px}
+.empty-recovery button{min-height:48px;max-width:100%;overflow-wrap:anywhere}

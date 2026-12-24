@@ -784,6 +784,34 @@ window.songSheet = (() => {
                 ? "Try a longer phrase with at least two vowels or change your filters."
               : "No matches here. Try Creative, Full results or reset filters.") +
           "</p>";
+      // Empty results should offer the next useful action at the point
+      // where the writer needs it, not send them into a closed filter drawer.
+      if (!rows.length && !offline && !phraseError && variants.length && !estimated &&
+          !missing.length) {
+        const activeFilter = tToggle.checked || Object.entries(defaults).some(([id, initial]) =>
+          !["night", "large", "sort", "genre"].includes(id) && filter[id] !== initial);
+        const actions = document.createElement("div");
+        actions.className = "empty-recovery";
+        function recovery(id, label, activate) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.id = id;
+          button.className = "ghost";
+          button.textContent = label;
+          button.onclick = () => {
+            // The button will disappear on the next result. Preserve logical
+            // keyboard focus without forcing the mobile text keyboard open.
+            focusActiveTab("rhymes");
+            activate();
+          };
+          actions.append(button);
+        }
+        if (rhymeView === "common")
+          recovery("recoverFullResults", "Search full results", () => $('[data-rhyme-view="all"]').click());
+        if (activeFilter)
+          recovery("recoverFilters", "Reset search filters", () => $("#resetSound").click());
+        if (actions.childElementCount) results.append(actions);
+      }
       if (spelling?.length) {
         const { start, word: typed } = data.correction;
         const panel = document.createElement("div");
