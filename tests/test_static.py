@@ -1194,8 +1194,11 @@ def test_full_results_can_reach_every_rank_offline(browser, site_url):
         page.wait_for_function("offset => Math.abs(scrollY - offset) < 5", arg=offset)
 
 
-@pytest.mark.parametrize("action", ["restore", "move"])
-def test_delayed_offline_definition_at_end_of_results(browser, site_url, action):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("action,teardown_clamp", [("restore", False), ("move", False), ("restore", True)])
+def test_delayed_offline_definition_at_end_of_results(browser, site_url, action, teardown_clamp, scope):
+    site_url += scope
+    key = "phone-sound-sheet-1" if scope else "sound-sheet-1"
     with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
         page = context.new_page()
         page.goto(site_url + "?w=night")
@@ -1214,6 +1217,15 @@ def test_delayed_offline_definition_at_end_of_results(browser, site_url, action)
             scrollTo(0, document.scrollingElement.scrollHeight - innerHeight - 10);
             return scrollY;
         }""")
+        if teardown_clamp:
+            # Chromium sometimes emits a clamped scroll after beforeunload but
+            # before pagehide while the departing document is still visible.
+            # Force that exact event ordering, not a reduced scroll assertion.
+            page.evaluate("""() => addEventListener('beforeunload', () => {
+                document.querySelector('.senses').style.display = 'none';
+                scrollTo(0, document.scrollingElement.scrollHeight - innerHeight);
+                dispatchEvent(new Event('scroll'));
+            })""")
         page.add_init_script("""(() => {
             const fetchFile = window.fetch;
             window.fetch = async function (...args) {
@@ -1226,8 +1238,8 @@ def test_delayed_offline_definition_at_end_of_results(browser, site_url, action)
         page.reload()
         page.wait_for_function("!!window.releaseDefinition")
         page.wait_for_function("scrollY > 10000")
-        state = """() => [scrollY, document.scrollingElement.scrollHeight - innerHeight,
-            JSON.parse(localStorage.getItem('sound-sheet-1')).y]"""
+        state = f"""() => [scrollY, document.scrollingElement.scrollHeight - innerHeight,
+            JSON.parse(localStorage.getItem('{key}')).y]"""
         before = page.evaluate(state)
         assert before[1] < offset - 5, (before, offset)
         target = offset
@@ -1270,7 +1282,9 @@ def test_performed_phrase_echo_is_separate_from_exact_rhymes(browser, site_url):
         expect(match).to_have_count(0)
 
 
-def test_offline_return_after_browser_restart_restores_saved_search(playwright_driver, site_url, tmp_path):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_return_after_browser_restart_restores_saved_search(playwright_driver, site_url, tmp_path, scope):
+    site_url += scope
     profile = str(tmp_path / "rhyme-profile")
     device = dict(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
     with playwright_driver.chromium.launch_persistent_context(profile, **device) as first:
@@ -1304,7 +1318,9 @@ def test_offline_return_after_browser_restart_restores_saved_search(playwright_d
         assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
 
 
-def test_keep_results_when_switching_tabs_and_reopening_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_keep_results_when_switching_tabs_and_reopening_offline(browser, site_url, scope):
+    site_url += scope
     context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
     page = context.new_page()
     page.goto(site_url + "?w=forget")

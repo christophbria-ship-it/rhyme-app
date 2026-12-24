@@ -197,11 +197,12 @@ window.songSheet = (() => {
     restoreFirst = true,
     listener;
   let resultScroll = saved.query === prior && Number.isFinite(saved.y) ? saved.y : 0;
-  let pendingPosition = null, lastVisibleY = 0;
+  let pendingPosition = null, lastVisibleY = 0, departurePosition = null;
   function cancelPosition() {
     pendingPosition = null;
   }
   function capturePosition(leaving = false) {
+    if (departurePosition !== null) { resultScroll = departurePosition; return; }
     // The browser may have clamped a pending restore to the temporary
     // document height. Never replace its destination with that limit.
     if (pendingPosition && pendingPosition.at === scrollY) return;
@@ -213,7 +214,7 @@ window.songSheet = (() => {
       ? lastVisibleY : scrollY;
   }
   addEventListener("scroll", () => {
-    if (!document.hidden && document.body.dataset.tab === "rhymes" &&
+    if (departurePosition === null && !document.hidden && document.body.dataset.tab === "rhymes" &&
         status.dataset.state === "done") lastVisibleY = scrollY;
   }, { passive: true });
   function resumePosition(y, details, signal) {
@@ -242,7 +243,7 @@ window.songSheet = (() => {
   }
   // User input takes priority, even if it precedes the next animation frame.
   for (const type of ["wheel", "pointerdown", "keydown"])
-    addEventListener(type, cancelPosition, { capture: true, passive: true });
+    addEventListener(type, () => { departurePosition = null; cancelPosition(); }, { capture: true, passive: true });
   history.scrollRestoration = "manual";
   // Keep drafts separate from submitted searches so reload never submits typed lyrics.
   let draft = null;
@@ -365,9 +366,19 @@ window.songSheet = (() => {
         history.pushState({ visit }, "", location.pathname + location.hash);
     }
   });
+  // A reload can dispatch a clamped scroll while the old page still reports
+  // visible, between beforeunload and pagehide. Capture the exact departure
+  // offset first; later lifecycle snapshots may save drafts, not overwrite it.
+  // This listener does not cancel navigation or set a confirmation message.
+  addEventListener("beforeunload", () => {
+    persist();
+    departurePosition = resultScroll;
+  });
   addEventListener("pagehide", () => persist(true));
+  addEventListener("pageshow", () => { departurePosition = null; });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) persist(true);
+    else departurePosition = null;
   });
   addEventListener("popstate", (event) => {
     const linkedQuery = new URLSearchParams(location.search).get("w");
