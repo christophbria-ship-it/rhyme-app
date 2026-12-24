@@ -776,13 +776,34 @@ const agroup=v=>Array.isArray(AG[v])?AG[v]:[],aphr=v=>Array.isArray(AP[v])?AP[v]
 function alookup(v,w){if(!Array.isArray(AG[v]))return null;if(!AGM[v])AGM[v]=new Map(AG[v].map(([c,vec,n])=>[c,[vec,n]]));return AGM[v].get(w)||null}
 function cos(a,na,b,nb){if(!na||!nb)return 0;let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s/(na*nb)}
 const r4=x=>Math.round(x*1e4)/1e4,r3=x=>Math.round(x*1e3)/1e3;
+function associationPhraseReading(text,phones){
+  const known=t=>["dict","derived"].includes(W.info.get(t)?.conf);
+  const tokens=[];
+  for(const written of text.split(/\s+/)){
+    const token=W.lex.aliases.get(written)||written;
+    if(known(token))tokens.push(token);
+    else if(token.includes("-")&&token.split("-").every(known))tokens.push(...token.split("-"));
+    else return false;
+  }
+  if(tokens.length<2&&!/[ -]/.test(text))return false;
+  const plain=phones.map(strip);let offsets=new Set([0]);
+  for(const token of tokens){
+    const next=new Set();
+    for(const offset of offsets)for(const reading of W.info.get(token).prons)
+      if(reading.every((p,i)=>strip(p)===plain[offset+i]))next.add(offset+reading.length);
+    offsets=next;if(!offsets.size)return false;
+  }
+  return offsets.has(plain.length);
+}
 function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_vocab:!!q,associations:[],related:[],phrases:[],related_total:0,phrase_total:0,groups:{perfect:0,multi:0,slant:0}};
   if(!q)return res;const[qv,qn,gen]=q,P=LX().params,cd=candidates(w),tierOf=new Map();
   res.associations=[...new Set(gen)].filter(c=>c!==w&&!stemClash(w,c)&&!LX().relStop.has(c)&&W.info.has(c)&&(minFreq==null||W.info.get(c).freq>=minFreq));
+  if(!["dict","derived"].includes(W.info.get(w)?.conf))return res;
   for(const t of["slant","near","perfect"])for(const[c,m]of cd[t])tierOf.set(c,[t,m]);
   const qph=cd.prons.length?cd.prons[0]:[],qtail=qph.length?tailVowels(qph):1,qcoda=qph.length?coda(qph):null,items=[],seen=new Set([w]);
   for(const v of svowelsPh(cd.prons))for(const[c,vec,n]of agroup(v)){
     if(seen.has(c)||stemClash(w,c)||LX().relStop.has(c)||!W.info.has(c))continue;seen.add(c);const inf=W.info.get(c);
+    if(!["dict","derived"].includes(inf.conf))continue;
     if(!inf.pos.length&&!AV.lyricSet.has(c))continue;if(minFreq!=null&&inf.freq<minFreq)continue;
     const a=cos(qv,qn,vec,n),[t,m]=tierOf.get(c)||["assonant",0];if(a<((t==="perfect"||t==="near")?P.A_MIN_RHYME:P.A_MIN))continue;
     const vm=qph.length?Math.max(...inf.prons.slice(0,2).map(p=>vowelMatch(qph,p))):0,ml=Math.max(m,vm);
@@ -796,7 +817,7 @@ function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_voca
     items.push({word:c,assoc:r3(a),tier:t,group:g,matched:ml,score:r4(sc),_s:sc,syllables:inf.syl,freq:inf.freq,pos:inf.pos,conf:inf.conf})}
   items.sort((a,b)=>b._s-a._s||cmp(a.word,b.word));
   let out=[];const pseen=new Set();
-  for(const v of svowelsPh(cd.prons))for(const[text,ph,src,vec,n]of aphr(v)){if(pseen.has(text)||src==="cn")continue;const toks=text.split(" ");const last=toks[toks.length-1];
+  for(const v of svowelsPh(cd.prons))for(const[text,ph,src,vec,n]of aphr(v)){if(pseen.has(text)||src==="cn"||!associationPhraseReading(text,ph)||(src==="ai"&&meaninglessPadding(text,w)))continue;const toks=text.split(" ");const last=toks[toks.length-1];
     const parts=text.replace(/-/g," ").split(/\s+/).filter(Boolean);if(parts.some(x=>x===w||stemClash(w,x)))continue;
     if(parts.some(x=>x.length===1&&x!=="a"&&x!=="i"))continue;const t=qph.length?tailTier(qph,ph):null;if(t===null)continue;
     const vm=vowelMatch(qph,ph);if(t==="assonant"&&vm<2)continue;const a=cos(qv,qn,vec,n);if(a<P.P_MIN)continue;

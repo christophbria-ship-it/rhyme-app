@@ -884,6 +884,36 @@ def _svowels_ph(prons):
         if v and v[0] not in out: out.append(v[0])
     return out
 
+def association_phrase_reading(text, phones, info, aliases=None):
+    """An association vector is not pronunciation evidence.
+
+    Preserve attested compound spellings or verified components; never use
+    a phonetic guess for a missing component. Verify the entire sequence.
+    """
+    tokens = []
+    aliases = aliases or {}
+    for written in text.split():
+        token = aliases.get(written, written)
+        if info.get(token, {}).get("conf") in ("dict", "derived"):
+            tokens.append(token)
+        elif "-" in token and all(info.get(part, {}).get("conf") in ("dict", "derived")
+                                  for part in token.split("-")):
+            tokens.extend(token.split("-"))
+        else:
+            return None
+    if len(tokens) < 2 and " " not in text and "-" not in text:
+        return None
+    plain = [strip(p) for p in phones]
+    offsets = {0}
+    for token in tokens:
+        offsets = {offset + len(reading.split()) for offset in offsets
+                   for reading in info[token]["prons"]
+                   if plain[offset:offset+len(reading.split())] == [strip(p) for p in reading.split()]}
+        if not offsets:
+            return None
+    return phones if len(plain) in offsets else None
+
+
 def _related(self, word, limit=300, min_freq=None, phrases=80):
     w = self.normalize(word)
     if not WORD_RE.match(w): raise ValueError("invalid word")
@@ -897,6 +927,8 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
     res["associations"] = [c for c in dict.fromkeys(gen)
                            if c != w and not _stem_clash(w, c) and c not in REL_STOP and c in self.info
                            and (min_freq is None or self.info[c]["freq"] >= min_freq)]
+    if self.info.get(w, {}).get("conf") not in ("dict", "derived"):
+        return res  # semantics alone cannot establish a phonetic match
     cd = self._candidates(w)
     tier_of = {}
     for t in ("slant", "near", "perfect"):
@@ -909,6 +941,7 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
         for c, vec, n in A.group(v):
             if c in seen or _stem_clash(w, c) or c in REL_STOP or c not in self.info: continue
             seen.add(c); inf = self.info[c]
+            if inf["conf"] not in ("dict", "derived"): continue
             if not inf["pos"] and c not in A.lyric: continue  # mostly names / foreign words
             if min_freq is not None and inf["freq"] < min_freq: continue
             a = _cos(qv, qn_, vec, n)
@@ -940,6 +973,8 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
     for v in _svowels_ph(cd["prons"]):
         for text, ph, src, vec, n in A.phrases(v):
             if text in pseen or src == "cn": continue  # ConceptNet phrases were mostly junk ("cardiac part")
+            if association_phrase_reading(text, ph, self.info, self.lookup_aliases) is None: continue
+            if src == "ai" and meaningless_padding(text, w): continue
             toks = text.split()
             parts = text.replace("-", " ").split()
             if any(x == w or _stem_clash(w, x) for x in parts): continue  # "quick-fire" repeats, doesn't rhyme

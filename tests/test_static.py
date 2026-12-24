@@ -7281,3 +7281,39 @@ def test_generated_padding_is_not_presented_as_a_songwriting_suggestion(browser,
         expect(page.locator("#curLine")).to_have_value("My original unfinished line")
         page.tap("#t-pad")
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_related_quality_and_ai_pronunciation_gate(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        requested=[]
+        def mock_worker(route):
+            if route.request.method=="OPTIONS":
+                return route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*",
+                    "Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"content-type"})
+            requested.append(route.request.post_data_json)
+            return route.fulfill(status=200,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},
+                body=json.dumps({"lines":["I just wanted to know","I saw the gentle glow"],"model":"test"}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock_worker)
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        for word in ["night","light","heart","snow","death","go","rap","world"]:
+            actual=page.evaluate("""async word=>(await fetch('api/related?word='+word+'&limit=1000&phrases=300')).json()""",word)
+            expected=engine.related(word,limit=1000,phrases=300)
+            assert [(r["word"],r["tier"]) for r in actual["related"]]==[(r["word"],r["tier"]) for r in expected["related"]],word
+            assert [(r["text"],r["tier"]) for r in actual["phrases"]]==[(r["text"],r["tier"]) for r in expected["phrases"]],word
+            assert all(r["conf"] in ("dict","derived") for r in actual["related"])
+        page.tap("#t-line")
+        page.fill("#curLine","Keep my unfinished line")
+        for line in ["I remember zzqxnight","I still vlog"]:
+            page.fill("#prevLine",line)
+            page.tap("#aiGo")
+            expect(page.locator("#aiLine")).to_have_attribute("data-state","fallback",timeout=30000)
+            expect(page.locator("#aiLine .aistatus")).to_contain_text("Ending pronunciation is not verified")
+            assert not requested
+        page.fill("#prevLine","I zzqxnight I will never go")
+        page.tap("#aiGo")
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","done",timeout=30000)
+        assert len(requested)==1
+        assert "rhythm" not in requested[0] and requested[0]["end_word"]=="go"
+        expect(page.locator("#curLine")).to_have_value("Keep my unfinished line")

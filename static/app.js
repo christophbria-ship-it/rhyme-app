@@ -506,6 +506,7 @@ function makeAI(box,{getInput,onInsert}){
   let pool=[],shownTexts=new Set(),cur=null,busy=false,seed=0,hintsCache=null,stats={cands:0,model:''};
   async function hints(line,m){const p=new URLSearchParams({prev:line,line:'',limit:'40'});if(m==='related'||THEMES.some(t=>t.id===m))p.set('theme',m);
     const r=await fetch('api/line?'+p);const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);
+    if(!d.prev?.words?.at(-1)?.known)return d;
     // hints: perfect rhymes first (related to the line's meaning, then the most common), near rhymes only to fill up
     let rel=[];try{const rr=await fetch('api/related?'+new URLSearchParams({word:d.end_word,limit:'120',phrases:'0'}));if(rr.ok){const j=await rr.json();
       rel=j.related.filter(x=>x.group!=='slant'&&x.freq>=3.8&&x.pos.length&&RHYME_HINT(x.word))}}catch(e){}
@@ -513,7 +514,7 @@ function makeAI(box,{getInput,onInsert}){
     rel.filter(x=>x.tier==='perfect').slice(0,7).forEach(x=>addH(x.word));
     d.suggestions.perfect.filter(x=>x.freq>=4.2&&x.pos.length&&RHYME_HINT(x.word)).sort((a,b)=>b.freq-a.freq).slice(0,12).forEach(x=>{if(H.length<8)addH(x.word)});
     rel.forEach(x=>addH(x.word));d.hintWords=H;
-    d.rhythm=(d.prev.words||[]).map(w=>[...w.stress].map(c=>c==='/'?'DUM':'da').join('-')).join(' ');return d}
+    d.rhythm=(d.prev.words||[]).every(w=>w.known)?d.prev.words.map(w=>[...w.stress].map(c=>c==='/'?'DUM':'da').join('-')).join(' '):'';return d}
   function fallback(msg,h){box.dataset.state='fallback';more.hidden=true;
     const ends=h?['perfect','near'].flatMap(t=>h.suggestions[t]).slice(0,24):[];
     st.innerHTML=`<div class="note">AI unavailable (${esc(msg)}) — showing offline rhyme suggestions instead.</div>`+
@@ -534,7 +535,8 @@ function makeAI(box,{getInput,onInsert}){
     box.querySelector('.aisrc').innerHTML=`Next lines for “${esc(line)}”`;box.dataset.state='loading';more.hidden=true;
     if(isMore&&showNext()>=8){box.dataset.state='done';status();busy=false;return}
     st.innerHTML=`<span class="spinner"></span>Writing ${isMore?'more ':''}lines and checking every rhyme…`;let h=hintsCache;
-    try{if(!h)h=hintsCache=await hints(line,mood.value)}catch(e){}
+    try{if(!h)h=hintsCache=await hints(line,mood.value)}catch(e){window.deviceHealth?.log("AI rhyme hints",e)}
+    if(!h?.prev?.words?.at(-1)?.known){fallback(h?"Ending pronunciation is not verified":"Rhyme verification unavailable",h);busy=false;return}
     try{const body={line,mood:mood.value,count:24};if(seed)body.seed=seed;if(pool.length)body.exclude=pool.map(x=>x.text).slice(-60);
       if(h){body.syllables=Math.max(1,Math.min(40,h.target_syllables||1));if(/^[a-z][a-z'\-]{0,23}$/.test(h.end_word))body.end_word=h.end_word;
         if(h.hintWords.length)body.rhymes=h.hintWords.filter(allowSuggestion);if(h.rhythm&&/^[A-Za-z \-]{1,160}$/.test(h.rhythm))body.rhythm=h.rhythm;

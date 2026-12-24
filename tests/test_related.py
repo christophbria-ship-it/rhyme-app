@@ -199,3 +199,30 @@ def test_related_words_can_be_connected_by_meaning_without_rhyming(engine):
         assert concept in result["associations"]
         assert concept not in {x["word"] for x in result["related"]}
     assert engine.related("glorbify")["associations"] == []
+
+def test_association_candidates_require_current_pronunciation(engine):
+    from engine import association_phrase_reading
+    import glob,json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]/"data"/"assoc"
+    audited=accepted=0
+    rejected=set()
+    for path in sorted(root.glob("p-*.json")):
+        for text,raw,source in json.loads(path.read_text()):
+            if source=="cn":
+                continue
+            audited+=1
+            if association_phrase_reading(text,raw.split(),engine.info,engine.lookup_aliases):
+                accepted+=1
+            else:
+                rejected.add(text)
+    assert (audited,accepted)==(15448,15246)
+    assert {"we'll get throught it","ala pend that note","hittin every stop"}<=rejected
+    assert association_phrase_reading("from the get-go","F R AH1 M DH AH0 G EH1 T G OW1".split(),engine.info)
+    assert not association_phrase_reading("from the get-go","F R AH1 M DH AH0 G EH1 T G AA1".split(),engine.info)
+    for query in ("night","light","heart","snow","death","go","rap","world"):
+        data=engine.related(query,limit=1000,phrases=300)
+        assert data["related"] and data["phrases"]
+        assert all(row["conf"] in ("dict","derived") for row in data["related"])
+        assert not any(row["text"] in rejected for row in data["phrases"])
+    assert "cold" in {row["word"] for row in engine.related("snow")["related"]}
