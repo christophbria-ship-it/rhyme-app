@@ -207,7 +207,8 @@ class Engine:
     def verified_result_word(self, word):
         info = self.info[word]
         eligible = (info["pos"] and info["conf"] in ("dict", "derived") or
-                    info["conf"] == "dict" and (word in LYRIC_SPELLINGS or word in CONTRACTION_FORMS or DOCUMENTED_WORDS.get(word,{}).get("register")=="Pronoun"))
+                    info["conf"] == "dict" and (word in LYRIC_SPELLINGS or word in CONTRACTION_FORMS) or
+                    info["conf"] in ("dict", "derived") and word in DOCUMENTED_WORDS)
         return bool(eligible and word not in self.case_only)
 
     def common_contraction(self, word):

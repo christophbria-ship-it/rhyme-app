@@ -1,73 +1,144 @@
 {
   "aight": {
-    "phones": "AY1 T", "pos": ["interj"], "register": "Slang",
+    "phones": "AY1 T",
+    "pos": [
+      "interj"
+    ],
+    "register": "Slang",
     "meaning": "A spoken form of all right, used to agree or acknowledge something.",
-    "source": "Collins and Wiktionary", "url": "https://www.collinsdictionary.com/dictionary/english/aight"
+    "source": "Collins and Wiktionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/aight"
   },
   "bussin'": {
-    "phones": "B AH1 S AH0 N", "pos": ["adj"], "register": "African American English slang",
+    "phones": "B AH1 S AH0 N",
+    "pos": [
+      "adj"
+    ],
+    "register": "African American English slang",
     "meaning": "Especially good or impressive, often said about food.",
-    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/bussin%27"
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/bussin%27"
   },
   "deadass": {
-    "phones": "D EH1 D AE2 S", "pos": ["adv"], "register": "Slang",
+    "phones": "D EH1 D AE2 S",
+    "pos": [
+      "adv"
+    ],
+    "register": "Slang",
     "meaning": "Used to emphasize that something is meant seriously or completely.",
-    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/deadass"
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/deadass"
   },
   "finna": {
-    "phones": "F IH1 N AH0", "pos": ["v"], "register": "African American English",
+    "phones": "F IH1 N AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "African American English",
     "meaning": "Marks something a person is preparing or about to do.",
-    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/finna"
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/finna"
   },
   "gonna": {
-    "phones": "G AA1 N AH0", "pos": ["v"], "register": "Informal",
+    "phones": "G AA1 N AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal",
     "meaning": "The spoken form of going to when talking about a future action.",
-    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/gonna"
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gonna"
   },
   "gotta": {
-    "phones": "G AA1 T AH0", "pos": ["v"], "register": "Informal",
+    "phones": "G AA1 T AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal",
     "meaning": "A spoken form of got to, used to express necessity.",
-    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/gotta"
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gotta"
   },
   "hella": {
-    "phones": "HH EH1 L AH0", "pos": ["adv"], "register": "US slang",
+    "phones": "HH EH1 L AH0",
+    "pos": [
+      "adv"
+    ],
+    "register": "US slang",
     "meaning": "Intensifies an adjective or adverb, roughly equivalent to very.",
-    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/hella"
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/hella"
   },
   "kinda": {
-    "phones": "K AY1 N D AH0", "pos": ["adv"], "register": "Informal",
+    "phones": "K AY1 N D AH0",
+    "pos": [
+      "adv"
+    ],
+    "register": "Informal",
     "meaning": "A spoken form of kind of, often used to soften a description.",
-    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/kinda"
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/kinda"
   },
   "rizz": {
-    "phones": "R IH1 Z", "pos": ["n"], "register": "Slang",
+    "phones": "R IH1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Slang",
     "meaning": "Charm that makes someone appealing to a romantic interest.",
-    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/rizz"
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/rizz"
   },
   "sesh": {
-    "phones": "S EH1 SH", "pos": ["n"], "register": "Informal",
+    "phones": "S EH1 SH",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
     "meaning": "A casual short form of session, such as time spent practicing or catching up.",
-    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/sesh"
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sesh"
   },
   "sorta": {
-    "phones": "S AO1 R T AH0", "pos": ["adv"], "register": "Informal",
+    "phones": "S AO1 R T AH0",
+    "pos": [
+      "adv"
+    ],
+    "register": "Informal",
     "meaning": "A spoken form of sort of, often used to mean somewhat.",
-    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/sorta"
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sorta"
   },
   "sus": {
-    "phones": "S AH1 S", "pos": ["adj"], "register": "Slang",
+    "phones": "S AH1 S",
+    "pos": [
+      "adj"
+    ],
+    "register": "Slang",
     "meaning": "Seeming questionable or giving someone reason for suspicion.",
-    "source": "Merriam-Webster", "url": "https://www.merriam-webster.com/dictionary/sus"
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/sus"
   },
   "wanna": {
-    "phones": "W AA1 N AH0", "pos": ["v"], "register": "Informal",
+    "phones": "W AA1 N AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal",
     "meaning": "A spoken form of want to, used before an action.",
-    "source": "Cambridge Dictionary", "url": "https://dictionary.cambridge.org/dictionary/english/wanna"
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/wanna"
   },
   "yeet": {
-    "phones": "Y IY1 T", "pos": ["interj", "v"], "register": "Slang",
+    "phones": "Y IY1 T",
+    "pos": [
+      "interj",
+      "v"
+    ],
+    "register": "Slang",
     "meaning": "To fling something, or an exclamation of excitement.",
-    "source": "Merriam-Webster and Cambridge Dictionary", "url": "https://www.merriam-webster.com/dictionary/yeet"
+    "source": "Merriam-Webster and Cambridge Dictionary",
+    "url": "https://www.merriam-webster.com/dictionary/yeet"
   },
   "shite": {
     "phones": "SH AY1 T",
@@ -276,5 +347,293 @@
     "meaning": "A vulgar term for fellatio.",
     "source": "Wiktionary",
     "url": "https://en.wiktionary.org/wiki/blowjob"
+  },
+  "gimme": {
+    "phones": "G IH1 M IY0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Spoken reduction of give me.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gimme"
+  },
+  "lemme": {
+    "phones": "L EH1 M AH0",
+    "alternate_phones": [
+      "L EH1 M IY0"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Spoken reduction of let me.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/lemme"
+  },
+  "hafta": {
+    "phones": "HH AE1 F T AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of have to.",
+    "source": "Collins English Dictionary; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/hafta"
+  },
+  "dunno": {
+    "phones": "D AH0 N OW1",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of do not know.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/dunno"
+  },
+  "ya": {
+    "phones": "Y AA1",
+    "alternate_phones": [
+      "Y AH0"
+    ],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Unstressed spoken form of you.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ya"
+  },
+  "c'mon": {
+    "phones": "K AH0 M AA1 N",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Informal shortening of come on, used in urging or encouragement.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/c-mon"
+  },
+  "outta": {
+    "phones": "UW1 T AH0",
+    "alternate_phones": [
+      "AW1 T AH0"
+    ],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual form of out of.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/outta"
+  },
+  "shoulda": {
+    "phones": "SH UH1 D AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of the modal construction should have.",
+    "source": "Wiktionary (IPA); Dictionary.com usage",
+    "url": "https://en.wiktionary.org/wiki/shoulda"
+  },
+  "coulda": {
+    "phones": "K UH1 D AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of the modal construction could have.",
+    "source": "Wiktionary (IPA)",
+    "url": "https://en.wiktionary.org/wiki/coulda"
+  },
+  "woulda": {
+    "phones": "W UH1 D AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of the modal construction would have.",
+    "source": "Wiktionary (US IPA)",
+    "url": "https://en.wiktionary.org/wiki/woulda"
+  },
+  "oughta": {
+    "phones": "AO1 T AH0",
+    "alternate_phones": [
+      "AA1 T AH0"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of ought to.",
+    "source": "Wiktionary (General American IPA); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/oughta"
+  },
+  "lotta": {
+    "phones": "L AA1 T AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual reduction of lot of.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/lotta"
+  },
+  "whaddya": {
+    "phones": "W AH1 D AH0 Y AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of what do you.",
+    "source": "Wiktionary (General American IPA)",
+    "url": "https://en.wiktionary.org/wiki/whaddya"
+  },
+  "gotcha": {
+    "phones": "G AA1 CH AH0",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Spoken form of got you; expresses understanding or catching someone.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gotcha"
+  },
+  "betcha": {
+    "phones": "B EH1 CH AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual reduction of bet you.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/betcha"
+  },
+  "dontcha": {
+    "phones": "D OW1 N CH AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Spoken reduction of don’t you.",
+    "source": "Wiktionary (General American IPA)",
+    "url": "https://en.wiktionary.org/wiki/dontcha"
+  },
+  "didja": {
+    "phones": "D IH1 JH AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of did you.",
+    "source": "Wiktionary (IPA); Dictionary.com usage",
+    "url": "https://en.wiktionary.org/wiki/didja"
+  },
+  "innit": {
+    "phones": "IH1 N IH0 T",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "British informal shortening of isn’t it, often a tag after a statement.",
+    "source": "Cambridge Dictionary (UK and US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/innit"
+  },
+  "tryna": {
+    "phones": "T R AY1 N AH0",
+    "alternate_phones": [
+      "T R AY1 AH0 N AH0"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "A pronunciation spelling of trying to, common in African American English and other casual dialects.",
+    "source": "The Big Dictionary; Wiktionary-derived Kaikki IPA",
+    "url": "https://bigdict.org/define/t/tryna"
+  },
+  "imma": {
+    "phones": "AY1 M AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Informal shortening of I am going to.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/imma"
+  },
+  "getcha": {
+    "phones": "G EH1 CH AH0",
+    "alternate_phones": [
+      "G IH1 CH AH0"
+    ],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Spoken contraction of get you or get your.",
+    "source": "Wiktionary (IPA)",
+    "url": "https://en.wiktionary.org/wiki/getcha"
+  },
+  "yessir": {
+    "phones": "Y EH1 S ER0",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual or emphatic form of yes sir.",
+    "source": "Oxford Advanced American Dictionary (US pronunciation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/american_english/yessir"
+  },
+  "nothin'": {
+    "phones": "N AH1 TH IH0 N",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Informal pronunciation spelling of nothing.",
+    "source": "Wiktionary (US and Canada IPA); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/nothin%27"
+  },
+  "goin'": {
+    "phones": "G OW1 AH0 N",
+    "alternate_phones": [
+      "G OW1 IH0 N"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Informal pronunciation spelling of going.",
+    "source": "Wiktionary (General American IPA); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/goin%27"
+  },
+  "i'mma": {
+    "phones": "AY1 M AH0",
+    "spelling_of": "imma",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Alternate spelling of Imma, meaning I am going to.",
+    "source": "Wiktionary; Cambridge Dictionary Imma pronunciation",
+    "url": "https://en.wiktionary.org/wiki/I%27mma"
+  },
+  "don'tcha": {
+    "phones": "D OW1 N CH AH0",
+    "spelling_of": "dontcha",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Alternate spelling of dontcha, a spoken reduction of don’t you.",
+    "source": "Wiktionary (alternate spelling, General American reading)",
+    "url": "https://en.wiktionary.org/wiki/don%27tcha"
+  },
+  "outa": {
+    "phones": "AW1 T AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Alternate spelling of outta, a spoken reduction of out of.",
+    "source": "Cambridge Dictionary (alternate spelling and US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/outta"
   }
 }

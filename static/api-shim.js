@@ -305,7 +305,7 @@ const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllabl
 const verifiedResultWord=w=>{
   const inf=W.info.get(w);
   const eligible=(inf.pos.length>0&&["dict","derived"].includes(inf.conf))||
-    (inf.conf==="dict"&&(W.lex.lyricSpellings.has(w)||Object.hasOwn(W.lex.contractions.forms,w)||W.lex.reviewedWords.get(w)?.register==="Pronoun"));
+    (inf.conf==="dict"&&(W.lex.lyricSpellings.has(w)||Object.hasOwn(W.lex.contractions.forms,w)||W.lex.reviewedWords.get(w)?.register==="Pronoun"))||(["dict","derived"].includes(inf.conf)&&(W.lex.informalWords.has(w)||W.lex.reviewedWords.has(w)));
   return eligible&&!W.lex.caseOnly.has(w);
 };
 function verifiedCloseCandidates(cd,w){

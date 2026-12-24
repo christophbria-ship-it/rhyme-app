@@ -89,7 +89,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.21 Hyphenated words · **P147**
 - [x] 2.22 Numbers pronounced aloud across formats · **P70**
 - [x] 2.23 Recognizable non-dictionary expressions · **P148**
-- [ ] 2.24 Commonly spoken phonetic variations
+- [x] 2.24 Commonly spoken phonetic variations · **P149**
 - [ ] 2.25 American English coverage
 - [ ] 2.26 British English coverage
 - [ ] 2.27 Scottish English coverage

@@ -185,7 +185,7 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllables-a.matched_syllables||b.score-a.score||b.freq-a.freq||cmp(a.word,b.word),
   freq:(a,b)=>b.freq-a.freq||cmp(a.word,b.word),alpha:(a,b)=>cmp(a.word,b.word),length:(a,b)=>a.len-b.len||cmp(a.word,b.word),
   syllables:(a,b)=>a.syllables-b.syllables||b.freq-a.freq};
-const verifiedResultWord=w=>{const inf=W.info.get(w);const eligible=(inf.pos.length>0&&["dict","derived"].includes(inf.conf))||(inf.conf==="dict"&&(Object.hasOwn(W.lex.contractions.forms,w)||W.lex.lyricSpellings.has(w)||W.lex.reviewedWords.get(w)?.register==="Pronoun"));return eligible&&!W.lex.caseOnly.has(w)};
+const verifiedResultWord=w=>{const inf=W.info.get(w);const eligible=(inf.pos.length>0&&["dict","derived"].includes(inf.conf))||(inf.conf==="dict"&&(Object.hasOwn(W.lex.contractions.forms,w)||W.lex.lyricSpellings.has(w)||W.lex.reviewedWords.get(w)?.register==="Pronoun"))||(["dict","derived"].includes(inf.conf)&&(W.lex.informalWords.has(w)||W.lex.reviewedWords.has(w)));return eligible&&!W.lex.caseOnly.has(w)};
 function verifiedCloseCandidates(cd,w){
   const seen=new Set([w,...cd.perfect.map(c=>c[0])]),scores=new Map();
   for(const phones of cd.prons){

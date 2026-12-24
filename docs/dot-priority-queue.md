@@ -73,4 +73,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 43 | 2.20 | ✅ P146 — 17 verified closed compounds, corrected heartstrings/overdub, stress-sensitive spelling contrast and source details |
 | 44 | 2.21 | ✅ P147 — 21 hyphenated entries plus fingerpicking, three hyphen spellings preserved, repaired prior abbreviation-ranking regression |
 | 45 | 2.23 | ✅ P148 — 32 recognizable vocal/sound expressions verified, optional interjection filter and no-vowel safeguards |
-| 46 | 2.24 | Common spoken phonetic variations: attested conversational reductions and alternate readings |
+| 46 | 2.24 | ✅ P149 — 27 attested conversational reductions, corrected shoulda/coulda/woulda and imma/tryna, retained alternate readings |
+| 47 | 2.3 | Uncommon English: audit and supplement source-backed uncommon lyric vocabulary |

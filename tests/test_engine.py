@@ -303,3 +303,26 @@ def test_documented_vocalizations_not_invented_words(engine):
     analyzed=engine.analyze(original)
     assert "\n".join(r["text"] for r in analyzed["lines"])==original
     assert all(w["known"] for line in analyzed["lines"] for w in line["words"])
+
+def test_attested_spoken_reductions_preserve_real_readings(engine):
+    from build_index import INFORMAL_WORDS
+    entries="gimme lemme hafta dunno ya c'mon outta shoulda coulda woulda oughta lotta whaddya gotcha betcha dontcha didja innit tryna imma getcha yessir nothin' goin' i'mma don'tcha outa".split()
+    for word in entries:
+        entry=INFORMAL_WORDS[word]
+        assert engine.verified_result_word(word) and entry["phones"] in engine.info[word]["prons"]
+        assert engine.word_info(word)["known"]
+    assert engine.info["shoulda"]["prons"]==["SH UH1 D AH0"]
+    assert engine.info["coulda"]["prons"]==["K UH1 D AH0"]
+    assert engine.info["woulda"]["prons"]==["W UH1 D AH0"]
+    assert engine.info["tryna"]["prons"]==["T R AY1 N AH0","T R AY1 AH0 N AH0"]
+    assert engine.info["imma"]["prons"]==["AY1 M AH0"]
+    assert engine.info["whaddya"]["prons"]==["W AH1 D AH0 Y AH0"]
+    assert engine.info["dontcha"]["pos"]==[]  # explicit pronunciation evidence, not a fabricated POS
+    assert engine.info["don'tcha"]["conf"]=="derived"
+    assert engine.info["i'mma"]["conf"]=="derived"
+    for a,b in [("coulda","shoulda"),("woulda","coulda"),("imma","i'mma"),("dontcha","don'tcha"),("outta","outa")]:
+        assert b in {r["word"] for r in engine.rhymes(a,verified_words=True,limit=5000)["perfect"]},(a,b)
+    original="Imma go, shoulda stayed\nWhaddya want, dontcha know\nI'mma try, tryna rhyme\nGoin' home, nothin' left"
+    data=engine.analyze(original)
+    assert "\n".join(row["text"] for row in data["lines"])==original
+    assert all(w["known"] for row in data["lines"] for w in row["words"])

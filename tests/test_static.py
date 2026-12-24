@@ -7589,3 +7589,42 @@ def test_documented_vocal_expressions_offline(browser, site_url, engine, scope):
         assert "\n".join(row["text"] for row in data["lines"])==original
         assert all(w["known"] for line in data["lines"] for w in line["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_attested_spoken_reductions_offline(browser, site_url, engine, scope):
+    from build_index import INFORMAL_WORDS
+    words="gimme lemme hafta dunno ya c'mon outta shoulda coulda woulda oughta lotta whaddya gotcha betcha dontcha didja innit tryna imma getcha yessir nothin' goin' i'mma don'tcha outa".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=coulda")
+        expect(page.locator("#status strong")).to_have_text("coulda",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||!q.informal||
+               !q.variants.some(p=>p.join(" ")===entry.phones))throw Error("Unverified "+word);
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!r.suggestions.includes(word))throw Error("Autocomplete "+word);
+          }
+          for(const [a,b] of [["coulda","shoulda"],["woulda","coulda"],["imma","i'mma"],["dontcha","don'tcha"],["outta","outa"]]){
+            const r=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!r.rows.some(x=>x.word===b&&x.strength===100))throw Error(a+" / "+b);
+          }
+          if(W.info.get("dontcha").pos.length)throw Error("Invented part of speech");
+        }""",{w:INFORMAL_WORDS[w] for w in words})
+        row=page.locator('#results [data-w="shoulda"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Informal reduction")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("should have")
+        expect(box.get_by_role("link",name=re.compile("Wiktionary"))).to_have_attribute("href",INFORMAL_WORDS["shoulda"]["url"])
+        original="Imma go, shoulda stayed\nWhaddya want, dontcha know\nI'mma try, tryna rhyme\nGoin' home, nothin' left"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(row["text"] for row in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)
