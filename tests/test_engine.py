@@ -628,3 +628,25 @@ def test_verified_scottish_english_readings(engine):
     for a,b in [("scunner","runner"),("blether","weather"),("guddle","cuddle"),("stramash","crash"),("laddie","daddy"),("nae","day")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_irish_english_readings(engine):
+    from build_index import REVIEWED_WORDS, DOCUMENTED_WORDS
+    terms="banjax banjaxed boreen gombeen sleeveen shebeen culchie omadhaun gossoon gobshite gobshites banshee shillelagh eejits poteen poitín musha".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert "Irish" in entry["register"]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"] in {"dict","derived"}
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])==set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    for word in ("eejit","craic"):
+        assert word in DOCUMENTED_WORDS and engine.verified_result_word(word)
+    assert engine.info["shillelagh"]["prons"]==["SH IH0 L EY1 L AH0","SH IH0 L EY1 L IY0"]
+    assert engine.info["shebeen"]["prons"][0]=="SH IH0 B IY1 N"
+    assert engine.info["eejits"]["prons"]==["IY1 JH IH0 T S"] and engine.info["eejits"]["conf"]=="derived"
+    assert engine.info["gobshites"]["prons"]==["G AA1 B SH AY0 T S"] and engine.info["gobshites"]["conf"]=="derived"
+    assert engine.info["musha"]["prons"]==["M AH1 SH AH0"]
+    for a,b in [("boreen","seen"),("shebeen","green"),("gossoon","moon"),("poteen","poitín"),("shillelagh","ceilidh")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)

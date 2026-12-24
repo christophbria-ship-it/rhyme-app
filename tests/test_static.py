@@ -8315,3 +8315,64 @@ def test_verified_scottish_english_readings_offline(browser, site_url, engine, s
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_irish_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="banjax banjaxed boreen gombeen sleeveen shebeen culchie omadhaun gossoon gobshite gobshites banshee shillelagh eejits poteen poitín musha".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=poteen")
+        expect(page.locator("#status strong")).to_have_text("poteen",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !r.suggestions.includes(word))throw Error("Unverified Irish reading "+word);
+          }
+          for(const [a,b] of [["boreen","seen"],["shebeen","green"],["gossoon","moon"],["poteen","poitín"],["shillelagh","ceilidh"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+          for(const w of ["gobshite","gobshites"])if(!SoundSearch.hasProfanity(w))throw Error("Clean filter failed "+w);
+          for(const w of ["goblet","gobble","sunshine"])if(SoundSearch.hasProfanity(w))throw Error("False profanity "+w);
+          const shil=W.info.get("shillelagh").prons.map(p=>p.join(" "));
+          for(const [reading,yes,no] of [["SH IH0 L EY1 L AH0","gala","daily"],["SH IH0 L EY1 L IY0","daily","gala"]]){
+            const q=await SoundSearch.run("shillelagh",{kind:"Words",range:0,pron:String(shil.indexOf(reading))});
+            if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))
+              throw Error("Shillelagh variant selection "+reading);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        page.tap("#filters summary")
+        page.fill("#minl","6")
+        page.fill("#maxl","6")
+        page.locator("#range").fill("0")
+        page.locator("#q").fill("poteen")
+        page.locator("#q").press("Enter")
+        row=page.locator('#results [data-w="poitín"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Irish cultural vocabulary")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Alternative spelling of poteen")
+        expect(box.get_by_role("link",name=re.compile("Collins English Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["poitín"]["url"])
+        page.locator("#q").fill("gobshit")
+        option=page.locator('[role="option"][data-w="gobshite"]')
+        expect(option).to_be_visible(timeout=30000)
+        page.locator("#q").press("Escape")
+        page.locator("#clean").check()
+        page.locator("#q").fill("gobshi")
+        page.wait_for_timeout(500)  # allow the 120 ms autocomplete debounce to resolve offline
+        expect(page.locator('[role="option"][data-w="gobshite"]')).to_have_count(0,timeout=30000)
+        page.locator("#clean").uncheck()
+        original="A boreen after the shebeen\nA shillelagh, a banshee\nPoitín, musha, eejits"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

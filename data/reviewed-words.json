@@ -3187,5 +3187,234 @@
     "meaning": "No or not, in Scottish or Northern English usage.",
     "source": "Cambridge Dictionary; Scottish and Northern English",
     "url": "https://dictionary.cambridge.org/pronunciation/english/nae"
+  },
+  "banjax": {
+    "phones": "B AE1 N JH AE0 K S",
+    "pos": [
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Irish-origin informal English",
+    "meaning": "To ruin or damage something, often through incompetence.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/banjax"
+  },
+  "banjaxed": {
+    "phones": "B AE1 N JH AE0 K S T",
+    "pos": [
+      "adj",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Irish-origin informal English",
+    "meaning": "Ruined, destroyed or no longer working.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/banjaxed"
+  },
+  "boreen": {
+    "phones": "B AO0 R IY1 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish English",
+    "meaning": "A small country lane.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/boreen",
+    "alternate_phones": [
+      "B OW1 R IY0 N"
+    ],
+    "expanded_readings": {
+      "B AO0 R IY1 N": "Cambridge reading",
+      "B OW1 R IY0 N": "Collins initial stress"
+    }
+  },
+  "gombeen": {
+    "phones": "G AA1 M B IY0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish English",
+    "meaning": "A person who profits by unscrupulous dealing, traditionally a moneylender.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/gombeen",
+    "alternate_phones": [
+      "G AA0 M B IY1 N"
+    ],
+    "expanded_readings": {
+      "G AA1 M B IY0 N": "Collins UK reading",
+      "G AA0 M B IY1 N": "Collins US final stress"
+    }
+  },
+  "sleeveen": {
+    "phones": "S L IY1 V IY0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish English",
+    "meaning": "A sly, smooth-talking or ingratiating person.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/sleeveen"
+  },
+  "shebeen": {
+    "phones": "SH IH0 B IY1 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish, Scottish and South African English",
+    "meaning": "An unlicensed bar or drinking place.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/shebeen",
+    "alternate_phones": [
+      "SH AH0 B IY1 N"
+    ]
+  },
+  "culchie": {
+    "phones": "K AH1 L CH IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish English informal",
+    "meaning": "An often disparaging term for a rural Irish person.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/culchie"
+  },
+  "omadhaun": {
+    "phones": "AA1 M AH0 D AA0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish English informal",
+    "meaning": "A foolish person.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/omadhaun"
+  },
+  "gossoon": {
+    "phones": "G AA0 S UW1 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish English",
+    "meaning": "A boy or young fellow, a traditional usage.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/gossoon"
+  },
+  "gobshite": {
+    "phones": "G AA1 B SH AY0 T",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish and British English vulgar",
+    "meaning": "An insulting term for someone regarded as foolish or talking nonsense.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/gobshite",
+    "alternate_phones": [
+      "G AA1 B SH AY2 T"
+    ]
+  },
+  "gobshites": {
+    "phones": "G AA1 B SH AY0 T S",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish and British English vulgar",
+    "meaning": "Plural of gobshite.",
+    "source": "Cambridge Dictionary; regular voiceless plural",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gobshite",
+    "plural_of": "gobshite"
+  },
+  "banshee": {
+    "phones": "B AE1 N SH IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish cultural vocabulary",
+    "meaning": "A female spirit in Irish folklore whose mournful cry is associated with an impending death.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/banshee"
+  },
+  "shillelagh": {
+    "phones": "SH IH0 L EY1 L AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish cultural vocabulary",
+    "meaning": "A traditional Irish wooden cudgel or walking stick.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/shillelagh",
+    "alternate_phones": [
+      "SH IH0 L EY1 L IY0"
+    ],
+    "expanded_readings": {
+      "SH IH0 L EY1 L AH0": "Documented UK reading",
+      "SH IH0 L EY1 L IY0": "Documented US reading"
+    }
+  },
+  "eejits": {
+    "phones": "IY1 JH IH0 T S",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish and Scottish English informal",
+    "meaning": "Plural of eejit, a foolish person.",
+    "source": "Collins English Dictionary; regular voiceless plural",
+    "url": "https://www.collinsdictionary.com/dictionary/english/eejit",
+    "plural_of": "eejit"
+  },
+  "poteen": {
+    "phones": "P AA0 T IY1 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish cultural vocabulary",
+    "meaning": "Traditional Irish distilled spirit, historically associated with unlicensed production.",
+    "source": "Collins English Dictionary; UK/US pronunciation",
+    "url": "https://www.collinsdictionary.com/dictionary/english/poteen",
+    "alternate_phones": [
+      "P AA0 CH IY1 N",
+      "P OW0 T IY1 N"
+    ]
+  },
+  "poitín": {
+    "phones": "P AA0 T IY1 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Irish cultural vocabulary · accented spelling",
+    "meaning": "Alternative spelling of poteen.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/poteen",
+    "alternate_phones": [
+      "P AA0 CH IY1 N"
+    ]
+  },
+  "musha": {
+    "phones": "M AH1 SH AH0",
+    "pos": [
+      "interj"
+    ],
+    "override_pos": true,
+    "register": "Irish English dialect interjection",
+    "meaning": "An interjection expressing surprise or emphasis.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/musha",
+    "excluded_phones": [
+      "M Y UW1 SH AH0",
+      "M UW1 SH AH0"
+    ],
+    "prefer_reviewed": true
   }
 }

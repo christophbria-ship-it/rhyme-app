@@ -273,10 +273,10 @@ def build():
         if "plural_of" in entry:
             # Validate the documented plural's allomorph rather than
             # promoting a spelling-model guess. Current reviewed bases end
-            # in either a voiced sound or voiceless /p/.
+            # in either a voiced sound or voiceless /p/ or /t/.
             if reading[-1] in {"B", "IY0", "L"}:
                 reading = reading + ["Z"]
-            elif reading[-1] == "P":
+            elif reading[-1] in {"P", "T"}:
                 reading = reading + ["S"]
             else:
                 raise ValueError(f"Review plural ending for {word}")
