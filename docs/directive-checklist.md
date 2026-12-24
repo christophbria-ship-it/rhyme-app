@@ -377,7 +377,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 12.38 Investigate each failure including empty searches
 - [ ] 12.39 Correct root causes
 - [ ] 12.40 Repeat corrected tests and regressions three times
-- [ ] 12.41 Keep scoring impartial and publish adverse results
+- [x] 12.41 Keep scoring impartial and publish adverse results · **P174**
 
 ## 13. Autonomous development and release
 

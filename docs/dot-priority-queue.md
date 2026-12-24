@@ -98,4 +98,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 68 | 5.14 | ✅ P171 — optional verified line-ending sound groups, alternate readings and 405-line coverage |
 | 69 | 13.15 | ✅ P172 — audit 202 retained commits and 135 checklist versions; no deleted or changed requirements |
 | 70 | 13.16 | ✅ P173 — complete P172 Git bundle saved off-repository, three independent restorations and rebuild verified |
-| 71 | 12.41 | Keep scoring impartial and publish adverse results in an auditable acceptance record |
+| 71 | 12.41 | ✅ P174 — fixed 50-workflow cohort, all 17 adverse and four incomplete outcomes retained, impartial evidence rules |
+| 72 | 12.33 | Measure accessibility across representative interactive states in both formats |
