@@ -126,7 +126,7 @@ def test_vocab_doubled(engine):
     for v in engine.info.values(): c[v["conf"]] = c.get(v["conf"], 0) + 1
     assert c["dict"] > 120000 and c["derived"] > 15000 and c["g2p"] > 80000
 
-@pytest.mark.parametrize("w,conf", [("covid", "g2p"), ("emojis", "g2p"), ("rizz", "dict"), ("podcasts", "derived"),
+@pytest.mark.parametrize("w,conf", [("covid", "dict"), ("emojis", "g2p"), ("rizz", "dict"), ("podcasts", "derived"),
                                     ("tweeting", "derived"), ("hashtags", "derived")])
 def test_new_words_present(engine, w, conf):
     assert engine.info[w]["conf"] == conf and engine.rhymes(w)["known"]
@@ -917,3 +917,41 @@ def test_reviewed_zero_stress_source_cohort(engine):
             assert all(any(p[-1] in "12" for p in reading.split()) for reading in engine.info[w]["prons"])
     assert sum(not r["in_final_index"] for r in rows)==5
     assert "SH AE2 M AH0 N IY1" in engine.info["chamonix"]["prons"]
+
+
+def test_common_generated_reading_cohort_p202(engine):
+    import json
+    from pathlib import Path
+    from build_index import REVIEWED_WORDS
+    root=Path(__file__).resolve().parents[1]
+    cohort=json.loads((root/"docs/generated-reading-cohort-p202.json").read_text())["cohort"]
+    audit=json.loads((root/"docs/generated-reading-audit-p202.json").read_text())
+    assert len(cohort)==57 and len(audit["records"])==57
+    assert sum(row["decision"]=="admit_source_reviewed" for row in cohort)==36
+    assert sum(row["decision"]=="retain_input_alias" for row in cohort)==13
+    assert sum(row["decision"]=="withhold_estimate" for row in cohort)==8
+    by_word={r["word"]:r for r in audit["records"]}
+    for row in cohort:
+        w=row["word"];i=engine.info[w];a=by_word[w]
+        assert i["prons"]==a["after_phones"] and i["conf"]==a["after_confidence"]
+        assert engine.verified_result_word(w)==a["verified_result_eligible"]
+        query=engine.rhymes(w,verified_words=True,limit=1)
+        assert query["perfect_total"]==a["after_verified_exact_query_count"]
+        if row["decision"]=="admit_source_reviewed":
+            assert w in REVIEWED_WORDS and REVIEWED_WORDS[w]["url"]==row["source"]
+            assert i["conf"]=="dict" and engine.verified_result_word(w)
+            assert i["prons"]==row["source_recorded_phones"]
+            anchor=a["verified_receiver_query"]
+            if anchor:
+                assert any(x["word"]==w for x in engine.rhymes(anchor,verified_words=True,limit=5000)["perfect"])
+        elif row["decision"]=="retain_input_alias":
+            assert engine.lookup_aliases[w]==row["existing_alias"]
+            assert not engine.verified_result_word(w) and query["confidence"] in ("dict","derived")
+        else:
+            assert i["conf"]=="g2p" and not engine.verified_result_word(w) and query["perfect_total"]==0
+    text="\n".join(row["word"] for row in cohort)
+    analysis=engine.analyze(text)
+    assert "\n".join(line["text"] for line in analysis["lines"])==text
+    assert audit["summary"]["guess_only_peers"]==69
+    assert audit["summary"]["source_only_peers"]==461
+    assert audit["summary"]["verified_reference_peers"]==515

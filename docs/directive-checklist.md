@@ -564,7 +564,7 @@ Based on 3171eeb. Three local Chromium runs each passed 31 focused cases. Each i
 - [x] 17.27 Prevent incompatible alternate ending sounds from sharing a stanza letter through one ambiguous word. Distinguish the 27th group in both engines. · **P39**
 - [x] 17.28 Compare inferred stanza readings with the cadence, density and internal links shown for each line. Allow the writer to choose a specific reading when they disagree. · **P43**
 - [x] 17.29 Review the Python analysis limits of 10,000 characters and 400 lines against the static pad and eliminate silent truncation. · **P40**
-- [ ] 17.30 Review common generated readings for verified dictionary alternatives and measure the loss of useful lyric matches after excluding estimates.
+- [x] 17.30 Review common generated readings for verified dictionary alternatives and measure the loss of useful lyric matches after excluding estimates. · **P202**
 
 ### P39 · December 16, 2026
 

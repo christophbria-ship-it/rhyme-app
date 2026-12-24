@@ -128,4 +128,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 95 | 17.43 | ✅ P199 — 15 stanza fixtures, nine clear advisory leads, six undecided; explicit choice retained in both formats |
 | 96 | 17.87 | ✅ P200 — pinned pack manifest, in-place preview dictionary and optional recovery, 120 repeat checks and measured constrained first paint |
 | 97 | 17.92 | ✅ P201 — 12 real required-file stalls, 12 optional line stalls, 18 simulated pressure/eviction cycles; strict theme filters and stale-response protection |
-| 98 | 17.30 | Review a bounded common generated-reading cohort against independently verified sources and measure retained/lost lyric matches |
+| 98 | 17.30 | ✅ P202 — all 57 high-frequency generated forms reviewed, 36 source-verified, 13 aliases retained, eight withheld; 515 exact reference pairs measured |
+| 99 | 17.10 | Compare strict compound boundaries against partial and stress-shift cases in both formats; review uncertain expression segmentation |

@@ -7281,6 +7281,10 @@ def test_expression_bank_contains_only_verified_token_readings(site_url, engine)
     preview=json.loads((root/"phone/data/expressions.json").read_text())
     assert primary==preview
     assert len(primary)>=12000
+    # P202 restored three exact existing phrase sequences after source review.
+    assert primary["fat is flavour"]=="F AE1 T IH0 Z F L EY1 V ER0"
+    assert primary["hanging offence"]=="HH AE1 NG IH0 NG AH0 F EH1 N S"
+    assert primary["work it out on the remix"]=="W ER1 K IH0 T AW1 T AA0 N DH AH0 R IY1 M IH0 K S"
     for phrase,reading in primary.items():
         assert all(engine.info[token]["conf"] in ("dict","derived") for token in phrase.split()),phrase
         assert expression_has_verified_phones(phrase,reading,engine.info),(phrase,reading)
@@ -10299,3 +10303,84 @@ def test_direct_rhyme_api_reports_optional_and_required_theme_failures(browser,s
     rows=result[1]["perfect"]+result[1]["near"]+result[1]["slant"]
     assert rows and all(row["themed"] for row in rows)
     page.close()
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_common_generated_review_cohort_offline(browser,site_url,scope):
+    from pathlib import Path
+    cohort=json.loads((Path(ROOT)/"docs/generated-reading-cohort-p202.json").read_text())["cohort"]
+    audit=json.loads((Path(ROOT)/"docs/generated-reading-audit-p202.json").read_text())["records"]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=mix")
+        expect(page.locator("#status strong")).to_have_text("mix",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        outcome=page.evaluate("""async ([cohort,audit])=>{
+          const {W,verifiedResultWord}=soundData();
+          const byWord=new Map(audit.map(row=>[row.word,row]));
+          let admitted=0,alias=0,withheld=0,receiver=0;
+          for(const row of cohort){
+            const w=row.word,record=byWord.get(w),info=W.info.get(w);
+            if(info.conf!==record.after_confidence || verifiedResultWord(w)!==record.verified_result_eligible ||
+                JSON.stringify(info.prons.map(p=>p.join(" ")))!==JSON.stringify(record.after_phones))
+              throw Error("Index differs "+w);
+            const response=await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"1"}));
+            const exact=await response.json();
+            if(exact.perfect_total!==record.after_verified_exact_query_count)throw Error("Verified query differs "+w);
+            if(row.decision==="admit_source_reviewed"){
+              const q=await SoundSearch.run(w,{kind:"Words",range:0});
+              if(q.estimated||q.missing.length||!q.variants.some(p=>p.join(" ")===row.source_recorded_phones[0]))
+                 throw Error("Search did not use source reading "+w);
+              if(W.lex.reviewedWords.get(w).url!==row.source)throw Error("Missing source "+w);
+              const r=await fetch("api/suggest?"+new URLSearchParams({q:w,verified_words:"1",limit:"100"}));
+              if(!(await r.json()).suggestions.includes(w))throw Error("No verified autocomplete "+w);
+              if(record.verified_receiver_query){
+                const reciprocal=await(await fetch("api/rhymes?"+new URLSearchParams({word:record.verified_receiver_query,verified_words:"1",limit:"5000"}))).json();
+                if(!reciprocal.perfect.some(item=>item.word===w))throw Error("Lost reciprocal strict source match "+w);
+                receiver++;
+              }
+              admitted++;
+            }else if(row.decision==="retain_input_alias"){
+              if(W.lex.aliases.get(w)!==row.existing_alias||verifiedResultWord(w)||exact.confidence==="g2p")
+                throw Error("Alias damage "+w);
+              alias++;
+            }else{
+              if(verifiedResultWord(w)||info.conf!=="g2p"||exact.perfect_total!==0)throw Error("Promoted uncertain item "+w);
+              withheld++;
+            }
+          }
+          const word="remix",readings=W.info.get(word).prons.map(p=>p.join(" "));
+          const noun=await SoundSearch.run(word,{kind:"Words",range:0,pron:String(readings.indexOf("R IY1 M IH0 K S"))});
+          const verb=await SoundSearch.run(word,{kind:"Words",range:0,pron:String(readings.indexOf("R IY2 M IH1 K S"))});
+          if(noun.rows.some(r=>r.word==="six"&&r.strength===100)||!verb.rows.some(r=>r.word==="six"&&r.strength===100))
+            throw Error("Incorrect noun/verb remix stress");
+          for(const w of ["nigga","niggas","nigger","niggers"])if(!SoundSearch.hasProfanity(w))throw Error("Clean filter failed");
+          for(const w of ["snigger","niggardly","class"])if(SoundSearch.hasProfanity(w))throw Error("False substring ban");
+          const text=cohort.map(row=>row.word).join("\\n");
+          const analysis=await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json();
+          if(analysis.lines.map(line=>line.text).join("\\n")!==text)throw Error("Changed original lyrics");
+          return {admitted,alias,withheld,receiver};
+        }""",[cohort,audit])
+        assert outcome=={"admitted":36,"alias":13,"withheld":8,"receiver":25}
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_remix_source_detail_and_explicit_stress_choice(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=six")
+        row=page.locator('#results [data-w="remix"]').first
+        expect(row).to_be_visible(timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        row.tap()
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("modified version of a recording")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href","https://dictionary.cambridge.org/us/dictionary/english/remix")
+        page.locator("#q").fill("remix")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("remix")
+        expect(page.locator("#pron option").filter(has_text="Noun · first-syllable stress")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Verb · final-syllable stress")).to_have_count(1)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

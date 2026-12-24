@@ -92,7 +92,7 @@ window.SoundSearch = (() => {
       return W.info.has(word)?[word]:word.split("-");
     });
   }
-  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|gobshites?|shat|(?:blow|hand|rim)[ -]?jobs?|titt(?:y|ies)|cumming|douche(?:[ -]?bag)s?|pricks?|cunts?|(?:bad|dead|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?|(?:god)?damn(?:s|ed|ing)?|bollock(?:s|ed|ing)?)\b/i;
+  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|gobshites?|nigg(?:a|er)s?|shat|(?:blow|hand|rim)[ -]?jobs?|titt(?:y|ies)|cumming|douche(?:[ -]?bag)s?|pricks?|cunts?|(?:bad|dead|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?|(?:god)?damn(?:s|ed|ing)?|bollock(?:s|ed|ing)?)\b/i;
   const hasProfanity = text => coarse.test(text);
   function resolveLine(text, W, readings, compress) {
     const data = window.soundData();
