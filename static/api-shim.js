@@ -625,7 +625,7 @@ function rhymeCombinations(stanzas) {
   }
   return output;
 }
-function analyzeText(text,plan,readings,combinations=false){if(text==null)throw new RangeError("missing text");
+function analyzeText(text,plan,readings,combinations=false){if(text==null)throw new RangeError("missing text");if(readings!=null&&(typeof readings!=="object"||Array.isArray(readings)))throw new RangeError("invalid pronunciation choices");
   // Bound DOM work separately from text size, including blank lines.
   if(text.length>60000 || text.split("\n").length>2000)
     throw new RangeError("For analysis, use up to 60,000 characters and 2,000 lines. Your pad text is unchanged.");
@@ -643,7 +643,7 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
     const performed=performedText(expanded);
     const spoken=performed===expanded?toks:performed.match(TOKEN);
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(formatScheme(stanza));stanza=[];groups=[]}if(endings.length){endingStanzas.push(endings);endings=[]}continue}
-    const choices=readings?.[lines.length];
+    const candidateChoices=readings?.[lines.length], choices=candidateChoices&&typeof candidateChoices==="object"&&!Array.isArray(candidateChoices)?candidateChoices:undefined;
     const ws=spoken.map((word,i)=>{
       const item=wordInfo(word,choices?.[i]);
       item.word=toks[i];

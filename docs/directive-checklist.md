@@ -598,7 +598,7 @@ Based on dcb7794. Three passes of 186 Python tests, focused Chromium regressions
 Based on 047e70d. Three local Chromium passes each covered 22 focused tests and compared 440,996 default rows. The search now supports phrase-specific choices. The pad still needs independent control over each performance, so 17.28 and broader contextual review under 17.38 stay open.
 
 - [ ] 17.43 Evaluate automatic reading selection across the whole stanza and explain disagreements before the writer chooses a reading.
-- [ ] 17.44 Review preservation of chosen readings when moving, undoing or editing lines and extend the feature beyond the static pad.
+- [x] 17.44 Review preservation of chosen readings when moving, undoing or editing lines and extend the feature beyond the static pad. · **P198**
 
 ### P43 · December 16, 2026
 

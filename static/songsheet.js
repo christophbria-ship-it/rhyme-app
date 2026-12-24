@@ -1632,7 +1632,7 @@ window.songSheet = (() => {
     const { W } = soundData();
     const base = word.base || word.norm;
     const alternate = SoundSearch.alternateSpelling(base);
-    return word.known && (W.info.get(base)?.prons.length > 1 ||
+    return word.known && (soundData().selectableReadings(base).length > 1 ||
       (alternate && ["dict", "derived"].includes(W.info.get(alternate)?.conf)));
   }
   function options(select, items) {

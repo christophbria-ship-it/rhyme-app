@@ -1,11 +1,17 @@
 """Rhyme engine: loads precomputed indices, answers queries."""
 import os, pickle, re, bisect, json, struct, math, operator
-from build_index import CONTRACTION_FORMS, DOUBLE_CONTRACTIONS, INFORMAL_BASES, DOCUMENTED_WORDS, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
+from build_index import PERFORMANCE_READINGS, INFORMAL_SPELLING_CHOICES, CONTRACTION_FORMS, DOUBLE_CONTRACTIONS, INFORMAL_BASES, DOCUMENTED_WORDS, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
 import functools, copy
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 CASE_FORMS = {form: word for word, entry in DOCUMENTED_WORDS.items() for form in entry.get("case_forms", ())}
+
+PAD_ALTERNATES = {"cant":"can't", "wont":"won't", "ill":"i'll", "im":"i'm",
+                  "id":"i'd", "well":"we'll", "were":"we're", "wed":"we'd",
+                  "shell":"she'll", "hell":"he'll", "shed":"she'd",
+                  "chasin":"chasin'", "lovin":"lovin'", "talkin":"talkin'",
+                  "whats":"what's", "'n":"n"}
 
 def case_only_words():
     path = os.path.join(D, "wordnet", "case_only.txt")
@@ -416,9 +422,30 @@ class Engine:
         word = token.strip("'")
         return self.lookup_aliases.get(word, word)
 
-    def word_info(self, raw):
+    def selectable_readings(self, word):
+        ordinary = self.info.get(word, {}).get("prons", [])
+        extra = PERFORMANCE_READINGS.get(word, {}).get("choices", [])
+        return ordinary + [c["phones"] for c in extra] if extra else ordinary
+
+    def selected_phones(self, word):
+        readings = self.selectable_readings(word["norm"])
+        index = word.get("selected", 0)
+        return readings[index].split() if word["known"] and 0 <= index < len(readings) else []
+
+    def word_info(self, raw, choice=None):
         w = self.lyric_key(self._lyric_reading(raw))
         prons, guessed, src = self.pronunciations(w) if w else ([], True, None)
+        selected = None
+        base = w
+        if isinstance(choice, dict):
+            alternate = INFORMAL_SPELLING_CHOICES.get(w, {}).get("target") or PAD_ALTERNATES.get(w)
+            norm, phones = choice.get("norm"), choice.get("phones")
+            if isinstance(norm, str) and isinstance(phones, str) and norm in (w, alternate):
+                record = self.info.get(norm)
+                options = self.selectable_readings(norm)
+                if record and record["conf"] != "g2p" and phones in options:
+                    selected = options.index(phones)
+                    w, prons, guessed = norm, [phones.split()], False
         ph = prons[0] if prons else []
         stress = "".join("/" if p[-1] in "12" else "u" for p in ph if strip(p) in VOWELS)
         if not ph: stress = "u" * max(1, len(re.findall(r"[aeiouy]+", w)))  # crude fallback
@@ -429,7 +456,8 @@ class Engine:
             stress = "?" * max(1, len(stress))
             prons = []
         return {"word": raw, "norm": w, "syllables": len(stress), "stress": stress, "known": known,
-                "keys": sorted({keys(p)[0] for p in prons}), "fkeys": sorted({keys(p)[1] for p in prons})}
+                "keys": sorted({keys(p)[0] for p in prons}), "fkeys": sorted({keys(p)[1] for p in prons}),
+                **({"selected": selected, "base": base} if selected is not None else {})}
 
     def internal_pairs(self, words):
         """Conservative suggestions: distinct, known content words in one line."""
@@ -463,7 +491,7 @@ class Engine:
         """Find distinct, nonoverlapping spans sharing two or three final vowel sounds and their consonants."""
         if len(words) < 3:
             return []
-        readings = [self.info[w["norm"]]["prons"][0].split() if w["known"] else [] for w in words]
+        readings = [self.selected_phones(w) for w in words]
         matches = {}
         recent = {}
         for end in range(len(words)):
@@ -509,13 +537,15 @@ class Engine:
                 unique.append(pair)
         return unique
 
-    def analyze(self, text, plan=None, combinations=False):
+    def analyze(self, text, plan=None, combinations=False, readings=None):
         """Per-line syllable counts, stress patterns and a rhyme scheme (letters restart at each blank-line stanza).
 
         A line that is only a section tag such as ``[Chorus]`` is kept verbatim and is not a lyric line.
         ``plan`` (AABB, ABAB, …) adds ``plan_notes`` and a ``plan`` mark on each lyric line. Letters stay.
         """
         if text is None: raise ValueError("missing text")
+        if readings is not None and not isinstance(readings, dict):
+            raise ValueError("invalid pronunciation choices")
         # Use the same UTF-16 length and physical line budget as the offline pad.
         if (len(text) > 60000 or text.count("\n") >= 2000
                 or len(text.encode("utf-16-le", errors="surrogatepass")) > 120000):
@@ -556,7 +586,9 @@ class Engine:
                 continue
             performed = self.performed_text(expanded)
             spoken = toks if performed == expanded else self.TOKEN.findall(performed)
-            ws = [self.word_info(t) for t in spoken]
+            choices = (readings or {}).get(str(len(lines)), (readings or {}).get(len(lines), {}))
+            if not isinstance(choices, dict): choices = {}
+            ws = [self.word_info(t, choices.get(str(i), choices.get(i))) for i, t in enumerate(spoken)]
             if spoken is not toks:
                 for word, original in zip(ws, toks):
                     word["word"] = original
@@ -564,24 +596,27 @@ class Engine:
             if combinations and end["known"]:
                 # Filter each alternative, not just the first reading's stress.
                 # A reduced function-word reading cannot supply a rhyme anchor.
-                anchored = [keys(p.split()) for p in self.info[end["norm"]]["prons"]
+                candidates = self.info[end["norm"]]["prons"] if "selected" not in end else [" ".join(self.selected_phones(end))]
+                anchored = [keys(p.split()) for p in candidates
                             if any(phone.endswith(("1", "2")) for phone in p.split())]
                 if anchored:
                     endings.append((len(lines)+1, end["norm"],
                                     {k[0] for k in anchored}, {k[1] for k in anchored}))
             let = match = None
             for g in groups:
-                if end["norm"] == g[3]: let, match = g[0], "repeat"; break
+                if end["norm"] == g[3] and ((not g[4] and "selected" not in end) or not pk or pk & g[1]):
+                    let, match = g[0], "repeat"; break
                 if pk & g[1]: let, match = g[0], "perfect"; break
             if let is None:
                 for g in groups:
                     if fk & g[2]: let, match = g[0], "near"; break
             if let is None:
-                let = letter(len(groups)); groups.append([let, pk, fk, end["norm"]])
-            elif match != "repeat":
+                let = letter(len(groups)); groups.append([let, pk, fk, end["norm"], "selected" in end])
+            elif match != "repeat" or "selected" in end:
+                g[4] |= "selected" in end
                 # A single occurrence of "read" cannot link both seed and red.
                 # Keep only families consistent with every line and prior match.
-                shared = {family(k) for k in pk & g[1]} if match == "perfect" else fk & g[2]
+                shared = {family(k) for k in pk & g[1]} if match != "near" else fk & g[2]
                 exact = {k for k in g[1] | pk if family(k) in shared}
                 g[1], g[2] = exact, shared
             stanza.append(let)
@@ -590,7 +625,7 @@ class Engine:
                           "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
         if stanza: scheme_parts.append(format_scheme(stanza))
         if endings: ending_stanzas.append(endings)
-        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)),
+        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text), lines=lines if readings is not None else None),
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}
         if combinations:
             out["rhyme_combinations"] = rhyme_combinations(ending_stanzas)
@@ -1267,17 +1302,19 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
 Engine.rank_lines = _rank_lines
 
 # ---------------- rhyme density (Malmi et al. 2016: mean longest vowel-sequence match per word vs the previous 15 words) ----------------
-def rhyme_density(self, text):
+def rhyme_density(self, text, lines=None):
     seq, ends = [], []  # vowel stream (stress-less) and, per word, (index of its last vowel, word)
-    for raw in self.lookup_tokens(text or ""):
-        w = self.lyric_key(raw)
+    words = [word for line in lines for word in line["words"]] if lines is not None else self.lookup_tokens(text or "")
+    for raw in words:
+        w = raw["norm"] if lines is not None else self.lyric_key(raw)
         if w not in self.info or self.info[w]["conf"] == "g2p":
             # Preserve the word position, but never match across a gap.
             seq.append(None)
             ends.append((len(seq) - 1, w))
             continue
-        prons = self.pronunciations(w)[0]
-        vs = [strip(p).replace("AO", "AA") for p in prons[0] if strip(p) in VOWELS] if prons else []
+        prons = self.pronunciations(w)[0] if lines is None else []
+        ph = self.selected_phones(raw) if lines is not None else (prons[0] if prons else [])
+        vs = [strip(p).replace("AO", "AA") for p in ph if strip(p) in VOWELS] if ph else []
         if not vs: continue
         seq.extend(vs); ends.append((len(seq) - 1, w))
     if len(ends) < 2: return 0.0

@@ -476,7 +476,7 @@ function rhymeCombinations(stanzas) {
   }
   return output;
 }
-function analyzeText(text,plan,readings,combinations=false){if(text==null)throw new RangeError("missing text");if(text.length>60000 || text.split("\n").length>2000)
+function analyzeText(text,plan,readings,combinations=false){if(text==null)throw new RangeError("missing text");if(readings!=null&&(typeof readings!=="object"||Array.isArray(readings)))throw new RangeError("invalid pronunciation choices");if(text.length>60000 || text.split("\n").length>2000)
     throw new RangeError("For analysis, use up to 60,000 characters and 2,000 lines. Your pad text is unchanged.");
   if(plan===""||plan==="free"||plan==null)plan=null;if(plan!=null){plan=String(plan).toUpperCase();if(!PLAN.test(plan))throw new RangeError("invalid plan")}
   const lines=[],parts=[],endingStanzas=[];let stanza=[],groups=[],endings=[];const letter=i=>{
@@ -489,7 +489,7 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
     const expanded=expandNumbers(raw),toks=expanded.match(TOKEN)||[];
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(formatScheme(stanza));stanza=[];groups=[]}if(endings.length){endingStanzas.push(endings);endings=[]}continue}
     const spoken=performedText(expanded).match(TOKEN)||[];
-    const choices=readings?.[lines.length];
+    const candidateChoices=readings?.[lines.length], choices=candidateChoices&&typeof candidateChoices==="object"&&!Array.isArray(candidateChoices)?candidateChoices:undefined;
     const ws=spoken.map((token,i)=>({...wordInfo(token,choices?.[i]),word:toks[i]})),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     if(combinations&&end.known){
       const all=W.info.get(end.norm).prons;
@@ -771,5 +771,28 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,selectableReadings,caseKey,optionalData,performedText,expandNumbers,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+// Use the pad's own token positions and validation before search applies
+// connected speech or splits hyphens, either of which can shift indices.
+function chosenSpans(text, readings) {
+  const spans=[];
+  const performed=performedText(text);
+  const spoken=performed===text?null:performed.match(TOKEN);
+  let i=0;
+  for(const match of text.matchAll(TOKEN)){
+    const token=spoken?.[i]??match[0];
+    const choice=readings[i++];
+    // A title changes quotation punctuation without fixing a pronunciation.
+    // Only the reviewed bare connector creates an implicit fixed span.
+    const connector=match[0]==="n"&&token==="'n'";
+    if(!choice && !connector)continue;
+    const word=wordInfo(token,choice);
+    const entry=W.info.get(word.norm);
+    if((word.selected!=null || connector) && entry?.prons.length)spans.push({
+      start:match.index,end:match.index+match[0].length,norm:word.norm,
+      phones:selectableReadings(word.norm)[word.selected??0]
+    });
+  }
+  return spans;
+}
+window.soundData=()=>({W,selectableReadings,caseKey,optionalData,chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

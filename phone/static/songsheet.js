@@ -564,6 +564,7 @@ window.songSheet = (() => {
       const data = await SoundSearch.run(word, {
         ...filter,
         lyrics: pad.value,
+        lyricReadings: filter.kind === "My lyric lines" ? padReadings(pad.value) : undefined,
         focus: filter.focusSound,
         theme: tToggle.checked ? tSel.value : "",
         only: tOnly.checked,
@@ -1087,7 +1088,7 @@ window.songSheet = (() => {
     }
     const box = info.lastChild;
     if (x.record.conf === "line") {
-      box.textContent = "From your lyrics";
+      box.textContent = "From your lyrics · line " + x.record.lineNumber;
       return;
     }
     if (documented) {
@@ -1263,34 +1264,303 @@ window.songSheet = (() => {
   }
   toolsBox.ontoggle = showAlternatives;
   $("#swapPick").onchange = showAlternatives;
+  // Keep edits in this tab only. Bound both the depth and the amount of
+  // retained text so a long song doesn't multiply memory use on a phone.
+  const past = [], future = [];
   const undoPad = document.createElement("button");
-  undoPad.className = "ghost";
+  const redoPad = document.createElement("button");
+  undoPad.className = redoPad.className = "ghost";
+  undoPad.type = redoPad.type = "button";
   undoPad.textContent = "Undo edit";
-  undoPad.disabled = true;
-  $("#padClear").before(undoPad);
-  let lastPad = pad.value,
-    previous = null;
-  function rememberPad() {
-    if (lastPad !== pad.value) {
-      invalidatePersonalResults();
-      previous = lastPad;
-      lastPad = pad.value;
-      undoPad.disabled = false;
+  redoPad.textContent = "Redo edit";
+  $("#padClear").before(undoPad, redoPad);
+
+  // Bind choices to the exact line and token position, never to a global spelling.
+  const readingKey = "rhymer-pad-readings";
+  const stored = read(readingKey, {});
+  let overrides = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+  // History shares immutable reading maps. A text edit only moves choices
+  // with a unique unchanged line. Never guess which repeated chorus moved.
+  function setReadings(next) {
+    if (next === overrides) return;
+    invalidatePersonalResults();
+    overrides = next;
+    if (Object.keys(next).length) save(readingKey, next);
+    else {
+      try { localStorage.removeItem(readingKey); }
+      catch(e){ console.error(readingKey,e); $("#saveWarning").hidden=false; }
     }
+  }
+  function uniqueLines(lines) {
+    const positions = new Map();
+    lines.forEach((line, i) => positions.set(line, positions.has(line) ? null : i));
+    return positions;
+  }
+  function alignReadings(previous, text) {
+    const ids = Object.keys(overrides);
+    if (!ids.length) return;
+    const lines = text.split("\n"), next = {};
+    let oldIndex, newIndex, changed = false;
+    for (const id of ids) {
+      const saved = overrides[id];
+      if (typeof saved?.line !== "string" || !saved.words || String(+id) !== id) {
+        changed = true;
+        continue;
+      }
+      if (lines[id] === saved.line) {
+        next[id] = saved;
+        continue;
+      }
+      changed = true;
+      if (previous == null) continue;
+      oldIndex ??= uniqueLines(previous.split("\n"));
+      newIndex ??= uniqueLines(lines);
+      const destination = newIndex.get(saved.line);
+      if (oldIndex.get(saved.line) === +id && destination != null) next[destination] = saved;
+    }
+    if (changed) setReadings(next);
+  }
+  alignReadings(null, pad.value);
+  function padSnapshot() {
+    return {
+      text: pad.value, readings: overrides, start: pad.selectionStart, end: pad.selectionEnd,
+      direction: pad.selectionDirection, scroll: pad.scrollTop,
+    };
+  }
+  function pushEdit(stack, entry) {
+    stack.push(entry);
+    let size = 0;
+    for (let i = stack.length - 1; i >= 0; i--) {
+      size += stack[i].text.length;
+      if (i < stack.length - 1 && (stack.length - i > 40 || size > 600000)) {
+        stack.splice(0, i + 1);
+        break;
+      }
+    }
+  }
+  function updateHistoryButtons() {
+    undoPad.disabled = !past.length;
+    redoPad.disabled = !future.length;
+  }
+  let current = padSnapshot(), before = null, group = "", lastTime = 0;
+  // A separate cut and paste is an identity-preserving move only when the
+  // browser reports both real operations and the exact whole-line clipboard
+  // payload is inserted at another line boundary. Keep this evidence in the
+  // tab, never in persistent storage or a custom clipboard format.
+  let cutCandidate = null, pendingCut = null, pasteCandidate = null;
+  const lineOffset = (text, at) => text.slice(0, at).split("\n").length - 1;
+  const lineBoundary = (text, at) => at === 0 || text[at-1] === "\n";
+  function clearCutEvidence() {
+    cutCandidate = pendingCut = pasteCandidate = null;
+  }
+  document.addEventListener("copy", clearCutEvidence, true);
+  document.addEventListener("cut", clearCutEvidence, true);
+  pad.addEventListener("cut", () => {
+    clearCutEvidence();
+    const snap = padSnapshot(), chunk = snap.text.slice(snap.start, snap.end);
+    if (chunk.length <= 60000 && lineBoundary(snap.text, snap.start) && chunk.endsWith("\n")) {
+      cutCandidate = {
+        ...snap, chunk, first: lineOffset(snap.text, snap.start),
+        count: chunk.split("\n").length - 1,
+        expected: snap.text.slice(0,snap.start)+snap.text.slice(snap.end),
+      };
+    }
+  });
+  pad.addEventListener("paste", event => {
+    pasteCandidate = null;
+    const snap = padSnapshot();
+    const chunk = event.clipboardData?.getData("text/plain")?.replace(/\r\n?/g,"\n");
+    if (chunk?.endsWith("\n") && chunk.length <= 60000 &&
+        snap.start === snap.end && lineBoundary(snap.text,snap.start)) {
+      // Even an ordinary paste of duplicate lines must shift the original
+      // occurrences, not transfer their pronunciation to newly pasted text.
+      pasteCandidate = {
+        ...snap, cut: pendingCut?.chunk === chunk ? pendingCut : null,
+        count: chunk.split("\n").length - 1,
+        first: lineOffset(snap.text,snap.start),
+        expected: snap.text.slice(0,snap.start)+chunk+snap.text.slice(snap.start),
+      };
+    }
+    pendingCut = null;
+  });
+  function applyCutOrPaste(event) {
+    if (event.inputType === "deleteByCut" && cutCandidate &&
+        cutCandidate.text === current.text && pad.value === cutCandidate.expected) {
+      const cut = cutCandidate, next = {}, moved = {};
+      for (const [id,saved] of Object.entries(overrides)) {
+        const i = +id;
+        if (i >= cut.first && i < cut.first+cut.count)
+          moved[i-cut.first] = saved;
+        else next[i >= cut.first+cut.count ? i-cut.count : i] = saved;
+      }
+      pendingCut = { chunk:cut.chunk, count:cut.count, moved };
+      cutCandidate = pasteCandidate = null;
+      setReadings(next);
+      return true;
+    }
+    if (event.inputType === "insertFromPaste" && pasteCandidate &&
+        pasteCandidate.text === current.text && pad.value === pasteCandidate.expected) {
+      const move = pasteCandidate, next = {};
+      for (const [id,saved] of Object.entries(overrides)) {
+        const i = +id;
+        next[i >= move.first ? i+move.count : i] = saved;
+      }
+      for (const [id,saved] of Object.entries(move.cut?.moved || {}))
+        next[move.first + +id] = saved;
+      clearCutEvidence();
+      setReadings(next);
+      return true;
+    }
+    if (pad.value !== current.text) clearCutEvidence();
+    return false;
+  }
+  pad.addEventListener("beforeinput", () => { before = padSnapshot(); });
+  pad.addEventListener("blur", () => {
+    current = padSnapshot();
+    group = "";
+    before = null;
+  });
+  pad.addEventListener("compositionstart", () => { group = ""; });
+  function rememberPad(event) {
+    if (event.type === "input" || pad.value !== current.text) invalidatePersonalResults();
+    if (!applyCutOrPaste(event)) alignReadings(current.text, pad.value);
+    const next = padSnapshot();
+    const prior = before && before.text === current.text ? before : current;
+    before = null;
+    if (current.text === next.text) return;
+    // Group contiguous keystrokes, but isolate replacements, pasted lyrics,
+    // section tags, clear actions and separate keyboard compositions.
+    const now = performance.now();
+    const type = event.inputType;
+    const typing = prior.start === prior.end &&
+      ((type === "insertText" && event.data?.length === 1) ||
+        type === "deleteContentBackward" || type === "deleteContentForward");
+    const kind = event.isComposing ? "composition" : typing ? type : "";
+    const continuing = kind && kind === group &&
+      (event.isComposing || (now - lastTime < 900 && prior.start === current.end));
+    if (!continuing) pushEdit(past, prior);
+    future.length = 0;
+    current = next;
+    group = kind;
+    lastTime = now;
+    updateHistoryButtons();
+  }
+  function restoreEdit(from, to) {
+    if (!from.length) return;
+    clearCutEvidence();
+    pushEdit(to, padSnapshot());
+    current = from.pop();
+    group = "";
+    before = null;
+    setReadings(current.readings);
+    pad.value = current.text;
+    pad.setSelectionRange(current.start, current.end, current.direction);
+    pad.scrollTop = current.scroll;
+    // Autosave and reanalyze without recording the restoration as a new edit.
+    pad.dispatchEvent(new Event("input"));
+    updateHistoryButtons();
   }
   pad.addEventListener("input", rememberPad);
   $("#padClear").addEventListener("click", rememberPad);
-  undoPad.onclick = () => {
-    if (previous === null) return;
-    pad.value = previous;
-    pad.dispatchEvent(new Event("input"));
-    undoPad.textContent =
-      undoPad.textContent === "Undo edit" ? "Redo edit" : "Undo edit";
+  undoPad.onclick = () => restoreEdit(past, future);
+  redoPad.onclick = () => restoreEdit(future, past);
+  updateHistoryButtons();
+  const picker = document.createElement("details");
+  picker.id = "padReadings";
+  picker.hidden = true;
+  picker.innerHTML = `
+    <summary>Choose pronunciations <span id="readingCount"></span></summary>
+    <p>Choose a reading for one word. Choices follow unique lines moved in one edit, or an exact whole-line cut and paste in this tab. Other ambiguous moves reset affected choices. Undo edit restores them. Your lyrics stay unchanged.</p>
+    <label>Line<select id="readingLine"></select></label>
+    <label>Word position<select id="readingWord"></select></label>
+    <label>Read as<select id="readingSound"></select></label>
+    <p id="readingFeedback" role="status"></p>`;
+  $("#beats").before(picker);
+  const linePick = $("#readingLine"), wordPick = $("#readingWord"), soundPick = $("#readingSound");
+  let analyzed = [], analyzedText = "";
+  function padReadings(text) {
+    const lines = text.split("\n"), active = {};
+    for (const [id, saved] of Object.entries(overrides)) {
+      if (lines[id] === saved.line) active[id] = saved.words;
+    }
+    return Object.keys(active).length ? active : undefined;
+  }
+  function available(word) {
+    const { W } = soundData();
+    const base = word.base || word.norm;
+    const alternate = SoundSearch.alternateSpelling(base);
+    return word.known && (soundData().selectableReadings(base).length > 1 ||
+      (alternate && ["dict", "derived"].includes(W.info.get(alternate)?.conf)));
+  }
+  function options(select, items) {
+    const prior = select.value;
+    select.replaceChildren(...items);
+    if (items.some(item => item.value === prior)) select.value = prior;
+  }
+  const vowelGuide = {
+    AA:"father", AE:"cat", AH:"cup", AO:"law", AW:"now", AY:"sky", EH:"bed",
+    ER:"bird", EY:"day", IH:"sit", IY:"see", OW:"go", OY:"boy", UH:"book", UW:"blue",
   };
-  pad.addEventListener(
-    "beforeinput",
-    () => (undoPad.textContent = "Undo edit"),
-  );
+  function showSounds() {
+    const word = analyzed[linePick.value]?.words[wordPick.value];
+    soundPick.replaceChildren(new Option("Automatic", ""));
+    if (!word) return;
+    const base = word.base || word.norm;
+    for (const norm of [base, SoundSearch.alternateSpelling(base)]) {
+      const entry = soundData().W.info.get(norm);
+      if (!entry || entry.conf === "g2p") continue;
+      soundData().selectableReadings(norm).forEach((ph, index) => {
+        const count = SoundSearch.stress(ph).length;
+        const vowel = ph.find(p => p.endsWith("1")) || ph.find(p => p.endsWith("2"));
+        const clue = vowel && vowelGuide[vowel.slice(0,-1)];
+        const perf = soundData().W.lex.performance[norm]?.choices[index-entry.prons.length];
+        const label = (perf ? "Performance only · "+perf.label : (readingExample(norm, ph) || norm)) + (clue ? " · vowel in " + clue : "") +
+          (perf ? "" : " · " + count + (count===1 ? " syllable" : " syllables")) + " · " + ph.join(" ");
+        const opt = new Option(label, JSON.stringify({norm, phones:ph.join(" ")}));
+        if(perf) opt.title=soundData().W.lex.performance[norm].note;
+        opt.selected = word.norm === norm && word.selected === index;
+        soundPick.add(opt);
+      });
+    }
+  }
+  function showWords() {
+    const items = [];
+    analyzed[linePick.value]?.words.forEach((word, i) => {
+      if (available(word)) items.push(new Option((i+1) + " · " + word.word, i));
+    });
+    options(wordPick, items);
+    showSounds();
+  }
+  function showLines() {
+    const items = [];
+    analyzed.forEach((line,i) => {
+      if (line.words.some(available))
+        items.push(new Option((i+1) + " · " + line.text.trim().slice(0,60), i));
+    });
+    options(linePick, items);
+    showWords();
+  }
+  picker.ontoggle = () => { if (picker.open) showLines(); };
+  linePick.onchange = showWords;
+  wordPick.onchange = showSounds;
+  soundPick.onchange = () => {
+    if (pad.value !== analyzedText || !analyzed[linePick.value]) return;
+    const i = linePick.value, j = wordPick.value;
+    const next = {...overrides}, words = {...next[i]?.words};
+    if (soundPick.value) words[j] = JSON.parse(soundPick.value);
+    else delete words[j];
+    if (Object.keys(words).length) next[i] = {line:analyzed[i].text, words};
+    else delete next[i];
+    setReadings(next);
+    // A new pronunciation choice after undo is a new editing branch.
+    // Do not let a stale redo silently overwrite that explicit choice.
+    clearCutEvidence();
+    future.length = 0;
+    updateHistoryButtons();
+    current = padSnapshot();
+    $("#readingFeedback").textContent = "Line " + (+i+1) + ", word " + (+j+1) + " · " + soundPick.selectedOptions[0].text;
+    padAnalyze();
+  };
   function brokenLineNotes(stanza, W, isV, strip, tail) {
     const splits = [];
     for (let i = 1; i < stanza.length; i++) {
@@ -1343,6 +1613,13 @@ window.songSheet = (() => {
     return notes;
   }
   function scan(lines) {
+    if (analyzedText !== pad.value) $("#readingFeedback").textContent = "";
+    analyzedText = pad.value;
+    analyzed = lines || [];
+    picker.hidden = !analyzed.some(line => line.words.some(available));
+    const chosenCount = analyzed.reduce((n,line)=>n+line.words.filter(w=>w.selected!=null).length,0);
+    $("#readingCount").textContent = chosenCount ? " · " + chosenCount + " chosen" : "";
+    if (picker.open) showLines();
     if (!lines) {
       // Drop stale derived content and invalidate in-flight synonym lookups.
       pickRequest++;
@@ -1454,5 +1731,5 @@ window.songSheet = (() => {
       bars.join("");
     return estimates;
   }
-  return { find, restore, beforeTabChange, beforeBank, scan };
+  return { find, restore, beforeTabChange, beforeBank, scan, padReadings };
 })();

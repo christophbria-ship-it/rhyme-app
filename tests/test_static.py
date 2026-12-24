@@ -2965,9 +2965,10 @@ def test_ambiguous_reading_switch_offline(browser, site_url):
     page.close()
 
 
-def test_pad_occurrence_readings_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_pad_occurrence_readings_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
     page.reload()
     page.wait_for_function("!!navigator.serviceWorker.controller")
@@ -3021,13 +3022,14 @@ def test_pad_occurrence_readings_offline(browser, site_url):
     expect(pad).to_have_value("read red seed")
     pad.fill("")
     expect(summary).to_be_hidden()
-    assert page.evaluate("localStorage.getItem('rhymer-pad-readings')") is None
+    assert page.evaluate("key=>localStorage.getItem(key)", "phone-rhymer-pad-readings" if scope else "rhymer-pad-readings") is None
     page.close()
 
 
-def test_pad_reading_history_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_pad_reading_history_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 720}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
     page.reload()
     page.wait_for_function("!!navigator.serviceWorker.controller")
@@ -3324,9 +3326,10 @@ def test_personal_line_voice_offline(browser, site_url, scope):
     page.close()
 
 
-def test_personal_results_refresh_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_personal_results_refresh_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
-    page.goto(site_url + "?w=seed")
+    page.goto(site_url + scope + "?w=seed")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.tap("#t-pad")
@@ -3479,7 +3482,11 @@ def test_bare_performances_offline(browser, site_url, engine):
     expect(page.locator("#q")).to_have_value("ridin")
     expect(page.locator("#results [data-w=\"hidin'\"]").first).to_be_visible()
     forms = sorted(w for w in engine.lookup_aliases.keys() - engine.lyric_aliases.keys() if w.endswith("in"))
-    assert len(forms) == 21
+    # P195 admitted 27 additional strictly reviewed absent/estimated aliases.
+    # Test every old and new alias; name collisions remain explicit choices.
+    assert len(forms) == 48
+    assert {"losin","dyin","breathin"} <= set(forms)
+    assert not {"lovin","chasin","talkin","statin","fuckin"} & set(forms)
     page.evaluate("""async forms => {
       const {W} = soundData();
       for (const word of forms) {
@@ -5985,11 +5992,12 @@ def test_back_forward_across_word_detail_and_line_helper(browser, site_url, scop
         check("rhymes","forget")
 
 
-def test_repeated_chorus_whole_line_cut_paste_and_redo_branch(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_repeated_chorus_whole_line_cut_paste_and_redo_branch(browser, site_url, scope):
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True,
                              permissions=["clipboard-read","clipboard-write"]) as context:
         page=context.new_page()
-        page.goto(site_url+"?w=night")
+        page.goto(site_url+scope+"?w=night")
         expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
@@ -6009,7 +6017,7 @@ def test_repeated_chorus_whole_line_cut_paste_and_redo_branch(browser, site_url)
         second=choose(4,2)
         assert first!=second
         def readings():
-            return page.evaluate("JSON.parse(localStorage.getItem('rhymer-pad-readings')||'{}')")
+            return page.evaluate("key=>JSON.parse(localStorage.getItem(key)||'{}')", "phone-rhymer-pad-readings" if scope else "rhymer-pad-readings")
         def check(expected):
             expect(page.locator("#readingCount")).to_contain_text(f"{len(expected)} chosen")
             assert readings()=={str(i):{"line":"I read","words":{"1":choice}} for i,choice in expected.items()}
@@ -6053,11 +6061,12 @@ def test_repeated_chorus_whole_line_cut_paste_and_redo_branch(browser, site_url)
         check({3:first})
 
 
-def test_whole_line_copy_and_stale_cut_never_steal_readings(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_whole_line_copy_and_stale_cut_never_steal_readings(browser, site_url, scope):
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True,
                              permissions=["clipboard-read","clipboard-write"]) as context:
         page=context.new_page()
-        page.goto(site_url+"?w=night")
+        page.goto(site_url+scope+"?w=night")
         expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
@@ -6071,7 +6080,7 @@ def test_whole_line_copy_and_stale_cut_never_steal_readings(browser, site_url):
         page.select_option("#readingSound",index=2)
         choice=json.loads(page.locator("#readingSound").input_value())
         def check(expected):
-            assert page.evaluate("JSON.parse(localStorage.getItem('rhymer-pad-readings')||'{}')")=={
+            assert page.evaluate("key=>JSON.parse(localStorage.getItem(key)||'{}')", "phone-rhymer-pad-readings" if scope else "rhymer-pad-readings")=={
                 str(i):{"line":"I read","words":{"1":choice}} for i in expected}
         check([0])
         chunk="I read\n"
@@ -9651,28 +9660,27 @@ def test_explicit_double_contraction_performance_offline(browser,site_url,engine
         page.select_option("#pron","")
         expect(page.locator("#status")).to_contain_text("3 syll.")
         expect(page.locator("#status")).not_to_contain_text("Performance only")
-        if not scope:
-            result=page.evaluate("""async ()=>{
-                const q="shouldn't've",line="couldn't've",choice={norm:line,phones:"K UH1 D N AH0"};
-                const args={kind:"My lyric lines",range:0,lyrics:line,lyricReadings:{0:{0:choice}}};
-                const ordinary=await SoundSearch.run(q,args);
-                const performed=await SoundSearch.run(q,{...args,pron:"performance:"+q+":compress-no-v"});
-                return {ordinary:ordinary.rows.map(r=>r.word),performed:performed.rows.filter(r=>r.strength===100).map(r=>r.word)};
-            }""")
-            assert result["ordinary"]==[] and result["performed"]==["couldn't've"]
-            page.tap("#t-pad")
-            page.fill("#pad","shouldn't've\ncouldn't've")
-            page.locator("#padReadings summary").tap()
-            page.select_option("#readingLine","0")
-            expect(page.locator("#readingSound option").last).to_contain_text("2 counted vowels")
-            page.select_option("#readingSound",index=page.locator("#readingSound option").count()-1)
-            expect(page.locator("#pad")).to_have_value("shouldn't've\ncouldn't've")
-            # The chosen exact phones must remain selected across reload.
-            page.reload()
-            page.tap("#t-pad")
-            page.locator("#padReadings summary").tap()
-            page.select_option("#readingLine","0")
-            expect(page.locator("#readingSound")).to_have_value(json.dumps({"norm":"shouldn't've","phones":"SH UH1 D N AH0"},separators=(",",":")))
+        result=page.evaluate("""async ()=>{
+            const q="shouldn't've",line="couldn't've",choice={norm:line,phones:"K UH1 D N AH0"};
+            const args={kind:"My lyric lines",range:0,lyrics:line,lyricReadings:{0:{0:choice}}};
+            const ordinary=await SoundSearch.run(q,args);
+            const performed=await SoundSearch.run(q,{...args,pron:"performance:"+q+":compress-no-v"});
+            return {ordinary:ordinary.rows.map(r=>r.word),performed:performed.rows.filter(r=>r.strength===100).map(r=>r.word)};
+        }""")
+        assert result["ordinary"]==[] and result["performed"]==["couldn't've"]
+        page.tap("#t-pad")
+        page.fill("#pad","shouldn't've\ncouldn't've")
+        page.locator("#padReadings summary").tap()
+        page.select_option("#readingLine","0")
+        expect(page.locator("#readingSound option").last).to_contain_text("2 counted vowels")
+        page.select_option("#readingSound",index=page.locator("#readingSound option").count()-1)
+        expect(page.locator("#pad")).to_have_value("shouldn't've\ncouldn't've")
+        # The chosen exact phones must remain selected across reload.
+        page.reload()
+        page.tap("#t-pad")
+        page.locator("#padReadings summary").tap()
+        page.select_option("#readingLine","0")
+        expect(page.locator("#readingSound")).to_have_value(json.dumps({"norm":"shouldn't've","phones":"SH UH1 D N AH0"},separators=(",",":")))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
@@ -9721,21 +9729,20 @@ def test_bare_informal_choices_preserve_names_and_words(browser,site_url,engine,
             const a=await SoundSearch.run("fuckin",{kind:"Words",range:100,clean:true});
             if(a.rows.some(r=>SoundSearch.hasProfanity(r.word)))throw Error("Clean filter");
         }""")
-        if not scope:
-            page.tap("#t-pad")
-            original="statin\nwaitin'"
-            page.fill("#pad",original)
-            expect(page.locator("#scheme")).not_to_have_text("Scheme AA")
-            page.locator("#padReadings summary").tap()
-            page.select_option("#readingLine","0")
-            target=page.locator("#readingSound option").last
-            expect(target).to_contain_text("statin'")
-            page.select_option("#readingSound",index=page.locator("#readingSound option").count()-1)
-            expect(page.locator("#scheme")).to_have_text("Scheme AA",timeout=30000)
-            page.reload()
-            page.tap("#t-pad")
-            expect(page.locator("#pad")).to_have_value(original)
-            expect(page.locator("#scheme")).to_have_text("Scheme AA",timeout=30000)
+        page.tap("#t-pad")
+        original="statin\nwaitin'"
+        page.fill("#pad",original)
+        expect(page.locator("#scheme")).not_to_have_text("Scheme AA")
+        page.locator("#padReadings summary").tap()
+        page.select_option("#readingLine","0")
+        target=page.locator("#readingSound option").last
+        expect(target).to_contain_text("statin'")
+        page.select_option("#readingSound",index=page.locator("#readingSound option").count()-1)
+        expect(page.locator("#scheme")).to_have_text("Scheme AA",timeout=30000)
+        page.reload()
+        page.tap("#t-pad")
+        expect(page.locator("#pad")).to_have_value(original)
+        expect(page.locator("#scheme")).to_have_text("Scheme AA",timeout=30000)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 @pytest.mark.parametrize("scope", ["", "phone/"])
@@ -9827,3 +9834,68 @@ def test_reviewed_zero_stress_source_cohort_offline(browser, site_url, scope):
         page.locator('#results [data-w="be"]').tap()
         expect(page.locator("#results .info").first).to_contain_text("No stressed vowel in either reading")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_occurrence_server_analysis_parity_and_personal_matches(browser,site_url,engine,scope):
+    cases=[
+        {"text":"read\nseed\nread\nred","readings":{"0":{"0":{"norm":"read","phones":"R IY1 D"}},"2":{"0":{"norm":"read","phones":"R EH1 D"}}}},
+        {"text":"read red seed","readings":{"0":{"0":{"norm":"read","phones":"R IY1 D"}}}},
+        {"text":"fire fire night\nill\nstyle","readings":{"0":{"1":{"norm":"fire","phones":"F AY1 R"}},"1":{"0":{"norm":"i'll","phones":"AY1 L"}}}},
+        {"text":"shouldn't've\ncouldn't've","readings":{"0":{"0":{"norm":"shouldn't've","phones":"SH UH1 D N AH0"}},"1":{"0":{"norm":"couldn't've","phones":"K UH1 D N AH0"}}}},
+        {"text":"read\nseed","readings":{"0":{"0":{"norm":"read","phones":"FAKE"},"1":{"norm":"seed","phones":"S IY1 D"}}}},
+        {"text":"[Chorus]\nread seed\nred","readings":{}},
+        {"text":"read\nseed","readings":{"0":[{"norm":"read","phones":"R IY1 D"}]}},
+    ]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=seed")
+        expect(page.locator("#status strong")).to_have_text("seed",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for case in cases:
+            result=page.evaluate("""async c=>(await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({...c,combinations:true})})).json())""",case)
+            expected=engine.analyze(**case,combinations=True)
+            assert result==expected,(scope,case)
+        page.evaluate("""async () => {
+          for(const readings of [[], "invalid", 42]){
+            const response=await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:"read",readings})});
+            if(response.status!==400||!(await response.json()).error.includes("choices"))throw Error("Invalid choice container");
+          }
+        }""")
+        page.evaluate("""async () => {
+          const lyrics="I read\\nI read", read={norm:"read",phones:"R EH1 D"}, reed={norm:"read",phones:"R IY1 D"};
+          for(const [q,index] of [["seed",2],["red",1]]){
+            const result=await SoundSearch.run(q,{kind:"My lyric lines",range:0,lyrics,lyricReadings:{0:{1:read},1:{1:reed}}});
+            if(result.rows.length!==1||result.rows[0].record.lineNumber!==index)throw Error("Repeated occurrence "+q);
+          }
+        }""")
+
+
+def test_occurrence_choices_are_isolated_between_preview_and_primary(browser,site_url):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        primary=context.new_page()
+        preview=context.new_page()
+        for page,scope in ((primary,""),(preview,"phone/")):
+            page.goto(site_url+scope+"?w=seed")
+            expect(page.locator("#status strong")).to_have_text("seed",timeout=30000)
+            page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for page,index in ((primary,1),(preview,2)):
+            page.tap("#t-pad")
+            page.fill("#pad","read\nseed\nred")
+            expect(page.locator("#padReadings")).to_be_visible()
+            page.locator("#padReadings summary").tap()
+            page.select_option("#readingSound",index=index)
+            expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+        expected={"rhymer-pad-readings":"R EH1 D","phone-rhymer-pad-readings":"R IY1 D"}
+        assert primary.evaluate("""keys=>Object.fromEntries(keys.map(k=>[k,JSON.parse(localStorage.getItem(k))["0"].words["0"].phones]))""",list(expected))==expected
+        for page,scheme in ((primary,"Scheme ABA"),(preview,"Scheme AAB")):
+            page.reload()
+            expect(page.locator("#scheme")).to_have_text(scheme,timeout=30000)
+            expect(page.locator("#pad")).to_have_value("read\nseed\nred")
+            expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+        preview.fill("#pad","")
+        expect(preview.locator("#padReadings")).to_be_hidden()
+        assert primary.evaluate("localStorage.getItem('phone-rhymer-pad-readings')") is None
+        assert primary.evaluate("JSON.parse(localStorage.getItem('rhymer-pad-readings'))['0'].words['0'].phones")=="R EH1 D"

@@ -595,8 +595,9 @@ window.SoundSearch = (() => {
       const same = from && to && W.info.get(current[i]).prons[0].join(" ") ===
         W.info.get(next[i]).prons[0].join(" ");
       const review=W.lex.informalChoices[base[i]];
-      const hint = review?.hint || (from && to ? "Word " + (i + 1) + " · “" + from + "” → “" + to + "”" +
-        (same ? " · same recorded sounds" : " · different recorded sounds") : "");
+      const contextualHint = from && to ? "Word " + (i + 1) + " · “" + from + "” → “" + to + "”" +
+        (same ? " · same recorded sounds" : " · different recorded sounds") : "";
+      const hint = [contextualHint, review?.hint].filter(Boolean).join(" · ");
       choices.push({ hint, source:review?.url, label: base.length > 8 ? next[i] : next.join(" "),
         value: reset ? "" : next.join(" "), reset });
     }

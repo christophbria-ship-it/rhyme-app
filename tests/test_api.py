@@ -162,3 +162,21 @@ def test_optional_rhyme_combinations_api(base_url, engine):
     assert c==200 and enabled==engine.analyze(text,combinations=True)
     c,b,_=get(base_url,"/api/analyze?"+urlencode({"text":text,"combinations":"1"}))
     assert c==200 and json.loads(b)==enabled
+
+
+def test_analyze_api_explicit_occurrence_readings(base_url):
+    text="read\nseed\nread\nred"
+    choices={"0":{"0":{"norm":"read","phones":"R IY1 D"}},
+             "2":{"0":{"norm":"read","phones":"R EH1 D"}}}
+    c,d=post(base_url,"/api/analyze",json.dumps({"text":text,"readings":choices,"combinations":True}).encode())
+    assert c==200 and d["scheme"]=="AABB" and d["rhyme_density"]==0.667
+    assert [d["lines"][i]["words"][0]["selected"] for i in (0,2)]==[1,0]
+    assert "\n".join(line["text"] for line in d["lines"])==text
+    assert [g["lines"] for g in d["rhyme_combinations"] if g["tier"]=="perfect"]
+    c,bad=post(base_url,"/api/analyze",json.dumps({"text":text,"readings":[]}).encode())
+    assert c==400 and "choices" in bad["error"]
+    forged={"0":{"0":{"norm":"read","phones":"R Z Z Z"}}}
+    c,d=post(base_url,"/api/analyze",json.dumps({"text":text,"readings":forged}).encode())
+    assert c==200 and d["scheme"]=="AAAB" and "selected" not in d["lines"][0]["words"][0]
+    c,d=post(base_url,"/api/analyze",json.dumps({"text":"ill\nstyle","readings":{"0":{"0":{"norm":"i'll","phones":"AY1 L"}}}}).encode())
+    assert c==200 and d["scheme"]=="AA" and d["lines"][0]["words"][0]["word"]=="ill"

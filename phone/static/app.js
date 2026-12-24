@@ -196,7 +196,7 @@ $('#combinationMore').addEventListener('click',()=>{combinationVisible+=12;rende
 $('#combinationBox').addEventListener('toggle',()=>{if($('#combinationBox').open)padAnalyze()});
 function scheduleAnalysis(){padSeq++;clearTimeout(padTimer);padTimer=setTimeout(padAnalyze,180)}
 async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
-  try{const body={text,combinations:$("#combinationBox").open};if(plan)body.plan=plan;
+  try{const body={text,readings:window.songSheet?.padReadings(text),combinations:$("#combinationBox").open};if(plan)body.plan=plan;
     const r=await fetch('api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
     if(seq!==padSeq)return;if(!r.ok)throw new Error(d.error);
     if(body.combinations)renderCombinations(d.rhyme_combinations||[]);

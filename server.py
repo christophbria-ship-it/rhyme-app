@@ -46,8 +46,9 @@ class H(BaseHTTPRequestHandler):
             if path not in ("/api/analyze", "/api/rank_lines", "/api/verify", "/api/ai/lines", "/api/ai/brainstorm"): return self.send(404, {"error": "not found"})
             n = int(self.headers.get("Content-Length", 0))
             if n < 0: return self.send(400, {"error": "invalid body length"})
-            # JSON may use six ASCII bytes per UTF-16 unit, plus field names and plan.
-            limit = 60000 * 6 + 1024 if path == "/api/analyze" else 100000
+            # The bounded analysis body includes lyric text and optional per-token
+            # pronunciation selections; the engine separately limits lyric length.
+            limit = 1024 * 1024 if path == "/api/analyze" else 100000
             if n > limit: return self.send(413, {"error": "body too large"})
             raw = self.rfile.read(n) or b"{}"
             if path.startswith("/api/ai/"): return self.ai_proxy(raw, path.rsplit("/", 1)[1])
@@ -58,7 +59,7 @@ class H(BaseHTTPRequestHandler):
             if not isinstance(body.get("text"), str): return self.send(400, {"error": "missing 'text'"})
             plan = body.get("plan")
             if plan is not None and not isinstance(plan, str): return self.send(400, {"error": "invalid plan"})
-            return self.send(200, ENGINE.analyze(body["text"], plan=plan, combinations=body.get("combinations") is True))
+            return self.send(200, ENGINE.analyze(body["text"], plan=plan, combinations=body.get("combinations") is True, readings=body.get("readings")))
         except ValueError as e:
             self.send(400, {"error": str(e)})
         except Exception:

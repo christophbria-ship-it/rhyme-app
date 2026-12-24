@@ -124,4 +124,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 91 | 17.63 | ✅ P195 — 31 derived forms, 30 safe aliases, nine explicit collision choices; source-reviewed statin correction, no name replacement |
 | 92 | 17.101 | ✅ P196 — 34 reviewed candidates, six admissions, UK Gorringe / orange and Scots hirple readings, 42 grouping comparisons and preserved prior membership |
 | 93 | 17.21 | ✅ P197 — 96 source rows reviewed, five corrected, 91 retained; fixed preview weak/zero-stress scoring and vowel-less assonance |
-| 94 | 17.44 | Preserve and expose occurrence-level pronunciation choices in the isolated phone preview, including edit/undo/redo and personal search |
+| 94 | 17.44 | ✅ P198 — preview occurrence picker, isolated persistence, edit/cut/undo/redo, explicit personal lines and Python analysis parity |
+| 95 | 17.43 | Evaluate stanza-wide alternatives and explain competing recorded readings before the writer chooses; do not silently infer intention |
