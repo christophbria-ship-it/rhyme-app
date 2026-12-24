@@ -7811,3 +7811,62 @@ def test_verified_regional_expressions_offline(browser, site_url, engine, scope)
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_historical_vocabulary_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="manorial suzerainty villein corvée corvee prohibitionist sachem caravel legionary privateer yeoman knight-errant suffragette".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=villain")
+        expect(page.locator("#status strong")).to_have_text("villain",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word))
+              throw Error("Unverified historical vocabulary "+word);
+          }
+          for(const [a,b] of [["villein","villain"],["corvee","corvée"],["privateer","fear"],["suffragette","regret"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        page.tap("#filters summary")
+        page.fill("#maxl","7")
+        page.fill("#q","villain")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("villain",timeout=30000)
+        row=page.locator('#results [data-w="villein"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Historical · medieval Europe")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("restricted personal freedom")
+        expect(box.get_by_role("link",name=re.compile("Dictionary.com"))).to_have_attribute("href",REVIEWED_WORDS["villein"]["url"])
+        page.fill("#q","corvée")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("corvée",timeout=30000)
+        found=page.evaluate("""async()=>{
+          const response=await fetch("api/rhymes?word=corv%C3%A9e&verified_words=1&limit=5000");
+          if(!response.ok)throw Error("Accented API lookup rejected");
+          const result=await response.json();
+          for(const raw of ["corv×e","語","corvée".repeat(10)]){
+            const bad=await fetch("api/rhymes?word="+encodeURIComponent(raw));
+            if(bad.status!==400)throw Error("Invalid query accepted: "+raw);
+          }
+          return result;
+        }""")
+        assert "corvee" in {r["word"] for r in found["perfect"]}
+        original="A villein in corvée\nA wandering knight‑errant\nThe privateer and yeoman"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        assert data["lines"][0]["words"][-1]["norm"]=="corvée"
+        expect(page.locator("#pad")).to_have_value(original)

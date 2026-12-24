@@ -46,7 +46,7 @@ def expand_numbers(text):
     return _NUMBER.sub(spoken, text)
 
 
-WORD_RE = re.compile(r"^[a-z][a-z'.\-]{0,44}$")
+WORD_RE = re.compile(r"^[a-zà-öø-ÿ][a-zà-öø-ÿ'.\-]{0,44}$")
 
 def one_inner_coda_change(a, b):
     """With matching vowels, allow one added/dropped consonant before the last sound."""
@@ -341,7 +341,7 @@ class Engine:
 
     # ---------------- songwriting: lyrics analysis & line helper ----------------
     # Keep the writer's original spelling for display, fold only for lookups.
-    TOKEN = re.compile(r"(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-z])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*)")
+    TOKEN = re.compile(r"(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-zÀ-ÖØ-öø-ÿ])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-zÀ-ÖØ-öø-ÿ])))?[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]*(?:[-‐‑][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]+)*)")
     _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
 
     _HELD = re.compile(r"([a-z])\1{2,}", re.I | re.ASCII)
@@ -378,7 +378,7 @@ class Engine:
         text = text.translate(self._PUNCT)
         if not self._HELD.search(text):
             return text
-        return re.sub(r"[A-Za-z]+", self._held_word, text)
+        return re.sub(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", self._held_word, text)
 
     # Only restore a lowercase connector between these words on one line.
     # A capital N, punctuation or an unrelated pair keeps the letter name.

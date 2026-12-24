@@ -3,7 +3,7 @@
 const VOWELS=new Set("AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW".split(" ")),FAM={},MANNER={};
 Object.entries({STOP_V:"B D G",STOP_U:"P T K",FRIC_V:"V DH Z ZH",FRIC_U:"F TH S SH HH",NAS:"M N NG",LIQ:"L R",AFF:"CH JH",GLD:"W Y"}).forEach(([g,ps])=>ps.split(" ").forEach(p=>FAM[p]=g));
 Object.entries({stop:"B D G P T K",fric:"V DH Z ZH F TH S SH HH",aff:"CH JH",nas:"M N NG",liq:"L R",gld:"W Y"}).forEach(([g,ps])=>ps.split(" ").forEach(p=>MANNER[p]=g));
-const strip=p=>p.replace(/\d/g,""),isV=p=>VOWELS.has(strip(p)),SLANT_MIN=0.6,WORD_RE=/^[a-z][a-z'.\-]{0,44}$/;
+const strip=p=>p.replace(/\d/g,""),isV=p=>VOWELS.has(strip(p)),SLANT_MIN=0.6,WORD_RE=/^[a-zà-öø-ÿ][a-zà-öø-ÿ'.\-]{0,44}$/;
 function tail(ph){for(const m of["1","2"]){let i=-1;ph.forEach((p,j)=>{if(p.endsWith(m))i=j});if(i>=0)return ph.slice(i)}
   let i=-1;ph.forEach((p,j)=>{if(isV(p))i=j});return i>=0?ph.slice(i):ph}
 function keys(ph){const raw=tail(ph),t=raw.map(strip),stressed=raw.some(p=>/[12]$/.test(p));
@@ -230,7 +230,7 @@ function suggest(q){const v=caseKey(lookupText((q.get("q")||"").trim())),lim=par
   const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i]))out.push(W.sorted[i]);
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
 // ---- songwriting: lyrics analysis & line helper (port of Engine.analyze / Engine.line_help) ----
-const TOKEN=/(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-z])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*)/g;
+const TOKEN=/(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-zÀ-ÖØ-öø-ÿ])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-zÀ-ÖØ-öø-ÿ])))?[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]*(?:[-‐‑][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]+)*)/g;
 // Preserve capital N, unrelated initials, punctuation and hyphen boundaries.
 function quoteTitles(text){
   // An entirely paired, title-case multiword quotation that begins with an

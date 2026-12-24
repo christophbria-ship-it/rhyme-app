@@ -64,7 +64,7 @@ window.SoundSearch = (() => {
           ? Array.from(x, (d) => small[d]).join(" ")
           : number(+x),
       )
-      .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-z])|['‘’ʼ]?[a-z]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-z]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
+      .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-zà-öø-ÿ])|['‘’ʼ]?[a-zà-öø-ÿ]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-zà-öø-ÿ]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
   function lyricTokens(text,W) {
     let quoted = false;
     return normalize(text).flatMap(raw=>{

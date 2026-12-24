@@ -410,3 +410,31 @@ def test_verified_regional_expressions(engine):
     data=engine.analyze(original)
     assert "\n".join(r["text"] for r in data["lines"])==original
     assert all(w["known"] for r in data["lines"] for w in r["words"])
+
+def test_verified_historical_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    words="manorial suzerainty villein corvée corvee prohibitionist sachem caravel legionary privateer yeoman knight-errant suffragette".split()
+    for word in words:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert entry["phones"] in engine.info[word]["prons"]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["suzerainty"]["prons"]==["S UW1 Z ER0 IH0 N T IY0"]
+    assert engine.info["privateer"]["prons"]==["P R AY2 V AH0 T IH1 R"]
+    assert engine.info["prohibitionist"]["prons"]==["P R OW2 HH IH0 B IH1 SH AH0 N IH0 S T"]
+    assert set(engine.info["sachem"]["prons"])=={"S EY1 CH AH0 M","S AE1 CH AH0 M"}
+    assert engine.info["corvee"]["conf"]=="derived"
+    import pytest
+    for invalid in ("corv×e","語","corvée"*10):
+        with pytest.raises(ValueError,match="invalid word"):
+            engine.rhymes(invalid)
+    for a,b in [("villein","villain"),("corvee","corvée"),("privateer","fear"),("suffragette","regret")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+    original="A villein in corvée\nA wandering knight‑errant\nThe privateer and yeoman"
+    data=engine.analyze(original)
+    assert "\n".join(r["text"] for r in data["lines"])==original
+    assert all(w["known"] for r in data["lines"] for w in r["words"])
+    assert data["lines"][0]["words"][-1]["norm"]=="corvée"

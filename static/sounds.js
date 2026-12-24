@@ -88,7 +88,7 @@ window.SoundSearch = (() => {
   const normalize = (s) =>
     window.soundData().expandNumbers(s)
       .replace(/[‐‑]/g, "-")
-      .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-z])|['‘’ʼ]?[a-z]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-z]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
+      .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-zà-öø-ÿ])|['‘’ʼ]?[a-zà-öø-ÿ]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-zà-öø-ÿ]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
 
   // Keep dictionary elisions (’em, ’cause) and dropped endings (walkin’).
   // A closing quote alone must not turn a known ending into an unknown word.
@@ -730,7 +730,7 @@ window.SoundSearch = (() => {
       const missing = new Set(query.missing);
       const estimates = new Set(query.tokens.filter(t => W.info.get(t)?.conf === "g2p"));
       const spans = new Map(), writtenWords = new Set();
-      for (const match of text.matchAll(/[a-z]+(?:['’‘ʼ‐‑-][a-z]+)*/gi)) {
+      for (const match of text.matchAll(/[a-zà-öø-ÿ]+(?:['’‘ʼ‐‑-][a-zà-öø-ÿ]+)*/gi)) {
         const key = match[0].toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[‐‑]/g, "-");
         writtenWords.add(key);
         if (key.length >= 2 && key.length <= W.maxWordLength + 1 &&

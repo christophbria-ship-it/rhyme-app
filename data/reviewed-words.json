@@ -1381,5 +1381,139 @@
     "meaning": "A Canadian two-dollar coin.",
     "source": "Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/toonie"
+  },
+  "manorial": {
+    "phones": "M AH0 N AO1 R IY0 AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "Historical · land tenure",
+    "meaning": "Relating to a manor or the historical estate system.",
+    "source": "Oxford Advanced American Dictionary; Cambridge pronunciation",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/american_english/manorial"
+  },
+  "suzerainty": {
+    "phones": "S UW1 Z ER0 IH0 N T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "History · political relations",
+    "meaning": "A dominant state’s limited control over another political entity.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/suzerainty"
+  },
+  "villein": {
+    "phones": "V IH1 L AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · medieval Europe",
+    "meaning": "A tenant with restricted personal freedom who owed service to a lord.",
+    "source": "Cambridge pronunciation; Dictionary.com",
+    "url": "https://www.dictionary.com/browse/villein"
+  },
+  "corvée": {
+    "phones": "K AO0 R V EY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · forced labor",
+    "meaning": "Compulsory unpaid work imposed by an authority, including a feudal lord.",
+    "source": "Collins English Dictionary; Cambridge pronunciation",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/corvee"
+  },
+  "corvee": {
+    "phones": "K AO0 R V EY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · forced labor",
+    "meaning": "Unaccented spelling of corvée, compulsory unpaid labor.",
+    "source": "Collins English Dictionary; Cambridge pronunciation",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/corvee",
+    "spelling_of": "corvée"
+  },
+  "prohibitionist": {
+    "phones": "P R OW2 HH IH0 B IH1 SH AH0 N IH0 S T",
+    "pos": [
+      "n"
+    ],
+    "register": "History · political activism",
+    "meaning": "An advocate of legally banning something, especially alcohol.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/prohibitionist"
+  },
+  "sachem": {
+    "phones": "S EY1 CH AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Indigenous governance · historical and present-day usage",
+    "meaning": "A leadership title used among some Indigenous peoples of North America, especially Algonquian-speaking groups.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/sachem",
+    "alternate_phones": [
+      "S AE1 CH AH0 M"
+    ]
+  },
+  "caravel": {
+    "phones": "K EH1 R AH0 V EH0 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · maritime",
+    "meaning": "A relatively small sailing vessel used particularly by Iberian explorers in the fifteenth and sixteenth centuries.",
+    "source": "Collins English Dictionary; Cambridge pronunciation; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/caravel"
+  },
+  "legionary": {
+    "phones": "L IY1 JH AH0 N R IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · ancient Rome",
+    "meaning": "A soldier belonging to a Roman legion.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/legionary"
+  },
+  "privateer": {
+    "phones": "P R AY2 V AH0 T IH1 R",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · maritime",
+    "meaning": "A private ship or sailor authorized by a government to attack enemy commerce in wartime.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/privateer"
+  },
+  "yeoman": {
+    "phones": "Y OW1 M AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · also modern naval usage",
+    "meaning": "Historically a free farmer who held or worked land; the term also has other established senses.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/yeoman"
+  },
+  "knight-errant": {
+    "phones": "N AY2 T EH1 R AH0 N T",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · medieval romance",
+    "meaning": "A wandering knight in pursuit of chivalrous adventures.",
+    "source": "Collins English Dictionary; Cambridge pronunciation",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/knight-errant"
+  },
+  "suffragette": {
+    "phones": "S AH2 F R AH0 JH EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical · voting rights",
+    "meaning": "A woman campaigning for women’s suffrage, particularly in the early twentieth-century British movement.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/suffragette"
   }
 }

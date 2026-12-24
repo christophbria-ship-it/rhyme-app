@@ -134,7 +134,7 @@ async function search({lookupMeaning=true,initial=false}={}){closeSug();
   const p=themeParams(new URLSearchParams({word:key,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
   history.replaceState(null,'','?'+new URLSearchParams({w})+location.hash);
-  if(dictionary?.headword(w)&&!/^[a-z][a-z'.-]{0,44}$/i.test(key)){
+  if(dictionary?.headword(w)&&!/^[a-zà-öø-ÿ][a-zà-öø-ÿ'.-]{0,44}$/i.test(key)){
     status.dataset.state='empty';
     status.textContent='Rhymes for this spelling aren’t supported yet. Show meanings can look it up separately.';
     results.replaceChildren();
