@@ -1,0 +1,100 @@
+{
+  "stress_runs": [
+    {
+      "variant": "baseline",
+      "run": 1,
+      "raw_log": "index load: 3719ms, RSS after load: 444.9 MB (baseline 18.0 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.64ms p50=2.32 p90=7.48 p95=10.10 p99=16.66 max=1299.20\n  throughput=274 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.57ms p50=2.48 p90=7.55 p95=10.07 p99=16.20 max=1306.07\n  throughput=280 q/s\n  engine RSS max=663.8 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=41.93ms p50=29.40 p90=76.05 p95=109.26 p99=256.98 max=830.06\n  engine wall: n=2000 mean=16.73ms p50=4.69 p90=40.14 p95=68.99 p99=212.42 max=786.36\n  engine CPU: n=2000 mean=7.92ms p50=4.54 p90=18.66 p95=27.13 p99=58.91 max=213.31\n  before headers outside engine: n=2000 mean=22.16ms p50=19.78 p90=33.84 p95=41.78 p99=60.08 max=152.39\n  after headers: n=2000 mean=3.04ms p50=0.20 p90=9.49 p95=15.27 p99=30.80 max=71.80\n  'stems': total=830.06ms engine=786.36ms cpu=213.31ms outside_before_headers=43.26ms after_headers=0.45ms\n  'unique': total=397.98ms engine=212.42ms cpu=48.60ms outside_before_headers=152.39ms after_headers=33.17ms\n  'amend': total=379.11ms engine=303.29ms cpu=76.60ms outside_before_headers=25.57ms after_headers=50.25ms\n  'misspend': total=374.56ms engine=286.98ms cpu=58.91ms outside_before_headers=87.10ms after_headers=0.48ms\n  'medication': total=344.39ms engine=290.71ms cpu=77.03ms outside_before_headers=44.21ms after_headers=9.47ms\n  throughput=380 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=26.62ms p50=23.01 p90=42.80 p95=52.75 p99=83.82 max=189.68\n  engine wall: n=2000 mean=6.43ms p50=2.84 p90=16.29 p95=25.38 p99=50.10 max=149.86\n  engine CPU: n=2000 mean=4.50ms p50=2.72 p90=10.35 p95=14.31 p99=26.21 max=129.84\n  before headers outside engine: n=2000 mean=17.99ms p50=16.61 p90=26.21 p95=30.34 p99=44.43 max=126.45\n  after headers: n=2000 mean=2.20ms p50=0.18 p90=7.18 p95=10.68 p99=18.98 max=44.89\nHTTP 292 related (300 words + phrases), 16 concurrent: n=292 mean=554.51ms p50=499.96 p90=915.92 p95=1167.98 p99=1489.65 max=1771.54\n  throughput=28 req/s\n  server memory: master RSS=416 MB; workers=4, RSS each\u2248628 MB, total PSS=2258 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    },
+    {
+      "variant": "baseline",
+      "run": 2,
+      "raw_log": "index load: 1860ms, RSS after load: 444.7 MB (baseline 18.0 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.74ms p50=2.31 p90=7.37 p95=9.95 p99=16.06 max=1460.81\n  throughput=267 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.50ms p50=2.41 p90=7.52 p95=10.17 p99=16.79 max=1046.68\n  throughput=285 q/s\n  engine RSS max=663.7 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=42.22ms p50=30.49 p90=71.36 p95=105.42 p99=261.52 max=603.07\n  engine wall: n=2000 mean=16.94ms p50=4.58 p90=38.18 p95=71.24 p99=207.58 max=530.45\n  engine CPU: n=2000 mean=7.94ms p50=4.44 p90=17.74 p95=26.68 p99=68.57 max=134.32\n  before headers outside engine: n=2000 mean=22.16ms p50=20.01 p90=33.65 p95=40.48 p99=55.98 max=137.96\n  after headers: n=2000 mean=3.12ms p50=0.18 p90=10.06 p95=15.81 p99=31.78 max=79.18\n  'stems': total=603.07ms engine=511.15ms cpu=107.39ms outside_before_headers=91.47ms after_headers=0.45ms\n  'aggression': total=566.25ms engine=530.45ms cpu=121.12ms outside_before_headers=35.70ms after_headers=0.10ms\n  'cfzkgjoqi': total=499.31ms engine=423.00ms cpu=96.21ms outside_before_headers=58.40ms after_headers=17.91ms\n  'planned': total=480.21ms engine=416.64ms cpu=109.79ms outside_before_headers=34.52ms after_headers=29.05ms\n  'ionization': total=467.63ms engine=450.85ms cpu=134.32ms outside_before_headers=16.56ms after_headers=0.22ms\n  throughput=377 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=26.99ms p50=22.73 p90=43.28 p95=55.13 p99=109.55 max=166.33\n  engine wall: n=2000 mean=6.27ms p50=2.78 p90=15.69 p95=24.64 p99=48.69 max=150.17\n  engine CPU: n=2000 mean=4.35ms p50=2.67 p90=9.72 p95=14.81 p99=24.98 max=90.40\n  before headers outside engine: n=2000 mean=18.54ms p50=16.83 p90=26.90 p95=32.57 p99=50.38 max=130.61\n  after headers: n=2000 mean=2.18ms p50=0.20 p90=6.99 p95=10.79 p99=21.13 max=91.01\nHTTP 292 related (300 words + phrases), 16 concurrent: n=292 mean=555.96ms p50=466.36 p90=970.50 p95=1247.37 p99=1827.96 max=3551.29\n  throughput=28 req/s\n  server memory: master RSS=416 MB; workers=4, RSS each\u2248629 MB, total PSS=2263 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    },
+    {
+      "variant": "baseline",
+      "run": 3,
+      "raw_log": "index load: 1664ms, RSS after load: 444.9 MB (baseline 18.0 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.72ms p50=2.34 p90=7.40 p95=9.90 p99=16.16 max=1218.83\n  throughput=269 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.40ms p50=2.33 p90=7.22 p95=9.77 p99=15.81 max=1260.31\n  throughput=294 q/s\n  engine RSS max=663.9 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=44.07ms p50=31.13 p90=77.72 p95=118.63 p99=257.44 max=654.64\n  engine wall: n=2000 mean=17.13ms p50=4.77 p90=40.25 p95=72.97 p99=189.06 max=600.40\n  engine CPU: n=2000 mean=8.21ms p50=4.58 p90=18.55 p95=29.38 p99=62.71 max=138.84\n  before headers outside engine: n=2000 mean=23.70ms p50=21.11 p90=35.10 p95=43.73 p99=72.43 max=208.58\n  after headers: n=2000 mean=3.24ms p50=0.17 p90=10.55 p95=15.88 p99=33.22 max=64.29\n  'stems': total=654.64ms engine=600.40ms cpu=102.80ms outside_before_headers=49.19ms after_headers=5.05ms\n  'ttrse': total=469.84ms engine=449.55ms cpu=132.58ms outside_before_headers=7.68ms after_headers=12.61ms\n  'congo': total=437.75ms engine=403.14ms cpu=84.75ms outside_before_headers=34.55ms after_headers=0.06ms\n  'de': total=437.28ms engine=415.47ms cpu=89.07ms outside_before_headers=21.73ms after_headers=0.08ms\n  'arbo': total=416.48ms engine=376.66ms cpu=88.43ms outside_before_headers=38.97ms after_headers=0.86ms\n  throughput=358 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=27.20ms p50=23.42 p90=44.82 p95=56.55 p99=87.13 max=188.80\n  engine wall: n=2000 mean=6.44ms p50=2.82 p90=16.18 p95=26.30 p99=45.95 max=154.92\n  engine CPU: n=2000 mean=4.41ms p50=2.68 p90=10.00 p95=14.49 p99=29.35 max=58.78\n  before headers outside engine: n=2000 mean=18.19ms p50=16.43 p90=27.78 p95=32.32 p99=45.86 max=79.50\n  after headers: n=2000 mean=2.58ms p50=0.20 p90=8.08 p95=12.62 p99=23.69 max=40.43\nHTTP 292 related (300 words + phrases), 16 concurrent: n=292 mean=572.85ms p50=488.03 p90=1023.04 p95=1513.33 p99=1901.26 max=2403.79\n  throughput=28 req/s\n  server memory: master RSS=416 MB; workers=4, RSS each\u2248628 MB, total PSS=2266 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    },
+    {
+      "variant": "candidate",
+      "run": 1,
+      "raw_log": "index load: 1909ms, RSS after load: 445.0 MB (baseline 17.9 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.48ms p50=2.17 p90=6.99 p95=9.39 p99=15.05 max=1055.42\n  throughput=287 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.13ms p50=2.22 p90=6.72 p95=8.83 p99=14.10 max=1118.23\n  throughput=319 q/s\n  engine RSS max=664.4 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=51.00ms p50=30.89 p90=78.22 p95=106.02 p99=362.83 max=1375.21\n  engine wall: n=2000 mean=16.10ms p50=4.76 p90=41.13 p95=64.96 p99=155.82 max=425.03\n  engine CPU: n=2000 mean=8.08ms p50=4.55 p90=18.98 p95=26.84 p99=61.34 max=148.68\n  before headers outside engine: n=2000 mean=31.90ms p50=20.47 p90=37.41 p95=45.74 p99=78.51 max=1243.11\n  after headers: n=2000 mean=3.01ms p50=0.19 p90=9.76 p95=14.49 p99=26.70 max=55.16\n  'unloading': total=1375.21ms engine=160.00ms cpu=64.34ms outside_before_headers=1214.98ms after_headers=0.23ms\n  'edgbaston': total=1331.22ms engine=87.99ms cpu=19.39ms outside_before_headers=1243.11ms after_headers=0.12ms\n  'colonial': total=1321.85ms engine=94.18ms cpu=25.91ms outside_before_headers=1227.49ms after_headers=0.18ms\n  'tabofekgj': total=1240.05ms engine=0.07ms cpu=0.06ms outside_before_headers=1225.33ms after_headers=14.65ms\n  'nationalists': total=1231.39ms engine=18.44ms cpu=16.38ms outside_before_headers=1203.28ms after_headers=9.67ms\n  throughput=312 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=26.29ms p50=22.37 p90=43.17 p95=54.56 p99=83.04 max=160.19\n  engine wall: n=2000 mean=6.50ms p50=2.80 p90=16.94 p95=26.37 p99=54.84 max=126.99\n  engine CPU: n=2000 mean=4.38ms p50=2.63 p90=9.90 p95=14.59 p99=26.94 max=81.12\n  before headers outside engine: n=2000 mean=17.68ms p50=16.65 p90=26.00 p95=29.82 p99=38.57 max=62.32\n  after headers: n=2000 mean=2.11ms p50=0.17 p90=6.78 p95=10.60 p99=18.92 max=40.35\nHTTP 292 related (300 words + phrases), 16 concurrent: n=292 mean=564.31ms p50=501.44 p90=977.99 p95=1223.84 p99=1739.13 max=3145.10\n  throughput=28 req/s\n  server memory: master RSS=416 MB; workers=4, RSS each\u2248633 MB, total PSS=2283 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    },
+    {
+      "variant": "candidate",
+      "run": 2,
+      "raw_log": "index load: 1779ms, RSS after load: 444.9 MB (baseline 17.9 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.58ms p50=2.16 p90=6.87 p95=9.11 p99=15.18 max=1337.55\n  throughput=279 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.54ms p50=2.43 p90=7.46 p95=10.08 p99=16.17 max=1362.24\n  throughput=282 q/s\n  engine RSS max=664.3 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=56.77ms p50=30.74 p90=74.73 p95=118.54 p99=464.03 max=2075.18\n  engine wall: n=2000 mean=17.91ms p50=4.66 p90=38.23 p95=71.44 p99=237.78 max=619.26\n  engine CPU: n=2000 mean=8.59ms p50=4.47 p90=18.52 p95=29.38 p99=74.50 max=233.82\n  before headers outside engine: n=2000 mean=34.64ms p50=19.90 p90=35.79 p95=44.20 p99=91.34 max=1809.16\n  after headers: n=2000 mean=4.21ms p50=0.26 p90=10.55 p95=15.51 p99=30.10 max=1748.35\n  'colonial': total=2075.18ms engine=241.26ms cpu=114.54ms outside_before_headers=1809.16ms after_headers=24.77ms\n  'robbing': total=1974.46ms engine=109.25ms cpu=40.99ms outside_before_headers=1768.18ms after_headers=97.02ms\n  'nationalists': total=1789.68ms engine=14.95ms cpu=14.94ms outside_before_headers=1763.66ms after_headers=11.06ms\n  'gowned': total=1787.66ms engine=188.04ms cpu=73.46ms outside_before_headers=1588.12ms after_headers=11.50ms\n  'arbo': total=1785.65ms engine=155.27ms cpu=88.69ms outside_before_headers=1614.37ms after_headers=16.01ms\n  throughput=278 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=26.16ms p50=22.05 p90=43.86 p95=55.76 p99=85.88 max=180.01\n  engine wall: n=2000 mean=6.71ms p50=2.92 p90=17.40 p95=27.69 p99=55.43 max=146.59\n  engine CPU: n=2000 mean=4.41ms p50=2.80 p90=9.75 p95=14.23 p99=27.72 max=146.43\n  before headers outside engine: n=2000 mean=17.33ms p50=16.01 p90=25.47 p95=30.07 p99=47.62 max=89.73\n  after headers: n=2000 mean=2.12ms p50=0.17 p90=6.51 p95=10.63 p99=21.21 max=64.68\nHTTP 292 related (300 words + phrases), 16 concurrent: n=292 mean=621.04ms p50=579.66 p90=1060.72 p95=1312.04 p99=2176.79 max=2752.76\n  throughput=25 req/s\n  server memory: master RSS=416 MB; workers=4, RSS each\u2248631 MB, total PSS=2267 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    },
+    {
+      "variant": "candidate",
+      "run": 3,
+      "raw_log": "index load: 1890ms, RSS after load: 444.9 MB (baseline 17.9 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.97ms p50=2.42 p90=7.60 p95=10.28 p99=17.48 max=1286.65\n  throughput=252 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.38ms p50=2.33 p90=7.22 p95=9.65 p99=15.43 max=1317.69\n  throughput=295 q/s\n  engine RSS max=664.4 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=53.12ms p50=31.79 p90=78.80 p95=111.26 p99=406.69 max=1357.02\n  engine wall: n=2000 mean=17.14ms p50=4.79 p90=41.40 p95=71.37 p99=185.15 max=585.68\n  engine CPU: n=2000 mean=8.19ms p50=4.67 p90=18.87 p95=26.78 p99=60.47 max=187.22\n  before headers outside engine: n=2000 mean=32.43ms p50=20.88 p90=36.21 p95=46.04 p99=95.26 max=1340.46\n  after headers: n=2000 mean=3.55ms p50=0.17 p90=9.48 p95=13.39 p99=27.72 max=1327.44\n  'l': total=1357.02ms engine=159.30ms cpu=46.94ms outside_before_headers=1190.15ms after_headers=7.57ms\n  'gowned': total=1356.70ms engine=172.66ms cpu=59.93ms outside_before_headers=1171.86ms after_headers=12.17ms\n  'ttrse': total=1353.80ms engine=179.31ms cpu=69.17ms outside_before_headers=1169.63ms after_headers=4.86ms\n  'grilled': total=1350.86ms engine=186.33ms cpu=56.65ms outside_before_headers=1155.69ms after_headers=8.84ms\n  'arbo': total=1350.84ms engine=128.84ms cpu=71.06ms outside_before_headers=1218.57ms after_headers=3.42ms\n  throughput=300 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=26.54ms p50=22.92 p90=43.84 p95=57.32 p99=80.19 max=146.33\n  engine wall: n=2000 mean=6.77ms p50=2.93 p90=18.36 p95=31.17 p99=51.53 max=109.18\n  engine CPU: n=2000 mean=4.36ms p50=2.69 p90=9.58 p95=14.60 p99=28.20 max=66.81\n  before headers outside engine: n=2000 mean=17.51ms p50=16.48 p90=25.65 p95=30.72 p99=45.02 max=67.86\n  after headers: n=2000 mean=2.25ms p50=0.20 p90=7.10 p95=10.87 p99=22.41 max=43.16\nHTTP 292 related (300 words + phrases), 16 concurrent: n=292 mean=596.18ms p50=488.02 p90=1155.69 p95=1536.26 p99=2150.32 max=3207.47\n  throughput=26 req/s\n  server memory: master RSS=416 MB; workers=4, RSS each\u2248630 MB, total PSS=2269 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    }
+  ],
+  "paired_cpu_trials": [
+    {
+      "pair": 1,
+      "baseline": {
+        "variant": "baseline",
+        "count": 2154,
+        "median_ms": 2.3533215,
+        "p99_ms": 23.214127,
+        "rss_max_mib": 539.04296875
+      },
+      "candidate": {
+        "variant": "candidate",
+        "count": 2154,
+        "median_ms": 2.3411315,
+        "p99_ms": 23.842234,
+        "rss_max_mib": 541.3515625
+      },
+      "exact_response_count": 2154,
+      "mismatches": [],
+      "baseline_response_digest": "0a50d823254eef43cf8ae733c1a881d1cab212a7ec31f7c871dda7c7c5de3493",
+      "candidate_response_digest": "0a50d823254eef43cf8ae733c1a881d1cab212a7ec31f7c871dda7c7c5de3493"
+    },
+    {
+      "pair": 2,
+      "baseline": {
+        "variant": "baseline",
+        "count": 2154,
+        "median_ms": 2.4629510000000003,
+        "p99_ms": 24.003973,
+        "rss_max_mib": 538.99609375
+      },
+      "candidate": {
+        "variant": "candidate",
+        "count": 2154,
+        "median_ms": 2.220881,
+        "p99_ms": 20.169466,
+        "rss_max_mib": 541.3515625
+      },
+      "exact_response_count": 2154,
+      "mismatches": [],
+      "baseline_response_digest": "0a50d823254eef43cf8ae733c1a881d1cab212a7ec31f7c871dda7c7c5de3493",
+      "candidate_response_digest": "0a50d823254eef43cf8ae733c1a881d1cab212a7ec31f7c871dda7c7c5de3493"
+    },
+    {
+      "pair": 3,
+      "baseline": {
+        "variant": "baseline",
+        "count": 2154,
+        "median_ms": 2.579456,
+        "p99_ms": 26.673057,
+        "rss_max_mib": 539.234375
+      },
+      "candidate": {
+        "variant": "candidate",
+        "count": 2154,
+        "median_ms": 2.2001714999999997,
+        "p99_ms": 18.332868,
+        "rss_max_mib": 541.34765625
+      },
+      "exact_response_count": 2154,
+      "mismatches": [],
+      "baseline_response_digest": "0a50d823254eef43cf8ae733c1a881d1cab212a7ec31f7c871dda7c7c5de3493",
+      "candidate_response_digest": "0a50d823254eef43cf8ae733c1a881d1cab212a7ec31f7c871dda7c7c5de3493"
+    }
+  ],
+  "decision": "reject temporary signature cache; retain exact original HTTP threshold and server/engine sources"
+}
