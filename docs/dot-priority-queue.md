@@ -184,4 +184,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 145 | 2.1 | Partial P251 — 107 input artifact hashes, source terms and missing provenance documented, both offline notices and exact license bytes checked; 30,078 potential WordNet forms need review, 6 static +319 nonbrowser. |
 | 146 | 17.99 | Partial P252 — eight reviewed readings, seven missing exact words restored (98→105), 42 paired comparisons preserve old membership/strength, corrected historical P202 delta; native feedback/full historical snapshot open. |
 | 147 | 17.99 | Partial P253 — two source-reviewed given names explicit opt-in, four verified phrases restored; forget 105→109 / names 116→122, 42 comparisons, 24 static +320 nonbrowser. Physical speech/historical list remains open. |
-| 148 | 12.38–12.40 | Correct hosted test-stage deadline failure at P242/P243/P246 with separate bounded complete test stages; preserve every test and stress threshold. |
+| 148 | 12.38–12.40 | Partial P254 — actual 35-minute test-stage timeout identified; 1,022 exact disjoint collected tests in staged workflow, three partition checks, 326 core and 94 server browser passed; corrected hosted run pending. |
+| 149 | 5.18 | Audit written vocabulary preservation across explicit suggestion and insertion workflows; separate subjective meaning, emotion and personality. |

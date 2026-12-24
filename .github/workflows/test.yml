@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,14 +33,28 @@ jobs:
       # Keep each acceptance stage independently bounded. P125 ran all 542
       # tests and printed STRESS PASS, but the combined 15-minute step expired.
       - name: Build dictionary
+        id: dictionary
         timeout-minutes: 5
         run: python build_index.py
-      - name: Test
-        # P201: 797/840 passed with no failure before the 25-minute
-        # runner cutoff; real 30-second failure/recovery cases add time.
-        # Retain every test and each internal performance gate.
-        timeout-minutes: 35
-        run: python -m pytest -v tests
+      # P242/P243/P246 reached 97%, 99%, 89% before the single Test
+      # deadline, with no assertion failure in the completed portion.
+      # Separate stages retain the full collection and individual budgets.
+      - name: Verify test partition
+        id: partition
+        timeout-minutes: 3
+        run: python tools/audit_ci_partition.py
+      - name: Core tests
+        if: ${{ !cancelled() && steps.partition.outcome == 'success' }}
+        timeout-minutes: 8
+        run: python -m pytest -v tests --ignore=tests/test_static.py --ignore=tests/test_ui.py
+      - name: Offline browser tests
+        if: ${{ !cancelled() && steps.partition.outcome == 'success' }}
+        timeout-minutes: 43
+        run: python -m pytest -v tests/test_static.py
+      - name: Server browser tests
+        if: ${{ !cancelled() && steps.partition.outcome == 'success' }}
+        timeout-minutes: 8
+        run: python -m pytest -v tests/test_ui.py
       - name: Stress
         timeout-minutes: 8
         run: python tests/stress.py
