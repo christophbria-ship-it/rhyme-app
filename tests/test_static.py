@@ -9422,3 +9422,30 @@ def test_unknown_and_alternate_line_reading_review(browser, site_url, engine, sc
         expect(p.locator("#padStats")).to_contain_text("Unknown sounds do not count toward rhyme matches")
         expect(p.locator("#density")).to_contain_text("0.00")
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("width",[320,360,412])
+def test_single_vowel_embedded_results_render_and_expand(browser,site_url,width):
+    with browser.new_context(viewport={"width":width,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page()
+        page.goto(site_url+"?w=see")
+        expect(page.locator("#status strong")).to_have_text("see",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        page.locator("#filters summary").tap()
+        page.select_option("#focusSound","Embedded")
+        expect(page.locator("#status")).to_contain_text("results",timeout=30000)
+        expect(page.locator("#status")).to_have_attribute("data-state","done")
+        import re
+        assert int(re.search(r"(\d+) results",page.locator("#status").inner_text())[1])>1000
+        visible=page.locator("#results .w")
+        expect(visible).to_have_count(32)
+        initial=visible.evaluate_all("els=>els.map(x=>x.dataset.w)")
+        more=page.get_by_role("button",name="Show more",exact=True)
+        # Approaching the sentinel triggers automatic append, moving the button.
+        more.evaluate("el=>el.scrollIntoView({block:'end'})")
+        page.wait_for_function("document.querySelectorAll('#results .w').length>32")
+        expanded=visible.evaluate_all("els=>els.map(x=>x.dataset.w)")
+        assert len(expanded)>len(initial) and expanded[:len(initial)]==initial
+        assert len(expanded)==len(set(expanded))
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

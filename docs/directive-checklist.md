@@ -788,7 +788,7 @@ Based on 0b6001d. Three runs each of 227 cases and 25 browser functions, three p
 - [x] 17.105 Index embedded vowel positions, verify every bucket and compare ordered results with full scans across adjustments and vowelless readings. · **P67**
 - [ ] 17.106 Verify closed compound spellings against the 43 hyphenated definition candidates, including pronunciation, context and duplicate handling.
 - [x] 17.107 Evaluate explicit onset-through-vowel and first-syllable searches with ambiguous syllable boundaries and mixed readings. · **P73**
-- [ ] 17.108 Measure embedded index startup cost, single-vowel rendering and contention on representative mobile hardware.
+- [x] 17.108 Measure embedded index startup cost, single-vowel rendering and contention on representative mobile hardware. · **P189**
 
 ### P67 · December 18, 2026
 
