@@ -12034,3 +12034,55 @@ def test_empty_search_recovery_is_one_tap_and_preserves_writer_state(browser,sit
         expect(page.locator("#recoverFullResults")).to_have_count(0)
         expect(page.locator("#q")).to_have_value("warmongering")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("font", ["default", "Arial", "DejaVu Sans"])
+def test_rank_explanation_readable_at_phone_widths(browser, site_url, scope, font):
+    """Real ranked detail, including numeric alignment and enlarged fallback text."""
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        if font!="default":
+            page.add_style_tag(content=f'body,#results .info {{font-family:"{font}",sans-serif !important}}')
+        page.get_by_role("button",name="30 common rhymes").tap()
+        word=page.locator('#results .w[data-w="regret"]')
+        word.tap()
+        ranking=word.locator("..").locator(".rank-breakdown")
+        expect(ranking).to_be_visible()
+        expect(ranking).to_contain_text("Same stress pattern +3")
+        original=ranking.inner_text()
+        for large in (False,True):
+            for dark in (False,True):
+                page.evaluate("""({large,dark})=>{
+                    for(const [id,value] of [['large',large],['night',dark]]){
+                        const el=document.getElementById(id);if(el.checked!==value)el.click();
+                    }}""",{"large":large,"dark":dark})
+                for width in (320,360,412):
+                    page.set_viewport_size({"width":width,"height":780})
+                    metrics=ranking.evaluate("""e=>{
+                        const bounds=e.getBoundingClientRect();
+                        const rows=[...e.querySelectorAll('.rank-factors li,.rank-total')].map(row=>{
+                            const [label,number]=row.children;
+                            const l=label.getBoundingClientRect(),n=number.getBoundingClientRect();
+                            const range=document.createRange();range.selectNodeContents(number);
+                            return {right:n.right,left:l.left,labelRight:l.right,
+                                numberLeft:n.left,lines:range.getClientRects().length,
+                                numberWidth:n.width,scroll:number.scrollWidth,client:number.clientWidth};
+                        });
+                        return {left:bounds.left,right:bounds.right,rows,
+                            overflow:document.documentElement.scrollWidth>innerWidth};
+                    }""")
+                    assert not metrics["overflow"],(scope,font,width,metrics)
+                    rows=metrics["rows"]
+                    assert len(rows)>=5
+                    assert all(r["left"]>=metrics["left"]+9 and r["right"]<=metrics["right"]-9
+                               and r["numberLeft"]>=r["labelRight"]+7
+                               and r["lines"]==1 and r["scroll"]<=r["client"]+1 for r in rows),metrics
+                    assert max(r["right"] for r in rows)-min(r["right"] for r in rows)<1,metrics
+                    assert ranking.inner_text()==original
+        ranking.locator("summary").tap()
+        expect(ranking).not_to_have_attribute("open","")

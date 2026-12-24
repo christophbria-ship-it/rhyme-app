@@ -1242,6 +1242,7 @@ window.songSheet = (() => {
       '">Insert</button></div><div class="senses" aria-live="polite"></div>';
     if (x.strength) {
       const ranking = document.createElement("details");
+      ranking.className = "rank-breakdown";
       // A result tap reveals its available details, including how it ranks.
       // Each section remains collapsible for scanning long definitions.
       ranking.open = true;
@@ -1255,13 +1256,25 @@ window.songSheet = (() => {
         "To vary end rhymes, equally strong endings can trade places within six ranking points. " +
         "Other sorts use your chosen order first.";
       const factors = document.createElement("ul");
+      factors.className = "rank-factors";
       for (const [label, points] of SoundSearch.ranking(x)) {
         const item = document.createElement("li");
-        item.textContent = label + " " + (points > 0 ? "+" : "") + Number(points.toFixed(4));
+        const name = document.createElement("span");
+        name.textContent = label;
+        const amount = document.createElement("span");
+        amount.className = "rank-amount";
+        amount.textContent = (points > 0 ? "+" : "") + Number(points.toFixed(4));
+        item.append(name, " ", amount);
         factors.append(item);
       }
       const total = document.createElement("strong");
-      total.textContent = "Best match points · " + Number(x.score.toFixed(4));
+      total.className = "rank-total";
+      const totalLabel = document.createElement("span");
+      totalLabel.textContent = "Best match points ·";
+      const totalAmount = document.createElement("span");
+      totalAmount.className = "rank-amount";
+      totalAmount.textContent = Number(x.score.toFixed(4));
+      total.append(totalLabel, " ", totalAmount);
       ranking.append(title, description, factors, total);
       info.querySelector(".actions").before(ranking);
     }

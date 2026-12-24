@@ -1,0 +1,70 @@
+{
+  "scope": "14.14 repeat readability review",
+  "baseline": "P241 actual result regret for forget, 320px dark/large DejaVu Sans; plain bullets, attached values, no card padding; total label/value ragged wrap",
+  "change": "P242 both formats; padded, aligned label/score grid, tabular numbers, distinct total divider; all labels and values unchanged",
+  "screenshot_sha256": {
+    "before": {
+      "primary": "c9896dd069d727b266341449c5bd70bfedc2eb609e65dabce674d1f333e1c7da",
+      "phone": "8fc98535776fafb6dc7efbc005f773c0c159fd547b3f7b6ee5b1519d169229d2"
+    },
+    "after": {
+      "primary": "a582a12a83324cb9dd3290da530a9d7685c2d7f944d158a6566cf7b0bb12f14d",
+      "phone": "e0b923e77febdc608cd3ac64c07ef3de93e0b7dcc46e5106d4ae648802e875c6"
+    }
+  },
+  "geometry": {
+    "formats": [
+      "primary",
+      "phone"
+    ],
+    "widths": [
+      320,
+      360,
+      412
+    ],
+    "fonts": [
+      "default",
+      "Arial",
+      "DejaVu Sans"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "text_scales": [
+      "normal",
+      "large"
+    ],
+    "states_per_run": 72,
+    "runs": 3,
+    "passed_states": 216,
+    "checks": [
+      "card padding",
+      "numeric one-line fit",
+      "label separation",
+      "common right edge",
+      "no document overflow",
+      "identical explanation text"
+    ]
+  },
+  "static": [
+    {
+      "tests": 20,
+      "seconds": 114.37
+    },
+    {
+      "tests": 12,
+      "seconds": 63.67
+    },
+    {
+      "tests": 12,
+      "seconds": 61.4
+    }
+  ],
+  "nonbrowser_passed": 312,
+  "limitations": [
+    "browser emulation only",
+    "no prolonged eye-fatigue or native device claim",
+    "hosted rerun pending"
+  ]
+}

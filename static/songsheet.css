@@ -699,3 +699,34 @@ body.night .result-views [aria-pressed="true"] {
 #readingReview li { margin:.4rem 0; }
 #readingReview p { margin:.3rem 0; }
 #readingReview button { min-height:48px; width:100%; margin:.25rem 0; }
+
+
+/* Keep the explanation readable even in a narrow, enlarged result card. */
+.info .rank-breakdown {
+  padding: 0 10px 10px;
+  margin: 8px 0;
+  box-shadow: none;
+}
+.rank-breakdown > p { margin: 0 0 10px; }
+.rank-breakdown > .rank-factors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rank-factors > li, .rank-total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 0;
+}
+.rank-amount {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rank-total {
+  border-top: 1px solid var(--word-line);
+  margin-top: 6px;
+  padding-top: 8px;
+}
