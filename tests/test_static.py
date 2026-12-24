@@ -563,7 +563,8 @@ def test_submitted_lyrics_stay_out_of_network_navigation(browser, site_url, scop
         assert not urlsplit(navigations[-1]).query
 
 
-def test_static_ai_mocked_worker(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_static_ai_mocked_worker(browser, site_url, scope):
     import json as J
     from urllib.parse import urlparse, parse_qs
     ctx = browser.new_context(viewport={"width": 390, "height": 844}); pg = ctx.new_page(); seen = []
@@ -575,10 +576,11 @@ def test_static_ai_mocked_worker(browser, site_url):
         seen.append(body); route.fulfill(status=200, content_type="application/json",
             headers={"Access-Control-Allow-Origin": "*"}, body=J.dumps({"lines": ["Our footprints fading as we go", "The night is cold", "The city sleeps in frozen light"], "model": "m"}))
     pg.route("https://rhymer-ai.mock.invalid/**", h)
-    pg.goto(site_url + "#line"); pg.fill("#prevLine", "walking through the falling snow"); pg.click("#aiGo")
+    pg.goto(site_url + scope + "#line"); pg.fill("#prevLine", "walking through the falling snow"); pg.click("#aiGo")
     expect(pg.locator("#aiLine")).to_have_attribute("data-state", "done", timeout=30000)
     assert not pg.evaluate("""Object.keys(localStorage).some(k => k.includes('walking through the falling snow'))""")
     assert [t.lower() for t in pg.locator("#aiLine .ail .tb:not(.tx)").all_inner_texts()] == ["perfect", "vowel"] and seen[0]["end_word"] == "snow"
+    expect(pg.locator("#aiLine .aistatus")).to_contain_text("Showing 2 from 3 returned AI candidates · average ranking score")
     pg.unroute("https://rhymer-ai.mock.invalid/**"); pg.route("https://rhymer-ai.mock.invalid/**", lambda r: r.abort())
     pg.select_option("#aiLine .aimood", "dark"); expect(pg.locator("#aiLine")).to_have_attribute("data-state", "fallback", timeout=30000)
     ctx.close()
@@ -10700,6 +10702,7 @@ def test_masked_ai_candidates_restore_without_request(browser, site_url, scope):
         expect(pad_ai).to_have_attribute("data-state","done",timeout=30000)
         expect(pad_ai).to_contain_text("hidden by word filter")
         expect(pad_ai.locator(".ail:not([hidden])")).to_have_count(0)
+        expect(pad_ai.locator(".aistatus")).to_contain_text("Showing 0 from 2 returned AI candidates · no visible ranking scores")
         assert len(calls)==2
         expect(pad).to_have_value(draft)
         page.tap("#t-rhymes")

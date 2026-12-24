@@ -564,7 +564,7 @@ function makeAI(box,{getInput,onInsert}){
     if(!isMore||!cur||cur.line!==inp.line||cur.mood!==mood.value){pool=[];shownTexts=new Set();list.innerHTML='';seed=0;hintsCache=null;stats={cands:0,model:''}}cur={...inp,mood:mood.value};
     box.querySelector('.aisrc').innerHTML=`Next lines for “${esc(line)}”`;box.dataset.state='loading';more.hidden=true;
     if(isMore&&showNext()>0){box.dataset.state='done';status();busy=false;return}
-    st.innerHTML=`<span class="spinner"></span>Writing ${isMore?'more ':''}lines and checking every rhyme…`;let h=hintsCache;
+    st.innerHTML=`<span class="spinner"></span>Generating ${isMore?'more ':''}suggestions and scoring eligible lines…`;let h=hintsCache;
     try{if(!h)h=hintsCache=await hints(line,mood.value)}catch(e){window.deviceHealth?.log("AI rhyme hints",e)}
     if(!h?.prev?.words?.at(-1)?.known){fallback(h?"Ending pronunciation is not verified":"Rhyme verification unavailable",h);busy=false;return}
     try{const body={line,mood:mood.value,count:24};if(seed)body.seed=seed;if(pool.length)body.exclude=pool.map(x=>x.text).slice(-60);
@@ -584,7 +584,7 @@ function makeAI(box,{getInput,onInsert}){
     catch(e){if(list.children.length){box.dataset.state='done';status(' · couldn’t get more: '+e.message)}else fallback(e.message,h)}finally{busy=false}}
   function status(extra=''){const s=[...list.querySelectorAll('.ail:not([hidden]) .sc')].map(x=>+x.textContent),avg=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0;
     const hidden=pool.filter(x=>eligible(x)&&!allowSuggestion(x.text)).length;
-    st.innerHTML=`<span class="meta">Best ${s.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${hidden?' · '+hidden+' hidden by word filter':''}${esc(extra)}</span>`;more.hidden=false}
+    st.innerHTML=`<span class="meta">Showing ${s.length} from ${stats.cands} returned AI candidates${s.length?' · average ranking score '+avg+'/100':' · no visible ranking scores'}${stats.model?' · '+esc(stats.model.split('/').pop()):''}${hidden?' · '+hidden+' hidden by word filter':''}${esc(extra)}</span>`;more.hidden=false}
   more.addEventListener('click',()=>run(true));mood.addEventListener('change',()=>{if(cur)run(false)});
   box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
   function refreshClean(){

@@ -419,7 +419,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 14.15 Repeat the songwriter frustration review · **P243**
 - [x] 14.16 Evaluate why a songwriter would choose this app over competing products · **P244**
 - [ ] 14.17 Implement and verify every worthwhile improvement reasonably achievable
-- [ ] 14.18 Avoid claims of perfection or worldwide superiority without supporting measurements
+- [x] 14.18 Avoid claims of perfection or worldwide superiority without supporting measurements · **P245**
 - [ ] 14.19 Deliver the fully functional application
 - [ ] 14.20 Report verified test results
 - [ ] 14.21 Report deployment status
