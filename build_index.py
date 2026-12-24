@@ -242,6 +242,15 @@ def build():
             phones = reading.split()
             if phones not in prons[word]:
                 prons[word].append(phones)
+    # Separate a documented letter-name reading from its lowercase homograph.
+    for word, entry in DOCUMENTED_WORDS.items():
+        base = entry.get("separate_from")
+        if base:
+            moved = entry["phones"].split()
+            if moved in prons[base]:
+                prons[base].remove(moved)
+            if not prons[base]:
+                raise ValueError(f"Missing lowercase reading for {base}")
     for word, entry in DOCUMENTED_WORDS.items():
         base = entry.get("plural_of") or entry.get("spelling_of")
         if not base:
@@ -266,7 +275,7 @@ def build():
     idx = {k: collections.defaultdict(list) for k in ("perfect","family","asson","conson")}
     assonsig = collections.defaultdict(dict)
     for w, pl in prons.items():
-        if "." in w: continue  # skip abbreviations like "mr."
+        if "." in w and w not in DOCUMENTED_WORDS: continue  # only reviewed dotted forms
         i = len(words); words.append(w)
         syl = min(sum(is_v(p) for p in ph) for ph in pl)
         # Keep reviewed tags local to the exact spelling. Feeding them to
@@ -275,7 +284,8 @@ def build():
         if w in CLOSED_COMPOUNDS:
             wp = wp | {WORDNET_POS[CLOSED_COMPOUNDS[w][1]]}
         if w in DOCUMENTED_WORDS:
-            wp = wp | set(DOCUMENTED_WORDS[w]["pos"])
+            entry = DOCUMENTED_WORDS[w]
+            wp = set(entry["pos"]) if entry.get("override_pos") else wp | set(entry["pos"])
         informal = w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES
         if (informal or w in DOUBLE_CONTRACTIONS) and conf[w] == "derived":
             wp = {"v"}

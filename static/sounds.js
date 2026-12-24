@@ -87,9 +87,8 @@ window.SoundSearch = (() => {
   };
   const normalize = (s) =>
     window.soundData().expandNumbers(s)
-      .toLowerCase()
       .replace(/[‐‑]/g, "-")
-      .match(/['‘’ʼ]?[a-z]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-z]+)*['‘’ʼ]?/g) || [];
+      .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-z])|['‘’ʼ]?[a-z]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-z]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
 
   // Keep dictionary elisions (’em, ’cause) and dropped endings (walkin’).
   // A closing quote alone must not turn a known ending into an unknown word.

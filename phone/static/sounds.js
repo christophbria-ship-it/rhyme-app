@@ -58,14 +58,13 @@ window.SoundSearch = (() => {
         );
   }
   const normalize = (s) =>
-    s.toLowerCase()
-      .replace(/[‐‑]/g, "-")
+    s.replace(/[‐‑]/g, "-")
       .replace(/\b\d+\b/g, (x) =>
         x.length > 12 || x.startsWith("0")
           ? Array.from(x, (d) => small[d]).join(" ")
           : number(+x),
       )
-      .match(/['‘’ʼ]?[a-z]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-z]+)*['‘’ʼ]?/g) || [];
+      .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-z])|['‘’ʼ]?[a-z]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-z]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
   function lyricTokens(text,W) {
     let quoted = false;
     return normalize(text).flatMap(raw=>{

@@ -870,6 +870,7 @@ window.songSheet = (() => {
             x.type === "Perfect" ? "" : x.type,
           ].filter(Boolean);
           const label = [...new Set(labels)].map(esc).join(" · ");
+          const displayed=esc(lex.reviewedWords.get(x.word)?.display||x.word);
           li.innerHTML =
             '<span class="rhyme-rank" aria-hidden="true">' +
             index +
@@ -878,12 +879,12 @@ window.songSheet = (() => {
             '" data-w="' +
             w +
             '" aria-expanded="false"><span>' +
-            w +
+            displayed +
             (label ? "<small>" + label + "</small>" : "") +
             "</span><small>" +
             (x.syl ? x.syl + " syll." : "No vowel") +
             '</small></button><button class="duplicate" aria-label="Copy ' +
-            w +
+            displayed +
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
             starBtn(x.word, x.record.conf === "line" ? "line" : "word");
           list.append(li);
@@ -909,7 +910,7 @@ window.songSheet = (() => {
           persist();
         }
         const copy = e.target.closest(".duplicate");
-        if (copy) await copyText(x.word, li.querySelector(".w span"));
+        if (copy) await copyText(soundData().W.lex.reviewedWords.get(x.word)?.display||x.word, li.querySelector(".w span"));
       };
       listener = new IntersectionObserver(
         (entries) => {
@@ -1153,7 +1154,7 @@ window.songSheet = (() => {
       '<div class="actions"><button class="ghost" data-search="' +
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
-      esc(x.word) +
+      esc(documented?.display||x.word) +
       '">Insert</button></div><div class="senses" aria-live="polite"></div>';
     if (x.strength) {
       const ranking = document.createElement("details");

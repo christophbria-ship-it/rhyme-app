@@ -69,4 +69,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 39 | 2.36 | ✅ P142 — deterministic filler rejection in offline ranking, worker, and generated suggestion presentation |
 | 40 | 9.3 | P143 — verified association-source readings and prevented unusable AI requests; open for remaining contextual/semantic review |
 | 41 | 2.18 | ✅ P144 — 12 common written abbreviations, source-backed readings and examples, dotted/undotted lookup, selected-reading isolation |
-| 42 | 2.19 | Acronyms and initialisms, with case-sensitive lexical collision safeguards |
+| 42 | 2.19 | ✅ P145 — 13 reviewed acronyms and initialisms, four upper/lowercase collisions separated, dotted lookup and source labels |
+| 43 | 2.20 | Compound words; audit documented closed compounds and representative coverage |

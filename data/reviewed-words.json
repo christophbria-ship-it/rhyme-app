@@ -223,5 +223,209 @@
     "expanded_readings": {
       "M IH1 S IH0 Z": "Mrs. Lee (missus)"
     }
+  },
+  "nasa": {
+    "phones": "N AE1 S AH0",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Acronym",
+    "display": "NASA",
+    "meaning": "National Aeronautics and Space Administration, the U.S. civilian space agency.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/nasa"
+  },
+  "nato": {
+    "phones": "N EY1 T OW0",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Acronym",
+    "display": "NATO",
+    "meaning": "North Atlantic Treaty Organization, an international defense alliance.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/nato"
+  },
+  "unesco": {
+    "phones": "Y UW0 N EH1 S K OW2",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Acronym",
+    "display": "UNESCO",
+    "meaning": "United Nations Educational, Scientific and Cultural Organization.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/unesco"
+  },
+  "unicef": {
+    "phones": "Y UW1 N AH0 S EH2 F",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Acronym",
+    "display": "UNICEF",
+    "meaning": "United Nations Children’s Fund; the name retains its historical acronym.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/unicef"
+  },
+  "asap": {
+    "phones": "EY1 EH1 S EY1 P IY1",
+    "alternate_phones": [
+      "EY1 S AE2 P"
+    ],
+    "pos": [
+      "adv"
+    ],
+    "register": "Acronym / initialism",
+    "display": "ASAP",
+    "meaning": "As soon as possible; pronounced as a word or by spelling the letters.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/asap"
+  },
+  "fbi": {
+    "phones": "EH1 F B IY1 AY1",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "FBI",
+    "meaning": "Federal Bureau of Investigation, a U.S. federal investigative agency.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/fbi"
+  },
+  "gps": {
+    "phones": "G IY1 P IY0 EH1 S",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "GPS",
+    "meaning": "Global Positioning System, a satellite-based positioning system.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/gps"
+  },
+  "usb": {
+    "phones": "Y UW1 EH1 S B IY1",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "USB",
+    "meaning": "Universal Serial Bus, a standard connection for electronic devices.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/usb"
+  },
+  "dna": {
+    "phones": "D IY1 EH2 N EY1",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "DNA",
+    "meaning": "Deoxyribonucleic acid, the molecule carrying genetic information.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dna"
+  },
+  "u.s.": {
+    "phones": "Y UW2 EH1 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "US",
+    "case_forms": [
+      "US",
+      "u.s.",
+      "u.s",
+      "U.S.",
+      "U.S"
+    ],
+    "separate_from": "us",
+    "meaning": "United States of America.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/us"
+  },
+  "a.i.": {
+    "phones": "EY1 AY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "AI",
+    "case_forms": [
+      "AI",
+      "a.i.",
+      "a.i",
+      "A.I.",
+      "A.I"
+    ],
+    "separate_from": "ai",
+    "meaning": "Artificial intelligence.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/ai"
+  },
+  "i.d.": {
+    "phones": "AY1 D IY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "ID",
+    "case_forms": [
+      "ID",
+      "i.d.",
+      "i.d",
+      "I.D.",
+      "I.D"
+    ],
+    "separate_from": "id",
+    "meaning": "Identification; information or a document establishing identity.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/id"
+  },
+  "i.t.": {
+    "phones": "AY2 T IY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Initialism",
+    "display": "IT",
+    "case_forms": [
+      "IT",
+      "i.t.",
+      "i.t",
+      "I.T.",
+      "I.T"
+    ],
+    "separate_from": "it",
+    "meaning": "Information technology.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/it"
+  },
+  "us": {
+    "phones": "AH1 S",
+    "pos": [],
+    "override_pos": true,
+    "register": "Pronoun",
+    "meaning": "First-person plural object pronoun, referring to the speaker and others.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/us"
+  },
+  "it": {
+    "phones": "IH1 T",
+    "pos": [],
+    "override_pos": true,
+    "register": "Pronoun",
+    "meaning": "Third-person singular pronoun for a thing, animal, situation or unspecified subject.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/it"
   }
 }

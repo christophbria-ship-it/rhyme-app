@@ -84,7 +84,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.16 Proper names
 - [ ] 2.17 Geographical names
 - [x] 2.18 Abbreviations · **P144**
-- [ ] 2.19 Acronyms
+- [x] 2.19 Acronyms · **P145**
 - [ ] 2.20 Compound words
 - [ ] 2.21 Hyphenated words
 - [x] 2.22 Numbers pronounced aloud across formats · **P70**

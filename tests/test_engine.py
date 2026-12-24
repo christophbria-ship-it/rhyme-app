@@ -214,3 +214,32 @@ def test_reviewed_written_abbreviations(engine):
     assert not engine.word_info("zzqx.")["known"]
     original="Dr. Lee saw Mr. Smith\nI left the dept.\nMain Rd."
     assert "\n".join(x["text"] for x in engine.analyze(original)["lines"])==original
+
+def test_acronyms_and_initialisms_preserve_case_and_spoken_words(engine):
+    from build_index import REVIEWED_WORDS
+    for word in ["nasa","nato","unesco","unicef","asap","fbi","gps","usb","dna"]:
+        entry=REVIEWED_WORDS[word]
+        assert entry["display"]==word.upper()
+        assert engine.verified_result_word(word)
+        assert entry["phones"] in engine.info[word]["prons"]
+    for lower,upper,ordinary,spelled in [
+        ("us","US","AH1 S","Y UW2 EH1 S"),
+        ("ai","AI","AY1","EY1 AY1"),
+        ("id","ID","IH1 D","AY1 D IY1"),
+        ("it","IT","IH1 T","AY2 T IY1"),
+    ]:
+        canonical=".".join(lower)+"."
+        for written in [upper,canonical,canonical.upper(),canonical.upper()[:-1]]:
+            reading=engine.word_info(written)
+            assert reading["norm"]==canonical and reading["known"] and reading["syllables"]==2
+            assert engine.rhymes(written,verified_words=True)["pronunciations"]==[spelled]
+        assert ordinary in engine.info[lower]["prons"] and spelled not in engine.info[lower]["prons"]
+        assert engine.word_info(lower)["syllables"]==1
+        assert engine.verified_result_word(lower) and engine.verified_result_word(canonical)
+    original="They saw us\nThey saw US\nMeet ID\nMeet id\nWe use AI\nIt is IT\nU.S. and A.I."
+    data=engine.analyze(original)
+    assert "\n".join(row["text"] for row in data["lines"])==original
+    assert [r["words"][-1]["norm"] for r in data["lines"]]==["us","u.s.","i.d.","id","a.i.","i.t.","a.i."]
+    found=engine.verify("yes",["US","us","less"])["items"]
+    assert any(x["text"]=="US" and x["tier"]=="perfect" for x in found)
+    assert not any(x["text"]=="US" and x["tier"]=="perfect" for x in engine.verify("fuss",["US","bus"])["items"])

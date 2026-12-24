@@ -7371,3 +7371,55 @@ def test_written_abbreviations_and_reading_labels(browser, site_url, engine, sco
         data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
         assert "\n".join(row["text"] for row in data["lines"])==original
         assert data["lines"][1]["words"][-1]["known"] and data["lines"][2]["words"][-1]["known"]
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_case_sensitive_initialisms_offline(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=US")
+        expect(page.locator("#status strong")).to_have_text("US",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for lower,upper in [("us","US"),("ai","AI"),("id","ID"),("it","IT")]:
+            canonical=".".join(lower)+"."
+            for word in [lower,upper,canonical.upper(),canonical]:
+                actual=page.evaluate("""async word=>{
+                  const r=await SoundSearch.run(word,{kind:"Words",range:0});
+                  const a=await (await fetch('api/rhymes?verified_words=1&word='+encodeURIComponent(word))).json();
+                  return {last:r.last,variants:r.variants.map(p=>p.join(" ")),api:a.pronunciations,
+                          exact:r.rows.filter(x=>x.strength===100).map(x=>x.word)};
+                }""",word)
+                expect_norm=lower if word==lower else canonical
+                assert actual["last"]==expect_norm,(word,actual)
+                assert set(actual["variants"])==set(actual["api"])==set(engine.info[expect_norm]["prons"]),word
+            if lower=="us":
+                assert "yes" in actual["exact"] and "bus" not in actual["exact"]
+        for word in ["NASA","NATO","UNESCO","UNICEF","ASAP","FBI","GPS","USB","DNA"]:
+            assert page.evaluate("""async word=>{const r=await SoundSearch.run(word,{kind:"Words",range:24});
+                return !r.estimated&&!r.missing.length&&!!soundData().W.lex.reviewedWords.get(r.last)?.display}""",word)
+        page.fill("#q","yes")
+        page.press("#q","Enter")
+        row=page.locator('#results [data-w="u.s."]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("US")
+        expect(row).to_contain_text("Initialism")
+        expect(row.locator("..").locator(".senses")).to_contain_text("United States of America")
+        page.fill("#q","bus")
+        page.press("#q","Enter")
+        row=page.locator('#results [data-w="us"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Pronoun")
+        details=row.locator("..").locator(".senses")
+        expect(details).to_contain_text("First-person plural object pronoun")
+        expect(details).not_to_contain_text("United States")
+        original="They saw us\nThey saw US\nMeet ID\nMeet id\nWe use AI\nIt is IT\nU.S. and A.I."
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        actual=page.evaluate("""async text=>(await fetch('api/analyze',{method:'POST',body:JSON.stringify({text})})).json()""",original)
+        expected=engine.analyze(original)
+        assert "\n".join(row["text"] for row in actual["lines"])==original
+        assert [row["words"][-1]["norm"] for row in actual["lines"]]==[row["words"][-1]["norm"] for row in expected["lines"]]
+        for word,items in [("yes",["US","us","less"]),("fuss",["US","bus"])]:
+            actual=page.evaluate("""async ({word,items})=>(await fetch('api/verify',{method:'POST',body:JSON.stringify({word,items})})).json()""",{"word":word,"items":items})
+            assert actual==engine.verify(word,items)
+        expect(page.locator("#pad")).to_have_value(original)

@@ -5,6 +5,8 @@ import functools, copy
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+CASE_FORMS = {form: word for word, entry in DOCUMENTED_WORDS.items() for form in entry.get("case_forms", ())}
+
 def case_only_words():
     path = os.path.join(D, "wordnet", "case_only.txt")
     with open(path, encoding="ascii") as source:
@@ -174,8 +176,8 @@ class Engine:
 
     @classmethod
     def normalize(cls, w):
-        raw = (w or "").strip().translate(cls._PUNCT).lower()
-        return cls.abbreviation_key(raw)
+        raw = (w or "").strip().translate(cls._PUNCT)
+        return cls.abbreviation_key(CASE_FORMS.get(raw,raw.lower()))
 
     @staticmethod
     def abbreviation_key(raw):
@@ -205,7 +207,7 @@ class Engine:
     def verified_result_word(self, word):
         info = self.info[word]
         eligible = (info["pos"] and info["conf"] in ("dict", "derived") or
-                    info["conf"] == "dict" and (word in LYRIC_SPELLINGS or word in CONTRACTION_FORMS))
+                    info["conf"] == "dict" and (word in LYRIC_SPELLINGS or word in CONTRACTION_FORMS or DOCUMENTED_WORDS.get(word,{}).get("register")=="Pronoun"))
         return bool(eligible and word not in self.case_only)
 
     def common_contraction(self, word):
@@ -338,7 +340,7 @@ class Engine:
 
     # ---------------- songwriting: lyrics analysis & line helper ----------------
     # Keep the writer's original spelling for display, fold only for lookups.
-    TOKEN = re.compile(r"(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*")
+    TOKEN = re.compile(r"(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-z])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*)")
     _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
 
     _HELD = re.compile(r"([a-z])\1{2,}", re.I | re.ASCII)
@@ -398,7 +400,7 @@ class Engine:
         return [self._lyric_reading(token) for token in tokens]
 
     def lyric_key(self, raw):
-        token = self.abbreviation_key(raw.lower())
+        token = self.abbreviation_key(CASE_FORMS.get(raw,raw.lower()))
         if token == "'n'":
             return "'n"
         if token.startswith("'") and self.info.get(token, {}).get("conf") == "dict":
@@ -1041,14 +1043,21 @@ def _verify(self, word, items):
     qtail_v = sum(1 for p in rhyme_tail(qph) if strip(p) in VOWELS) if qph else 1
     out, seen, pre, ends = [], set(), {}, {}
     for raw in items:
-        text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", raw.translate(self._PUNCT).lower())).strip()
-        toks = text.replace("-", " ").split()
+        # Tokenize before lowercasing, so generated US never becomes the pronoun us.
+        clean_raw = raw.translate(self._PUNCT)
+        if any(token in CASE_FORMS for token in self.TOKEN.findall(clean_raw)):
+            units = [CASE_FORMS.get(token, token.lower()) for token in self.TOKEN.findall(clean_raw)]
+            toks = " ".join(units).replace("-", " ").split()
+            text = " ".join(DOCUMENTED_WORDS.get(token, {}).get("display", token) for token in units)
+        else:
+            text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", clean_raw.lower())).strip()
+            toks = text.replace("-", " ").split()
         if not toks or text in seen or toks[-1] in (w, reading["norm"]) or bad_ending(text, self.info, {w}) or meaningless_padding(text, w): continue
         seen.add(text)
         # only real, common words: AI brainstorms invent spellings ("nyte", "vart") and dredge up names ("moe")
         last = self.info.get(toks[-1])
-        if not last or not last["pos"] or last["freq"] < 2.8 or len(toks[-1]) < 2 or (len(toks) == 1 and toks[-1] in REL_STOP) or toks[-1] in FILLER: continue
-        if any(x not in self.info or self.info[x]["conf"] == "g2p" or self.info[x]["freq"] < 2.5 for x in toks): continue
+        if not last or not last["pos"] or (last["freq"] < 2.8 and not DOCUMENTED_WORDS.get(toks[-1],{}).get("display")) or len(toks[-1]) < 2 or (len(toks) == 1 and toks[-1] in REL_STOP) or toks[-1] in FILLER: continue
+        if any(x not in self.info or self.info[x]["conf"] == "g2p" or (self.info[x]["freq"] < 2.5 and not DOCUMENTED_WORDS.get(x,{}).get("display")) for x in toks): continue
         # "in the slow" / "through the woe": function words plus a non-noun or a thin rhyme.
         # "let it go" stays (it has a verb). "in the glow" stays (glow is a common noun).
         if len(toks) > 1 and all(x in FUNC or x in PREP or x in DETS or x in REL_STOP for x in toks[:-1]):
