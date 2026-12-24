@@ -181,4 +181,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 142 | 10.1 | ✅ P248 — compact phone dictionary, 24.45% fewer raw word bytes, 21% quicker paired 4× startup proxy, initial heap regression corrected, 138 paired responses exact, 24 upgrade checks and real slow transfers passed; 30 final static after isolating shared SW fixture, two earlier 20-case passes and one retained failure, +318 nonbrowser. |
 | 143 | 10.2 | ✅ P249 — 30.3% faster paired 2× first result, 69 identical responses, 96/96 warm submissions, adverse p95 retained; 12 audit checks +319 nonbrowser. |
 | 144 | 17.14 | Partial P250 — 288 exact comparisons across three alternatives, retained phone-only skip-unused-keys, first word 64.4→58.2ms, adverse widths disclosed; 39 static +319 nonbrowser, human relevance open. |
-| 145 | 2.1 | Audit source provenance and attribution and assess legally supportable vocabulary expansion; leave widest-coverage claim open unless established. |
+| 145 | 2.1 | Partial P251 — 107 input artifact hashes, source terms and missing provenance documented, both offline notices and exact license bytes checked; 30,078 potential WordNet forms need review, 6 static +319 nonbrowser. |
+| 146 | 17.99 | Review five-query strict comparison omissions with historical limits, separate rare names/compounds/dialect and physical spoken feedback. |

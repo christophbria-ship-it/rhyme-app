@@ -278,6 +278,20 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
         expect(page.get_by_role("heading", name="Data sources and licenses")).to_be_visible()
         expect(page.get_by_role("main")).to_contain_text("Luminoso Technologies, Inc.")
         expect(page.get_by_role("main")).to_contain_text("Individually reviewed vocabulary")
+        expect(page.get_by_role("main")).to_contain_text("Historical source snapshots")
+        expect(page.get_by_role("main")).to_contain_text("Marc Brysbaert")
+        expect(page.get_by_role("main")).to_contain_text("share-alike terms")
+        expect(page.get_by_role("main")).to_contain_text("revision IDs")
+        for name, filename, author in (
+            ("Packaged CMUdict notice", "CMUdict-LICENSE.txt", "Carnegie Mellon University"),
+            ("Packaged WordNet notice", "WordNet-LICENSE.txt", "Princeton University"),
+        ):
+            page.get_by_role("link", name=name).tap()
+            expect(page).to_have_url(base + "data/" + filename)
+            expect(page.locator("body")).to_contain_text(author)
+            page.go_back()
+            expect(page.get_by_role("heading", name="Data sources and licenses")).to_be_visible()
+
         expect(page.get_by_role("link",name="Oxford Learner’s Dictionaries")).to_have_attribute("href","https://www.oxfordlearnersdictionaries.com/")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.get_by_role("link", name="Back to rhymes").tap()
