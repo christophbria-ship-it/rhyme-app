@@ -5703,6 +5703,8 @@ def test_readable_brown_typography_across_tools(browser, site_url, scope):
             page.tap("#t-line")
             page.tap("#lineSample")
             check(["#prevLine","#curLine","#lineStatus"],dark)
+            expect(page.locator("#lineOut .star").first).to_be_visible()
+            check(["#lineOut .star","#lineOut .badge"],dark)
             page.tap("#t-pad")
             page.fill("#pad","I seek the light\nI walk at night")
             expect(page.locator("#scheme")).to_be_visible()
@@ -5712,3 +5714,161 @@ def test_readable_brown_typography_across_tools(browser, site_url, scope):
                 page.set_viewport_size({"width":width,"height":780})
                 check(["#pad","#padStats","#scheme"],dark)
             page.set_viewport_size({"width":320,"height":780})
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_focused_skip_link_contrast_both_palettes(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.tap("#filters summary")
+        for dark in (False,True):
+            page.locator("#night").set_checked(dark)
+            link=page.locator(".skip-link")
+            link.focus()
+            expect(link).to_be_focused()
+            ratio=link.evaluate("""el=>{
+              const lum=s=>s.match(/[\\d.]+/g).slice(0,3).map(Number).map(n=>n/255)
+                .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+                .reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+              const style=getComputedStyle(el),c=lum(style.color),b=lum(style.backgroundColor);
+              return (Math.max(c,b)+.05)/(Math.min(c,b)+.05);
+            }""")
+            assert ratio>=4.5,(dark,ratio)
+            assert link.evaluate("el=>el.getBoundingClientRect().top>=0")
+            link.press("Enter")
+            expect(page.locator("#main")).to_be_focused()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_new_results_and_suggestions_retain_full_opacity(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.tap("#filters summary")
+        page.check("#night")
+        page.tap("#filters summary")
+        page.evaluate("""() => {
+          window.appearanceSamples=[];
+          const capture=()=>{
+            for(const el of document.querySelectorAll('#results .tier,#sug:not([hidden])'))
+              appearanceSamples.push([el.id || 'tier',Number(getComputedStyle(el).opacity)]);
+          };
+          const observer=new MutationObserver(capture);
+          observer.observe(document.querySelector('#results'),{childList:true,subtree:true});
+          observer.observe(document.querySelector('#sug'),{attributes:true,childList:true,subtree:true});
+        }""")
+        page.fill("#q","oran")
+        expect(page.locator('#sug li[data-w="orange"]')).to_be_visible()
+        page.press("#q","Escape")
+        page.fill("#q","night")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("night")
+        expect(page.locator('#results [data-w="light"]')).to_be_visible()
+        samples=page.evaluate("appearanceSamples")
+        assert {"sug","tier"} <= {kind for kind,_ in samples},samples
+        assert all(opacity==1 for _,opacity in samples),samples
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reflow_at_200_percent_css_zoom(browser, site_url, scope):
+    with browser.new_context(viewport={"width":640,"height":900},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        # CSS zoom reflows content at 320 effective CSS px in a 640px viewport;
+        # this is distinct from handset pinch zoom (a visual viewport pan).
+        page.evaluate("document.documentElement.style.zoom='2'")
+        def fit(state):
+            result=page.evaluate("""() => {
+              const root=document.scrollingElement;
+              const before=[root.scrollWidth,root.clientWidth];
+              window.scrollTo(1e6,scrollY);
+              const x=scrollX;
+              window.scrollTo(0,scrollY);
+              const overflow=[...document.querySelectorAll('body *')].filter(el=>el.getClientRects().length)
+                .map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:el.getBoundingClientRect().right,
+                  width:el.getBoundingClientRect().width,scroll:el.scrollWidth,client:el.clientWidth}))
+                .filter(x=>x.right>innerWidth+1).sort((a,b)=>b.right-a.right).slice(0,8);
+              return {layout:before,scrollX:x,viewport:innerWidth,overflow};
+            }""")
+            assert result["layout"][0] <= result["layout"][1] and result["scrollX"]==0, (
+                f"{scope} {state}: {result['layout']}; scrolled {result['scrollX']}px\n" +
+                "\n".join(str(el) for el in result["overflow"]))
+        for dark in (False,True):
+            page.tap("#t-rhymes")
+            page.fill("#q","forget")
+            page.press("#q","Enter")
+            expect(page.locator("#status strong")).to_have_text("forget")
+            filters=page.locator("#filters")
+            if not filters.evaluate("el=>el.open"):
+                page.tap("#filters summary")
+            page.locator("#night").set_checked(dark)
+            page.check("#large")
+            fit("filters")
+            page.tap("#filters summary")
+            page.fill("#q","oran")
+            expect(page.locator('#sug li[data-w="orange"]')).to_be_visible()
+            fit("autocomplete")
+            page.press("#q","Escape")
+            page.fill("#q","forget")
+            page.press("#q","Enter")
+            word=page.locator('#results [data-w="regret"]')
+            if word.get_attribute("aria-expanded")!="true":
+                word.tap()
+            expect(page.locator("#results .info")).to_be_visible()
+            fit("word details")
+            page.tap("#t-line")
+            page.tap("#lineSample")
+            expect(page.locator("#lineStatus")).to_contain_text("needs")
+            fit("line helper")
+            page.tap("#t-pad")
+            page.fill("#pad","A very very long synthetic sentence keeps growing without any real user information.\nI still end at night")
+            expect(page.locator("#scheme")).to_be_visible()
+            if not page.locator("#versions").evaluate("el=>el.open"):
+                page.tap("#versions summary")
+            page.tap("#snapshot")
+            fit("lyrics and versions")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_back_forward_across_word_detail_and_line_helper(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.locator('#results [data-w="regret"]').tap()
+        page.locator("#results .info").get_by_role("button",name="Find rhymes").tap()
+        expect(page.locator("#status strong")).to_have_text("regret")
+        page.tap("#t-line")
+        prev,cur="I seek the light","I still"
+        page.fill("#prevLine",prev)
+        page.fill("#curLine",cur)
+        page.tap("#lineGo")
+        expect(page.locator("#lineStatus")).to_contain_text("needs")
+        page.tap("#t-rhymes")
+        if not page.locator("#historyBox").evaluate("el=>el.open"):
+            page.tap("#historyBox summary")
+        page.locator('#historyList [data-history="forget"]').tap()
+        expect(page.locator("#status strong")).to_have_text("forget")
+        def check(tab,word):
+            expect(page.locator("body")).to_have_attribute("data-tab",tab)
+            expect(page.locator("#q")).to_have_value(word)
+            expect(page.locator("#status strong")).to_have_text(word,timeout=30000)
+            expect(page.locator("#prevLine")).to_have_value(prev)
+            expect(page.locator("#curLine")).to_have_value(cur)
+            assert page.evaluate("Object.keys(history.state)") == ["visit"]
+        for tab,word in [("rhymes","regret"),("line","regret"),("rhymes","regret"),("rhymes","forget")]:
+            page.go_back()
+            check(tab,word)
+        for tab,word in [("rhymes","regret"),("line","regret"),("rhymes","regret"),("rhymes","forget")]:
+            page.go_forward()
+            check(tab,word)
+        page.reload()
+        check("rhymes","forget")

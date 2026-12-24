@@ -501,3 +501,14 @@ body.night .result-views [aria-pressed="true"] {
 #versions button{margin:3px}
 #versions input{max-width:100%}
 #pad{scroll-margin-block:70px}
+
+/* Wrap actions based on available space, including browser zoom, not only
+   media-query width; an oversized row must not force document scrolling. */
+.padtools {
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+}
+.padtools button {
+  min-height: 44px;
+}

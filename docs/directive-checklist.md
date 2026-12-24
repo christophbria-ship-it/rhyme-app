@@ -221,7 +221,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.8 No unnecessary screens
 - [x] 7.9 No horizontal scrolling across six tested result widths · **H**
 - [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
-- [ ] 7.11 No horizontal scrolling in remaining states including zoom
+- [x] 7.11 No horizontal scrolling in remaining states including zoom · **P120**
 - [ ] 7.12 No clutter
 - [x] 7.13 No excessive animations · **P78**
 - [x] 7.14 No intrusive pop-ups · **P116**
@@ -257,7 +257,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 8.3 Rich readable brown typography · **P118**
 - [x] 8.4 Subtle borders around individual results · **P70**
 - [ ] 8.5 Comfortable spacing
-- [ ] 8.6 Excellent contrast in every state
+- [x] 8.6 Excellent contrast in every state · **P119**
 - [ ] 8.7 Clear visual hierarchy
 - [ ] 8.8 Refined typography
 - [x] 8.9 Optional dark mode control · **H**

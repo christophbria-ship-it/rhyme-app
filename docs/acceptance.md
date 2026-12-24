@@ -1029,3 +1029,24 @@ Twenty-one focused cases passed in 151.65 seconds: three repetitions of the two 
 A new two-format 320px browser fixture found the dark-mode Results selector briefly displaying light cream text on the former cream background (computed contrast 1.049:1), because text changed immediately while the background animated. Remove background/color transitions on text-bearing controls, result words, selectable suggestions and tabs; keep border, shadow and transform transitions and the non-text switch animation. Warm brown/cream text and background now change together.
 
 On rebuilt assets, three repetitions of the two-format typography audit and three widths of the existing large-text search/line/draft touch target test passed all 15 cases (85.16 seconds). The typography fixture measures actual computed foreground and opaque background colors on the brand, query, results, status, filters, line helper inputs/status and lyrics editor/analysis in both light and dark mode, including the immediate switch, 320/360/412/768px pad widths and larger text. Each sampled foreground remains a warm brown/cream hue and meets 4.5:1 for text. The touch target gate remains 48px. Item 8.3 is checked for those primary writing surfaces; exhaustive contrast across all states (8.6), zoom behavior and device-native accessibility remain open.
+
+
+### P119 · December 24, 2026 · Contrast across light and dark interface states
+
+A targeted axe-core 4.11.1 audit found several previously missed states: a focused skip link in dark mode at 1.24:1, newly inserted result text fading through near-background colors (88 violations during theme activation), and line-helper save stars at 1.71:1. The dark near/slant badges also inherited a light background and light text. Keep the skip link's inverted colors, show new content at full opacity immediately (position animation only), use the theme's muted color on save stars, and use dark badge backgrounds in dark mode.
+
+The reproducible [contrast audit](../tools/audit_contrast.py) serves the built site locally, uses synthetic content and checks both development formats across both themes: filters and focused skip link, word details, saved words/bank, collections, enabled theme, autocomplete, unknown input, local diagnostics, line helper and lyric pad with version history. Final runs at widths 320, 360 and 412 each audited 40 states, with zero reported violations and zero unresolved targets. Axe-uncertain glyphs, rank labels, color badges, the ruled-pad gradient stops, and controls beneath the opaque autocomplete were scored with explicit thresholds (3:1 for save icons; 4.5:1 for text). The autocomplete overlap measurements concern underlying exposed colors, not occluded text.
+
+| Width | Audited states | Automated element passes | Additional calculated checks | Minimum additional ratio |
+| --- | ---: | ---: | ---: | ---: |
+| 320 | 40 | 5,151 | 862 | 6.07:1 |
+| 360 | 40 | 5,051 | 830 | 6.07:1 |
+| 412 | 40 | 5,242 | 898 | 6.07:1 |
+
+Reproduce after building: `python tools/audit_contrast.py /path/to/axe-core-4.11.1/axe.min.js --width 320`, repeat for 360 and 412. The bundle is test-only, not part of production. Each element count includes repeat appearances, not unique elements. Automated and explicit checks establish the audited UI states, not every hypothetical combination of input and system theme or physical device display.
+
+### P120 · December 24, 2026 · Correct preview reflow at 200% CSS zoom
+
+At 640px viewport with 200% CSS zoom and Larger text, the phone-format lyric toolbar produced 1,279px document width and 639px actual horizontal scrolling. Its action row only wrapped below a physical viewport breakpoint; zoom narrowed available space without triggering that breakpoint. The toolbar now wraps based on available space in all sizes, like the primary format. The test checks both root scroll extent and attempted actual horizontal movement and reports overflowing element identifiers with geometry on failure.
+
+The rebuilt four-fixture combined suite passed 24/24 in 112.19 seconds: three repetitions each of focus-visible skip-link contrast/keyboard activation, full-opacity result and suggestion insertion, primary brown typography including line-helper icons/badge, and 200% CSS zoom reflow across both formats, both themes, filters, autocomplete, details, line helper and lyrics/version history. Items 8.6 and 7.11 are checked for the browser acceptance matrix; native Android pinch-zoom and keyboard behavior, system accessibility and real Galaxy A16 remain separate physical acceptance. P116 full hosted test run [51498568099](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51498568099) independently passed 514 application and 12 worker tests; the P118 hosted run was still active at the time of this checkpoint.
