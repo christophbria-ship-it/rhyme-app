@@ -212,8 +212,31 @@ function suggest(q){const v=(q.get("q")||"").trim().toLowerCase(),lim=parseInt(q
   const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i]))out.push(W.sorted[i]);
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
 // ---- songwriting: lyrics analysis & line helper (port of Engine.analyze / Engine.line_help) ----
-const TOKEN=/[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*/g;
-function wordInfo(raw){const w=raw.toLowerCase().replace(/^'+|'+$/g,"");const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
+const TOKEN=/(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
+// Preserve capital N, unrelated initials, punctuation and hyphen boundaries.
+function quoteTitles(text){
+  // An entirely paired, title-case multiword quotation that begins with an
+  // ambiguous elision is treated like curly quotes. Lowercase elisions stay
+  // as written; the writer can choose Read as for genuine ambiguity.
+  return text.replace(/(^|[^A-Za-z'])'([A-Z][A-Za-z]+(?:[ \t]+[A-Za-z]+)+)'(?![A-Za-z'])/g,
+    (whole,lead,words)=>lead+"‘"+words+"’");
+}
+function performedText(text){
+  const title=quoteTitles(text);
+  if(!title.includes("n"))return title;
+  return title.replace(/(?<![-‐‑])\b(rock[ \t]+)n(?=[ \t]+roll\b(?![-‐‑]))|(?<![-‐‑])\b(rhythm[ \t]+)n(?=[ \t]+blues\b(?![-‐‑]))|(?<![-‐‑])\b(drum[ \t]+)n(?=[ \t]+bass\b(?![-‐‑]))/gi,
+    (match,rock,rhythm,drum)=>match.endsWith("n")?(rock||rhythm||drum)+"'n'":match);
+}
+const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
+function lyricKey(raw){
+  const token=lookupText(raw).toLowerCase();
+  if(token==="'n'")return "'n";
+  if(token.startsWith("'")&&W.info.get(token)?.conf==="dict")return token;
+  if(token.endsWith("in'")&&["dict","derived"].includes(W.info.get(token)?.conf))return token;
+  return token.replace(/^'+|'+$/g,"");
+}
+
+function wordInfo(raw){const w=lyricKey(raw);const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
   let stress=ph.filter(p=>VOWELS.has(strip(p))).map(p=>/[12]$/.test(p)?"/":"u").join("");
   if(!ph.length)stress="u".repeat(Math.max(1,(w.match(/[aeiouy]+/g)||[]).length));
   return{word:raw,norm:w,syllables:stress.length,stress,known:!guessed,keys:[...new Set(pl.map(p=>keys(p).perfect))].sort(),fkeys:[...new Set(pl.map(p=>keys(p).family))].sort()}}
@@ -253,7 +276,8 @@ function analyzeText(text,plan){if(text==null)throw new RangeError("missing text
     if(sec){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null,section:sec[1].trim()});continue}
     const toks=raw.match(TOKEN)||[];
     if(!toks.length){lines.push({text:raw,words:[],syllables:0,end:null,letter:null,match:null});if(stanza.length){parts.push(stanza.join(""));stanza=[];groups=[]}continue}
-    const ws=toks.map(wordInfo),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
+    const spoken=performedText(raw).match(TOKEN)||[];
+    const ws=spoken.map((token,i)=>({...wordInfo(token),word:toks[i]})),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     const inter=(a,b)=>[...a].some(x=>b.has(x));
     for(const g of groups){if(end.norm===g.end){let_=g.l;match="repeat";break}if(inter(pk,g.pk)){let_=g.l;match="perfect";break}}
     if(let_===null)for(const g of groups){if(inter(fk,g.fk)){let_=g.l;match="near";break}}
@@ -476,5 +500,5 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,performedText,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

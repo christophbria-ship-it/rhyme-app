@@ -5602,3 +5602,113 @@ def test_ordinary_songwriting_never_opens_modal(browser, site_url, scope):
         page.tap("#padClear")
         assert dialogs == ["confirm"]
         expect(page.locator("#pad")).to_have_value("I seek the light\nI walk at night")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_title_quotes_and_additional_music_connector(browser, site_url, scope, engine):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=night")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        text = "'Cause and Effect'\nDrum n Bass\nDRUM N BASS\n'cause I can\nRock n Roll\nRhythm n Blues"
+        result = page.evaluate("""async text => {
+          const {W}=soundData();
+          const read=x=>SoundSearch.resolve(x,W);
+          for (const x of ["Drum n Bass","drum n bass","DRUM n BASS","Rock n Roll","Rhythm n Blues"]) {
+            const res=read(x), explicit=read(x.replace(" n "," ’n’ "));
+            if(res.tokens[1] !== "'n" || res.missing.length ||
+              JSON.stringify(res.variants)!==JSON.stringify(explicit.variants))
+              throw Error("Lost reviewed connector "+x+": "+JSON.stringify(res));
+          }
+          for(const x of ["Drum N Bass","drum, n bass","A N Bass","drum n bass-line","drum n\\nbass"])
+            if(!read(x).tokens.includes("n"))throw Error("Converted letter N: "+x);
+          for(const title of ["'Cause and Effect'","'Rock n Roll'","'Night and Day'"]) {
+            const raw=title.slice(1,-1);
+            if(JSON.stringify(read(title).variants)!==JSON.stringify(read(raw).variants))
+              throw Error("Changed title reading: "+title);
+          }
+          if(read("'cause I can").tokens[0]!=="'cause")throw Error("Lost opening elision");
+          const ambiguous="'cause and effect'";
+          if(read(ambiguous).tokens[0]!=="'cause")throw Error("Lowercase elision silently changed");
+          const explicitlySpoken=await SoundSearch.run(ambiguous,{readAs:"cause and effect",kind:"Words"});
+          if(JSON.stringify(explicitlySpoken.variants)!==JSON.stringify(read("cause and effect").variants))
+            throw Error("Explicit reading did not override ambiguity");
+          const results=await SoundSearch.run("night", {kind:"My lyric lines",lyrics:"I said 'Hold the Light'"});
+          if(!results.rows.some(x=>x.word==="I said 'Hold the Light'"))throw Error("Changed original personal line");
+          return scopeAnalysis(text);
+          async function scopeAnalysis(s) {
+            const response=await fetch("api/analyze?text="+encodeURIComponent(s));
+            if(!response.ok)throw Error("Analysis failed: "+response.status);
+            return (await response.json()).lines.map(line=>({text:line.text,words:line.words.map(w=>w.norm)}));
+          }
+        }""",text)
+        expected = [{"text": line["text"], "words": [w["norm"] for w in line["words"]]} for line in engine.analyze(text)["lines"]]
+        assert result == expected
+        assert result[0]["words"][0] == "cause"
+        assert result[1]["words"][1] == "'n"
+        assert result[2]["words"][1] == "n"
+        assert result[3]["words"][0] == "'cause"
+        page.tap("#t-pad")
+        page.fill("#pad", text)
+        expect(page.locator("#pad")).to_have_value(text)
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(text, timeout=30000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_readable_brown_typography_across_tools(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        def check(selectors, dark):
+            measured = page.evaluate("""selectors => {
+              const rgb=s=>(s.match(/[\\d.]+/g)||[]).map(Number);
+              const lum=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+                .reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+              const results={};
+              for(const selector of selectors){
+                const el=document.querySelector(selector);
+                if (!el || !el.getClientRects().length) throw Error("Not visible: "+selector);
+                const color=rgb(getComputedStyle(el).color);
+                let bg;
+                for(let n=el;n;n=n.parentElement){
+                  const c=rgb(getComputedStyle(n).backgroundColor);
+                  if(c.length===3||c[3]===1){bg=c;break}
+                }
+                if(!bg)throw Error("Unknown background: "+selector);
+                const l=[lum(color),lum(bg)].sort((a,b)=>b-a);
+                results[selector]={color:color.slice(0,3),bg:bg.slice(0,3),contrast:(l[0]+.05)/(l[1]+.05)};
+              }
+              return results;
+            }""",selectors)
+            for selector, value in measured.items():
+                r,g,b=value["color"]
+                assert r>g>b, (selector,dark,value)
+                assert value["contrast"]>=4.5, (selector,dark,value)
+        for dark in (False,True):
+            page.tap("#t-rhymes")
+            filters=page.locator("#filters")
+            if not filters.evaluate("el=>el.open"):
+                page.tap("#filters summary")
+            page.locator("#night").set_checked(dark)
+            page.locator("#large").check()
+            check([".hero h1","#q","#status strong","#results .w","#results .w span",
+                   "#filters summary","#kind"],dark)
+            page.tap("#t-line")
+            page.tap("#lineSample")
+            check(["#prevLine","#curLine","#lineStatus"],dark)
+            page.tap("#t-pad")
+            page.fill("#pad","I seek the light\nI walk at night")
+            expect(page.locator("#scheme")).to_be_visible()
+            expect(page.locator("#scheme")).to_contain_text("AA")
+            check(["#pad","#padStats","#scheme"],dark)
+            for width in (320,360,412,768):
+                page.set_viewport_size({"width":width,"height":780})
+                check(["#pad","#padStats","#scheme"],dark)
+            page.set_viewport_size({"width":320,"height":780})

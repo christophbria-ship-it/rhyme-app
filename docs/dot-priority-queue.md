@@ -9,9 +9,9 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 | 1 | 0.1 | ✅ P108 — verified app name across development surfaces |
 | 2 | 6.15 | ✅ P109 — verified word details in one tap |
 | 3 | 6.19 | ✅ P110 — verified theme-independent phonetic result gate |
-| 4 | 17.74 | Open: straight quotes, mixed-case titles and additional spoken connectors; preview search and pad tokenize differently. Continue independently. |
+| 4 | 17.74 | ✅ P117 — verified mixed-case title quoting, additional connector and explicit ambiguous reading |
 | 5 | 7.14 | ✅ P116 — no unsolicited dialogs or windows in tested ordinary workflow |
-| 6 | 8.3 | Readable brown typography |
+| 6 | 8.3 | ✅ P118 — verified brown typography on primary writing surfaces in both themes |
 | 7 | 8.6 | Contrast across interface states |
 | 8 | 7.11 | No horizontal scroll at zoomed sizes |
 | 9 | 7.17 | Keyboard obstruction |

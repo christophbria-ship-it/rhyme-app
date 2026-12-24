@@ -254,7 +254,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 - [ ] 8.1 Polished, timeless professional interface
 - [x] 8.2 Warm dark-cream or beige background · **P70**
-- [ ] 8.3 Rich readable brown typography
+- [x] 8.3 Rich readable brown typography · **P118**
 - [x] 8.4 Subtle borders around individual results · **P70**
 - [ ] 8.5 Comfortable spacing
 - [ ] 8.6 Excellent contrast in every state
@@ -689,7 +689,7 @@ Based on 6c33bdf. Three passes of 222 Python tests, 23 Chromium cases, 75 spelli
 
 - [x] 17.72 Avoid building all browser suffix estimates on the first unknown token. Compare every suffix winner to the Python index and measure latency and memory before and after. · **P54**
 - [ ] 17.73 Compare startup and retained heap on slower devices and test alternatives to grouping suffix IDs during load. Check more varied endings under sustained typing.
-- [ ] 17.74 Review ambiguous straight quotes spanning multiple words and connector readings outside the two tested phrases, including mixed-case titles.
+- [x] 17.74 Review ambiguous straight quotes spanning multiple words and connector readings outside the two tested phrases, including mixed-case titles. · **P117**
 
 ### P54 · December 17, 2026
 

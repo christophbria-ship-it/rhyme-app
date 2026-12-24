@@ -373,10 +373,13 @@ class Engine:
     # A capital N, punctuation or an unrelated pair keeps the letter name.
     _CONNECTOR = re.compile(
         r"(?<![-‐‑])\b((?i:rock)[ \t]+)n(?=[ \t]+(?i:roll)\b(?![-‐‑]))|"
-        r"(?<![-‐‑])\b((?i:rhythm)[ \t]+)n(?=[ \t]+(?i:blues)\b(?![-‐‑]))", re.ASCII)
+        r"(?<![-‐‑])\b((?i:rhythm)[ \t]+)n(?=[ \t]+(?i:blues)\b(?![-‐‑]))|"
+        r"(?<![-‐‑])\b((?i:drum)[ \t]+)n(?=[ \t]+(?i:bass)\b(?![-‐‑]))", re.ASCII)
 
     def performed_text(self, text):
-        return self._CONNECTOR.sub(lambda m: (m[1] or m[2]) + "'n'", text) if "n" in text else text
+        text = re.sub(r"(^|[^A-Za-z'])'([A-Z][A-Za-z]+(?:[ \t]+[A-Za-z]+)+)'(?![A-Za-z'])",
+                      lambda m: m[1] + "‘" + m[2] + "’", text)
+        return self._CONNECTOR.sub(lambda m: (m[1] or m[2] or m[3]) + "'n'", text) if "n" in text else text
 
     def lookup_tokens(self, text):
         # Tokenize before folding curly opening quotes into apostrophes.

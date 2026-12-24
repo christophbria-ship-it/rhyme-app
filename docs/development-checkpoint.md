@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-December 24, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P116, 299 are checked and 210 remain. Recovered after cloud workspace reset; this local checkpoint is based on remote P110. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
+December 24, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P118, 301 are checked and 208 remain. Recovered after cloud workspace reset; this local checkpoint is based on remote P110. Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
 
-Queue 1–3, 5, and 13–17 are verified. P114 verifies competitor research (13/13), with 35 focused cases passing in two runs including three passes each for the new private offline workflow and all three larger-text touch widths. P115 passed all six final singing/rap cases. The preview voice-notice overflow is corrected; all 12 final performance and voice safeguard trials passed. Queue 18 (6.3) is blocked on a real English voice provider: headless Chromium reports an empty voice list. No deployment. P116 verified the no-unsolicited-dialog workflow in both formats. Continue queue 4, then 6–12; actual Galaxy A16 speech stays deferred to device acceptance; the P56 sample identity remains unresolved for 17.80.
+Queue 1–6 and 13–17 are verified. P114 verifies competitor research (13/13), with 35 focused cases passing in two runs including three passes each for the new private offline workflow and all three larger-text touch widths. P115 passed all six final singing/rap cases. The preview voice-notice overflow is corrected; all 12 final performance and voice safeguard trials passed. Queue 18 (6.3) is blocked on a real English voice provider: headless Chromium reports an empty voice list. No deployment. P116 verified the no-unsolicited-dialog workflow in both formats. P117 verifies the reviewed quoted titles and additional music connector. P118 verifies the primary brown typography surfaces and removes the low-contrast theme transition. Continue queue 7–12; actual Galaxy A16 speech stays deferred to device acceptance; the P56 sample identity remains unresolved for 17.80.
 
 ## Independent work
 

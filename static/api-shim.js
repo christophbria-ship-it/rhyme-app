@@ -449,11 +449,19 @@ function heldReading(text, W, choices) {
 
 const TOKEN=/(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-z])))?[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*/g;
 const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
-// Match the two reviewed phrases without converting unrelated N initials.
+// Preserve capital N, unrelated initials, punctuation and hyphen boundaries.
+function quoteTitles(text){
+  // An entirely paired, title-case multiword quotation that begins with an
+  // ambiguous elision is treated like curly quotes. Lowercase elisions stay
+  // as written; the writer can choose Read as for genuine ambiguity.
+  return text.replace(/(^|[^A-Za-z'])'([A-Z][A-Za-z]+(?:[ \t]+[A-Za-z]+)+)'(?![A-Za-z'])/g,
+    (whole,lead,words)=>lead+"‘"+words+"’");
+}
 function performedText(text){
-  if(!text.includes("n"))return text;
-  return text.replace(/(?<![-‐‑])\b(rock[ \t]+)n(?=[ \t]+roll\b(?![-‐‑]))|(?<![-‐‑])\b(rhythm[ \t]+)n(?=[ \t]+blues\b(?![-‐‑]))/gi,
-    (match,rock,rhythm)=>match.endsWith("n")?(rock||rhythm)+"'n'":match);
+  const title=quoteTitles(text);
+  if(!title.includes("n"))return title;
+  return title.replace(/(?<![-‐‑])\b(rock[ \t]+)n(?=[ \t]+roll\b(?![-‐‑]))|(?<![-‐‑])\b(rhythm[ \t]+)n(?=[ \t]+blues\b(?![-‐‑]))|(?<![-‐‑])\b(drum[ \t]+)n(?=[ \t]+bass\b(?![-‐‑]))/gi,
+    (match,rock,rhythm,drum)=>match.endsWith("n")?(rock||rhythm||drum)+"'n'":match);
 }
 function lookupTokens(text){
   const spoken=performedText(text);
@@ -910,14 +918,18 @@ function chosenSpans(text, readings) {
   for(const match of text.matchAll(TOKEN)){
     const token=spoken?.[i]??match[0];
     const choice=readings[i++];
-    if(!choice && token===match[0])continue;
+    // A title changes quotation punctuation without fixing a pronunciation.
+    // Only the reviewed bare connector creates an implicit fixed span.
+    const connector=match[0]==="n"&&token==="'n'";
+    if(!choice && !connector)continue;
     const word=wordInfo(token,choice);
-    if(word.selected!=null || token!==match[0])spans.push({
+    const entry=W.info.get(word.norm);
+    if((word.selected!=null || connector) && entry?.prons.length)spans.push({
       start:match.index,end:match.index+match[0].length,norm:word.norm,
-      phones:W.info.get(word.norm).prons[word.selected??0]
+      phones:entry.prons[word.selected??0]
     });
   }
   return spans;
 }
-window.soundData=()=>({W,optionalData,phraseIntegrity:manifest.integrity["data/expressions.json"],chosenSpans,performedText,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,optionalData,phraseIntegrity:manifest.integrity["data/expressions.json"],chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

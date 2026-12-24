@@ -128,15 +128,16 @@ window.SoundSearch = (() => {
 
     // Compress only the gaps. A chosen reading overrides automatic elision.
     const words = [], fixed = new Map();
+    const prepared = data.quoteTitles(expanded);
     const gap = part => words.push(...lyricTokens(data.heldReading(speech(part), W), W));
     let start = 0;
     for (const span of spans) {
-      gap(expanded.slice(start, span.start));
+      gap(prepared.slice(start, span.start));
       fixed.set(words.length, span.phones);
       words.push(span.norm);
       start = span.end;
     }
-    gap(expanded.slice(start));
+    gap(prepared.slice(start));
     return resolve(text, W, words, fixed);
   }
   function resolve(text, W, words, fixed) {
