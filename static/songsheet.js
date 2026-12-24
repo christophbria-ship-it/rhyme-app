@@ -1206,7 +1206,7 @@ window.songSheet = (() => {
         ? "The common list selects up to 30 words by sound strength, then frequency. "
         : "") +
         "Best match puts 100/100 sounds first, then uses points. " +
-        "To vary end rhymes, equally strong endings can trade places. " +
+        "To vary end rhymes, equally strong endings can trade places within six ranking points. " +
         "Other sorts use your chosen order first.";
       const factors = document.createElement("ul");
       for (const [label, points] of SoundSearch.ranking(x)) {

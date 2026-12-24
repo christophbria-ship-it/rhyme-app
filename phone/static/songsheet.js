@@ -1092,7 +1092,7 @@ window.songSheet = (() => {
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
-      (x.strength ? '<br><strong>Best match points · ' + Number(x.score.toFixed(4)) + '</strong>' : "") +
+      (x.strength ? '<br><strong>Best match points · ' + Number(x.score.toFixed(4)) + '</strong><p>Best match puts exact sounds first, then uses points. Equally strong end rhymes can trade places within six ranking points to vary endings. Other sorts use your chosen order first.</p>' : "") +
       '<div class="actions"><button class="ghost" data-search="' +
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +

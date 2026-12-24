@@ -318,90 +318,6 @@ window.SoundSearch = (() => {
       return /[012]$/.test(phone) ? !last : allowed.has(phone);
     };
   }
-  // Diversify nearby results without burying a good phrase behind a long
-  // list of weaker suggestions. Each rank keeps its original rhyme strength.
-  function spreadEndings(rows) {
-    const windowSize = 20;
-    for (let start = 0; start < rows.length; start += windowSize) {
-      const stop = Math.min(start + windowSize, rows.length);
-      let firstPhrase = start;
-      while (firstPhrase < stop && rows[firstPhrase].record.conf !== "phrase")
-        firstPhrase++;
-      if (firstPhrase === stop) continue;
-
-      const tiers = new Map();
-      for (let pos = start; pos < stop; pos++) {
-        const x = rows[pos];
-        if (!x.strength) continue;
-        let tier = tiers.get(x.strength);
-        if (!tier) {
-          tier = { slots: [], groups: new Map() };
-          tiers.set(x.strength, tier);
-        }
-        tier.slots.push(pos);
-        const ending = x.word.slice(x.word.lastIndexOf(" ") + 1);
-        let group = tier.groups.get(ending);
-        if (!group) {
-          group = [];
-          tier.groups.set(ending, group);
-        }
-        // Keep a phrase in front if it matches more sounds or fits the
-        // query's meter better than the standalone word.
-        if (group.length && x.word === ending && x.m >= group[0].m &&
-            (pattern(group[0].raw) !== pattern(group[0].original) ||
-             pattern(x.raw) === pattern(x.original)))
-          group.unshift(x);
-        else group.push(x);
-      }
-      for (const { slots, groups } of tiers.values()) {
-        if (slots.length === groups.size) continue;
-        const rounds = [];
-        for (const group of groups.values())
-          group.forEach((item, i) => (rounds[i] ??= []).push(item));
-        let cursor = 0;
-        for (const round of rounds)
-          for (const item of round) rows[slots[cursor++]] = item;
-      }
-    }
-    varyOpening(rows);
-  }
-
-  // A single ending can fill several consecutive windows. For repeated
-  // phrases only, look farther for a comparable alternative. Allow up to
-  // two meter bonuses in score, never fewer matched syllables or less strength.
-  function varyOpening(rows) {
-    const size = 10, margin = 6;
-    if (rows.length <= size) return;
-    const ending = x => x.word.slice(x.word.lastIndexOf(" ") + 1);
-    const shown = new Set(rows.slice(0, size).map(ending));
-    if (shown.size === size) return;
-    const seen = new Set(), next = new Map();
-    for (let i = 0; i < size; i++) {
-      const x = rows[i], key = ending(x);
-      if (!seen.has(key)) {
-        seen.add(key);
-        continue;
-      }
-      if (!x.strength || x.record.conf !== "phrase") continue;
-      const start = next.get(x.strength) ?? size;
-      for (let j = start; j < rows.length; j++) {
-        const y = rows[j];
-        if (y.strength !== x.strength || y.m < x.m || y.variant ||
-            y.score < x.score - margin || shown.has(ending(y))) continue;
-        shown.add(ending(y));
-        rows[i] = y;
-        // Insert displaced phrases just below the opening, in their original
-        // order. Rotate only equal-strength slots so other tiers stay put.
-        let carry = x;
-        for (let k = start; k <= j; k++) {
-          if (rows[k].strength !== x.strength) continue;
-          if (carry === x) next.set(x.strength, k + 1);
-          [rows[k], carry] = [carry, rows[k]];
-        }
-        break;
-      }
-    }
-  }
   // Build only for onset searches. Index alternate readings too. Keep
   // stress and nasal context so vowel mergers can select the right buckets.
   const firstPhones = new WeakMap();
@@ -1283,7 +1199,7 @@ window.SoundSearch = (() => {
         a.word.localeCompare(b.word),
     );
     if ((!o.sort || o.sort === "score") && focus === "End rhyme")
-      spreadEndings(result.rows);
+      RhymeRankDiversity.apply(result.rows, pattern);
     return result;
   }
   // Probe the index for local spelling edits without scanning the vocabulary.

@@ -152,4 +152,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 **Prerequisite before #116:** ✅ P221 restored #110 (8.25) after reproducing exact hosted wider-font long-word break and correcting it in both formats. 63 final static + 308 nonbrowser; hosted confirmation pending.
 
-| 116 | 9.1 | Audit strongest-match ordering and bounded relevance tradeoffs across verified engine and both browser formats. |
+| 116 | 9.1 | ✅ P222 — same-strength ending diversification with explicit six-point limit in both engines; 224 paired cohorts, phone never mind variety 2→10, 51 final browser checks |
+| 117 | 9.3 | Review remaining meaningless or misleading results using documented evidence and preserve legitimate rare/informal forms. |

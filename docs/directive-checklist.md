@@ -280,7 +280,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 9. Result quality
 
-- [ ] 9.1 Rank strongest matches first with justified relevance tradeoffs
+- [x] 9.1 Rank strongest matches first with justified relevance tradeoffs · **P222**
 - [x] 9.2 Exclude duplicate result strings across the 5,000-query sample · **A**
 - [ ] 9.3 Remove remaining meaningless results
 - [x] 9.4 Distinguish rhymes from loose associations · **S**

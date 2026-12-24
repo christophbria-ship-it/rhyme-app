@@ -831,6 +831,8 @@ window.SoundSearch = (() => {
         b.score - a.score ||
         a.word.localeCompare(b.word),
     );
+    if ((!o.sort || o.sort === "score") && focus === "End rhyme")
+      RhymeRankDiversity.apply(result.rows, pattern);
     return result;
   }
   // Probe the index for local spelling edits without scanning the vocabulary.

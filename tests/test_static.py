@@ -11552,3 +11552,68 @@ def test_app_identity_uses_same_flat_mark_in_shell_and_install_assets(browser, s
             assert icon["cream"]==[238,227,209,255],icon
             assert icon["alphaCorner"]==(0 if icon["purpose"]=="any" else 255),icon
         print("consistent install identity",scope or "primary",result["icons"])
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_best_match_tradeoffs_are_bounded_and_inventory_unchanged(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=never%20mind")
+        expect(page.locator("#status strong")).to_have_text("never mind",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate("""async ()=>{
+          const queries=['forget','night','light','fire','heart','glow','love','me','you','time','day','life','away','go','home','alone','free','sky','cold','fall','down','back','over','broken','feeling','sorrow','believe','again','begin','stay','through','soul','truth','rough','hell','well','walk','water','never','another','high','slow','snow','low','mind','kind','sun','run','set','debt','ice cream','right now','never mind','think of you','I remember the night','unspoken love'];
+          let checked=0,rowsChecked=0,largestLoss=0,diversified=0;
+          const end=x=>x.word.split(' ').at(-1), group=x=>x.strength===100?0:x.strength?1:2;
+          let seed=271828, syntheticRows=0;
+          const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+          for(let k=0;k<1000;k++){
+            const n=Math.floor(10+rnd()*150),rows=[];
+            for(let j=0;j<n;j++){
+              const strength=[69,79,89,100,100,100,0][Math.floor(rnd()*7)],phrase=rnd()<.8;
+              rows.push({word:phrase?'phrase'+j+' end'+Math.floor(rnd()*12):'word'+j,
+                strength,score:strength+rnd()*30-10,m:1+Math.floor(rnd()*3),
+                raw:['AH1'],original:['AH1'],record:{conf:phrase?'phrase':'dict'}});
+            }
+            rows.sort((a,b)=>group(a)-group(b)||b.score-a.score||a.word.localeCompare(b.word));
+            const before=[...rows];
+            RhymeRankDiversity.apply(rows,()=> '1');
+            if(new Set(rows).size!==rows.length||rows.some((r,i)=>r.strength!==before[i].strength||before[i].score-r.score>6+1e-8))
+              throw Error('Synthetic rank bound failed '+k);
+            syntheticRows+=n;
+          }
+          for(const q of queries)for(const range of [24,100]){
+            const opts={range,sort:'score'},
+                  actual=(await SoundSearch.run(q,opts)).rows,
+                  strict=(await SoundSearch.run(q,{...opts,sort:'strength'})).rows;
+            const pure=[...actual].sort((a,b)=>group(a)-group(b)||b.score-a.score||a.word.localeCompare(b.word));
+            const canonical=rows=>JSON.stringify([...rows].sort((a,b)=>a.word.localeCompare(b.word)).map(r=>[r.word,r.strength,r.score,r.m]));
+            if(canonical(actual)!==canonical(strict))throw Error('Ranking changed inventory or readings for '+q);
+            if(strict.some((r,i)=>i&&strict[i-1].strength<r.strength))throw Error('Explicit strength order changed');
+            for(let i=0;i<actual.length;i++){
+              const r=actual[i],baseline=pure[i], loss=baseline.score-r.score;
+              if(i&&group(actual[i-1])>group(r))throw Error('Exact/near/related order '+q);
+              if(r.strength!==baseline.strength||loss>6+1e-8)
+                throw Error('Unbounded tradeoff '+JSON.stringify({q,range,i,r:r.word,baseline:baseline.word,loss}));
+              if(SoundSearch.ranking && i<20){
+                const total=SoundSearch.ranking(r).reduce((n,x)=>n+x[1],0);
+                if(Math.abs(total-r.score)>1e-6)throw Error('Explanation points differ '+q+' '+r.word);
+              }
+              largestLoss=Math.max(largestLoss,loss);
+            }
+            const shown=new Set(actual.slice(0,10).map(end)).size, original=new Set(pure.slice(0,10).map(end)).size;
+            if(shown>original)diversified++;
+            if(q==='never mind'&&shown<7)throw Error('Repeated behind phrases crowd opening');
+            rowsChecked+=actual.length;checked++;
+          }
+          return {checked,rowsChecked,largestLoss,diversified,syntheticRows};
+        }""")
+        assert result["checked"]==112 and result["rowsChecked"]>10000 and result["largestLoss"]<=6+1e-8 and result["diversified"]>0 and result["syntheticRows"]>70000,result
+        print("bounded rank review",scope or "primary",result)
+        actual=page.evaluate("""async ()=>(await SoundSearch.run('never mind',{range:24,sort:'score'})).rows.slice(0,10).map(r=>r.word)""")
+        visible=page.locator("#results .w").evaluate_all("els=>els.slice(0,10).map(e=>e.dataset.w)")
+        assert visible==actual
+        page.locator("#results .w").first.tap()
+        expect(page.locator("#results .info")).to_contain_text("within six ranking points")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
