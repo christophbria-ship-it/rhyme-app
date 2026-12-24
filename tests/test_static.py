@@ -9899,3 +9899,97 @@ def test_occurrence_choices_are_isolated_between_preview_and_primary(browser,sit
         expect(preview.locator("#padReadings")).to_be_hidden()
         assert primary.evaluate("localStorage.getItem('phone-rhymer-pad-readings')") is None
         assert primary.evaluate("JSON.parse(localStorage.getItem('rhymer-pad-readings'))['0'].words['0'].phones")=="R EH1 D"
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_stanza_reading_evidence_and_manual_choice_offline(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=read")
+        expect(page.locator("#status strong")).to_have_text("read",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        results=page.evaluate("""async ()=>{
+          const analyze=async (text,readings,plan)=>(await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text,readings,plan})})).json());
+          const cases=[
+            ["read\\nseed\\nred\\nbed",0,"",null,"R EH1 D"],
+            ["bed\\nred\\nseed\\nread",3,"",null,"R EH1 D"],
+            ["read\\nseed\\nred",0,"",null,null],
+            ["read\\nseed\\nred\\nred\\nred",0,"",null,null],
+            ["read\\nseed\\n\\nred\\nbed",0,"",null,"R IY1 D"],
+            ["read\\nseed\\n[Chorus]\\nred\\nbed",0,"",null,"R EH1 D"],
+            ["read\\nlead",0,"",null,null],
+            ["read\\nlead",0,"",{1:{0:{norm:"lead",phones:"L IY1 D"}}},"R IY1 D"],
+            ["read\\nzzzxqpl",0,"",null,null],
+            ["ill\\nstyle\\nwhile\\nstill",0,"",null,null],
+            ["wind\\nmind\\npinned\\nsinned",0,"",null,"W IH1 N D"],
+            ["read\\nseed\\nred\\nbed",0,"AABB",null,"R IY1 D"],
+            ["read\\nseed\\nred\\nbed",0,"ABAB",null,null],
+            ["read\\nbeg\\nseed",0,"",null,"R IY1 D"],
+            ["read\\nI read\\nseed",0,"",null,"R IY1 D"]
+          ];
+          const report=[];
+          for(const [text,line,plan,readings,expected] of cases){
+            const original=await analyze(text,readings,plan||undefined);
+            const idx=original.lines[line].words.length-1;
+            const advice=StanzaReadingReview.compare(original.lines,line,idx,plan);
+            if(advice.preferred!==expected)throw Error(JSON.stringify({text,plan,expected,advice}));
+            const unchanged=await analyze(text,readings,plan||undefined);
+            if(JSON.stringify(unchanged)!==JSON.stringify(original))throw Error("Advisory altered analysis");
+            let selectedScheme=null;
+            if(advice.preferred){
+              const norm=original.lines[line].words[idx].base||original.lines[line].words[idx].norm;
+              selectedScheme=(await analyze(text,{...(readings||{}),[line]:{[idx]:{norm,phones:advice.preferred}}},plan||undefined)).scheme;
+            }
+            report.push({text,line,plan,original:original.scheme,explicit:selectedScheme,advice});
+          }
+          const review=report[0].advice, eh=review.candidates.find(c=>c.phones==="R EH1 D"),iy=review.candidates.find(c=>c.phones==="R IY1 D");
+          if(eh.certainExact!==2||iy.certainExact!==1||eh.exactLines.join()!=="3,4")throw Error("Future evidence");
+          if(report[3].advice.candidates.some(c=>c.certainExact!==1))throw Error("Repeated ending counted as independent");
+          if(report[6].advice.candidates.some(c=>c.certainExact||c.possibleExact!==1))throw Error("Unchosen peer treated as definite");
+          if(report[12].advice.candidates.find(c=>c.phones==="R EH1 D").conflicts!==1)throw Error("Plan conflict hidden");
+          const internal=await analyze("I read tonight\\nseed");
+          if(StanzaReadingReview.compare(internal.lines,0,1).status!=="not-ending") throw Error("Internal word forced into ending evidence");
+          const long=await analyze(["read",...Array(999).fill("red"),...Array(1000).fill("seed")].join("\\n"));
+          const start=performance.now(), max=StanzaReadingReview.compare(long.lines,0,0);
+          if(max.peers!==2||max.preferred!==null||max.candidates.some(c=>c.certainExact!==1))throw Error("Long repeated stanza");
+          return {report,milliseconds:performance.now()-start};
+        }""")
+        assert results["report"][0]["original"]=="AABB"
+        assert results["report"][0]["explicit"]=="ABAA"
+        print(scope or "primary","2000-line comparison milliseconds",results["milliseconds"])
+        print("Stanza outcomes",json.dumps([(r["original"],r["explicit"],r["advice"]["preferred"]) for r in results["report"]]))
+        page.tap("#t-pad")
+        text="read\nseed\nred\nbed"
+        page.fill("#pad",text)
+        expect(page.locator("#scheme")).to_have_text("Scheme AABB")
+        page.locator("#padReadings summary").tap()
+        review=page.get_by_role("region",name="Stanza reading comparison")
+        expect(review).to_contain_text("Whole-stanza comparison")
+        expect(review).to_contain_text("Stronger rhyme evidence")
+        expect(review).to_contain_text("Nothing is changed automatically")
+        toggle=review.get_by_role("button",name="Compare all readings")
+        details=review.locator("#readingReviewDetails")
+        expect(toggle).to_have_attribute("aria-expanded","false")
+        expect(details).to_be_hidden()
+        toggle.tap()
+        expect(details).to_contain_text("Definite exact: 2 (lines 3, 4)")
+        expect(toggle).to_have_attribute("aria-expanded","true")
+        expect(details).to_be_visible()
+        toggle.tap()
+        expect(toggle).to_have_attribute("aria-expanded","false")
+        expect(details).to_be_hidden()
+        expect(page.locator("#readingSound")).to_have_value("")
+        expect(page.locator("#readingCount")).to_have_text("")
+        expect(page.locator("#pad")).to_have_value(text)
+        page.select_option("#readingSound",value='{"norm":"read","phones":"R EH1 D"}')
+        expect(page.locator("#scheme")).to_have_text("Scheme ABAA")
+        toggle.tap()
+        chosen=details.locator("strong").filter(has_text="R EH1 D")
+        expect(chosen).to_contain_text(" · chosen")
+        toggle.tap()
+        page.select_option("#readingSound",value="")
+        expect(page.locator("#scheme")).to_have_text("Scheme AABB")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.fill("#pad","I read tonight\nseed")
+        expect(review).to_contain_text("internal word")

@@ -125,4 +125,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 92 | 17.101 | ✅ P196 — 34 reviewed candidates, six admissions, UK Gorringe / orange and Scots hirple readings, 42 grouping comparisons and preserved prior membership |
 | 93 | 17.21 | ✅ P197 — 96 source rows reviewed, five corrected, 91 retained; fixed preview weak/zero-stress scoring and vowel-less assonance |
 | 94 | 17.44 | ✅ P198 — preview occurrence picker, isolated persistence, edit/cut/undo/redo, explicit personal lines and Python analysis parity |
-| 95 | 17.43 | Evaluate stanza-wide alternatives and explain competing recorded readings before the writer chooses; do not silently infer intention |
+| 95 | 17.43 | ✅ P199 — 15 stanza fixtures, nine clear advisory leads, six undecided; explicit choice retained in both formats |
+| 96 | 17.87 | Review manifest and optional asset failures, in-place recovery and constrained first-render performance in both formats |

@@ -1613,9 +1613,10 @@ window.songSheet = (() => {
   picker.hidden = true;
   picker.innerHTML = `
     <summary>Choose pronunciations <span id="readingCount"></span></summary>
-    <p>Choose a reading for one word. Choices follow unique lines moved in one edit, or an exact whole-line cut and paste in this tab. Other ambiguous moves reset affected choices. Undo edit restores them. Your lyrics stay unchanged.</p>
+    <p>Choose one word's reading without changing lyrics. Choices follow unique moves or verified whole-line cut/paste. Ambiguous moves reset; Undo restores choices.</p>
     <label>Line<select id="readingLine"></select></label>
     <label>Word position<select id="readingWord"></select></label>
+    <div id="readingReview" role="region" aria-label="Stanza reading comparison"></div>
     <label>Read as<select id="readingSound"></select></label>
     <p id="readingFeedback" role="status"></p>`;
   $("#beats").before(picker);
@@ -1629,10 +1630,10 @@ window.songSheet = (() => {
     return Object.keys(active).length ? active : undefined;
   }
   function available(word) {
-    const { W } = soundData();
+    const { W, selectableReadings } = soundData();
     const base = word.base || word.norm;
     const alternate = SoundSearch.alternateSpelling(base);
-    return word.known && (soundData().selectableReadings(base).length > 1 ||
+    return word.known && (selectableReadings(base).length > 1 ||
       (alternate && ["dict", "derived"].includes(W.info.get(alternate)?.conf)));
   }
   function options(select, items) {
@@ -1644,8 +1645,70 @@ window.songSheet = (() => {
     AA:"father", AE:"cat", AH:"cup", AO:"law", AW:"now", AY:"sky", EH:"bed",
     ER:"bird", EY:"day", IH:"sit", IY:"see", OW:"go", OY:"boy", UH:"book", UW:"blue",
   };
+  function showReadingReview() {
+    const box = $("#readingReview");
+    const wasOpen = box.querySelector("button")?.getAttribute("aria-expanded")==="true";
+    box.replaceChildren();
+    if (!analyzed[linePick.value]?.words[wordPick.value]) return;
+    const advice = window.StanzaReadingReview.compare(analyzed,+linePick.value,+wordPick.value,value("padPlan"));
+    if (advice.status === "not-ending") {
+      box.textContent = "Stanza comparison is for line endings. Choose this internal word by meaning or delivery.";
+      return;
+    }
+    if (!advice.candidates.length) {
+      box.textContent = "No competing ordinary recorded ending readings. Performance choices are manual.";
+      return;
+    }
+    const title = document.createElement("p");
+    title.textContent = "Whole-stanza comparison" + (advice.slot ? " · target "+advice.slot : "") + " · "+advice.peers+" other eligible endings";
+    const explanation = document.createElement("p");
+    const supported = advice.candidates.find(c=>c.phones===advice.preferred&&!c.spelling);
+    explanation.textContent = supported
+      ? "Stronger rhyme evidence: " + (readingExample(supported.norm,supported.phones.split(" "))||supported.phones) +
+        " ("+supported.certainExact+" definite exact)."
+      : "No decisive reading. Choose by meaning or delivery.";
+    const note=document.createElement("p");
+    note.textContent="Meaning is not inferred. Nothing is changed automatically.";
+    box.append(title,explanation,note);
+    const details=document.createElement("div"), toggle=document.createElement("button");
+    details.id="readingReviewDetails";
+    details.hidden=!wasOpen;
+    toggle.type="button";
+    toggle.className="ghost";
+    toggle.textContent="Compare all readings";
+    toggle.setAttribute("aria-controls",details.id);
+    toggle.setAttribute("aria-expanded",String(!!wasOpen));
+    toggle.onclick=()=>{
+      details.hidden=!details.hidden;
+      toggle.setAttribute("aria-expanded",String(!details.hidden));
+    };
+    box.append(toggle);
+    const list = document.createElement("ul");
+    for (const candidate of advice.candidates) {
+      const item = document.createElement("li"), label = document.createElement("strong");
+      const example=readingExample(candidate.norm,candidate.phones.split(" "));
+      label.textContent = (example || candidate.norm) + " · " + candidate.phones +
+        (candidate.phones===advice.preferred&&!candidate.spelling?" · stronger rhyme evidence":"") +
+        (candidate.selected?" · chosen":"") + (candidate.spelling?" · explicit spelling alternative":"");
+      item.append(label);
+      const detail=document.createElement("p");
+      const refs = (n, lines) => n + (lines.length ? " (lines "+lines.join(", ")+(n>lines.length?", …":"")+")" : "");
+      detail.textContent = !candidate.anchored ? "No stressed rhyme anchor." :
+        "Definite exact: "+refs(candidate.certainExact,candidate.exactLines)+
+        " · possible exact: "+refs(candidate.possibleExact,candidate.possibleLines)+
+        " · family: "+refs(candidate.certainFamily+candidate.possibleFamily,candidate.familyLines)+
+        (candidate.conflicts?" · other target slot: "+refs(candidate.conflicts,candidate.conflictLines):"");
+      item.append(detail);list.append(item);
+    }
+    details.append(list);
+    const caveat=document.createElement("p");
+    caveat.textContent="Possible matches depend on another unchosen reading. Repeated endings do not count as extra evidence.";
+    details.append(caveat);
+    box.append(details);
+  }
   function showSounds() {
     const word = analyzed[linePick.value]?.words[wordPick.value];
+    showReadingReview();
     soundPick.replaceChildren(new Option("Automatic", ""));
     if (!word) return;
     const base = word.base || word.norm;

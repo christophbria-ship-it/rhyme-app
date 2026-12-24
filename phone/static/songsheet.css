@@ -552,3 +552,10 @@ body.night .result-views [aria-pressed="true"] {
 #padReadings label { display:block; margin:.6rem 0; }
 #padReadings select { width:100%; min-width:0; min-height:48px; display:block; }
 #padReadings p { overflow-wrap:anywhere; line-height:1.45; }
+
+#readingReview { border:1px solid var(--line, #b6a68b); border-radius:8px; padding:.5rem; margin:.5rem 0; overflow-wrap:anywhere; }
+#readingReview:empty { display:none; }
+#readingReview ul { margin:.4rem 0; padding-left:1.2rem; }
+#readingReview li { margin:.4rem 0; }
+#readingReview p { margin:.3rem 0; }
+#readingReview button { min-height:48px; width:100%; margin:.25rem 0; }

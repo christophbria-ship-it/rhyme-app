@@ -1,0 +1,130 @@
+{
+  "scope": "Synthetic source-dictionary text fixtures, no listening or semantic correctness claim.",
+  "initial_six_repeats_identical": true,
+  "recorded_cases": [
+    {
+      "case": "read / seed / red / bed",
+      "note": "Later distinct endings outweigh first locally compatible choice.",
+      "automatic_scheme": "AABB",
+      "advisory_reading": "R EH1 D",
+      "scheme_if_explicitly_selected": "ABAA"
+    },
+    {
+      "case": "bed / red / seed / read",
+      "note": "Reverse line order; same stronger reading.",
+      "automatic_scheme": "AABA",
+      "advisory_reading": "R EH1 D",
+      "scheme_if_explicitly_selected": "AABA"
+    },
+    {
+      "case": "read / seed / red",
+      "note": "Tie; no recommendation.",
+      "automatic_scheme": "AAB",
+      "advisory_reading": null,
+      "scheme_if_explicitly_selected": null
+    },
+    {
+      "case": "read / seed / red / red / red",
+      "note": "Repeated peer word counts once.",
+      "automatic_scheme": "AABBB",
+      "advisory_reading": null,
+      "scheme_if_explicitly_selected": null
+    },
+    {
+      "case": "read / seed / blank / red / bed",
+      "note": "No evidence across blank boundary.",
+      "automatic_scheme": "AA AA",
+      "advisory_reading": "R IY1 D",
+      "scheme_if_explicitly_selected": "AA AA"
+    },
+    {
+      "case": "read / seed / [Chorus] / red / bed",
+      "note": "Section tag retains stanza.",
+      "automatic_scheme": "AABB",
+      "advisory_reading": "R EH1 D",
+      "scheme_if_explicitly_selected": "ABAA"
+    },
+    {
+      "case": "read / lead",
+      "note": "Neither ambiguous peer reading is definite.",
+      "automatic_scheme": "AA",
+      "advisory_reading": null,
+      "scheme_if_explicitly_selected": null
+    },
+    {
+      "case": "read / lead (explicit L IY1 D)",
+      "note": "Explicit peer reading is definite.",
+      "automatic_scheme": "AA",
+      "advisory_reading": "R IY1 D",
+      "scheme_if_explicitly_selected": "AA"
+    },
+    {
+      "case": "read / zzzxqpl",
+      "note": "Unknown peer provides no rhyme evidence.",
+      "automatic_scheme": "AB",
+      "advisory_reading": null,
+      "scheme_if_explicitly_selected": null
+    },
+    {
+      "case": "ill / style / while / still",
+      "note": "Spelling alternative is never selected automatically.",
+      "automatic_scheme": "ABBA",
+      "advisory_reading": null,
+      "scheme_if_explicitly_selected": null
+    },
+    {
+      "case": "wind / mind / pinned / sinned",
+      "note": "Two distinct later endings support short-vowel reading.",
+      "automatic_scheme": "AABB",
+      "advisory_reading": "W IH1 N D",
+      "scheme_if_explicitly_selected": "ABAA"
+    },
+    {
+      "case": "read / seed / red / bed; AABB",
+      "note": "Target slot supports IY.",
+      "automatic_scheme": "AABB",
+      "advisory_reading": "R IY1 D",
+      "scheme_if_explicitly_selected": "AABB"
+    },
+    {
+      "case": "read / seed / red / bed; ABAB",
+      "note": "Other target slot conflicts with EH.",
+      "automatic_scheme": "AABB",
+      "advisory_reading": null,
+      "scheme_if_explicitly_selected": null
+    },
+    {
+      "case": "read / beg / seed",
+      "note": "Exact evidence is preferred over family-only.",
+      "automatic_scheme": "AAB",
+      "advisory_reading": "R IY1 D",
+      "scheme_if_explicitly_selected": "ABA"
+    },
+    {
+      "case": "read / I read / seed",
+      "note": "Same ending spelling does not count as an independent vote.",
+      "automatic_scheme": "AAA",
+      "advisory_reading": "R IY1 D",
+      "scheme_if_explicitly_selected": "AAA"
+    }
+  ],
+  "initial_2000_line_cloud_ms": [
+    7.899999998509884,
+    32.900000005960464,
+    24.899999998509884,
+    6.0,
+    6.300000004470348,
+    6.200000002980232
+  ],
+  "preferred": 9,
+  "changed_scheme": 4,
+  "compact_six_repeats_identical": true,
+  "compact_2000_line_cloud_ms": [
+    11.400000005960464,
+    8.400000005960464,
+    12.399999998509884,
+    10.099999994039536,
+    7.0,
+    6.799999997019768
+  ]
+}
