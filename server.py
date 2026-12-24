@@ -6,7 +6,7 @@ from engine import Engine
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ENGINE = Engine()
 SORTS = {"score", "freq", "alpha", "length", "syllables"}
-POS = {"n", "v", "adj", "adv"}
+POS = {"n", "v", "adj", "adv", "interj"}
 
 def ints(v):
     return [int(x) for x in v.split(",") if x.strip()] if v else None

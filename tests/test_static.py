@@ -7538,3 +7538,54 @@ def test_documented_abbreviation_ranking_in_both_formats(browser, site_url, scop
             }
           }
         }""")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_documented_vocal_expressions_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="uh-huh hmm shh phew whew whoa ah uh um ugh nah yep yup nope yikes ow ouch oi oy yippee yo hey psst woah umm argh boop boing woo-hoo woohoo doo-wop pow".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=flow")
+        expect(page.locator("#status strong")).to_have_text("flow",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:24});
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||!q.variants.some(p=>p.join(" ")===entry.phones))throw Error(word);
+          }
+          for(const word of ["psst","shh"]){
+            const q=await SoundSearch.run(word,{kind:"Words",range:100});
+            if(q.variants.some(p=>SoundSearch.stress(p))||q.rows.some(x=>x.strength===100&&x.type==="Perfect"))
+              throw Error("Fabricated vowel rhyme: "+word);
+          }
+          const q=await SoundSearch.run("hmm",{kind:"Words",range:0});
+          if(q.variants.length!==2||!q.variants.some(p=>!SoundSearch.stress(p))||!q.variants.some(p=>SoundSearch.stress(p)))throw Error("Humming variants");
+          for(const word of ["flow","whoa"]){
+            const r=await SoundSearch.run(word,{kind:"Words",range:0,pos:"interj"});
+            if(!r.rows.some(x=>x.word==="woah")||r.rows.some(x=>!x.record.pos.includes("interj")))throw Error("Interjection filter");
+            if(SoundSearch.ranking&&word==="flow"&&!SoundSearch.ranking(r.rows.find(x=>x.word==="woah")).some(([name,points])=>name==="Vocal expression"&&points===-6))throw Error("Missing vocal relevance explanation");
+          }
+          const unknown=await SoundSearch.run("zzqxvocal",{kind:"Words",range:100});
+          if(!unknown.missing.length||unknown.rows.length)throw Error("Invented vocalization admitted");
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        result=page.evaluate("""async()=>(await fetch("api/rhymes?word=flow&verified_words=1&pos=interj&limit=5000")).json()""")
+        assert {"whoa","woah","yo"}<={r["word"] for r in result["perfect"]}
+        page.tap("#filters summary")
+        page.select_option("#pos","interj")
+        row=page.locator('#results [data-w="woah"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Vocal expression")
+        expect(row.locator("..").locator(".senses")).to_contain_text("alternate spelling of whoa")
+        page.select_option("#pos","")
+        page.fill("#q","psst")
+        page.press("#q","Enter")
+        expect(page.locator("#status")).to_contain_text("No vowel",timeout=30000)
+        original="Shh! Hmm, psst!\nWoo-hoo, woah\nDoo-wop boing"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(row["text"] for row in data["lines"])==original
+        assert all(w["known"] for line in data["lines"] for w in line["words"])
+        expect(page.locator("#pad")).to_have_value(original)

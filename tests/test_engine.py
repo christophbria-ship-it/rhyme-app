@@ -281,3 +281,25 @@ def test_verified_hyphenated_vocabulary(engine):
     analyzed=engine.analyze(original)
     assert "\n".join(r["text"] for r in analyzed["lines"])==original
     assert [r["words"][-1]["norm"] for r in analyzed["lines"]]==["singer-songwriter","off-the-cuff","self-doubt"]
+
+def test_documented_vocalizations_not_invented_words(engine):
+    from build_index import REVIEWED_WORDS
+    entries="uh-huh hmm shh phew whew whoa ah uh um ugh nah yep yup nope yikes ow ouch oi oy yippee yo hey psst woah umm argh boop boing woo-hoo woohoo doo-wop pow".split()
+    for word in entries:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word) and entry["phones"] in engine.info[word]["prons"]
+        assert engine.word_info(word)["known"]
+    assert engine.info["boing"]["prons"]==["B OY1 NG"]
+    assert engine.info["woohoo"]["conf"]=="derived"
+    assert engine.info["woah"]["conf"]=="derived"
+    assert engine.info["hmm"]["prons"]==["HH M","HH AH1 M"]
+    for word in ("psst","shh"):
+        assert engine.word_info(word)["syllables"]==0 and engine.word_info(word)["stress"]==""
+    result=engine.rhymes("flow",pos=["interj"],verified_words=True,limit=5000)
+    assert {"whoa","woah","yo"}<={r["word"] for r in result["perfect"]}
+    assert all("interj" in r["pos"] for rows in (result["perfect"],result["near"],result["slant"]) for r in rows)
+    assert not engine.word_info("zzqxvocal")["known"]
+    original="Shh! Hmm, psst!\nWoo-hoo, woah\nDoo-wop boing"
+    analyzed=engine.analyze(original)
+    assert "\n".join(r["text"] for r in analyzed["lines"])==original
+    assert all(w["known"] for line in analyzed["lines"] for w in line["words"])

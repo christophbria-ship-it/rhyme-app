@@ -164,7 +164,7 @@ def build(out, info):
                 senses = shards[word[0]].setdefault(word,[])
                 for key in row[-int(row[2]):]:
                     words, gloss, links = sets[key]
-                    if word in {"us","ai","id","it"} and word not in words:
+                    if word in {"us","ai","id","it","pow"} and word not in words:
                         continue
                     opposites = []
                     for _, target, _, pair in links:

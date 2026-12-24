@@ -822,5 +822,368 @@
     "meaning": "Playing a stringed instrument by plucking individual strings with the fingers.",
     "source": "Cambridge Dictionary (US pronunciation)",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/fingerpicking"
+  },
+  "uh-huh": {
+    "phones": "AH1 HH AH1",
+    "alternate_phones": [
+      "AH0 HH AH1",
+      "AH1 HH AH0"
+    ],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A conversational sound indicating assent or acknowledgment.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/uh-huh"
+  },
+  "hmm": {
+    "phones": "HH M",
+    "alternate_phones": [
+      "HH AH1 M"
+    ],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A thinking or hesitation sound; may be voiced without a vowel.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/hmm"
+  },
+  "shh": {
+    "phones": "SH",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A hushing sound asking for silence.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/shh"
+  },
+  "phew": {
+    "phones": "F Y UW1",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation expressing relief, exhaustion or disgust.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/phew"
+  },
+  "whew": {
+    "phones": "W UW1",
+    "alternate_phones": [
+      "HH W UW1",
+      "HH Y UW1"
+    ],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation expressing relief, surprise or effort.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/whew"
+  },
+  "whoa": {
+    "phones": "W OW1",
+    "alternate_phones": [
+      "HH W OW1",
+      "HH OW1"
+    ],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation indicating surprise or asking someone to stop.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/whoa"
+  },
+  "ah": {
+    "phones": "AA1",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A sound of recognition, surprise, pleasure or other feeling.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ah"
+  },
+  "uh": {
+    "phones": "AH1",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A hesitation sound used while speaking.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/uh"
+  },
+  "um": {
+    "phones": "AH1 M",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A sound used while pausing or hesitating in speech.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/um"
+  },
+  "ugh": {
+    "phones": "AH1 G",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation expressing dislike or disgust.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ugh"
+  },
+  "nah": {
+    "phones": "N AA1",
+    "alternate_phones": [
+      "N AE1"
+    ],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An informal negative response.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/nah"
+  },
+  "yep": {
+    "phones": "Y EH1 P",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An informal affirmative response.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/yep"
+  },
+  "yup": {
+    "phones": "Y AH1 P",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An informal affirmative response.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/yup"
+  },
+  "nope": {
+    "phones": "N OW1 P",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An informal negative response.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/nope"
+  },
+  "yikes": {
+    "phones": "Y AY1 K S",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation expressing shock, fear or dismay.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/yikes"
+  },
+  "ow": {
+    "phones": "OW1",
+    "alternate_phones": [
+      "AW1"
+    ],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A short exclamation of pain.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ow"
+  },
+  "ouch": {
+    "phones": "AW1 CH",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation expressing pain or discomfort.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ouch"
+  },
+  "oi": {
+    "phones": "OY1",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A sound used to attract attention or indicate displeasure.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/oi"
+  },
+  "oy": {
+    "phones": "OY1",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation of distress, dismay or frustration, of Yiddish origin.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/oy"
+  },
+  "yippee": {
+    "phones": "Y IH2 P IY1",
+    "alternate_phones": [
+      "Y IH1 P IY0"
+    ],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation expressing excitement or happiness.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/yippee"
+  },
+  "yo": {
+    "phones": "Y OW1",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An informal greeting or call for attention.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/yo"
+  },
+  "hey": {
+    "phones": "HH EY1",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A greeting or exclamation used to get attention.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/hey"
+  },
+  "psst": {
+    "phones": "P S T",
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "A quiet hissing sound to get someone’s attention; no vowel is present.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/psst"
+  },
+  "woah": {
+    "phones": "W OW1",
+    "spelling_of": "whoa",
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An attested alternate spelling of whoa.",
+    "source": "Cambridge Dictionary; verified whoa reading",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/whoa"
+  },
+  "umm": {
+    "phones": "AH1 M",
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An alternate spelling of um, expressing hesitation.",
+    "source": "American Heritage Dictionary; CMUdict",
+    "url": "https://www.ahdictionary.com/word/search.html?q=umm"
+  },
+  "argh": {
+    "phones": "AA1 R G",
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation of frustration, pain or irritation.",
+    "source": "Collins English Dictionary; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/argh"
+  },
+  "boop": {
+    "phones": "B UW1 P",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Sound expression",
+    "meaning": "A short electronic-sounding noise, or a light playful touch.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/boop"
+  },
+  "boing": {
+    "phones": "B OY1 NG",
+    "pos": [
+      "interj"
+    ],
+    "register": "Sound expression",
+    "meaning": "A written imitation of a bouncing or springing sound.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/boing"
+  },
+  "woo-hoo": {
+    "phones": "W UW2 HH UW1",
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An exclamation of excitement or celebration.",
+    "source": "Oxford Advanced American Dictionary (US pronunciation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/american_english/woo-hoo"
+  },
+  "woohoo": {
+    "phones": "W UW2 HH UW1",
+    "spelling_of": "woo-hoo",
+    "pos": [
+      "interj"
+    ],
+    "register": "Vocal expression",
+    "meaning": "An attested closed spelling of woo-hoo.",
+    "source": "Dictionary.com; Oxford Advanced American Dictionary pronunciation",
+    "url": "https://www.dictionary.com/browse/woohoo"
+  },
+  "doo-wop": {
+    "phones": "D UW1 W AA0 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical expression",
+    "meaning": "A vocal harmony style of popular music often using rhythmic nonsense syllables.",
+    "source": "Oxford Learner’s Dictionaries (North American pronunciation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/doo-wop"
+  },
+  "pow": {
+    "phones": "P AW1",
+    "pos": [
+      "interj"
+    ],
+    "override_pos": true,
+    "register": "Sound expression",
+    "meaning": "A written imitation of a sudden strike or explosive sound.",
+    "source": "Collins English Dictionary; CMUdict",
+    "url": "https://www.collinsdictionary.com/dictionary/english/pow"
   }
 }
