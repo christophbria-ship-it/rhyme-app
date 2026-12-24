@@ -470,8 +470,9 @@ window.songSheet = (() => {
   }
   function matchSpellingCase(typed, suggestion) {
     if (typed === typed.toUpperCase()) return suggestion.toUpperCase();
-    if (!/[A-Z]/.test(typed.slice(1)))
-      return /^[A-Z]/.test(typed) ? suggestion[0].toUpperCase() + suggestion.slice(1) : suggestion;
+    const upperCase=letter=>letter!==letter.toLowerCase();
+    if (![...typed.slice(1)].some(upperCase))
+      return upperCase(typed[0]) ? suggestion[0].toUpperCase() + suggestion.slice(1) : suggestion;
     // Keep capitals at their positions for swaps and replacements. When a
     // letter is inserted or removed, align the unchanged suffix first.
     const lower = typed.toLowerCase();
@@ -481,7 +482,7 @@ window.songSheet = (() => {
     return Array.from(suggestion, (letter, i) => {
       const source = i < prefix || !i ? i : i + shift;
       if (i && (source <= 0 || (i >= prefix && source < prefix))) return letter;
-      const upper = /[A-Z]/.test(typed[source] || "");
+      const upper = upperCase(typed[source] || "");
       return upper ? letter.toUpperCase() : letter;
     }).join("");
   }

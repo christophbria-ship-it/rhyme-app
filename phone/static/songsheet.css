@@ -531,3 +531,19 @@ body.night .result-views [aria-pressed="true"] {
 .padtools button {
   min-height: 44px;
 }
+
+.spelling-options {
+  overflow-wrap: anywhere;
+  margin-block: 12px;
+}
+.spelling-options p {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.spelling-options button,
+.spelling-options summary {
+  min-height: 48px;
+  max-width: 100%;
+  margin: 4px 6px 4px 0;
+  overflow-wrap: anywhere;
+}

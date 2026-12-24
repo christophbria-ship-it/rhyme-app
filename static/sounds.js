@@ -1302,6 +1302,18 @@ window.SoundSearch = (() => {
         (verified(swapped) || W.lex.func.has(swapped)) &&
         (!clean || !hasProfanity(swapped)) ? [swapped] : [];
     }
+    // Edits after an impossible unchanged prefix cannot produce a dictionary
+    // spelling. A binary prefix check avoids probing every later position
+    // on long strings of distinct unknown sounds.
+    function prefixExists(prefix) {
+      let lo=0,hi=W.sorted.length;
+      while(lo<hi){
+        const mid=(lo+hi)>>>1;
+        if(W.sorted[mid]<prefix)lo=mid+1;
+        else hi=mid;
+      }
+      return W.sorted[lo]?.startsWith(prefix);
+    }
     const hits = new Set();
     function add(candidate) {
       if (candidate !== word && W.info.has(candidate) && verified(candidate) &&
@@ -1309,6 +1321,7 @@ window.SoundSearch = (() => {
     }
     for (let i = 0; i <= word.length; i++) {
       const left = word.slice(0, i), right = word.slice(i), rest = right.slice(1);
+      if(left && !prefixExists(left))break;
       if (right) add(left + rest);
       if (right.length >= 2) add(left + right[1] + right[0] + right.slice(2));
       for (const letter of "abcdefghijklmnopqrstuvwxyz'-") {
@@ -1324,6 +1337,7 @@ window.SoundSearch = (() => {
         if (word[i] !== word[i - 1]) continue;
         const single = word.slice(0, i) + word.slice(i + 1);
         for (let j = 0; j < single.length; j++) {
+          if(j && !prefixExists(single.slice(0,j)))break;
           const ch = single[j];
           if (j !== i - 1 && ch !== single[j - 1] && ch !== single[j + 1] && /[a-z]/.test(ch))
             add(single.slice(0, j) + ch + single.slice(j));

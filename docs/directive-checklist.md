@@ -705,7 +705,7 @@ Based on ccc0641. Three runs each of 227 Python tests, 25 Chromium test function
 
 - [x] 17.78 Keep repairable words available beside unrecognized sounds, preserve initial and all capitals in tested corrections and restore repeated repairs with Back. · **P56**
 - [x] 17.79 Offer misplaced double-letter corrections after closer choices and recover the 500 sampled sources offline. · **P56**
-- [ ] 17.80 Review competing corrections including the 55 lower-ranked targets, mixed capitalization and responsiveness during long pastes of distinct unknowns.
+- [x] 17.80 Review competing corrections including the 55 lower-ranked targets, mixed capitalization and responsiveness during long pastes of distinct unknowns. · **P191**
 
 ### P56 · December 17, 2026
 

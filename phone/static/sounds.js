@@ -230,21 +230,40 @@ window.SoundSearch = (() => {
       ? accents[o.accent]
       : (p) => p;
     const result = { ...query, rows: [], phraseError:false };
-    if (!last || !variants.length) {
-      if (last.length > 2)
-        result.spelling = W.words
-          .filter(
-            (w) =>
-              Math.abs(w.length - last.length) <= 1 &&
-              w[0] === last[0] &&
-              verifiedResultWord(w) &&
-              (!o.clean || !hasProfanity(w)) &&
-              typo(w, last),
-          )
-          .sort((a, b) => W.info.get(b).freq - W.info.get(a).freq)
-          .slice(0, 5);
-      return result;
+    if (!o.readAs?.trim() && (query.missing.length || query.estimated)) {
+      // Keep source offsets even when numbers or performed spellings expand.
+      // Try each distinct miss once, starting at the end of the line.
+      const missing = new Set(query.missing);
+      const estimates = new Set(query.tokens.filter(t => W.info.get(t)?.conf === "g2p"));
+      const spans = new Map(), writtenWords = new Set();
+      for (const match of text.matchAll(/[a-zà-öø-ÿ]+(?:['’‘ʼ‐‑-][a-zà-öø-ÿ]+)*/gi)) {
+        const key = match[0].toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[‐‑]/g, "-");
+        writtenWords.add(key);
+        if (key.length >= 2 && key.length <= W.maxWordLength + 1 &&
+            (missing.has(key) || estimates.has(key))) {
+          spans.delete(key);
+          spans.set(key, { start: match.index, word: match[0] });
+        }
+      }
+      const targets = [...spans.keys()].reverse();
+      // Short fragments are often intentional. Offer them only after longer misses.
+      const ordered = targets.filter(t => missing.has(t)).concat(targets.filter(t => !missing.has(t)));
+      let sliceStart = performance.now();
+      for (const target of ordered.filter(t => t.length > 2).concat(ordered.filter(t => t.length === 2))) {
+        const choices = corrections(target, W, verifiedResultWord, o.clean, writtenWords);
+        if (choices.length) {
+          result.correction = spans.get(target);
+          result.spelling = choices;
+          break;
+        }
+        // Let the browser paint during long pastes containing many unknowns.
+        if (performance.now() - sliceStart > 10) {
+          await new Promise(resolve => setTimeout(resolve, 0));
+          sliceStart = performance.now();
+        }
+      }
     }
+    if (!last || !variants.length) return result;
     const wantsPhrases=mode!=="Related words only"&&o.kind!=="Words"&&o.kind!=="My lyric lines";
     const phrases=wantsPhrases?await phraseIndex(W,keys):null;
     result.phraseError=wantsPhrases&&!phrases;
@@ -676,20 +695,63 @@ window.SoundSearch = (() => {
       m > stress(W.info.get(tokens.at(-1))?.prons[0] || original).length
     );
   }
-  function typo(a, b) {
-    if (a.length < b.length) return typo(b, a);
-    let i = 0;
-    while (i < b.length && a[i] === b[i]) i++;
-    return (
-      a.slice(i + 1) === b.slice(i + (a.length === b.length ? 1 : 0)) ||
-      (a.slice(i, i + 2) ===
-        b
-          .slice(i, i + 2)
-          .split("")
-          .reverse()
-          .join("") &&
-        a.slice(i + 2) === b.slice(i + 2))
-    );
+  // Probe the index for local spelling edits without scanning the vocabulary.
+  function corrections(word, W, verified, clean, writtenWords) {
+    // For two letters, restrict the suggestion to a swapped pair. Function
+    // words such as "of" have dictionary readings but no WordNet entry.
+    if (word.length === 2) {
+      const swapped = word[1] + word[0];
+      const record = W.info.get(swapped);
+      return swapped !== word && record?.conf === "dict" &&
+        (verified(swapped) || W.lex.func.has(swapped)) &&
+        (!clean || !hasProfanity(swapped)) ? [swapped] : [];
+    }
+    // Edits after an impossible unchanged prefix cannot produce a dictionary
+    // spelling. A binary prefix check avoids probing every later position
+    // on long strings of distinct unknown sounds.
+    function prefixExists(prefix) {
+      let lo=0,hi=W.sorted.length;
+      while(lo<hi){
+        const mid=(lo+hi)>>>1;
+        if(W.sorted[mid]<prefix)lo=mid+1;
+        else hi=mid;
+      }
+      return W.sorted[lo]?.startsWith(prefix);
+    }
+    const hits = new Set();
+    function add(candidate) {
+      if (candidate !== word && W.info.has(candidate) && verified(candidate) &&
+          (!clean || !hasProfanity(candidate))) hits.add(candidate);
+    }
+    for (let i = 0; i <= word.length; i++) {
+      const left = word.slice(0, i), right = word.slice(i), rest = right.slice(1);
+      if(left && !prefixExists(left))break;
+      if (right) add(left + rest);
+      if (right.length >= 2) add(left + right[1] + right[0] + right.slice(2));
+      for (const letter of "abcdefghijklmnopqrstuvwxyz'-") {
+        add(left + letter + right);
+        if (right) add(left + letter + rest);
+      }
+    }
+    // A misplaced double letter (tommorow, succesfull) takes two edits.
+    // Keep these choices after all one-edit matches, even when more frequent.
+    const closer = new Set(hits);
+    if (word.length >= 5) {
+      for (let i = 1; i < word.length; i++) {
+        if (word[i] !== word[i - 1]) continue;
+        const single = word.slice(0, i) + word.slice(i + 1);
+        for (let j = 0; j < single.length; j++) {
+          if(j && !prefixExists(single.slice(0,j)))break;
+          const ch = single[j];
+          if (j !== i - 1 && ch !== single[j - 1] && ch !== single[j + 1] && /[a-z]/.test(ch))
+            add(single.slice(0, j) + ch + single.slice(j));
+        }
+      }
+    }
+    return [...hits].sort((a, b) =>
+      Number(closer.has(b)) - Number(closer.has(a)) ||
+      Number(writtenWords.has(b)) - Number(writtenWords.has(a)) ||
+      W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
   return { run, stress, resolve, hasProfanity };
 })();

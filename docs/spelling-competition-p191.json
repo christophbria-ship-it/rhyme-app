@@ -1,0 +1,7401 @@
+{
+  "historical": {
+    "raw_sha256": "bf0ea0fd8b9e89199c10bbc3c4658b63f874f7dc568409da7f159a7137800bae",
+    "results": [
+      {
+        "format": "primary",
+        "cohorts": [
+          {
+            "name": "stride-filtered",
+            "size": 500,
+            "found": 500,
+            "first": 444,
+            "contextual_first": 0,
+            "median_ms": 2.0,
+            "adverse": [
+              {
+                "source": "cannings",
+                "typo": "ccanings",
+                "rank": 2,
+                "choices": [
+                  "canings",
+                  "cannings"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "canings",
+                    "cannings"
+                  ]
+                },
+                "ms": 2.8
+              },
+              {
+                "source": "dabble",
+                "typo": "ddable",
+                "rank": 2,
+                "choices": [
+                  "doable",
+                  "dabble"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "doable",
+                    "dabble"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "runners",
+                "typo": "rruners",
+                "rank": 2,
+                "choices": [
+                  "pruners",
+                  "runners"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "pruners",
+                    "runners"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "fiancee",
+                "typo": "ffiance",
+                "rank": 2,
+                "choices": [
+                  "fiance",
+                  "fiancee"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "fiance",
+                    "fiancee"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "stagger",
+                "typo": "sstager",
+                "rank": 2,
+                "choices": [
+                  "stager",
+                  "stagger"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "stager",
+                    "stagger"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "napped",
+                "typo": "nnaped",
+                "rank": 2,
+                "choices": [
+                  "naped",
+                  "napped"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "naped",
+                    "napped"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "dimmers",
+                "typo": "ddimers",
+                "rank": 2,
+                "choices": [
+                  "dimers",
+                  "dimmers"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "dimers",
+                    "dimmers"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "scrapping",
+                "typo": "sscraping",
+                "rank": 2,
+                "choices": [
+                  "scraping",
+                  "scrapping"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "scraping",
+                    "scrapping"
+                  ]
+                },
+                "ms": 1.3
+              },
+              {
+                "source": "stripping",
+                "typo": "sstriping",
+                "rank": 2,
+                "choices": [
+                  "striping",
+                  "stripping"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "striping",
+                    "stripping"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "tonnes",
+                "typo": "ttones",
+                "rank": 4,
+                "choices": [
+                  "stones",
+                  "tones",
+                  "atones",
+                  "tonnes"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "stones",
+                    "tones",
+                    "atones",
+                    "tonnes"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "kidnapping",
+                "typo": "kkidnaping",
+                "rank": 2,
+                "choices": [
+                  "kidnaping",
+                  "kidnapping"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "kidnaping",
+                    "kidnapping"
+                  ]
+                },
+                "ms": 2.5
+              },
+              {
+                "source": "hopping",
+                "typo": "hhoping",
+                "rank": 4,
+                "choices": [
+                  "hoping",
+                  "hooping",
+                  "shoping",
+                  "hopping"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "hoping",
+                    "hooping",
+                    "shoping",
+                    "hopping"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "ratted",
+                "typo": "rrated",
+                "rank": 4,
+                "choices": [
+                  "rated",
+                  "grated",
+                  "crated",
+                  "ratted"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "rated",
+                    "grated",
+                    "crated",
+                    "ratted"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "parolees",
+                "typo": "pparoles",
+                "rank": 2,
+                "choices": [
+                  "paroles",
+                  "parolees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "paroles",
+                    "parolees"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "swoopes",
+                "typo": "sswopes",
+                "rank": 2,
+                "choices": [
+                  "swopes",
+                  "swoopes"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "swopes",
+                    "swoopes"
+                  ]
+                },
+                "ms": 1.8
+              },
+              {
+                "source": "happing",
+                "typo": "hhaping",
+                "rank": 3,
+                "choices": [
+                  "shaping",
+                  "heaping",
+                  "happing"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "shaping",
+                    "heaping",
+                    "happing"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "rooster",
+                "typo": "rroster",
+                "rank": 2,
+                "choices": [
+                  "roster",
+                  "rooster"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "roster",
+                    "rooster"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "sinner",
+                "typo": "ssiner",
+                "rank": 2,
+                "choices": [
+                  "shiner",
+                  "sinner"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "shiner",
+                    "sinner"
+                  ]
+                },
+                "ms": 4
+              },
+              {
+                "source": "devotee",
+                "typo": "ddevote",
+                "rank": 2,
+                "choices": [
+                  "devote",
+                  "devotee"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "devote",
+                    "devotee"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "hooking",
+                "typo": "hhoking",
+                "rank": 2,
+                "choices": [
+                  "choking",
+                  "hooking"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "choking",
+                    "hooking"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "manned",
+                "typo": "mmaned",
+                "rank": 3,
+                "choices": [
+                  "moaned",
+                  "maned",
+                  "manned"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "moaned",
+                    "maned",
+                    "manned"
+                  ]
+                },
+                "ms": 1.8
+              },
+              {
+                "source": "purred",
+                "typo": "ppured",
+                "rank": 2,
+                "choices": [
+                  "poured",
+                  "purred",
+                  "pureed"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "poured",
+                    "purred",
+                    "pureed"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "parsees",
+                "typo": "pparses",
+                "rank": 2,
+                "choices": [
+                  "parses",
+                  "parsees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "parses",
+                    "parsees"
+                  ]
+                },
+                "ms": 1.8
+              },
+              {
+                "source": "batters",
+                "typo": "bbaters",
+                "rank": 3,
+                "choices": [
+                  "beaters",
+                  "boaters",
+                  "batters"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "beaters",
+                    "boaters",
+                    "batters"
+                  ]
+                },
+                "ms": 1.8
+              },
+              {
+                "source": "whooping",
+                "typo": "wwhoping",
+                "rank": 2,
+                "choices": [
+                  "whopping",
+                  "whooping"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "whopping",
+                    "whooping"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "ratting",
+                "typo": "rrating",
+                "rank": 4,
+                "choices": [
+                  "rating",
+                  "grating",
+                  "crating",
+                  "ratting"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "rating",
+                    "grating",
+                    "crating",
+                    "ratting"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "coones",
+                "typo": "ccones",
+                "rank": 6,
+                "choices": [
+                  "clones",
+                  "cones",
+                  "scones",
+                  "crones",
+                  "icones",
+                  "coones",
+                  "connes"
+                ],
+                "contextual": {
+                  "rank": 6,
+                  "choices": [
+                    "clones",
+                    "cones",
+                    "scones",
+                    "crones",
+                    "icones",
+                    "coones",
+                    "connes"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "totted",
+                "typo": "toteed",
+                "rank": 2,
+                "choices": [
+                  "toted",
+                  "totted",
+                  "tooted"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "toted",
+                    "totted",
+                    "tooted"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "vermillion",
+                "typo": "vvermilion",
+                "rank": 2,
+                "choices": [
+                  "vermilion",
+                  "vermillion"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "vermilion",
+                    "vermillion"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "cribbing",
+                "typo": "ccribing",
+                "rank": 2,
+                "choices": [
+                  "scribing",
+                  "cribbing"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "scribing",
+                    "cribbing"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "milles",
+                "typo": "mmiles",
+                "rank": 3,
+                "choices": [
+                  "miles",
+                  "smiles",
+                  "milles"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "miles",
+                    "smiles",
+                    "milles"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "shooted",
+                "typo": "sshoted",
+                "rank": 2,
+                "choices": [
+                  "shotted",
+                  "shooted"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "shotted",
+                    "shooted"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "offing",
+                "typo": "oofing",
+                "rank": 4,
+                "choices": [
+                  "roofing",
+                  "oozing",
+                  "goofing",
+                  "offing",
+                  "hoofing",
+                  "oohing"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "roofing",
+                    "oozing",
+                    "goofing",
+                    "offing",
+                    "hoofing",
+                    "oohing"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "hoovers",
+                "typo": "hhovers",
+                "rank": 2,
+                "choices": [
+                  "hovers",
+                  "hoovers"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "hovers",
+                    "hoovers"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "ragged",
+                "typo": "rraged",
+                "rank": 2,
+                "choices": [
+                  "raged",
+                  "ragged"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "raged",
+                    "ragged"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "inning",
+                "typo": "iining",
+                "rank": 4,
+                "choices": [
+                  "mining",
+                  "dining",
+                  "lining",
+                  "inning",
+                  "pining",
+                  "fining",
+                  "wining",
+                  "sining"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "mining",
+                    "dining",
+                    "lining",
+                    "inning",
+                    "pining",
+                    "fining",
+                    "wining",
+                    "sining"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "polled",
+                "typo": "ppoled",
+                "rank": 3,
+                "choices": [
+                  "pooled",
+                  "poled",
+                  "polled"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "pooled",
+                    "poled",
+                    "polled"
+                  ]
+                },
+                "ms": 2.5
+              },
+              {
+                "source": "sameer",
+                "typo": "ssamer",
+                "rank": 3,
+                "choices": [
+                  "samer",
+                  "shamer",
+                  "sameer"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "samer",
+                    "shamer",
+                    "sameer"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "arrogate",
+                "typo": "aarogate",
+                "rank": 2,
+                "choices": [
+                  "abrogate",
+                  "arrogate"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "abrogate",
+                    "arrogate"
+                  ]
+                },
+                "ms": 2.3
+              },
+              {
+                "source": "calles",
+                "typo": "ccales",
+                "rank": 2,
+                "choices": [
+                  "scales",
+                  "calles"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "scales",
+                    "calles"
+                  ]
+                },
+                "ms": 1.3
+              },
+              {
+                "source": "quipped",
+                "typo": "qquiped",
+                "rank": 2,
+                "choices": [
+                  "equiped",
+                  "quipped"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "equiped",
+                    "quipped"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "dotting",
+                "typo": "ddoting",
+                "rank": 2,
+                "choices": [
+                  "doting",
+                  "dotting"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "doting",
+                    "dotting"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "across",
+                "typo": "aacros",
+                "rank": 2,
+                "choices": [
+                  "macros",
+                  "across"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "macros",
+                    "across"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "charring",
+                "typo": "ccharing",
+                "rank": 2,
+                "choices": [
+                  "charing",
+                  "charring"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "charing",
+                    "charring"
+                  ]
+                },
+                "ms": 2.4
+              },
+              {
+                "source": "hatted",
+                "typo": "hhated",
+                "rank": 3,
+                "choices": [
+                  "hated",
+                  "heated",
+                  "hatted"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "hated",
+                    "heated",
+                    "hatted"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "wanning",
+                "typo": "wwaning",
+                "rank": 3,
+                "choices": [
+                  "waning",
+                  "weaning",
+                  "wanning"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "waning",
+                    "weaning",
+                    "wanning"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "starring",
+                "typo": "sstaring",
+                "rank": 2,
+                "choices": [
+                  "staring",
+                  "starring"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "staring",
+                    "starring"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "allays",
+                "typo": "aalays",
+                "rank": 2,
+                "choices": [
+                  "malays",
+                  "allays"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "malays",
+                    "allays"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "sarees",
+                "typo": "ssares",
+                "rank": 7,
+                "choices": [
+                  "shares",
+                  "scares",
+                  "stares",
+                  "spares",
+                  "snares",
+                  "soares",
+                  "sarees"
+                ],
+                "contextual": {
+                  "rank": 7,
+                  "choices": [
+                    "shares",
+                    "scares",
+                    "stares",
+                    "spares",
+                    "snares",
+                    "soares",
+                    "sarees"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "restless",
+                "typo": "rrestles",
+                "rank": 3,
+                "choices": [
+                  "wrestles",
+                  "trestles",
+                  "restless"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "wrestles",
+                    "trestles",
+                    "restless"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "donned",
+                "typo": "ddoned",
+                "rank": 2,
+                "choices": [
+                  "droned",
+                  "donned"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "droned",
+                    "donned"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "pencilling",
+                "typo": "ppenciling",
+                "rank": 2,
+                "choices": [
+                  "penciling",
+                  "pencilling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "penciling",
+                    "pencilling"
+                  ]
+                },
+                "ms": 1.8
+              },
+              {
+                "source": "fussed",
+                "typo": "ffused",
+                "rank": 2,
+                "choices": [
+                  "fused",
+                  "fussed"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "fused",
+                    "fussed"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "revelled",
+                "typo": "rreveled",
+                "rank": 2,
+                "choices": [
+                  "reveled",
+                  "revelled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "reveled",
+                    "revelled"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "mammas",
+                "typo": "maamas",
+                "rank": 3,
+                "choices": [
+                  "mamas",
+                  "magmas",
+                  "mammas"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "mamas",
+                    "magmas",
+                    "mammas"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "hemmed",
+                "typo": "hhemed",
+                "rank": 2,
+                "choices": [
+                  "themed",
+                  "hemmed"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "themed",
+                    "hemmed"
+                  ]
+                },
+                "ms": 0.9
+              }
+            ]
+          },
+          {
+            "name": "stride-full",
+            "size": 500,
+            "found": 500,
+            "first": 450,
+            "contextual_first": 0,
+            "median_ms": 2.1,
+            "adverse": [
+              {
+                "source": "barbells",
+                "typo": "bbarbels",
+                "rank": 2,
+                "choices": [
+                  "barbels",
+                  "barbells"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "barbels",
+                    "barbells"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "counselling",
+                "typo": "ccounseling",
+                "rank": 2,
+                "choices": [
+                  "counseling",
+                  "counselling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "counseling",
+                    "counselling"
+                  ]
+                },
+                "ms": 3
+              },
+              {
+                "source": "bevelled",
+                "typo": "bbeveled",
+                "rank": 2,
+                "choices": [
+                  "beveled",
+                  "bevelled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "beveled",
+                    "bevelled"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "millers",
+                "typo": "mmilers",
+                "rank": 3,
+                "choices": [
+                  "mailers",
+                  "milers",
+                  "millers"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "mailers",
+                    "milers",
+                    "millers"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "timeliness",
+                "typo": "ttimelines",
+                "rank": 2,
+                "choices": [
+                  "timelines",
+                  "timeliness"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "timelines",
+                    "timeliness"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "cannon",
+                "typo": "ccanon",
+                "rank": 2,
+                "choices": [
+                  "canon",
+                  "cannon"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "canon",
+                    "cannon"
+                  ]
+                },
+                "ms": 2.1
+              },
+              {
+                "source": "tatted",
+                "typo": "taated",
+                "rank": 2,
+                "choices": [
+                  "tasted",
+                  "tatted"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "tasted",
+                    "tatted"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "rosses",
+                "typo": "rroses",
+                "rank": 3,
+                "choices": [
+                  "roses",
+                  "proses",
+                  "rosses"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "roses",
+                    "proses",
+                    "rosses"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "offing",
+                "typo": "oofing",
+                "rank": 4,
+                "choices": [
+                  "roofing",
+                  "oozing",
+                  "goofing",
+                  "offing",
+                  "hoofing",
+                  "oohing"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "roofing",
+                    "oozing",
+                    "goofing",
+                    "offing",
+                    "hoofing",
+                    "oohing"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "billing",
+                "typo": "bbiling",
+                "rank": 3,
+                "choices": [
+                  "boiling",
+                  "bailing",
+                  "billing"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "boiling",
+                    "bailing",
+                    "billing"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "carolling",
+                "typo": "ccaroling",
+                "rank": 2,
+                "choices": [
+                  "caroling",
+                  "carolling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "caroling",
+                    "carolling"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "dropped",
+                "typo": "ddroped",
+                "rank": 2,
+                "choices": [
+                  "droped",
+                  "dropped",
+                  "drooped"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "droped",
+                    "dropped",
+                    "drooped"
+                  ]
+                },
+                "ms": 2.3
+              },
+              {
+                "source": "tenner",
+                "typo": "ttener",
+                "rank": 2,
+                "choices": [
+                  "tener",
+                  "tenner"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "tener",
+                    "tenner"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "cussed",
+                "typo": "ccused",
+                "rank": 3,
+                "choices": [
+                  "caused",
+                  "accused",
+                  "cussed"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "caused",
+                    "accused",
+                    "cussed"
+                  ]
+                },
+                "ms": 1.8
+              },
+              {
+                "source": "lillies",
+                "typo": "liilies",
+                "rank": 2,
+                "choices": [
+                  "lilies",
+                  "lillies"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "lilies",
+                    "lillies"
+                  ]
+                },
+                "ms": 1.8
+              },
+              {
+                "source": "binning",
+                "typo": "bbining",
+                "rank": 2,
+                "choices": [
+                  "brining",
+                  "binning"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "brining",
+                    "binning"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "sipped",
+                "typo": "ssiped",
+                "rank": 3,
+                "choices": [
+                  "swiped",
+                  "sniped",
+                  "sipped"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "swiped",
+                    "sniped",
+                    "sipped"
+                  ]
+                },
+                "ms": 2.1
+              },
+              {
+                "source": "devotee",
+                "typo": "ddevote",
+                "rank": 2,
+                "choices": [
+                  "devote",
+                  "devotee"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "devote",
+                    "devotee"
+                  ]
+                },
+                "ms": 1.3
+              },
+              {
+                "source": "choose",
+                "typo": "cchose",
+                "rank": 2,
+                "choices": [
+                  "chose",
+                  "choose"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "chose",
+                    "choose"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "marquess",
+                "typo": "mmarques",
+                "rank": 2,
+                "choices": [
+                  "marques",
+                  "marquess",
+                  "marquees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "marques",
+                    "marquess",
+                    "marquees"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "passing",
+                "typo": "ppasing",
+                "rank": 2,
+                "choices": [
+                  "phasing",
+                  "passing"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "phasing",
+                    "passing"
+                  ]
+                },
+                "ms": 3.4
+              },
+              {
+                "source": "shooted",
+                "typo": "sshoted",
+                "rank": 2,
+                "choices": [
+                  "shotted",
+                  "shooted"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "shotted",
+                    "shooted"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "filles",
+                "typo": "ffiles",
+                "rank": 3,
+                "choices": [
+                  "files",
+                  "foiles",
+                  "filles"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "files",
+                    "foiles",
+                    "filles"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "sheers",
+                "typo": "sshers",
+                "rank": 2,
+                "choices": [
+                  "ushers",
+                  "sheers"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "ushers",
+                    "sheers"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "sitter",
+                "typo": "ssiter",
+                "rank": 2,
+                "choices": [
+                  "sister",
+                  "sitter"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "sister",
+                    "sitter"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "reassured",
+                "typo": "rreasured",
+                "rank": 2,
+                "choices": [
+                  "treasured",
+                  "reassured"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "treasured",
+                    "reassured"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "ragged",
+                "typo": "rraged",
+                "rank": 2,
+                "choices": [
+                  "raged",
+                  "ragged"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "raged",
+                    "ragged"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "scarred",
+                "typo": "sscared",
+                "rank": 2,
+                "choices": [
+                  "scared",
+                  "scarred"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "scared",
+                    "scarred"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "rooster",
+                "typo": "rroster",
+                "rank": 2,
+                "choices": [
+                  "roster",
+                  "rooster"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "roster",
+                    "rooster"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "dogging",
+                "typo": "ddoging",
+                "rank": 2,
+                "choices": [
+                  "dodging",
+                  "dogging"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "dodging",
+                    "dogging"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "rolles",
+                "typo": "rroles",
+                "rank": 2,
+                "choices": [
+                  "roles",
+                  "rolles"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "roles",
+                    "rolles"
+                  ]
+                },
+                "ms": 2.4
+              },
+              {
+                "source": "tolles",
+                "typo": "ttoles",
+                "rank": 3,
+                "choices": [
+                  "toles",
+                  "stoles",
+                  "tolles"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "toles",
+                    "stoles",
+                    "tolles"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "stooping",
+                "typo": "sstoping",
+                "rank": 3,
+                "choices": [
+                  "stoping",
+                  "stopping",
+                  "stooping"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "stoping",
+                    "stopping",
+                    "stooping"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "snotty",
+                "typo": "ssnoty",
+                "rank": 2,
+                "choices": [
+                  "snooty",
+                  "snotty"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "snooty",
+                    "snotty"
+                  ]
+                },
+                "ms": 3.3
+              },
+              {
+                "source": "slatted",
+                "typo": "sslated",
+                "rank": 2,
+                "choices": [
+                  "slated",
+                  "slatted"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "slated",
+                    "slatted"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "rappers",
+                "typo": "rrapers",
+                "rank": 4,
+                "choices": [
+                  "reapers",
+                  "drapers",
+                  "rapers",
+                  "rappers"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "reapers",
+                    "drapers",
+                    "rapers",
+                    "rappers"
+                  ]
+                },
+                "ms": 2.1
+              },
+              {
+                "source": "revelling",
+                "typo": "rreveling",
+                "rank": 2,
+                "choices": [
+                  "reveling",
+                  "revelling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "reveling",
+                    "revelling"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "conned",
+                "typo": "cconed",
+                "rank": 3,
+                "choices": [
+                  "cloned",
+                  "coned",
+                  "conned"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "cloned",
+                    "coned",
+                    "conned"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "ageless",
+                "typo": "aageles",
+                "rank": 2,
+                "choices": [
+                  "angeles",
+                  "ageless"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "angeles",
+                    "ageless"
+                  ]
+                },
+                "ms": 1.3
+              },
+              {
+                "source": "mommys",
+                "typo": "moomys",
+                "rank": 2,
+                "choices": [
+                  "moodys",
+                  "mommys"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "moodys",
+                    "mommys"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "fulled",
+                "typo": "ffuled",
+                "rank": 2,
+                "choices": [
+                  "fouled",
+                  "fulled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "fouled",
+                    "fulled"
+                  ]
+                },
+                "ms": 1.3
+              },
+              {
+                "source": "barring",
+                "typo": "bbaring",
+                "rank": 4,
+                "choices": [
+                  "bearing",
+                  "baring",
+                  "blaring",
+                  "barring"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "bearing",
+                    "baring",
+                    "blaring",
+                    "barring"
+                  ]
+                },
+                "ms": 2.3
+              },
+              {
+                "source": "running",
+                "typo": "rruning",
+                "rank": 3,
+                "choices": [
+                  "pruning",
+                  "runing",
+                  "running"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "pruning",
+                    "runing",
+                    "running"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "marquee",
+                "typo": "mmarque",
+                "rank": 2,
+                "choices": [
+                  "marque",
+                  "marquee"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "marque",
+                    "marquee"
+                  ]
+                },
+                "ms": 2.2
+              },
+              {
+                "source": "passes",
+                "typo": "ppases",
+                "rank": 2,
+                "choices": [
+                  "phases",
+                  "passes"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "phases",
+                    "passes"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "refuelling",
+                "typo": "rrefueling",
+                "rank": 2,
+                "choices": [
+                  "refueling",
+                  "refuelling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "refueling",
+                    "refuelling"
+                  ]
+                },
+                "ms": 2.8
+              },
+              {
+                "source": "dessert",
+                "typo": "ddesert",
+                "rank": 2,
+                "choices": [
+                  "desert",
+                  "dessert"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "desert",
+                    "dessert"
+                  ]
+                },
+                "ms": 2.1
+              },
+              {
+                "source": "cannister",
+                "typo": "ccanister",
+                "rank": 2,
+                "choices": [
+                  "canister",
+                  "cannister"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "canister",
+                    "cannister"
+                  ]
+                },
+                "ms": 3
+              },
+              {
+                "source": "lopped",
+                "typo": "lloped",
+                "rank": 5,
+                "choices": [
+                  "looped",
+                  "sloped",
+                  "eloped",
+                  "loped",
+                  "lopped"
+                ],
+                "contextual": {
+                  "rank": 5,
+                  "choices": [
+                    "looped",
+                    "sloped",
+                    "eloped",
+                    "loped",
+                    "lopped"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "earring",
+                "typo": "eearing",
+                "rank": 10,
+                "choices": [
+                  "wearing",
+                  "hearing",
+                  "bearing",
+                  "tearing",
+                  "fearing",
+                  "nearing",
+                  "gearing",
+                  "rearing",
+                  "searing",
+                  "earring"
+                ],
+                "contextual": {
+                  "rank": 10,
+                  "choices": [
+                    "wearing",
+                    "hearing",
+                    "bearing",
+                    "tearing",
+                    "fearing",
+                    "nearing",
+                    "gearing",
+                    "rearing",
+                    "searing",
+                    "earring"
+                  ]
+                },
+                "ms": 1.7
+              }
+            ]
+          }
+        ],
+        "long": [
+          {
+            "count": 100,
+            "ticks": 46,
+            "elapsed_ms": 453.2,
+            "distinct": 100,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 101,
+            "source_length": 1406,
+            "correction_matches_source": true
+          },
+          {
+            "count": 500,
+            "ticks": 268,
+            "elapsed_ms": 2382.7,
+            "distinct": 500,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 501,
+            "source_length": 7006,
+            "correction_matches_source": true
+          }
+        ],
+        "historical_targets": []
+      }
+    ]
+  },
+  "final": {
+    "raw_sha256": "babfbf6a185c18a0afea5536770f811572bb673bb96839900b9dec379ecc0f51",
+    "results": [
+      {
+        "format": "primary",
+        "cohorts": [
+          {
+            "name": "stride-filtered",
+            "size": 500,
+            "found": 500,
+            "first": 453,
+            "contextual_first": 9,
+            "median_ms": 1.9
+          },
+          {
+            "name": "stride-full",
+            "size": 500,
+            "found": 500,
+            "first": 458,
+            "contextual_first": 6,
+            "median_ms": 1.9
+          }
+        ],
+        "long": [
+          {
+            "count": 100,
+            "ticks": 40,
+            "elapsed_ms": 382.3,
+            "distinct": 100,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 101,
+            "source_length": 1406,
+            "correction_matches_source": true
+          },
+          {
+            "count": 500,
+            "ticks": 262,
+            "elapsed_ms": 3341.5,
+            "distinct": 500,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 501,
+            "source_length": 7006,
+            "correction_matches_source": true
+          }
+        ]
+      },
+      {
+        "format": "phone/",
+        "cohorts": [
+          {
+            "name": "stride-filtered",
+            "size": 500,
+            "found": 500,
+            "first": 453,
+            "contextual_first": 9,
+            "median_ms": 2.0
+          },
+          {
+            "name": "stride-full",
+            "size": 500,
+            "found": 500,
+            "first": 458,
+            "contextual_first": 6,
+            "median_ms": 2.0
+          }
+        ],
+        "long": [
+          {
+            "count": 100,
+            "ticks": 43,
+            "elapsed_ms": 400.9,
+            "distinct": 100,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 101,
+            "source_length": 1406,
+            "correction_matches_source": true
+          },
+          {
+            "count": 500,
+            "ticks": 207,
+            "elapsed_ms": 2364.9,
+            "distinct": 500,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 501,
+            "source_length": 7006,
+            "correction_matches_source": true
+          }
+        ]
+      }
+    ]
+  },
+  "optimized": {
+    "raw_sha256": "95f335e12d13a70c0ab368da432d88324e79322dd5a7fc3cc4d6701873b669af",
+    "results": [
+      {
+        "format": "primary",
+        "cohorts": [
+          {
+            "name": "stride-filtered",
+            "size": 500,
+            "found": 500,
+            "first": 453,
+            "contextual_first": 9,
+            "median_ms": 0.9,
+            "adverse": [
+              {
+                "source": "filling",
+                "typo": "ffiling",
+                "rank": 4,
+                "choices": [
+                  "failing",
+                  "filing",
+                  "foiling",
+                  "filling"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "failing",
+                    "filing",
+                    "foiling",
+                    "filling"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "tookes",
+                "typo": "ttokes",
+                "rank": 2,
+                "choices": [
+                  "stokes",
+                  "tookes"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "tookes",
+                    "stokes"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "woolly",
+                "typo": "wwolly",
+                "rank": 2,
+                "choices": [
+                  "wholly",
+                  "woolly"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "woolly",
+                    "wholly"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "teemed",
+                "typo": "ttemed",
+                "rank": 2,
+                "choices": [
+                  "themed",
+                  "teemed"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "teemed",
+                    "themed"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "revellers",
+                "typo": "rrevelers",
+                "rank": 2,
+                "choices": [
+                  "revelers",
+                  "revellers"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "revelers",
+                    "revellers"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "equipped",
+                "typo": "eequiped",
+                "rank": 2,
+                "choices": [
+                  "equiped",
+                  "equipped"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "equiped",
+                    "equipped"
+                  ]
+                },
+                "ms": 0.5
+              },
+              {
+                "source": "reassures",
+                "typo": "rreasures",
+                "rank": 2,
+                "choices": [
+                  "treasures",
+                  "reassures"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "treasures",
+                    "reassures"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "sheered",
+                "typo": "sshered",
+                "rank": 2,
+                "choices": [
+                  "ushered",
+                  "sheered"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "ushered",
+                    "sheered"
+                  ]
+                },
+                "ms": 0.5
+              },
+              {
+                "source": "shiites",
+                "typo": "sshites",
+                "rank": 2,
+                "choices": [
+                  "shites",
+                  "shiites"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "shites",
+                    "shiites"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "assent",
+                "typo": "aasent",
+                "rank": 2,
+                "choices": [
+                  "absent",
+                  "assent"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "assent",
+                    "absent"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "tatter",
+                "typo": "taater",
+                "rank": 4,
+                "choices": [
+                  "taster",
+                  "tater",
+                  "tarter",
+                  "tatter"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "tatter",
+                    "taster",
+                    "tater",
+                    "tarter"
+                  ]
+                },
+                "ms": 0.2
+              },
+              {
+                "source": "barbell",
+                "typo": "bbarbel",
+                "rank": 2,
+                "choices": [
+                  "barbel",
+                  "barbell"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "barbel",
+                    "barbell"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "targetted",
+                "typo": "taargeted",
+                "rank": 2,
+                "choices": [
+                  "targeted",
+                  "targetted"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "targeted",
+                    "targetted"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "connes",
+                "typo": "ccones",
+                "rank": 7,
+                "choices": [
+                  "clones",
+                  "cones",
+                  "scones",
+                  "crones",
+                  "icones",
+                  "coones",
+                  "connes"
+                ],
+                "contextual": {
+                  "rank": 7,
+                  "choices": [
+                    "clones",
+                    "cones",
+                    "scones",
+                    "crones",
+                    "icones",
+                    "coones",
+                    "connes"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "modelled",
+                "typo": "mmodeled",
+                "rank": 2,
+                "choices": [
+                  "modeled",
+                  "modelled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "modeled",
+                    "modelled"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "damming",
+                "typo": "ddaming",
+                "rank": 2,
+                "choices": [
+                  "daming",
+                  "damming"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "daming",
+                    "damming"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "mullets",
+                "typo": "mmulets",
+                "rank": 2,
+                "choices": [
+                  "amulets",
+                  "mullets"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "amulets",
+                    "mullets"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "reefer",
+                "typo": "rrefer",
+                "rank": 3,
+                "choices": [
+                  "prefer",
+                  "refer",
+                  "reefer"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "reefer",
+                    "prefer",
+                    "refer"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "largess",
+                "typo": "llarges",
+                "rank": 2,
+                "choices": [
+                  "larges",
+                  "largess"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "larges",
+                    "largess"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "penning",
+                "typo": "ppening",
+                "rank": 3,
+                "choices": [
+                  "opening",
+                  "pening",
+                  "penning"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "opening",
+                    "pening",
+                    "penning"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "refugees",
+                "typo": "rrefuges",
+                "rank": 2,
+                "choices": [
+                  "refuges",
+                  "refugees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "refuges",
+                    "refugees"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "marvellous",
+                "typo": "mmarvelous",
+                "rank": 2,
+                "choices": [
+                  "marvelous",
+                  "marvellous"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "marvelous",
+                    "marvellous"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "dogged",
+                "typo": "ddoged",
+                "rank": 2,
+                "choices": [
+                  "dodged",
+                  "dogged"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "dodged",
+                    "dogged"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "boones",
+                "typo": "bbones",
+                "rank": 2,
+                "choices": [
+                  "bones",
+                  "boones",
+                  "bonnes"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "boones",
+                    "bones",
+                    "bonnes"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "sitted",
+                "typo": "ssited",
+                "rank": 3,
+                "choices": [
+                  "suited",
+                  "sited",
+                  "sitted"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "suited",
+                    "sited",
+                    "sitted"
+                  ]
+                },
+                "ms": 0.2
+              },
+              {
+                "source": "bobbled",
+                "typo": "boobled",
+                "rank": 2,
+                "choices": [
+                  "boobed",
+                  "bobbled"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "bobbled",
+                    "boobed"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "desserts",
+                "typo": "ddeserts",
+                "rank": 2,
+                "choices": [
+                  "deserts",
+                  "desserts"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "deserts",
+                    "desserts"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "mosses",
+                "typo": "mmoses",
+                "rank": 2,
+                "choices": [
+                  "mooses",
+                  "mosses"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "mooses",
+                    "mosses"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "burres",
+                "typo": "bbures",
+                "rank": 2,
+                "choices": [
+                  "bures",
+                  "burres"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "bures",
+                    "burres"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "enamelled",
+                "typo": "eenameled",
+                "rank": 2,
+                "choices": [
+                  "enameled",
+                  "enamelled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "enameled",
+                    "enamelled"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "littered",
+                "typo": "llitered",
+                "rank": 2,
+                "choices": [
+                  "loitered",
+                  "littered"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "loitered",
+                    "littered"
+                  ]
+                },
+                "ms": 0.1
+              },
+              {
+                "source": "signaller",
+                "typo": "ssignaler",
+                "rank": 2,
+                "choices": [
+                  "signaler",
+                  "signaller"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "signaler",
+                    "signaller"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "waggoner",
+                "typo": "wwagoner",
+                "rank": 2,
+                "choices": [
+                  "wagoner",
+                  "waggoner"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "wagoner",
+                    "waggoner"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "platters",
+                "typo": "pplaters",
+                "rank": 2,
+                "choices": [
+                  "platers",
+                  "platters"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "platers",
+                    "platters"
+                  ]
+                },
+                "ms": 1.5
+              },
+              {
+                "source": "riffle",
+                "typo": "rrifle",
+                "rank": 3,
+                "choices": [
+                  "rifle",
+                  "trifle",
+                  "riffle"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "rifle",
+                    "trifle",
+                    "riffle"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "tanner",
+                "typo": "ttaner",
+                "rank": 2,
+                "choices": [
+                  "taner",
+                  "tanner"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "taner",
+                    "tanner"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "caller",
+                "typo": "ccaler",
+                "rank": 2,
+                "choices": [
+                  "scaler",
+                  "caller"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "scaler",
+                    "caller"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "hummus",
+                "typo": "hhumus",
+                "rank": 2,
+                "choices": [
+                  "humus",
+                  "hummus"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "humus",
+                    "hummus"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "duelling",
+                "typo": "ddueling",
+                "rank": 2,
+                "choices": [
+                  "dueling",
+                  "duelling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "dueling",
+                    "duelling"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "outted",
+                "typo": "oouted",
+                "rank": 5,
+                "choices": [
+                  "routed",
+                  "touted",
+                  "outed",
+                  "pouted",
+                  "outted"
+                ],
+                "contextual": {
+                  "rank": 5,
+                  "choices": [
+                    "routed",
+                    "touted",
+                    "outed",
+                    "pouted",
+                    "outted"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "transferrable",
+                "typo": "ttransferable",
+                "rank": 2,
+                "choices": [
+                  "transferable",
+                  "transferrable"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "transferable",
+                    "transferrable"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "toupees",
+                "typo": "ttoupes",
+                "rank": 2,
+                "choices": [
+                  "troupes",
+                  "toupees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "troupes",
+                    "toupees"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "patten",
+                "typo": "ppaten",
+                "rank": 2,
+                "choices": [
+                  "platen",
+                  "patten"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "platen",
+                    "patten"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "corral",
+                "typo": "ccoral",
+                "rank": 3,
+                "choices": [
+                  "coral",
+                  "choral",
+                  "corral"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "coral",
+                    "choral",
+                    "corral"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "steeping",
+                "typo": "ssteping",
+                "rank": 2,
+                "choices": [
+                  "stepping",
+                  "steeping"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "steeping",
+                    "stepping"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "imperilling",
+                "typo": "iimperiling",
+                "rank": 2,
+                "choices": [
+                  "imperiling",
+                  "imperilling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "imperiling",
+                    "imperilling"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "batters",
+                "typo": "bbaters",
+                "rank": 3,
+                "choices": [
+                  "beaters",
+                  "boaters",
+                  "batters"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "beaters",
+                    "boaters",
+                    "batters"
+                  ]
+                },
+                "ms": 0.9
+              }
+            ]
+          },
+          {
+            "name": "stride-full",
+            "size": 500,
+            "found": 500,
+            "first": 458,
+            "contextual_first": 6,
+            "median_ms": 0.9,
+            "adverse": [
+              {
+                "source": "barbells",
+                "typo": "bbarbels",
+                "rank": 2,
+                "choices": [
+                  "barbels",
+                  "barbells"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "barbels",
+                    "barbells"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "smoother",
+                "typo": "ssmother",
+                "rank": 2,
+                "choices": [
+                  "smother",
+                  "smoother"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "smother",
+                    "smoother"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "tutting",
+                "typo": "tuuting",
+                "rank": 2,
+                "choices": [
+                  "touting",
+                  "tutting"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "tutting",
+                    "touting"
+                  ]
+                },
+                "ms": 0.5
+              },
+              {
+                "source": "cartoons",
+                "typo": "ccartons",
+                "rank": 2,
+                "choices": [
+                  "cartons",
+                  "cartoons"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "cartons",
+                    "cartoons"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "copping",
+                "typo": "ccoping",
+                "rank": 2,
+                "choices": [
+                  "coping",
+                  "copping"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "coping",
+                    "copping"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "coppers",
+                "typo": "ccopers",
+                "rank": 2,
+                "choices": [
+                  "coopers",
+                  "coppers"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "coopers",
+                    "coppers"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "fibber",
+                "typo": "ffiber",
+                "rank": 2,
+                "choices": [
+                  "fiber",
+                  "fibber"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "fiber",
+                    "fibber"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "hulled",
+                "typo": "hhuled",
+                "rank": 2,
+                "choices": [
+                  "hauled",
+                  "hulled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "hauled",
+                    "hulled"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "shooed",
+                "typo": "sshoed",
+                "rank": 2,
+                "choices": [
+                  "shoed",
+                  "shooed"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "shoed",
+                    "shooed"
+                  ]
+                },
+                "ms": 0.4
+              },
+              {
+                "source": "manning",
+                "typo": "mmaning",
+                "rank": 4,
+                "choices": [
+                  "meaning",
+                  "moaning",
+                  "maning",
+                  "manning"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "meaning",
+                    "moaning",
+                    "maning",
+                    "manning"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "quizzes",
+                "typo": "qquizes",
+                "rank": 2,
+                "choices": [
+                  "quizes",
+                  "quizzes"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "quizes",
+                    "quizzes"
+                  ]
+                },
+                "ms": 0.8
+              },
+              {
+                "source": "omitting",
+                "typo": "oomiting",
+                "rank": 2,
+                "choices": [
+                  "vomiting",
+                  "omitting"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "vomiting",
+                    "omitting"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "burres",
+                "typo": "bbures",
+                "rank": 2,
+                "choices": [
+                  "bures",
+                  "burres"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "bures",
+                    "burres"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "manner",
+                "typo": "mmaner",
+                "rank": 3,
+                "choices": [
+                  "meaner",
+                  "moaner",
+                  "manner"
+                ],
+                "contextual": {
+                  "rank": 3,
+                  "choices": [
+                    "meaner",
+                    "moaner",
+                    "manner"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "bobbins",
+                "typo": "boobins",
+                "rank": 2,
+                "choices": [
+                  "boobies",
+                  "bobbins"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "bobbins",
+                    "boobies"
+                  ]
+                },
+                "ms": 2.1
+              },
+              {
+                "source": "bannister",
+                "typo": "bbanister",
+                "rank": 2,
+                "choices": [
+                  "banister",
+                  "bannister"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "banister",
+                    "bannister"
+                  ]
+                },
+                "ms": 1.3
+              },
+              {
+                "source": "carries",
+                "typo": "ccaries",
+                "rank": 2,
+                "choices": [
+                  "caries",
+                  "carries"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "caries",
+                    "carries"
+                  ]
+                },
+                "ms": 1.4
+              },
+              {
+                "source": "assent",
+                "typo": "aasent",
+                "rank": 2,
+                "choices": [
+                  "absent",
+                  "assent"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "assent",
+                    "absent"
+                  ]
+                },
+                "ms": 1.7
+              },
+              {
+                "source": "devotees",
+                "typo": "ddevotes",
+                "rank": 2,
+                "choices": [
+                  "devotes",
+                  "devotees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "devotes",
+                    "devotees"
+                  ]
+                },
+                "ms": 0.1
+              },
+              {
+                "source": "reefer",
+                "typo": "rrefer",
+                "rank": 3,
+                "choices": [
+                  "prefer",
+                  "refer",
+                  "reefer"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "reefer",
+                    "prefer",
+                    "refer"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "guerrillas",
+                "typo": "gguerillas",
+                "rank": 2,
+                "choices": [
+                  "guerillas",
+                  "guerrillas"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "guerillas",
+                    "guerrillas"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "manilla",
+                "typo": "mmanila",
+                "rank": 2,
+                "choices": [
+                  "manila",
+                  "manilla"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "manila",
+                    "manilla"
+                  ]
+                },
+                "ms": 0.5
+              },
+              {
+                "source": "levelled",
+                "typo": "leeveled",
+                "rank": 2,
+                "choices": [
+                  "leveled",
+                  "levelled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "leveled",
+                    "levelled"
+                  ]
+                },
+                "ms": 2.3
+              },
+              {
+                "source": "coones",
+                "typo": "ccones",
+                "rank": 6,
+                "choices": [
+                  "clones",
+                  "cones",
+                  "scones",
+                  "crones",
+                  "icones",
+                  "coones",
+                  "connes"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "coones",
+                    "clones",
+                    "cones",
+                    "scones",
+                    "crones",
+                    "icones",
+                    "connes"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "levees",
+                "typo": "lleves",
+                "rank": 2,
+                "choices": [
+                  "leves",
+                  "levees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "leves",
+                    "levees"
+                  ]
+                },
+                "ms": 2
+              },
+              {
+                "source": "tooting",
+                "typo": "ttoting",
+                "rank": 2,
+                "choices": [
+                  "toting",
+                  "tooting",
+                  "totting"
+                ],
+                "contextual": {
+                  "rank": 1,
+                  "choices": [
+                    "tooting",
+                    "toting",
+                    "totting"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "duelled",
+                "typo": "ddueled",
+                "rank": 2,
+                "choices": [
+                  "dueled",
+                  "duelled"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "dueled",
+                    "duelled"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "shitting",
+                "typo": "sshiting",
+                "rank": 2,
+                "choices": [
+                  "shiting",
+                  "shitting"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "shiting",
+                    "shitting"
+                  ]
+                },
+                "ms": 0.9
+              },
+              {
+                "source": "benefitting",
+                "typo": "bbenefiting",
+                "rank": 2,
+                "choices": [
+                  "benefiting",
+                  "benefitting"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "benefiting",
+                    "benefitting"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "crooners",
+                "typo": "ccroners",
+                "rank": 2,
+                "choices": [
+                  "coroners",
+                  "crooners"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "coroners",
+                    "crooners"
+                  ]
+                },
+                "ms": 0.2
+              },
+              {
+                "source": "planner",
+                "typo": "pplaner",
+                "rank": 2,
+                "choices": [
+                  "planer",
+                  "planner"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "planer",
+                    "planner"
+                  ]
+                },
+                "ms": 1.2
+              },
+              {
+                "source": "targetting",
+                "typo": "taargeting",
+                "rank": 2,
+                "choices": [
+                  "targeting",
+                  "targetting"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "targeting",
+                    "targetting"
+                  ]
+                },
+                "ms": 1.1
+              },
+              {
+                "source": "earless",
+                "typo": "eearles",
+                "rank": 2,
+                "choices": [
+                  "earles",
+                  "earless"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "earles",
+                    "earless"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "filling",
+                "typo": "ffiling",
+                "rank": 4,
+                "choices": [
+                  "failing",
+                  "filing",
+                  "foiling",
+                  "filling"
+                ],
+                "contextual": {
+                  "rank": 4,
+                  "choices": [
+                    "failing",
+                    "filing",
+                    "foiling",
+                    "filling"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "filler",
+                "typo": "ffiler",
+                "rank": 2,
+                "choices": [
+                  "filer",
+                  "filler"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "filer",
+                    "filler"
+                  ]
+                },
+                "ms": 1.3
+              },
+              {
+                "source": "franchisees",
+                "typo": "ffranchises",
+                "rank": 2,
+                "choices": [
+                  "franchises",
+                  "franchisees"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "franchises",
+                    "franchisees"
+                  ]
+                },
+                "ms": 1.6
+              },
+              {
+                "source": "coiffed",
+                "typo": "ccoifed",
+                "rank": 2,
+                "choices": [
+                  "coifed",
+                  "coiffed"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "coifed",
+                    "coiffed"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "revellers",
+                "typo": "rrevelers",
+                "rank": 2,
+                "choices": [
+                  "revelers",
+                  "revellers"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "revelers",
+                    "revellers"
+                  ]
+                },
+                "ms": 1.9
+              },
+              {
+                "source": "gasses",
+                "typo": "ggases",
+                "rank": 2,
+                "choices": [
+                  "gases",
+                  "gasses"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "gases",
+                    "gasses"
+                  ]
+                },
+                "ms": 0.7
+              },
+              {
+                "source": "waggoner",
+                "typo": "wwagoner",
+                "rank": 2,
+                "choices": [
+                  "wagoner",
+                  "waggoner"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "wagoner",
+                    "waggoner"
+                  ]
+                },
+                "ms": 1
+              },
+              {
+                "source": "unravelling",
+                "typo": "uunraveling",
+                "rank": 2,
+                "choices": [
+                  "unraveling",
+                  "unravelling"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "unraveling",
+                    "unravelling"
+                  ]
+                },
+                "ms": 0.6
+              },
+              {
+                "source": "signaller",
+                "typo": "ssignaler",
+                "rank": 2,
+                "choices": [
+                  "signaler",
+                  "signaller"
+                ],
+                "contextual": {
+                  "rank": 2,
+                  "choices": [
+                    "signaler",
+                    "signaller"
+                  ]
+                },
+                "ms": 0.9
+              }
+            ]
+          }
+        ],
+        "long": [
+          {
+            "count": 100,
+            "ticks": 6,
+            "elapsed_ms": 88.2,
+            "distinct": 100,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 101,
+            "source_length": 1406,
+            "correction_matches_source": true
+          },
+          {
+            "count": 500,
+            "ticks": 58,
+            "elapsed_ms": 477,
+            "distinct": 500,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 501,
+            "source_length": 7006,
+            "correction_matches_source": true
+          }
+        ],
+        "historical_targets": [
+          {
+            "source": "cannings",
+            "typo": "ccanings",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "canings",
+              "cannings"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "canings",
+              "cannings"
+            ]
+          },
+          {
+            "source": "dabble",
+            "typo": "ddable",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "doable",
+              "dabble"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "doable",
+              "dabble"
+            ]
+          },
+          {
+            "source": "runners",
+            "typo": "rruners",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "pruners",
+              "runners"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "pruners",
+              "runners"
+            ]
+          },
+          {
+            "source": "fiancee",
+            "typo": "ffiance",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "fiance",
+              "fiancee"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "fiance",
+              "fiancee"
+            ]
+          },
+          {
+            "source": "stagger",
+            "typo": "sstager",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "stager",
+              "stagger"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "stager",
+              "stagger"
+            ]
+          },
+          {
+            "source": "napped",
+            "typo": "nnaped",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "naped",
+              "napped"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "naped",
+              "napped"
+            ]
+          },
+          {
+            "source": "dimmers",
+            "typo": "ddimers",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "dimers",
+              "dimmers"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "dimers",
+              "dimmers"
+            ]
+          },
+          {
+            "source": "scrapping",
+            "typo": "sscraping",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "scraping",
+              "scrapping"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "scraping",
+              "scrapping"
+            ]
+          },
+          {
+            "source": "stripping",
+            "typo": "sstriping",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "striping",
+              "stripping"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "striping",
+              "stripping"
+            ]
+          },
+          {
+            "source": "tonnes",
+            "typo": "ttones",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "stones",
+              "tones",
+              "atones",
+              "tonnes"
+            ],
+            "contextual_rank": 4,
+            "contextual": [
+              "stones",
+              "tones",
+              "atones",
+              "tonnes"
+            ]
+          },
+          {
+            "source": "kidnapping",
+            "typo": "kkidnaping",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "kidnaping",
+              "kidnapping"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "kidnaping",
+              "kidnapping"
+            ]
+          },
+          {
+            "source": "hopping",
+            "typo": "hhoping",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "hoping",
+              "hooping",
+              "shoping",
+              "hopping"
+            ],
+            "contextual_rank": 4,
+            "contextual": [
+              "hoping",
+              "hooping",
+              "shoping",
+              "hopping"
+            ]
+          },
+          {
+            "source": "ratted",
+            "typo": "rrated",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "rated",
+              "grated",
+              "crated",
+              "ratted"
+            ],
+            "contextual_rank": 4,
+            "contextual": [
+              "rated",
+              "grated",
+              "crated",
+              "ratted"
+            ]
+          },
+          {
+            "source": "parolees",
+            "typo": "pparoles",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "paroles",
+              "parolees"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "paroles",
+              "parolees"
+            ]
+          },
+          {
+            "source": "swoopes",
+            "typo": "sswopes",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "swopes",
+              "swoopes"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "swopes",
+              "swoopes"
+            ]
+          },
+          {
+            "source": "happing",
+            "typo": "hhaping",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "shaping",
+              "heaping",
+              "happing"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "shaping",
+              "heaping",
+              "happing"
+            ]
+          },
+          {
+            "source": "rooster",
+            "typo": "rroster",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "roster",
+              "rooster"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "rooster",
+              "roster"
+            ]
+          },
+          {
+            "source": "sinner",
+            "typo": "ssiner",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "shiner",
+              "sinner"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "shiner",
+              "sinner"
+            ]
+          },
+          {
+            "source": "devotee",
+            "typo": "ddevote",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "devote",
+              "devotee"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "devote",
+              "devotee"
+            ]
+          },
+          {
+            "source": "hooking",
+            "typo": "hhoking",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "choking",
+              "hooking"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "hooking",
+              "choking"
+            ]
+          },
+          {
+            "source": "manned",
+            "typo": "mmaned",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "moaned",
+              "maned",
+              "manned"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "moaned",
+              "maned",
+              "manned"
+            ]
+          },
+          {
+            "source": "purred",
+            "typo": "ppured",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "poured",
+              "purred",
+              "pureed"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "poured",
+              "purred",
+              "pureed"
+            ]
+          },
+          {
+            "source": "parsees",
+            "typo": "pparses",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "parses",
+              "parsees"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "parses",
+              "parsees"
+            ]
+          },
+          {
+            "source": "batters",
+            "typo": "bbaters",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "beaters",
+              "boaters",
+              "batters"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "beaters",
+              "boaters",
+              "batters"
+            ]
+          },
+          {
+            "source": "whooping",
+            "typo": "wwhoping",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "whopping",
+              "whooping"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "whooping",
+              "whopping"
+            ]
+          },
+          {
+            "source": "ratting",
+            "typo": "rrating",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "rating",
+              "grating",
+              "crating",
+              "ratting"
+            ],
+            "contextual_rank": 4,
+            "contextual": [
+              "rating",
+              "grating",
+              "crating",
+              "ratting"
+            ]
+          },
+          {
+            "source": "coones",
+            "typo": "ccones",
+            "historical_rank": 6,
+            "rank": 6,
+            "choices": [
+              "clones",
+              "cones",
+              "scones",
+              "crones",
+              "icones",
+              "coones",
+              "connes"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "coones",
+              "clones",
+              "cones",
+              "scones",
+              "crones",
+              "icones",
+              "connes"
+            ]
+          },
+          {
+            "source": "totted",
+            "typo": "toteed",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "toted",
+              "totted",
+              "tooted"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "totted",
+              "toted",
+              "tooted"
+            ]
+          },
+          {
+            "source": "vermillion",
+            "typo": "vvermilion",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "vermilion",
+              "vermillion"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "vermilion",
+              "vermillion"
+            ]
+          },
+          {
+            "source": "cribbing",
+            "typo": "ccribing",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "scribing",
+              "cribbing"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "scribing",
+              "cribbing"
+            ]
+          },
+          {
+            "source": "milles",
+            "typo": "mmiles",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "miles",
+              "smiles",
+              "milles"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "miles",
+              "smiles",
+              "milles"
+            ]
+          },
+          {
+            "source": "shooted",
+            "typo": "sshoted",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "shotted",
+              "shooted"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "shooted",
+              "shotted"
+            ]
+          },
+          {
+            "source": "offing",
+            "typo": "oofing",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "roofing",
+              "oozing",
+              "goofing",
+              "offing",
+              "hoofing",
+              "oohing"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "offing",
+              "roofing",
+              "oozing",
+              "goofing",
+              "hoofing",
+              "oohing"
+            ]
+          },
+          {
+            "source": "hoovers",
+            "typo": "hhovers",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "hovers",
+              "hoovers"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "hoovers",
+              "hovers"
+            ]
+          },
+          {
+            "source": "ragged",
+            "typo": "rraged",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "raged",
+              "ragged"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "raged",
+              "ragged"
+            ]
+          },
+          {
+            "source": "inning",
+            "typo": "iining",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "mining",
+              "dining",
+              "lining",
+              "inning",
+              "pining",
+              "fining",
+              "wining",
+              "sining"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "inning",
+              "mining",
+              "dining",
+              "lining",
+              "pining",
+              "fining",
+              "wining",
+              "sining"
+            ]
+          },
+          {
+            "source": "polled",
+            "typo": "ppoled",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "pooled",
+              "poled",
+              "polled"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "pooled",
+              "poled",
+              "polled"
+            ]
+          },
+          {
+            "source": "sameer",
+            "typo": "ssamer",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "samer",
+              "shamer",
+              "sameer"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "samer",
+              "shamer",
+              "sameer"
+            ]
+          },
+          {
+            "source": "arrogate",
+            "typo": "aarogate",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "abrogate",
+              "arrogate"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "arrogate",
+              "abrogate"
+            ]
+          },
+          {
+            "source": "calles",
+            "typo": "ccales",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "scales",
+              "calles"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "scales",
+              "calles"
+            ]
+          },
+          {
+            "source": "quipped",
+            "typo": "qquiped",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "equiped",
+              "quipped"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "equiped",
+              "quipped"
+            ]
+          },
+          {
+            "source": "dotting",
+            "typo": "ddoting",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "doting",
+              "dotting"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "doting",
+              "dotting"
+            ]
+          },
+          {
+            "source": "across",
+            "typo": "aacros",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "macros",
+              "across"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "macros",
+              "across"
+            ]
+          },
+          {
+            "source": "charring",
+            "typo": "ccharing",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "charing",
+              "charring"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "charing",
+              "charring"
+            ]
+          },
+          {
+            "source": "hatted",
+            "typo": "hhated",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "hated",
+              "heated",
+              "hatted"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "hated",
+              "heated",
+              "hatted"
+            ]
+          },
+          {
+            "source": "wanning",
+            "typo": "wwaning",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "waning",
+              "weaning",
+              "wanning"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "waning",
+              "weaning",
+              "wanning"
+            ]
+          },
+          {
+            "source": "starring",
+            "typo": "sstaring",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "staring",
+              "starring"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "staring",
+              "starring"
+            ]
+          },
+          {
+            "source": "allays",
+            "typo": "aalays",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "malays",
+              "allays"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "allays",
+              "malays"
+            ]
+          },
+          {
+            "source": "sarees",
+            "typo": "ssares",
+            "historical_rank": 7,
+            "rank": 7,
+            "choices": [
+              "shares",
+              "scares",
+              "stares",
+              "spares",
+              "snares",
+              "soares",
+              "sarees"
+            ],
+            "contextual_rank": 7,
+            "contextual": [
+              "shares",
+              "scares",
+              "stares",
+              "spares",
+              "snares",
+              "soares",
+              "sarees"
+            ]
+          },
+          {
+            "source": "restless",
+            "typo": "rrestles",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "wrestles",
+              "trestles",
+              "restless"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "wrestles",
+              "trestles",
+              "restless"
+            ]
+          },
+          {
+            "source": "donned",
+            "typo": "ddoned",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "droned",
+              "donned"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "droned",
+              "donned"
+            ]
+          },
+          {
+            "source": "pencilling",
+            "typo": "ppenciling",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "penciling",
+              "pencilling"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "penciling",
+              "pencilling"
+            ]
+          },
+          {
+            "source": "fussed",
+            "typo": "ffused",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "fused",
+              "fussed"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "fused",
+              "fussed"
+            ]
+          },
+          {
+            "source": "revelled",
+            "typo": "rreveled",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "reveled",
+              "revelled"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "reveled",
+              "revelled"
+            ]
+          },
+          {
+            "source": "mammas",
+            "typo": "maamas",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "mamas",
+              "magmas",
+              "mammas"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "mammas",
+              "mamas",
+              "magmas"
+            ]
+          },
+          {
+            "source": "hemmed",
+            "typo": "hhemed",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "themed",
+              "hemmed"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "themed",
+              "hemmed"
+            ]
+          },
+          {
+            "source": "barbells",
+            "typo": "bbarbels",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "barbels",
+              "barbells"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "barbels",
+              "barbells"
+            ]
+          },
+          {
+            "source": "counselling",
+            "typo": "ccounseling",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "counseling",
+              "counselling"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "counseling",
+              "counselling"
+            ]
+          },
+          {
+            "source": "bevelled",
+            "typo": "bbeveled",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "beveled",
+              "bevelled"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "beveled",
+              "bevelled"
+            ]
+          },
+          {
+            "source": "millers",
+            "typo": "mmilers",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "mailers",
+              "milers",
+              "millers"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "mailers",
+              "milers",
+              "millers"
+            ]
+          },
+          {
+            "source": "timeliness",
+            "typo": "ttimelines",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "timelines",
+              "timeliness"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "timelines",
+              "timeliness"
+            ]
+          },
+          {
+            "source": "cannon",
+            "typo": "ccanon",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "canon",
+              "cannon"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "canon",
+              "cannon"
+            ]
+          },
+          {
+            "source": "tatted",
+            "typo": "taated",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "tasted",
+              "tatted"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "tatted",
+              "tasted"
+            ]
+          },
+          {
+            "source": "rosses",
+            "typo": "rroses",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "roses",
+              "proses",
+              "rosses"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "roses",
+              "proses",
+              "rosses"
+            ]
+          },
+          {
+            "source": "billing",
+            "typo": "bbiling",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "boiling",
+              "bailing",
+              "billing"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "boiling",
+              "bailing",
+              "billing"
+            ]
+          },
+          {
+            "source": "carolling",
+            "typo": "ccaroling",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "caroling",
+              "carolling"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "caroling",
+              "carolling"
+            ]
+          },
+          {
+            "source": "dropped",
+            "typo": "ddroped",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "droped",
+              "dropped",
+              "drooped"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "droped",
+              "dropped",
+              "drooped"
+            ]
+          },
+          {
+            "source": "tenner",
+            "typo": "ttener",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "tener",
+              "tenner"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "tener",
+              "tenner"
+            ]
+          },
+          {
+            "source": "cussed",
+            "typo": "ccused",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "caused",
+              "accused",
+              "cussed"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "caused",
+              "accused",
+              "cussed"
+            ]
+          },
+          {
+            "source": "lillies",
+            "typo": "liilies",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "lilies",
+              "lillies"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "lillies",
+              "lilies"
+            ]
+          },
+          {
+            "source": "binning",
+            "typo": "bbining",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "brining",
+              "binning"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "brining",
+              "binning"
+            ]
+          },
+          {
+            "source": "sipped",
+            "typo": "ssiped",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "swiped",
+              "sniped",
+              "sipped"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "swiped",
+              "sniped",
+              "sipped"
+            ]
+          },
+          {
+            "source": "choose",
+            "typo": "cchose",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "chose",
+              "choose"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "chose",
+              "choose"
+            ]
+          },
+          {
+            "source": "marquess",
+            "typo": "mmarques",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "marques",
+              "marquess",
+              "marquees"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "marques",
+              "marquess",
+              "marquees"
+            ]
+          },
+          {
+            "source": "passing",
+            "typo": "ppasing",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "phasing",
+              "passing"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "phasing",
+              "passing"
+            ]
+          },
+          {
+            "source": "filles",
+            "typo": "ffiles",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "files",
+              "foiles",
+              "filles"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "files",
+              "foiles",
+              "filles"
+            ]
+          },
+          {
+            "source": "sheers",
+            "typo": "sshers",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "ushers",
+              "sheers"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "ushers",
+              "sheers"
+            ]
+          },
+          {
+            "source": "sitter",
+            "typo": "ssiter",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "sister",
+              "sitter"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "sister",
+              "sitter"
+            ]
+          },
+          {
+            "source": "reassured",
+            "typo": "rreasured",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "treasured",
+              "reassured"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "treasured",
+              "reassured"
+            ]
+          },
+          {
+            "source": "scarred",
+            "typo": "sscared",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "scared",
+              "scarred"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "scared",
+              "scarred"
+            ]
+          },
+          {
+            "source": "dogging",
+            "typo": "ddoging",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "dodging",
+              "dogging"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "dodging",
+              "dogging"
+            ]
+          },
+          {
+            "source": "rolles",
+            "typo": "rroles",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "roles",
+              "rolles"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "roles",
+              "rolles"
+            ]
+          },
+          {
+            "source": "tolles",
+            "typo": "ttoles",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "toles",
+              "stoles",
+              "tolles"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "toles",
+              "stoles",
+              "tolles"
+            ]
+          },
+          {
+            "source": "stooping",
+            "typo": "sstoping",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "stoping",
+              "stopping",
+              "stooping"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "stoping",
+              "stooping",
+              "stopping"
+            ]
+          },
+          {
+            "source": "snotty",
+            "typo": "ssnoty",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "snooty",
+              "snotty"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "snotty",
+              "snooty"
+            ]
+          },
+          {
+            "source": "slatted",
+            "typo": "sslated",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "slated",
+              "slatted"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "slated",
+              "slatted"
+            ]
+          },
+          {
+            "source": "rappers",
+            "typo": "rrapers",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "reapers",
+              "drapers",
+              "rapers",
+              "rappers"
+            ],
+            "contextual_rank": 4,
+            "contextual": [
+              "reapers",
+              "drapers",
+              "rapers",
+              "rappers"
+            ]
+          },
+          {
+            "source": "revelling",
+            "typo": "rreveling",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "reveling",
+              "revelling"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "reveling",
+              "revelling"
+            ]
+          },
+          {
+            "source": "conned",
+            "typo": "cconed",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "cloned",
+              "coned",
+              "conned"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "cloned",
+              "coned",
+              "conned"
+            ]
+          },
+          {
+            "source": "ageless",
+            "typo": "aageles",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "angeles",
+              "ageless"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "angeles",
+              "ageless"
+            ]
+          },
+          {
+            "source": "mommys",
+            "typo": "moomys",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "moodys",
+              "mommys"
+            ],
+            "contextual_rank": 1,
+            "contextual": [
+              "mommys",
+              "moodys"
+            ]
+          },
+          {
+            "source": "fulled",
+            "typo": "ffuled",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "fouled",
+              "fulled"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "fouled",
+              "fulled"
+            ]
+          },
+          {
+            "source": "barring",
+            "typo": "bbaring",
+            "historical_rank": 4,
+            "rank": 4,
+            "choices": [
+              "bearing",
+              "baring",
+              "blaring",
+              "barring"
+            ],
+            "contextual_rank": 4,
+            "contextual": [
+              "bearing",
+              "baring",
+              "blaring",
+              "barring"
+            ]
+          },
+          {
+            "source": "running",
+            "typo": "rruning",
+            "historical_rank": 3,
+            "rank": 3,
+            "choices": [
+              "pruning",
+              "runing",
+              "running"
+            ],
+            "contextual_rank": 3,
+            "contextual": [
+              "pruning",
+              "runing",
+              "running"
+            ]
+          },
+          {
+            "source": "marquee",
+            "typo": "mmarque",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "marque",
+              "marquee"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "marque",
+              "marquee"
+            ]
+          },
+          {
+            "source": "passes",
+            "typo": "ppases",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "phases",
+              "passes"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "phases",
+              "passes"
+            ]
+          },
+          {
+            "source": "refuelling",
+            "typo": "rrefueling",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "refueling",
+              "refuelling"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "refueling",
+              "refuelling"
+            ]
+          },
+          {
+            "source": "dessert",
+            "typo": "ddesert",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "desert",
+              "dessert"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "desert",
+              "dessert"
+            ]
+          },
+          {
+            "source": "cannister",
+            "typo": "ccanister",
+            "historical_rank": 2,
+            "rank": 2,
+            "choices": [
+              "canister",
+              "cannister"
+            ],
+            "contextual_rank": 2,
+            "contextual": [
+              "canister",
+              "cannister"
+            ]
+          },
+          {
+            "source": "lopped",
+            "typo": "lloped",
+            "historical_rank": 5,
+            "rank": 5,
+            "choices": [
+              "looped",
+              "sloped",
+              "eloped",
+              "loped",
+              "lopped"
+            ],
+            "contextual_rank": 5,
+            "contextual": [
+              "looped",
+              "sloped",
+              "eloped",
+              "loped",
+              "lopped"
+            ]
+          },
+          {
+            "source": "earring",
+            "typo": "eearing",
+            "historical_rank": 10,
+            "rank": 10,
+            "choices": [
+              "wearing",
+              "hearing",
+              "bearing",
+              "tearing",
+              "fearing",
+              "nearing",
+              "gearing",
+              "rearing",
+              "searing",
+              "earring"
+            ],
+            "contextual_rank": 10,
+            "contextual": [
+              "wearing",
+              "hearing",
+              "bearing",
+              "tearing",
+              "fearing",
+              "nearing",
+              "gearing",
+              "rearing",
+              "searing",
+              "earring"
+            ]
+          }
+        ]
+      },
+      {
+        "format": "phone/",
+        "cohorts": [
+          {
+            "name": "stride-filtered",
+            "size": 500,
+            "found": 500,
+            "first": 453,
+            "contextual_first": 9,
+            "median_ms": 0.8
+          },
+          {
+            "name": "stride-full",
+            "size": 500,
+            "found": 500,
+            "first": 458,
+            "contextual_first": 6,
+            "median_ms": 0.9
+          }
+        ],
+        "long": [
+          {
+            "count": 100,
+            "ticks": 6,
+            "elapsed_ms": 89.7,
+            "distinct": 100,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 101,
+            "source_length": 1406,
+            "correction_matches_source": true
+          },
+          {
+            "count": 500,
+            "ticks": 53,
+            "elapsed_ms": 540.7,
+            "distinct": 500,
+            "correction": {
+              "start": 0,
+              "word": "fogret"
+            },
+            "first": "forget",
+            "missing": 501,
+            "source_length": 7006,
+            "correction_matches_source": true
+          }
+        ],
+        "candidate_lists_identical_to_primary": true
+      }
+    ]
+  },
+  "historical_commit": "eda5e9e",
+  "before_after_candidate_parity": true,
+  "historical_first_singleton_only": {
+    "raw_sha256": "3918b96e9d207bfbc8700e74dfbdfbe2f2005e5559584c68e912f41d9010127a",
+    "cohorts": [
+      {
+        "name": "stride-filtered",
+        "count": 500,
+        "first": 445,
+        "found": 500,
+        "adverse": [
+          {
+            "source": "cannings",
+            "typo": "ccanings",
+            "rank": 2,
+            "choices": [
+              "canings",
+              "cannings"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "canings",
+                "cannings"
+              ]
+            },
+            "ms": 2.4
+          },
+          {
+            "source": "dabble",
+            "typo": "ddable",
+            "rank": 2,
+            "choices": [
+              "doable",
+              "dabble"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "doable",
+                "dabble"
+              ]
+            },
+            "ms": 1.6
+          },
+          {
+            "source": "runners",
+            "typo": "rruners",
+            "rank": 2,
+            "choices": [
+              "pruners",
+              "runners"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "pruners",
+                "runners"
+              ]
+            },
+            "ms": 2.6
+          },
+          {
+            "source": "fiancee",
+            "typo": "ffiance",
+            "rank": 2,
+            "choices": [
+              "fiance",
+              "fiancee"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "fiance",
+                "fiancee"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "stagger",
+            "typo": "sstager",
+            "rank": 2,
+            "choices": [
+              "stager",
+              "stagger"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "stager",
+                "stagger"
+              ]
+            },
+            "ms": 1.1
+          },
+          {
+            "source": "napped",
+            "typo": "nnaped",
+            "rank": 2,
+            "choices": [
+              "naped",
+              "napped"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "naped",
+                "napped"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "dimmers",
+            "typo": "ddimers",
+            "rank": 2,
+            "choices": [
+              "dimers",
+              "dimmers"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "dimers",
+                "dimmers"
+              ]
+            },
+            "ms": 1
+          },
+          {
+            "source": "scrapping",
+            "typo": "sscraping",
+            "rank": 2,
+            "choices": [
+              "scraping",
+              "scrapping"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "scraping",
+                "scrapping"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "stripping",
+            "typo": "sstriping",
+            "rank": 2,
+            "choices": [
+              "striping",
+              "stripping"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "striping",
+                "stripping"
+              ]
+            },
+            "ms": 2
+          },
+          {
+            "source": "tonnes",
+            "typo": "ttones",
+            "rank": 4,
+            "choices": [
+              "stones",
+              "tones",
+              "atones",
+              "tonnes"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "stones",
+                "tones",
+                "atones",
+                "tonnes"
+              ]
+            },
+            "ms": 0.9
+          },
+          {
+            "source": "kidnapping",
+            "typo": "kkidnaping",
+            "rank": 2,
+            "choices": [
+              "kidnaping",
+              "kidnapping"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "kidnaping",
+                "kidnapping"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "hopping",
+            "typo": "hhoping",
+            "rank": 4,
+            "choices": [
+              "hoping",
+              "hooping",
+              "shoping",
+              "hopping"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "hoping",
+                "hooping",
+                "shoping",
+                "hopping"
+              ]
+            },
+            "ms": 2.3
+          },
+          {
+            "source": "ratted",
+            "typo": "rrated",
+            "rank": 4,
+            "choices": [
+              "rated",
+              "grated",
+              "crated",
+              "ratted"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "rated",
+                "grated",
+                "crated",
+                "ratted"
+              ]
+            },
+            "ms": 0.8
+          },
+          {
+            "source": "parolees",
+            "typo": "pparoles",
+            "rank": 2,
+            "choices": [
+              "paroles",
+              "parolees"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "paroles",
+                "parolees"
+              ]
+            },
+            "ms": 1.3
+          },
+          {
+            "source": "swoopes",
+            "typo": "sswopes",
+            "rank": 2,
+            "choices": [
+              "swopes",
+              "swoopes"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "swopes",
+                "swoopes"
+              ]
+            },
+            "ms": 2.5
+          },
+          {
+            "source": "happing",
+            "typo": "hhaping",
+            "rank": 3,
+            "choices": [
+              "shaping",
+              "heaping",
+              "happing"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "shaping",
+                "heaping",
+                "happing"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "rooster",
+            "typo": "rroster",
+            "rank": 2,
+            "choices": [
+              "roster",
+              "rooster"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "roster",
+                "rooster"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "sinner",
+            "typo": "ssiner",
+            "rank": 2,
+            "choices": [
+              "shiner",
+              "sinner"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "shiner",
+                "sinner"
+              ]
+            },
+            "ms": 2.2
+          },
+          {
+            "source": "devotee",
+            "typo": "ddevote",
+            "rank": 2,
+            "choices": [
+              "devote",
+              "devotee"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "devote",
+                "devotee"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "hooking",
+            "typo": "hhoking",
+            "rank": 2,
+            "choices": [
+              "choking",
+              "hooking"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "choking",
+                "hooking"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "manned",
+            "typo": "mmaned",
+            "rank": 3,
+            "choices": [
+              "moaned",
+              "maned",
+              "manned"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "moaned",
+                "maned",
+                "manned"
+              ]
+            },
+            "ms": 1.6
+          },
+          {
+            "source": "purred",
+            "typo": "ppured",
+            "rank": 2,
+            "choices": [
+              "poured",
+              "purred",
+              "pureed"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "poured",
+                "purred",
+                "pureed"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "parsees",
+            "typo": "pparses",
+            "rank": 2,
+            "choices": [
+              "parses",
+              "parsees"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "parses",
+                "parsees"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "batters",
+            "typo": "bbaters",
+            "rank": 3,
+            "choices": [
+              "beaters",
+              "boaters",
+              "batters"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "beaters",
+                "boaters",
+                "batters"
+              ]
+            },
+            "ms": 2.5
+          },
+          {
+            "source": "whooping",
+            "typo": "wwhoping",
+            "rank": 2,
+            "choices": [
+              "whopping",
+              "whooping"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "whopping",
+                "whooping"
+              ]
+            },
+            "ms": 2
+          },
+          {
+            "source": "ratting",
+            "typo": "rrating",
+            "rank": 4,
+            "choices": [
+              "rating",
+              "grating",
+              "crating",
+              "ratting"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "rating",
+                "grating",
+                "crating",
+                "ratting"
+              ]
+            },
+            "ms": 1.5
+          },
+          {
+            "source": "coones",
+            "typo": "ccones",
+            "rank": 6,
+            "choices": [
+              "clones",
+              "cones",
+              "scones",
+              "crones",
+              "icones",
+              "coones",
+              "connes"
+            ],
+            "contextual": {
+              "rank": 6,
+              "choices": [
+                "clones",
+                "cones",
+                "scones",
+                "crones",
+                "icones",
+                "coones",
+                "connes"
+              ]
+            },
+            "ms": 0.7
+          },
+          {
+            "source": "vermillion",
+            "typo": "vvermilion",
+            "rank": 2,
+            "choices": [
+              "vermilion",
+              "vermillion"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "vermilion",
+                "vermillion"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "cribbing",
+            "typo": "ccribing",
+            "rank": 2,
+            "choices": [
+              "scribing",
+              "cribbing"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "scribing",
+                "cribbing"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "milles",
+            "typo": "mmiles",
+            "rank": 3,
+            "choices": [
+              "miles",
+              "smiles",
+              "milles"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "miles",
+                "smiles",
+                "milles"
+              ]
+            },
+            "ms": 1.3
+          },
+          {
+            "source": "shooted",
+            "typo": "sshoted",
+            "rank": 2,
+            "choices": [
+              "shotted",
+              "shooted"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "shotted",
+                "shooted"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "offing",
+            "typo": "oofing",
+            "rank": 4,
+            "choices": [
+              "roofing",
+              "oozing",
+              "goofing",
+              "offing",
+              "hoofing",
+              "oohing"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "roofing",
+                "oozing",
+                "goofing",
+                "offing",
+                "hoofing",
+                "oohing"
+              ]
+            },
+            "ms": 0.9
+          },
+          {
+            "source": "hoovers",
+            "typo": "hhovers",
+            "rank": 2,
+            "choices": [
+              "hovers",
+              "hoovers"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "hovers",
+                "hoovers"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "ragged",
+            "typo": "rraged",
+            "rank": 2,
+            "choices": [
+              "raged",
+              "ragged"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "raged",
+                "ragged"
+              ]
+            },
+            "ms": 2.3
+          },
+          {
+            "source": "inning",
+            "typo": "iining",
+            "rank": 4,
+            "choices": [
+              "mining",
+              "dining",
+              "lining",
+              "inning",
+              "pining",
+              "fining",
+              "wining",
+              "sining"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "mining",
+                "dining",
+                "lining",
+                "inning",
+                "pining",
+                "fining",
+                "wining",
+                "sining"
+              ]
+            },
+            "ms": 1.5
+          },
+          {
+            "source": "polled",
+            "typo": "ppoled",
+            "rank": 3,
+            "choices": [
+              "pooled",
+              "poled",
+              "polled"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "pooled",
+                "poled",
+                "polled"
+              ]
+            },
+            "ms": 1.1
+          },
+          {
+            "source": "sameer",
+            "typo": "ssamer",
+            "rank": 3,
+            "choices": [
+              "samer",
+              "shamer",
+              "sameer"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "samer",
+                "shamer",
+                "sameer"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "arrogate",
+            "typo": "aarogate",
+            "rank": 2,
+            "choices": [
+              "abrogate",
+              "arrogate"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "abrogate",
+                "arrogate"
+              ]
+            },
+            "ms": 2.1
+          },
+          {
+            "source": "calles",
+            "typo": "ccales",
+            "rank": 2,
+            "choices": [
+              "scales",
+              "calles"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "scales",
+                "calles"
+              ]
+            },
+            "ms": 1.3
+          },
+          {
+            "source": "quipped",
+            "typo": "qquiped",
+            "rank": 2,
+            "choices": [
+              "equiped",
+              "quipped"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "equiped",
+                "quipped"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "dotting",
+            "typo": "ddoting",
+            "rank": 2,
+            "choices": [
+              "doting",
+              "dotting"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "doting",
+                "dotting"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "across",
+            "typo": "aacros",
+            "rank": 2,
+            "choices": [
+              "macros",
+              "across"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "macros",
+                "across"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "charring",
+            "typo": "ccharing",
+            "rank": 2,
+            "choices": [
+              "charing",
+              "charring"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "charing",
+                "charring"
+              ]
+            },
+            "ms": 2.3
+          },
+          {
+            "source": "hatted",
+            "typo": "hhated",
+            "rank": 3,
+            "choices": [
+              "hated",
+              "heated",
+              "hatted"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "hated",
+                "heated",
+                "hatted"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "wanning",
+            "typo": "wwaning",
+            "rank": 3,
+            "choices": [
+              "waning",
+              "weaning",
+              "wanning"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "waning",
+                "weaning",
+                "wanning"
+              ]
+            },
+            "ms": 2.1
+          },
+          {
+            "source": "starring",
+            "typo": "sstaring",
+            "rank": 2,
+            "choices": [
+              "staring",
+              "starring"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "staring",
+                "starring"
+              ]
+            },
+            "ms": 1.8
+          },
+          {
+            "source": "allays",
+            "typo": "aalays",
+            "rank": 2,
+            "choices": [
+              "malays",
+              "allays"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "malays",
+                "allays"
+              ]
+            },
+            "ms": 0.9
+          },
+          {
+            "source": "sarees",
+            "typo": "ssares",
+            "rank": 7,
+            "choices": [
+              "shares",
+              "scares",
+              "stares",
+              "spares",
+              "snares",
+              "soares",
+              "sarees"
+            ],
+            "contextual": {
+              "rank": 7,
+              "choices": [
+                "shares",
+                "scares",
+                "stares",
+                "spares",
+                "snares",
+                "soares",
+                "sarees"
+              ]
+            },
+            "ms": 1
+          },
+          {
+            "source": "restless",
+            "typo": "rrestles",
+            "rank": 3,
+            "choices": [
+              "wrestles",
+              "trestles",
+              "restless"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "wrestles",
+                "trestles",
+                "restless"
+              ]
+            },
+            "ms": 1.8
+          },
+          {
+            "source": "donned",
+            "typo": "ddoned",
+            "rank": 2,
+            "choices": [
+              "droned",
+              "donned"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "droned",
+                "donned"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "pencilling",
+            "typo": "ppenciling",
+            "rank": 2,
+            "choices": [
+              "penciling",
+              "pencilling"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "penciling",
+                "pencilling"
+              ]
+            },
+            "ms": 2.8
+          },
+          {
+            "source": "fussed",
+            "typo": "ffused",
+            "rank": 2,
+            "choices": [
+              "fused",
+              "fussed"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "fused",
+                "fussed"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "revelled",
+            "typo": "rreveled",
+            "rank": 2,
+            "choices": [
+              "reveled",
+              "revelled"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "reveled",
+                "revelled"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "mammas",
+            "typo": "maamas",
+            "rank": 3,
+            "choices": [
+              "mamas",
+              "magmas",
+              "mammas"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "mamas",
+                "magmas",
+                "mammas"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "hemmed",
+            "typo": "hhemed",
+            "rank": 2,
+            "choices": [
+              "themed",
+              "hemmed"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "themed",
+                "hemmed"
+              ]
+            },
+            "ms": 1.3
+          }
+        ]
+      },
+      {
+        "name": "stride-full",
+        "count": 500,
+        "first": 450,
+        "found": 500,
+        "adverse": [
+          {
+            "source": "barbells",
+            "typo": "bbarbels",
+            "rank": 2,
+            "choices": [
+              "barbels",
+              "barbells"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "barbels",
+                "barbells"
+              ]
+            },
+            "ms": 2.9
+          },
+          {
+            "source": "counselling",
+            "typo": "ccounseling",
+            "rank": 2,
+            "choices": [
+              "counseling",
+              "counselling"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "counseling",
+                "counselling"
+              ]
+            },
+            "ms": 2.9
+          },
+          {
+            "source": "bevelled",
+            "typo": "bbeveled",
+            "rank": 2,
+            "choices": [
+              "beveled",
+              "bevelled"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "beveled",
+                "bevelled"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "millers",
+            "typo": "mmilers",
+            "rank": 3,
+            "choices": [
+              "mailers",
+              "milers",
+              "millers"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "mailers",
+                "milers",
+                "millers"
+              ]
+            },
+            "ms": 2.2
+          },
+          {
+            "source": "timeliness",
+            "typo": "ttimelines",
+            "rank": 2,
+            "choices": [
+              "timelines",
+              "timeliness"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "timelines",
+                "timeliness"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "cannon",
+            "typo": "ccanon",
+            "rank": 2,
+            "choices": [
+              "canon",
+              "cannon"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "canon",
+                "cannon"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "tatted",
+            "typo": "taated",
+            "rank": 2,
+            "choices": [
+              "tasted",
+              "tatted"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "tasted",
+                "tatted"
+              ]
+            },
+            "ms": 0.9
+          },
+          {
+            "source": "rosses",
+            "typo": "rroses",
+            "rank": 3,
+            "choices": [
+              "roses",
+              "proses",
+              "rosses"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "roses",
+                "proses",
+                "rosses"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "offing",
+            "typo": "oofing",
+            "rank": 4,
+            "choices": [
+              "roofing",
+              "oozing",
+              "goofing",
+              "offing",
+              "hoofing",
+              "oohing"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "roofing",
+                "oozing",
+                "goofing",
+                "offing",
+                "hoofing",
+                "oohing"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "billing",
+            "typo": "bbiling",
+            "rank": 3,
+            "choices": [
+              "boiling",
+              "bailing",
+              "billing"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "boiling",
+                "bailing",
+                "billing"
+              ]
+            },
+            "ms": 1.5
+          },
+          {
+            "source": "carolling",
+            "typo": "ccaroling",
+            "rank": 2,
+            "choices": [
+              "caroling",
+              "carolling"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "caroling",
+                "carolling"
+              ]
+            },
+            "ms": 1.6
+          },
+          {
+            "source": "dropped",
+            "typo": "ddroped",
+            "rank": 2,
+            "choices": [
+              "droped",
+              "dropped",
+              "drooped"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "droped",
+                "dropped",
+                "drooped"
+              ]
+            },
+            "ms": 0.4
+          },
+          {
+            "source": "tenner",
+            "typo": "ttener",
+            "rank": 2,
+            "choices": [
+              "tener",
+              "tenner"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "tener",
+                "tenner"
+              ]
+            },
+            "ms": 1.6
+          },
+          {
+            "source": "cussed",
+            "typo": "ccused",
+            "rank": 3,
+            "choices": [
+              "caused",
+              "accused",
+              "cussed"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "caused",
+                "accused",
+                "cussed"
+              ]
+            },
+            "ms": 0.9
+          },
+          {
+            "source": "lillies",
+            "typo": "liilies",
+            "rank": 2,
+            "choices": [
+              "lilies",
+              "lillies"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "lilies",
+                "lillies"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "binning",
+            "typo": "bbining",
+            "rank": 2,
+            "choices": [
+              "brining",
+              "binning"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "brining",
+                "binning"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "sipped",
+            "typo": "ssiped",
+            "rank": 3,
+            "choices": [
+              "swiped",
+              "sniped",
+              "sipped"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "swiped",
+                "sniped",
+                "sipped"
+              ]
+            },
+            "ms": 1.3
+          },
+          {
+            "source": "devotee",
+            "typo": "ddevote",
+            "rank": 2,
+            "choices": [
+              "devote",
+              "devotee"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "devote",
+                "devotee"
+              ]
+            },
+            "ms": 0.5
+          },
+          {
+            "source": "choose",
+            "typo": "cchose",
+            "rank": 2,
+            "choices": [
+              "chose",
+              "choose"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "chose",
+                "choose"
+              ]
+            },
+            "ms": 1.1
+          },
+          {
+            "source": "marquess",
+            "typo": "mmarques",
+            "rank": 2,
+            "choices": [
+              "marques",
+              "marquess",
+              "marquees"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "marques",
+                "marquess",
+                "marquees"
+              ]
+            },
+            "ms": 2.7
+          },
+          {
+            "source": "passing",
+            "typo": "ppasing",
+            "rank": 2,
+            "choices": [
+              "phasing",
+              "passing"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "phasing",
+                "passing"
+              ]
+            },
+            "ms": 1.6
+          },
+          {
+            "source": "shooted",
+            "typo": "sshoted",
+            "rank": 2,
+            "choices": [
+              "shotted",
+              "shooted"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "shotted",
+                "shooted"
+              ]
+            },
+            "ms": 0.8
+          },
+          {
+            "source": "filles",
+            "typo": "ffiles",
+            "rank": 3,
+            "choices": [
+              "files",
+              "foiles",
+              "filles"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "files",
+                "foiles",
+                "filles"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "sheers",
+            "typo": "sshers",
+            "rank": 2,
+            "choices": [
+              "ushers",
+              "sheers"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "ushers",
+                "sheers"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "sitter",
+            "typo": "ssiter",
+            "rank": 2,
+            "choices": [
+              "sister",
+              "sitter"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "sister",
+                "sitter"
+              ]
+            },
+            "ms": 1.3
+          },
+          {
+            "source": "reassured",
+            "typo": "rreasured",
+            "rank": 2,
+            "choices": [
+              "treasured",
+              "reassured"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "treasured",
+                "reassured"
+              ]
+            },
+            "ms": 1
+          },
+          {
+            "source": "ragged",
+            "typo": "rraged",
+            "rank": 2,
+            "choices": [
+              "raged",
+              "ragged"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "raged",
+                "ragged"
+              ]
+            },
+            "ms": 1.4
+          },
+          {
+            "source": "scarred",
+            "typo": "sscared",
+            "rank": 2,
+            "choices": [
+              "scared",
+              "scarred"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "scared",
+                "scarred"
+              ]
+            },
+            "ms": 0.8
+          },
+          {
+            "source": "rooster",
+            "typo": "rroster",
+            "rank": 2,
+            "choices": [
+              "roster",
+              "rooster"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "roster",
+                "rooster"
+              ]
+            },
+            "ms": 1.2
+          },
+          {
+            "source": "dogging",
+            "typo": "ddoging",
+            "rank": 2,
+            "choices": [
+              "dodging",
+              "dogging"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "dodging",
+                "dogging"
+              ]
+            },
+            "ms": 1.1
+          },
+          {
+            "source": "rolles",
+            "typo": "rroles",
+            "rank": 2,
+            "choices": [
+              "roles",
+              "rolles"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "roles",
+                "rolles"
+              ]
+            },
+            "ms": 1
+          },
+          {
+            "source": "tolles",
+            "typo": "ttoles",
+            "rank": 3,
+            "choices": [
+              "toles",
+              "stoles",
+              "tolles"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "toles",
+                "stoles",
+                "tolles"
+              ]
+            },
+            "ms": 1.6
+          },
+          {
+            "source": "stooping",
+            "typo": "sstoping",
+            "rank": 3,
+            "choices": [
+              "stoping",
+              "stopping",
+              "stooping"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "stoping",
+                "stopping",
+                "stooping"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "snotty",
+            "typo": "ssnoty",
+            "rank": 2,
+            "choices": [
+              "snooty",
+              "snotty"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "snooty",
+                "snotty"
+              ]
+            },
+            "ms": 1.9
+          },
+          {
+            "source": "slatted",
+            "typo": "sslated",
+            "rank": 2,
+            "choices": [
+              "slated",
+              "slatted"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "slated",
+                "slatted"
+              ]
+            },
+            "ms": 2.1
+          },
+          {
+            "source": "rappers",
+            "typo": "rrapers",
+            "rank": 4,
+            "choices": [
+              "reapers",
+              "drapers",
+              "rapers",
+              "rappers"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "reapers",
+                "drapers",
+                "rapers",
+                "rappers"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "revelling",
+            "typo": "rreveling",
+            "rank": 2,
+            "choices": [
+              "reveling",
+              "revelling"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "reveling",
+                "revelling"
+              ]
+            },
+            "ms": 1.5
+          },
+          {
+            "source": "conned",
+            "typo": "cconed",
+            "rank": 3,
+            "choices": [
+              "cloned",
+              "coned",
+              "conned"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "cloned",
+                "coned",
+                "conned"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "ageless",
+            "typo": "aageles",
+            "rank": 2,
+            "choices": [
+              "angeles",
+              "ageless"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "angeles",
+                "ageless"
+              ]
+            },
+            "ms": 1.5
+          },
+          {
+            "source": "mommys",
+            "typo": "moomys",
+            "rank": 2,
+            "choices": [
+              "moodys",
+              "mommys"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "moodys",
+                "mommys"
+              ]
+            },
+            "ms": 0.2
+          },
+          {
+            "source": "fulled",
+            "typo": "ffuled",
+            "rank": 2,
+            "choices": [
+              "fouled",
+              "fulled"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "fouled",
+                "fulled"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "barring",
+            "typo": "bbaring",
+            "rank": 4,
+            "choices": [
+              "bearing",
+              "baring",
+              "blaring",
+              "barring"
+            ],
+            "contextual": {
+              "rank": 4,
+              "choices": [
+                "bearing",
+                "baring",
+                "blaring",
+                "barring"
+              ]
+            },
+            "ms": 1.6
+          },
+          {
+            "source": "running",
+            "typo": "rruning",
+            "rank": 3,
+            "choices": [
+              "pruning",
+              "runing",
+              "running"
+            ],
+            "contextual": {
+              "rank": 3,
+              "choices": [
+                "pruning",
+                "runing",
+                "running"
+              ]
+            },
+            "ms": 1.8
+          },
+          {
+            "source": "marquee",
+            "typo": "mmarque",
+            "rank": 2,
+            "choices": [
+              "marque",
+              "marquee"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "marque",
+                "marquee"
+              ]
+            },
+            "ms": 1.5
+          },
+          {
+            "source": "passes",
+            "typo": "ppases",
+            "rank": 2,
+            "choices": [
+              "phases",
+              "passes"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "phases",
+                "passes"
+              ]
+            },
+            "ms": 1.5
+          },
+          {
+            "source": "refuelling",
+            "typo": "rrefueling",
+            "rank": 2,
+            "choices": [
+              "refueling",
+              "refuelling"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "refueling",
+                "refuelling"
+              ]
+            },
+            "ms": 2
+          },
+          {
+            "source": "dessert",
+            "typo": "ddesert",
+            "rank": 2,
+            "choices": [
+              "desert",
+              "dessert"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "desert",
+                "dessert"
+              ]
+            },
+            "ms": 1.3
+          },
+          {
+            "source": "cannister",
+            "typo": "ccanister",
+            "rank": 2,
+            "choices": [
+              "canister",
+              "cannister"
+            ],
+            "contextual": {
+              "rank": 2,
+              "choices": [
+                "canister",
+                "cannister"
+              ]
+            },
+            "ms": 1.7
+          },
+          {
+            "source": "lopped",
+            "typo": "lloped",
+            "rank": 5,
+            "choices": [
+              "looped",
+              "sloped",
+              "eloped",
+              "loped",
+              "lopped"
+            ],
+            "contextual": {
+              "rank": 5,
+              "choices": [
+                "looped",
+                "sloped",
+                "eloped",
+                "loped",
+                "lopped"
+              ]
+            },
+            "ms": 1.1
+          },
+          {
+            "source": "earring",
+            "typo": "eearing",
+            "rank": 10,
+            "choices": [
+              "wearing",
+              "hearing",
+              "bearing",
+              "tearing",
+              "fearing",
+              "nearing",
+              "gearing",
+              "rearing",
+              "searing",
+              "earring"
+            ],
+            "contextual": {
+              "rank": 10,
+              "choices": [
+                "wearing",
+                "hearing",
+                "bearing",
+                "tearing",
+                "fearing",
+                "nearing",
+                "gearing",
+                "rearing",
+                "searing",
+                "earring"
+              ]
+            },
+            "ms": 1.7
+          }
+        ]
+      }
+    ],
+    "all_adverse_in_review": true
+  }
+}

@@ -3727,9 +3727,10 @@ def test_varied_suffix_typing_offline(browser, site_url, engine, scope):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
-def test_offline_spelling_in_context(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_spelling_in_context(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
     page.reload()
@@ -3772,9 +3773,10 @@ def test_offline_spelling_in_context(browser, site_url):
     page.close()
 
 
-def test_multiple_spelling_errors_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_multiple_spelling_errors_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     query = page.locator("#q")
@@ -5517,10 +5519,11 @@ def test_mixed_visits_survive_offline_reload(browser, site_url, scope):
                 expect(page.locator("#pad")).to_have_value(lyrics)
 
 
-def test_spelling_context_and_short_reversals_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_spelling_context_and_short_reversals_offline(browser, site_url, scope):
     with browser.new_context(viewport={"width": 320, "height": 760}, has_touch=True) as context:
         page = context.new_page()
-        page.goto(site_url + "?w=night")
+        page.goto(site_url + scope + "?w=night")
         page.wait_for_function("!!navigator.serviceWorker.controller")
         expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
         context.set_offline(True)

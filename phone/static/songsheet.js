@@ -447,6 +447,24 @@ window.songSheet = (() => {
     search();
     scrollTo(0, 0);
   }
+  function matchSpellingCase(typed, suggestion) {
+    if (typed === typed.toUpperCase()) return suggestion.toUpperCase();
+    const upperCase=letter=>letter!==letter.toLowerCase();
+    if (![...typed.slice(1)].some(upperCase))
+      return upperCase(typed[0]) ? suggestion[0].toUpperCase() + suggestion.slice(1) : suggestion;
+    // Keep capitals at their positions for swaps and replacements. When a
+    // letter is inserted or removed, align the unchanged suffix first.
+    const lower = typed.toLowerCase();
+    let prefix = 0;
+    while (prefix < lower.length && lower[prefix] === suggestion[prefix]) prefix++;
+    const shift = typed.length - suggestion.length;
+    return Array.from(suggestion, (letter, i) => {
+      const source = i < prefix || !i ? i : i + shift;
+      if (i && (source <= 0 || (i >= prefix && source < prefix))) return letter;
+      const upper = upperCase(typed[source] || "");
+      return upper ? letter.toUpperCase() : letter;
+    }).join("");
+  }
   // Personal results depend on both the draft and its performed readings.
   // Refresh only the submitted query. An unfinished search stays in the input.
   let personalStale = false;
@@ -635,17 +653,37 @@ window.songSheet = (() => {
             : filter.mode === "Related words only"
               ? "No associations available for this word."
               : "No matches here. Try Creative, Full results or reset filters.") +
-          "</p>" +
-          (spelling || [])
-            .map(
-              (w) =>
-                '<button class="ghost" data-search="' +
-                esc(w) +
-                '">' +
-                esc(w) +
-                "</button>",
-            )
-            .join("");
+          "</p>";
+      if (spelling?.length) {
+        const { start, word: typed } = data.correction;
+        const panel = document.createElement("div");
+        panel.className = "spelling-options";
+        const label = document.createElement("p");
+        label.textContent = "Check spelling for “" + typed + "”";
+        panel.hidden = (draft ?? q.value).trim() !== word;
+        panel.append(label);
+        const more = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "More spellings";
+        const shown = rows.length ? 1 : 5;
+        more.append(summary);
+        spelling.forEach((suggestion, i) => {
+          suggestion = matchSpellingCase(typed, suggestion);
+          const button = document.createElement("button");
+          button.className = "ghost";
+          button.dataset.search = suggestion;
+          button.textContent = suggestion;
+          button.setAttribute("aria-label", "Replace " + typed + " with " + suggestion + " in search");
+          button.onclick = event => {
+            event.stopPropagation();
+            if (q.value.trim() !== word) return;
+            go(word.slice(0, start) + suggestion + word.slice(start + typed.length));
+          };
+          (i < shown ? panel : more).append(button);
+        });
+        if (spelling.length > shown) panel.append(more);
+        results.append(panel);
+      }
       if (
         !rows.length &&
         variants.length &&
