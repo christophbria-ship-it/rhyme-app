@@ -350,3 +350,21 @@ def test_verified_uncommon_lyric_vocabulary(engine):
     lines=engine.analyze(original)["lines"]
     assert "\n".join(r["text"] for r in lines)==original
     assert all(w["known"] for r in lines for w in r["words"])
+
+def test_documented_contemporary_slang(engine):
+    from build_index import INFORMAL_WORDS
+    words="noob simp stan fam bruh bougie hangry adulting delulu cheugy doomscroll doomscrolling low-key lowkey".split()
+    for word in words:
+        entry=INFORMAL_WORDS[word]
+        assert engine.verified_result_word(word)
+        assert entry["phones"] in engine.info[word]["prons"]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["bruh"]["prons"]==["B R AH1"]
+    assert engine.info["hangry"]["prons"]==["HH AE1 NG G R IY0"]
+    assert engine.info["lowkey"]["prons"]==["L OW2 K IY1"]
+    for a,b in [("noob","tube"),("fam","jam"),("stan","fan"),("simp","limp"),("hangry","angry"),("lowkey","low-key")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+    assert "B UW1 ZH IY2" in engine.info["bougie"]["prons"]

@@ -69,7 +69,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.1 Audit licensing and expand to the widest legally available vocabulary
 - [x] 2.2 Common English · **P98**
 - [x] 2.3 Uncommon English · **P150**
-- [ ] 2.4 Slang
+- [x] 2.4 Slang · **P151**
 - [ ] 2.5 Street terminology
 - [x] 2.6 Profanity · **P136**
 - [x] 2.7 Explicit language · **P137**

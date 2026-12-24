@@ -75,4 +75,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 45 | 2.23 | ✅ P148 — 32 recognizable vocal/sound expressions verified, optional interjection filter and no-vowel safeguards |
 | 46 | 2.24 | ✅ P149 — 27 attested conversational reductions, corrected shoulda/coulda/woulda and imma/tryna, retained alternate readings |
 | 47 | 2.3 | ✅ P150 — 14 verified uncommon words, three new spellings and 11 corrected estimated readings |
-| 48 | 2.4 | Slang: verify contemporary documented expressions and preserve authentic pronunciations |
+| 48 | 2.4 | ✅ P151 — 14 source-backed contemporary slang terms verified, 6 newly indexed spellings |
+| 49 | 2.5 | Street terminology: verify documented hip-hop and conversational street vocabulary |

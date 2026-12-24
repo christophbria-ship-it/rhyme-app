@@ -635,5 +635,150 @@
     "meaning": "Alternate spelling of outta, a spoken reduction of out of.",
     "source": "Cambridge Dictionary (alternate spelling and US pronunciation)",
     "url": "https://dictionary.cambridge.org/dictionary/english/outta"
+  },
+  "noob": {
+    "phones": "N UW1 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Internet slang",
+    "meaning": "A newcomer, especially to gaming or other technical activities.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/noob"
+  },
+  "simp": {
+    "phones": "S IH1 M P",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "US informal slang · sometimes derogatory",
+    "meaning": "A person thought to be excessively devoted to someone; also to act that way.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/simp"
+  },
+  "stan": {
+    "phones": "S T AE1 N",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Internet slang",
+    "meaning": "An intensely devoted fan; also to admire somebody with great enthusiasm.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/stan"
+  },
+  "fam": {
+    "phones": "F AE1 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal slang",
+    "meaning": "Family, or close friends treated like family.",
+    "source": "Cambridge Dictionary; Dictionary.com",
+    "url": "https://www.dictionary.com/browse/fam"
+  },
+  "bruh": {
+    "phones": "B R AH1",
+    "pos": [
+      "n"
+    ],
+    "register": "US informal slang",
+    "meaning": "A familiar form of address, or an expression of disbelief or surprise.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bruh"
+  },
+  "bougie": {
+    "phones": "B UW1 ZH IY0",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Informal slang · also other senses",
+    "meaning": "Having expensive or status-conscious tastes, or a person with such tastes.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bougie"
+  },
+  "hangry": {
+    "phones": "HH AE1 NG G R IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Informal slang",
+    "meaning": "Irritable because of hunger.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/hangry"
+  },
+  "adulting": {
+    "phones": "AH0 D AH1 L T IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal slang",
+    "meaning": "Taking care of responsibilities normally associated with adulthood.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/adulting"
+  },
+  "delulu": {
+    "phones": "D IH0 L UW1 L UW0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Internet slang",
+    "meaning": "Unrealistically believing something, often used jokingly.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/delulu"
+  },
+  "cheugy": {
+    "phones": "CH UW1 G IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Internet slang",
+    "meaning": "Considered dated or unfashionable despite trying to be stylish.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/cheugy"
+  },
+  "doomscroll": {
+    "phones": "D UW1 M S K R OW0 L",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal internet vocabulary",
+    "meaning": "Continuously reading distressing online news or posts.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/doomscroll"
+  },
+  "doomscrolling": {
+    "phones": "D UW1 M S K R OW0 L IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal internet vocabulary",
+    "meaning": "Prolonged scrolling through distressing online news or posts.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/doomscrolling"
+  },
+  "low-key": {
+    "phones": "L OW2 K IY1",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "General English · slang adverb",
+    "meaning": "Quiet or discreet; as an adverb, to a limited or understated degree.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/low-key"
+  },
+  "lowkey": {
+    "phones": "L OW2 K IY1",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Informal slang",
+    "meaning": "Alternative spelling of low-key; quietly or without much emphasis.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/low-key"
   }
 }

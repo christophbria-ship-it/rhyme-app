@@ -890,9 +890,13 @@ def test_mood_and_unusual_phones(browser, site_url):
       for(const w of ["hm","hmm","shh","ths"]){
         const phones=data.W.info.get(w).prons[0]
         if(!data.W.idx.perfect.get(phones.join(" ")).includes(data.W.words.indexOf(w)))throw Error("vowelless key")
-        const query=await SoundSearch.run(w)
+        // Some expressions have both vowelless and vocalized readings.
+        // Select the audited vowelless reading explicitly.
+        const query=await SoundSearch.run(w,{pron:"0"})
         if(query.rows.some(x=>x.strength===100))throw Error("claimed vowel rhyme without a vowel")
       }
+      const vocal=await SoundSearch.run("hmm",{pron:"1",range:0})
+      if(!vocal.rows.some(x=>x.word==="hum"&&x.strength===100))throw Error("lost attested vocalized hmm reading")
       const input="the ".repeat(45)+"night light"
       const result=await (await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:input})})).json()
       if(!result.lines[0].internal.some(pair=>pair.left==="night"&&pair.right==="light"))throw Error("late internal rhyme")
@@ -7670,4 +7674,48 @@ def test_verified_uncommon_lyric_vocabulary_offline(browser, site_url, engine, s
         data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for r in data["lines"] for w in r["words"])
+        expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_documented_contemporary_slang_offline(browser, site_url, engine, scope):
+    from build_index import INFORMAL_WORDS
+    words="noob simp stan fam bruh bougie hangry adulting delulu cheugy doomscroll doomscrolling low-key lowkey".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=fan")
+        expect(page.locator("#status strong")).to_have_text("fan",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||!q.informal||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word))
+              throw Error("Unverified "+word);
+          }
+          for(const [a,b] of [["noob","tube"],["fam","jam"],["stan","fan"],["simp","limp"],["hangry","angry"],["lowkey","low-key"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:INFORMAL_WORDS[w] for w in words})
+        page.tap("#filters summary")
+        page.fill("#maxl","4")
+        page.fill("#q","fan")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("fan",timeout=30000)
+        row=page.locator('#results [data-w="stan"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Internet slang")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("devoted fan")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",INFORMAL_WORDS["stan"]["url"])
+        original="Hangry, bruh, lowkey\nFam, I stan that\nDoomscrolling and adulting"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
