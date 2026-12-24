@@ -101,7 +101,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.33 Other English pronunciation variations
 - [x] 2.34 Clearly identify regional matches · **P131**
 - [x] 2.35 Clearly identify unconventional matches · **P135**
-- [ ] 2.36 Exclude meaningless padding
+- [x] 2.36 Exclude meaningless padding · **P142**
 - [x] 2.37 Exclude invented words · **P141**
 - [ ] 2.38 Exclude irrelevant results
 

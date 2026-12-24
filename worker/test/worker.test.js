@@ -177,3 +177,15 @@ test("parsers and model output shapes", () => {
   assert.deepEqual(parseBrainstorm('{"perfect":["glow",],"multi":["let it go",], "phrases":["<b>","in the glow"]}', "snow"),
     { perfect: ["glow"], multi: ["let it go"], slant: [], phrases: ["in the glow"] });
 });
+
+test("obvious filler padding is rejected without blocking meaningful particles or deliberate ad-libs", () => {
+  const source = "I know I will never go";
+  const padded = ["I can not let go so so", "Oh oh oh oh", "I wanted to go and", "I will go yeah oh"];
+  const useful = ["I just wanted to know", "I saw the gentle glow", "I watch the river flow though", "I know that too"];
+  for (const line of padded) assert.equal(keepText(line, source), false, line);
+  for (const line of useful) assert.equal(keepText(line, source), true, line);
+  assert.equal(keepText("I still believe in you too","I never thought I'd see you"), true);
+  assert.equal(keepText("yeah oh yeah","oh yeah oh"), true);
+  assert.equal(keepText("I remember seeing you and","I came to see you and"), true);
+  assert.deepEqual(filterLines([...padded,...useful],source),useful);
+});

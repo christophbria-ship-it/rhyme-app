@@ -66,4 +66,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 36 | 9.7 | ✅ P139 — unknown stress and density boundary, known-reading requirement for line suggestions, ranking and AI verification |
 | 37 | 9.6 | ✅ P140 — exact source parity, embedded digest validation, explicit absence/outage states and retry in both formats |
 | 38 | 2.37 | ✅ P141 — verified 12,492 phrases, removed 289 unverified entries and corrected six stale readings; checked all returned result types |
-| 39 | 2.36 | Exclude meaningless padding |
+| 39 | 2.36 | ✅ P142 — deterministic filler rejection in offline ranking, worker, and generated suggestion presentation |
+| 40 | 9.3 | Remove remaining meaningless results; audit independent result paths |

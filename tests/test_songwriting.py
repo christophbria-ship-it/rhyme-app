@@ -278,3 +278,23 @@ def test_line_tools_require_verified_pronunciation(engine):
     assert [x["text"] for x in verified["items"]]==["light"]
     assert engine.line_help("night")["suggestions"]["perfect"]
     assert all(row["conf"] in ("dict","derived") for rows in engine.line_help("night")["suggestions"].values() for row in rows)
+
+def test_generated_padding_is_rejected_without_censoring_meaningful_endings(engine):
+    from engine import meaningless_padding
+    source="I know I will never go"
+    padded=["I can not let go so so","Oh oh oh oh","I wanted to go and","I will go yeah oh"]
+    meaningful=["I just wanted to know","I saw the gentle glow","I watch the river flow though","I know that too"]
+    for line in padded:
+        assert meaningless_padding(line,source),line
+    for line in meaningful:
+        assert not meaningless_padding(line,source),line
+    assert not meaningless_padding("I still believe in you too","I never thought I'd see you")
+    assert not meaningless_padding("yeah oh yeah","oh yeah oh")
+    assert not meaningless_padding("I remember seeing you and","I came to see you and")
+    ranked={x["text"]:x for x in engine.rank_lines(source,padded+meaningful)["lines"]}
+    for line in padded:
+        assert ranked[line]["forced"] and ranked[line]["score"]==0 and not ranked[line]["keep"],line
+    assert ranked["I just wanted to know"]["keep"]
+    assert ranked["I saw the gentle glow"]["keep"]
+    verified=engine.verify("go",["so so","oh oh oh","river glow"])
+    assert not any(x["text"] in ("so so","oh oh oh") for x in verified["items"])

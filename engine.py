@@ -641,6 +641,29 @@ def _ending_slot(toks, is_adj):
     if i >= 0 and toks[i] in DETS: return "det-adj"
     return "adj"
 
+_ADLIB = {"oh", "ooh", "yeah", "yea", "uh", "huh"}
+_DANGLING = {"and", "but", "or", "the", "a", "an", "to", "of"}
+
+
+def meaningless_padding(text, source=""):
+    """Reject obvious generated padding, not meaningful dictionary words.
+
+    Preserve an explicitly supplied ad-lib or repeated-filler style.
+    A meaningful sentence such as 'I love you too' is not padding.
+    """
+    tokens = _TOK_RE.findall((text or "").lower())
+    original = _TOK_RE.findall((source or "").lower())
+    if not tokens: return False
+    def filler_only(items):
+        return bool(items) and all(t in FILLER for t in items)
+    def padded_tail(items):
+        return len(items) >= 2 and ((items[-1] == items[-2] and items[-1] in FILLER)
+                                     or all(t in _ADLIB for t in items[-2:]))
+    if filler_only(tokens) and not filler_only(original): return True
+    if tokens[-1] in _DANGLING and (not original or original[-1] != tokens[-1]): return True
+    return padded_tail(tokens) and not (filler_only(original) or padded_tail(original))
+
+
 def bad_ending(text, info=None, allow=()):
     """True when a line exists only to land a rhyme.
 
@@ -977,7 +1000,7 @@ def _verify(self, word, items):
     for raw in items:
         text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", raw.translate(self._PUNCT).lower())).strip()
         toks = text.replace("-", " ").split()
-        if not toks or text in seen or toks[-1] in (w, reading["norm"]) or bad_ending(text, self.info, {w}): continue
+        if not toks or text in seen or toks[-1] in (w, reading["norm"]) or bad_ending(text, self.info, {w}) or meaningless_padding(text, w): continue
         seen.add(text)
         # only real, common words: AI brainstorms invent spellings ("nyte", "vart") and dredge up names ("moe")
         last = self.info.get(toks[-1])
@@ -1116,7 +1139,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
             sn = round(sense[i])
             if sn <= 3: sc -= 24
             elif sn <= 5: sc -= 10
-        if bad_ending(text, self.info, allow):
+        if bad_ending(text, self.info, allow) or meaningless_padding(text, line):
             forced = True
             sc = 0
         out.append({"text": text.strip(), "end": e, "tier": t, "syllables": a["syllables"], "syllable_diff": sd, "multi": multi,
@@ -1134,7 +1157,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
         x["score"] = max(0, x["score"] - pen); ends[x["end"]] = ends.get(x["end"], 0) + 1; bags.append(bag)
     out.sort(key=lambda x: (-x["score"], RANK_ORDER[x["tier"]], x["syllable_diff"], x["_i"]))
     for k, x in enumerate(out):
-        x["keep"] = k < keep and x["score"] >= 40 and x["tier"] != "none"; x.pop("_i")
+        x["keep"] = k < keep and x["score"] >= 40 and x["tier"] != "none" and not x["forced"]; x.pop("_i")
     return {"line": line.strip(), "end": end, "syllables": src["syllables"], "lines": out}
 
 Engine.rank_lines = _rank_lines

@@ -707,6 +707,17 @@ const RARE_END=3.8;
 function isAdjWord(w){const inf=W.info.get(w);return !!(inf&&inf.pos.includes("adj"))}
 function endingSlot(toks){if(toks.length<2)return null;if(DETS.has(toks[toks.length-2]))return"det";if(!isAdjWord(toks[toks.length-2]))return null;
   let i=toks.length-2;while(i>=0&&isAdjWord(toks[i])&&!DETS.has(toks[i]))i--;if(i>=0&&DETS.has(toks[i]))return"det-adj";return"adj"}
+const ADLIB=new Set(["oh","ooh","yeah","yea","uh","huh"]),DANGLING=new Set(["and","but","or","the","a","an","to","of"]);
+function meaninglessPadding(text,source=""){
+  const tokenize=value=>String(value||"").toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[];
+  const tokens=tokenize(text),original=tokenize(source),filler=LX().filler;
+  if(!tokens.length)return false;
+  const fillerOnly=items=>items.length>0&&items.every(t=>filler.has(t));
+  const paddedTail=items=>items.length>=2&&((items.at(-1)===items.at(-2)&&filler.has(items.at(-1)))||items.slice(-2).every(t=>ADLIB.has(t)));
+  if(fillerOnly(tokens)&&!fillerOnly(original))return true;
+  if(DANGLING.has(tokens.at(-1))&&original.at(-1)!==tokens.at(-1))return true;
+  return paddedTail(tokens)&&!(fillerOnly(original)||paddedTail(original))
+}
 function badEnding(text,allow){const toks=(String(text||"").toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]);if(BAD_END.some(r=>r.test(toks.join(" "))))return true;
   const slot=endingSlot(toks);if(!slot)return false;const end=toks[toks.length-1];
   if(WEAK_END.has(end)&&(slot==="adj"||slot==="det-adj"))return true;
@@ -808,7 +819,7 @@ function verify(word,items){const w=lookupText(String(word||"")).trim().toLowerC
   const cd=candidates(reading.norm),qph=cd.prons.length?cd.prons[0]:[],tierOf=new Map();for(const t of["slant","near","perfect"])for(const[c]of cd[t])tierOf.set(c,t);
   const qtail=qph.length?tailVowels(qph):1,out=[],seen=new Set(),pre=new Map(),ends=new Map();
   for(const raw of items){const text=lookupText(raw).toLowerCase().replace(/[^a-z' \-]/g," ").replace(/\s+/g," ").trim();const toks=text.replace(/-/g," ").split(" ").filter(Boolean);
-    if(!toks.length||seen.has(text)||[w,reading.norm].includes(toks[toks.length-1])||badEnding(text,new Set([w])))continue;seen.add(text);let t;
+    if(!toks.length||seen.has(text)||[w,reading.norm].includes(toks[toks.length-1])||badEnding(text,new Set([w]))||meaninglessPadding(text,w))continue;seen.add(text);let t;
     const lw=toks[toks.length-1],last=W.info.get(lw);
     if(!last||!last.pos.length||last.freq<2.8||lw.length<2||(toks.length===1&&LX().relStop.has(lw))||LX().filler.has(lw))continue;
     if(toks.some(x=>!W.info.has(x)||W.info.get(x).conf==="g2p"||W.info.get(x).freq<2.5))continue;
@@ -855,7 +866,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
     let coh=null;if(qa&&["perfect","near","slant","assonant"].includes(t)){for(const v of evs){const hit=alookup(v,e);if(hit){coh=cos(qa[0],qa[1],hit[0],hit[1]);break}}
       if(coh!==null)sc+=coh>=0.3?6:coh>=0.18?3:coh<0.06?-6:0}
     sc+=Math.max(0,6-Math.floor(i/4));let sn=null;if(sense!=null&&t!=="none"&&t!=="repeat"){sn=pyRound(sense[i]);if(sn<=3)sc-=24;else if(sn<=5)sc-=10}
-    if(badEnding(text,allow)){forced=true;sc=0}
+    if(badEnding(text,allow)||meaninglessPadding(text,line)){forced=true;sc=0}
     return{text:text.trim(),end:e,tier:t,syllables:a.syllables,syllable_diff:sd,multi,internal:inl,filler,cliche,forced,assoc:coh===null?null:r3(coh),sense:sn,score:Math.max(0,Math.min(100,pyRound(sc))),_i:i}});
   out.sort((a,b)=>b.score-a.score||a._i-b._i);const ends=new Map(),bags=[];
   for(const x of out){if(x.end===null)continue;const bag=new Set(lookupTokens(x.text).map(t=>t.toLowerCase()).filter(t=>!LX().stop.has(t)));let pen=0;
@@ -863,7 +874,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
     if(bags.some(b=>{if(!bag.size)return false;let i=0;for(const t of bag)if(b.has(t))i++;const u=new Set([...bag,...b]).size;return i/u>=0.6}))pen+=25;
     x.score=Math.max(0,x.score-pen);ends.set(x.end,(ends.get(x.end)||0)+1);bags.push(bag)}
   out.sort((a,b)=>b.score-a.score||RANK_ORDER[a.tier]-RANK_ORDER[b.tier]||a.syllable_diff-b.syllable_diff||a._i-b._i);
-  out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none";delete x._i});
+  out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none"&&!x.forced;delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
 function rhymeDensity(text,lines){

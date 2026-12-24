@@ -7231,3 +7231,53 @@ def test_no_invented_lexical_results_or_phrases_offline(browser, site_url, scope
         expect(page.locator("#status")).to_contain_text("Unknown words")
         expect(page.locator("#results .w")).to_have_count(0)
         expect(page.locator("#q")).to_have_value("zzqxnight")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_generated_padding_is_not_presented_as_a_songwriting_suggestion(browser, site_url, engine, scope):
+    source="I know I will never go"
+    padded=["I can not let go so so","Oh oh oh oh","I wanted to go and","I will go yeah oh"]
+    useful=["I just wanted to know","I saw the gentle glow","I watch the river flow though","I know that too"]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        requests=[]
+        def mock_worker(route):
+            if route.request.method=="OPTIONS":
+                return route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*",
+                    "Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Content-Type"})
+            requests.append(json.loads(route.request.post_data))
+            return route.fulfill(status=200,content_type="application/json",
+                headers={"Access-Control-Allow-Origin":"*"},
+                body=json.dumps({"lines":padded+useful,"model":"fixture"}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock_worker)
+        page.goto(site_url+scope+"?w=go")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("go",timeout=30000)
+        for line,candidates in [(source,padded+useful),
+                                 ("I never thought I'd see you",["I still believe in you too","I remember something new"]),
+                                 ("oh yeah oh",["yeah oh yeah","oh oh oh"])]:
+            data=page.evaluate("""async ({line,lines})=>(await fetch("api/rank_lines",{method:"POST",body:JSON.stringify({line,lines})})).json()""",{"line":line,"lines":candidates})
+            expected=engine.rank_lines(line,candidates)
+            actual_by={x["text"]:x for x in data["lines"]}
+            expected_by={x["text"]:x for x in expected["lines"]}
+            for candidate in candidates:
+                a,b=actual_by[candidate],expected_by[candidate]
+                assert a["forced"]==b["forced"],(line,candidate,a,b)
+                if candidate in padded:
+                    assert a["forced"] and a["score"]==0 and not a["keep"]
+        page.tap("#t-pad")
+        original="Oh yeah oh yeah\nI like deliberately repeated words"
+        page.fill("#pad",original)
+        page.tap("#t-line")
+        page.fill("#prevLine",source)
+        page.fill("#curLine","My original unfinished line")
+        page.tap("#aiGo")
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","done",timeout=30000)
+        generated=page.locator("#aiLine .ail")
+        expect(generated.filter(has_text="I just wanted to know")).to_be_visible()
+        expect(generated.filter(has_text="I saw the gentle glow")).to_be_visible()
+        for line in padded:
+            expect(generated.filter(has_text=line)).to_have_count(0)
+        assert len(requests)==1
+        expect(page.locator("#curLine")).to_have_value("My original unfinished line")
+        page.tap("#t-pad")
+        expect(page.locator("#pad")).to_have_value(original)
