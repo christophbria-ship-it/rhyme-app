@@ -1,0 +1,431 @@
+{
+  "query": "forget",
+  "description": "Rendered text bounding rect audit, 277 ranks, both formats, two text sizes, 320/360/412/800 CSS widths. Split excludes legitimate spaces and hyphens. Multi-line is diagnostic, not universally wrong. All original content preserved.",
+  "measurements": {
+    "before": [
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 2,
+        "multi": 66,
+        "overlap": 0,
+        "examples": [
+          [
+            "thoroughbred",
+            107.15625,
+            2
+          ],
+          [
+            "videocassette",
+            107.15625,
+            2
+          ]
+        ],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 31,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 11,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 5,
+        "multi": 103,
+        "overlap": 0,
+        "examples": [
+          [
+            "suffragette",
+            100.953125,
+            2
+          ],
+          [
+            "kitchenette",
+            100.953125,
+            2
+          ],
+          [
+            "widespread",
+            100.953125,
+            2
+          ],
+          [
+            "thoroughbred",
+            100.953125,
+            2
+          ],
+          [
+            "videocassette",
+            100.953125,
+            2
+          ]
+        ],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 49,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 23,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 1,
+        "multi": 56,
+        "overlap": 0,
+        "examples": [
+          [
+            "videocassette",
+            115.15625,
+            2
+          ]
+        ],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 27,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 11,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 5,
+        "multi": 91,
+        "overlap": 0,
+        "examples": [
+          [
+            "suffragette",
+            108.953125,
+            2
+          ],
+          [
+            "kitchenette",
+            108.953125,
+            2
+          ],
+          [
+            "widespread",
+            108.953125,
+            2
+          ],
+          [
+            "thoroughbred",
+            108.953125,
+            2
+          ],
+          [
+            "videocassette",
+            108.953125,
+            2
+          ]
+        ],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 47,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 18,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      }
+    ],
+    "after": [
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 31,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 16,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 5,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 47,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 26,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 11,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 27,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 11,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 3,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 41,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 22,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 11,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      }
+    ]
+  }
+}

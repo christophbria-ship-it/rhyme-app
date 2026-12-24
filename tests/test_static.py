@@ -11162,3 +11162,69 @@ def test_writer_first_desktop_keeps_editor_and_line_analysis_aligned(browser, si
     assert tools["y"]>=max(editor["y"]+editor["height"],analysis["y"]+analysis["height"])-1
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_readable_primary_result_rows_at_mobile_sizes(browser, site_url, scope):
+    """Keep whole words and all metadata visible, including at increased text size."""
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        page.evaluate("""()=>{while(document.querySelector('#results .next'))
+          document.querySelector('#results .next').click()}""")
+        canonical=page.evaluate("""()=>[...document.querySelectorAll('#results .rhyme-row')].map(r=>
+          [r.value,r.querySelector('.w').dataset.w,r.querySelector('.w').textContent])""")
+        assert len(canonical)>=277 and [r[0] for r in canonical]==list(range(1,len(canonical)+1))
+        for large in (False,True):
+            for dark in (False,True):
+                page.evaluate("""({large,dark})=>{
+                  for(const [id,value] of [['large',large],['night',dark]]){
+                    const el=document.getElementById(id);if(el.checked!==value)el.click();
+                  }}""",{"large":large,"dark":dark})
+                for width in (320,360,412,800):
+                    page.set_viewport_size({"width":width,"height":780})
+                    metrics=page.evaluate("""()=> {
+                      const rows=[...document.querySelectorAll('#results .rhyme-row')];
+                      const issues=[];let multiline=0;
+                      for(const r of rows){
+                        const w=r.querySelector('.w'), n=w.querySelector('span').firstChild,
+                          count=w.querySelector(':scope > small'), b=w.getBoundingClientRect(),
+                          c=count.getBoundingClientRect(), range=document.createRange();
+                        range.selectNode(n);
+                        const rects=[...range.getClientRects()];
+                        if(rects.length>1)multiline++;
+                        if(rects.length>1&&!/[ -]/.test(n.textContent))
+                          issues.push(['split word',n.textContent]);
+                        for(const a of rects){
+                          if(a.right>c.left+1&&a.left<c.right-1&&a.bottom>c.top+1&&a.top<c.bottom-1)
+                            issues.push(['overlapping count',n.textContent]);
+                          if(a.left<b.left-1||a.right>b.right+1||a.bottom>b.bottom+1)
+                            issues.push(['clipped word',n.textContent]);
+                        }
+                        if(c.left<b.left-1||c.right>b.right+1||c.bottom>b.bottom+1)
+                          issues.push(['clipped count',n.textContent]);
+                        for(const sel of ['.duplicate','.star']){
+                          const a=r.querySelector(sel).getBoundingClientRect();
+                          if(a.width<43.5||a.height<43.5||a.left<b.right-1)
+                            issues.push(['touch geometry',n.textContent,sel,a.width,a.height]);
+                        }
+                      }
+                      return {rows:rows.map(r=>[r.value,r.querySelector('.w').dataset.w,r.querySelector('.w').textContent]),
+                        multiline,issues,overflow:document.documentElement.scrollWidth>innerWidth};
+                    }""")
+                    assert metrics["rows"]==canonical
+                    assert not metrics["issues"] and not metrics["overflow"],(scope,width,large,dark,metrics["issues"][:10])
+                    print("readable rows",scope or "primary",width,large,dark,len(canonical),metrics["multiline"])
+        page.set_viewport_size({"width":320,"height":780})
+        word=page.locator('#results .w[data-w="videocassette"]')
+        expect(word).to_be_visible()
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","true")
+        info=word.locator("..").locator(".info")
+        expect(info).to_be_visible()
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","false")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

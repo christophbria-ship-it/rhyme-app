@@ -312,6 +312,23 @@ summary {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+/* On narrow screens, give the word and its pronunciation caveats first
+   claim on the row. Wrap the syllable badge only when it would otherwise
+   force a word to break mid-syllable. Keep the two 44px action controls. */
+@media (max-width: 430px) {
+  #results .w {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 2px;
+  }
+  #results .w > span {
+    flex: 1 1 auto;
+    max-inline-size: 100%;
+  }
+  #results .w > small {
+    margin-inline-start: auto;
+  }
+}
 #results .w.on span {
   text-decoration: underline;
   text-decoration-color: var(--copper);

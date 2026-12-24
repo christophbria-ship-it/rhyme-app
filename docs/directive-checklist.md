@@ -276,7 +276,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 8.22 Verify Better yet has an engine count of 3 syllables · **T**
 - [ ] 8.23 Check prolonged scanning of hundreds of results for eye fatigue
 - [x] 8.24 Keep secondary information expandable · **H**
-- [ ] 8.25 Keep primary results clean and readable
+- [x] 8.25 Keep primary results clean and readable · **P214**
 
 ## 9. Result quality
 

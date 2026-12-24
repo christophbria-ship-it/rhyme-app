@@ -140,4 +140,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 107 | 7.7 | ✅ P211 — direct search and history focus follows visible tab, keyboard arrow/Home/End and Tab routes, no forced input focus, 99 static + 27 legacy UI checks |
 | 108 | 7.12 | ✅ P212 — editor moved above all secondary controls, 240 px of editable space visible immediately, inactive theme controls hidden, full writing/AI/Suno shortcuts retained; 126 static + 54 legacy UI checks |
 | 109 | 7.19 | P213 partial — all 1,612 ranks reached automatically in exact order; five experiments and refined baseline/candidate comparison did not meet unchanged timing gate. Original app source preserved; audit and adverse results saved. No checkbox. |
-| 110 | 8.25 | Audit and improve primary result readability at mobile widths, while preserving ranks, pronunciation caveats, word details, selectable text and copy/save behavior. |
+| 110 | 8.25 | ✅ P214 — 4,432 rendered row-state observations per comparison; 13 avoidable mid-word breaks removed, multi-line spellings 533→251, all ranks and metadata preserved; 60 repeated static browser checks |
+| 111 | 8.5 | Audit and refine comfortable spacing of search/results controls and common mobile workflow without shrinking touch targets. |
