@@ -573,7 +573,7 @@ Based on c0fcd96. Three passes each covered 182 Python tests, 37 Chromium cases 
 - [x] 17.31 Include internal pairs after word 40 and beyond eight distinct pairs on the Python path while retaining the same 14-position window as static. · **P40**
 - [x] 17.32 Preserve target scheme notes and earliest conflicts without scanning every earlier line for each plan mark. · **P40**
 - [x] 17.33 Wrap long schemes on the server pad at 360 px and make the density calculation and examples available by touch and keyboard in the offline pad. · **P40**
-- [ ] 17.34 Profile rendering and editing 2,000 lines on mobile, including long uninterrupted text, repeated plan errors and keyboard navigation.
+- [x] 17.34 Profile rendering and editing 2,000 lines on mobile, including long uninterrupted text, repeated plan errors and keyboard navigation. · **P183**
 - [ ] 17.35 Evaluate a rhyme length distribution and a syllable coverage measure separately from vowel density. Test against manually annotated performances.
 
 ### P40 · December 16, 2026

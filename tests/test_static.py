@@ -2604,9 +2604,11 @@ def test_optional_final_emphasis_offline(browser, site_url):
     page.close()
 
 
-def test_song_boundaries_and_recovery_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_song_boundaries_and_recovery_offline(browser, site_url, scope):
+    key = "phone-rhymer-pad" if scope else "rhymer-pad"
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.locator("#t-pad").tap()
@@ -2624,7 +2626,7 @@ def test_song_boundaries_and_recovery_offline(browser, site_url):
         pad.fill(oversized)
         expect(stats.get_by_role("alert")).to_contain_text("60,000 characters and 2,000 lines")
         expect(pad).to_have_value(oversized)
-        assert page.evaluate("localStorage.getItem('rhymer-pad')") == oversized
+        assert page.evaluate("key=>localStorage.getItem(key)",key) == oversized
         expect(page.locator("#padLines li, #internalList li, #swapPick option, #beats .links")).to_have_count(0)
         expect(page.locator("#beats div")).to_be_empty()
         expect(page.locator("#internalCount")).to_have_text("0")
@@ -4586,10 +4588,11 @@ def test_opening_matches_require_first_word_reading(browser, site_url, width):
         }""")
 
 
-def test_marked_and_possible_unmarked_broken_rhymes_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_marked_and_possible_unmarked_broken_rhymes_offline(browser, site_url, scope):
     context = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True)
     page = context.new_page()
-    page.goto(site_url + "#pad")
+    page.goto(site_url + scope + "#pad")
     page.wait_for_function("!!navigator.serviceWorker.controller")
     context.set_offline(True)
     pad = page.locator("#pad")
@@ -9284,3 +9287,27 @@ def test_word_bank_stale_collection_load_does_not_overwrite_newer_tab(browser, s
         expect(b.locator("#bankList .banktxt")).to_have_text(saved_word)
         b.reload()
         expect(b.locator("#bankList .banktxt")).to_have_text(saved_word,timeout=30000)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_long_plan_notes_and_density_through_2000_lines(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        p=ctx.new_page()
+        p.goto(site_url+scope+"?w=forget")
+        expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+        p.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        text=("night\ncat\nlight\nhat\n"*500).rstrip().ljust(60000)
+        for plan in ("ABAB","AAAA"):
+            actual=p.evaluate("""async ([text,plan])=>{
+              const response=await fetch("api/analyze",{method:"POST",body:JSON.stringify({text,plan})});
+              if(!response.ok)throw Error(await response.text());
+              const data=await response.json();
+              return {scheme:data.scheme,plan_notes:data.plan_notes,rhyme_density:data.rhyme_density,
+                total_lines:data.total_lines,total_syllables:data.total_syllables,
+                marks:data.lines.map(x=>x.plan)};
+            }""",[text,plan])
+            wanted=engine.analyze(text,plan=plan)
+            assert actual=={k:wanted[k] for k in ("scheme","plan_notes","rhyme_density","total_lines","total_syllables")}|{"marks":[r["plan"] for r in wanted["lines"]]}
+        assert p.evaluate("""async text=>(await fetch("api/analyze",{
+          method:"POST",body:JSON.stringify({text,plan:"A1"})})).status""",text)==400

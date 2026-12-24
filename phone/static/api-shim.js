@@ -307,18 +307,36 @@ const SECTION=/^\s*\[([^\[\]]{1,40})\]\s*$/,PLAN=/^[A-H]{2,8}$/;
 function planMarks(lines,plan){const notes=[],marks=new Map(),stanzas=[];let cur=[];
   lines.forEach((l,i)=>{if(l.section)return;if(!l.words.length){if(cur.length)stanzas.push(cur);cur=[]}else cur.push(i)});
   if(cur.length)stanzas.push(cur);
-  for(const st of stanzas){const slots=new Map();
-    st.forEach((i,n)=>{const slot=plan[n%plan.length];if(!slots.has(slot))slots.set(slot,[]);const group=slots.get(slot);group.push(i);
-      const earlier=group.filter(j=>j!==i);
-      if(earlier.length&&lines[i].letter===lines[earlier[0]].letter)marks.set(i,"hit");
-      else if(earlier.length){marks.set(i,"miss");notes.push('Line '+(i+1)+' "'+lines[i].end+'" should rhyme with line '+(earlier[0]+1)+' "'+lines[earlier[0]].end+'".')}
-      else marks.set(i,"anchor");
-      for(let m=0;m<n;m++){const j=st[m];if(plan[m%plan.length]===slot)continue;
-        if(lines[j].letter===lines[i].letter){marks.set(i,"miss");
-          const note='Line '+(i+1)+' "'+lines[i].end+'" rhymes with line '+(j+1)+' "'+lines[j].end+'", but '+plan+' wants a different sound.';
-          if(!notes.includes(note))notes.push(note);break}}});
-    for(const[slot,idxs]of slots)if(plan.split("").filter(c=>c===slot).length>=2&&idxs.length===1&&marks.get(idxs[0])==="anchor"){
-      marks.set(idxs[0],"need");notes.push('"'+lines[idxs[0]].end+'" still needs a rhyme.')}}
+  const excerpt=i=>lines[i].end.length<=80?lines[i].end:"…"+lines[i].end.slice(-79);
+  for(const st of stanzas){
+    const slots=new Map(),firstBySound=new Map();
+    st.forEach((i,n)=>{
+      const slot=plan[n%plan.length],letter=lines[i].letter;
+      if(!slots.has(slot))slots.set(slot,[]);
+      const group=slots.get(slot);
+      group.push(i);
+      const anchor=group[0];
+      if(i===anchor)marks.set(i,"anchor");
+      else if(letter===lines[anchor].letter)marks.set(i,"hit");
+      else{
+        marks.set(i,"miss");
+        notes.push('Line '+(i+1)+' "'+excerpt(i)+'" should rhyme with line '+(anchor+1)+' "'+excerpt(anchor)+'".');
+      }
+      // Insertion order preserves the earliest conflicting line across slots.
+      if(!firstBySound.has(letter))firstBySound.set(letter,new Map());
+      const first=firstBySound.get(letter);
+      for(const [other,j] of first){
+        if(other===slot)continue;
+        marks.set(i,"miss");
+        notes.push('Line '+(i+1)+' "'+excerpt(i)+'" rhymes with line '+(j+1)+' "'+excerpt(j)+'", but '+plan+' wants a different sound.');
+        break;
+      }
+      if(!first.has(slot))first.set(slot,i);
+    });
+    for(const [slot,idxs] of slots)if(plan.split("").filter(c=>c===slot).length>=2&&idxs.length===1&&marks.get(idxs[0])==="anchor"){
+      marks.set(idxs[0],"need");notes.push('"'+excerpt(idxs[0])+'" still needs a rhyme.');
+    }
+  }
   return[notes,marks]}
 function internalPairs(words){
   const picks=words.map((w,i)=>({w,i})).filter(({w})=>w.known&&w.stress.includes("/")&&w.norm.length>1&&!LX().stop.has(w.norm)&&W.info.get(w.norm).conf!=="g2p");
@@ -350,7 +368,8 @@ function rhymeCombinations(stanzas) {
   }
   return output;
 }
-function analyzeText(text,plan,readings,combinations=false){if(text==null)throw new RangeError("missing text");if(text.length>10000)throw new RangeError("text too long");
+function analyzeText(text,plan,readings,combinations=false){if(text==null)throw new RangeError("missing text");if(text.length>60000 || text.split("\n").length>2000)
+    throw new RangeError("For analysis, use up to 60,000 characters and 2,000 lines. Your pad text is unchanged.");
   if(plan===""||plan==="free"||plan==null)plan=null;if(plan!=null){plan=String(plan).toUpperCase();if(!PLAN.test(plan))throw new RangeError("invalid plan")}
   const lines=[],parts=[],endingStanzas=[];let stanza=[],groups=[],endings=[];const letter=i=>{
     let label="";do{label=String.fromCharCode(65+i%26)+label;i=Math.floor(i/26)-1}while(i>=0);return label;
@@ -386,7 +405,7 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
     lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match,internal:internalPairs(ws)})}
   if(stanza.length)parts.push(formatScheme(stanza));
   const lyric=text.split("\n").map(raw=>SECTION.test(raw)?"":raw).join("\n");
-  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric.slice(0,10000)),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
+  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
   if(combinations){if(endings.length)endingStanzas.push(endings);out.rhyme_combinations=rhymeCombinations(endingStanzas)}
   if(plan){const[notes,marks]=planMarks(lines,plan);out.plan=plan;out.plan_notes=notes;marks.forEach((mark,i)=>{lines[i].plan=mark})}
   return out}
