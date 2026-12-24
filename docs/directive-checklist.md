@@ -554,7 +554,7 @@ Based on 404ae20. Three local Chromium passes each passed 28 focused cases. Thre
 Based on 4fcc2c9. Three local Chromium runs each passed 29 focused cases. Three comparisons each preserved all 443,381 default rows and three 48-case order checks verified both delivery settings. 17.19 covers the modeled comparison only. See [acceptance evidence](acceptance.md) for threshold and ordering checks. Listener preference and physical device testing remain open.
 
 - [x] 17.24 Clear obsolete lyric results on analysis failure, discard delayed responses after edits and stop multisyllable matches at missing readings. · **P38**
-- [ ] 17.25 Review estimated end-word rhyme letters, cadence and density for unknown vocabulary and compare alternate line readings.
+- [x] 17.25 Review estimated end-word rhyme letters, cadence and density for unknown vocabulary and compare alternate line readings. · **P186**
 
 ### P38 · December 16, 2026
 

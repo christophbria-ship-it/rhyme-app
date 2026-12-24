@@ -341,7 +341,10 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
       if(typed!==norm && typed.replace(/['‐‑-]/g,"")===norm.replaceAll("'",""))restored.add(norm);
     }
     const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
-    const notes=[readingNote,estimateNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
+    const ambiguous=d.lines.some(line=>line.words.some(w=>w.known&&w.selected==null&&
+      window.soundData?.()?.W?.info.get(w.norm)?.prons.length>1));
+    const readingBasis=ambiguous?"Scheme may use alternative dictionary readings; cadence and density use the first reading unless a reading is chosen.":"";
+    const notes=[readingNote,estimateNote,readingBasis,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Unknown readings count as zero and break vowel runs.">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
   }catch(e){
     if(seq!==padSeq)return;

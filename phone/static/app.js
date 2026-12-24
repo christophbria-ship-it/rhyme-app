@@ -219,7 +219,10 @@ async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.v
       if(typed!==norm && typed.replace(/['‐‑-]/g,"")===norm.replaceAll("'",""))restored.add(norm);
     }
     const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
-    const notes=[estimateNote,readingNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
+    const ambiguous=d.lines.some(line=>line.words.some(w=>w.known&&w.selected==null&&
+      window.soundData?.()?.W?.info.get(w.norm)?.prons.length>1));
+    const readingBasis=ambiguous?"Scheme may use alternative dictionary readings; cadence and density use the first reading unless a reading is chosen.":"";
+    const notes=[estimateNote,readingNote,readingBasis,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
   }catch(e){if(seq===padSeq){renderCombinations([]);padLines.replaceChildren();$('#internalCount').textContent='0';$('#internalList').replaceChildren();window.songSheet?.scan(null);$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}}
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});

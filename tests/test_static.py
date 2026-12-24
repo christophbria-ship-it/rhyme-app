@@ -9386,3 +9386,37 @@ def test_pending_word_bank_survives_immediate_reload(browser, site_url, scope):
             expect(editor.locator("#bankBox [data-bank-pending]")).to_be_hidden()
             assert editor.evaluate("key=>sessionStorage.getItem(key+':pending-v1')",key) is None
             expect(owner.locator("#bankCount")).to_have_text("0" if removing else "1")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_unknown_and_alternate_line_reading_review(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        p=ctx.new_page()
+        p.goto(site_url+scope+"?w=forget")
+        expect(p.locator("#status strong")).to_have_text("forget",timeout=30000)
+        ctx.set_offline(True)
+        p.locator("#t-pad").tap()
+        for text in ["seed\nread\nred", "read\nseed\n\nread\nred",
+                     "wind\nmind\nsinned", "night\nzzqxnight\nlight",
+                     "zzqxnight\nzzqxnight\nlight", "zzqx motion\nocean",
+                     "I will faaaall\nDown the wall\nSay goooodbyeee\nTouch the sky\nLet it goooo\nFalling snow",
+                     "night\nzzqxné\nlight", "night vlog light\nzzqxlight"]:
+            p.fill("#pad",text)
+            want=engine.analyze(text)
+            expect(p.locator("#padLines li")).to_have_count(len(text.split("\n")),timeout=30000)
+            actual=p.evaluate("""async text=>(await fetch("api/analyze",{
+                method:"POST",body:JSON.stringify({text})})).json()""",text)
+            assert actual==want, text
+            for row in actual["lines"]:
+                for word in row["words"]:
+                    if not word["known"]:
+                        assert word["stress"]=="?"*word["syllables"]
+            expect(p.locator("#pad")).to_have_value(text)
+        p.fill("#pad","seed\nread\nred")
+        expect(p.locator("#scheme")).to_have_text("Scheme AAB")
+        expect(p.locator("#padStats")).to_contain_text("Scheme may use alternative dictionary readings")
+        p.fill("#pad","zzqxnight\nlight")
+        expect(p.locator("#scheme")).to_have_text("Scheme AB")
+        expect(p.locator("#padStats")).to_contain_text("Unknown sounds do not count toward rhyme matches")
+        expect(p.locator("#density")).to_contain_text("0.00")
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")

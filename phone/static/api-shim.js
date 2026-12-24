@@ -288,6 +288,57 @@ function expandNumbers(text) {
       return fraction ? spoken + " point " + digits(fraction) : spoken;
     });
 }
+// Only runs of three or more letters signal a held sound. Keep ordinary
+// doubles intact and prune impossible spellings before extending a prefix.
+function hasPrefix(sorted, prefix) {
+  let lo = 0, hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sorted[mid] < prefix) lo = mid + 1;
+    else hi = mid;
+  }
+  return sorted[lo]?.startsWith(prefix);
+}
+
+function heldWord(raw, W, choices) {
+  const word = raw.toLowerCase();
+  if (W.info.get(word)?.conf === "dict") return raw;
+  let prefixes = [""], start = 0;
+  for (const run of word.matchAll(/([a-z])\1{2,}/g)) {
+    const fixed = word.slice(start, run.index);
+    start = run.index + run[0].length;
+    const next = [];
+    for (const prefix of prefixes) {
+      const single = prefix + fixed + run[1];
+      if (!hasPrefix(W.sorted, single)) continue;
+      next.push(single);
+      if (hasPrefix(W.sorted, single + run[1])) next.push(single + run[1]);
+    }
+    if (!next.length) return raw;
+    prefixes = next;
+  }
+  let best = raw, frequency = -1;
+  for (const prefix of prefixes) {
+    const candidate = prefix + word.slice(start);
+    const info = W.info.get(candidate);
+    if (!info || info.conf === "g2p") continue;
+    if (choices && !W.lex.caseOnly.has(candidate) && (info.pos.length || info.freq >= 4.5))
+      choices.push(candidate);
+    if (info.freq > frequency) {
+      best = candidate;
+      frequency = info.freq;
+    }
+  }
+  return best;
+}
+
+function heldReading(text, W, choices) {
+  const held = /([a-z])\1{2,}/i;
+  if (!held.test(text)) return text;
+  if (/^[a-z]+$/i.test(text)) return heldWord(text, W, choices);
+  return text.replace(/[a-z]+/gi, word => held.test(word) ? heldWord(word, W) : word);
+}
+
 const TOKEN=/(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-zÀ-ÖØ-öø-ÿ])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-zÀ-ÖØ-öø-ÿ])))?[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]*(?:[-‐‑][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]+)*)/g;
 // Preserve capital N, unrelated initials, punctuation and hyphen boundaries.
 function quoteTitles(text){
@@ -304,6 +355,12 @@ function performedText(text){
     (match,rock,rhythm,drum)=>match.endsWith("n")?(rock||rhythm||drum)+"'n'":match);
 }
 const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
+function lookupTokens(text){
+  const spoken=performedText(text);
+  if(!spoken.includes("‘"))return expandNumbers(heldReading(lookupText(spoken), W)).match(TOKEN)||[];
+  return (expandNumbers(spoken).match(TOKEN)||[]).map(token=>heldReading(lookupText(token), W));
+}
+
 function caseKey(raw){const bare=raw.replace(/\./g,""),entry=bare.length===2?W.lex.reviewedWords.get([...bare.toLowerCase()].join(".")+"."):null;return entry?.case_forms?.includes(raw)?[...bare.toLowerCase()].join(".")+".":raw.toLowerCase()}
 function abbreviationKey(raw){const bare=raw.endsWith(".")?raw.slice(0,-1):raw;return W.lex.reviewedWords.get(bare)?.register==="Written abbreviation"?bare:raw}
 function lyricKey(raw){
@@ -315,7 +372,7 @@ function lyricKey(raw){
   return W.lex.aliases.get(word)||word;
 }
 
-function wordInfo(raw,choice){let w=lyricKey(raw);let[pl,guessed]=w?prons(w):[[],true];let selected,base;
+function wordInfo(raw,choice){let w=lyricKey(heldReading(lookupText(raw), W));let[pl,guessed]=w?prons(w):[[],true];let selected,base;
   if(choice&&(choice.norm===w||choice.norm===window.SoundSearch?.alternateSpelling?.(w))){
     const entry=W.info.get(choice.norm),index=entry?.prons.findIndex(p=>p.join(" ")===choice.phones);
     if(index>=0&&entry.conf!=="g2p"){base=w;w=choice.norm;pl=[entry.prons[index]];guessed=false;selected=index}
@@ -654,7 +711,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none"&&!x.forced;delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text,lines){const seq=[],ends=[];const words=lines?lines.flatMap(line=>line.words):(expandNumbers(performedText(text||"")).match(TOKEN)||[]);for(const raw of words){const w=lines?raw.norm:lyricKey(raw);const entry=W.info.get(w);if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}const pl=entry.prons;
+function rhymeDensity(text,lines){const seq=[],ends=[];const words=lines?lines.flatMap(line=>line.words):lookupTokens(text||"");for(const raw of words){const w=lines?raw.norm:lyricKey(raw);const entry=W.info.get(w);if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}const pl=entry.prons;
     const vs=pl.length?pl[raw.selected??0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
