@@ -88,7 +88,7 @@ CONTRACTION_FORMS = frozenset(CONTRACTION_DATA["forms"])
 INFORMAL_BASES = frozenset("""
     driving striving riding hiding crying flying dreaming screaming missing kissing
     turning burning breaking shaking leaving believing praying staying chasing racing
-    loving shoving
+    loving shoving fucking shitting
 """.split())
 
 

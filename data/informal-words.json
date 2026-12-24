@@ -68,5 +68,130 @@
     "phones": "Y IY1 T", "pos": ["interj", "v"], "register": "Slang",
     "meaning": "To fling something, or an exclamation of excitement.",
     "source": "Merriam-Webster and Cambridge Dictionary", "url": "https://www.merriam-webster.com/dictionary/yeet"
+  },
+  "shite": {
+    "phones": "SH AY1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "A vulgar term for excrement or something regarded as worthless.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/shite"
+  },
+  "shat": {
+    "phones": "SH AE1 T",
+    "pos": [
+      "v"
+    ],
+    "register": "Offensive",
+    "meaning": "Past tense and past participle of the vulgar verb shit.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/shat"
+  },
+  "batshit": {
+    "phones": "B AE1 T SH IH2 T",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Describes extremely irrational behavior, excitement or anger.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/batshit"
+  },
+  "douchebag": {
+    "phones": "D UW1 SH B AE2 G",
+    "pos": [
+      "n"
+    ],
+    "register": "US offensive slang",
+    "meaning": "An insulting term for an obnoxious person.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/douchebag"
+  },
+  "chickenshit": {
+    "phones": "CH IH1 K AH0 N SH IH2 T",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Describes cowardice or petty conduct; also an insult for a coward.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/chickenshit"
+  },
+  "apeshit": {
+    "phones": "EY1 P SH IH2 T",
+    "pos": [
+      "adj"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Describes someone becoming wildly excited or angry.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/apeshit"
+  },
+  "mindfuck": {
+    "phones": "M AY1 N D F AH2 K",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "A disorienting experience or the act of psychologically confusing someone.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/mindfuck"
+  },
+  "dipshit": {
+    "phones": "D IH1 P SH IH2 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar insult",
+    "meaning": "An insulting term for a person regarded as incompetent or foolish.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/dipshit"
+  },
+  "badass": {
+    "phones": "B AE1 D AE2 S",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · sometimes impolite",
+    "meaning": "A formidable person or something admired for its toughness or skill.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/badass"
+  },
+  "smartass": {
+    "phones": "S M AA1 R T AE2 S",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Informal · sometimes vulgar",
+    "meaning": "Someone who ostentatiously displays knowledge or cleverness to annoy others.",
+    "source": "Collins Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/smartass"
+  },
+  "motherfucking": {
+    "phones": "M AH1 DH ER0 F AH2 K IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Very offensive",
+    "meaning": "A strong vulgar intensifier, often expressing anger.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/motherfucking"
+  },
+  "clusterfuck": {
+    "phones": "K L AH1 S T ER0 F AH0 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "An exceptionally chaotic situation caused by mistakes or poor organization.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/clusterfuck"
   }
 }

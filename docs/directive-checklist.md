@@ -71,7 +71,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.3 Uncommon English
 - [ ] 2.4 Slang
 - [ ] 2.5 Street terminology
-- [ ] 2.6 Profanity
+- [x] 2.6 Profanity · **P136**
 - [ ] 2.7 Explicit language
 - [ ] 2.8 Regional expressions
 - [x] 2.9 Contractions · **P133**
@@ -950,3 +950,7 @@ Both offline formats expose the 14 reviewed source entries, 22 derived informal 
 ### P135 · Unconventional match identification
 
 Both offline formats label reviewed rare entries, informal and derived readings, capitalized entries, similar spelling, and sound changes separately from rhyme classification. Three repetitions of ten tests passed 30/30. See [acceptance evidence](acceptance.md).
+
+### P136 · Reviewed profanity vocabulary
+
+Verified 73 common profane words and variants, 12 individually sourced entries, eight corrections to previously estimated readings and two derived performance forms. Three repetitions of ten browser cases passed; 169 Python and eight navigation regressions also passed. Broader explicit terminology and vocabulary expansion remain separate. See [acceptance evidence](acceptance.md).

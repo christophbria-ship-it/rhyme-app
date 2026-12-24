@@ -65,7 +65,7 @@ viewButtons.forEach(b=>b.addEventListener('click',()=>{
 try{if(deviceStore.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function allowSuggestion(text){return !($('#clean')?.checked && window.SoundSearch?.hasProfanity(text))}
-function closeSug(){sugSeq++;clearTimeout(sugTimer);sug.hidden=true;sugIdx=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
+function closeSug(){sugSeq++;clearTimeout(sugTimer);sug.hidden=true;sug.replaceChildren();sugIdx=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 q.addEventListener('input',()=>{closeSug();const v=q.value.trim();if(v)sugTimer=setTimeout(()=>loadSug(v,sugSeq),120)});
 async function loadSug(v,seq){
   if(document.activeElement!==q)return;

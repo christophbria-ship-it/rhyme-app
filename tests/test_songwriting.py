@@ -166,7 +166,7 @@ def test_informal_verb_readings(engine, a, b):
 
 def test_reviewed_bare_performances(engine):
     forms = """drivin strivin ridin hidin cryin flyin dreamin screamin missin kissin
-               turnin burnin breakin shakin leavin believin prayin stayin racin shovin""".split()
+               turnin burnin breakin shakin leavin believin prayin stayin racin shovin shittin""".split()
     double = {root + ending for root in ("could", "should", "would") for ending in ("ntve", "n'tve", "nt've")}
     compounds = {"rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"}
     assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms) | double | compounds
@@ -177,7 +177,7 @@ def test_reviewed_bare_performances(engine):
         response = engine.rhymes(raw, verified_words=True)
         assert response["reading"] == target and response["confidence"] == "derived"
         assert response["perfect"] == engine.rhymes(target, verified_words=True)["perfect"]
-    for raw in ["lovin", "chasin", "talkin", "robin", "cousin", "within"]:
+    for raw in ["lovin", "chasin", "talkin", "robin", "cousin", "within", "fuckin"]:
         assert engine.word_info(raw)["norm"] == raw
     assert not engine.word_info("zzqxridin")["known"]
     for a, b in zip(forms[:18:2], forms[1:18:2]):

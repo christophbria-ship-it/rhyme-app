@@ -3448,7 +3448,7 @@ def test_bare_performances_offline(browser, site_url, engine):
     expect(page.locator("#q")).to_have_value("ridin")
     expect(page.locator("#results [data-w=\"hidin'\"]").first).to_be_visible()
     forms = sorted(w for w in engine.lookup_aliases.keys() - engine.lyric_aliases.keys() if w.endswith("in"))
-    assert len(forms) == 20
+    assert len(forms) == 21
     page.evaluate("""async forms => {
       const {W} = soundData();
       for (const word of forms) {
@@ -6718,7 +6718,7 @@ def test_reviewed_contractions_are_verified_without_rewriting_ambiguous_spelling
 def test_reviewed_derived_performance_readings_across_formats(browser, site_url, engine, scope):
     from build_index import INFORMAL_BASES, DOUBLE_CONTRACTIONS
     expected={}
-    assert len(INFORMAL_BASES)==22 and len(DOUBLE_CONTRACTIONS)==3
+    assert len(INFORMAL_BASES)==24 and len(DOUBLE_CONTRACTIONS)==3
     for base in INFORMAL_BASES:
         target=base[:-1]+"'"
         entry=engine.info[target]
@@ -6833,3 +6833,76 @@ def test_unconventional_match_badges_and_sources_offline(browser, site_url, scop
         for width in (320,360,412):
             page.set_viewport_size({"width":width,"height":780})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_profanity_inventory_offline(browser, site_url, engine, scope):
+    from build_index import INFORMAL_WORDS
+    sourced="shite shat batshit douchebag chickenshit apeshit mindfuck dipshit badass smartass motherfucking clusterfuck".split()
+    standard=("fuck fucker fucking fucked fucks motherfucker motherfuckers shit shits shitted shitting shitty "
+              "bullshit bullshitting horseshit asshole assholes arse arses arsehole arseholes bastard bastards "
+              "bitch bitches bitching bitchy piss pisses pissed pissing prick pricks dick dicks dickhead dickheads "
+              "wank wanks wanking wanker wankers bollocks damn damned damning goddamn goddamned crap crappy "
+              "crapped crapping cunt cunts twat twats jackass dumbass deadass fuckin' shittin'").split()
+    expected={}
+    for word in sourced+standard:
+        assert engine.verified_result_word(word),word
+        expected[word]=engine.info[word]["prons"]
+    for word in sourced:
+        assert INFORMAL_WORDS[word]["phones"] in expected[word],word
+        assert INFORMAL_WORDS[word]["source"] and INFORMAL_WORDS[word]["url"].startswith("https://")
+    pairs=[["night","shite","light"],["cat","shat","hat"],["luck","fuck","duck"],
+           ["hit","shit","fit"],["ham","damn","jam"],["itch","bitch","pitch"],
+           ["grass","ass","class"],["kiss","piss","miss"],["lick","dick","pick"],
+           ["lick","prick","pick"],["hunt","cunt","punt"],["clucking","fucking","ducking"]]
+    for query,peer,_ in pairs:
+        assert peer in {x["word"] for x in engine.rhymes(query,limit=5000,verified_words=True)["perfect"]},(query,peer)
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=night")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        context.set_offline(True)
+        page.evaluate("""async ({expected,pairs,sourced})=>{
+            const {W,verifiedResultWord}=soundData();
+            for(const [word,readings] of Object.entries(expected)){
+                const q=SoundSearch.resolve(word,W);
+                if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+                    !readings.every(p=>W.info.get(word).prons.some(x=>x.join(" ")===p))||
+                    !SoundSearch.hasProfanity(word))
+                    throw Error("Missing profanity or incorrect reading "+word);
+            }
+            for(const word of sourced){
+                const entry=W.lex.informalWords.get(word);
+                if(!entry?.source||!entry.url||!entry.register)throw Error("Missing source "+word);
+            }
+            for(const word of ["class","glass","Dickens","cocktail","prickly","douche","swank","damnation","shatter","bassist"])
+                if(SoundSearch.hasProfanity(word))throw Error("False profanity classification "+word);
+            for(const word of ["douche bag","douche-bags","SHAT","fuckin'","shittin'"])
+                if(!SoundSearch.hasProfanity(word))throw Error("Missing profanity classification "+word);
+            for(const [query,peer,neutral] of pairs){
+                const all=(await SoundSearch.run(query,{kind:"Words",range:0,clean:false})).rows;
+                const clean=(await SoundSearch.run(query,{kind:"Words",range:0,clean:true})).rows;
+                if(!all.some(x=>x.word===peer&&x.strength===100)||
+                    clean.some(x=>x.word===peer)||!clean.some(x=>x.word===neutral))
+                    throw Error("Incorrect controlled match "+query+"/"+peer+"/"+neutral);
+            }
+        }""",{"expected":expected,"pairs":pairs,"sourced":sourced})
+        page.tap("#filters summary")
+        page.locator("#range").fill("0")
+        row=page.locator('#results [data-w="shite"]')
+        expect(row).to_be_visible()
+        expect(row).to_contain_text("Offensive slang")
+        row.tap()
+        info=row.locator("..").locator(".info")
+        expect(info.get_by_role("link",name="Cambridge Dictionary")).to_have_attribute("href",INFORMAL_WORDS["shite"]["url"])
+        page.check("#clean")
+        expect(row).to_have_count(0)
+        expect(page.locator('#results [data-w="light"]')).to_be_visible()
+        page.uncheck("#clean")
+        expect(row).to_be_visible()
+        page.fill("#q","doucheb")
+        expect(page.locator('#sug [data-w="douchebag"]')).to_be_visible()
+        page.press("#q","Escape")
+        page.check("#clean")
+        page.fill("#q","doucheba")
+        expect(page.locator('#sug [data-w="douchebag"]')).to_have_count(0)
