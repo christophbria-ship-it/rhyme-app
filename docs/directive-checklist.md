@@ -87,7 +87,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.19 Acronyms · **P145**
 - [x] 2.20 Compound words · **P146**
 - [x] 2.21 Hyphenated words · **P147**
-- [x] 2.22 Numbers pronounced aloud across formats · **P70**
+- [ ] 2.22 Numbers pronounced aloud across formats · Reopened P176 after preview numeric analysis failed; correction pending
 - [x] 2.23 Recognizable non-dictionary expressions · **P148**
 - [x] 2.24 Commonly spoken phonetic variations · **P149**
 - [x] 2.25 American English coverage · **P161**
@@ -366,7 +366,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.27 Measure exact-ending consistency · **A**
 - [x] 12.28 Measure actual rhyme accuracy against independently reviewed examples · **P82**
 - [x] 12.29 Measure sample coverage and empty searches · **A**
-- [ ] 12.30 Measure vocabulary coverage by category
+- [x] 12.30 Measure vocabulary coverage by category · **P176**
 - [ ] 12.31 Measure result relevance
 - [ ] 12.32 Measure search speed on representative device profiles
 - [x] 12.33 Measure accessibility · **P175**
