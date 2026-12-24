@@ -44,7 +44,8 @@ def audit():
                     raise RuntimeError("Full Chromium required; headless shell is insufficient")
                 with log.open("wb") as output:
                     proc=subprocess.Popen([str(executable),f"--user-data-dir={profile}",
-                        "--remote-debugging-port=0","--no-first-run","--no-default-browser-check",
+                        "--remote-debugging-port=0","--enable-devtools-pwa-handler",
+                        "--no-first-run","--no-default-browser-check",
                         "--no-sandbox","--disable-dev-shm-usage","--disable-background-networking",
                         "--disable-component-update","--disable-sync",
                         "--no-proxy-server",
