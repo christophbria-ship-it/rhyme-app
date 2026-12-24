@@ -58,13 +58,30 @@ async function until(sessionId,expression,description){
   }
   throw Error("Timed out: "+description);
 }
+// PWA.launch returns a tab target in newer Chromium. Runtime and Page
+// domains live on its page target. Discover the newly created page explicitly.
+async function pageTarget(returned, known, url){
+  const deadline=Date.now()+20000;
+  while(Date.now()<deadline){
+    const {targetInfos}=await send("Target.getTargets");
+    const direct=targetInfos.find(t=>t.targetId===returned&&t.type==="page");
+    if(direct)return direct.targetId;
+    const child=targetInfos.find(t=>t.type==="page"&&!known.has(t.targetId)&&t.url===url);
+    if(child)return child.targetId;
+    await sleep(250);
+  }
+  throw Error("No page target for "+returned+" "+url);
+}
 const observations=[],installed=new Set();
 try{
   const version=await send("Browser.getVersion");
   for(const suffix of ["","phone/"]){
     const url=base+suffix,identity=new URL(suffix?"/words-that-kind-of-sound-similar-test":"/",url).href;
-    const {targetId}=await send("Target.createTarget",{url});
+    const initial=new Set((await send("Target.getTargets")).targetInfos.map(t=>t.targetId));
+    const created=await send("Target.createTarget",{url});
+    const targetId=await pageTarget(created.targetId,initial,url);
     const {sessionId}=await send("Target.attachToTarget",{targetId,flatten:true});
+    console.log("Opened page target",targetId,url);
     await until(sessionId,"!!window.RHYME_READY && !!navigator.serviceWorker?.controller","service worker ready");
     await evaluate(sessionId,"window.RHYME_READY.then(()=>true)");
     const m=await send("Page.getAppManifest",{},sessionId),manifest=m.manifest;
@@ -74,9 +91,13 @@ try{
     const errors=(await send("Page.getInstallabilityErrors",{},sessionId)).installabilityErrors;
     assert(!errors.length,JSON.stringify(errors));
     await send("PWA.install",{manifestId:identity,installUrlOrBundleUrl:url});installed.add(identity);
+    console.log("Installed",identity);
     const state=await send("PWA.getOsAppState",{manifestId:identity});
+    const beforeLaunch=new Set((await send("Target.getTargets")).targetInfos.map(t=>t.targetId));
     const launched=await send("PWA.launch",{manifestId:identity});
-    const {sessionId:app}=await send("Target.attachToTarget",{targetId:launched.targetId,flatten:true});
+    const appTarget=await pageTarget(launched.targetId,beforeLaunch,url);
+    console.log("Launched app target",launched.targetId,"page",appTarget);
+    const {sessionId:app}=await send("Target.attachToTarget",{targetId:appTarget,flatten:true});
     await until(app,"location.href==="+JSON.stringify(url)+" && !!window.RHYME_READY","standalone launch");
     await evaluate(app,"window.RHYME_READY.then(()=>true)");
     assert(await evaluate(app,"matchMedia('(display-mode: standalone)').matches"),"Not standalone");
