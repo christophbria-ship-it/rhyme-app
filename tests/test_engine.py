@@ -387,3 +387,26 @@ def test_documented_street_and_hiphop_vocabulary(engine):
     for a,b in [("homie","homey"),("bling","sing"),("swag","bag"),("opp","top"),("opps","tops"),("diss","kiss")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_regional_expressions(engine):
+    from build_index import DOCUMENTED_WORDS
+    words="y'all yinz yous youse chuffed knackered gobsmacked bairn craic eejit arvo bogan dinkum nowt owt summat toonie".split()
+    for word in words:
+        entry=DOCUMENTED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert entry["phones"] in engine.info[word]["prons"]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+        if entry.get("override_pos"):
+            assert not engine.info[word]["pos"]
+    assert engine.info["craic"]["prons"]==["K R AE1 K"]
+    assert "Y AO2 L" in engine.info["y'all"]["prons"]
+    assert "Y AA1 L" in engine.info["y'all"]["prons"]
+    for a,b in [("yinz","pins"),("yous","youse"),("chuffed","stuffed"),("craic","crack"),("nowt","owt"),("toonie","loony")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+    original="Y’all, yinz, youse\nNowt and summat\nCraic and a toonie"
+    data=engine.analyze(original)
+    assert "\n".join(r["text"] for r in data["lines"])==original
+    assert all(w["known"] for r in data["lines"] for w in r["words"])

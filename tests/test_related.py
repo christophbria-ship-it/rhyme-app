@@ -216,7 +216,9 @@ def test_association_candidates_require_current_pronunciation(engine):
                 accepted+=1
             else:
                 rejected.add(text)
-    assert (audited,accepted)==(15448,15245)
+    assert (audited,accepted)==(15448,15246)
+    # Restored documented Northern idiom following the reviewed nowt reading.
+    assert association_phrase_reading("there's nowt so queer as folk","DH EH1 R Z N AW1 T S OW0 K W IH1 R AE0 Z F OW1 K".split(),engine.info,engine.lookup_aliases)
     assert "off-the-cuff" in rejected  # older AO1 compound sequence superseded by the reviewed AA2 reading
     assert {"we'll get throught it","ala pend that note","hittin every stop"}<=rejected
     assert association_phrase_reading("from the get-go","F R AH1 M DH AH0 G EH1 T G OW1".split(),engine.info)

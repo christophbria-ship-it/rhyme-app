@@ -73,7 +73,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.5 Street terminology · **P152**
 - [x] 2.6 Profanity · **P136**
 - [x] 2.7 Explicit language · **P137**
-- [ ] 2.8 Regional expressions
+- [x] 2.8 Regional expressions · **P153**
 - [x] 2.9 Contractions · **P133**
 - [x] 2.10 Informal pronunciations · **P134**
 - [ ] 2.11 Historical words

@@ -918,5 +918,159 @@
     "source": "Dictionary.com slang guide; CMUdict regular plural",
     "url": "https://www.dictionary.com/culture/acronyms/opp",
     "plural_of": "opp"
+  },
+  "y'all": {
+    "phones": "Y AA1 L",
+    "pos": [],
+    "register": "US regional informal · plural pronoun",
+    "meaning": "A form of you used when speaking to several people.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/y-all",
+    "override_pos": true
+  },
+  "yinz": {
+    "phones": "Y IH1 N Z",
+    "pos": [],
+    "register": "Western Pennsylvania English · plural pronoun",
+    "meaning": "A form of you addressed to more than one person.",
+    "source": "Barbara Johnstone, The History of Yinz and the Outlook for Pittsburghese (2013); Merriam-Webster",
+    "url": "https://web.stanford.edu/class/linguist159/restricted/readings/Johnstone2013.pdf#page=4",
+    "override_pos": true
+  },
+  "yous": {
+    "phones": "Y UW1 Z",
+    "pos": [],
+    "register": "Regional colloquial English · plural pronoun",
+    "meaning": "A form of you addressed to more than one person.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/yous",
+    "override_pos": true
+  },
+  "youse": {
+    "phones": "Y UW1 Z",
+    "pos": [],
+    "register": "Regional colloquial English · plural pronoun; also other readings",
+    "meaning": "An alternate spelling of the plural pronoun yous.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/yous",
+    "override_pos": true
+  },
+  "chuffed": {
+    "phones": "CH AH1 F T",
+    "pos": [
+      "adj"
+    ],
+    "register": "UK informal",
+    "meaning": "Happy or proud about something.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/chuffed"
+  },
+  "knackered": {
+    "phones": "N AE1 K ER0 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "UK slang",
+    "meaning": "Exhausted; also broken or worn out.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/knackered"
+  },
+  "gobsmacked": {
+    "phones": "G AA1 B S M AE0 K T",
+    "pos": [
+      "adj"
+    ],
+    "register": "British informal",
+    "meaning": "Utterly astonished or temporarily speechless.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/gobsmacked"
+  },
+  "bairn": {
+    "phones": "B EH1 R N",
+    "pos": [
+      "n"
+    ],
+    "register": "Scottish and Northern English",
+    "meaning": "A child.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bairn"
+  },
+  "craic": {
+    "phones": "K R AE1 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Irish English",
+    "meaning": "Fun, sociable conversation or lively entertainment.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/craic"
+  },
+  "eejit": {
+    "phones": "IY1 JH IH0 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Irish English · humorous",
+    "meaning": "A foolish person, often used teasingly.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/eejit"
+  },
+  "arvo": {
+    "phones": "AA1 R V OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Australian informal",
+    "meaning": "Afternoon.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/arvo"
+  },
+  "bogan": {
+    "phones": "B OW1 G AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Australian informal · derogatory",
+    "meaning": "An insulting term for a person regarded as uncultured or unsophisticated.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bogan"
+  },
+  "dinkum": {
+    "phones": "D IH1 NG K AH0 M",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Australian and New Zealand informal",
+    "meaning": "Genuine, or genuinely; often used in fair dinkum.",
+    "source": "Cambridge pronunciation; Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/dinkum"
+  },
+  "nowt": {
+    "phones": "N AW1 T",
+    "pos": [],
+    "register": "Northern English · pronoun",
+    "meaning": "Nothing.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/nowt",
+    "override_pos": true
+  },
+  "owt": {
+    "phones": "AW1 T",
+    "pos": [],
+    "register": "Northern English · pronoun",
+    "meaning": "Anything.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/owt",
+    "override_pos": true
+  },
+  "summat": {
+    "phones": "S AH1 M AH0 T",
+    "pos": [],
+    "register": "UK colloquial · pronoun",
+    "meaning": "Something.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/summat",
+    "override_pos": true
   }
 }

@@ -77,4 +77,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 47 | 2.3 | ✅ P150 — 14 verified uncommon words, three new spellings and 11 corrected estimated readings |
 | 48 | 2.4 | ✅ P151 — 14 source-backed contemporary slang terms verified, 6 newly indexed spellings |
 | 49 | 2.5 | ✅ P152 — 16 source-backed street/hip-hop terms, slang plural and six restored expressions |
-| 50 | 2.8 | Regional expressions: audit sourced neighborhood and regional vocabulary with regional labels |
+| 50 | 2.8 | ✅ P153 — 17 region-labeled expressions, true pronoun eligibility, one restored idiom |
+| 51 | 2.11 | Historical words: verify documented historically marked vocabulary |

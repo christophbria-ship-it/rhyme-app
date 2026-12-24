@@ -1504,7 +1504,10 @@ def test_phone_contraction_lookup(browser, site_url, engine):
         assert expected in items and items == engine.suggest(prefix, verified_words=True)
     assert "dogs'" not in engine.suggest("dogs’", verified_words=True)
     page.fill("#q", "don’")
-    page.locator("#sug [role=option]", has_text="don't").tap(timeout=5000)
+    # Both don't and the attested conversational don'tcha now match
+    # this prefix; choose the exact requested contraction, not a substring.
+    expect(page.locator("#sug [role=option]", has_text=re.compile(r"^don'tcha$"))).to_have_count(1)
+    page.locator("#sug [role=option]", has_text=re.compile(r"^don't$")).tap(timeout=5000)
     expect(page.locator("#q")).to_have_value("don't")
     expect(page.locator("#q")).to_have_attribute("aria-expanded", "false")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=15000)
@@ -7757,6 +7760,51 @@ def test_documented_street_and_hiphop_vocabulary_offline(browser, site_url, engi
         expect(box).to_contain_text("Flashy jewelry")
         expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",DOCUMENTED_WORDS["bling"]["url"])
         original="Homie, dawg, shawty\nBling and swag\nAn emcee facing opps"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_regional_expressions_offline(browser, site_url, engine, scope):
+    from build_index import DOCUMENTED_WORDS
+    words="y'all yinz yous youse chuffed knackered gobsmacked bairn craic eejit arvo bogan dinkum nowt owt summat toonie".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=crack")
+        expect(page.locator("#status strong")).to_have_text("crack",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word)||
+               (entry.override_pos&&W.info.get(word).pos.length))
+              throw Error("Unverified regional expression "+word);
+          }
+          for(const [a,b] of [["yinz","pins"],["yous","youse"],["chuffed","stuffed"],["craic","crack"],["nowt","owt"],["toonie","loony"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:DOCUMENTED_WORDS[w] for w in words})
+        page.tap("#filters summary")
+        page.fill("#maxl","5")
+        page.fill("#q","crack")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("crack",timeout=30000)
+        row=page.locator('#results [data-w="craic"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Irish English")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("sociable conversation")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",DOCUMENTED_WORDS["craic"]["url"])
+        original="Y’all, yinz, youse\nNowt and summat\nCraic and a toonie"
         page.tap("#t-pad")
         page.fill("#pad",original)
         data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
