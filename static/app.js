@@ -110,7 +110,7 @@ function rememberSearch(w){
   if(!w||w.length>80)return;
   try{deviceStore.setItem(HISTORY_KEY,JSON.stringify([w,...recentSearches().filter(x=>x.toLowerCase()!==w.toLowerCase())].slice(0,12)));displayRecent()}catch(e){}
 }
-$('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
+$('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;search({targetTab:"rhymes"});$('#historyBox').open=false}});
 $('#historyClear').addEventListener('click',()=>{try{deviceStore.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
 addEventListener('storage', event => {
   if((event.key===HISTORY_KEY || event.key===null) && event.storageArea===localStorage) displayRecent();
@@ -131,7 +131,8 @@ async function search({lookupMeaning=true,initial=false,targetTab=null}={}){clos
   const dictionary=window.RhymerMeanings;
   if(lookupMeaning)dictionary?.lookup(w);
   if(window.songSheet)return window.songSheet.find(w,request.signal,initial,targetTab);
-  if(targetTab==="rhymes"&&document.body.dataset.tab!=="rhymes"){location.hash="#rhymes";showTab("rhymes")}
+  if(targetTab==="rhymes"){if(document.body.dataset.tab!=="rhymes"){location.hash="#rhymes";showTab("rhymes")}focusActiveTab("rhymes")}
+  else if(document.activeElement===q)focusActiveTab("rhymes");
   const key=w.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
   const p=themeParams(new URLSearchParams({word:key,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
@@ -181,6 +182,10 @@ const init=new URLSearchParams(location.search).get('w');
 
 // ---------------- tabs ----------------
 const TABS=['rhymes','line','pad'];
+// A contextual route must not strand focus in the now-hidden panel or
+// focus the text input (which would raise a mobile keyboard).
+function focusActiveTab(t){if(document.body.dataset.tab===t)$('#t-'+t).focus({preventScroll:true})}
+
 function showTab(t){if(!TABS.includes(t))t='rhymes';
   window.songSheet?.beforeTabChange?.(document.body.dataset.tab,t);
   TABS.forEach(x=>{const tab=$('#t-'+x),selected=x===t;$('#tab-'+x).hidden=!selected;tab.setAttribute('aria-selected',selected);tab.tabIndex=selected?0:-1});

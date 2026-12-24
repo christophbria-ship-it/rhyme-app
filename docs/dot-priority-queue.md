@@ -137,4 +137,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 104 | 17.6 / stress prerequisite | P208 partial — two deterministic concurrency races repaired, 876 related HTTP requests completed across three full stress runs; cold p99 gate still fails. No checkbox. |
 | 105 | 10.9 | ✅ P209 — real 64 KiB/s cold transfers in both formats, three paired final cohorts including paced PWA installation, verified origin outage and retry, preserved SRI and normal stall limits |
 | 106 | 7.8 | ✅ P210 — direct word-bank and draft-ending search, one history entry across tabs, private lyric queries, full readable mobile labels, 75 static and 36 legacy UI passes |
-| 107 | 7.7 | Review keyboard and touch navigation focus on direct routes, browser Back/Forward, error and tab transitions; preserve native mobile keyboard behavior for A16 test |
+| 107 | 7.7 | ✅ P211 — direct search and history focus follows visible tab, keyboard arrow/Home/End and Tab routes, no forced input focus, 99 static + 27 legacy UI checks |
+| 108 | 7.12 | Review initial mobile writer screens: textarea is below first viewport behind tool rows; expose editor first, hide disabled theme controls and preserve all shortcuts and privacy notices |

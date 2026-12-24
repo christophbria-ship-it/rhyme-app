@@ -385,7 +385,13 @@ window.songSheet = (() => {
     const restoreTab = () => {
       const hash = location.hash.slice(1);
       const tab = TABS.includes(hash) ? hash : "rhymes";
-      if (document.body.dataset.tab !== tab) showTab(tab);
+      if (document.body.dataset.tab !== tab) {
+        showTab(tab);
+        focusActiveTab(tab);
+      } else if (tab === "rhymes" && word !== prior &&
+          (document.activeElement === document.body || results.contains(document.activeElement))) {
+        focusActiveTab(tab);
+      }
     };
     const linkedQuery = new URLSearchParams(location.search).get("w");
     const word = linkedQuery ?? privateQuery(event.state?.visit) ?? (event.state?.visit ? "" : prior);
@@ -475,7 +481,7 @@ window.songSheet = (() => {
   }
   function go(word) {
     q.value = word;
-    search();
+    search({targetTab:"rhymes"});
     scrollTo(0, 0);
   }
   function matchSpellingCase(typed, suggestion) {
@@ -560,7 +566,7 @@ window.songSheet = (() => {
     cancelPosition();
     lastVisibleY = 0;
     if (!restoring) draft = null;
-    if (document.activeElement === q) q.blur();
+    if (document.activeElement === q) focusActiveTab("rhymes");
     const changed = word !== prior;
     if (changed) {
       $("#pron").value = "";
@@ -594,6 +600,7 @@ window.songSheet = (() => {
     prior = word;
     restoreFirst = false;
     if (directTabChange) showTab("rhymes");
+    if (targetTab === "rhymes") focusActiveTab("rhymes");
     if (incompatible) {
       showErr("Choose Rhymes only or change Results from My lyric lines.");
       return;
