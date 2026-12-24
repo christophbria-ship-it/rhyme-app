@@ -179,4 +179,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 140 | 17.96 | Partial P246 — 24 identical slow-v-fast sequential comparisons, 72 progressing slow association transfers; phone live-region restored and AX/focus/definition recovery verified. 25 static +317 nonbrowser; real spoken feedback open. |
 | 141 | 17.52 | Partial P247 — observed actual mixed default results, added explicit sense labels/direct reading choice, 108 identical ranking comparisons, 18 static +317 nonbrowser; human ranking review remains open. |
 | 142 | 10.1 | ✅ P248 — compact phone dictionary, 24.45% fewer raw word bytes, 21% quicker paired 4× startup proxy, initial heap regression corrected, 138 paired responses exact, 24 upgrade checks and real slow transfers passed; 30 final static after isolating shared SW fixture, two earlier 20-case passes and one retained failure, +318 nonbrowser. |
-| 143 | 10.2 | Measure the compact phone and remaining bottlenecks under midrange CPU proxy; preserve exact outputs and all speed thresholds. |
+| 143 | 10.2 | ✅ P249 — 30.3% faster paired 2× first result, 69 identical responses, 96/96 warm submissions, adverse p95 retained; 12 audit checks +319 nonbrowser. |
+| 144 | 17.14 | Profile first vowel echo and accent switching, test conservative coda prefilter or other exact optimization; human relevance remains open. |

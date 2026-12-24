@@ -304,7 +304,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 ## 10. Performance and reliability
 
 - [x] 10.1 Optimize for affordable smartphones · **P248**
-- [ ] 10.2 Optimize for midrange smartphones
+- [x] 10.2 Optimize for midrange smartphones · **P249**
 - [ ] 10.3 Local results within 100 ms for typical searches on representative hardware
 - [ ] 10.4 Initial usable interface within two seconds under representative mobile conditions
 - [ ] 10.5 Smooth scrolling through thousands of results

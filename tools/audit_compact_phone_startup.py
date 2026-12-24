@@ -1,6 +1,6 @@
 """Compare the old text-phone build and candidate compact phone build.
 
-Fresh cold, loopback, 4x CPU-throttled mobile browser contexts; no service
+Fresh cold, loopback, configurable CPU-throttled mobile browser contexts; no service
 worker or network throttling here. Record transfer sizes separately. The
 retained heap is measured after explicit Chromium garbage collection.
 """
@@ -31,7 +31,7 @@ def bytes_for(site):
     return {"raw":sum(f.stat().st_size for f in files),
             "gzip":sum(len(gzip.compress(f.read_bytes(),mtime=0)) for f in files)}
 
-def run(before,after):
+def run(before,after,cpu_rate=4):
     rows=[]
     with tempfile.TemporaryDirectory() as temp:
         root=Path(temp)
@@ -49,7 +49,7 @@ def run(before,after):
                                             service_workers="block") as ctx:
                             page=ctx.new_page()
                             cdp=ctx.new_cdp_session(page)
-                            cdp.send("Emulation.setCPUThrottlingRate",{"rate":4})
+                            cdp.send("Emulation.setCPUThrottlingRate",{"rate":cpu_rate})
                             cdp.send("Performance.enable")
                             page.add_init_script(INIT)
                             page.goto(f"http://127.0.0.1:{server.server_port}/{version}/",wait_until="commit")
@@ -91,7 +91,7 @@ def run(before,after):
                                   "index_ms":metrics["marks"]["index-built"]-metrics["marks"]["shards-decoded"]}),file=sys.stderr,flush=True)
                 b.close()
             server.shutdown()
-    report={"protocol":"Cold loopback 4x CPU proxy, three paired widths, no service worker or network throttle; GC-forced JS heap, not handset RAM.",
+    report={"protocol":f"Cold loopback {cpu_rate}x CPU proxy, three paired widths, no service worker or network throttle; GC-forced JS heap, not handset RAM.", "cpu_rate":cpu_rate,
             "word_shard_bytes":{"before":bytes_for(before),"after":bytes_for(after)},"rows":rows}
     return report
 
@@ -100,8 +100,9 @@ if __name__=="__main__":
     p.add_argument("--before",type=Path,required=True)
     p.add_argument("--after",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--cpu",type=float,choices=[1,2,4],default=4)
     args=p.parse_args()
-    report=run(args.before,args.after)
+    report=run(args.before,args.after,args.cpu)
     args.output.write_text(json.dumps(report,indent=2)+"\n")
     for width in (320,360,412):
         old,new=(next(r for r in report["rows"] if r["width"]==width and r["version"]==v) for v in ("before","after"))

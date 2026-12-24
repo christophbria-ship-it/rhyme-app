@@ -1,4 +1,4 @@
-from tools.audit_mobile_search_speed import summarize,p95,PROFILES,QUERIES
+from tools.audit_mobile_search_speed import summarize,p95,PROFILES,QUERIES,select_profiles
 
 
 def test_percentile_and_gate_keep_adverse_latencies():
@@ -23,3 +23,10 @@ def test_fixed_profiles_and_queries_use_distinct_samples():
     assert [p["cpu"] for p in PROFILES]==[1,2,4]
     assert len({q["word"] for q in QUERIES})==16
     assert sum(q["kind"]=="typical" for q in QUERIES)==12
+
+
+def test_profile_selection_preserves_default_and_rejects_unknown():
+    import pytest
+    assert select_profiles()==PROFILES
+    assert select_profiles("midrange-mobile-proxy")==[PROFILES[1]]
+    with pytest.raises(ValueError):select_profiles("nonexistent phone")

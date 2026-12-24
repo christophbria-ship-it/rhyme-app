@@ -30,6 +30,15 @@ QUERIES=[
 ]+[{"word":w,"kind":"edge"} for w in ["orange","banjo","better yet","fogret"]]
 
 
+def select_profiles(profile=None):
+    if profile is None:
+        return list(PROFILES)
+    selected=[p for p in PROFILES if p["id"]==profile]
+    if not selected:
+        raise ValueError("Unknown browser profile")
+    return selected
+
+
 def p95(values):
     if not values:return None
     return round(sorted(values)[math.ceil(.95*len(values))-1],2)
@@ -90,7 +99,8 @@ SEARCH_JS="""async ({word,kind})=>{
 }"""
 
 
-def run(site,repeats):
+def run(site,repeats,profiles=None):
+    profiles=select_profiles() if profiles is None else profiles
     class Quiet(SimpleHTTPRequestHandler):
         def log_message(self,*_):pass
     results=[]
@@ -103,7 +113,7 @@ def run(site,repeats):
                 browser=p.chromium.launch()
                 version=browser.version
                 for trial in range(1,repeats+1):
-                    for prof in PROFILES:
+                    for prof in profiles:
                         for scope in ("","phone/"):
                             with browser.new_context(viewport={"width":prof["width"],"height":prof["height"]},
                                     device_scale_factor=prof["dpr"],has_touch=prof["touch"],is_mobile=prof["touch"]) as context:
@@ -126,22 +136,24 @@ def run(site,repeats):
         finally:
             server.shutdown()
     combined=[]
-    for prof in PROFILES:
+    for prof in profiles:
         for scope in ("static","phone/"):
             samples=[x for r in results if r["profile"]==prof["id"] and r["format"]==scope for x in r["samples"]]
             combined.append({"profile":prof["id"],"format":scope,"summary":summarize(samples)})
     return {"browser":version,"platform":platform.system(),"architecture":platform.machine(),
             "protocol":"Actual submit-to-result-status/DOM while offline after ready dictionary; two animation frames are a paint-opportunity proxy, not hardware display latency. No network throttling or actual device equivalence.",
-            "profiles":PROFILES,"queries":QUERIES,"trials":results,"combined":combined}
+            "profiles":profiles,"queries":QUERIES,"trials":results,"combined":combined}
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site",type=Path,default=ROOT/"site")
     parser.add_argument("--repeats",type=int,default=3)
+    parser.add_argument("--profile",choices=[p["id"] for p in PROFILES])
     args=parser.parse_args()
     if not 1<=args.repeats<=3:raise ValueError("Expected 1–3 fresh trials")
-    print(json.dumps(run(args.site,args.repeats),indent=2))
+    profiles=select_profiles(args.profile)
+    print(json.dumps(run(args.site,args.repeats,profiles),indent=2))
 
 
 if __name__=="__main__":
