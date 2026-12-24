@@ -6356,3 +6356,120 @@ def test_submitted_and_unsent_searches_survive_offline_browser_restart(playwrigh
         expect(page.locator('#results [data-w="regret"]')).to_be_visible()
         expect(page.locator("#prevLine")).to_have_value(line_draft)
         assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_full_offline_pack_supports_local_songwriter_workflow(browser, site_url, scope):
+    from urllib.parse import urlsplit
+    url=site_url+scope
+    original="Love in the night\nLight shines bright"
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,accept_downloads=True) as context:
+        context.grant_permissions(["clipboard-read","clipboard-write"])
+        page=context.new_page()
+        page.goto(url+"?w=forget")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible(timeout=30000)
+        page.tap("#devicePanel summary")
+        page.tap("#pack")
+        expect(page.locator("#packState")).to_contain_text("Saved for offline",timeout=60000)
+        context.set_offline(True)
+        requests=[]
+        page.on("request",lambda req:requests.append(req.url))
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        # Verify every declared data file is actually available and unmodified
+        # while disconnected, rather than trusting the pack completion label.
+        audit=page.evaluate("""async ()=>{
+            const manifest=await (await fetch('offline-files.json')).json();
+            let bytes=0;
+            for(const [path,size,hash] of manifest){
+                const response=await fetch(path);
+                if(!response.ok)throw Error(path+' '+response.status);
+                const data=await response.arrayBuffer();
+                const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
+                if(data.byteLength!==size||actual!==hash)throw Error('Corrupt offline asset: '+path);
+                bytes+=size;
+            }
+            return {count:manifest.length,bytes};
+        }""")
+        assert audit["count"]>=103 and audit["bytes"]>26_000_000,audit
+        page.tap('#results [data-w="regret"]')
+        expect(page.locator("#results .senses")).to_contain_text("WordNet")
+        page.tap('#results .w[data-w="regret"] + .duplicate')
+        page.wait_for_function("async()=>await navigator.clipboard.readText()==='regret'")
+        page.tap('#results .star[data-save="regret"]')
+        expect(page.locator("#bankCount")).to_have_text("1")
+        page.tap("#bankBox summary")
+        page.fill("#collection","Offline song")
+        page.tap("#store")
+        expect(page.locator("#collections button")).to_contain_text("Offline song (1)")
+        page.tap("#bankBox summary")
+        page.select_option("#mode","Related words only")
+        expect(page.locator("#results h2").first).to_have_text("Related words")
+        page.select_option("#mode","Rhymes only")
+        page.fill("#q","nigh")
+        expect(page.locator('#sug [data-w="night"]')).to_be_visible()
+        page.tap('#sug [data-w="night"]')
+        expect(page.locator("#status strong")).to_have_text("night")
+        page.tap("#themebar .switch")
+        page.get_by_role("checkbox",name="Rhymes only").check()
+        expect(page.locator('#results [data-w="light"].on')).to_be_visible()
+        expect(page.locator('#results .w:not(.on)')).to_have_count(0)
+        page.tap("#themebar .switch")
+        page.tap("#t-line")
+        page.tap("#lineSample")
+        expect(page.locator("#lineStatus")).to_contain_text("needs 3 more syllables")
+        expect(page.locator("#lineOut [data-w]").first).to_be_visible()
+        page.tap("#aiGo")
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","fallback",timeout=30000)
+        expect(page.locator("#aiLine")).to_contain_text("offline rhyme suggestions")
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        expect(page.locator("#scheme")).to_contain_text("AA")
+        page.tap("#swapWords summary")
+        expect(page.locator("#swapResults")).to_contain_text("WordNet")
+        page.tap("#beats summary")
+        expect(page.locator("#beats")).to_contain_text("Strong")
+        page.tap("#versions summary")
+        page.tap("#snapshot")
+        expect(page.locator("#versions [role=status]")).to_have_text("Version saved.")
+        page.tap("#padCopy")
+        page.wait_for_function("async text=>await navigator.clipboard.readText()===text",arg=original)
+        page.tap("#padSuno")
+        page.wait_for_function("async text=>await navigator.clipboard.readText()===text",arg=original)
+        with page.expect_download() as dl:
+            page.tap("#padDownload")
+        assert dl.value.path().read_text()==original
+        with page.expect_download() as dl:
+            page.tap("#padSunoDl")
+        assert dl.value.path().read_text()==original
+        page.fill("#pad",original+"\nChanged")
+        page.get_by_role("button",name="Undo edit",exact=True).tap()
+        expect(page.locator("#pad")).to_have_value(original)
+        imported="An imported line ends at night"
+        page.once("dialog",lambda dialog:dialog.accept())
+        page.locator("#importLyrics").set_input_files({"name":"offline.txt","mimeType":"text/plain","buffer":imported.encode()})
+        expect(page.locator("#pad")).to_have_value(imported)
+        saved=page.locator("#versions details").filter(has_text="Saved · Love in the night").first
+        if not saved.evaluate("el=>el.open"):
+            saved.locator("summary").tap()
+        page.once("dialog",lambda dialog:dialog.accept())
+        saved.get_by_role("button",name="Restore version").tap()
+        expect(page.locator("#pad")).to_have_value(original)
+        page.tap("#t-rhymes")
+        page.tap("#filters summary")
+        page.select_option("#kind","My lyric lines")
+        expect(page.locator('#results [data-w="Light shines bright"]')).to_be_visible()
+        page.tap("#t-pad")
+        # No live voice provider is necessary for the other local tools;
+        # actual pronunciation audio has its own handset acceptance check.
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(original,timeout=30000)
+        page.tap("#devicePanel summary")
+        page.tap("#diagnose")
+        report=json.loads(page.locator("#devicePanel pre").inner_text())
+        assert report["online"] is False and original not in json.dumps(report)
+        # Only the expressly requested AI fallback may attempt the configured
+        # external mock endpoint; nothing else needs a live service.
+        external=[r for r in requests if urlsplit(r).netloc not in ("",urlsplit(url).netloc)]
+        assert all(urlsplit(r).netloc=="rhymer-ai.mock.invalid" for r in external),external

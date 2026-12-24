@@ -221,7 +221,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.8 No unnecessary screens
 - [x] 7.9 No horizontal scrolling across six tested result widths · **H**
 - [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
-- [ ] 7.11 No horizontal scrolling in remaining states including zoom · Reopened after P120 hosted 1px overflow; P125 local correction verified, hosted confirmation pending
+- [x] 7.11 No horizontal scrolling in remaining states including zoom · **P125/P128**, all hosted reflow cases passed
 - [ ] 7.12 No clutter
 - [x] 7.13 No excessive animations · **P78**
 - [x] 7.14 No intrusive pop-ups · **P116**
@@ -240,7 +240,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.27 Multiple undo and redo steps for lyric edits · **U**
 - [x] 7.28 Undo saved-word and collection changes · **P34**
 - [x] 7.29 Offline search after service-worker reload · **O**
-- [ ] 7.30 Verify offline coverage of every feasible tool
+- [x] 7.30 Verify offline coverage of every feasible tool · **P128**
 - [x] 7.31 Restore the submitted search automatically · **P70**
 - [x] 7.32 Restore filters automatically · **P70**
 - [ ] 7.33 Restore scroll position automatically · Reopened after P122 hosted delayed-definition restore failure; P126 local correction verified, hosted confirmation pending
