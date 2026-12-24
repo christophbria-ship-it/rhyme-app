@@ -85,4 +85,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 55 | 2.15 | ✅ P158 — 17 technical forms with verified readings, definitions, and corrected accented suffix parity |
 | 56 | 2.16 | ✅ P159 — 17 reviewed proper names, capitalized suggestions/results, no automatic admission of unreviewed names |
 | 57 | 2.17 | ✅ P160 — 17 reviewed geographical names, local pronunciation defaults and regional variant labels |
-| 58 | 2.25 | American English coverage: audit the verified phoneme inventory and representative US rhyme/region contrasts |
+| 58 | 2.25 | ✅ P161 — all 39 North American phoneme categories, 15 stressed-vowel pairs, bounded opt-in US pronunciation switches |
+| 59 | 2.26 | British English coverage: source-reviewed British readings and clearly labeled regional matches |

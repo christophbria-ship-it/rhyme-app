@@ -563,3 +563,30 @@ def test_verified_geographical_names(engine):
     for a,b in [("Seattle","battle"),("Quebec","check"),("Tennessee","see"),("Spokane","can")]:
         assert b in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]}
         assert a.lower() in {r["word"] for r in engine.rhymes(b,limit=5000,verified_words=True)["perfect"]}
+
+def test_american_english_sound_inventory(engine):
+    from build_index import strip
+    from collections import Counter
+    expected_phones=set("AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH".split())
+    eligible=[w for w in engine.words if engine.verified_result_word(w)]
+    counts=Counter(engine.info[w]["conf"] for w in eligible)
+    assert counts["dict"]>=48000 and counts["derived"]>=9000
+    assert set(counts)=={"dict","derived"}
+    assert sum(len(engine.info[w]["prons"])>1 for w in eligible)>=4500
+    actual={strip(p) for w in eligible for pr in engine.info[w]["prons"] for p in pr.split()}
+    assert actual==expected_phones
+    # Representative independently documented US stressed vowel contrasts,
+    # not spelling suffixes. Include all 15 CMU vowel categories.
+    pairs=[("rock","lock","AA"),("cat","hat","AE"),("luck","truck","AH"),
+           ("thought","bought","AO"),("out","doubt","AW"),("light","night","AY"),
+           ("red","bed","EH"),("bird","word","ER"),("day","way","EY"),
+           ("sit","fit","IH"),("see","tree","IY"),("go","show","OW"),
+           ("toy","boy","OY"),("book","look","UH"),("blue","true","UW")]
+    for a,b,vowel in pairs:
+        assert all(any(vowel+"1" in r.split() for r in engine.info[w]["prons"]) for w in (a,b)),(a,b)
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+    assert "caught" in {r["word"] for r in engine.rhymes("cot",limit=5000,verified_words=True)["perfect"]}
+    assert "caught" in {r["word"] for r in engine.rhymes("thought",limit=5000,verified_words=True)["perfect"]}
+    for a,b in [("cot","thought"),("pin","pen"),("pet","pit"),("write","ride"),("writer","rider"),("luck","look")]:
+        assert b not in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]},(a,b)

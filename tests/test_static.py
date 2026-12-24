@@ -8162,3 +8162,50 @@ def test_verified_geographical_names_offline(browser, site_url, engine, scope):
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_american_english_sound_inventory_offline(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=light")
+        expect(page.locator("#status strong")).to_have_text("light",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async expected=>{
+          const {W,verifiedResultWord,strip}=soundData();
+          let verified=0,alternate=0;
+          const phones=new Set();
+          for(const w of W.words)if(verifiedResultWord(w)){
+            verified++;
+            const info=W.info.get(w);
+            if(!["dict","derived"].includes(info.conf))throw Error("Estimated result admitted "+w);
+            if(info.prons.length>1)alternate++;
+            for(const p of info.prons)for(const token of p)phones.add(strip(token));
+          }
+          if(verified!==expected.verified||alternate!==expected.alternate||
+             [...phones].sort().join(" ")!==expected.phones)throw Error("US inventory parity");
+          async function exact(query,target,accent=""){
+            const q=await SoundSearch.run(query,{kind:"Words",range:0,accent});
+            return q.rows.find(r=>r.word===target&&r.strength===100);
+          }
+          for(const [a,b] of [["rock","lock"],["cat","hat"],["luck","truck"],["thought","bought"],
+             ["out","doubt"],["light","night"],["red","bed"],["bird","word"],["day","way"],
+             ["sit","fit"],["see","tree"],["go","show"],["toy","boy"],["book","look"],["blue","true"]]){
+            if(!await exact(a,b)||!await exact(b,a))throw Error("US exact vowel "+a+" / "+b);
+          }
+          if(!await exact("cot","caught")||!await exact("thought","caught"))throw Error("Documented caught variants lost");
+          for(const [accent,a,b,c,d] of [
+            ["Merged","cot","thought","cat","cot"],
+            ["PinPen","pin","pen","pet","pit"],
+            ["Flap","writer","rider","write","ride"]]){
+            for(const [x,y] of [[a,b],[b,a]]){
+              if(await exact(x,y))throw Error("Unrequested merger "+x+" / "+y);
+              const r=await exact(x,y,accent);
+              if(!r||!r.regional)throw Error("Missing opt-in regional label "+accent+" "+x+" / "+y);
+            }
+            if(await exact(c,d,accent))throw Error("Adjustment overgeneralized "+accent+" "+c+" / "+d);
+          }
+          if(await exact("luck","look"))throw Error("US default adopted UK North adjustment");
+        }""",{"verified":sum(engine.verified_result_word(w) for w in engine.words),
+                "alternate":sum(engine.verified_result_word(w) and len(engine.info[w]["prons"])>1 for w in engine.words),
+                "phones":"AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH"})
