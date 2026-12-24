@@ -11294,3 +11294,72 @@ def test_mobile_search_groups_have_consistent_spacing(browser, site_url, scope):
         page.fill("#q","night")
         page.press("#q","Enter")
         expect(page.locator("#status strong")).to_have_text("night")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_primary_local_action_visual_hierarchy_both_palettes(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        for large in (False,True):
+            for dark in (False,True):
+                page.evaluate("""({large,dark})=>{
+                    for(const [id,value] of [['large',large],['night',dark]]){
+                      const el=document.getElementById(id);if(el.checked!==value)el.click();
+                    }
+                  }""",{"large":large,"dark":dark})
+                for width in (320,360,412,800):
+                    page.set_viewport_size({"width":width,"height":780})
+                    for tab in ("rhymes","line","pad"):
+                        page.locator("#t-"+tab).tap()
+                        expect(page.locator("#tab-"+tab)).to_be_visible()
+                        expect(page.locator("#t-"+tab)).to_have_attribute("aria-selected","true")
+                        metrics=page.evaluate("""tab=>{
+                          const get=id=>document.getElementById(id), s=id=>getComputedStyle(get(id)),
+                            r=id=>get(id).getBoundingClientRect();
+                          const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
+                          const ctx=canvas.getContext('2d',{willReadFrequently:true});
+                          const lum=color=>{
+                            ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);
+                            const a=[...ctx.getImageData(0,0,1,1).data].slice(0,3).map(x=>x/255);
+                            return a.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+                              .reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+                          };
+                          const ratio=id=>{
+                            const a=lum(s(id).backgroundColor),b=lum(s(id).color);
+                            return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+                          };
+                          const id=tab==='rhymes'?'go':tab==='line'?'lineGo':'padAI';
+                          const button=r(id);
+                          return {primaryMatches:s('go').backgroundColor===s('lineGo').backgroundColor
+                              &&s('go').color===s('lineGo').color,
+                            secondaryDistinct:s('lineGo').backgroundColor!==s('aiGo').backgroundColor
+                              &&s('go').backgroundColor!==s('padAI').backgroundColor,
+                            secondaryConsistent:s('aiGo').backgroundColor===s('padAI').backgroundColor,
+                            ratios:['go','lineGo','aiGo','padAI'].map(ratio),touch:button.width>=44&&button.height>=44,
+                            visible:button.width>0&&button.height>0,
+                            overflow:document.documentElement.scrollWidth>innerWidth,
+                            editorFirst:tab!=='pad'||r('pad').top<r('padAI').top};
+                        }""",tab)
+                        assert metrics["primaryMatches"] and metrics["secondaryDistinct"] and metrics["secondaryConsistent"],metrics
+                        assert all(v>=4.5 for v in metrics["ratios"]),metrics
+                        assert metrics["touch"] and metrics["visible"] and metrics["editorFirst"] and not metrics["overflow"],metrics
+                        if tab=="line":
+                            expect(page.locator("#aiGo")).to_have_attribute("aria-describedby","lineAIPrivacy")
+                            expect(page.locator("#lineAIPrivacy")).to_be_visible()
+                        if tab=="pad":
+                            expect(page.locator("#padAI")).to_have_attribute("aria-describedby","padAIPrivacy")
+                            expect(page.locator("#padAIPrivacy")).to_be_visible()
+        page.set_viewport_size({"width":320,"height":780})
+        page.locator("#t-line").tap()
+        page.fill("#prevLine","I seek the light")
+        page.fill("#curLine","I still")
+        page.tap("#lineGo")
+        expect(page.locator("#lineStatus")).to_contain_text("needs",timeout=30000)
+        page.locator("#t-pad").tap()
+        page.fill("#pad","I remember the night")
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        expect(page.locator("#pad")).to_have_value("I remember the night")

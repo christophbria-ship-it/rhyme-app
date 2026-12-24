@@ -258,7 +258,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 8.4 Subtle borders around individual results · **P70**
 - [x] 8.5 Comfortable spacing · **P215**
 - [x] 8.6 Excellent contrast in every state · **P119**
-- [ ] 8.7 Clear visual hierarchy
+- [x] 8.7 Clear visual hierarchy · **P217**
 - [ ] 8.8 Refined typography
 - [x] 8.9 Optional dark mode control · **H**
 - [x] 8.10 Adjustable text size control · **H**

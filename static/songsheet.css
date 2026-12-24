@@ -120,6 +120,28 @@ main {
   padding: 8px 14px;
   font-size: 0.95rem;
 }
+/* The local search/suggestion is the primary action, while optional
+   cloud writing remains visibly secondary and explicitly described. */
+#lineGo {
+  background: var(--copper);
+  color: var(--bg);
+}
+#lineGo:hover {
+  background: var(--copper);
+  color: var(--bg);
+  box-shadow: none;
+}
+#aiGo, #padAI {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+#aiGo:hover, #padAI:hover {
+  background: var(--chip);
+  border-color: var(--copper);
+  box-shadow: none;
+}
 button,
 input,
 select,
