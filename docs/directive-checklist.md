@@ -285,7 +285,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 9.3 Remove remaining meaningless results
 - [x] 9.4 Distinguish rhymes from loose associations · **S**
 - [x] 9.5 Flag unconventional pronunciations · **P138**
-- [ ] 9.6 Never fabricate definitions
+- [x] 9.6 Never fabricate definitions · **P140**
 - [x] 9.7 Never fabricate pronunciation data · **P139**
 - [x] 9.8 Remove arbitrary result limits and verify paths beyond the 30-common shortcut · **P76**
 - [ ] 9.9 Make every legitimate match discoverable
@@ -966,3 +966,7 @@ Estimated and partially unresolved queries carry clear row and detail warnings, 
 ### P139 · Do not promote estimates to verified sound evidence
 
 Unknown or estimated readings remain explicit estimates for search exploration, not verified cadence, rhyme density, line suggestions, AI brainstorm verification or line ranking. Python and both offline formats enforce the distinction. Final 18 repeated browser cases and 229 Python/API cases passed after correction; 30 additional repeated regression cases and three parity cases passed. See [acceptance evidence](acceptance.md).
+
+### P140 · Source-backed and integrity-checked definitions
+
+The preview uses the exact same canonical WordNet definition shards and reviewed form references, with embedded hashes. Both formats reject modified data and distinguish absent entries from source outages. Three repetitions of ten cases passed 30/30, and six additional offline/source regressions passed. See [acceptance evidence](acceptance.md).

@@ -1243,7 +1243,6 @@ window.songSheet = (() => {
       return;
     }
     await showSenses(box, x.word);
-    addContractionDetails(box, x.word);
   }
   async function showSenses(box, word) {
     box.textContent = "Looking up senses…";
@@ -1269,6 +1268,7 @@ window.songSheet = (() => {
       console.warn("Definition", err);
       offerLookupRetry(box, "Retry definition", () => showSenses(box, word));
     }
+    addContractionDetails(box, word);
   }
   function formatSenses(senses) {
     return senses.map(([pos, gloss, synonyms, antonyms, examples = []], i) => {

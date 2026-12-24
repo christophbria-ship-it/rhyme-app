@@ -9,7 +9,9 @@ def build(root, out):
         work = Path(directory)
         shutil.copytree(root / "static", work / "static")
         shutil.copytree(root / "phone", work, dirs_exist_ok=True)
-        for name in ("engine.py", "build_index.py"):
+        # Use the same reviewed source definitions and inflection references
+        # in both formats; do not rebuild with the older preview-only lexicon.
+        for name in ("engine.py", "build_index.py", "build_lexicon.py"):
             shutil.copy(root / name, work)
         for name in ("data", "worker"):
             (work / name).symlink_to(root / name, target_is_directory=True)

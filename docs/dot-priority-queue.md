@@ -64,6 +64,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 34 | 2.7 | ✅ P137 — 92 verified explicit/neutral terms, 12 reviewed source records, three derived forms, precise register labels |
 | 35 | 9.5 | ✅ P138 — provisional/partial query labels and details persist across reload; verified explicit reading clears warning |
 | 36 | 9.7 | ✅ P139 — unknown stress and density boundary, known-reading requirement for line suggestions, ranking and AI verification |
-| 37 | 9.6 | Never fabricate definitions |
+| 37 | 9.6 | ✅ P140 — exact source parity, embedded digest validation, explicit absence/outage states and retry in both formats |
 | 38 | 2.37 | Exclude invented words |
 | 39 | 2.36 | Exclude meaningless padding |

@@ -1,6 +1,6 @@
 """Build a fully static version into site/: UI + JSON data shards + in-browser rhyme engine (api-shim.js).
 Deployable to GitHub Pages; lookups run client-side, no server needed."""
-import os, json, pickle, shutil
+import os, json, pickle, shutil, hashlib, base64
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "site"); SHARDS = 8
 d = pickle.load(open(os.path.join(ROOT, "data", "index.pkl"), "rb"))
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(os.path.join(OUT, "data"))
@@ -22,7 +22,6 @@ json.dump({"rare": rare, "supplements": ADDITIONAL_READINGS, "contractions": CON
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
-json.dump({"shards": SHARDS, "words": len(rows)}, open(os.path.join(OUT, "data", "manifest.json"), "w"))
 for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest", "data-sources.html"):
     shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
@@ -49,6 +48,25 @@ open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 import build_lexicon
 build_lexicon.build(OUT, d["info"])
+# Hash the actual produced lexical and definition files. Embed the expected
+# values in the built JS, rather than trusting a mutable cached manifest.
+integrity = {}
+for dp, _, fs in os.walk(os.path.join(OUT, "data")):
+    for filename in sorted(fs):
+        asset = os.path.join(dp, filename)
+        path = os.path.relpath(asset, OUT).replace(os.sep, "/")
+        with open(asset, "rb") as source:
+            integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(source.read()).digest()).decode("ascii")
+manifest = json.dumps({"shards": SHARDS, "words": len(rows), "integrity": integrity}, sort_keys=True)
+with open(os.path.join(OUT, "data", "manifest.json"), "w") as metadata:
+    metadata.write(manifest)
+shim = os.path.join(OUT, "api-shim.js")
+with open(shim, encoding="utf-8") as source:
+    code = source.read()
+if code.count("__PHONE_DICTIONARY_MANIFEST__") != 1:
+    raise ValueError("Missing phone dictionary manifest slot")
+with open(shim, "w", encoding="utf-8") as source:
+    source.write(code.replace("__PHONE_DICTIONARY_MANIFEST__", manifest))
 with open(os.path.join(OUT, "sounds.js"), "wb") as sounds:
     for asset in ("genre-words.js", "sounds.js"):
         with open(os.path.join(ROOT, "static", asset), "rb") as source:
@@ -60,7 +78,6 @@ with open(os.path.join(OUT, "songsheet.js"), "wb") as sheet:
         with open(os.path.join(ROOT, "static", asset), "rb") as source:
             shutil.copyfileobj(source, sheet)
 # service worker: precache list + content-hash version
-import hashlib
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
 # association shards are fetched lazily and cached at runtime by the service worker (not precached)
 assets = ["./"] + [a for a in allfiles if not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]

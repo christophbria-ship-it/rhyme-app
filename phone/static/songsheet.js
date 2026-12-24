@@ -778,28 +778,42 @@ window.songSheet = (() => {
       )
       .join(" · ");
   }
-  const dict = new Map();
-  async function sensesFor(word) {
-    if (!/^[a-z]/.test(word)) return [];
-    try {
-      const letter = word[0];
-      if (!dict.has(letter)) {
+  // Share pending files across result rows and lyric alternatives. Evict
+  // only completed lookups so a fourth letter cannot duplicate a download.
+  const dict = new Map(), pendingDefinitions = new Map();
+  async function definitionEntries(word) {
+    if (!/^[a-z]/.test(word)) return {};
+    const letter = word[0];
+    if (!dict.has(letter) && !pendingDefinitions.has(letter)) {
+      const request = soundData().optionalData(
+        "data/definitions/" + letter + ".json", "json", "WordNet definitions",
+      ).then(entries => {
         if (dict.size >= 3) dict.delete(dict.keys().next().value);
-        dict.set(
-          letter,
-          fetch("data/definitions/" + letter + ".json").then((r) => {
-            if (!r.ok) throw Error(r.status);
-            return r.json();
-          }),
-        );
-      }
-      const entries = await dict.get(letter);
-      const senses = Object.hasOwn(entries, word) ? entries[word] : [];
-      return senses;
-    } catch (e) {
-      dict.delete(word[0]);
-      throw e;
+        dict.set(letter, entries);
+        return entries;
+      }).finally(() => pendingDefinitions.delete(letter));
+      pendingDefinitions.set(letter, request);
     }
+    return dict.get(letter) ?? await pendingDefinitions.get(letter);
+  }
+  async function sensesFor(word) {
+    const entries = await definitionEntries(word);
+    return Object.hasOwn(entries, word) ? entries[word] : [];
+  }
+  const partNames = { n: "noun", v: "verb", adj: "adjective", adv: "adverb", interj: "interjection" };
+  function offerLookupRetry(box, label, lookup) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "ghost";
+    retry.style.minHeight = "48px";
+    retry.textContent = label;
+    retry.onclick = () => {
+      // Keep keyboard focus at this lookup as the button is replaced.
+      box.tabIndex = -1;
+      box.focus({ preventScroll: true });
+      lookup();
+    };
+    box.replaceChildren("WordNet unavailable. Check your connection. ", retry);
   }
   function addContractionDetails(box, word) {
     const data = soundData().W.lex.contractions;
@@ -952,41 +966,46 @@ window.songSheet = (() => {
       box.textContent = rare.meaning;
       return;
     }
+    await showSenses(box, x.word);
+  }
+  async function showSenses(box, word) {
+    box.textContent = "Looking up senses…";
     try {
-      const senses = await sensesFor(x.word);
-      box.innerHTML = senses.length
-        ? senses
-            .map(
-              ([pos, gloss, syn, ant, examples = []], i) =>
-                "<details open><summary>" +
-                esc(({n:"noun", v:"verb", adj:"adjective", adv:"adverb", interj:"interjection"})[pos] || pos) +
-                " · " +
-                (i + 1) +
-                "</summary>" +
-                esc(gloss) +
-                (syn.some(word => !word.includes(" "))
-                  ? "<p>Synonyms · " + esc(syn.filter(word => !word.includes(" ")).join(", ")) + "</p>"
-                  : "") +
-                (syn.some(word => word.includes(" "))
-                  ? "<p>Related expressions · " + esc(syn.filter(word => word.includes(" ")).join(", ")) + "</p>"
-                  : "") +
-                (ant.length
-                  ? "<p>Antonyms · " + esc(ant.join(", ")) + "</p>"
-                  : "") +
-                (examples.length
-                  ? '<ul aria-label="Usage examples">' + examples.map(text => "<li>" + esc(text) + "</li>").join("") + "</ul>"
-                  : "") +
-                "</details>",
-            )
-            .join("") +
-          '<a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a>'
-        : "No WordNet entry for this form.";
+      const entries = await definitionEntries(word);
+      let blocks = formatSenses(Object.hasOwn(entries, word) ? entries[word] : []);
+      if (!blocks && Object.hasOwn(entries._forms || {}, word)) {
+        const references = await Promise.all(entries._forms[word].map(async ([part, root]) => {
+          const senses = (await sensesFor(root)).filter(sense => sense[0] === part);
+          const type = partNames[part] || part;
+          return senses.length ? `<h3>${esc(root)} · base ${esc(type)}</h3>${formatSenses(senses)}` : "";
+        }));
+        blocks = references.join("");
+      }
+      const spelling = entries._spellings?.[word];
+      if (blocks && spelling)
+        blocks = "<p>Also spelled " + esc(spelling) + "</p>" + blocks;
+      box.innerHTML = blocks
+        ? blocks + '<a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a>'
+        : "<p>No WordNet entry for this form.</p>";
+      if (!blocks) window.RhymerMeanings?.addResultLookup(box, word);
     } catch (err) {
-      dict.delete(x.word[0]);
       console.warn("Definition", err);
-      box.textContent = "Definition unavailable. Reconnect and reopen.";
+      offerLookupRetry(box, "Retry definition", () => showSenses(box, word));
     }
-    addContractionDetails(box, x.word);
+    addContractionDetails(box, word);
+  }
+  function formatSenses(senses) {
+    return senses.map(([pos, gloss, synonyms, antonyms, examples = []], i) => {
+      const terms = synonyms.filter(word => !word.includes(" "));
+      const phrases = synonyms.filter(word => word.includes(" "));
+      const list = (label, values) => values.length
+        ? `<p>${label} · ${esc(values.join(", "))}</p>` : "";
+      const use = examples.length
+        ? `<ul aria-label="Usage examples">${examples.map(text => `<li>${esc(text)}</li>`).join("")}</ul>` : "";
+      const name = partNames[pos] || pos;
+      return `<details open><summary>${esc(name)} · ${i + 1}</summary>${esc(gloss)}${
+        list("Synonyms", terms)}${list("Related expressions", phrases)}${list("Antonyms", antonyms)}${use}</details>`;
+    }).join("");
   }
   document.addEventListener("click", (e) => {
     const button = e.target.closest("[data-search]");

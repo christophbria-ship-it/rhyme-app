@@ -726,8 +726,10 @@ async function optionalData(path,format,label){
   const retry=failedAssets.has(path);
   const timer=setTimeout(()=>controller.abort(),retry?30000:5000);
   try{
+    const integrity=manifest.integrity[path];
+    if(!integrity)throw Error("No verified asset digest for "+path);
     const response=await realFetch(new URL(path,document.baseURI),{
-      signal:controller.signal, integrity:manifest.integrity[path],
+      signal:controller.signal, integrity,
       cache:retry?"reload":"default"
     });
     if(!response.ok)throw Error("HTTP "+response.status);

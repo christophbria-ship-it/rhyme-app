@@ -4185,23 +4185,24 @@ def test_wrong_emotion_and_phrase_content(browser, site_url):
     page.close()
 
 
-def test_definition_integrity_retry(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_definition_integrity_retry(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
     page.reload()
     row = page.locator('[data-w="regret"]').first
     expect(row).to_be_visible(timeout=30000)
     # A valid JSON response with the expected size and a changed gloss.
-    page.evaluate("""async () => {
-      const name = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+    page.evaluate("""async prefix => {
+      const name = (await caches.keys()).find(k => new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k));
       const cache = await caches.open(name);
       const url = 'data/definitions/r.json';
       const text = await (await fetch(url, {cache:"no-store"})).text();
       const altered = text.replace('sadness associated with some wrong', 'WRONG!! associated with some wrong');
       if (text === altered || text.length !== altered.length) throw Error('fixture');
       await cache.put(url, new Response(altered));
-    }""")
+    }""", "phone-rhymer-" if scope else "rhymer-")
     page.context.set_offline(True)
     page.locator("#q").fill("unsent verse")
     row.tap()
@@ -4684,16 +4685,22 @@ def test_all_available_word_details_open_in_one_tap(browser, site_url, scope):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
-def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_dictionary_reference_exposes_senses_and_base_forms_offline(browser, site_url, scope):
     context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True)
     page = context.new_page()
-    page.goto(site_url + "?w=sent")
+    page.goto(site_url + scope + "?w=sent")
     page.wait_for_function("!!navigator.serviceWorker.controller")
 
     def show(word, result):
         page.fill("#q", word)
         page.press("#q", "Enter")
         expect(page.locator("#status strong")).to_have_text(word)
+        if scope:
+            if not page.locator("#filters").evaluate("el=>el.open"):
+                page.tap("#filters summary")
+            page.fill("#start",{"went":"W","plates":"P","hot":"HH","cat":"K"}[result])
+            page.press("#start","Tab")
         row = page.locator(f'[data-w="{result}"]')
         row.tap(timeout=8000)
         return row.locator("..").locator(".info")
@@ -4774,7 +4781,8 @@ def test_closed_compound_spellings_and_senses_offline(browser, site_url, engine,
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
-def test_result_definition_lookup_sends_only_the_chosen_word(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_result_definition_lookup_sends_only_the_chosen_word(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 800}, has_touch=True)
     requests = []
 
@@ -4790,12 +4798,13 @@ def test_result_definition_lookup_sends_only_the_chosen_word(browser, site_url):
             }]})
 
     page.route("https://en.wiktionary.org/api/rest_v1/page/definition/**", dictionary)
-    page.goto(site_url + "?w=plant")
+    page.goto(site_url + scope + "?w=plant")
     expect(page.locator("#status strong")).to_have_text("plant", timeout=30000)
     page.tap("#filters summary")
     page.fill("#start", "K")
     page.locator("#start").press("Tab")
-    expect(page.locator("#status")).to_contain_text("8 results")
+    if not scope:
+        expect(page.locator("#status")).to_contain_text("8 results")
     result = page.locator("[data-w=\"can't\"]")
     result.tap(timeout=8000)
     box = result.locator("..").locator(".senses")
@@ -7118,3 +7127,43 @@ def test_line_tools_do_not_promote_estimated_readings(browser, site_url, engine,
         page.fill("#pad","zzzqx motion\nocean")
         expect(page.locator("#beats .links")).to_contain_text("2 matching syllables")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+def test_phone_rejects_unverified_lexical_metadata_before_showing_definitions(browser, site_url):
+    page=browser.new_page(service_workers="block",viewport={"width":320,"height":780},has_touch=True)
+    def altered(route):
+        response=route.fetch()
+        data=response.json()
+        data["informal_words"]["sesh"]["meaning"]="Fabricated definition fixture."
+        route.fulfill(json=data)
+    page.route("**/phone/data/lex.json",altered)
+    page.goto(site_url+"phone/?w=fresh")
+    expect(page.locator("#status")).to_have_attribute("data-state","error",timeout=30000)
+    assert page.evaluate("soundData().W===null")
+    expect(page.locator("#results .w")).to_have_count(0)
+    page.unroute("**/phone/data/lex.json")
+    page.reload()
+    expect(page.locator("#status strong")).to_have_text("fresh",timeout=30000)
+    row=page.locator('#results [data-w="sesh"]')
+    row.tap()
+    expect(row.locator("..").locator(".senses")).to_contain_text("time spent practicing")
+    expect(row.locator("..").locator(".senses")).not_to_contain_text("Fabricated definition fixture")
+    page.close()
+
+def test_phone_definition_source_bytes_and_embedded_digests(site_url):
+    import base64
+    import hashlib
+    from pathlib import Path
+    root=Path(ROOT)/"site"
+    manifest=json.loads((root/"phone/data/manifest.json").read_text())
+    shim=(root/"phone/api-shim.js").read_text()
+    assert "__PHONE_DICTIONARY_MANIFEST__" not in shim
+    for letter in "abcdefghijklmnopqrstuvwxyz":
+        path=f"data/definitions/{letter}.json"
+        payload=(root/"phone"/path).read_bytes()
+        assert payload==(root/path).read_bytes(),path
+        digest="sha256-"+base64.b64encode(hashlib.sha256(payload).digest()).decode("ascii")
+        assert manifest["integrity"][path]==digest and digest in shim,path
+    for path in ("data/lex.json","data/words-0.json"):
+        payload=(root/"phone"/path).read_bytes()
+        digest="sha256-"+base64.b64encode(hashlib.sha256(payload).digest()).decode("ascii")
+        assert manifest["integrity"][path]==digest and digest in shim,path

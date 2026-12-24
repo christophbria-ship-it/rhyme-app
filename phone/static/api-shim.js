@@ -57,11 +57,29 @@ function consSim(a,b){if(a.length!==b.length||!a.length)return 0;let tot=0;
     else{const p=x[x.length-1],q=y[y.length-1];sc=p===q?1:FAM[p]===FAM[q]?0.8:MANNER[p]===MANNER[q]?0.6:0.2;if(x.length!==y.length)sc*=0.8}
     tot+=sc}return tot/a.length}
 function matched(a,b){a=a.map(strip);b=b.map(strip);let n=0;for(let i=1;i<=Math.min(a.length,b.length);i++){if(a[a.length-i]!==b[b.length-i])break;if(VOWELS.has(a[a.length-i]))n++}return n}
+const phoneManifest=__PHONE_DICTIONARY_MANIFEST__;
+function integrityFor(path){const digest=phoneManifest.integrity[path];if(!digest)throw Error("No verified asset digest for "+path);return digest}
+const failedAssets=new Set();
+async function optionalData(path,format,label){
+  const controller=new AbortController(),retry=failedAssets.has(path);
+  const timer=setTimeout(()=>controller.abort(),retry?30000:5000);
+  try{
+    const response=await fetch(new URL(path,document.baseURI),{signal:controller.signal,integrity:integrityFor(path),cache:retry?"reload":"default"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const data=await response[format]();failedAssets.delete(path);return data;
+  }catch(error){failedAssets.add(path);window.deviceHealth?.log(label,error);throw Error(label+" unavailable",{cause:error})}
+  finally{clearTimeout(timer)}
+}
+async function bootstrapFile(path){
+  const response=await fetch(new URL(path,document.baseURI),{integrity:integrityFor(path)});
+  if(!response.ok)throw Error("Cannot load "+path);
+  return response.json();
+}
 let W=null;const ready=(async()=>{
-  const base=new URL('data/',document.baseURI),man=await(await fetch(new URL('manifest.json',base))).json();
-  const themeData=fetch(new URL('themes.json',base)).then(r=>r.ok?r.json():{}).catch(e=>{console.warn('Themes unavailable',e);return {}});
-  const lexData=fetch(new URL('lex.json',base)).then(r=>r.json());
-  const parts=await Promise.all([...Array(man.shards).keys()].map(async i=>{const r=await fetch(new URL(`words-${i}.json`,base));if(!r.ok)throw new Error('data load failed');return r.json()}));
+  const man=phoneManifest;
+  const themeData=bootstrapFile("data/themes.json").catch(e=>{console.warn('Themes unavailable',e);return {}});
+  const lexData=bootstrapFile("data/lex.json");
+  const parts=await Promise.all([...Array(man.shards).keys()].map(i=>bootstrapFile(`data/words-${i}.json`)));
   const words=[],info=new Map(),alternate=new Map();
   const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
@@ -504,5 +522,5 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,performedText,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,optionalData,performedText,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();
