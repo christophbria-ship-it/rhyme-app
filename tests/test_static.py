@@ -10429,15 +10429,17 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
     from pathlib import Path
     cohort=json.loads((Path(ROOT)/"docs/generated-reading-cohort-p202.json").read_text())["cohort"]
     audit=json.loads((Path(ROOT)/"docs/generated-reading-audit-p202.json").read_text())["records"]
+    deltas=json.loads((Path(ROOT)/"docs/generated-reading-p252-delta.json").read_text())
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=mix")
         expect(page.locator("#status strong")).to_have_text("mix",timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
-        outcome=page.evaluate("""async ([cohort,audit])=>{
+        outcome=page.evaluate("""async ([cohort,audit,deltas])=>{
           const {W,verifiedResultWord}=soundData();
           const byWord=new Map(audit.map(row=>[row.word,row]));
+          const byDelta=new Map(deltas.map(row=>[row.word,row]));
           let admitted=0,alias=0,withheld=0,receiver=0;
           for(const row of cohort){
             const w=row.word,record=byWord.get(w),info=W.info.get(w);
@@ -10446,7 +10448,15 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
               throw Error("Index differs "+w);
             const response=await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"1"}));
             const exact=await response.json();
-            if(exact.perfect_total!==record.after_verified_exact_query_count)throw Error("Verified query differs "+w);
+            let expected=record.after_verified_exact_query_count;
+            const delta=byDelta.get(w);
+            if(delta){
+              if(delta.before!==expected||delta.added.join()!=="beignet"||delta.removed.length)throw Error("Unexpected delta "+w);
+              expected=delta.after;
+              const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
+              if(!all.perfect.some(row=>row.word==="beignet"))throw Error("Missing reviewed addition "+w);
+            }
+            if(exact.perfect_total!==expected)throw Error("Verified query differs "+w);
             if(row.decision==="admit_source_reviewed"){
               const q=await SoundSearch.run(w,{kind:"Words",range:0});
               if(q.estimated||q.missing.length||!q.variants.some(p=>p.join(" ")===row.source_recorded_phones[0]))
@@ -10480,7 +10490,7 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
           const analysis=await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json();
           if(analysis.lines.map(line=>line.text).join("\\n")!==text)throw Error("Changed original lyrics");
           return {admitted,alias,withheld,receiver};
-        }""",[cohort,audit])
+        }""",[cohort,audit,deltas])
         assert outcome=={"admitted":36,"alias":13,"withheld":8,"receiver":25}
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -12291,3 +12301,46 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
         for observed,expected in zip(result,reference["rows"],strict=True):
             digest=hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()
             assert len(observed)==expected["count"] and digest==expected["sha256"],(scope,expected["query"],expected["options"])
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_forget_loanwords_offline(browser,site_url,scope):
+    fixtures={
+        "briquette":"B R IH0 K EH1 T", "coquette":"K OW0 K EH1 T",
+        "cuvette":"K Y UW0 V EH1 T", "galette":"G AH0 L EH1 T",
+        "raclette":"R AE0 K L EH1 T", "soubrette":"S UW0 B R EH1 T",
+        "noisette":"N W AH0 Z EH1 T", "beignet":"B EH2 N Y EY1",
+    }
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        result=page.evaluate("""async fixtures=>{
+          const {W}=soundData();
+          const opts={range:0,mode:"Rhymes only",focus:"End rhyme",kind:"Words"};
+          const words=await SoundSearch.run("forget",opts);
+          const exact=new Set(words.rows.map(r=>r.word));
+          for(const [w,reading] of Object.entries(fixtures)){
+            const record=W.info.get(w);
+            if(!record||record.conf!=="dict"||!record.prons.some(p=>p.join(" ")===reading))
+              throw Error("Unverified reading "+w);
+            if(exact.has(w)!==(w!=="beignet"))throw Error("Strict membership "+w);
+            const reverse=await SoundSearch.run(w,opts);
+            if(reverse.rows.some(r=>r.word==="forget")!==(w!=="beignet"))
+              throw Error("Reverse strict membership "+w);
+          }
+          return exact.size;
+        }""",fixtures)
+        assert result>=7
+        page.locator("#filters summary").tap()
+        page.select_option("#kind","Words")
+        page.select_option("#sort","alpha")
+        page.locator("#range").press("Home")
+        page.locator("#filters summary").tap()
+        row=page.locator('#results [data-w="cuvette"]')
+        expect(row).to_be_visible(timeout=30000)
+        row.tap()
+        expect(row.locator("..").locator(".info")).to_contain_text("Merriam-Webster")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

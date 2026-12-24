@@ -5651,5 +5651,95 @@
     "additional_sources": [
       "https://www.collinsdictionary.com/dictionary/english/quran"
     ]
+  },
+  "briquette": {
+    "phones": "B R IH0 K EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "Compressed fuel block, commonly made from charcoal or other combustible material.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/briquette"
+  },
+  "coquette": {
+    "phones": "K OW0 K EH1 T",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "General English",
+    "meaning": "A flirtatious person; also a kind of small hummingbird. As a verb, to flirt.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/coquette"
+  },
+  "cuvette": {
+    "phones": "K Y UW0 V EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Laboratory terminology",
+    "meaning": "Small sample container used in laboratory measurements, often transparent.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/cuvette"
+  },
+  "galette": {
+    "phones": "G AH0 L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Food terminology",
+    "meaning": "A flat French pancake or rustic flat pastry.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/galette"
+  },
+  "raclette": {
+    "phones": "R AE0 K L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Food terminology",
+    "meaning": "Swiss melted-cheese dish; also the cheese traditionally used to prepare it.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/raclette",
+    "alternate_phones": [
+      "R AA0 K L EH1 T"
+    ]
+  },
+  "soubrette": {
+    "phones": "S UW0 B R EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Theatre and opera",
+    "meaning": "A comic theatrical role, its performer, or a light soprano in comic opera.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/soubrette"
+  },
+  "noisette": {
+    "phones": "N W AH0 Z EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Food terminology",
+    "meaning": "A compact cut of meat prepared as a small portion.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/noisette",
+    "alternate_phones": [
+      "N W AA0 Z EH1 T"
+    ]
+  },
+  "beignet": {
+    "phones": "B EH2 N Y EY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Food terminology; French loanword",
+    "meaning": "A fried pastry or fritter, especially a New Orleans powdered-sugar pastry.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/beignet",
+    "alternate_phones": [
+      "B EY2 N Y EY1"
+    ]
   }
 }

@@ -931,12 +931,20 @@ def test_common_generated_reading_cohort_p202(engine):
     assert sum(row["decision"]=="retain_input_alias" for row in cohort)==13
     assert sum(row["decision"]=="withhold_estimate" for row in cohort)==8
     by_word={r["word"]:r for r in audit["records"]}
+    deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p252-delta.json").read_text())}
     for row in cohort:
         w=row["word"];i=engine.info[w];a=by_word[w]
         assert i["prons"]==a["after_phones"] and i["conf"]==a["after_confidence"]
         assert engine.verified_result_word(w)==a["verified_result_eligible"]
         query=engine.rhymes(w,verified_words=True,limit=1)
-        assert query["perfect_total"]==a["after_verified_exact_query_count"]
+        delta=deltas.get(w)
+        expected=a["after_verified_exact_query_count"]
+        if delta:
+            assert delta["before"]==expected and delta["added"]==["beignet"] and not delta["removed"]
+            expected=delta["after"]
+            actual={x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]}
+            assert "beignet" in actual
+        assert query["perfect_total"]==expected
         if row["decision"]=="admit_source_reviewed":
             assert w in REVIEWED_WORDS and REVIEWED_WORDS[w]["url"]==row["source"]
             assert i["conf"]=="dict" and engine.verified_result_word(w)
