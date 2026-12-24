@@ -367,7 +367,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.28 Measure actual rhyme accuracy against independently reviewed examples · **P82**
 - [x] 12.29 Measure sample coverage and empty searches · **A**
 - [x] 12.30 Measure vocabulary coverage by category · **P176**
-- [ ] 12.31 Measure result relevance
+- [x] 12.31 Measure result relevance · **P178**
 - [ ] 12.32 Measure search speed on representative device profiles
 - [x] 12.33 Measure accessibility · **P175**
 - [x] 12.34 Measure memory usage · **P81**
