@@ -12530,3 +12530,34 @@ def test_reviewed_instrument_and_self_possessive_rhymes_offline(browser,site_url
         row=page.locator('#results [data-w="blue"]')
         expect(row).to_be_visible(timeout=30000)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_music_terms_p259_offline(browser,site_url,scope):
+    words=["theremin","tabla","bouzouki","balalaika","cimbalom","cymbalom",
+           "kalimba","gamelan","castanet","castanets","ocarina","euphonium","vibraphone","djembe"]
+    from pathlib import Path
+    source=json.loads((Path(ROOT)/"data/reviewed-words.json").read_text())
+    readings={w:source[w]["phones"] for w in words}
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=ocarina")
+        expect(page.locator("#status strong")).to_have_text("ocarina",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async readings=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [w,p] of Object.entries(readings)){
+            const i=W.info.get(w),r=W.lex.reviewedWords.get(w);
+            if(!i||i.conf!==(w==="castanets"?"derived":"dict")||i.prons[0].join(" ")!==p||!verifiedResultWord(w)||!r?.url)
+              throw Error("Unverified reading "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return new Set(result.rows.map(r=>r.word));
+          }
+          for(const [a,b] of [["ocarina","ballerina"],["castanets","regrets"],["cimbalom","cymbalom"],["didgeridoo","didjeridoo"],["corvee","corvée"]]){
+            if(!(await exact(a)).has(b)||!(await exact(b)).has(a))throw Error("Missing reciprocal "+a+" "+b);
+          }
+        }""",readings)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

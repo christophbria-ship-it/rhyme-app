@@ -189,4 +189,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 150 | 17.6 | Partial P256 — three current baseline full local failures, 6,462 exact paired signature-cache responses, three candidate full regressions rejected; unchanged gate and production source. |
 | 151 | 10.3 | Partial P257 — corrected callback regression, 162 exact paired cases, primary UI median 44.85→31.25ms/p95 87.9; adverse phone candidate rejected. 260747-reading oracle and P253 historical phrase count delta fixed. 21 static +326 core. |
 | 152 | 9.3 | Partial P258 — 114 query cases; fixed incorrect didgeridoo OW1, verified alternate spelling/plurals and reciprocal UW rhymes. Removed fields’ self-possessive duplicate only; 22 static +326 core. Remaining unclassified provenance open. |
-| 153 | 9.9 | Review source-supported same-lexeme alternate spelling self-match grouping and relevant music-term pronunciation coverage; preserve legitimate matches. |
+| 153 | 9.9 | Partial P259 — 14 reviewed musical words, 11 corrected/expanded readings, 2 new spellings, 57 exact historic query sets unchanged; legitimate alternate spellings retained/ labeled, 24 static +327 core. |
+| 154 | 7.19 / 10.5 | Recheck current continuous long-list rendering and profile bottlenecks, preserving all ranks, navigation, and original timing gates. |

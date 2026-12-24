@@ -5816,5 +5816,152 @@
     "source": "Merriam-Webster; regular voiced plural of reviewed base",
     "url": "https://www.merriam-webster.com/dictionary/didgeridoo",
     "plural_of": "didjeridoo"
+  },
+  "theremin": {
+    "phones": "TH EH1 R AH0 M AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Electronic instrument played by moving the hands near its antennas without touching them.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/theremin"
+  },
+  "tabla": {
+    "phones": "T AA1 B L AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "South Asian percussion instrument consisting of two hand drums.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/tabla"
+  },
+  "bouzouki": {
+    "phones": "B UW0 Z UW1 K IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Long-necked plucked string instrument used in Greek music.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/bouzouki"
+  },
+  "balalaika": {
+    "phones": "B AE2 L AH0 L AY1 K AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Russian string instrument with a triangular body, played by plucking.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/balalaika"
+  },
+  "cimbalom": {
+    "phones": "S IH1 M B AH0 L AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Hungarian hammered dulcimer.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/cimbalom"
+  },
+  "cymbalom": {
+    "phones": "S IH1 M B AH0 L AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Alternate spelling · musical instrument",
+    "meaning": "Alternate spelling of cimbalom.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/cimbalom"
+  },
+  "kalimba": {
+    "phones": "K AH0 L IH1 M B AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Instrument whose metal tines are plucked with the thumbs.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/kalimba",
+    "alternate_phones": [
+      "K AA0 L IH1 M B AH0"
+    ]
+  },
+  "gamelan": {
+    "phones": "G AE1 M AH0 L AE2 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical ensemble",
+    "meaning": "Indonesian ensemble centered on percussion instruments.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/gamelan",
+    "alternate_phones": [
+      "G AE1 M AH0 L AA2 N"
+    ]
+  },
+  "castanet": {
+    "phones": "K AE2 S T AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Small handheld percussion instrument that clicks when snapped together.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/castanet"
+  },
+  "castanets": {
+    "phones": "K AE2 S T AH0 N EH1 T S",
+    "pos": [
+      "n"
+    ],
+    "register": "Regular plural",
+    "meaning": "Plural of castanet.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/castanets",
+    "plural_of": "castanet"
+  },
+  "ocarina": {
+    "phones": "AA2 K AH0 R IY1 N AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Small vessel-shaped wind instrument with finger holes.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/ocarina"
+  },
+  "euphonium": {
+    "phones": "Y UW0 F OW1 N IY0 AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Low-pitched valved brass instrument.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/euphonium"
+  },
+  "vibraphone": {
+    "phones": "V AY1 B R AH0 F OW2 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Mallet percussion instrument with tuned metal bars and resonators.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/vibraphone"
+  },
+  "djembe": {
+    "phones": "JH EH1 M B EY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "West African goblet-shaped hand drum.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/djembe"
   }
 }

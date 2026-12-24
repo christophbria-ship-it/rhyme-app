@@ -976,3 +976,36 @@ def test_reviewed_given_names_preserve_explicit_opt_in(engine):
     assert not expected.keys() & words(verified_words=True)
     assert not expected.keys() & words(line_names=False)
     assert expected.keys() <= words(line_names=True)
+
+
+def test_reviewed_music_terms_and_alternate_spellings_p259(engine):
+    from build_index import REVIEWED_WORDS
+    readings = {
+        "theremin": "TH EH1 R AH0 M AH0 N",
+        "tabla": "T AA1 B L AH0",
+        "bouzouki": "B UW0 Z UW1 K IY0",
+        "balalaika": "B AE2 L AH0 L AY1 K AH0",
+        "cimbalom": "S IH1 M B AH0 L AH0 M",
+        "cymbalom": "S IH1 M B AH0 L AH0 M",
+        "kalimba": "K AH0 L IH1 M B AH0",
+        "gamelan": "G AE1 M AH0 L AE2 N",
+        "castanet": "K AE2 S T AH0 N EH1 T",
+        "castanets": "K AE2 S T AH0 N EH1 T S",
+        "ocarina": "AA2 K AH0 R IY1 N AH0",
+        "euphonium": "Y UW0 F OW1 N IY0 AH0 M",
+        "vibraphone": "V AY1 B R AH0 F OW2 N",
+        "djembe": "JH EH1 M B EY0",
+    }
+    for word, phones in readings.items():
+        assert engine.info[word]["prons"][0] == phones
+        assert engine.info[word]["conf"] == ("derived" if word == "castanets" else "dict")
+        assert engine.verified_result_word(word)
+        assert REVIEWED_WORDS[word]["meaning"] and REVIEWED_WORDS[word]["url"].startswith("https://")
+    def exact(word):
+        return {r["word"] for r in engine.rhymes(word, verified_words=True, limit=5000)["perfect"]}
+    for a,b in [("ocarina","ballerina"),("castanets","regrets"),
+                ("cimbalom","cymbalom"),("didgeridoo","didjeridoo"),
+                ("corvee","corvée")]:
+        assert b in exact(a) and a in exact(b), (a,b)
+    assert "Alternate spelling" in REVIEWED_WORDS["cymbalom"]["register"]
+    assert "Alternate spelling" in REVIEWED_WORDS["didjeridoo"]["register"]
