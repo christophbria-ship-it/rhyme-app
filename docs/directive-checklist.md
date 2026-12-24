@@ -395,7 +395,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 13.12 Handle routine technical decisions without repeated interruptions
 - [x] 13.13 Commit meaningful verified improvements to the connected development branch · **P75**
 - [ ] 13.14 Deploy to the live application only if later authorized
-- [ ] 13.15 Maintain version history
+- [x] 13.15 Maintain version history · **P172**
 - [ ] 13.16 Maintain backups
 - [x] 13.17 Verify rollback capability · **P88**
 - [ ] 13.18 Never deploy known broken functionality

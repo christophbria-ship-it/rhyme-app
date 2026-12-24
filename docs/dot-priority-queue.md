@@ -96,4 +96,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 66 | 2.33 | ✅ P169 — 15 reviewed Indian, South African, Singapore and Caribbean English terms with labeled readings and coverage limits |
 | 67 | 2.38 | ✅ P170 — reject stale association-vowel matches and topical grammar padding; preserve normal rhymes |
 | 68 | 5.14 | ✅ P171 — optional verified line-ending sound groups, alternate readings and 405-line coverage |
-| 69 | 13.15 | Audit and document preserved version history for the development branch |
+| 69 | 13.15 | ✅ P172 — audit 202 retained commits and 135 checklist versions; no deleted or changed requirements |
+| 70 | 13.16 | Verify an independently restorable Git backup of the development checkpoint |
