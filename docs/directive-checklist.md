@@ -94,7 +94,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.26 British English coverage · **P162**
 - [x] 2.27 Scottish English coverage · **P163**
 - [x] 2.28 Irish English coverage · **P164**
-- [ ] 2.29 Australian English coverage
+- [x] 2.29 Australian English coverage · **P165**
 - [ ] 2.30 Canadian English coverage
 - [ ] 2.31 New Zealand English coverage
 - [ ] 2.32 Yorkshire English coverage

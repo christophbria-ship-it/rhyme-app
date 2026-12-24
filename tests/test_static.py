@@ -8376,3 +8376,53 @@ def test_verified_irish_english_readings_offline(browser, site_url, engine, scop
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_australian_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="ambo servo drongo chook ute esky bludger dunny rort bikkie bickie mozzie larrikin footy firie tradie sook strewth barbie".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=pesky")
+        expect(page.locator("#status strong")).to_have_text("pesky",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !r.suggestions.includes(word))throw Error("Unverified Australian reading "+word);
+          }
+          for(const [a,b] of [["chook","look"],["dunny","funny"],["bikkie","bickie"],["tradie","lady"],["sook","book"],["strewth","truth"],["esky","pesky"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+          const readings=W.info.get("rort").prons.map(p=>p.join(" "));
+          for(const [reading,yes,no] of [["R AO1 T","thought","court"],["R AO1 R T","court","thought"]]){
+            const q=await SoundSearch.run("rort",{kind:"Words",range:0,pron:String(readings.indexOf(reading))});
+            if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))throw Error("Rort variant "+reading);
+          }
+          if(W.info.get("footy").prons.map(p=>p.join(" ")).join("|")!=="F UH1 T IY0")throw Error("Footy guess retained");
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        row=page.locator('#results [data-w="esky"]')
+        expect(row).to_contain_text("Esky")
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Australian English trademark")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("insulated cooler")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["esky"]["url"])
+        page.locator("#q").fill("rort")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("rort",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text="Documented nonrhotic reading")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Documented US rhotic reading")).to_have_count(1)
+        original="A tradie and a chook\nBikkie, Esky and a mozzie\nFooty and a ute"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

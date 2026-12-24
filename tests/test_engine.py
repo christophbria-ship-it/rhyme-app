@@ -650,3 +650,23 @@ def test_verified_irish_english_readings(engine):
     for a,b in [("boreen","seen"),("shebeen","green"),("gossoon","moon"),("poteen","poitín"),("shillelagh","ceilidh")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_australian_english_readings(engine):
+    from build_index import REVIEWED_WORDS, DOCUMENTED_WORDS
+    terms="ambo servo drongo chook ute esky bludger dunny rort bikkie bickie mozzie larrikin footy firie tradie sook strewth barbie".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert "Australian" in entry["register"]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])==set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    for w in ("arvo","bogan","dinkum"):
+        assert w in DOCUMENTED_WORDS and engine.verified_result_word(w)
+    assert engine.info["footy"]["prons"]==["F UH1 T IY0"]
+    assert engine.info["rort"]["prons"]==["R AO1 T","R AO1 R T"]
+    assert engine.info["chook"]["prons"]==["CH UH1 K","CH UW1 K"]
+    for a,b in [("chook","look"),("dunny","funny"),("bikkie","bickie"),("tradie","lady"),("sook","book"),("strewth","truth"),("esky","pesky")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)

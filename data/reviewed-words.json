@@ -3416,5 +3416,246 @@
       "M UW1 SH AH0"
     ],
     "prefer_reviewed": true
+  },
+  "ambo": {
+    "phones": "AE1 M B OW0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "An ambulance worker or paramedic; also an ambulance in colloquial use.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/ambo"
+  },
+  "servo": {
+    "phones": "S ER1 V OW0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "A service station where vehicles are refueled.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/servo"
+  },
+  "drongo": {
+    "phones": "D R AA1 NG G OW0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian and New Zealand slang",
+    "meaning": "A foolish or incompetent person; also a name for certain birds.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/drongo"
+  },
+  "chook": {
+    "phones": "CH UH1 K",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian and New Zealand informal",
+    "meaning": "A chicken, especially a hen.",
+    "source": "Cambridge Dictionary; Dictionary.com alternate",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/chook",
+    "alternate_phones": [
+      "CH UW1 K"
+    ],
+    "expanded_readings": {
+      "CH UH1 K": "Cambridge reading",
+      "CH UW1 K": "Dictionary.com alternate"
+    }
+  },
+  "ute": {
+    "phones": "Y UW1 T",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian and New Zealand informal",
+    "meaning": "A utility vehicle or pickup truck.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/ute"
+  },
+  "esky": {
+    "phones": "EH1 S K IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English trademark",
+    "meaning": "A brand name commonly associated with an insulated cooler.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/esky",
+    "display": "Esky"
+  },
+  "bludger": {
+    "phones": "B L AH1 JH ER0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "A person who avoids work or lives at others' expense.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/bludger"
+  },
+  "dunny": {
+    "phones": "D AH1 N IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian and New Zealand informal",
+    "meaning": "An outdoor toilet or informal name for a toilet.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/dunny"
+  },
+  "rort": {
+    "phones": "R AO1 T",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "A scheme to obtain an unfair advantage, or to carry out such a scheme.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/rort",
+    "alternate_phones": [
+      "R AO1 R T"
+    ],
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "R AO1 T": "Documented nonrhotic reading",
+      "R AO1 R T": "Documented US rhotic reading"
+    }
+  },
+  "bikkie": {
+    "phones": "B IH1 K IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "A biscuit or cookie.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/bikkie"
+  },
+  "bickie": {
+    "phones": "B IH1 K IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "An alternative spelling of bikkie, meaning a biscuit or cookie.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/bickie"
+  },
+  "mozzie": {
+    "phones": "M AA1 Z IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian and New Zealand informal",
+    "meaning": "A mosquito.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/mozzie"
+  },
+  "larrikin": {
+    "phones": "L AE1 R IH0 K IH0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "A boisterous, mischievous person who disregards conventions.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/larrikin",
+    "alternate_phones": [
+      "L EH1 R IH0 K IH0 N"
+    ],
+    "expanded_readings": {
+      "L AE1 R IH0 K IH0 N": "Documented UK reading",
+      "L EH1 R IH0 K IH0 N": "Documented US reading"
+    }
+  },
+  "footy": {
+    "phones": "F UH1 T IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "Football or a game of football, including Australian rules football depending on context.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/footy"
+  },
+  "firie": {
+    "phones": "F AY1 ER0 IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "A firefighter.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/firie"
+  },
+  "tradie": {
+    "phones": "T R EY1 D IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "Someone employed in a skilled trade.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/tradie"
+  },
+  "sook": {
+    "phones": "S UH1 K",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal",
+    "meaning": "A person who sulks or complains, or to behave that way.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sook"
+  },
+  "strewth": {
+    "phones": "S T R UW1 TH",
+    "pos": [
+      "interj"
+    ],
+    "override_pos": true,
+    "register": "Australian English informal; older British usage",
+    "meaning": "An exclamation of surprise or dismay.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/strewth"
+  },
+  "barbie": {
+    "phones": "B AA1 B IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Australian and British English informal",
+    "meaning": "A barbecue or outdoor cooking event.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/barbie",
+    "alternate_phones": [
+      "B AA1 R B IY0"
+    ],
+    "expanded_readings": {
+      "B AA1 B IY0": "Documented nonrhotic reading",
+      "B AA1 R B IY0": "Documented US rhotic reading"
+    }
   }
 }
