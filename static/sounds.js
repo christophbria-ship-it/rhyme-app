@@ -195,18 +195,6 @@ window.SoundSearch = (() => {
       .map((x) => x.at(-1))
       .join("");
   const pattern = (p) => stress(p).replaceAll("2", "1");
-  // Expression data has no explicit word offsets. Match the recorded
-  // suffix against dictionary alternatives, allowing reduced stress. If
-  // the split is uncertain, require a span beyond every possible reading.
-  function finalWordSize(record, raw, lastWord, W, strip) {
-    if (record.conf === "line")
-      return record.finalStart ? stress(raw.slice(record.finalStart)).length : Infinity;
-    const readings = W.info.get(lastWord)?.prons;
-    if (!readings?.length) return Infinity;
-    const matches = readings.filter(p => p.length < raw.length &&
-      p.every((phone, i) => strip(phone) === strip(raw[raw.length - p.length + i])));
-    return Math.max(...(matches.length ? matches : readings).map(p => stress(p).length));
-  }
   const accents = {
     Nonrhotic: (p) =>
       p
@@ -809,9 +797,7 @@ window.SoundSearch = (() => {
         backing = target.filter(isV).map(strip),
         targetPhones = target.map(strip).join(" "),
         adjusted = target !== original && target.join(" ") !== original.join(" "),
-        finalSyllables = query.finalStart
-          ? stress(original.slice(query.finalStart)).length
-          : Infinity,
+        queryFinal = CompoundBoundaryReview.recordedFinal(original,query.finalStart),
         suffix = end.map(strip).join(" ");
       // An empty vowel sequence cannot be assonance. Combined mode still
       // needs its independent association results.
@@ -1202,12 +1188,10 @@ window.SoundSearch = (() => {
             type = "Related";
             strength = 0;
           }
-          // A homophone may also span one or both word boundaries.
-          // Keep its primary label, but let writers find every applicable span.
-          const span = m >= 2 && (type === "Perfect" || type === "Identical");
-          const mosaic = span && phrase &&
-            m > finalWordSize(record, raw, parts.at(-1), W, strip);
-          const crossWord = span && m > finalSyllables;
+          const boundary = CompoundBoundaryReview.compare({
+            record,raw,queryFinal,lastWord:parts.at(-1),W,strip,m,strength,type,phrase,focus
+          });
+          const {mosaic,crossWord}=boundary;
           if (strength && o.classification === "Compound") {
             if (!mosaic && !crossWord) continue;
             type = "Compound";
@@ -1260,8 +1244,7 @@ window.SoundSearch = (() => {
               m,
               shared,
               opening: initialMatch ? targetOpening : "",
-              mosaic,
-              crossWord,
+              ...boundary,
               on,
               type,
               strength,

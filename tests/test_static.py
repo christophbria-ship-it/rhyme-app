@@ -2133,9 +2133,10 @@ def test_stress_and_vowelless_details_offline(browser, site_url):
     page.close()
 
 
-def test_compound_rhyme_boundaries_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_compound_rhyme_boundaries_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=a%20loan")
+    page.goto(site_url + scope + "?w=a%20loan")
     status = page.locator("#status")
     expect(status).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
@@ -10384,3 +10385,67 @@ def test_remix_source_detail_and_explicit_stress_choice(browser,site_url,scope):
         expect(page.locator("#pron option").filter(has_text="Noun · first-syllable stress")).to_have_count(1)
         expect(page.locator("#pron option").filter(has_text="Verb · final-syllable stress")).to_have_count(1)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_review_partial_compound_boundaries_offline(browser, site_url, scope):
+    from pathlib import Path
+    import json
+    ledger = json.loads((Path(__file__).resolve().parents[1] / "docs/compound-boundary-review-p203.json").read_text())
+    index = int(bool(scope))
+    baseline = ledger["baseline_formats"][index]["rows"]
+    expected = ledger["verified_formats"][index]["rows"]
+    page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
+    page.goto(site_url + scope + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async ({baseline,expected})=>{
+      const compact=x=>x?{strength:x.strength,type:x.type,score:x.score,m:x.m,
+        cross:x.crossWord??null,mosaic:x.mosaic??null,
+        partialCross:x.partialCrossWord??null,partialMosaic:x.partialMosaic??null,
+        uncertain:x.uncertainBoundary??null,query:x.original.join(" "),
+        candidate:x.raw.join(" "),finalStart:x.record.finalStart??null}:null;
+      for(let i=0;i<expected.length;i++){
+        const e=expected[i], old=baseline[i], opts={kind:"My lyric lines",lyrics:e.c,range:100,readAs:e.readAs||undefined};
+        const lookup=async extra=>compact((await SoundSearch.run(e.q,{...opts,...extra})).rows.find(x=>x.word===e.c));
+        const actual=await lookup({});
+        const eq=(a,b,label)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(e.q+"/"+e.c+" "+label+" "+JSON.stringify(a)+" != "+JSON.stringify(b));};
+        eq(actual,e.base,"base");
+        if(actual)for(const key of ["score","strength","m","query","candidate"])eq(actual[key],old.base[key],key);
+        eq(await lookup({range:0}),e.strict,"strict");
+        for(const cls of ["Compound","Cross-word","Mosaic","Stress shift","Secondary stress","Family","Identical"])
+          eq(await lookup({classification:cls}),e.filters[cls]||null,cls);
+        if(actual?.strength<100&&(actual.partialCross||actual.partialMosaic)){
+          if(actual.cross||actual.mosaic||e.filters.Compound||e.strict)throw Error("Partial promoted to strict");
+        }
+      }
+    }""", {"baseline":baseline, "expected":expected})
+    page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_partial_compound_detail_and_filter_offline(browser, site_url, scope):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
+    page.goto(site_url + scope + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    page.context.set_offline(True)
+    page.tap("#t-pad")
+    page.locator("#pad").fill("sometime")
+    page.tap("#t-rhymes")
+    page.tap("#filters summary")
+    page.select_option("#kind", "My lyric lines")
+    page.locator("#range").press("End")
+    page.fill("#q", "some time")
+    page.press("#q", "Enter")
+    expect(page.locator("#status strong")).to_have_text("some time")
+    row=page.locator('#results .w[data-w="sometime"]')
+    row.tap(timeout=10000)
+    expect(page.locator("#results .info").first).to_contain_text("Partial boundary overlap")
+    expect(page.locator("#results .info").first).to_contain_text("not a strict compound rhyme")
+    page.select_option("#classification", "Compound")
+    expect(row).to_have_count(0)
+    page.select_option("#classification", index=0)
+    page.locator("#range").press("Home")
+    expect(row).to_have_count(0)
+    expect(page.locator("#pad")).to_have_value("sometime")
+    page.close()

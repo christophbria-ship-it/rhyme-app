@@ -410,6 +410,7 @@ window.SoundSearch = (() => {
         end = tail(target),
         sig = segments(target),
         beat = pattern(target),
+        queryFinal = CompoundBoundaryReview.recordedFinal(original,query.finalStart),
         suffix = end.map(strip).join(" ");
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
@@ -733,15 +734,21 @@ window.SoundSearch = (() => {
             type = "Related";
             strength = 0;
           }
-          if (
-            phrase &&
-            m >= 2 &&
-            m > stress(W.info.get(parts.at(-1))?.prons[0] || raw).length &&
-            type === "Perfect"
-          )
-            type = "Mosaic";
-          if (xword(original, raw, query.tokens, W, m) && type === "Perfect")
+          const boundary = CompoundBoundaryReview.compare({
+            record,raw,queryFinal,lastWord:parts.at(-1),W,strip,m,strength,type,phrase,focus
+          });
+          const {mosaic,crossWord}=boundary;
+          if (strength && o.classification === "Compound") {
+            if (!mosaic && !crossWord) continue;
+            type = "Compound";
+          } else if (o.classification === "Cross-word" && crossWord) {
             type = "Cross-word";
+          } else if (o.classification === "Mosaic" && mosaic) {
+            type = "Mosaic";
+          } else if (type === "Perfect") {
+            if (mosaic) type = "Mosaic";
+            else if (crossWord) type = "Cross-word";
+          }
           if (strength && o.classification && type !== o.classification)
             continue;
           const backing = target.filter(isV).map(strip),
@@ -787,6 +794,7 @@ window.SoundSearch = (() => {
               on,
               type,
               strength,
+              ...boundary,
               reducedShift: type === "Stress shift" && strength === 55,
               score,
               genreWord,
@@ -818,12 +826,6 @@ window.SoundSearch = (() => {
         a.word.localeCompare(b.word),
     );
     return result;
-  }
-  function xword(original, raw, tokens, W, m) {
-    return (
-      tokens.length > 1 &&
-      m > stress(W.info.get(tokens.at(-1))?.prons[0] || original).length
-    );
   }
   // Probe the index for local spelling edits without scanning the vocabulary.
   function corrections(word, W, verified, clean, writtenWords) {

@@ -499,7 +499,7 @@ Three local Chromium passes on the changes based on `35f2eda` ran 16 focused cas
 Three offline Chromium passes on the changes based on `7ac2ab4` verified the stress filters, matched pronunciation first, alternative readings, stressed and reduced endings and the masculine and feminine labels in `test_stress_and_vowelless_details_offline`. Separate UI checks exercised all 14 vowel-free readings three times. Three 5,000-query comparisons found zero default matches lost or added. See [scope and measurements](acceptance.md). Checks concern recorded stress patterns, not how a singer will stress any particular line.
 
 - [x] 17.9 Keep identical readings discoverable by their exact word spans and check alternate final pronunciations in both directions. · **P30**
-- [ ] 17.10 Evaluate partial and stress-shifted compound matches separately from strict matches and review uncertain expression boundaries.
+- [x] 17.10 Evaluate partial and stress-shifted compound matches separately from strict matches and review uncertain expression boundaries. · **P203**
 
 ### P30 · December 15, 2026
 

@@ -1141,6 +1141,12 @@ window.songSheet = (() => {
         ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +
           (x.mosaic && x.crossWord ? "both readings" : x.mosaic ? "the result" : "your search")
         : "") +
+      (x.partialMosaic || x.partialCrossWord
+        ? "<br>Partial boundary overlap · " + x.m + " matching ending syllables span words in " +
+          (x.partialMosaic && x.partialCrossWord ? "both readings" : x.partialMosaic ? "the result" : "your search") +
+          ". This is not a strict compound rhyme."
+        : "") +
+      (x.uncertainBoundary ? "<br>Recorded expression boundary is uncertain; no unsupported strict span is inferred." : "") +
       (x.shared > 1
         ? " · " + x.shared + " matching ending vowels (" +
           esc(x.adjustedWord.filter(soundData().isV).slice(-x.shared)

@@ -77,6 +77,7 @@ window.songSheet = (() => {
         ["", "Any"],
         "Perfect",
         "Identical",
+        "Compound",
         "Mosaic",
         "Cross-word",
         "Close",
@@ -390,7 +391,7 @@ window.songSheet = (() => {
     n.addEventListener("change", () => {
       if (n.id === "classification" && n.value) {
         $("#focusSound").value = "End rhyme";
-        if (!["Perfect", "Mosaic", "Identical", "Cross-word"].includes(n.value))
+        if (!["Perfect", "Compound", "Mosaic", "Identical", "Cross-word"].includes(n.value))
           $("#range").value = "100";
       }
       if (n.id === "focusSound" && n.value !== "End rhyme")
@@ -640,6 +641,9 @@ window.songSheet = (() => {
         offline ? "Related data unavailable. Reconnect to retry." : "",
         data.activePerformance ? "Performance only · "+data.activePerformance.label+". "+data.activePerformance.note : "",
         phraseError ? "Phrases unavailable." : "",
+        filter.classification === "Compound" ? "Matching sounds span words in either reading." : "",
+        filter.classification === "Cross-word" ? "Matching sounds span words in your search." : "",
+        filter.classification === "Mosaic" ? "Matching sounds span words in the result." : "",
       ].filter(Boolean);
       status.dataset.state = rows.length ? "done" : "empty";
       status.innerHTML =
@@ -1030,6 +1034,16 @@ window.songSheet = (() => {
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
       (x.reducedShift ? " · Requires extra stress on a weak vowel" : "") +
       (x.strength === 100 ? " · " + classification : "") +
+      (x.mosaic || x.crossWord
+        ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +
+          (x.mosaic && x.crossWord ? "both readings" : x.mosaic ? "the result" : "your search")
+        : "") +
+      (x.partialMosaic || x.partialCrossWord
+        ? "<br>Partial boundary overlap · " + x.m + " matching ending syllables span words in " +
+          (x.partialMosaic && x.partialCrossWord ? "both readings" : x.partialMosaic ? "the result" : "your search") +
+          ". This is not a strict compound rhyme."
+        : "") +
+      (x.uncertainBoundary ? "<br>Recorded expression boundary is uncertain; no unsupported strict span is inferred." : "") +
       (x.m > 1 ? " · " + x.m + " matching vowels in the ending" : "") +
       "<br>" +
       esc(x.record.pos.map(p => ({n:"noun", v:"verb", adj:"adjective", adv:"adverb", interj:"interjection"})[p] || p).join(", ")) +

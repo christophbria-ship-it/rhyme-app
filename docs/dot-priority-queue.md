@@ -129,4 +129,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 96 | 17.87 | ✅ P200 — pinned pack manifest, in-place preview dictionary and optional recovery, 120 repeat checks and measured constrained first paint |
 | 97 | 17.92 | ✅ P201 — 12 real required-file stalls, 12 optional line stalls, 18 simulated pressure/eviction cycles; strict theme filters and stale-response protection |
 | 98 | 17.30 | ✅ P202 — all 57 high-frequency generated forms reviewed, 36 source-verified, 13 aliases retained, eight withheld; 515 exact reference pairs measured |
-| 99 | 17.10 | Compare strict compound boundaries against partial and stress-shift cases in both formats; review uncertain expression segmentation |
+| 99 | 17.10 | ✅ P203 — 42 paired cases, 11 missing preview strict filters restored, one false Mosaic corrected, all 12,503 expressions checked; 42 repeated browser checks |
+| 100 | 17.8 | Review explicit stress labels for secondary accents and differently stressed performance readings in both formats |
