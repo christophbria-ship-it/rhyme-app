@@ -4326,6 +4326,15 @@ def test_definition_integrity_retry(browser, site_url, scope):
     row.tap()
     retry = page.get_by_role("button", name="Retry definition")
     expect(retry).to_be_visible()
+    expect(page.locator(".senses")).to_have_attribute("aria-live", "polite")
+    ax=page.context.new_cdp_session(page)
+    ax.send("Accessibility.enable")
+    root=ax.send("DOM.getDocument")["root"]["nodeId"]
+    node=ax.send("DOM.querySelector",{"nodeId":root,"selector":".senses"})["nodeId"]
+    ax_nodes=ax.send("Accessibility.getPartialAXTree",{"nodeId":node,"fetchRelatives":False})["nodes"]
+    assert any(prop["name"]=="live" and prop["value"]["value"]=="polite"
+               for n in ax_nodes for prop in n.get("properties",[])),ax_nodes
+    ax.detach()
     expect(page.locator(".senses")).not_to_contain_text("WRONG!!")
     assert retry.bounding_box()["height"] >= 48
     options=page.get_by_role("button",name="Offline data options",exact=True)

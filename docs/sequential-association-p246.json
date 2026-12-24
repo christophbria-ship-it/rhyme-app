@@ -1,0 +1,1123 @@
+{
+  "scope": "17.96 partial; real browser transfer and keyboard/live-region semantics, no native speech claim",
+  "baseline_definition": "1 passed primary; 1 failed phone, missing aria-live attribute on .senses at real integrity error",
+  "transfer_trials": [
+    [
+      {
+        "scope": "primary",
+        "slow": false,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 10,
+          "rtt": 0
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 0.403,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 0.173,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 0.15,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.113,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "phone/",
+        "slow": false,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 10,
+          "rtt": 0
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 0.354,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 0.196,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 0.168,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.078,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "primary",
+        "slow": true,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 0.5,
+          "rtt": 250
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 25.678,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 11.208,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 8.105,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.103,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "phone/",
+        "slow": true,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 0.5,
+          "rtt": 250
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 25.515,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 11.224,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 8.157,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.225,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      }
+    ],
+    [
+      {
+        "scope": "primary",
+        "slow": false,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 10,
+          "rtt": 0
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 0.392,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 0.158,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 0.131,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.111,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "phone/",
+        "slow": false,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 9.3,
+          "rtt": 0
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 0.379,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 0.14,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 0.102,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.074,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "primary",
+        "slow": true,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 0.55,
+          "rtt": 250
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 25.385,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 11.298,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 7.881,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.086,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "phone/",
+        "slow": true,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 0.45,
+          "rtt": 250
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 25.367,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 11.526,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 8.24,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.119,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      }
+    ],
+    [
+      {
+        "scope": "primary",
+        "slow": false,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 10,
+          "rtt": 0
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 0.326,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 0.189,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 0.193,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.085,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "phone/",
+        "slow": false,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 9.9,
+          "rtt": 0
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 0.361,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 0.256,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 0.126,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.095,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "primary",
+        "slow": true,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 0.45,
+          "rtt": 250
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 25.269,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 11.267,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 8.183,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.329,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      },
+      {
+        "scope": "phone/",
+        "slow": true,
+        "browser": "158.0.8127.0",
+        "connection_hint": {
+          "downlink": 0.45,
+          "rtt": 250
+        },
+        "queries": [
+          {
+            "query": "forget",
+            "seconds": 25.524,
+            "row_count": 24,
+            "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+            "transfers": [
+              {
+                "asset": "vocab.json",
+                "bytes": 607538
+              },
+              {
+                "asset": "q-02.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-EH.bin",
+                "bytes": 476750
+              },
+              {
+                "asset": "p-EH.json",
+                "bytes": 155976
+              },
+              {
+                "asset": "p-EH.bin",
+                "bytes": 182182
+              }
+            ]
+          },
+          {
+            "query": "love",
+            "seconds": 10.928,
+            "row_count": 24,
+            "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+            "transfers": [
+              {
+                "asset": "q-00.bin",
+                "bytes": 180550
+              },
+              {
+                "asset": "g-AH.bin",
+                "bytes": 173150
+              },
+              {
+                "asset": "p-AH.json",
+                "bytes": 142220
+              },
+              {
+                "asset": "p-AH.bin",
+                "bytes": 189990
+              }
+            ]
+          },
+          {
+            "query": "night",
+            "seconds": 8.139,
+            "row_count": 16,
+            "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+            "transfers": [
+              {
+                "asset": "g-AY.bin",
+                "bytes": 173414
+              },
+              {
+                "asset": "p-AY.json",
+                "bytes": 139807
+              },
+              {
+                "asset": "p-AY.bin",
+                "bytes": 168166
+              }
+            ]
+          },
+          {
+            "query": "time",
+            "seconds": 0.071,
+            "row_count": 24,
+            "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+            "transfers": []
+          }
+        ],
+        "failures": []
+      }
+    ]
+  ],
+  "comparisons": 24,
+  "slow_sequential_requests": 72,
+  "rows_per_format_per_trial": 88,
+  "tests": [
+    {
+      "tests": 11,
+      "seconds": 99.78
+    },
+    {
+      "tests": 7,
+      "seconds": 42.13
+    },
+    {
+      "tests": 7,
+      "seconds": 44.67
+    }
+  ],
+  "nonbrowser": 317,
+  "open": "actual screen-reader spoken retry feedback and native Galaxy A16 verification"
+}

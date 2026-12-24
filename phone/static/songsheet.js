@@ -1198,7 +1198,7 @@ window.songSheet = (() => {
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
       esc(documented?.display||x.word) +
-      '">Insert</button></div><div class="senses">Looking up senses…</div>';
+      '">Insert</button></div><div class="senses" aria-live="polite"></div>';
     if (x.strength) {
       const ranking = document.createElement("details");
       ranking.className = "rank-breakdown";
