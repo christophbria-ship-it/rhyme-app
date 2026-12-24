@@ -8000,3 +8000,65 @@ def test_verified_medical_vocabulary_offline(browser, site_url, engine, scope):
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_technical_vocabulary_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="vocoder soundstage multitrack subwoofer preamp pre-amp preamplifier checksum metadata codec lossy lossless cryptography quantization virtualization resample resampling".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=preamp")
+        expect(page.locator("#status strong")).to_have_text("preamp",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word))
+              throw Error("Unverified technical vocabulary "+word);
+          }
+          for(const [a,b] of [["preamp","pre-amp"],["resample","sample"],["cryptography","photography"],["quantization","virtualization"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        row=page.locator('#results [data-w="pre-amp"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Audio electronics")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Alternative spelling of preamp")
+        expect(box.get_by_role("link",name=re.compile("Collins English Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["pre-amp"]["url"])
+        original="Vocoder and pre‑amp\nLossless codec and metadata\nSoundstage and resampling"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_accented_latin_suffix_index_parity(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=corvée")
+        expect(page.locator("#status strong")).to_have_text("corvée",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        accented={k:v for k,v in engine.suffix.items() if not k.isascii()}
+        assert accented["ée"]=="corvée"
+        page.evaluate("""async ({accented,ascii})=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [key,word] of Object.entries({...accented,...ascii})){
+            if(W.suffix.get(key)!==word||W.suffix.get(key)!==word)
+              throw Error("Suffix mismatch "+key);
+          }
+          for(const key of ["9x","×e","語a","a","corvéeextra"]){
+            if(W.suffix.get(key)!==undefined)throw Error("Invalid suffix "+key);
+          }
+          const unknown=await SoundSearch.run("zzqxée",{kind:"Words",range:100});
+          if(!(unknown.estimated||unknown.missing.includes("zzqxée"))||unknown.rows.some(r=>r.strength===100))throw Error("Invented accented word admitted");
+        }""",{"accented":accented,"ascii":{k:engine.suffix[k] for k in ["ee","ve","ation","ay","th"]}})

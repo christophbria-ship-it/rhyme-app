@@ -499,3 +499,22 @@ def test_verified_medical_vocabulary(engine):
     for a,b in [("anhedonia","catatonia"),("cyanosis","ecchymosis"),("ecchymosis","leukocytosis"),("neuralgia","myalgia"),("hematoma","coma")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_technical_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    words="vocoder soundstage multitrack subwoofer preamp pre-amp preamplifier checksum metadata codec lossy lossless cryptography quantization virtualization resample resampling".split()
+    for word in words:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert entry["phones"] in engine.info[word]["prons"]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["soundstage"]["prons"]==["S AW1 N D S T EY2 JH"]
+    assert engine.info["preamp"]["prons"]==["P R IY1 AE0 M P"]
+    assert engine.info["codec"]["prons"]==["K OW1 D EH0 K"]
+    assert engine.info["resampling"]["prons"]==["R IY2 S AE1 M P L IH0 NG"]
+    assert engine.info["pre-amp"]["conf"]=="derived"
+    for a,b in [("preamp","pre-amp"),("resample","sample"),("cryptography","photography"),("quantization","virtualization")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)

@@ -2058,5 +2058,186 @@
       "P IH0 T IY1 K IY0 IY2",
       "P IH0 T EH1 K IY0 IY2"
     ]
+  },
+  "vocoder": {
+    "phones": "V OW1 K OW2 D ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Audio engineering",
+    "meaning": "A device or process that analyzes and synthesizes speech-like sound, used for voice-shaped musical effects.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/vocoder"
+  },
+  "soundstage": {
+    "phones": "S AW1 N D S T EY2 JH",
+    "pos": [
+      "n"
+    ],
+    "register": "Film and audio production",
+    "meaning": "An acoustically controlled space used to record sound and film scenes.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/soundstage"
+  },
+  "multitrack": {
+    "phones": "M AH1 L T IH0 T R AE2 K",
+    "pos": [
+      "adj"
+    ],
+    "register": "Audio engineering",
+    "meaning": "Using separate recording tracks that can be combined or mixed.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/multitrack"
+  },
+  "subwoofer": {
+    "phones": "S AH1 B W UH0 F ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Audio equipment",
+    "meaning": "A loudspeaker designed to reproduce very low frequencies.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/subwoofer"
+  },
+  "preamp": {
+    "phones": "P R IY1 AE0 M P",
+    "pos": [
+      "n"
+    ],
+    "register": "Audio electronics",
+    "meaning": "A preliminary amplifier that boosts a weak signal before a later stage.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/preamp"
+  },
+  "pre-amp": {
+    "phones": "P R IY1 AE0 M P",
+    "pos": [
+      "n"
+    ],
+    "register": "Audio electronics",
+    "meaning": "Alternative spelling of preamp.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/preamp",
+    "spelling_of": "preamp"
+  },
+  "preamplifier": {
+    "phones": "P R IY2 AE1 M P L AH0 F AY0 ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Audio electronics",
+    "meaning": "An amplifier used to raise the level of a weak signal for further processing.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/preamplifier"
+  },
+  "checksum": {
+    "phones": "CH EH1 K S AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Computing",
+    "meaning": "A value computed from data and used to detect changes or errors.",
+    "source": "Cambridge Dictionary; NIST glossary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/checksum"
+  },
+  "metadata": {
+    "phones": "M EH1 T AH0 D EY2 T AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Computing",
+    "meaning": "Information describing other data, such as a file’s format or title.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/metadata"
+  },
+  "codec": {
+    "phones": "K OW1 D EH0 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Digital audio · computing",
+    "meaning": "A device, algorithm or program for encoding and decoding signals or data.",
+    "source": "Cambridge Dictionary; MDN audio codec guide",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/codec"
+  },
+  "lossy": {
+    "phones": "L AA1 S IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Digital audio · computing",
+    "meaning": "Involving some irreversible loss of information, as in certain compression methods.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/lossy",
+    "alternate_phones": [
+      "L AO1 S IY0"
+    ]
+  },
+  "lossless": {
+    "phones": "L AA1 S L AH0 S",
+    "pos": [
+      "adj"
+    ],
+    "register": "Digital audio · computing",
+    "meaning": "Preserving information so the original data can be recovered exactly.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/lossless"
+  },
+  "cryptography": {
+    "phones": "K R IH0 P T AA1 G R AH0 F IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Computing · information security",
+    "meaning": "The study and practice of methods for protecting information and verifying its integrity.",
+    "source": "Cambridge Dictionary; NIST glossary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/cryptography"
+  },
+  "quantization": {
+    "phones": "K W AA2 N T AY0 Z EY1 SH AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Signal processing · mathematics",
+    "meaning": "Mapping a continuous range of values to a discrete set.",
+    "source": "Dictionary.com",
+    "url": "https://www.dictionary.com/browse/quantization",
+    "alternate_phones": [
+      "K W AA2 N T AH0 Z EY1 SH AH0 N"
+    ]
+  },
+  "virtualization": {
+    "phones": "V ER2 CH UW0 AH0 L AY2 Z EY1 SH AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Computing",
+    "meaning": "Creating virtual representations of computing resources or environments.",
+    "source": "Dictionary.com; AWS technical glossary",
+    "url": "https://www.dictionary.com/browse/virtualization",
+    "alternate_phones": [
+      "V ER2 CH UW0 AH0 L AH0 Z EY1 SH AH0 N"
+    ]
+  },
+  "resample": {
+    "phones": "R IY2 S AE1 M P AH0 L",
+    "pos": [
+      "v"
+    ],
+    "register": "Signal processing · computing",
+    "meaning": "To sample again or change the sampling resolution of digital data.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/resample"
+  },
+  "resampling": {
+    "phones": "R IY2 S AE1 M P L IH0 NG",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Signal processing · computing",
+    "meaning": "Changing the sampling grid or rate of digital data; also taking a new sample.",
+    "source": "Cambridge Dictionary (regular inflected resample)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/resample"
   }
 }

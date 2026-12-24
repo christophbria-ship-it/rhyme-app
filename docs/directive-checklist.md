@@ -80,7 +80,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.12 Archaic words · **P155**
 - [x] 2.13 Scientific terminology · **P156**
 - [x] 2.14 Medical terminology · **P157**
-- [ ] 2.15 Technical terminology
+- [x] 2.15 Technical terminology · **P158**
 - [ ] 2.16 Proper names
 - [ ] 2.17 Geographical names
 - [x] 2.18 Abbreviations · **P144**

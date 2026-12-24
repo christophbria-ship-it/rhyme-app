@@ -309,7 +309,7 @@ def build():
     # spelling-suffix table for out-of-vocabulary guessing: suffix -> best pron (most frequent word)
     suf = {}
     for w in sorted(words, key=lambda w: -info[w]["freq"]):
-        if not w.isalpha() or info[w]["conf"] != "dict": continue  # guess OOV words from dictionary words only
+        if not re.fullmatch(r"[a-zà-öø-ÿ]+", w) or info[w]["conf"] != "dict": continue  # guess OOV words from dictionary words only
         for n in range(2, min(len(w), 6) + 1):
             suf.setdefault(w[-n:], w)
     out = dict(words=words, info=info, idx={k: dict(v) for k, v in idx.items()}, suffix=suf, assonsig=dict(assonsig))

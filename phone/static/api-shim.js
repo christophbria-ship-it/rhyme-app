@@ -149,7 +149,7 @@ let W=null;const ready=(async()=>{
     if(suffix)return suffix;
     suffix=new Map();
     words.forEach(w=>{
-      if(!/^[a-z]+$/.test(w)||info.get(w).conf!=="dict")return;
+      if(!/^[a-zà-öø-ÿ]+$/.test(w)||info.get(w).conf!=="dict")return;
       for(let n=2;n<=Math.min(w.length,6);n++){
         const s=w.slice(-n);
         if(!suffix.has(s)||info.get(suffix.get(s)).freq<info.get(w).freq)suffix.set(s,w);
