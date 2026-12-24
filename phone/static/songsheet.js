@@ -83,6 +83,7 @@ window.songSheet = (() => {
         "Secondary stress",
         "Stress shift",
         "Weak vowel shift",
+        "Unstressed ending",
         "Family",
         "Additive",
         "Subtractive",
@@ -604,7 +605,13 @@ window.songSheet = (() => {
         filter.focusSound !== "End rhyme";
       if (filter.mode === "Related words only") rows = data.rows;
       if (variants.length && !restoring) rememberSearch(word);
+      const readings = data.activePerformance ? [data.activePerformance.phones] : filter.pron !== "" && variants[filter.pron]
+        ? [variants[filter.pron]] : variants;
+      const noVowel = readings.length && readings.every(p => !SoundSearch.stress(p));
       const notes = [
+        noVowel ? filter.focusSound === "Assonance"
+          ? "No vowel in this reading. Assonance needs a vowel."
+          : "No vowel in this reading" : "",
         filter.mode !== "Related words only" &&
         rhymeView === "all" &&
         rows.length &&
@@ -671,7 +678,9 @@ window.songSheet = (() => {
             ? "No pronunciation found. Check spelling."
             : filter.mode === "Related words only"
               ? "No associations available for this word."
-              : "No matches here. Try Creative, Full results or reset filters.") +
+              : noVowel && filter.focusSound === "Assonance"
+                ? "Try Beginning or Consonance for consonant sounds."
+                : "No matches here. Try Creative, Full results or reset filters.") +
           "</p>";
       if (spelling?.length) {
         const { start, word: typed } = data.correction;
@@ -1012,6 +1021,8 @@ window.songSheet = (() => {
         ? "Other readings · " + x.record.prons.filter(p => p !== x.raw).map(describe).join("<br>") + "<br>"
         : "") +
       meter +
+      (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
+      (x.reducedShift ? " · Requires extra stress on a weak vowel" : "") +
       (x.strength === 100 ? " · " + classification : "") +
       (x.m > 1 ? " · " + x.m + " matching vowels in the ending" : "") +
       "<br>" +

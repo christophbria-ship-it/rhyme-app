@@ -4977,5 +4977,125 @@
       "HH AE1 K S IH2 L V ER0": "Secondary stress on silver",
       "HH AE1 K S IH0 L V ER0": "Unstressed silver"
     }
+  },
+  "inquiry": {
+    "phones": "IH1 N K W ER0 IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "General English · stress reviewed",
+    "meaning": "A request for information or an investigation.",
+    "source": "Independent dictionary pronunciation review",
+    "url": "https://www.collinsdictionary.com/dictionary/english/inquiry",
+    "excluded_phones": [
+      "IH0 N K W ER0 R IY0"
+    ],
+    "expanded_readings": {
+      "IH1 N K W ER0 IY0": "First-stress US reading"
+    }
+  },
+  "rehab": {
+    "phones": "R IY1 HH AE2 B",
+    "pos": [
+      "n",
+      "v",
+      "adj"
+    ],
+    "register": "General English · stress reviewed",
+    "meaning": "Informal short form of rehabilitation or rehabilitate.",
+    "source": "Independent dictionary pronunciation review",
+    "url": "https://www.collinsdictionary.com/dictionary/english/rehab",
+    "alternate_phones": [
+      "R IY1 HH AE0 B"
+    ],
+    "excluded_phones": [
+      "R IY0 HH AE0 B"
+    ],
+    "expanded_readings": {
+      "R IY1 HH AE2 B": "US reading with secondary stress",
+      "R IY1 HH AE0 B": "UK reading"
+    }
+  },
+  "sarin": {
+    "phones": "S AA1 R IH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "General English · stress reviewed",
+    "meaning": "A toxic nerve agent.",
+    "source": "Independent dictionary pronunciation review",
+    "url": "https://www.collinsdictionary.com/dictionary/english/sarin",
+    "alternate_phones": [
+      "S EH1 R AH0 N",
+      "S AE1 R IH0 N"
+    ],
+    "excluded_phones": [
+      "S AA0 R IH0 N"
+    ]
+  },
+  "kuril": {
+    "phones": "K UW1 R IH0 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name · US and UK readings",
+    "meaning": "Name used for the Kuril island chain.",
+    "source": "Independent dictionary pronunciation review",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/kuril",
+    "alternate_phones": [
+      "K UH0 R IY1 L"
+    ],
+    "excluded_phones": [
+      "K ER0 AH0 L"
+    ],
+    "display": "Kuril",
+    "expanded_readings": {
+      "K UW1 R IH0 L": "US reading",
+      "K UH0 R IY1 L": "UK reading"
+    }
+  },
+  "murmansk": {
+    "phones": "M UH0 R M AA1 N T S K",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name · English pronunciations",
+    "meaning": "A city in northwestern Russia.",
+    "source": "Independent dictionary pronunciation review",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/murmansk",
+    "alternate_phones": [
+      "M ER0 M AE1 N T S K",
+      "M UH0 R M AA1 N S K"
+    ],
+    "excluded_phones": [
+      "M ER0 M AE0 N S K"
+    ],
+    "display": "Murmansk",
+    "expanded_readings": {
+      "M UH0 R M AA1 N T S K": "Cambridge US reading",
+      "M ER0 M AE1 N T S K": "Cambridge UK reading",
+      "M UH0 R M AA1 N S K": "Collins US reading"
+    }
+  },
+  "chamonix": {
+    "phones": "SH AE2 M AH0 N IY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name · English and French-derived readings",
+    "meaning": "A town in the French Alps.",
+    "source": "Independent dictionary pronunciation review",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/chamonix",
+    "alternate_phones": [
+      "SH AE1 M AH0 N IY0",
+      "SH AA0 M AO0 N IY1"
+    ],
+    "display": "Chamonix",
+    "expanded_readings": {
+      "SH AE0 M OW0 N IY0": "Source French-derived reading; unassigned stress",
+      "SH AE2 M AH0 N IY1": "Cambridge US reading",
+      "SH AE1 M AH0 N IY0": "Cambridge UK reading",
+      "SH AA0 M AO0 N IY1": "Collins US reading"
+    }
   }
 }

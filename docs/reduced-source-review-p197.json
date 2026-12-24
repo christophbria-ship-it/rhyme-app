@@ -1,0 +1,870 @@
+{
+  "scope": "Every raw CMUdict entry with no primary or secondary stress, including consonant-only entries. Source-only rows are unresolved, not validated independent pronunciations.",
+  "date": "2026-12-24",
+  "rows": [
+    {
+      "entry": "'cause",
+      "phones": "K AH0 Z",
+      "decision": "source-supported reduction",
+      "source": "https://dictionary.cambridge.org/us/grammar/british-grammar/because-because-of",
+      "note": "Contraction of because; unstressed schwa pronunciation in connected speech, not a lexical stressed vowel.",
+      "word": "'cause",
+      "in_final_index": true
+    },
+    {
+      "entry": "'em",
+      "phones": "AH0 M",
+      "decision": "source-supported weak form",
+      "source": "https://www.collinsdictionary.com/dictionary/english/em",
+      "note": "Informal reduced pronoun; explicit schwa.",
+      "word": "'em",
+      "in_final_index": true
+    },
+    {
+      "entry": "'m",
+      "phones": "AH0 M",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Clitic or weak am; schwa may occur.",
+      "word": "'m",
+      "in_final_index": true
+    },
+    {
+      "entry": "'n",
+      "phones": "AH0 N",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Reduced and; unstressed schwa-nasal.",
+      "word": "'n",
+      "in_final_index": true
+    },
+    {
+      "entry": "a",
+      "phones": "AH0",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "a",
+      "in_final_index": true
+    },
+    {
+      "entry": "an(2)",
+      "phones": "AH0 N",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "an",
+      "in_final_index": true
+    },
+    {
+      "entry": "and",
+      "phones": "AH0 N D",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "and",
+      "in_final_index": true
+    },
+    {
+      "entry": "are(2)",
+      "phones": "ER0",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "are",
+      "in_final_index": true
+    },
+    {
+      "entry": "be(2)",
+      "phones": "B IY0",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "be",
+      "in_final_index": true
+    },
+    {
+      "entry": "because(4)",
+      "phones": "B IH0 K AH0 Z",
+      "decision": "context-dependent",
+      "source": "https://www.collinsdictionary.com/dictionary/english/because",
+      "note": "Conjunction may deaccent; no automatic new stressed form.",
+      "word": "because",
+      "in_final_index": true
+    },
+    {
+      "entry": "been(2)",
+      "phones": "B AH0 N",
+      "decision": "unconfirmed exact weak vowel",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Reference explicitly supports short KIT, but not this particular schwa variant.",
+      "word": "been",
+      "in_final_index": true
+    },
+    {
+      "entry": "been(3)",
+      "phones": "B IH0 N",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "been",
+      "in_final_index": true
+    },
+    {
+      "entry": "can(2)",
+      "phones": "K AH0 N",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "can",
+      "in_final_index": true
+    },
+    {
+      "entry": "chamonix(2)",
+      "phones": "SH AE0 M OW0 N IY0",
+      "decision": "source-informed variant retained",
+      "source": "https://www.collinsdictionary.com/dictionary/english/chamonix",
+      "note": "French reading convention omits lexical stress; add explicitly stressed English readings rather than guessing stress on the source French-derived form.",
+      "word": "chamonix",
+      "in_final_index": true
+    },
+    {
+      "entry": "chicked",
+      "phones": "CH IH0 K T",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://en.wiktionary.org/wiki/chicked",
+      "note": "Lexical spelling attested; independently marked stress not found.",
+      "word": "chicked",
+      "in_final_index": true
+    },
+    {
+      "entry": "comparable(3)",
+      "phones": "K AH0 M P R AH0 B AH0 L",
+      "decision": "unconfirmed exact compression",
+      "source": "https://www.collinsdictionary.com/dictionary/english/comparable",
+      "note": "Reference supports initial or medial stress in normal readings; this entirely unstressed compressed form is not independently established.",
+      "word": "comparable",
+      "in_final_index": true
+    },
+    {
+      "entry": "de(3)",
+      "phones": "D AH0",
+      "decision": "unconfirmed name particle",
+      "source": "https://www.collinsdictionary.com/dictionary/english/de",
+      "note": "Language/name particle can deaccent; exact source-token sense not known.",
+      "word": "de",
+      "in_final_index": true
+    },
+    {
+      "entry": "delacroix",
+      "phones": "D AH0 L AH0 K R W AH0",
+      "decision": "source-supported French reading",
+      "source": "https://www.collinsdictionary.com/dictionary/english/delacroix",
+      "note": "French pronunciation given without English lexical stress; preserve as French-derived, not an exact English rhyme.",
+      "word": "delacroix",
+      "in_final_index": true
+    },
+    {
+      "entry": "delacroix(2)",
+      "phones": "D AH0 L AH0 K R OY0",
+      "decision": "unconfirmed name reading",
+      "source": "https://www.collinsdictionary.com/dictionary/english/delacroix",
+      "note": "Painter pronunciation does not corroborate OY variant; another family spelling could differ.",
+      "word": "delacroix",
+      "in_final_index": true
+    },
+    {
+      "entry": "detar(2)",
+      "phones": "D IY0 T AA0 R",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.familysearch.org/en/surname?surname=Detar",
+      "note": "Surname attestation; reported origin does not establish pronunciation stress.",
+      "word": "detar",
+      "in_final_index": true
+    },
+    {
+      "entry": "did(2)",
+      "phones": "D IH0 D",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "did",
+      "in_final_index": true
+    },
+    {
+      "entry": "does(2)",
+      "phones": "D IH0 Z",
+      "decision": "unconfirmed exact weak vowel",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Reference documents schwa or clitic consonant, not this exact KIT vowel.",
+      "word": "does",
+      "in_final_index": true
+    },
+    {
+      "entry": "du(2)",
+      "phones": "D AH0",
+      "decision": "unconfirmed name particle",
+      "source": "https://www.collinsdictionary.com/dictionary/english/du",
+      "note": "Language/name particle can deaccent; exact source-token sense not known.",
+      "word": "du",
+      "in_final_index": true
+    },
+    {
+      "entry": "er",
+      "phones": "ER0",
+      "decision": "source-supported vocalization",
+      "source": "https://www.collinsdictionary.com/dictionary/english/er",
+      "note": "Nonlexical vocalization, possible consonant-only or hesitation reading; no forced lexical stress or perfect-rhyme assignment.",
+      "word": "er",
+      "in_final_index": true
+    },
+    {
+      "entry": "for(2)",
+      "phones": "F ER0",
+      "decision": "source-supported weak form",
+      "source": "https://www.oxfordlearnersdictionaries.com/us/about/pronunciation_american_english.html",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "for",
+      "in_final_index": true
+    },
+    {
+      "entry": "for(3)",
+      "phones": "F R ER0",
+      "decision": "unconfirmed exact weak phones",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Reference documents rhotic weak form but not extra R segment.",
+      "word": "for",
+      "in_final_index": true
+    },
+    {
+      "entry": "fs",
+      "phones": "F S",
+      "decision": "unconfirmed consonant-only spelling",
+      "source": "https://www.speech.cs.cmu.edu/cgi-bin/cmudict",
+      "note": "No independent evidence for this exact standalone abbreviation sequence; retain raw source, no vowel-based strict or assonance. Search only found unrelated abbreviation/suffix material, not an independent attestation of the precise no-vowel sequence.",
+      "word": "fs",
+      "in_final_index": true
+    },
+    {
+      "entry": "gmbh",
+      "phones": "G AH0 M",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.larousse.com/en/dictionaries/german-english/GmbH/18724",
+      "note": "German letter-name pronunciation; does not corroborate the source GUM variant.",
+      "word": "gmbh",
+      "in_final_index": true
+    },
+    {
+      "entry": "good(2)",
+      "phones": "G IH0 D",
+      "decision": "unconfirmed exact weak vowel",
+      "source": "https://www.collinsdictionary.com/dictionary/english/good",
+      "note": "Ordinary citation vowel differs; reduced KIT reading not corroborated.",
+      "word": "good",
+      "in_final_index": true
+    },
+    {
+      "entry": "has(2)",
+      "phones": "HH AH0 Z",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "has",
+      "in_final_index": true
+    },
+    {
+      "entry": "her(2)",
+      "phones": "HH ER0",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "her",
+      "in_final_index": true
+    },
+    {
+      "entry": "hers",
+      "phones": "HH ER0 Z",
+      "decision": "deaccented, not canonical weak form",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Possessive retains full citation vowel; sentence deaccenting does not prove a different lexical pronunciation.",
+      "word": "hers",
+      "in_final_index": true
+    },
+    {
+      "entry": "him(2)",
+      "phones": "IH0 M",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "him",
+      "in_final_index": true
+    },
+    {
+      "entry": "his(2)",
+      "phones": "HH IH0 Z",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "his",
+      "in_final_index": true
+    },
+    {
+      "entry": "hm",
+      "phones": "HH M",
+      "decision": "source-supported vocalization",
+      "source": "https://www.collinsdictionary.com/dictionary/english/hmm",
+      "note": "Nonlexical vocalization, possible consonant-only or hesitation reading; no forced lexical stress or perfect-rhyme assignment.",
+      "word": "hm",
+      "in_final_index": true
+    },
+    {
+      "entry": "hmm",
+      "phones": "HH M",
+      "decision": "source-supported vocalization",
+      "source": "https://www.collinsdictionary.com/dictionary/english/hmm",
+      "note": "Nonlexical vocalization, possible consonant-only or hesitation reading; no forced lexical stress or perfect-rhyme assignment.",
+      "word": "hmm",
+      "in_final_index": true
+    },
+    {
+      "entry": "hmmm",
+      "phones": "HH M",
+      "decision": "source-supported vocalization",
+      "source": "https://www.collinsdictionary.com/dictionary/english/hmm",
+      "note": "Nonlexical vocalization, possible consonant-only or hesitation reading; no forced lexical stress or perfect-rhyme assignment.",
+      "word": "hmmm",
+      "in_final_index": true
+    },
+    {
+      "entry": "hye",
+      "phones": "HH AY0",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.behindthename.com/name/hye",
+      "note": "Korean name and English surname spelling differ; independent English stress for exact source reading unresolved.",
+      "word": "hye",
+      "in_final_index": true
+    },
+    {
+      "entry": "i'm(2)",
+      "phones": "AH0 M",
+      "decision": "context-dependent",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Subject-auxiliary contraction, distinct from weak am alone; exact schwa variant not independently established.",
+      "word": "i'm",
+      "in_final_index": true
+    },
+    {
+      "entry": "if(2)",
+      "phones": "IH0 F",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "if",
+      "in_final_index": true
+    },
+    {
+      "entry": "in",
+      "phones": "IH0 N",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "in",
+      "in_final_index": true
+    },
+    {
+      "entry": "in's",
+      "phones": "IH0 N Z",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "in's",
+      "in_final_index": true
+    },
+    {
+      "entry": "inquiry(2)",
+      "phones": "IH0 N K W ER0 R IY0",
+      "decision": "correct",
+      "source": "https://www.collinsdictionary.com/dictionary/english/inquiry",
+      "note": "Independent citation transcription supplies primary stress; replace suspect all-zero reading, preserving other existing readings.",
+      "word": "inquiry",
+      "in_final_index": false
+    },
+    {
+      "entry": "into(3)",
+      "phones": "IH0 N T AH0",
+      "decision": "context-dependent",
+      "source": "https://www.collinsdictionary.com/dictionary/english/into",
+      "note": "Preposition can be reduced in connected speech; no stress promotion.",
+      "word": "into",
+      "in_final_index": true
+    },
+    {
+      "entry": "is(2)",
+      "phones": "IH0 Z",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "is",
+      "in_final_index": true
+    },
+    {
+      "entry": "isn't(2)",
+      "phones": "IH0 Z AH0 N T",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "isn't",
+      "in_final_index": true
+    },
+    {
+      "entry": "it(2)",
+      "phones": "IH0 T",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "it",
+      "in_final_index": true
+    },
+    {
+      "entry": "it's(2)",
+      "phones": "IH0 T S",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "it's",
+      "in_final_index": true
+    },
+    {
+      "entry": "its(2)",
+      "phones": "IH0 T S",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word is not separate weak pronunciation evidence.",
+      "word": "its",
+      "in_final_index": true
+    },
+    {
+      "entry": "just(2)",
+      "phones": "JH IH0 S T",
+      "decision": "context-dependent",
+      "source": "https://www.collinsdictionary.com/dictionary/english/just",
+      "note": "Adverb in connected speech may deaccent; lexical stress not inferred from the reduced vowel.",
+      "word": "just",
+      "in_final_index": true
+    },
+    {
+      "entry": "justa(2)",
+      "phones": "JH IH0 S T AH0",
+      "decision": "unconfirmed exact weak phones",
+      "source": "https://www.collinsdictionary.com/dictionary/english/just",
+      "note": "May be compressed just a or a different spelling/name; do not assume identity.",
+      "word": "justa",
+      "in_final_index": true
+    },
+    {
+      "entry": "koreas(2)",
+      "phones": "K R IY0 AH0 Z",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://dictionary.cambridge.org/pronunciation/english/korea",
+      "note": "Citation form identifies Korea; does not establish precisely reduced plural.",
+      "word": "koreas",
+      "in_final_index": true
+    },
+    {
+      "entry": "koreas(3)",
+      "phones": "K ER0 R IY0 AH0 Z",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://dictionary.cambridge.org/pronunciation/english/korea",
+      "note": "Citation form identifies Korea; does not establish precisely reduced plural.",
+      "word": "koreas",
+      "in_final_index": true
+    },
+    {
+      "entry": "kuril",
+      "phones": "K ER0 AH0 L",
+      "decision": "correct",
+      "source": "https://dictionary.cambridge.org/pronunciation/english/kuril",
+      "note": "Independent citation transcription supplies primary stress; replace suspect all-zero reading, preserving other existing readings.",
+      "word": "kuril",
+      "in_final_index": false
+    },
+    {
+      "entry": "le",
+      "phones": "L AH0",
+      "decision": "unconfirmed name particle",
+      "source": "https://www.collinsdictionary.com/dictionary/english/le",
+      "note": "Language/name particle can deaccent; exact source-token sense not known.",
+      "word": "le",
+      "in_final_index": true
+    },
+    {
+      "entry": "llorens",
+      "phones": "L AO0 R EH0 N Z",
+      "decision": "unconfirmed name reading",
+      "source": "https://aplicacions.llengua.gencat.cat/llc/AppJava/index.html?action=Principal&clickLink=detall&database=FITXES_PUB&idFont=9440&idHit=9440",
+      "note": "Catalan surname spelling established, English stress not independently verified.",
+      "word": "llorens",
+      "in_final_index": true
+    },
+    {
+      "entry": "manza",
+      "phones": "M AA0 N Z AH0",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.familysearch.org/en/surname?surname=Manza",
+      "note": "Surname attestation, not independent stress evidence.",
+      "word": "manza",
+      "in_final_index": true
+    },
+    {
+      "entry": "mc",
+      "phones": "M IH0 K",
+      "decision": "unconfirmed reading/sense",
+      "source": "https://www.collinsdictionary.com/dictionary/english/mc",
+      "note": "Letter-name MC differs from surname prefix; source alone does not establish this exact standalone pronunciation.",
+      "word": "mc",
+      "in_final_index": true
+    },
+    {
+      "entry": "mckree",
+      "phones": "M AH0 K R IY0",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://forebears.io/surnames/mccree",
+      "note": "Near spelling McCree attested; no exact McKree stress evidence.",
+      "word": "mckree",
+      "in_final_index": true
+    },
+    {
+      "entry": "mhm",
+      "phones": "AH0 M HH AH0 M",
+      "decision": "unconfirmed exact vocalization",
+      "source": "https://www.oxfordlearnersdictionaries.com/us/definition/english/mhm",
+      "note": "Affirmative vocalization is documented; exact two nasal syllables and lexical stress not established.",
+      "word": "mhm",
+      "in_final_index": true
+    },
+    {
+      "entry": "mm",
+      "phones": "M",
+      "decision": "source-supported vocalization",
+      "source": "https://www.collinsdictionary.com/dictionary/english/mm",
+      "note": "Nonlexical vocalization, possible consonant-only or hesitation reading; no forced lexical stress or perfect-rhyme assignment.",
+      "word": "mm",
+      "in_final_index": true
+    },
+    {
+      "entry": "mogayon",
+      "phones": "M OW0 G AA0 Y AH0 N",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://forebears.io/surnames/mogeyeng",
+      "note": "Search surfaced near surname and similar-name mention, not exact pronunciation.",
+      "word": "mogayon",
+      "in_final_index": true
+    },
+    {
+      "entry": "mogayon's",
+      "phones": "M OW0 G AA0 Y AH0 N Z",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://forebears.io/surnames/mogeyeng",
+      "note": "Parent spelling has no reliable English pronunciation; do not extrapolate possessive stress.",
+      "word": "mogayon's",
+      "in_final_index": true
+    },
+    {
+      "entry": "murmansk",
+      "phones": "M ER0 M AE0 N S K",
+      "decision": "correct",
+      "source": "https://dictionary.cambridge.org/pronunciation/english/murmansk",
+      "note": "Independent citation transcription supplies primary stress; replace suspect all-zero reading, preserving other existing readings.",
+      "word": "murmansk",
+      "in_final_index": false
+    },
+    {
+      "entry": "nusbaum",
+      "phones": "N AH0 S B AW0 M",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.familysearch.org/en/surname?surname=nusbaum",
+      "note": "Surname origin attested; neither vowel variant is independently stress-verified.",
+      "word": "nusbaum",
+      "in_final_index": true
+    },
+    {
+      "entry": "nusbaum(2)",
+      "phones": "N AH0 S B AA0 M",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.familysearch.org/en/surname?surname=nusbaum",
+      "note": "Surname origin attested; stress not verified.",
+      "word": "nusbaum",
+      "in_final_index": true
+    },
+    {
+      "entry": "olmert",
+      "phones": "OW0 L M ER0 T",
+      "decision": "unconfirmed name reading",
+      "source": "https://www.dictionary.com/browse/olmert",
+      "note": "Name independently attested; exact English pronunciation and stress not corroborated from accessible dictionary text.",
+      "word": "olmert",
+      "in_final_index": true
+    },
+    {
+      "entry": "or(2)",
+      "phones": "ER0",
+      "decision": "context-dependent",
+      "source": "https://www.collinsdictionary.com/dictionary/english/or",
+      "note": "Reduced rhotic conjunction; retain unstressed, no stress promotion.",
+      "word": "or",
+      "in_final_index": true
+    },
+    {
+      "entry": "ratchet(2)",
+      "phones": "R AE0 T CH AH0 T",
+      "decision": "unconfirmed exact phones",
+      "source": "https://www.collinsdictionary.com/dictionary/english/ratchet",
+      "note": "Reference gives stressed affricate pronunciation; no specific support for all-zero split T CH variant.",
+      "word": "ratchet",
+      "in_final_index": true
+    },
+    {
+      "entry": "rehab",
+      "phones": "R IY0 HH AE0 B",
+      "decision": "correct",
+      "source": "https://www.collinsdictionary.com/dictionary/english/rehab",
+      "note": "Independent citation transcription supplies primary stress; replace suspect all-zero reading, preserving other existing readings.",
+      "word": "rehab",
+      "in_final_index": false
+    },
+    {
+      "entry": "salim(2)",
+      "phones": "S AA0 L IY0 M",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.behindthename.com/name/salim",
+      "note": "Arabic name has multiple etymologically distinct spellings and vowel lengths. Do not infer one English stress pattern.",
+      "word": "salim",
+      "in_final_index": true
+    },
+    {
+      "entry": "sarin",
+      "phones": "S AA0 R IH0 N",
+      "decision": "correct",
+      "source": "https://www.collinsdictionary.com/dictionary/english/sarin",
+      "note": "Independent citation transcription supplies primary stress; replace suspect all-zero reading, preserving other existing readings.",
+      "word": "sarin",
+      "in_final_index": false
+    },
+    {
+      "entry": "sh",
+      "phones": "SH",
+      "decision": "source-supported vocalization",
+      "source": "https://www.collinsdictionary.com/dictionary/english/shh",
+      "note": "Nonlexical vocalization, possible consonant-only or hesitation reading; no forced lexical stress or perfect-rhyme assignment.",
+      "word": "sh",
+      "in_final_index": true
+    },
+    {
+      "entry": "shh",
+      "phones": "SH",
+      "decision": "source-supported vocalization",
+      "source": "https://www.collinsdictionary.com/dictionary/english/shh",
+      "note": "Nonlexical vocalization, possible consonant-only or hesitation reading; no forced lexical stress or perfect-rhyme assignment.",
+      "word": "shh",
+      "in_final_index": true
+    },
+    {
+      "entry": "sui(2)",
+      "phones": "S W IY0",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/chinese-archaeology-tp.pdf#page=49",
+      "note": "NGA dynasty guide gives SWAY; does not establish source SWEE reading for other names or senses.",
+      "word": "sui",
+      "in_final_index": true
+    },
+    {
+      "entry": "tejan",
+      "phones": "T EY0 JH AH0 N",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://www.familysearch.org/en/surname?surname=tejan",
+      "note": "Surname independently attested; Spanish verb and several name origins cannot determine English stress.",
+      "word": "tejan",
+      "in_final_index": true
+    },
+    {
+      "entry": "than(2)",
+      "phones": "DH AH0 N",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "than",
+      "in_final_index": true
+    },
+    {
+      "entry": "that(2)",
+      "phones": "DH AH0 T",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "that",
+      "in_final_index": true
+    },
+    {
+      "entry": "the",
+      "phones": "DH AH0",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "the",
+      "in_final_index": true
+    },
+    {
+      "entry": "the(3)",
+      "phones": "DH IY0",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "the",
+      "in_final_index": true
+    },
+    {
+      "entry": "them(2)",
+      "phones": "DH AH0 M",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "them",
+      "in_final_index": true
+    },
+    {
+      "entry": "this(2)",
+      "phones": "DH IH0 S",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "this",
+      "in_final_index": true
+    },
+    {
+      "entry": "this'll(2)",
+      "phones": "DH IH0 S AH0 L",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "this'll",
+      "in_final_index": true
+    },
+    {
+      "entry": "ths",
+      "phones": "TH S",
+      "decision": "unconfirmed consonant-only spelling",
+      "source": "https://www.speech.cs.cmu.edu/cgi-bin/cmudict",
+      "note": "No independent evidence for this exact standalone abbreviation sequence; retain raw source, no vowel-based strict or assonance. Search only found unrelated abbreviation/suffix material, not an independent attestation of the precise no-vowel sequence.",
+      "word": "ths",
+      "in_final_index": true
+    },
+    {
+      "entry": "to(2)",
+      "phones": "T IH0",
+      "decision": "unconfirmed exact weak vowel",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Reference documents schwa; this exact KIT variant needs separate evidence.",
+      "word": "to",
+      "in_final_index": true
+    },
+    {
+      "entry": "to(3)",
+      "phones": "T AH0",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "to",
+      "in_final_index": true
+    },
+    {
+      "entry": "tuhan",
+      "phones": "T UW0 HH AH0 N",
+      "decision": "unconfirmed source-only lexical/name reading",
+      "source": "https://en.wiktionary.org/wiki/tuhan",
+      "note": "Indonesian/Malay lexical readings found; English name/sense not established.",
+      "word": "tuhan",
+      "in_final_index": true
+    },
+    {
+      "entry": "was(2)",
+      "phones": "W AH0 Z",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "was",
+      "in_final_index": true
+    },
+    {
+      "entry": "whats",
+      "phones": "W AH0 T S",
+      "decision": "source-supported weak form",
+      "source": "https://www.collinsdictionary.com/dictionary/english/whats",
+      "note": "Dictionary explicitly gives unstressed contraction with schwa.",
+      "word": "whats",
+      "in_final_index": true
+    },
+    {
+      "entry": "whats(2)",
+      "phones": "HH W AH0 T S",
+      "decision": "source-supported weak form",
+      "source": "https://www.collinsdictionary.com/dictionary/english/whats",
+      "note": "Dictionary explicitly includes aspirated initial variant with schwa.",
+      "word": "whats",
+      "in_final_index": true
+    },
+    {
+      "entry": "who've",
+      "phones": "HH UW0 V",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "who've",
+      "in_final_index": true
+    },
+    {
+      "entry": "will(2)",
+      "phones": "W AH0 L",
+      "decision": "source-supported weak form",
+      "source": "https://vulms.vu.edu.pk/Courses/ENG101/Downloads/practical_english_usage_3ed_-_michael_swan_oxford.pdf#page=640",
+      "note": "Documented weak grammatical reading; rhotic equivalent where appropriate. Keep unstressed and separate from exact stressed rhymes.",
+      "word": "will",
+      "in_final_index": true
+    },
+    {
+      "entry": "with(3)",
+      "phones": "W IH0 TH",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "with",
+      "in_final_index": true
+    },
+    {
+      "entry": "with(4)",
+      "phones": "W IH0 DH",
+      "decision": "context-dependent full vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Sentence-level deaccenting of a function word or contraction is not proof of a separate weak pronunciation. Preserve source stress flag; do not promote to strict.",
+      "word": "with",
+      "in_final_index": true
+    },
+    {
+      "entry": "years(2)",
+      "phones": "Y ER0 Z",
+      "decision": "unconfirmed exact weak vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Content noun plural; no independent support for alternate reduced vowel.",
+      "word": "years",
+      "in_final_index": true
+    },
+    {
+      "entry": "yours(3)",
+      "phones": "Y ER0 Z",
+      "decision": "unconfirmed exact weak vowel",
+      "source": "https://pronunciation.giveupenglish.com/pdf/gimsons_pronunciation_of_english.pdf#page=148",
+      "note": "Possessive normally retains full vowel; not a generic weak-form pronoun.",
+      "word": "yours",
+      "in_final_index": true
+    }
+  ]
+}

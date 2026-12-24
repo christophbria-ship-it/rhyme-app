@@ -2079,9 +2079,9 @@ def test_stress_and_vowelless_details_offline(browser, site_url):
         page.locator(f'#results .w[data-w="{word}"]').tap(timeout=5000)
         return page.locator("#results .info").first.inner_text()
 
-    weak = details("inquiry")
+    weak = details("be")
     assert "Unstressed ending" in weak and "masculine" not in weak
-    assert weak.index("IH0") < weak.index("Other readings") < weak.index("IH2")
+    assert weak.index("IY0") < weak.index("Other readings") < weak.index("IY1")
     search("river")
     assert "strong · weak · feminine · double" in details("liver")
     search("night")
@@ -2117,7 +2117,7 @@ def test_stress_and_vowelless_details_offline(browser, site_url):
       for (const range of [15, 16, 100]) {
         const rows = await run("the", {...weak, range});
         if (rows.some(x => x.type !== weak.classification || x.strength === 100) ||
-            rows.some(x => x.word === "inquiry") !== (range >= 16))
+            rows.some(x => x.word === "be") !== (range >= 16))
           throw Error("Reduced reading threshold " + range);
       }
       for (const stress of ["1", "10", "0"]) {
@@ -9775,4 +9775,55 @@ def test_rare_regional_readings_offline(browser, site_url, scope):
         expect(row).to_be_visible()
         row.tap()
         expect(row.locator("..").locator(".info")).to_contain_text("Documented UK reading")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_zero_stress_source_cohort_offline(browser, site_url, scope):
+    with open(os.path.join(ROOT,"docs/reduced-source-review-p197.json")) as source:
+        rows=json.load(source)["rows"]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=the")
+        expect(page.locator("#status strong")).to_have_text("the",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        outcomes=page.evaluate("""async rows => {
+          const {W}=soundData(); let selected=0, alias=0;
+          for(const row of rows){
+            const records=W.info.get(row.word).prons.map(p=>p.join(" "));
+            const index=records.indexOf(row.phones);
+            if((index>=0)!==row.in_final_index)throw Error("Inventory "+row.entry);
+            if(index<0)continue;
+            const q=await SoundSearch.run(row.word,{kind:"Words",range:0,pron:String(index)});
+            if(!q.variants.some(p=>p.join(" ")===row.phones)){
+              alias++;
+              continue; // separate spelling alias; raw dictionary inventory still checked
+            }
+            selected++;
+            if(q.rows.some(r=>r.strength===100))throw Error("Unstressed perfect "+row.entry);
+            if(!row.phones.split(" ").some(p=>p.endsWith("0"))){
+              const a=await SoundSearch.run(row.word,{kind:"Words",focus:"Assonance",pron:String(index)});
+              if(a.rows.length)throw Error("Vowelless assonance "+row.entry);
+            }
+          }
+          // The preview previously classified identical weak tails as perfect.
+          // Test matching thresholds and a real stress-shift pair in both UIs.
+          const get=async(word,other,range,pron) => (await SoundSearch.run(word,{kind:"Words",range,pron})).rows.find(r=>r.word===other);
+          for(const range of [15,16,100]){
+            const match=await get("the","be",range,"2");
+            if(range===15 ? !!match : match?.strength!==84||match.type!=="Unstressed ending")
+              throw Error("Weak-ending threshold "+range);
+          }
+          for(const range of [44,45,100]){
+            const match=await get("can","fun",range,"1");
+            if(range===44 ? !!match : match?.strength!==55||match.type!=="Stress shift"||!match.reducedShift)
+              throw Error("Weak stress-shift threshold "+range);
+          }
+          return {selected,alias};
+        }""",rows)
+        assert outcomes=={"selected":91,"alias":0},outcomes
+        print(scope or "primary",outcomes)
+        page.locator('#results [data-w="be"]').tap()
+        expect(page.locator("#results .info").first).to_contain_text("No stressed vowel in either reading")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -548,10 +548,10 @@ window.SoundSearch = (() => {
             } else if (focus === "Consonance") {
               if (cons) {
                 type = "Consonance";
-                strength = same ? 100 : 64;
+                strength = same && meter && beat ? 100 : 64;
               }
             } else if (focus === "Assonance") {
-              if (asson) {
+              if (asson && meter && beat) {
                 type = "Assonance";
                 strength = same ? 100 : 70;
               }
@@ -560,6 +560,10 @@ window.SoundSearch = (() => {
                 type = "Identical consonant sound";
                 strength = 86;
               }
+            } else if (exact && !beat.includes("1")) {
+              // Agreement without a stressed anchor is not a perfect rhyme.
+              type = "Unstressed ending";
+              strength = 84;
             } else if (exact) {
               strength = 100;
               type =
@@ -573,8 +577,9 @@ window.SoundSearch = (() => {
                   landing &&
                   ct.at(-landing.split(" ").length).endsWith("2")))
             ) {
-              type = "Secondary stress";
-              strength = 82;
+              const reduced = ct[0].endsWith("0");
+              type = reduced ? "Stress shift" : "Secondary stress";
+              strength = reduced ? 55 : 82;
             } else if (
               cons &&
               sig.length > 1 &&
@@ -624,7 +629,8 @@ window.SoundSearch = (() => {
               ph.slice(-end.length).map(strip).join(" ") === suffix
             ) {
               type = "Stress shift";
-              strength = 82;
+              const reduced = end[0].endsWith("0") || ph.at(-end.length).endsWith("0");
+              strength = reduced ? 55 : 82;
             } else if (cons) {
               type = "Half rhyme";
               strength = 48;
@@ -692,6 +698,7 @@ window.SoundSearch = (() => {
               on,
               type,
               strength,
+              reducedShift: type === "Stress shift" && strength === 55,
               score,
               genreWord,
               variant,

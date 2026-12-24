@@ -891,3 +891,29 @@ def test_reviewed_rare_regional_readings(engine):
     assert "sporange" not in exact("orange")
     assert {"curple","empurple","hirple","impurple","bepurple"} <= exact("purple")
     assert "chinthe" not in exact("month")
+
+
+def test_reviewed_zero_stress_source_cohort(engine):
+    import json
+    import re
+    from pathlib import Path
+    from build_index import REVIEWED_WORDS
+    root=Path(__file__).resolve().parents[1]
+    rows=json.loads((root/"docs/reduced-source-review-p197.json").read_text())["rows"]
+    raw=[]
+    for line in (root/"data/cmudict.dict").read_text().splitlines():
+        w,*phones=line.split()
+        if phones and not any(p[-1] in "12" for p in phones):
+            raw.append((w," ".join(phones)))
+    assert len(raw)==96
+    assert [(r["entry"],r["phones"]) for r in rows]==raw
+    for r in rows:
+        w=re.sub(r"\(\d+\)$","",r["entry"])
+        assert w==r["word"]
+        assert (r["phones"] in engine.info[w]["prons"]) == r["in_final_index"]
+        if not r["in_final_index"]:
+            assert r["decision"]=="correct"
+            assert r["phones"] in REVIEWED_WORDS[w]["excluded_phones"]
+            assert all(any(p[-1] in "12" for p in reading.split()) for reading in engine.info[w]["prons"])
+    assert sum(not r["in_final_index"] for r in rows)==5
+    assert "SH AE2 M AH0 N IY1" in engine.info["chamonix"]["prons"]
