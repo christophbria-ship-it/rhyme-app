@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/pwa-installability.yml'
       - 'tools/audit_pwa_installability.py'
+      - 'tools/pwa_installability_cdp.mjs'
       - 'static/manifest.webmanifest'
       - 'build_phone.py'
       - 'static/icons/**'
