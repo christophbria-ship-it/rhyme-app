@@ -44,7 +44,7 @@ Queue 4 (17.74) may be necessary for performance pronunciations. Do not claim ac
 | 19 | 5.15 | ✅ P122 — explicit opt-in for intelligent suggestions |
 | 20 | 5.20 | ✅ P122 — existing lyrics remain intact unless an authorized edit is selected |
 | 21 | 1.41 | ✅ P122 — researched additional distinct rhyme classifications |
-| 22 | 1.42 | Implement verified additional nonredundant sound variations: strict consonant-frame pararhyme and four-or-more syllable endings |
+| 22 | 1.42 | ✅ P123 — implemented strict consonant-frame pararhyme and four-plus ending-length filter in both formats |
 | 23 | 4.11 | Explicit-language control and coverage |
 | 24 | 4.21 | First-time default experience |
 | 25 | 4.22 | Advanced features on demand without clutter |

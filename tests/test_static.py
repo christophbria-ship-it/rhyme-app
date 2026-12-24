@@ -6052,3 +6052,59 @@ def test_intelligent_suggestions_are_optional_and_preserve_source(browser, site_
         page.tap("#padAI")
         expect(page.locator("#aiPad")).to_have_attribute("data-state","fallback",timeout=30000)
         expect(pad).to_have_value(after)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_pararhyme_and_four_plus_ending_filter(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=cat")
+        expect(page.locator("#status strong")).to_have_text("cat",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.select_option("#focusSound","Pararhyme")
+        page.select_option("#kind","Words")
+        page.locator('#results [data-w="cut"]').tap()
+        expect(page.locator("#results .info")).to_contain_text("not exact rhyme")
+        page.evaluate("""async ()=>{
+          const {W,tail,isV}=soundData();
+          const original=JSON.stringify(Array.from(W.info,([w,r])=>[w,r.prons]));
+          const run=async(q,o={})=>(await SoundSearch.run(q,{kind:"Words",...o})).rows;
+          const frame=p=>p.map(x=>isV(x)?"*":x).join(" ");
+          for(const pair of [["cat","cut"],["black","block"],["bend","bond"],["tell","toll"],["button","batten"],["cattle","kettle"]]){
+            for(const [q,w] of [pair,[pair[1],pair[0]]]){
+              const rows=await run(q,{focus:"Pararhyme"});
+              const result=rows.find(x=>x.word===w);
+              if(result?.type!=="Pararhyme"||result.strength===100)throw Error(q+"/"+w);
+              if(rows.some(x=>frame(x.adjustedQuery)!==frame(x.adjustedWord)||x.adjustedQuery.join()===x.adjustedWord.join()))
+                throw Error("Nonframe leaked "+q);
+            }
+          }
+          if((await run("bitter",{focus:"Pararhyme"})).some(x=>x.word==="better"))
+            throw Error("Missing final consonant accepted");
+          const cat=await run("cat",{focus:"Pararhyme"});
+          if(cat.some(x=>["hat","cats","kat"].includes(x.word)))throw Error("Wrong frame or no changed vowel");
+          const merged=await run("caught",{focus:"Pararhyme",accent:"Merged"});
+          if(!merged.some(x=>x.word==="cut"&&x.type==="Pararhyme")||merged.some(x=>x.word==="cot"))
+            throw Error("Adjusted consonant-frame comparison");
+          const ordinary=await run("cat",{range:0});
+          if(ordinary.some(x=>x.word==="cut")||!ordinary.some(x=>x.word==="hat"))throw Error("Default changed");
+          const personal=await run("cat",{focus:"Pararhyme",kind:"My lyric lines",lyrics:"cut\\nhat"});
+          if(personal.length!==1||personal[0].word!=="cut")throw Error("Personal-line frame");
+          const long=await run("curiously",{range:0,endingSize:"4+"});
+          const result=long.find(x=>x.word==="furiously");
+          if(result?.strength!==100||long.some(x=>tail(x.adjustedWord).filter(isV).length<4))
+            throw Error("Four-plus endings: "+long.slice(0,5).map(x=>x.word));
+          if((await run("curiously",{range:0,endingSize:"3"})).some(x=>x.word==="furiously"))
+            throw Error("Triple filter changed");
+          if(original!==JSON.stringify(Array.from(W.info,([w,r])=>[w,r.prons])))
+            throw Error("Source phones mutated");
+        }""")
+        page.select_option("#focusSound","End rhyme")
+        page.fill("#q","curiously")
+        page.press("#q","Enter")
+        page.locator("#range").fill("0")
+        page.select_option("#endingSize","4+")
+        expect(page.locator('#results [data-w="furiously"]')).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

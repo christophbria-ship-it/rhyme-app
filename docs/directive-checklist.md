@@ -58,7 +58,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 1.39 Individual words that rhyme with phrases · **S**
 - [x] 1.40 Match complete lines against the writer’s lyrics with known readings · **L**
 - [x] 1.41 Research additional useful rhyme classifications · **P122**
-- [ ] 1.42 Implement and verify each additional useful variation
+- [x] 1.42 Implement and verify each additional useful variation · **P123**
 - [x] 1.43 Avoid spelling-only matching in sound searches · **I**
 - [x] 1.44 Verify multiple independent dictionary sources · **P77**
 - [x] 1.45 Verify multiple data sources beyond a single database · **P77**

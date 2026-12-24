@@ -46,6 +46,7 @@ window.songSheet = (() => {
     select("focusSound", "Match", [
       "End rhyme",
       ["Singing", "Singing · sustained vowel"],
+      ["Pararhyme", "Pararhyme · same consonant frame"],
       "Beginning",
       ["Opening vowel", "Opening through first vowel"],
       ["First syllable", "First syllable (estimated)"],
@@ -80,6 +81,7 @@ window.songSheet = (() => {
         ["1", "Single"],
         ["2", "Double"],
         ["3", "Triple"],
+        ["4+", "Four or more"],
       ]) +
       select("pron", "Pronunciation", [["", "All readings"]]) +
       select("accent", "Sound adjustment", [
@@ -993,6 +995,9 @@ window.songSheet = (() => {
   function matchSounds(x, tail, strip, isV) {
     if (x.opening)
       return x.opening + (x.type === "First syllable" ? " · estimated boundary" : "");
+    if (x.type === "Pararhyme")
+      return "Shared consonant frame · " + x.adjustedWord.map(p=>isV(p)?"*":p).join(" ") +
+        " · different vowels, not exact rhyme";
     if (["Sustained vowel", "Approximate vowel glide"].includes(x.type)) {
       const nucleus = p => p.findLast(v => v.endsWith("1")) || p.findLast(v => v.endsWith("2"));
       return "Held vowel estimate · " + strip(nucleus(x.adjustedQuery)) + " → " +

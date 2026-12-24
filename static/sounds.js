@@ -626,6 +626,18 @@ window.SoundSearch = (() => {
     return !!sustainedMatch([anchor+"1"], [raw+"1"]) ||
       !!(pair && raw === pair[1] && sustainedMatch([anchor+"1"], [pair[0]+"1"]));
   }
+  // A strict, explicitly selected double-consonance comparison. Require
+  // both outer consonants, the same full consonant/vowel-slot frame and
+  // the same stress contour, with at least one different vowel.
+  const paraFrame = p => {
+    const v = x => /[012]$/.test(x);
+    return p.length && !v(p[0]) && !v(p.at(-1)) && p.some(v)
+      ? p.map(x => v(x) ? "*" : x).join(" ") : "";
+  };
+  function paraMatch(a,b) {
+    const frame=paraFrame(a);
+    return !!frame && frame===paraFrame(b) && stress(a)===stress(b) && a.join(" ")!==b.join(" ");
+  }
   async function run(text, o = {}) {
     await window.ensureDictionary();
     if (o.theme && o.theme !== "related") await window.ensureThemes?.();
@@ -852,6 +864,18 @@ window.SoundSearch = (() => {
           }
         } else if (o.kind === "Phrases") {
           // Only the expression index can supply these results.
+        } else if (focus === "Pararhyme") {
+          // An unchanged stress contour and full frame necessarily share
+          // the indexed post-stress consonance key. Adapted sounds require
+          // the complete adjusted comparison because source codas may differ.
+          if (paraFrame(target)) {
+            if (!o.accent) collect(W.idx.conson.get(k.conson));
+            else for (const w of W.words) {
+              const record=W.info.get(w);
+              if (record.conf!=="g2p" && record.prons.some(p=>paraMatch(target,adapt(p))))
+                pool.set(w,record);
+            }
+          }
         } else if (focus === "Singing") {
           // The index key starts at the same stress anchor as sustainedVowel.
           const anchor = sustainedVowel(target);
@@ -1010,12 +1034,19 @@ window.SoundSearch = (() => {
             cons = k.conson === ck?.conson && /[^* ]/.test(k.conson),
             exact = same && pattern(ct) === pattern(end);
           if (m < strictMinimum) continue;
-          if (o.endingSize && ct.filter(isV).length !== Number(o.endingSize))
-            continue;
+          if (o.endingSize) {
+            const count=ct.filter(isV).length;
+            if (o.endingSize==="4+" ? count<4 : count!==Number(o.endingSize)) continue;
+          }
           let type = "",
             strength = 0;
           if (mode !== "Related words only") {
-            if (focus === "Singing") {
+            if (focus === "Pararhyme") {
+              if (paraMatch(target,ph)) {
+                type="Pararhyme";
+                strength=68;
+              }
+            } else if (focus === "Singing") {
               strength = sustainedMatch(target, ph);
               if (strength) type = strength === 86 ? "Sustained vowel" : "Approximate vowel glide";
             } else if (echo) {

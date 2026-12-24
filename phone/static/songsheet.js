@@ -51,6 +51,7 @@ window.songSheet = (() => {
     select("focusSound", "Match", [
       "End rhyme",
       ["Singing", "Singing · sustained vowel"],
+      ["Pararhyme", "Pararhyme · same consonant frame"],
       "Beginning",
       "Alliteration",
       "Assonance",
@@ -80,6 +81,7 @@ window.songSheet = (() => {
         ["1", "Single"],
         ["2", "Double"],
         ["3", "Triple"],
+        ["4+", "Four or more"],
       ]) +
       select("pron", "Pronunciation", [["", "All readings"]]) +
       select("accent", "Sound adjustment", [
@@ -714,7 +716,9 @@ window.songSheet = (() => {
         " · " +
         x.strength +
         "/100 · " +
-        (["Sustained vowel", "Approximate vowel glide"].includes(x.type)
+        (x.type === "Pararhyme"
+          ? "Shared consonant frame · different vowels, not exact rhyme"
+          : ["Sustained vowel", "Approximate vowel glide"].includes(x.type)
           ? "Held vowel estimate · not exact rhyme"
           : ["Beginning", "Alliteration"].includes(x.type)
           ? x.original[0] + " → " + x.raw[0]
