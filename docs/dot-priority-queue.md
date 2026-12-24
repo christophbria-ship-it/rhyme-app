@@ -148,4 +148,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 112 | 8.7 | ✅ P217 — clear primary local action, secondary cloud AI treatment, editor-first unchanged; 96 states per variant, 87 repeated static checks |
 | 113 | 8.8 | ✅ P218 — larger sentence-case field labels and secondary text; dynamic rank width at larger text fixes all 613 four-digit ranks, 25,792 row-state checks per version; 81 repeated static checks |
 | 114 | 8.12 | ✅ P219 — removed ornamental sparkle labels and decorative empty-card flourish; existing meaningful symbols, brand and all AI controls retained; 30 static + 54 legacy UI |
-| 115 | 8.14 | Audit visual identity and remove remaining generic AI-style presentation where it distracts from songwriting. |
+| 115 | 8.14 | ✅ P220 — original header mark now consistently used for flat cream/brown SVG and five install PNGs, deterministic vector regeneration without remote fonts, 36 final static checks |
+
+**Prerequisite before #116:** Reopened #110 (8.25) after hosted P214 discovered long words split under a wider fallback font at 320px increased text; reproduced on P219 with DejaVu Sans locally. Repair and verify without hiding or truncating words; restore checklist credit only after appropriate testing.

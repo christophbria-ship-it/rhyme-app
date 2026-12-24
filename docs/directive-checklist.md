@@ -265,7 +265,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 8.11 Avoid bright yellow · **P90**
 - [x] 8.12 Avoid excessive decoration · **P219**
 - [x] 8.13 Avoid cheap-looking gradients · **P90**
-- [ ] 8.14 Avoid generic AI-generated aesthetics
+- [x] 8.14 Avoid generic AI-generated aesthetics · **P220**
 - [x] 8.15 Clean vertical numbering from 1 through 30 in the common view · **O**
 - [x] 8.16 Verify displayed counts for the six sample rows and word and syllable alignment in every row · **P68**
 - [x] 8.17 Verify Regret has an engine count of 2 syllables · **T**
@@ -276,7 +276,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 8.22 Verify Better yet has an engine count of 3 syllables · **T**
 - [ ] 8.23 Check prolonged scanning of hundreds of results for eye fatigue
 - [x] 8.24 Keep secondary information expandable · **H**
-- [x] 8.25 Keep primary results clean and readable · **P214**
+- [ ] 8.25 Keep primary results clean and readable · reopened at **P220**, hosted wider-font regression
 
 ## 9. Result quality
 

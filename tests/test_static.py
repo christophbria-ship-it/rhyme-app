@@ -11480,3 +11480,54 @@ def test_unadorned_empty_and_ai_surfaces_keep_functional_controls(browser, site_
         expect(page.locator("#aiPad .ail").first).to_be_visible()
         assert len(calls)==2
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_app_identity_uses_same_flat_mark_in_shell_and_install_assets(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate("""async ()=>{
+          const manifest=await (await fetch('manifest.webmanifest')).json();
+          const svgText=await (await fetch('icons/icon.svg')).text();
+          const svg=new DOMParser().parseFromString(svgText,'image/svg+xml');
+          const headerPath=document.querySelector('.brand .logo path').getAttribute('d');
+          const iconPath=svg.querySelector('path').getAttribute('d');
+          const iconCircle=svg.querySelector('circle');
+          const logoCircle=document.querySelector('.brand .logo circle');
+          const icons=[...manifest.icons.map(i=>({src:i.src,purpose:i.purpose,size:Number(i.sizes.split('x')[0])})),
+              {src:'icons/apple-touch-icon.png',purpose:'apple',size:180}];
+          for(const icon of icons){
+            const response=await fetch(icon.src), bitmap=await createImageBitmap(await response.blob());
+            const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
+            const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);
+            const {data}=ctx.getImageData(0,0,canvas.width,canvas.height);
+            let markPixels=0,maxRadius=0;
+            for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
+              const i=(y*canvas.width+x)*4;
+              if(data[i]<100&&data[i+1]<80&&data[i+2]<70&&data[i+3]>200){
+                markPixels++;maxRadius=Math.max(maxRadius,Math.hypot(x+.5-canvas.width/2,y+.5-canvas.height/2));
+              }
+            }
+            icon.actual=[canvas.width,canvas.height];
+            icon.alphaCorner=data[3];
+            icon.markFraction=markPixels/(canvas.width*canvas.height);
+            icon.markRadius=maxRadius/canvas.width;
+            icon.cream=[...ctx.getImageData(canvas.width/2,Math.floor(canvas.height*.1),1,1).data];
+          }
+          return {samePath:headerPath===iconPath,
+            sameCircle:['cx','cy','r','stroke-width'].every(k=>iconCircle.getAttribute(k)===logoCircle.getAttribute(k)),
+            flat:!svg.querySelector('linearGradient,radialGradient,text,image')&&!['http://','https://'].some(protocol=>svgText.replace('http://www.w3.org/2000/svg','').includes(protocol)),
+            icons,brand:document.querySelector('h1').textContent};
+        }""")
+        assert result["samePath"] and result["sameCircle"] and result["flat"],result
+        assert result["brand"]=="Words That Kind of Sound Similar . Com"
+        for icon in result["icons"]:
+            assert icon["actual"]==[icon["size"],icon["size"]]
+            assert .02<icon["markFraction"]<.2 and icon["markRadius"]<.4,icon
+            assert icon["cream"]==[238,227,209,255],icon
+            assert icon["alphaCorner"]==(0 if icon["purpose"]=="any" else 255),icon
+        print("consistent install identity",scope or "primary",result["icons"])
