@@ -1,0 +1,1840 @@
+{
+  "strict_before": [
+    {
+      "scope": "primary",
+      "trial": 1,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    }
+  ],
+  "strict_after": [
+    {
+      "scope": "primary",
+      "trial": 1,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "checked": 5000,
+      "candidates": 48857,
+      "eligibleKeys": 29220,
+      "expectedRows": 135673,
+      "actualRows": 135673,
+      "empty": 1669,
+      "duplicateRows": 0,
+      "queryReadingDifferences": 0,
+      "mismatched": 0,
+      "errors": [],
+      "phoneticErrors": [],
+      "digest": "c2425241e8aeab69e00a70d556ceaf0315caa13b07f1bf14ad25afcc3891c189"
+    }
+  ],
+  "embedded_before": [
+    {
+      "scope": "primary",
+      "trial": 1,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 5351,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 491,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 586,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2369,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 4115,
+          "missing": 1236,
+          "extra": 0,
+          "missing_examples": [
+            "abstention",
+            "abstentions",
+            "accent",
+            "accents",
+            "accentuate",
+            "accentuates",
+            "accidental",
+            "accidentally",
+            "addendum",
+            "addendums",
+            "adenosine",
+            "adenovirus",
+            "adrenaline",
+            "advent",
+            "adventure",
+            "adventurer",
+            "adventurers",
+            "adventures",
+            "adventuresome",
+            "adventurous",
+            "aforementioned",
+            "against",
+            "agenda",
+            "agendas",
+            "alimentary",
+            "amenable",
+            "amend",
+            "amendable",
+            "amendment",
+            "amendments"
+          ],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 153,
+          "missing": 338,
+          "extra": 0,
+          "missing_examples": [
+            "abduct",
+            "abducted",
+            "abducting",
+            "abduction",
+            "abductions",
+            "abductor",
+            "abductors",
+            "abducts",
+            "aqueduct",
+            "aqueducts",
+            "awestruck",
+            "bloodsucker",
+            "bloodsuckers",
+            "bloodsucking",
+            "buccaneer",
+            "buccaneers",
+            "bucked",
+            "bucket",
+            "buckets",
+            "buckeye",
+            "buckeyes",
+            "bucking",
+            "buckle",
+            "buckled",
+            "buckler",
+            "buckles",
+            "buckling",
+            "bucks",
+            "buckshot",
+            "buckskin"
+          ],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 426,
+          "missing": 160,
+          "extra": 0,
+          "missing_examples": [
+            "aeronautics",
+            "amniotic",
+            "astronauts",
+            "asymptotic",
+            "autism",
+            "autistic",
+            "auto",
+            "autobiographical",
+            "autoclave",
+            "autocrat",
+            "autocratic",
+            "autograph",
+            "autographed",
+            "autographs",
+            "autoimmune",
+            "automaker",
+            "automakers",
+            "automate",
+            "automated",
+            "automates",
+            "automatic",
+            "automatically",
+            "automatics",
+            "automating",
+            "automation",
+            "automobile",
+            "automobiles",
+            "automotive",
+            "autopilot",
+            "autos"
+          ],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2248,
+          "missing": 121,
+          "extra": 0,
+          "missing_examples": [
+            "befuddle",
+            "befuddled",
+            "befuddles",
+            "bloodbath",
+            "bloodhound",
+            "bloodhounds",
+            "bloodied",
+            "bloodier",
+            "bloodiest",
+            "bloodless",
+            "bloodletting",
+            "bloodline",
+            "bloodlines",
+            "bloods",
+            "bloodshed",
+            "bloodstain",
+            "bloodstained",
+            "bloodstains",
+            "bloodstone",
+            "bloodstream",
+            "bloodsucker",
+            "bloodsuckers",
+            "bloodsucking",
+            "bloodthirsty",
+            "bloody",
+            "buddies",
+            "budding",
+            "buddy",
+            "buds",
+            "cold-blooded"
+          ],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    }
+  ],
+  "embedded_after": [
+    {
+      "scope": "primary",
+      "trial": 1,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 5351,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 491,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 586,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2369,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 5351,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 491,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 586,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2369,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 5351,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 491,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 586,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2369,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 5351,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 491,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 586,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2369,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 5351,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 491,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 586,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2369,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "cases": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "expected": 5351,
+          "actual": 5351,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "expected": 491,
+          "actual": 491,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "expected": 586,
+          "actual": 586,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "good",
+          "accent": "North",
+          "expected": 2369,
+          "actual": 2369,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "odd",
+          "accent": "Nonrhotic",
+          "expected": 484,
+          "actual": 484,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "bid",
+          "accent": "Flap",
+          "expected": 2471,
+          "actual": 2471,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Sung",
+          "expected": 8567,
+          "actual": 8567,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "last",
+          "accent": "Cluster",
+          "expected": 834,
+          "actual": 834,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "win",
+          "accent": "Rap",
+          "expected": 8532,
+          "actual": 8532,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "cat",
+          "accent": "",
+          "expected": 699,
+          "actual": 699,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "see",
+          "accent": "",
+          "expected": 13358,
+          "actual": 13358,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        {
+          "q": "hm",
+          "accent": "Nonrhotic",
+          "expected": 1,
+          "actual": 1,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      ]
+    }
+  ],
+  "source_retention": {
+    "source_words": 126052,
+    "source_words_in_index": 125939,
+    "source_readings_on_shared_words": 135038,
+    "missing_words": [
+      {
+        "word": "a.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "a.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "a.d.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "a.m.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "a.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "al.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "b.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "b.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "b.c.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "b.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "c.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "c.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "c.d.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "c.o.d.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "c.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "cnn.com",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "co.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "conn.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "corp.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "corp.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "cr.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "d.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "d.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "d.c.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "d.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "dr.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "e.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "e.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "e.g.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "e.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "etc.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "f.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "f.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "g.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "g.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "g.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "h.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "h.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "i.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "i.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "i.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "in.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "inc.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "inc.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "j.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "j.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "jan.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "jr.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "k.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "k.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "l.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "l.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "l.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "ltd.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "m.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "m.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "m.d.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "m.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "mass.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "messrs.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "mr.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "mrs.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "ms.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "mssrs.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "n.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "n.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "n.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "npr.org",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "o.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "o.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "o.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "o.s'",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "p.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "p.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "p.m.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "p.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "ph.d.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "prof.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "q.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "q.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "q.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "r.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "r.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "r.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "rep.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "s.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "s.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "t.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "t.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "t.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "u.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "u.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "u.k.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "u.n.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "u.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "u.s.a.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "u.s.c.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "v.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "v.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "v.a.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "v.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "vs.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "w.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "w.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "w.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "x.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "x.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "x.ers",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "x.s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "y.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "y.'s",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "z.",
+        "recorded_policy": "unreviewed dotted form"
+      },
+      {
+        "word": "z.'s",
+        "recorded_policy": "unreviewed dotted form"
+      }
+    ],
+    "changed_readings": [
+      {
+        "word": "ai",
+        "raw": "EY1 AY1",
+        "reason": "retained under separated initialism",
+        "destination": "a.i."
+      },
+      {
+        "word": "aluminium",
+        "raw": "AE2 L Y UW1 M IH0 N AH0 M",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "aluminium",
+        "raw": "AH0 L UW1 M IH0 N AH0 M",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "canuck",
+        "raw": "K EY1 N AH0 K",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "id",
+        "raw": "AY1 D IY1",
+        "reason": "retained under separated initialism",
+        "destination": "i.d."
+      },
+      {
+        "word": "inquiry",
+        "raw": "IH0 N K W ER0 R IY0",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "kea",
+        "raw": "K IY1",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "kuril",
+        "raw": "K ER0 AH0 L",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "mixup",
+        "raw": "M IH1 K S AH0 P",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "murmansk",
+        "raw": "M ER0 M AE0 N S K",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "musha",
+        "raw": "M UW1 SH AH0",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "musha",
+        "raw": "M Y UW1 SH AH0",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "rehab",
+        "raw": "R IY0 HH AE0 B",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "sarin",
+        "raw": "S AA0 R IH0 N",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "statin",
+        "raw": "S T EY1 T IH0 N",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "statins",
+        "raw": "S T EY1 T IH0 N Z",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      },
+      {
+        "word": "us",
+        "raw": "Y UW2 EH1 S",
+        "reason": "retained under separated initialism",
+        "destination": "u.s."
+      },
+      {
+        "word": "willamette",
+        "raw": "W IH2 L AH0 M EH1 T",
+        "reason": "explicit reviewed exclusion",
+        "destination": null
+      }
+    ],
+    "unexplained": 0
+  }
+}

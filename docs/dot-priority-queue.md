@@ -171,4 +171,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 132 | 14.10 | ✅ P238 — audited all 509 checklist IDs and added missing phone match/ranking explanations; 84 unchanged ranking digests, 201,060 explained rows, 40 final static +312 nonbrowser. |
 | 133 | 14.11 | ✅ P239 — 288 UI measurements, 45 identical paired mode results; repeated phone opening median 772→156ms, and hosted CI regression follow-ups. 120 focused +312 nonbrowser; startup and broad speed gates remain open. |
 | 134 | 14.12 | ✅ P240 — direct one-tap empty-filter/shortlist recovery, preserves query/draft/bank/appearance; 54/54 core tasks, 60 static +312 nonbrowser. |
-| 135 | 14.13 | Repeat accuracy review: compare phonetic truth against independent dictionary/index references, inspect current false strengths/omissions and make targeted repairs. |
+| 135 | 14.13 | ✅ P241 — strict 30,000 query oracle /814,038 matched rows; restored 1,855 omitted adjusted embedded matches across four phone queries, 72 oracle cases exact, 51 static +312 nonbrowser. |
+| 136 | 14.14 | Repeat readability review: check current dense results, opened explanations and larger/fallback fonts at phone widths, correct concrete visual obstacles. |

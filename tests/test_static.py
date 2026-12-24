@@ -4476,9 +4476,10 @@ def test_rare_endings_offline(browser, site_url, engine, scope):
     page.close()
 
 
-def test_embedded_adjustments_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_embedded_adjustments_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800})
-    page.goto(site_url + "?w=book")
+    page.goto(site_url + scope + "?w=book")
     expect(page.locator("#status strong")).to_have_text("book", timeout=30000)
     page.context.set_offline(True)
     page.evaluate("""async () => {
@@ -4544,9 +4545,10 @@ def test_northern_secondary_stress_offline(browser, site_url, scope):
     page.close()
 
 
-def test_embedded_explanation_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_embedded_explanation_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 780}, has_touch=True)
-    page.goto(site_url + "?w=book")
+    page.goto(site_url + scope + "?w=book")
     expect(page.locator("#status strong")).to_have_text("book", timeout=30000)
     page.context.set_offline(True)
     page.locator("#filters summary").first.tap()

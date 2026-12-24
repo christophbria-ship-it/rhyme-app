@@ -189,9 +189,25 @@ window.SoundSearch = (() => {
     phraseEchoes.set(index, buckets);
     return buckets;
   }
+  const vowelSources = {
+    Nonrhotic:["AH","ER"], North:["UH","AH"], PinPen:["IH","EH"], Merged:["AA","AO"],
+  };
+  function embeddedSourcePhones(phone, accent, strip, isV) {
+    const key=strip(phone), possible=new Set();
+    function include(base) {
+      if (isV(base)) for (const stress of ["0","1","2"]) possible.add(base+stress);
+      else possible.add(base);
+    }
+    include(key);
+    const source=vowelSources[accent];
+    if (source && key===source[0]) include(source[1]);
+    if (accent==="Flap" && key==="D") include("T");
+    if ((accent==="Sung" || accent==="Rap") && key==="N") include("NG");
+    return possible;
+  }
   function collectEchoes(W, pool, backing, accent, phrases) {
     const buckets = phrases ? expressionEchoes(phrases) : W.idx.echo;
-    const source = ({Nonrhotic:["AH","ER"], North:["UH","AH"], PinPen:["IH","EH"], Merged:["AA","AO"]})[accent];
+    const source = vowelSources[accent];
     const originals = v => source && source[0] === v ? [v, source[1]] : [v];
     for (const first of originals(backing.at(-2)))
       for (const last of originals(backing.at(-1)))
@@ -371,8 +387,7 @@ window.SoundSearch = (() => {
   function sustainedBucket(key, anchor, accent) {
     if (!anchor || key.startsWith("u:")) return false;
     const raw = key.split(" ")[0];
-    const pair = ({Nonrhotic:["AH","ER"], North:["UH","AH"],
-      PinPen:["IH","EH"], Merged:["AA","AO"]})[accent];
+    const pair = vowelSources[accent];
     return !!sustainedMatch([anchor+"1"], [raw+"1"]) ||
       !!(pair && raw === pair[1] && sustainedMatch([anchor+"1"], [pair[0]+"1"]));
   }
@@ -572,6 +587,7 @@ window.SoundSearch = (() => {
         beat = pattern(target),
         queryFinal = CompoundBoundaryReview.recordedFinal(original,query.finalStart),
         suffix = end.map(strip).join(" ");
+      const embeddedFirst = focus === "Embedded" ? embeddedSourcePhones(end[0],o.accent,strip,isV) : null;
       const backing = target.filter(isV).map(strip);
       const echoTarget = echo && echoKey(target);
       const initial = beginning && !openingMissing ? strip(target[0]) : "";
@@ -652,7 +668,7 @@ window.SoundSearch = (() => {
               record.conf !== "g2p" &&
               record.prons.some((p) =>
                 focus === "Embedded"
-                  ? p.some((x) => strip(x) === strip(end[0]))
+                  ? p.some(x => embeddedFirst.has(x))
                   : wide >= 60 ||
                       focus === "Consonance" ||
                       adapt(p).some(
