@@ -537,3 +537,20 @@ def test_long_scheme_wraps_on_phone(browser, base_url):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(page.locator("#pad")).to_have_value(song)
     page.close()
+
+
+def test_legacy_bank_direct_search_preserves_draft_and_private_line(page, base_url):
+    page.goto(base_url + "/?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state","done")
+    page.click("#t-pad")
+    line="Private draft ending in light"
+    page.fill("#pad",line)
+    page.evaluate("text=>bankToggle(text,'line')",line)
+    page.locator("#padBankBox summary").click()
+    page.locator("#padBank").get_by_role("button",name="Find rhymes for "+line,exact=True).click()
+    expect(page.locator("#tab-rhymes")).to_be_visible()
+    expect(page.locator("#q")).to_have_value("light")
+    expect(page.locator("#status")).to_have_attribute("data-state","done")
+    assert "Private" not in page.url
+    page.click("#t-pad")
+    expect(page.locator("#pad")).to_have_value(line)

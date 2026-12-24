@@ -362,10 +362,18 @@ window.songSheet = (() => {
     else departurePosition = null;
   });
   addEventListener("popstate", (event) => {
+    // Traversing a pushState entry can change both query and fragment
+    // without a hashchange event. Reconcile the visible tab explicitly.
+    const restoreTab = () => {
+      const hash = location.hash.slice(1);
+      const tab = TABS.includes(hash) ? hash : "rhymes";
+      if (document.body.dataset.tab !== tab) showTab(tab);
+    };
     const linkedQuery = new URLSearchParams(location.search).get("w");
     const word = linkedQuery ?? privateQuery(event.state?.visit) ?? (event.state?.visit ? "" : prior);
     if (word === prior && !event.state?.visit) {
       tagVisit();
+      restoreTab();
       return;
     }
     if (word !== prior || event.state?.visit !== visit) {
@@ -379,6 +387,7 @@ window.songSheet = (() => {
         $("#readAs").value = "";
         $("#pron").value = "";
       }
+      restoreTab();
       prior = word;
       q.value = word;
       if (word) search({ lookupMeaning: false });
@@ -387,7 +396,7 @@ window.songSheet = (() => {
         results.replaceChildren();
         status.replaceChildren();
       }
-    }
+    } else restoreTab();
   });
   for (const n of controls)
     n.addEventListener("change", () => {
@@ -514,12 +523,13 @@ window.songSheet = (() => {
     };
     status.append(retry);
   }
-  async function find(word, signal, initial = false) {
+  async function find(word, signal, initial = false, targetTab = null) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
     returning = null;
     const restoring = !!resume;
-    if (word !== prior) rememberVisit();
+    const directTabChange = targetTab === "rhymes" && document.body.dataset.tab !== "rhymes";
+    if (word !== prior || directTabChange) rememberVisit();
     cancelPosition();
     lastVisibleY = 0;
     if (!restoring) draft = null;
@@ -540,24 +550,27 @@ window.songSheet = (() => {
     }
     readingEdited = false;
     const filter = prefs();
-    if (
-      filter.mode === "Related words only" &&
-      filter.kind === "My lyric lines"
-    ) {
+    const incompatible = filter.mode === "Related words only" && filter.kind === "My lyric lines";
+    if (incompatible && !directTabChange) {
       showErr("Choose Rhymes only or change Results from My lyric lines.");
       return;
     }
     if (restoring) filter.pron = resume.filters?.pron || "";
     const privateSearch = isPrivateQuery(word);
-    if (changed || (!startingQuery && restoreFirst) || (privateSearch && location.search)) {
-      const push = prior && changed;
+    if (changed || directTabChange || (!startingQuery && restoreFirst) || (privateSearch && location.search)) {
+      const push = directTabChange || (prior && changed);
       if (push) visit = nextVisit();
       const url = privateSearch ? location.pathname : "?" + new URLSearchParams({ w: word });
       if (privateSearch) rememberPrivateQuery(visit, word);
-      history[push ? "pushState" : "replaceState"]({ visit }, "", url + location.hash);
+      history[push ? "pushState" : "replaceState"]({ visit }, "", url + (directTabChange ? "#rhymes" : location.hash));
     }
     prior = word;
     restoreFirst = false;
+    if (directTabChange) showTab("rhymes");
+    if (incompatible) {
+      showErr("Choose Rhymes only or change Results from My lyric lines.");
+      return;
+    }
     status.dataset.state = "loading";
     status.textContent = "Finding sounds…";
     listener?.disconnect();

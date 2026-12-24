@@ -116,7 +116,7 @@ addEventListener('storage', event => {
   if((event.key===HISTORY_KEY || event.key===null) && event.storageArea===localStorage) displayRecent();
 });
 displayRecent();
-async function search({lookupMeaning=true,initial=false}={}){closeSug();
+async function search({lookupMeaning=true,initial=false,targetTab=null}={}){closeSug();
   const w=q.value.trim();
   if(!w){
     // An empty submission is a validation error, not a destructive search.
@@ -130,7 +130,8 @@ async function search({lookupMeaning=true,initial=false}={}){closeSug();
   const request=new AbortController();ctrl=request;
   const dictionary=window.RhymerMeanings;
   if(lookupMeaning)dictionary?.lookup(w);
-  if(window.songSheet)return window.songSheet.find(w,request.signal,initial);
+  if(window.songSheet)return window.songSheet.find(w,request.signal,initial,targetTab);
+  if(targetTab==="rhymes"&&document.body.dataset.tab!=="rhymes"){location.hash="#rhymes";showTab("rhymes")}
   const key=w.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
   const p=themeParams(new URLSearchParams({word:key,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
@@ -397,7 +398,7 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
     }
   }
 }
-padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});
+padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;search({targetTab:"rhymes"});scrollTo(0,0)});
 $('#padClear').addEventListener('click', () => {
   if (pad.value) {
     if (!confirm('Clear the lyrics pad?')) return;
@@ -464,7 +465,7 @@ document.querySelectorAll('[data-bank-discard]').forEach(b=>b.onclick=()=>{
 function bankRead(){return bankState.snapshot()}
 function bankHas(text,kind){return bankSet.has(bankIdentity(String(text||''),kind))}
 function renderBank(){const a=bankRead();bankSet=new Set(a.map(x=>bankIdentity(x.text,x.kind)));
-  const html=a.length?a.map(x=>`<span class="bankitem" data-kind="${esc(x.kind||'word')}"><span class="banktxt">${esc(x.text)}</span><button type="button" class="ghost bcopy" data-copy="${esc(x.text)}">Copy</button><button type="button" class="ghost bins" data-insert="${esc(x.text)}" data-kind="${esc(x.kind||'word')}">Insert</button><button type="button" class="star on" data-save="${esc(x.text)}" data-kind="${esc(x.kind||'word')}" aria-pressed="true" aria-label="Remove from word bank">★</button></span>`).join(''):'<p class="hint">Nothing saved yet. Tap ★ on a rhyme, phrase, or line.</p>';
+  const html=a.length?a.map(x=>`<span class="bankitem" data-kind="${esc(x.kind||'word')}"><button type="button" class="banktxt bank-search" data-bank-search="${esc(x.text)}" aria-label="Find rhymes for ${esc(x.text)}">${esc(x.text)}</button><span class="bank-actions"><button type="button" class="ghost bcopy" data-copy="${esc(x.text)}">Copy</button><button type="button" class="ghost bins" data-insert="${esc(x.text)}" data-kind="${esc(x.kind||'word')}">Insert</button><button type="button" class="star on" data-save="${esc(x.text)}" data-kind="${esc(x.kind||'word')}" aria-pressed="true" aria-label="Remove from word bank">★</button></span></span>`).join(''):'<p class="hint">Nothing saved yet. Tap ★ on a rhyme, phrase, or line.</p>';
   ['#bankList','#padBank'].forEach(id=>{const n=$(id);if(n)n.innerHTML=html});
   const n=a.length;const c=$('#bankCount');if(c)c.textContent=String(n);const c2=$('#padBankCount');if(c2)c2.textContent=String(n);
   document.querySelectorAll('.star[data-save]').forEach(s=>{const on=bankHas(s.dataset.save,s.dataset.kind);s.classList.toggle('on',on);s.setAttribute('aria-pressed',on?'true':'false');s.setAttribute('aria-label',on?'Remove from word bank':'Save to word bank')});
@@ -481,8 +482,14 @@ function insertIntoPad(text,kind){const el=pad;const i=el.selectionStart??el.val
   el.dispatchEvent(new Event('input'));if(location.hash!=='#pad')location.hash='#pad'}
 document.addEventListener('click',e=>{const s=e.target.closest('.star');if(!s)return;e.preventDefault();e.stopPropagation();bankToggle(s.dataset.save,s.dataset.kind)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.bins');if(!b)return;e.preventDefault();insertIntoPad(b.dataset.insert,b.dataset.kind||'word')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bank-search]');if(!b)return;e.preventDefault();
+  const text=b.dataset.bankSearch;
+  // The legacy server accepts only a single word. Keep the saved line
+  // local and use its ending rather than sending the entire draft.
+  q.value=window.songSheet?text:(text.match(/[a-zà-öø-ÿ][a-zà-öø-ÿ'.-]*/gi)?.at(-1)||"");
+  search({targetTab:"rhymes"});$('#bankBox').open=false;scrollTo(0,0)});
 document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)return;e.preventDefault();
-  copyText(b.dataset.copy,b.parentElement.querySelector('.banktxt'),b)});
+  copyText(b.dataset.copy,b.closest('.bankitem')?.querySelector('.banktxt'),b)});
 renderBank();
 // restore theme toggle + initial tab
 addEventListener('DOMContentLoaded',async()=>{

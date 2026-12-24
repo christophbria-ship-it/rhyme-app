@@ -10860,3 +10860,99 @@ def test_slow_association_deadline_includes_concurrent_batch_and_install(browser
     assert all(call["bytes"] >= evidence["core"] + evidence["batch"] for call in calls[1:])
     assert all(5000 < call["deadline"] <= 300000 for call in calls)
     page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_saved_word_direct_search_no_intermediate_screen(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.locator('#results .star[data-save="regret"]').first.tap()
+        page.tap("#t-pad")
+        draft="Never sacrifice the original line"
+        page.fill("#pad",draft)
+        page.evaluate("bankToggle('unforgettable','word')")
+        page.locator("#padBankBox summary").tap()
+        bank=page.locator("#padBank")
+        long=bank.get_by_role("button",name="Find rhymes for unforgettable",exact=True)
+        expect(long).to_be_visible()
+        assert long.evaluate("""el => el.scrollWidth <= el.clientWidth + 1 &&
+          getComputedStyle(el).whiteSpace !== 'nowrap' &&
+          getComputedStyle(el).textOverflow !== 'ellipsis'""")
+        assert bank.locator(".bank-actions button").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=44)")
+        saved=bank.get_by_role("button",name="Find rhymes for regret",exact=True)
+        expect(saved).to_be_visible()
+        assert saved.bounding_box()["height"]>=44
+        history_before=page.evaluate("history.length")
+        saved.tap()
+        expect(page.locator("body")).to_have_attribute("data-tab","rhymes")
+        expect(page.locator("#status strong")).to_have_text("regret",timeout=30000)
+        assert page.evaluate("history.length")==history_before+1
+        assert page.evaluate("document.querySelectorAll('[role=tabpanel]:not([hidden])').length")==1
+        page.go_back()
+        expect(page.locator("body")).to_have_attribute("data-tab","pad")
+        expect(page.locator("#pad")).to_have_value(draft)
+        expect(page.locator("#q")).to_have_value("forget")
+        page.go_forward()
+        expect(page.locator("body")).to_have_attribute("data-tab","rhymes")
+        expect(page.locator("#status strong")).to_have_text("regret",timeout=30000)
+        if not page.locator("#bankBox").evaluate("el=>el.open"):
+            page.tap("#bankBox summary")
+        history_before=page.evaluate("history.length")
+        page.locator("#bankList").get_by_role("button",name="Find rhymes for regret",exact=True).tap()
+        expect(page.locator("#status strong")).to_have_text("regret",timeout=30000)
+        assert not page.locator("#bankBox").evaluate("el=>el.open")
+        assert page.evaluate("history.length")==history_before
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_direct_draft_and_private_saved_line_navigation(browser, site_url, scope):
+    line="A private lyric ends in light"
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#t-pad")
+        page.fill("#pad",line)
+        end=page.locator("#padLines .endw").first
+        expect(end).to_have_text("light")
+        prior=page.evaluate("history.length")
+        end.tap()
+        expect(page.locator("body")).to_have_attribute("data-tab","rhymes")
+        expect(page.locator("#status strong")).to_have_text("light")
+        assert page.evaluate("history.length")==prior+1
+        page.go_back()
+        expect(page.locator("body")).to_have_attribute("data-tab","pad")
+        expect(page.locator("#pad")).to_have_value(line)
+        expect(page.locator("#q")).to_have_value("night")
+        _personal_bank_search(page,line)
+        star=page.locator("#results .star[data-kind=line]")
+        expect(star).to_have_count(1)
+        star.tap()
+        expect(star).to_have_attribute("aria-pressed","true")
+        if not page.locator("#filters").evaluate("el=>el.open"):
+            page.tap("#filters summary")
+        page.select_option("#kind","Words")
+        page.tap("#t-pad")
+        if not page.locator("#padBankBox").evaluate("el=>el.open"):
+            page.tap("#padBankBox summary")
+        saved=page.locator("#padBank").get_by_role("button",name="Find rhymes for "+line,exact=True)
+        expect(saved).to_be_visible()
+        prior=page.evaluate("history.length")
+        saved.tap()
+        expect(page.locator("body")).to_have_attribute("data-tab","rhymes")
+        expect(page.locator("#q")).to_have_value(line)
+        expect(page.locator("#status strong")).to_have_text(line,timeout=30000)
+        assert page.evaluate("history.length")==prior+1
+        assert page.evaluate("location.search === '' && Object.keys(history.state).join(',') === 'visit'")
+        page.go_back()
+        expect(page.locator("body")).to_have_attribute("data-tab","pad")
+        expect(page.locator("#pad")).to_have_value(line)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

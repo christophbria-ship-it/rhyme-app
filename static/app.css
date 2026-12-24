@@ -242,3 +242,12 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
 /* Personal lyric favorites retain and display the entire saved line. */
 .bankitem[data-kind="line"]{flex-wrap:wrap;border-radius:12px;max-width:100%;min-width:0}
 .bankitem[data-kind="line"] .banktxt{flex:1 0 100%;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;text-overflow:unset}
+
+
+/* The saved word is itself the direct search control, not another button row. */
+.bankitem{min-width:0;flex-wrap:wrap;border-radius:12px}
+.bankitem .bank-search{min-width:44px;min-height:44px;max-width:100%;flex:0 0 auto;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;padding:4px 2px;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;text-align:start;text-decoration:underline;text-underline-offset:2px;box-shadow:none}
+.bank-actions{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;max-width:100%}
+.bank-actions :is(button.ghost,button.star){min-height:44px;min-width:44px}
+.bankitem .bank-search:hover,.bankitem .bank-search:focus-visible{background:var(--chip-hover);transform:none}
+.bankitem[data-kind="line"] .bank-search{flex:1 0 100%}
