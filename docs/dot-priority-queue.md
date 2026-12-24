@@ -15,8 +15,8 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 | 7 | 8.6 | ✅ P119 — 120 contrast state audits, no unresolved nodes or violations |
 | 8 | 7.11 | ✅ P120 — corrected preview toolbar reflow at 200% CSS zoom |
 | 9 | 7.17 | Deferred actual native keyboard obstruction to handset acceptance; simulated layout coverage remains evidence only |
-| 10 | 7.23 | Back and Forward navigation |
-| 11 | 17.49 | Personal results refresh after lyric changes |
+| 10 | 7.23 | ✅ P121 — verified word detail and line-helper Back/Forward, mixed visits and offline reload |
+| 11 | 17.49 | Open: verify automatic refresh; selected-reading speech needs a real supported voice on the handset |
 | 12 | 17.46 | Repeated chorus identity through cut/paste |
 
 After this queue, rank the remaining unchecked items from `directive-checklist.md` using independently verifiable vocabulary, pronunciation, spelling, editing, relatedness and accessibility test gaps first, then performance, coverage and broad release gates. Preserve all blocked items; the physical Galaxy A16 acceptance stays last. Never check off a requirement merely because a similar feature exists.

@@ -233,7 +233,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.20 Persistent search history · **P72**
 - [x] 7.21 Restore unsent search and line drafts after reload · **D**
 - [x] 7.22 Recover deep result position with browser Back offline · **R**
-- [ ] 7.23 Verify Back and Forward across all navigation paths
+- [x] 7.23 Verify Back and Forward across all navigation paths · **P121**
 - [x] 7.24 One-tap copying with offline fallback and retry · **C**
 - [x] 7.25 Save favorites across reloads · **H**
 - [x] 7.26 Saved collections · **P34**
