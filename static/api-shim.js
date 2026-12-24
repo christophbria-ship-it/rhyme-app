@@ -817,16 +817,47 @@ async function assocEnsure(w){
   const batchBytes=files.reduce((total,f)=>total+(manifest.bytes["data/assoc/"+f]||0),0);
   jobs.push(load(AQ,sh,()=>getBin(queryFile,batchBytes).then(b=>new DataView(b))));
   for(const v of anchors){
-    if(AV.groups[v])jobs.push(load(AG,v,()=>getBin(`g-${v}.bin`,batchBytes).then(b=>{const n=AV.groups[v],dv=new DataView(b),out=[];
-      for(let k=0;k<n;k++){const vec=new Int8Array(b,2*n+k*AV.dim,AV.dim);out.push([AV.words[dv.getUint16(2*k,true)],vec,norm8(vec)])}return out})));
-    if(AV.phrase_groups[v])jobs.push(load(AP,v,()=>Promise.all([getJson(`p-${v}.json`,batchBytes),getBin(`p-${v}.bin`,batchBytes)]).then(([meta,b])=>
-      meta.map(([t,ph,src],k)=>{const vec=new Int8Array(b,k*AV.dim,AV.dim);return[t,ph.split(" "),src,vec,norm8(vec)]}))))}
+    if(AV.groups[v])jobs.push(load(AG,v,()=>getBin(`g-${v}.bin`,batchBytes).then(b=>packedAssociationGroup(b,AV.groups[v]))));
+    if(AV.phrase_groups[v])jobs.push(load(AP,v,()=>Promise.all([getJson(`p-${v}.json`,batchBytes),getBin(`p-${v}.bin`,batchBytes)]).then(([meta,b])=>packedAssociationPhrases(meta,b))))}
   await Promise.all(jobs);return true}
 function aquery(w){if(!AV)return null;const i=AV.index.get(w);if(i===undefined)return null;const sh=Math.floor(i/AV.q_per_shard),dv=AQ[sh];
   if(!(dv instanceof DataView))return null;const o=(i%AV.q_per_shard)*(AV.dim+2*AV.k_gen),vec=new Int8Array(dv.buffer,o,AV.dim),gen=[];
   for(let k=0;k<AV.k_gen;k++){const g=dv.getUint16(o+AV.dim+2*k,true);if(g!==65535)gen.push(AV.words[g])}return[vec,norm8(vec),gen]}
-const agroup=v=>Array.isArray(AG[v])?AG[v]:[],aphr=v=>Array.isArray(AP[v])?AP[v]:[],AGM={};
-function alookup(v,w){if(!Array.isArray(AG[v]))return null;if(!AGM[v])AGM[v]=new Map(AG[v].map(([c,vec,n])=>[c,[vec,n]]));return AGM[v].get(w)||null}
+// Keep verified association shards in their compact binary form. Views
+// and row arrays are short-lived, while exact Float64 norms avoid rounding.
+function packedAssociationGroup(buffer,count){
+  const ids=new DataView(buffer),norms=new Float64Array(count);
+  for(let k=0;k<count;k++)norms[k]=norm8(new Int8Array(buffer,2*count+k*AV.dim,AV.dim));
+  return {buffer,count,ids,norms};
+}
+function packedAssociationPhrases(meta,buffer){
+  const norms=new Float64Array(meta.length);
+  for(let k=0;k<meta.length;k++)norms[k]=norm8(new Int8Array(buffer,k*AV.dim,AV.dim));
+  return {meta,buffer,norms};
+}
+function groupVector(group,k){return new Int8Array(group.buffer,2*group.count+k*AV.dim,AV.dim)}
+function* agroup(v){
+  const g=AG[v];if(!g?.norms)return;
+  for(let k=0;k<g.count;k++)yield [AV.words[g.ids.getUint16(2*k,true)],groupVector(g,k),g.norms[k]];
+}
+function* aphr(v){
+  const g=AP[v];if(!g?.norms)return;
+  for(let k=0;k<g.meta.length;k++){
+    const [t,ph,src]=g.meta[k];
+    yield [t,ph.split(" "),src,new Int8Array(g.buffer,k*AV.dim,AV.dim),g.norms[k]];
+  }
+}
+const AGM={};
+function alookup(v,w){
+  const g=AG[v];if(!g?.norms)return null;
+  if(!AGM[v]){
+    const rows=new Map();
+    for(let k=0;k<g.count;k++)rows.set(AV.words[g.ids.getUint16(2*k,true)],k);
+    AGM[v]=rows;
+  }
+  const k=AGM[v].get(w);
+  return k===undefined?null:[groupVector(g,k),g.norms[k]];
+}
 function cos(a,na,b,nb){if(!na||!nb)return 0;let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s/(na*nb)}
 const r4=x=>Math.round(x*1e4)/1e4,r3=x=>Math.round(x*1e3)/1e3;
 function associationPhraseReading(text,phones){
