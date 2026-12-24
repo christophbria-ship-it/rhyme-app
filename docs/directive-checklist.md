@@ -315,7 +315,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 10.10 Graceful recovery from interrupted connections · **P83**
 - [x] 10.11 Review and eliminate unnecessary external dependencies · **P80**
 - [x] 10.12 Core rhyme engine without paid AI · **O**
-- [ ] 10.13 Verify installable progressive web app
+- [x] 10.13 Verify installable progressive web app · **P206**
 - [ ] 10.14 Verify home-screen icon
 - [ ] 10.15 Verify standalone operation
 

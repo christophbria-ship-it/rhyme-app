@@ -132,5 +132,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 99 | 17.10 | ✅ P203 — 42 paired cases, 11 missing preview strict filters restored, one false Mosaic corrected, all 12,503 expressions checked; 42 repeated browser checks |
 | 100 | 17.8 | ✅ P204 — 32 paired cases across formats; six North secondary matches restored, optional emphasis/phrase parity, explicit matched-vowel stress explanations |
 | 101 | 17.12 | ✅ P205 — 94 fixtures, 38 masked forms, 26 neutral controls, clear contextual limits, hidden AI candidates recovered without additional requests |
-| 102 | 10.13 | P206 partial — distinct phone manifest identity repaired, 18 browser cases pass; actual full-browser install/launch hosted verification pending. Leave open. |
+| 102 | 10.13 | ✅ P206 — distinct phone identity; 18 local browser checks, hosted actual full Chrome install, standalone launch, offline search and uninstall both formats (51614512534) |
 | 103 | 10.8 | Measure real local transfer and cache behavior for cold, repeated and optional offline-pack workflows; improve avoidable data use |
