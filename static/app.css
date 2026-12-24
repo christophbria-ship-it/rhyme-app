@@ -103,7 +103,8 @@ button.w{font:inherit;font-size:.95rem}
 #padLines li{height:1.9rem;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
 .syl{min-width:24px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .let{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--c);color:#fff;font-weight:700;font-size:.78rem}
-.let.m-near{background:transparent;color:var(--c);border:1.5px dashed var(--c)}
+/* Near-rhyme letters stay readable in both palettes; the dashed border, not color alone, distinguishes them. */
+.let.m-near{background:transparent;color:var(--ink);border:1.5px dashed currentColor}
 .endw{background:var(--chip);border:1px solid var(--word-line);border-radius:6px;padding:0 5px;color:var(--copper);cursor:pointer;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;overflow:hidden;text-overflow:ellipsis}
 .endw:hover{background:var(--chip-hover);border-color:var(--copper);color:var(--copper);box-shadow:none}
 #padStats{margin-top:10px;overflow-wrap:anywhere}#scheme b{font-family:Fraunces,Georgia,serif;color:var(--copper);letter-spacing:.12em;font-size:1.05rem}

@@ -1,0 +1,1391 @@
+{
+  "axe_version": "4.11.1",
+  "tag_scope": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "previous_adverse_observations": [
+    {
+      "run": "manual-initial",
+      "adverse_states": [
+        {
+          "width": 320,
+          "format": "static",
+          "state": "dark lyrics and combinations",
+          "violations": [],
+          "manual_failures": [
+            {
+              "target": [
+                ".m-near"
+              ],
+              "ratio": 1.3920761874337941,
+              "threshold": 4.5
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "width": 320,
+          "format": "static",
+          "state": "dark draft history",
+          "violations": [],
+          "manual_failures": [
+            {
+              "target": [
+                ".m-near"
+              ],
+              "ratio": 1.3920761874337941,
+              "threshold": 4.5
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "width": 320,
+          "format": "phone/",
+          "state": "dark lyrics and combinations",
+          "violations": [],
+          "manual_failures": [
+            {
+              "target": [
+                ".m-near"
+              ],
+              "ratio": 1.3920761874337941,
+              "threshold": 4.5
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "width": 320,
+          "format": "phone/",
+          "state": "dark draft history",
+          "violations": [],
+          "manual_failures": [
+            {
+              "target": [
+                ".m-near"
+              ],
+              "ratio": 1.3920761874337941,
+              "threshold": 4.5
+            }
+          ],
+          "unresolved": []
+        }
+      ]
+    },
+    {
+      "run": "412",
+      "adverse_states": [
+        {
+          "width": 412,
+          "format": "static",
+          "state": "light filters and skip link",
+          "violations": [
+            {
+              "rule": "target-size",
+              "impact": "serious",
+              "help": "All touch targets must be 24px large, or leave sufficient space",
+              "nodes": [
+                {
+                  "target": [
+                    "#minl"
+                  ],
+                  "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 189px by 16px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+                },
+                {
+                  "target": [
+                    "#maxl"
+                  ],
+                  "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 189px by 16px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+                }
+              ]
+            }
+          ],
+          "manual_failures": [],
+          "unresolved": []
+        },
+        {
+          "width": 412,
+          "format": "static",
+          "state": "light autocomplete",
+          "violations": [],
+          "manual_failures": [],
+          "unresolved": [
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankBox > summary"
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankCount"
+              ]
+            }
+          ]
+        },
+        {
+          "width": 412,
+          "format": "static",
+          "state": "dark autocomplete",
+          "violations": [],
+          "manual_failures": [],
+          "unresolved": [
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankBox > summary"
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankCount"
+              ]
+            }
+          ]
+        },
+        {
+          "width": 412,
+          "format": "phone/",
+          "state": "light autocomplete",
+          "violations": [],
+          "manual_failures": [],
+          "unresolved": [
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankBox > summary"
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankCount"
+              ]
+            }
+          ]
+        },
+        {
+          "width": 412,
+          "format": "phone/",
+          "state": "dark autocomplete",
+          "violations": [],
+          "manual_failures": [],
+          "unresolved": [
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankBox > summary"
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "target": [
+                "#bankCount"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "320-final",
+      "adverse_states": [
+        {
+          "width": 320,
+          "format": "static",
+          "state": "light filter targets in view",
+          "violations": [
+            {
+              "rule": "target-size",
+              "impact": "serious",
+              "help": "All touch targets must be 24px large, or leave sufficient space",
+              "nodes": [
+                {
+                  "target": [
+                    "#rare"
+                  ],
+                  "summary": "Fix any of the following:\n  Target has insufficient size (20px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.6px instead of at least 24px."
+                }
+              ]
+            }
+          ],
+          "manual_failures": [],
+          "unresolved": []
+        },
+        {
+          "width": 320,
+          "format": "static",
+          "state": "dark filter targets in view",
+          "violations": [
+            {
+              "rule": "target-size",
+              "impact": "serious",
+              "help": "All touch targets must be 24px large, or leave sufficient space",
+              "nodes": [
+                {
+                  "target": [
+                    "#rare"
+                  ],
+                  "summary": "Fix any of the following:\n  Target has insufficient size (20px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.6px instead of at least 24px."
+                }
+              ]
+            }
+          ],
+          "manual_failures": [],
+          "unresolved": []
+        }
+      ]
+    },
+    {
+      "run": "320-final2",
+      "adverse_states": [
+        {
+          "width": 320,
+          "format": "static",
+          "state": "light filter targets in view",
+          "violations": [
+            {
+              "rule": "target-size",
+              "impact": "serious",
+              "help": "All touch targets must be 24px large, or leave sufficient space",
+              "nodes": [
+                {
+                  "target": [
+                    "#rare"
+                  ],
+                  "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 28px by 17.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.6px instead of at least 24px."
+                }
+              ]
+            }
+          ],
+          "manual_failures": [],
+          "unresolved": []
+        },
+        {
+          "width": 320,
+          "format": "static",
+          "state": "dark filter targets in view",
+          "violations": [
+            {
+              "rule": "target-size",
+              "impact": "serious",
+              "help": "All touch targets must be 24px large, or leave sufficient space",
+              "nodes": [
+                {
+                  "target": [
+                    "#rare"
+                  ],
+                  "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 28px by 17.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.6px instead of at least 24px."
+                }
+              ]
+            }
+          ],
+          "manual_failures": [],
+          "unresolved": []
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "summary": {
+        "width": 320,
+        "audited_states": 32,
+        "violation_node_appearances": 0,
+        "incomplete_node_appearances": 644,
+        "manual_contrast_failures": 0,
+        "unresolved_node_appearances": 0
+      },
+      "states": [
+        {
+          "format": "static",
+          "state": "light filters and skip link at page start",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light filter targets in view",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.3488614124783558
+        },
+        {
+          "format": "static",
+          "state": "light unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "light line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.8062116581785068
+        },
+        {
+          "format": "static",
+          "state": "light lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "static",
+          "state": "light draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "static",
+          "state": "dark filters and skip link at page start",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "static",
+          "state": "dark filter targets in view",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "static",
+          "state": "dark word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.8242074554509933
+        },
+        {
+          "format": "static",
+          "state": "dark autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3757839608785
+        },
+        {
+          "format": "static",
+          "state": "dark unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "dark line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.1590944254611903
+        },
+        {
+          "format": "static",
+          "state": "dark lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "dark draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "light filters and skip link at page start",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light filter targets in view",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.3488614124783558
+        },
+        {
+          "format": "phone/",
+          "state": "light unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "light line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.8062116581785068
+        },
+        {
+          "format": "phone/",
+          "state": "light lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "phone/",
+          "state": "light draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "phone/",
+          "state": "dark filters and skip link at page start",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "phone/",
+          "state": "dark filter targets in view",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "phone/",
+          "state": "dark word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.8242074554509933
+        },
+        {
+          "format": "phone/",
+          "state": "dark autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3757839608785
+        },
+        {
+          "format": "phone/",
+          "state": "dark unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "dark line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.1590944254611903
+        },
+        {
+          "format": "phone/",
+          "state": "dark lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "dark draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        }
+      ]
+    },
+    {
+      "summary": {
+        "width": 360,
+        "audited_states": 32,
+        "violation_node_appearances": 0,
+        "incomplete_node_appearances": 644,
+        "manual_contrast_failures": 0,
+        "unresolved_node_appearances": 0
+      },
+      "states": [
+        {
+          "format": "static",
+          "state": "light filters and skip link at page start",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light filter targets in view",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.3488614124783558
+        },
+        {
+          "format": "static",
+          "state": "light unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "light line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.8062116581785068
+        },
+        {
+          "format": "static",
+          "state": "light lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "static",
+          "state": "light draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "static",
+          "state": "dark filters and skip link at page start",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "static",
+          "state": "dark filter targets in view",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "static",
+          "state": "dark word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.8242074554509933
+        },
+        {
+          "format": "static",
+          "state": "dark autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3757839608785
+        },
+        {
+          "format": "static",
+          "state": "dark unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "dark line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.1590944254611903
+        },
+        {
+          "format": "static",
+          "state": "dark lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "dark draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "light filters and skip link at page start",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light filter targets in view",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.3488614124783558
+        },
+        {
+          "format": "phone/",
+          "state": "light unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "light line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.8062116581785068
+        },
+        {
+          "format": "phone/",
+          "state": "light lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "phone/",
+          "state": "light draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "phone/",
+          "state": "dark filters and skip link at page start",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "phone/",
+          "state": "dark filter targets in view",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "phone/",
+          "state": "dark word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.8242074554509933
+        },
+        {
+          "format": "phone/",
+          "state": "dark autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 36,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3757839608785
+        },
+        {
+          "format": "phone/",
+          "state": "dark unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "dark line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.1590944254611903
+        },
+        {
+          "format": "phone/",
+          "state": "dark lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "dark draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        }
+      ]
+    },
+    {
+      "summary": {
+        "width": 412,
+        "audited_states": 32,
+        "violation_node_appearances": 0,
+        "incomplete_node_appearances": 656,
+        "manual_contrast_failures": 0,
+        "unresolved_node_appearances": 0
+      },
+      "states": [
+        {
+          "format": "static",
+          "state": "light filters and skip link at page start",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light filter targets in view",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "static",
+          "state": "light autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 39,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.3488614124783558
+        },
+        {
+          "format": "static",
+          "state": "light unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "light line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.8062116581785068
+        },
+        {
+          "format": "static",
+          "state": "light lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "static",
+          "state": "light draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "static",
+          "state": "dark filters and skip link at page start",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "static",
+          "state": "dark filter targets in view",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "static",
+          "state": "dark word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.8242074554509933
+        },
+        {
+          "format": "static",
+          "state": "dark autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 39,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3757839608785
+        },
+        {
+          "format": "static",
+          "state": "dark unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "dark line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.1590944254611903
+        },
+        {
+          "format": "static",
+          "state": "dark lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "static",
+          "state": "dark draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "light filters and skip link at page start",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light filter targets in view",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3284522113024653
+        },
+        {
+          "format": "phone/",
+          "state": "light autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 39,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.3488614124783558
+        },
+        {
+          "format": "phone/",
+          "state": "light unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "light line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 1.8062116581785068
+        },
+        {
+          "format": "phone/",
+          "state": "light lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "phone/",
+          "state": "light draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 1,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.9125503694129042
+        },
+        {
+          "format": "phone/",
+          "state": "dark filters and skip link at page start",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "phone/",
+          "state": "dark filter targets in view",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 3.094889541233884
+        },
+        {
+          "format": "phone/",
+          "state": "dark word details",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 32,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.8242074554509933
+        },
+        {
+          "format": "phone/",
+          "state": "dark autocomplete",
+          "passed_rules": 32,
+          "inapplicable": 30,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 39,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.3757839608785
+        },
+        {
+          "format": "phone/",
+          "state": "dark unknown input",
+          "passed_rules": 29,
+          "inapplicable": 33,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "dark line helper",
+          "passed_rules": 30,
+          "inapplicable": 32,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 28,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": 2.1590944254611903
+        },
+        {
+          "format": "phone/",
+          "state": "dark lyrics and combinations",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        },
+        {
+          "format": "phone/",
+          "state": "dark draft history",
+          "passed_rules": 31,
+          "inapplicable": 31,
+          "automated_violations": 0,
+          "reviewed_contrast_samples": 0,
+          "contrast_failures": 0,
+          "unresolved": 0,
+          "minimum_contrast_clearance": null
+        }
+      ]
+    }
+  ],
+  "limitations": "Automated browser states and manual computed contrast checks; not physical handset, assistive technology or comprehensive WCAG conformance."
+}

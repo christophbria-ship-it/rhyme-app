@@ -100,6 +100,12 @@ main {
   border: 1px solid var(--copper);
   border-radius: 14px;
 }
+/* The sticky search is useful while browsing results, but must not
+   cover any controls while the filter drawer is open. */
+#tab-rhymes:has(#filters[open]) #f {
+  position: relative;
+  top: auto;
+}
 #q {
   background: transparent;
   color: var(--ink);
@@ -222,11 +228,12 @@ summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
 }
 .tick input {
-  width: 20px;
-  height: 20px;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
   accent-color: var(--copper);
 }
 .fgrid {

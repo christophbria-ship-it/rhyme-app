@@ -8730,3 +8730,96 @@ def test_possible_rhyme_combinations_offline_and_optional(browser, site_url, eng
         page.fill("#pad","night\n\nlight")
         expect(page.locator("#combinationStatus")).to_have_text("No verified combinations yet.",timeout=30000)
         expect(page.locator("#combinationList li")).to_have_count(0)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,360,412])
+def test_near_rhyme_marker_contrast_and_combination_keyboard_access(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        text="cat\ncap\nmat"
+        for dark in (False,True):
+            page.tap("#t-rhymes")
+            if not page.locator("#filters").evaluate("e=>e.open"):
+                page.tap("#filters summary")
+            page.locator("#night").set_checked(dark)
+            page.locator("#large").check()
+            page.tap("#filters summary")
+            page.locator("#t-pad").focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#tab-pad")).to_be_visible()
+            page.fill("#pad",text)
+            marker=page.locator("#padLines .let.m-near")
+            expect(marker).to_have_count(1,timeout=30000)
+            check=marker.evaluate("""el=>{
+                const num=s=>(s.match(/[\\d.]+/g)||[]).map(Number);
+                const lum=a=>a.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+                  .reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+                const style=getComputedStyle(el),fg=num(style.color);
+                let bg;
+                for(let p=el;p;p=p.parentElement){
+                  const c=num(getComputedStyle(p).backgroundColor);
+                  if(c.length===3||c[3]===1){bg=c;break}
+                }
+                return {ratio:(Math.max(lum(fg),lum(bg))+.05)/(Math.min(lum(fg),lum(bg))+.05),
+                  border:style.borderTopStyle,text:el.textContent,description:el.title};
+            }""")
+            assert check["ratio"]>=4.5 and check["border"]=="dashed" and check["text"] and "rhyme" in check["description"],check
+            summary=page.locator("#combinationBox summary")
+            if page.locator("#combinationBox").evaluate("e=>e.open"):
+                summary.focus()
+                page.keyboard.press("Enter")
+            summary.focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#combinationStatus")).to_have_text("2 possible sound groups",timeout=30000)
+            expect(summary).to_be_focused()
+            expect(page.locator("#pad")).to_have_value(text)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.keyboard.press("Space")
+            assert not page.locator("#combinationBox").evaluate("e=>e.open")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,412])
+def test_filter_focus_reveals_controls_under_sticky_form(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="sticky"
+        page.tap("#filters summary")
+        page.locator("#large").check()
+        assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="relative"
+        for selector in ("#minl","#maxl"):
+            # Same scroll position that used to put the controls behind
+            # the sticky search, including keyboard focus without native scroll.
+            before=page.evaluate("""sel=>{
+                const target=document.querySelector(sel);
+                target.blur();
+                const r=target.getBoundingClientRect();
+                scrollTo(0,scrollY+r.top-12);
+                const bar=document.querySelector("#f").getBoundingClientRect(),now=target.getBoundingClientRect();
+                target.focus({preventScroll:true});
+                return {top:now.top,barBottom:bar.bottom};
+            }""",selector)
+            assert before["top"]>=0 and before["barBottom"]<=before["top"],before
+            page.wait_for_function("""sel=>{
+                const e=document.querySelector(sel),r=e.getBoundingClientRect();
+                if(document.activeElement!==e||r.top<0||r.bottom>innerHeight)return false;
+                return [0.2,0.5,0.8].every(f=>document.elementFromPoint(r.x+r.width/2,r.y+r.height*f)===e);
+            }""",arg=selector,timeout=5000)
+            expect(page.locator(selector)).to_be_focused()
+        rare=page.locator("#rare")
+        sizes=rare.evaluate("""e=>({input:[e.offsetWidth,e.offsetHeight],label:e.closest("label").offsetHeight})""")
+        assert min(sizes["input"])>=24 and sizes["label"]>=48,sizes
+        rare.tap()
+        expect(rare).to_be_checked()
+        rare.tap()
+        expect(rare).not_to_be_checked()
+        page.tap("#filters summary")
+        assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="sticky"
+        expect(page.locator("#status strong")).to_have_text("forget")

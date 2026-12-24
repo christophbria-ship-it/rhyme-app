@@ -369,7 +369,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 12.30 Measure vocabulary coverage by category
 - [ ] 12.31 Measure result relevance
 - [ ] 12.32 Measure search speed on representative device profiles
-- [ ] 12.33 Measure accessibility
+- [x] 12.33 Measure accessibility · **P175**
 - [x] 12.34 Measure memory usage · **P81**
 - [ ] 12.35 Measure mobile usability
 - [x] 12.36 Compare actual results with leading competitors using identical search terms · **P74**
