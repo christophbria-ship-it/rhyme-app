@@ -1,0 +1,2531 @@
+{
+  "browser": "158.0.8127.0",
+  "protocol": "Fresh loopback load, CPU 4x, no network throttling; ready observation at promise resolution, forced-GC retained JS heap, offline single-token analyzer probes. Not native typing or a physical handset test.",
+  "widths": [
+    320,
+    360,
+    412
+  ],
+  "rows": [
+    {
+      "width": 320,
+      "format": "static",
+      "ready_ms": 10714,
+      "heap_before_bytes": 86545336,
+      "heap_after_bytes": 87246376,
+      "samples": [
+        {
+          "token": "<9999 x characters>",
+          "ms": 13.5,
+          "status": 200,
+          "known": true,
+          "suffixes": {
+            "xx": "foxx",
+            "xxx": null,
+            "xxxx": null,
+            "xxxxx": null,
+            "xxxxxx": null
+          }
+        },
+        {
+          "token": "zzqx",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "qx": null,
+            "zqx": null,
+            "zzqx": null
+          }
+        },
+        {
+          "token": "blorfify",
+          "ms": 2.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "fify": null,
+            "rfify": null,
+            "orfify": null
+          }
+        },
+        {
+          "token": "fogret",
+          "ms": 7.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "et": "get",
+            "ret": "secret",
+            "gret": "regret",
+            "ogret": null,
+            "fogret": null
+          }
+        },
+        {
+          "token": "zthump",
+          "ms": 1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "mp": "trump",
+            "ump": "trump",
+            "hump": "hump",
+            "thump": "thump",
+            "zthump": null
+          }
+        },
+        {
+          "token": "zquation",
+          "ms": 54.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "ation": "information",
+            "uation": "situation"
+          }
+        },
+        {
+          "token": "plonzight",
+          "ms": 6.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ht": "right",
+            "ght": "right",
+            "ight": "right",
+            "zight": null,
+            "nzight": null
+          }
+        },
+        {
+          "token": "vrankle",
+          "ms": 21.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "kle": "tackle",
+            "nkle": "ankle",
+            "ankle": "ankle",
+            "rankle": "rankle"
+          }
+        },
+        {
+          "token": "schmoodle",
+          "ms": 1.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "dle": "middle",
+            "odle": "noodle",
+            "oodle": "noodle",
+            "moodle": null
+          }
+        },
+        {
+          "token": "zgroove",
+          "ms": 6.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "ove": "love",
+            "oove": "groove",
+            "roove": "groove",
+            "groove": "groove"
+          }
+        },
+        {
+          "token": "frannish",
+          "ms": 7.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "sh": "english",
+            "ish": "english",
+            "nish": "finish",
+            "nnish": "finnish",
+            "annish": "clannish"
+          }
+        },
+        {
+          "token": "zzacker",
+          "ms": 75,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ker": "speaker",
+            "cker": "locker",
+            "acker": "hacker",
+            "zacker": null
+          }
+        },
+        {
+          "token": "crunzeld",
+          "ms": 7.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ld": "would",
+            "eld": "field",
+            "zeld": null,
+            "nzeld": null,
+            "unzeld": null
+          }
+        },
+        {
+          "token": "zzotion",
+          "ms": 0.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "otion": "motion",
+            "zotion": null
+          }
+        },
+        {
+          "token": "blookify",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "kify": null,
+            "okify": null,
+            "ookify": null
+          }
+        },
+        {
+          "token": "blookifys",
+          "ms": 1.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ys": "always",
+            "fys": null,
+            "ifys": null,
+            "kifys": null,
+            "okifys": null
+          }
+        },
+        {
+          "token": "niftle",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "tle": "little",
+            "ftle": null,
+            "iftle": null,
+            "niftle": null
+          }
+        },
+        {
+          "token": "trummage",
+          "ms": 5.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ge": "change",
+            "age": "age",
+            "mage": "image",
+            "mmage": "scrimmage",
+            "ummage": "rummage"
+          }
+        },
+        {
+          "token": "zz\u00e9cole",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "ole": "whole",
+            "cole": "cole",
+            "\u00e9cole": null,
+            "z\u00e9cole": null
+          }
+        },
+        {
+          "token": "zz\u00e7ade",
+          "ms": 5.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "de": "made",
+            "ade": "made",
+            "\u00e7ade": null,
+            "z\u00e7ade": null,
+            "zz\u00e7ade": null
+          }
+        },
+        {
+          "token": "zz\u00efve",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "\u00efve": null,
+            "z\u00efve": null,
+            "zz\u00efve": null
+          }
+        },
+        {
+          "token": "zz\u00e5ng",
+          "ms": 53,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ng": "being",
+            "\u00e5ng": null,
+            "z\u00e5ng": null,
+            "zz\u00e5ng": null
+          }
+        },
+        {
+          "token": "zz\u00f6me",
+          "ms": 3.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "\u00f6me": null,
+            "z\u00f6me": null,
+            "zz\u00f6me": null
+          }
+        },
+        {
+          "token": "zz\u00fcber",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ber": "number",
+            "\u00fcber": null,
+            "z\u00fcber": null,
+            "zz\u00fcber": null
+          }
+        },
+        {
+          "token": "zz\u00f1on",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "\u00f1on": null,
+            "z\u00f1on": null,
+            "zz\u00f1on": null
+          }
+        },
+        {
+          "token": "zz\u0153ur",
+          "ms": 3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ur": "your",
+            "\u0153ur": null,
+            "z\u0153ur": null,
+            "zz\u0153ur": null
+          }
+        },
+        {
+          "token": "zz\u00e0te",
+          "ms": 13.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "te": "state",
+            "\u00e0te": null,
+            "z\u00e0te": null,
+            "zz\u00e0te": null
+          }
+        },
+        {
+          "token": "zzxq",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xq": null,
+            "zxq": null,
+            "zzxq": null
+          }
+        },
+        {
+          "token": "zqxx",
+          "ms": 0.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "qxx": null,
+            "zqxx": null
+          }
+        },
+        {
+          "token": "zzlume",
+          "ms": 0.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "zlume": null,
+            "zzlume": null
+          }
+        },
+        {
+          "token": "zzplume",
+          "ms": 0.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "plume": "plume",
+            "zplume": null
+          }
+        },
+        {
+          "token": "zzluma",
+          "ms": 3.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ma": "obama",
+            "uma": "trauma",
+            "luma": "petaluma",
+            "zluma": null,
+            "zzluma": null
+          }
+        }
+      ],
+      "first_unknown_ms": 13.5,
+      "later": {
+        "count": 31,
+        "median_ms": 2.4,
+        "p95_ms": 54.9,
+        "max_ms": 75
+      }
+    },
+    {
+      "width": 320,
+      "format": "phone/",
+      "ready_ms": 9385,
+      "heap_before_bytes": 83059460,
+      "heap_after_bytes": 86510080,
+      "samples": [
+        {
+          "token": "<9999 x characters>",
+          "ms": 2408.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "xxx": null,
+            "xxxx": null,
+            "xxxxx": null,
+            "xxxxxx": null
+          }
+        },
+        {
+          "token": "zzqx",
+          "ms": 1.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "qx": null,
+            "zqx": null,
+            "zzqx": null
+          }
+        },
+        {
+          "token": "blorfify",
+          "ms": 1.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "fify": null,
+            "rfify": null,
+            "orfify": null
+          }
+        },
+        {
+          "token": "fogret",
+          "ms": 1.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "et": "get",
+            "ret": "secret",
+            "gret": "regret",
+            "ogret": null,
+            "fogret": null
+          }
+        },
+        {
+          "token": "zthump",
+          "ms": 0.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "mp": "trump",
+            "ump": "trump",
+            "hump": "hump",
+            "thump": "thump",
+            "zthump": null
+          }
+        },
+        {
+          "token": "zquation",
+          "ms": 2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "ation": "information",
+            "uation": "situation"
+          }
+        },
+        {
+          "token": "plonzight",
+          "ms": 0.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ht": "right",
+            "ght": "right",
+            "ight": "right",
+            "zight": null,
+            "nzight": null
+          }
+        },
+        {
+          "token": "vrankle",
+          "ms": 0.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "kle": "tackle",
+            "nkle": "ankle",
+            "ankle": "ankle",
+            "rankle": "rankle"
+          }
+        },
+        {
+          "token": "schmoodle",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "dle": "middle",
+            "odle": "noodle",
+            "oodle": "noodle",
+            "moodle": null
+          }
+        },
+        {
+          "token": "zgroove",
+          "ms": 1.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "ove": "love",
+            "oove": "groove",
+            "roove": "groove",
+            "groove": "groove"
+          }
+        },
+        {
+          "token": "frannish",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "sh": "english",
+            "ish": "english",
+            "nish": "finish",
+            "nnish": "finnish",
+            "annish": "clannish"
+          }
+        },
+        {
+          "token": "zzacker",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ker": "speaker",
+            "cker": "locker",
+            "acker": "hacker",
+            "zacker": null
+          }
+        },
+        {
+          "token": "crunzeld",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ld": "would",
+            "eld": "field",
+            "zeld": null,
+            "nzeld": null,
+            "unzeld": null
+          }
+        },
+        {
+          "token": "zzotion",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "otion": "motion",
+            "zotion": null
+          }
+        },
+        {
+          "token": "blookify",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "kify": null,
+            "okify": null,
+            "ookify": null
+          }
+        },
+        {
+          "token": "blookifys",
+          "ms": 0.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ys": "always",
+            "fys": null,
+            "ifys": null,
+            "kifys": null,
+            "okifys": null
+          }
+        },
+        {
+          "token": "niftle",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "tle": "little",
+            "ftle": null,
+            "iftle": null,
+            "niftle": null
+          }
+        },
+        {
+          "token": "trummage",
+          "ms": 0.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ge": "change",
+            "age": "age",
+            "mage": "image",
+            "mmage": "scrimmage",
+            "ummage": "rummage"
+          }
+        },
+        {
+          "token": "zz\u00e9cole",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "ole": "whole",
+            "cole": "cole",
+            "\u00e9cole": null,
+            "z\u00e9cole": null
+          }
+        },
+        {
+          "token": "zz\u00e7ade",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "de": "made",
+            "ade": "made",
+            "\u00e7ade": null,
+            "z\u00e7ade": null,
+            "zz\u00e7ade": null
+          }
+        },
+        {
+          "token": "zz\u00efve",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "\u00efve": null,
+            "z\u00efve": null,
+            "zz\u00efve": null
+          }
+        },
+        {
+          "token": "zz\u00e5ng",
+          "ms": 0.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ng": "being",
+            "\u00e5ng": null,
+            "z\u00e5ng": null,
+            "zz\u00e5ng": null
+          }
+        },
+        {
+          "token": "zz\u00f6me",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "\u00f6me": null,
+            "z\u00f6me": null,
+            "zz\u00f6me": null
+          }
+        },
+        {
+          "token": "zz\u00fcber",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ber": "number",
+            "\u00fcber": null,
+            "z\u00fcber": null,
+            "zz\u00fcber": null
+          }
+        },
+        {
+          "token": "zz\u00f1on",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "\u00f1on": null,
+            "z\u00f1on": null,
+            "zz\u00f1on": null
+          }
+        },
+        {
+          "token": "zz\u0153ur",
+          "ms": 2.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ur": "your",
+            "\u0153ur": null,
+            "z\u0153ur": null,
+            "zz\u0153ur": null
+          }
+        },
+        {
+          "token": "zz\u00e0te",
+          "ms": 0.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "te": "state",
+            "\u00e0te": null,
+            "z\u00e0te": null,
+            "zz\u00e0te": null
+          }
+        },
+        {
+          "token": "zzxq",
+          "ms": 0.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xq": null,
+            "zxq": null,
+            "zzxq": null
+          }
+        },
+        {
+          "token": "zqxx",
+          "ms": 1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "qxx": null,
+            "zqxx": null
+          }
+        },
+        {
+          "token": "zzlume",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "zlume": null,
+            "zzlume": null
+          }
+        },
+        {
+          "token": "zzplume",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "plume": "plume",
+            "zplume": null
+          }
+        },
+        {
+          "token": "zzluma",
+          "ms": 0.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ma": "obama",
+            "uma": "trauma",
+            "luma": "petaluma",
+            "zluma": null,
+            "zzluma": null
+          }
+        }
+      ],
+      "first_unknown_ms": 2408.3,
+      "later": {
+        "count": 31,
+        "median_ms": 0.4,
+        "p95_ms": 2,
+        "max_ms": 2.1
+      }
+    },
+    {
+      "width": 360,
+      "format": "static",
+      "ready_ms": 9934,
+      "heap_before_bytes": 86549252,
+      "heap_after_bytes": 87250376,
+      "samples": [
+        {
+          "token": "<9999 x characters>",
+          "ms": 12.6,
+          "status": 200,
+          "known": true,
+          "suffixes": {
+            "xx": "foxx",
+            "xxx": null,
+            "xxxx": null,
+            "xxxxx": null,
+            "xxxxxx": null
+          }
+        },
+        {
+          "token": "zzqx",
+          "ms": 1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "qx": null,
+            "zqx": null,
+            "zzqx": null
+          }
+        },
+        {
+          "token": "blorfify",
+          "ms": 3.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "fify": null,
+            "rfify": null,
+            "orfify": null
+          }
+        },
+        {
+          "token": "fogret",
+          "ms": 7.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "et": "get",
+            "ret": "secret",
+            "gret": "regret",
+            "ogret": null,
+            "fogret": null
+          }
+        },
+        {
+          "token": "zthump",
+          "ms": 3.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "mp": "trump",
+            "ump": "trump",
+            "hump": "hump",
+            "thump": "thump",
+            "zthump": null
+          }
+        },
+        {
+          "token": "zquation",
+          "ms": 35.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "ation": "information",
+            "uation": "situation"
+          }
+        },
+        {
+          "token": "plonzight",
+          "ms": 4.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ht": "right",
+            "ght": "right",
+            "ight": "right",
+            "zight": null,
+            "nzight": null
+          }
+        },
+        {
+          "token": "vrankle",
+          "ms": 26.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "kle": "tackle",
+            "nkle": "ankle",
+            "ankle": "ankle",
+            "rankle": "rankle"
+          }
+        },
+        {
+          "token": "schmoodle",
+          "ms": 1.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "dle": "middle",
+            "odle": "noodle",
+            "oodle": "noodle",
+            "moodle": null
+          }
+        },
+        {
+          "token": "zgroove",
+          "ms": 6.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "ove": "love",
+            "oove": "groove",
+            "roove": "groove",
+            "groove": "groove"
+          }
+        },
+        {
+          "token": "frannish",
+          "ms": 11.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "sh": "english",
+            "ish": "english",
+            "nish": "finish",
+            "nnish": "finnish",
+            "annish": "clannish"
+          }
+        },
+        {
+          "token": "zzacker",
+          "ms": 195.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ker": "speaker",
+            "cker": "locker",
+            "acker": "hacker",
+            "zacker": null
+          }
+        },
+        {
+          "token": "crunzeld",
+          "ms": 17.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ld": "would",
+            "eld": "field",
+            "zeld": null,
+            "nzeld": null,
+            "unzeld": null
+          }
+        },
+        {
+          "token": "zzotion",
+          "ms": 1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "otion": "motion",
+            "zotion": null
+          }
+        },
+        {
+          "token": "blookify",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "kify": null,
+            "okify": null,
+            "ookify": null
+          }
+        },
+        {
+          "token": "blookifys",
+          "ms": 3.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ys": "always",
+            "fys": null,
+            "ifys": null,
+            "kifys": null,
+            "okifys": null
+          }
+        },
+        {
+          "token": "niftle",
+          "ms": 0.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "tle": "little",
+            "ftle": null,
+            "iftle": null,
+            "niftle": null
+          }
+        },
+        {
+          "token": "trummage",
+          "ms": 7.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ge": "change",
+            "age": "age",
+            "mage": "image",
+            "mmage": "scrimmage",
+            "ummage": "rummage"
+          }
+        },
+        {
+          "token": "zz\u00e9cole",
+          "ms": 0.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "ole": "whole",
+            "cole": "cole",
+            "\u00e9cole": null,
+            "z\u00e9cole": null
+          }
+        },
+        {
+          "token": "zz\u00e7ade",
+          "ms": 6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "de": "made",
+            "ade": "made",
+            "\u00e7ade": null,
+            "z\u00e7ade": null,
+            "zz\u00e7ade": null
+          }
+        },
+        {
+          "token": "zz\u00efve",
+          "ms": 1.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "\u00efve": null,
+            "z\u00efve": null,
+            "zz\u00efve": null
+          }
+        },
+        {
+          "token": "zz\u00e5ng",
+          "ms": 56.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ng": "being",
+            "\u00e5ng": null,
+            "z\u00e5ng": null,
+            "zz\u00e5ng": null
+          }
+        },
+        {
+          "token": "zz\u00f6me",
+          "ms": 10.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "\u00f6me": null,
+            "z\u00f6me": null,
+            "zz\u00f6me": null
+          }
+        },
+        {
+          "token": "zz\u00fcber",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ber": "number",
+            "\u00fcber": null,
+            "z\u00fcber": null,
+            "zz\u00fcber": null
+          }
+        },
+        {
+          "token": "zz\u00f1on",
+          "ms": 1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "\u00f1on": null,
+            "z\u00f1on": null,
+            "zz\u00f1on": null
+          }
+        },
+        {
+          "token": "zz\u0153ur",
+          "ms": 3.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ur": "your",
+            "\u0153ur": null,
+            "z\u0153ur": null,
+            "zz\u0153ur": null
+          }
+        },
+        {
+          "token": "zz\u00e0te",
+          "ms": 38.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "te": "state",
+            "\u00e0te": null,
+            "z\u00e0te": null,
+            "zz\u00e0te": null
+          }
+        },
+        {
+          "token": "zzxq",
+          "ms": 4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xq": null,
+            "zxq": null,
+            "zzxq": null
+          }
+        },
+        {
+          "token": "zqxx",
+          "ms": 3.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "qxx": null,
+            "zqxx": null
+          }
+        },
+        {
+          "token": "zzlume",
+          "ms": 3.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "zlume": null,
+            "zzlume": null
+          }
+        },
+        {
+          "token": "zzplume",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "plume": "plume",
+            "zplume": null
+          }
+        },
+        {
+          "token": "zzluma",
+          "ms": 19.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ma": "obama",
+            "uma": "trauma",
+            "luma": "petaluma",
+            "zluma": null,
+            "zzluma": null
+          }
+        }
+      ],
+      "first_unknown_ms": 12.6,
+      "later": {
+        "count": 31,
+        "median_ms": 3.9,
+        "p95_ms": 56.3,
+        "max_ms": 195.6
+      }
+    },
+    {
+      "width": 360,
+      "format": "phone/",
+      "ready_ms": 10263,
+      "heap_before_bytes": 83058532,
+      "heap_after_bytes": 86508104,
+      "samples": [
+        {
+          "token": "<9999 x characters>",
+          "ms": 2193.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "xxx": null,
+            "xxxx": null,
+            "xxxxx": null,
+            "xxxxxx": null
+          }
+        },
+        {
+          "token": "zzqx",
+          "ms": 1.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "qx": null,
+            "zqx": null,
+            "zzqx": null
+          }
+        },
+        {
+          "token": "blorfify",
+          "ms": 2.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "fify": null,
+            "rfify": null,
+            "orfify": null
+          }
+        },
+        {
+          "token": "fogret",
+          "ms": 1.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "et": "get",
+            "ret": "secret",
+            "gret": "regret",
+            "ogret": null,
+            "fogret": null
+          }
+        },
+        {
+          "token": "zthump",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "mp": "trump",
+            "ump": "trump",
+            "hump": "hump",
+            "thump": "thump",
+            "zthump": null
+          }
+        },
+        {
+          "token": "zquation",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "ation": "information",
+            "uation": "situation"
+          }
+        },
+        {
+          "token": "plonzight",
+          "ms": 1.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ht": "right",
+            "ght": "right",
+            "ight": "right",
+            "zight": null,
+            "nzight": null
+          }
+        },
+        {
+          "token": "vrankle",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "kle": "tackle",
+            "nkle": "ankle",
+            "ankle": "ankle",
+            "rankle": "rankle"
+          }
+        },
+        {
+          "token": "schmoodle",
+          "ms": 1.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "dle": "middle",
+            "odle": "noodle",
+            "oodle": "noodle",
+            "moodle": null
+          }
+        },
+        {
+          "token": "zgroove",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "ove": "love",
+            "oove": "groove",
+            "roove": "groove",
+            "groove": "groove"
+          }
+        },
+        {
+          "token": "frannish",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "sh": "english",
+            "ish": "english",
+            "nish": "finish",
+            "nnish": "finnish",
+            "annish": "clannish"
+          }
+        },
+        {
+          "token": "zzacker",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ker": "speaker",
+            "cker": "locker",
+            "acker": "hacker",
+            "zacker": null
+          }
+        },
+        {
+          "token": "crunzeld",
+          "ms": 0.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ld": "would",
+            "eld": "field",
+            "zeld": null,
+            "nzeld": null,
+            "unzeld": null
+          }
+        },
+        {
+          "token": "zzotion",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "otion": "motion",
+            "zotion": null
+          }
+        },
+        {
+          "token": "blookify",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "kify": null,
+            "okify": null,
+            "ookify": null
+          }
+        },
+        {
+          "token": "blookifys",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ys": "always",
+            "fys": null,
+            "ifys": null,
+            "kifys": null,
+            "okifys": null
+          }
+        },
+        {
+          "token": "niftle",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "tle": "little",
+            "ftle": null,
+            "iftle": null,
+            "niftle": null
+          }
+        },
+        {
+          "token": "trummage",
+          "ms": 0.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ge": "change",
+            "age": "age",
+            "mage": "image",
+            "mmage": "scrimmage",
+            "ummage": "rummage"
+          }
+        },
+        {
+          "token": "zz\u00e9cole",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "ole": "whole",
+            "cole": "cole",
+            "\u00e9cole": null,
+            "z\u00e9cole": null
+          }
+        },
+        {
+          "token": "zz\u00e7ade",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "de": "made",
+            "ade": "made",
+            "\u00e7ade": null,
+            "z\u00e7ade": null,
+            "zz\u00e7ade": null
+          }
+        },
+        {
+          "token": "zz\u00efve",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "\u00efve": null,
+            "z\u00efve": null,
+            "zz\u00efve": null
+          }
+        },
+        {
+          "token": "zz\u00e5ng",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ng": "being",
+            "\u00e5ng": null,
+            "z\u00e5ng": null,
+            "zz\u00e5ng": null
+          }
+        },
+        {
+          "token": "zz\u00f6me",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "\u00f6me": null,
+            "z\u00f6me": null,
+            "zz\u00f6me": null
+          }
+        },
+        {
+          "token": "zz\u00fcber",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ber": "number",
+            "\u00fcber": null,
+            "z\u00fcber": null,
+            "zz\u00fcber": null
+          }
+        },
+        {
+          "token": "zz\u00f1on",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "\u00f1on": null,
+            "z\u00f1on": null,
+            "zz\u00f1on": null
+          }
+        },
+        {
+          "token": "zz\u0153ur",
+          "ms": 1.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ur": "your",
+            "\u0153ur": null,
+            "z\u0153ur": null,
+            "zz\u0153ur": null
+          }
+        },
+        {
+          "token": "zz\u00e0te",
+          "ms": 2.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "te": "state",
+            "\u00e0te": null,
+            "z\u00e0te": null,
+            "zz\u00e0te": null
+          }
+        },
+        {
+          "token": "zzxq",
+          "ms": 0.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xq": null,
+            "zxq": null,
+            "zzxq": null
+          }
+        },
+        {
+          "token": "zqxx",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "qxx": null,
+            "zqxx": null
+          }
+        },
+        {
+          "token": "zzlume",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "zlume": null,
+            "zzlume": null
+          }
+        },
+        {
+          "token": "zzplume",
+          "ms": 0.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "plume": "plume",
+            "zplume": null
+          }
+        },
+        {
+          "token": "zzluma",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ma": "obama",
+            "uma": "trauma",
+            "luma": "petaluma",
+            "zluma": null,
+            "zzluma": null
+          }
+        }
+      ],
+      "first_unknown_ms": 2193.6,
+      "later": {
+        "count": 31,
+        "median_ms": 0.4,
+        "p95_ms": 2.1,
+        "max_ms": 2.3
+      }
+    },
+    {
+      "width": 412,
+      "format": "static",
+      "ready_ms": 8575,
+      "heap_before_bytes": 86546800,
+      "heap_after_bytes": 87249068,
+      "samples": [
+        {
+          "token": "<9999 x characters>",
+          "ms": 9.8,
+          "status": 200,
+          "known": true,
+          "suffixes": {
+            "xx": "foxx",
+            "xxx": null,
+            "xxxx": null,
+            "xxxxx": null,
+            "xxxxxx": null
+          }
+        },
+        {
+          "token": "zzqx",
+          "ms": 2.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "qx": null,
+            "zqx": null,
+            "zzqx": null
+          }
+        },
+        {
+          "token": "blorfify",
+          "ms": 3.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "fify": null,
+            "rfify": null,
+            "orfify": null
+          }
+        },
+        {
+          "token": "fogret",
+          "ms": 17,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "et": "get",
+            "ret": "secret",
+            "gret": "regret",
+            "ogret": null,
+            "fogret": null
+          }
+        },
+        {
+          "token": "zthump",
+          "ms": 1.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "mp": "trump",
+            "ump": "trump",
+            "hump": "hump",
+            "thump": "thump",
+            "zthump": null
+          }
+        },
+        {
+          "token": "zquation",
+          "ms": 65.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "ation": "information",
+            "uation": "situation"
+          }
+        },
+        {
+          "token": "plonzight",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ht": "right",
+            "ght": "right",
+            "ight": "right",
+            "zight": null,
+            "nzight": null
+          }
+        },
+        {
+          "token": "vrankle",
+          "ms": 19.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "kle": "tackle",
+            "nkle": "ankle",
+            "ankle": "ankle",
+            "rankle": "rankle"
+          }
+        },
+        {
+          "token": "schmoodle",
+          "ms": 1.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "dle": "middle",
+            "odle": "noodle",
+            "oodle": "noodle",
+            "moodle": null
+          }
+        },
+        {
+          "token": "zgroove",
+          "ms": 8.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "ove": "love",
+            "oove": "groove",
+            "roove": "groove",
+            "groove": "groove"
+          }
+        },
+        {
+          "token": "frannish",
+          "ms": 8.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "sh": "english",
+            "ish": "english",
+            "nish": "finish",
+            "nnish": "finnish",
+            "annish": "clannish"
+          }
+        },
+        {
+          "token": "zzacker",
+          "ms": 75.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ker": "speaker",
+            "cker": "locker",
+            "acker": "hacker",
+            "zacker": null
+          }
+        },
+        {
+          "token": "crunzeld",
+          "ms": 5.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ld": "would",
+            "eld": "field",
+            "zeld": null,
+            "nzeld": null,
+            "unzeld": null
+          }
+        },
+        {
+          "token": "zzotion",
+          "ms": 1.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "otion": "motion",
+            "zotion": null
+          }
+        },
+        {
+          "token": "blookify",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "kify": null,
+            "okify": null,
+            "ookify": null
+          }
+        },
+        {
+          "token": "blookifys",
+          "ms": 2.3,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ys": "always",
+            "fys": null,
+            "ifys": null,
+            "kifys": null,
+            "okifys": null
+          }
+        },
+        {
+          "token": "niftle",
+          "ms": 0.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "tle": "little",
+            "ftle": null,
+            "iftle": null,
+            "niftle": null
+          }
+        },
+        {
+          "token": "trummage",
+          "ms": 6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ge": "change",
+            "age": "age",
+            "mage": "image",
+            "mmage": "scrimmage",
+            "ummage": "rummage"
+          }
+        },
+        {
+          "token": "zz\u00e9cole",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "ole": "whole",
+            "cole": "cole",
+            "\u00e9cole": null,
+            "z\u00e9cole": null
+          }
+        },
+        {
+          "token": "zz\u00e7ade",
+          "ms": 5.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "de": "made",
+            "ade": "made",
+            "\u00e7ade": null,
+            "z\u00e7ade": null,
+            "zz\u00e7ade": null
+          }
+        },
+        {
+          "token": "zz\u00efve",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "\u00efve": null,
+            "z\u00efve": null,
+            "zz\u00efve": null
+          }
+        },
+        {
+          "token": "zz\u00e5ng",
+          "ms": 37.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ng": "being",
+            "\u00e5ng": null,
+            "z\u00e5ng": null,
+            "zz\u00e5ng": null
+          }
+        },
+        {
+          "token": "zz\u00f6me",
+          "ms": 4.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "\u00f6me": null,
+            "z\u00f6me": null,
+            "zz\u00f6me": null
+          }
+        },
+        {
+          "token": "zz\u00fcber",
+          "ms": 0.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ber": "number",
+            "\u00fcber": null,
+            "z\u00fcber": null,
+            "zz\u00fcber": null
+          }
+        },
+        {
+          "token": "zz\u00f1on",
+          "ms": 1.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "\u00f1on": null,
+            "z\u00f1on": null,
+            "zz\u00f1on": null
+          }
+        },
+        {
+          "token": "zz\u0153ur",
+          "ms": 2.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ur": "your",
+            "\u0153ur": null,
+            "z\u0153ur": null,
+            "zz\u0153ur": null
+          }
+        },
+        {
+          "token": "zz\u00e0te",
+          "ms": 15.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "te": "state",
+            "\u00e0te": null,
+            "z\u00e0te": null,
+            "zz\u00e0te": null
+          }
+        },
+        {
+          "token": "zzxq",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xq": null,
+            "zxq": null,
+            "zzxq": null
+          }
+        },
+        {
+          "token": "zqxx",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "qxx": null,
+            "zqxx": null
+          }
+        },
+        {
+          "token": "zzlume",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "zlume": null,
+            "zzlume": null
+          }
+        },
+        {
+          "token": "zzplume",
+          "ms": 0.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "plume": "plume",
+            "zplume": null
+          }
+        },
+        {
+          "token": "zzluma",
+          "ms": 4.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ma": "obama",
+            "uma": "trauma",
+            "luma": "petaluma",
+            "zluma": null,
+            "zzluma": null
+          }
+        }
+      ],
+      "first_unknown_ms": 9.8,
+      "later": {
+        "count": 31,
+        "median_ms": 2.3,
+        "p95_ms": 65.8,
+        "max_ms": 75.1
+      }
+    },
+    {
+      "width": 412,
+      "format": "phone/",
+      "ready_ms": 9353,
+      "heap_before_bytes": 83059616,
+      "heap_after_bytes": 86510200,
+      "samples": [
+        {
+          "token": "<9999 x characters>",
+          "ms": 2514.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "xxx": null,
+            "xxxx": null,
+            "xxxxx": null,
+            "xxxxxx": null
+          }
+        },
+        {
+          "token": "zzqx",
+          "ms": 2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "qx": null,
+            "zqx": null,
+            "zzqx": null
+          }
+        },
+        {
+          "token": "blorfify",
+          "ms": 2.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "fify": null,
+            "rfify": null,
+            "orfify": null
+          }
+        },
+        {
+          "token": "fogret",
+          "ms": 1.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "et": "get",
+            "ret": "secret",
+            "gret": "regret",
+            "ogret": null,
+            "fogret": null
+          }
+        },
+        {
+          "token": "zthump",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "mp": "trump",
+            "ump": "trump",
+            "hump": "hump",
+            "thump": "thump",
+            "zthump": null
+          }
+        },
+        {
+          "token": "zquation",
+          "ms": 2.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "ation": "information",
+            "uation": "situation"
+          }
+        },
+        {
+          "token": "plonzight",
+          "ms": 0.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ht": "right",
+            "ght": "right",
+            "ight": "right",
+            "zight": null,
+            "nzight": null
+          }
+        },
+        {
+          "token": "vrankle",
+          "ms": 0.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "kle": "tackle",
+            "nkle": "ankle",
+            "ankle": "ankle",
+            "rankle": "rankle"
+          }
+        },
+        {
+          "token": "schmoodle",
+          "ms": 1.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "dle": "middle",
+            "odle": "noodle",
+            "oodle": "noodle",
+            "moodle": null
+          }
+        },
+        {
+          "token": "zgroove",
+          "ms": 0.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "ove": "love",
+            "oove": "groove",
+            "roove": "groove",
+            "groove": "groove"
+          }
+        },
+        {
+          "token": "frannish",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "sh": "english",
+            "ish": "english",
+            "nish": "finish",
+            "nnish": "finnish",
+            "annish": "clannish"
+          }
+        },
+        {
+          "token": "zzacker",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ker": "speaker",
+            "cker": "locker",
+            "acker": "hacker",
+            "zacker": null
+          }
+        },
+        {
+          "token": "crunzeld",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ld": "would",
+            "eld": "field",
+            "zeld": null,
+            "nzeld": null,
+            "unzeld": null
+          }
+        },
+        {
+          "token": "zzotion",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "ion": "information",
+            "tion": "information",
+            "otion": "motion",
+            "zotion": null
+          }
+        },
+        {
+          "token": "blookify",
+          "ms": 0.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "fy": "identify",
+            "ify": "identify",
+            "kify": null,
+            "okify": null,
+            "ookify": null
+          }
+        },
+        {
+          "token": "blookifys",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ys": "always",
+            "fys": null,
+            "ifys": null,
+            "kifys": null,
+            "okifys": null
+          }
+        },
+        {
+          "token": "niftle",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "tle": "little",
+            "ftle": null,
+            "iftle": null,
+            "niftle": null
+          }
+        },
+        {
+          "token": "trummage",
+          "ms": 0.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ge": "change",
+            "age": "age",
+            "mage": "image",
+            "mmage": "scrimmage",
+            "ummage": "rummage"
+          }
+        },
+        {
+          "token": "zz\u00e9cole",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "le": "people",
+            "ole": "whole",
+            "cole": "cole",
+            "\u00e9cole": null,
+            "z\u00e9cole": null
+          }
+        },
+        {
+          "token": "zz\u00e7ade",
+          "ms": 0.1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "de": "made",
+            "ade": "made",
+            "\u00e7ade": null,
+            "z\u00e7ade": null,
+            "zz\u00e7ade": null
+          }
+        },
+        {
+          "token": "zz\u00efve",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ve": "have",
+            "\u00efve": null,
+            "z\u00efve": null,
+            "zz\u00efve": null
+          }
+        },
+        {
+          "token": "zz\u00e5ng",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ng": "being",
+            "\u00e5ng": null,
+            "z\u00e5ng": null,
+            "zz\u00e5ng": null
+          }
+        },
+        {
+          "token": "zz\u00f6me",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "\u00f6me": null,
+            "z\u00f6me": null,
+            "zz\u00f6me": null
+          }
+        },
+        {
+          "token": "zz\u00fcber",
+          "ms": 0.2,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "er": "her",
+            "ber": "number",
+            "\u00fcber": null,
+            "z\u00fcber": null,
+            "zz\u00fcber": null
+          }
+        },
+        {
+          "token": "zz\u00f1on",
+          "ms": 0,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "on": "on",
+            "\u00f1on": null,
+            "z\u00f1on": null,
+            "zz\u00f1on": null
+          }
+        },
+        {
+          "token": "zz\u0153ur",
+          "ms": 1.7,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ur": "your",
+            "\u0153ur": null,
+            "z\u0153ur": null,
+            "zz\u0153ur": null
+          }
+        },
+        {
+          "token": "zz\u00e0te",
+          "ms": 1.4,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "te": "state",
+            "\u00e0te": null,
+            "z\u00e0te": null,
+            "zz\u00e0te": null
+          }
+        },
+        {
+          "token": "zzxq",
+          "ms": 0.6,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xq": null,
+            "zxq": null,
+            "zzxq": null
+          }
+        },
+        {
+          "token": "zqxx",
+          "ms": 0.5,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "xx": "foxx",
+            "qxx": null,
+            "zqxx": null
+          }
+        },
+        {
+          "token": "zzlume",
+          "ms": 1,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "zlume": null,
+            "zzlume": null
+          }
+        },
+        {
+          "token": "zzplume",
+          "ms": 0.8,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "me": "me",
+            "ume": "volume",
+            "lume": "volume",
+            "plume": "plume",
+            "zplume": null
+          }
+        },
+        {
+          "token": "zzluma",
+          "ms": 0.9,
+          "status": 200,
+          "known": false,
+          "suffixes": {
+            "ma": "obama",
+            "uma": "trauma",
+            "luma": "petaluma",
+            "zluma": null,
+            "zzluma": null
+          }
+        }
+      ],
+      "first_unknown_ms": 2514.1,
+      "later": {
+        "count": 31,
+        "median_ms": 0.8,
+        "p95_ms": 2.2,
+        "max_ms": 2.6
+      }
+    }
+  ]
+}

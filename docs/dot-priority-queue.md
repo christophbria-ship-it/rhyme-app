@@ -108,4 +108,8 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 78 | 17.61 | ✅ P181 — preserve full saved lyric lines, concurrent/failure-safe word bank, preview refresh and stale undo; 96 browser checks |
 | 79 | 12.32 | ✅ P182 — 288 measured offline UI lookups on three CPU/viewport proxies; all adverse latencies retained |
 | 80 | 17.34 | ✅ P183 — measured and repaired long pad; preview 2,000-line median 4,186.3→572.3 ms |
-| 81 | 17.73 | Profile slower-device suffix initialization, retained heap and varied typing; examine first unknown-token delay |
+| 81 | 17.73 | ✅ P184 — 192 paired suffix probes, preview median first miss 2408.3→10.7 ms; incremental editing and full suffix parity |
+
+**Prerequisite before #82:** repair hosted word-bank save/navigation regression found at P181/P182. No extra checklist box for a regression fix.
+
+| 82 | 17.25 | Review estimated and alternate line readings, cadence, density and consistency across formats |

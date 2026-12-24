@@ -688,7 +688,7 @@ Based on fa68ed9. Three passes each of 220 Python tests, 22 local Chromium cases
 Based on 6c33bdf. Three passes of 222 Python tests, 23 Chromium cases, 75 spelling comparisons and 10 ranked alias comparisons each. See [acceptance evidence](acceptance.md). The compound rule covers five joined spellings. Additional context and device checks remain open.
 
 - [x] 17.72 Avoid building all browser suffix estimates on the first unknown token. Compare every suffix winner to the Python index and measure latency and memory before and after. · **P54**
-- [ ] 17.73 Compare startup and retained heap on slower devices and test alternatives to grouping suffix IDs during load. Check more varied endings under sustained typing.
+- [x] 17.73 Compare startup and retained heap on slower devices and test alternatives to grouping suffix IDs during load. Check more varied endings under sustained typing. · **P184**
 - [x] 17.74 Review ambiguous straight quotes spanning multiple words and connector readings outside the two tested phrases, including mixed-case titles. · **P117**
 
 ### P54 · December 17, 2026

@@ -3663,9 +3663,10 @@ def test_spaced_music_connector_offline(browser, site_url, engine):
     page.close()
 
 
-def test_offline_suffix_winners(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_suffix_winners(browser, site_url, engine, scope):
     page = browser.new_page(viewport={"width": 360, "height": 780})
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     text = "rock n roll-call\nzzqxnight\nlight\nrhythm n blues"
@@ -3682,6 +3683,48 @@ def test_offline_suffix_winners(browser, site_url, engine):
       if (W.suffix.get("9x") !== undefined) throw Error("Unrecognized suffix matched");
     }""", json.dumps(engine.suffix))
     page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_explicit_reading_density_offline(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url + scope + "?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        context.set_offline(True)
+        for reading,density,scheme in [("R IY1 D",1,"AA"),("R EH1 D",0,"AB")]:
+            result=page.evaluate("""async ([phones,text])=>(await fetch('api/analyze',{
+                method:'POST',body:JSON.stringify({text,
+                readings:{0:{0:{norm:'read',phones}}}})})).json()""",[reading,"read\nseed"])
+            assert result["rhyme_density"]==density and result["scheme"]==scheme, result
+            assert result["lines"][0]["words"][0]["selected"] is not None
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_varied_suffix_typing_offline(browser, site_url, engine, scope):
+    from tools.audit_suffix_profiles import PROBES
+    with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.locator("#t-pad").tap()
+        pad = page.locator("#pad")
+        raw = ""
+        for token in PROBES[1:]:
+            addition = ("\n" if raw else "") + token
+            raw += addition
+            # Incremental input events; avoid synthetic keyboard focus races on tab entry.
+            pad.fill(raw)
+            expect(pad).to_have_value(raw)
+            expect(page.locator("#padLines li")).to_have_count(len(raw.splitlines()), timeout=30000)
+            result = page.evaluate("""async text => (await fetch('api/analyze', {
+                method:'POST', body:JSON.stringify({text})})).json()""",raw)
+            assert result == engine.analyze(raw)
+        key = "phone-rhymer-pad" if scope else "rhymer-pad"
+        assert page.evaluate("key=>localStorage.getItem(key)", key) == raw
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def test_offline_spelling_in_context(browser, site_url):

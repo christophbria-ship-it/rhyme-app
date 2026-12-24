@@ -80,7 +80,8 @@ let W=null;const ready=(async()=>{
   const themeData=bootstrapFile("data/themes.json").catch(e=>{console.warn('Themes unavailable',e);return {}});
   const lexData=bootstrapFile("data/lex.json");
   const parts=await Promise.all([...Array(man.shards).keys()].map(i=>bootstrapFile(`data/words-${i}.json`)));
-  const words=[],info=new Map(),alternate=new Map();
+  const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Array(26*26),extendedSuffixBuckets=new Map();
+  const spelling=/^[a-zà-öø-ÿ]{2,}$/;
   const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
   const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)};
@@ -94,6 +95,19 @@ let W=null;const ready=(async()=>{
   for(const part of parts)for(const [w,syl,freq,pos,raw,cf] of part){
     const id=words.length;
     words.push(w);
+    // Group eligible dictionary words in source order for rare unknown spellings.
+    if(!cf && spelling.test(w)){
+      const key=w.slice(-2),first=key.charCodeAt(0)-97,last=key.charCodeAt(1)-97;
+      if(first>=0&&first<26&&last>=0&&last<26){
+        const ending=first*26+last,ids=suffixBuckets[ending];
+        if(ids)ids.push(id);
+        else suffixBuckets[ending]=[id];
+      }else{
+        const ids=extendedSuffixBuckets.get(key);
+        if(ids)ids.push(id);
+        else extendedSuffixBuckets.set(key,[id]);
+      }
+    }
     if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
     const pl=raw.split("|").map(p=>p.split(" ").map(intern));
     info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
@@ -144,25 +158,33 @@ let W=null;const ready=(async()=>{
     assonsig.set(key,result);
     return result;
   }
-  let suffix;
-  function suffixIndex(){
-    if(suffix)return suffix;
-    suffix=new Map();
-    words.forEach(w=>{
-      if(!/^[a-zà-öø-ÿ]+$/.test(w)||info.get(w).conf!=="dict")return;
-      for(let n=2;n<=Math.min(w.length,6);n++){
-        const s=w.slice(-n);
-        if(!suffix.has(s)||info.get(suffix.get(s)).freq<info.get(w).freq)suffix.set(s,w);
+  // A first miss used to build every 2–6 letter suffix on the UI thread.
+  // Each lookup needs just one bucket. Release its IDs once the winners exist.
+  const winners=new Map();
+  const suffix={get(key){
+    if(key.length<2||key.length>6||!spelling.test(key))return;
+    const tail=key.slice(-2),first=tail.charCodeAt(0)-97,last=tail.charCodeAt(1)-97;
+    const ascii=first>=0&&first<26&&last>=0&&last<26,ending=first*26+last;
+    const ids=ascii?suffixBuckets[ending]:extendedSuffixBuckets.get(tail);
+    if(ids){
+      for(const id of ids){
+        const word=words[id], freq=info.get(word).freq;
+        for(let n=2;n<=Math.min(word.length,6);n++){
+          const part=word.slice(-n), best=winners.get(part);
+          if(!best || info.get(best).freq<freq)winners.set(part,word);
+        }
       }
-    });
-    return suffix;
-  }
+      if(ascii)suffixBuckets[ending]=undefined;
+      else extendedSuffixBuckets.delete(tail);
+    }
+    return winners.get(key);
+  }};
   const sorted=words.slice().sort();
   const themes=await themeData;
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
   const lx=await lexData;
   const lex={rare:new Map(Object.entries(lx.rare||{})),supplements:lx.supplements||{},contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},informalWords:new Map(Object.entries(lx.informal_words||{})),reviewedWords:new Map(Object.entries(lx.reviewed_words||{})),lyricSpellings:new Set(lx.lyric_spellings||[]),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
-  W={words,info,idx,get suffix(){return suffixIndex()},sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
+  W={words,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
   for(let n=Math.min(w.length,6);n>1;n--){const s=W.suffix.get(w.slice(-n));if(s)return[W.info.get(s).prons,true,s]}return[[],true,null]}
@@ -405,7 +427,7 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
     lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match,internal:internalPairs(ws)})}
   if(stanza.length)parts.push(formatScheme(stanza));
   const lyric=text.split("\n").map(raw=>SECTION.test(raw)?"":raw).join("\n");
-  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
+  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric,readings ? lines : null),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
   if(combinations){if(endings.length)endingStanzas.push(endings);out.rhyme_combinations=rhymeCombinations(endingStanzas)}
   if(plan){const[notes,marks]=planMarks(lines,plan);out.plan=plan;out.plan_notes=notes;marks.forEach((mark,i)=>{lines[i].plan=mark})}
   return out}
@@ -632,8 +654,8 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none"&&!x.forced;delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text){const seq=[],ends=[];for(const raw of expandNumbers(text||"").match(TOKEN)||[]){const w=lyricKey(raw);const entry=W.info.get(w);if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}const pl=entry.prons;
-    const vs=pl.length?pl[0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
+function rhymeDensity(text,lines){const seq=[],ends=[];const words=lines?lines.flatMap(line=>line.words):(expandNumbers(performedText(text||"")).match(TOKEN)||[]);for(const raw of words){const w=lines?raw.norm:lyricKey(raw);const entry=W.info.get(w);if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}const pl=entry.prons;
+    const vs=pl.length?pl[raw.selected??0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
       while(pj-n>=0&&pi-n>pj&&seq[pi-n]!==null&&seq[pi-n]===seq[pj-n])n++;if(n>best)best=n}tot+=best}
