@@ -8628,3 +8628,51 @@ def test_verified_other_english_readings_offline(browser, site_url, engine, scop
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_association_relevance_filters_stale_sounds_and_grammar(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=people")
+        expect(page.locator("#status strong")).to_have_text("people",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        # Association shards are downloaded on demand, not part of the initial shell.
+        # Load the requested shards once, then verify the same searches offline.
+        page.evaluate("""async ()=>{for(const q of ["people","read","love","heart","death","world","go","snow","company","mark","john","fields"]){if(!await soundData().assocEnsure(q))throw Error("Initial association download "+q)}}""")
+        context.set_offline(True)
+        examples={
+            "people":(["id"],["equal"]),
+            "read":(["id","however","therefore"],["lead"]),
+            "love":(["thus"],["above"]),
+            "heart":(["cannot"],["apart"]),
+            "death":(["nevertheless","nonetheless","hence","however","therefore"],["breath"]),
+            "world":(["furthermore"],["word"]),
+            "go":(["moreover"],["show"]),
+            "snow":([],["glow","cold"]),
+        }
+        for query,(excluded,positive) in examples.items():
+            result=page.evaluate("""async query=>{
+              const {assocEnsure,relatedCore,relatedSet,tail,W,strip,isV}=soundData();
+              if(!await assocEnsure(query))throw Error("Offline association index missing "+query);
+              const data=relatedCore(query,1e9,null,0);
+              const anchors=p=>p.map(ph=>tail(ph).find(isV)).filter(Boolean).map(strip);
+              const target=new Set(anchors(W.info.get(query).prons));
+              const bad=data.related.filter(r=>r.tier==="assonant"&&!anchors(W.info.get(r.word).prons).some(v=>target.has(v)));
+              const themed=relatedSet(query);
+              const expected=new Set([...data.associations,...data.related.map(r=>r.word)]);
+              if(bad.length||themed.size!==expected.size||[...themed].some(w=>!expected.has(w)))throw Error("Unverified topical match "+query);
+              return data.related.map(r=>[r.word,r.tier]);
+            }""",query)
+            expected=engine.related(query,limit=100000,phrases=0)
+            assert result==[[r["word"],r["tier"]] for r in expected["related"]],query
+            words={w for w,_ in result}
+            assert not set(excluded)&words and set(positive)<=words,query
+        page.evaluate("""async ()=>{
+          const {assocEnsure,relatedSet,relatedCore}=soundData();
+          for(const [q,blocked] of [["company","ceo"],["mark","mike"],["john","joe"]]){
+            if(!await assocEnsure(q)||relatedSet(q).has(blocked))throw Error("Raw association bypass "+q);
+          }
+          const sounds=await SoundSearch.run("bus",{kind:"Words",range:0});
+          if(!sounds.rows.some(r=>r.word==="thus"&&r.strength===100))throw Error("Unrelated usage filter removed an ordinary exact rhyme");
+          if(!await assocEnsure("fields")||!relatedCore("fields",0,null,0).associations.includes("farmland"))throw Error("Valid semantic association lost");
+        }""")

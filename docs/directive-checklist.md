@@ -103,7 +103,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.35 Clearly identify unconventional matches · **P135**
 - [x] 2.36 Exclude meaningless padding · **P142**
 - [x] 2.37 Exclude invented words · **P141**
-- [ ] 2.38 Exclude irrelevant results
+- [x] 2.38 Exclude irrelevant results · **P170**
 
 ## 3. Intelligent sound matching
 

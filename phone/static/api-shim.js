@@ -429,11 +429,15 @@ function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_voca
   if(!["dict","derived"].includes(W.info.get(w)?.conf))return res;
   for(const t of["slant","near","perfect"])for(const[c,m]of cd[t])tierOf.set(c,[t,m]);
   const qph=cd.prons.length?cd.prons[0]:[],qtail=qph.length?tailVowels(qph):1,qcoda=qph.length?coda(qph):null,items=[],seen=new Set([w]);
+  const queryAnchors=new Set(svowelsPh(cd.prons));
   for(const v of svowelsPh(cd.prons))for(const[c,vec,n]of agroup(v)){
     if(seen.has(c)||stemClash(w,c)||LX().relStop.has(c)||!W.info.has(c))continue;seen.add(c);const inf=W.info.get(c);
     if(!["dict","derived"].includes(inf.conf))continue;
     if(!inf.pos.length&&!AV.lyricSet.has(c))continue;if(minFreq!=null&&inf.freq<minFreq)continue;
-    const a=cos(qv,qn,vec,n),[t,m]=tierOf.get(c)||["assonant",0];if(a<((t==="perfect"||t==="near")?P.A_MIN_RHYME:P.A_MIN))continue;
+    const a=cos(qv,qn,vec,n),[t,m]=tierOf.get(c)||["assonant",0];
+    // A stale association vowel bucket cannot prove current assonance.
+    if(t==="assonant"&&!svowelsPh(inf.prons).some(v=>queryAnchors.has(v)))continue;
+    if(a<((t==="perfect"||t==="near")?P.A_MIN_RHYME:P.A_MIN))continue;
     const vm=qph.length?Math.max(...inf.prons.slice(0,2).map(p=>vowelMatch(qph,p))):0,ml=Math.max(m,vm);
     let qual=TIER_Q[t]||ASSONANT_Q;
     if(t==="assonant"){if(qtail>=2&&vm>=qtail)qual=0.65;const ct=Math.min(...inf.prons.slice(0,2).map(tailVowels));for(let k=0;k<Math.max(0,ct-qtail);k++)qual*=0.7;
@@ -456,8 +460,7 @@ function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_voca
   for(const x of[...items,...out])delete x._s;
   res.related_total=items.length;res.related=items.slice(0,limit);res.phrase_total=out.length;res.phrases=out.slice(0,nPhr);
   for(const x of items)res.groups[x.group]++;return res}
-function relatedSet(w){const r=relatedCore(w,1e9,null,0),s=new Set(r.related.map(x=>x.word));const q=r.in_vocab?aquery(w):null;
-  if(q)for(const c of q[2])if(!stemClash(w,c))s.add(c);return s}
+function relatedSet(w){const r=relatedCore(w,1e9,null,0);return new Set([...r.related.map(x=>x.word),...r.associations])}
 function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];const w=abbreviationKey(caseKey(raw));
   if(!WORD_RE.test(w))return[400,{error:"invalid word"}];const mf=q.get("min_freq");
   return[200,relatedCore(w,Math.min(parseInt(q.get("limit")||"300",10),1000),mf?Number(mf):null,Math.min(parseInt(q.get("phrases")||"80",10),300))]}

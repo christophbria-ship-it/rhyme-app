@@ -229,3 +229,40 @@ def test_association_candidates_require_current_pronunciation(engine):
         assert all(row["conf"] in ("dict","derived") for row in data["related"])
         assert not any(row["text"] in rejected for row in data["phrases"])
     assert "cold" in {row["word"] for row in engine.related("snow")["related"]}
+
+
+def test_association_relevance_uses_current_sound_and_filtered_semantics(engine):
+    from engine import REL_STOP, _svowels_ph
+    # The association vowel index was compiled before the written abbreviation
+    # readings were separated. Its stale IY bucket still contains lowercase id.
+    engine.related("people",limit=1000,phrases=0)
+    assert "id" in {w for w, _, _ in engine.assoc.group("IY")}
+    examples={
+        "people":({"id"},{"equal"}),
+        "read":({"id","however","therefore"},{"lead"}),
+        "love":({"thus"},{"above"}),
+        "heart":({"cannot"},{"apart"}),
+        "death":({"nevertheless","nonetheless","hence","however","therefore"},{"breath"}),
+        "world":({"furthermore"},{"word"}),
+        "go":({"moreover"},{"show"}),
+        "snow":(set(),{"glow","cold"}),
+    }
+    for query,(excluded,positive) in examples.items():
+        result=engine.related(query,limit=100000,phrases=0)
+        rows={r["word"]:r for r in result["related"]}
+        assert not excluded&rows.keys(),(query,excluded&rows.keys())
+        assert positive<=rows.keys(),(query,positive-rows.keys())
+        assert not REL_STOP&rows.keys()
+        anchors=set(_svowels_ph([p.split() for p in engine.info[query]["prons"]]))
+        for word,row in rows.items():
+            if row["tier"]=="assonant":
+                assert anchors.intersection(_svowels_ph([p.split() for p in engine.info[word]["prons"]])),(query,word)
+        assert engine.related_set(query)==set(result["associations"])|rows.keys()
+    # A raw-neighbour filter must not be bypassed just because the caller
+    # switched on the related theme instead of semantic-only search.
+    for query,excluded in [("company","ceo"),("mark","mike"),("john","joe")]:
+        assert excluded in engine.assoc.query(query)[2]
+        assert excluded not in engine.related_set(query)
+    # Grammar words remain useful as rhymes, just not as topical evidence.
+    assert "thus" in {r["word"] for r in engine.rhymes("bus",limit=5000,verified_words=True)["perfect"]}
+    assert "farmland" in engine.related("fields")["associations"]

@@ -885,7 +885,8 @@ LYRIC_BOOST = 1.35
 REL_STOP = FUNC | set("""these those there here where when what which who whom whose why how mine yours hers ours theirs one ones been
 being doing having shall may might must also very much more most some any all such only even still both each either neither every
 about after against among during into onto over through under nor too something nothing anything everything someone anyone everyone okay oh yeah wow ok per via mph pm km wo ca
-though although because while since until unless whether thereof whereof hereof ceo cfo cto joe mike bordeaux""".split())
+though although because while since until unless whether thereof whereof hereof ceo cfo cto joe mike bordeaux
+thus hence therefore however nevertheless nonetheless cannot furthermore moreover whereas whilst""".split())
 GROUP_ORDER = ("perfect", "multi", "slant")
 
 def _svowels_ph(prons):
@@ -948,6 +949,7 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
     qtail_v = sum(1 for p in rhyme_tail(qph) if strip(p) in VOWELS) if qph else 1
     qcoda = _coda(qph) if qph else None
     items, seen = [], {w}
+    query_anchors = set(_svowels_ph(cd["prons"]))
     for v in _svowels_ph(cd["prons"]):
         for c, vec, n in A.group(v):
             if c in seen or _stem_clash(w, c) or c in REL_STOP or c not in self.info: continue
@@ -957,6 +959,11 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
             if min_freq is not None and inf["freq"] < min_freq: continue
             a = _cos(qv, qn_, vec, n)
             t, m = tier_of.get(c, ("assonant", 0))
+            # The packaged association groups predate some reviewed readings.
+            # Group membership alone is not current evidence of assonance.
+            if t == "assonant" and not query_anchors.intersection(
+                    _svowels_ph([p.split() for p in inf["prons"]])):
+                continue
             if a < (A_MIN_RHYME if t in ("perfect", "near") else A_MIN): continue
             vm = max(vowel_match(qph, p.split()) for p in self.info[c]["prons"][:2]) if qph else 0
             ml = max(m, vm)
@@ -1014,8 +1021,8 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
 def _related_set(self, w):
     r = _related(self, w, limit=100000, phrases=0)
     s = {x["word"] for x in r["related"]}
-    q = self.assoc.query(w) if r["in_vocab"] else None
-    if q: s.update(c for c in q[2] if not _stem_clash(w, c))
+    # Reuse the same filtered association list as semantic-only search.
+    s.update(r["associations"])
     return s
 
 _REL_CACHE = {}
