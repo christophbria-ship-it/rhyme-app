@@ -1660,9 +1660,10 @@ def test_spoken_numbers_in_lyrics_offline(browser, site_url, engine, scope):
     page.close()
 
 
-def test_held_notes_and_alternate_words_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_held_notes_and_alternate_words_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.fill("#q", "goooo")
@@ -1699,9 +1700,10 @@ def test_held_notes_and_alternate_words_offline(browser, site_url):
     page.close()
 
 
-def test_held_notes_in_lyrics_offline(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_held_notes_in_lyrics_offline(browser, site_url, engine, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     song = "I will faaaall\nDown the wall\nSay goooodbyeee\nTouch the sky\nLet it goooo\nFalling snow"
@@ -1711,7 +1713,7 @@ def test_held_notes_in_lyrics_offline(browser, site_url, engine):
     expect(page.locator("#padLines .syl")).to_have_text(["3"] * 6)
     expect(page.locator("#padLines .endw")).to_have_text(["fall", "wall", "goodbye", "sky", "go", "snow"])
     expect(page.locator("#pad")).to_have_value(song)
-    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+    assert page.evaluate("key=>localStorage.getItem(key)", "phone-rhymer-pad" if scope else "rhymer-pad") == song
 
     text = song + "\n\nStill stiiiill, kiiiiss this\nI’m freeeedoooom\nAAA\nzzzzxyq"
     analysis, helper = page.evaluate("""async text => {
@@ -11714,3 +11716,26 @@ def test_line_helper_proper_names_opt_in_and_lexical_priority_offline(browser,si
             expected=engine.line_help(prev,cur,include_names=enabled)
             assert actual==expected
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_held_recording_related_ranking_parity(browser,site_url,scope):
+    page=browser.new_page(service_workers="block")
+    page.goto(site_url+scope)
+    actual=page.evaluate("""async ()=>{
+      const held='Say goooodbyeee',plain='Say goodbye';
+      const line=async prev=>{const r=await fetch('api/line?'+new URLSearchParams({prev,line:'I still',theme:'related',theme_only:'1'}));
+        if(!r.ok)throw Error('line HTTP '+r.status);return r.json()};
+      const rank=async (source,lines)=>{const r=await fetch('api/rank_lines',{method:'POST',body:JSON.stringify({line:source,lines})});
+        if(!r.ok)throw Error('rank HTTP '+r.status);return r.json()};
+      const a=await line(held),b=await line(plain);
+      const x=await rank(held,['Touch the skyyyy','I wonder why']),y=await rank(plain,['Touch the sky','I wonder why']);
+      const compact=o=>o.lines.map(({text,...row})=>row);
+      return {held:a,plain:b,rankHeld:compact(x),rankPlain:compact(y)};
+    }""")
+    assert actual["held"]["end_word"]==actual["plain"]["end_word"]=="goodbye"
+    assert actual["held"]["suggestions"]==actual["plain"]["suggestions"]
+    rows=[row for tier in actual["held"]["suggestions"].values() for row in tier]
+    assert rows and all(row["themed"] for row in rows)
+    assert actual["rankHeld"]==actual["rankPlain"]
+    assert actual["rankHeld"] and any(row["assoc"] is not None for row in actual["rankHeld"])
+    page.close()

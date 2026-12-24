@@ -313,23 +313,29 @@ window.SoundSearch = (() => {
     const query = resolve(reading, W);
     if (reading !== text) {
       query.informal = true;
-      query.reading = reading;
+      query.reading ??= reading;
     }
-    const writtenEnd=query.last;
-    let alt = null;
-    if (o.readAs?.trim()) {
-      alt = resolve(o.readAs, W);
+    const writtenEnd = query.heldChoices ? null : query.last;
+    const alt = o.readAs?.trim() ? resolve(o.readAs, W) : null;
+    readingChoices(query, alt, W);
+    if (alt) {
       if (alt.missing.length || alt.estimated || !alt.variants.length)
         throw Error("Use known words in the Read as field or clear it.");
-      readingChoices(query,alt,W);
+      if (alt.tokens.length === 1 && query.heldChoices?.includes(alt.last)) {
+        query.last = alt.last;
+        query.tokens = alt.tokens;
+        query.reading = alt.last;
+      }
       query.variants = alt.variants;
       query.finalStart = alt.finalStart;
+      query.firstEnd = alt.firstEnd;
       query.estimated = false;
       query.informal = true;
       query.missing = [];
     }
-    if(!alt) readingChoices(query,null,W);
-    const selfEnding=w=>w===query.last||w===writtenEnd||w===alt?.last;
+    // Exclude the performed ending as well as the written one. Otherwise
+    // "ill" read as "I'll" can return "I'll" as its own best rhyme.
+    const selfEnding = word => word === query.last || word === writtenEnd || word === alt?.last;
     const { variants, last } = query,
       rows = new Map(),
       mode = o.mode || "Rhymes only",

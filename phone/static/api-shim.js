@@ -860,13 +860,13 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   const src=analyzeText(line.trim()).lines[0];if(!src.words.length)throw new RangeError("line has no words");
   const end=src.end,ew=wordInfo(end),tiers=new Map();
   if(ew.known&&WORD_RE.test(end)){const cd=candidates(end);for(const t of["slant","near","perfect"])for(const[c]of cd[t])tiers.set(c,t)}
-  const sv=stressedVowels(end),stoks=expandNumbers(line).match(TOKEN)||[],sph=linePhones(stoks),ep=ew.known?prons(end)[0]:[],tailV=ep.length?tailVowels(ep[0]):1;
+  const sv=stressedVowels(end),stoks=lookupTokens(line),sph=linePhones(stoks),ep=ew.known?prons(end)[0]:[],tailV=ep.length?tailVowels(ep[0]):1;
   const qa=ew.known&&WORD_RE.test(end)?aquery(end):null,evs=qa?svowelsPh(ep):[],allow=new Set((expandNumbers(line).toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]));
   const out=lines.map((text,i)=>{const a=text.trim()?analyzeText(text.trim()).lines[0]:{words:[]};
     if(!a.words.length)return{text,end:null,tier:"none",syllables:0,syllable_diff:src.syllables,multi:0,internal:0,filler:false,cliche:false,forced:false,assoc:null,sense:null,score:0,_i:i};
     const e=a.end;let t;if(e===end)t="repeat";else if(!ew.known||!wordInfo(e).known)t="none";else if(tiers.has(e))t=tiers.get(e);else if(wordInfo(e).keys.some(k=>ew.keys.includes(k)))t="perfect";
     else if([...stressedVowels(e)].some(v=>sv.has(v)))t="assonant";else t="none";
-    const toks=expandNumbers(text).match(TOKEN)||[],filler=LX().filler.has(e)&&!LX().filler.has(end);
+    const toks=lookupTokens(text),filler=LX().filler.has(e)&&!LX().filler.has(end);
     const vm=["perfect","near","slant","assonant"].includes(t)?vowelMatch(sph,linePhones(toks)):0;
     const parrot=toks.length>=2&&stoks.length>=2&&toks[toks.length-2].toLowerCase()===stoks[stoks.length-2].toLowerCase()&&t!=="repeat",multi=parrot?0:Math.max(0,vm-tailV);
     const inl=internal([...toks.slice(0,-1),e]);
@@ -910,7 +910,7 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
     if(moodFailed)return new Response(JSON.stringify({error:"Mood themes unavailable. Reconnect and retry."}),{status:503,headers:{"Content-Type":"application/json"}});
   }
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
-    const tk=p==="/api/line"?(expandNumbers((url.searchParams.get("prev")||"").trim()).match(TOKEN)||[]):[];
+    const tk=p==="/api/line"?lookupTokens(url.searchParams.get("prev")||""):[];
     const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):(url.searchParams.get("word")||"").trim().toLowerCase();
     try{if(WORD_RE.test(ww))await assocEnsure(ww)}catch(e){
       if(p==="/api/related"||["1","true"].includes(url.searchParams.get("theme_only")))
@@ -920,7 +920,7 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   if(init&&init.signal&&init.signal.aborted)throw new DOMException("aborted","AbortError");
   let r;try{
     if(init&&init.method==="POST"){let b;try{b=JSON.parse(init.body||"{}")}catch(e){b=null}
-      if(p==="/api/rank_lines"&&b&&typeof b.line==="string"){const tk=expandNumbers(b.line).match(TOKEN)||[];const ew=tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):"";
+      if(p==="/api/rank_lines"&&b&&typeof b.line==="string"){const tk=lookupTokens(b.line);const ew=tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):"";
         if(WORD_RE.test(ew))try{await assocEnsure(ew)}catch(e){}}
       if(p.startsWith("/api/ai/"))return realFetch(input,init);
       const guard=f=>{try{return[200,f()]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];throw e}};

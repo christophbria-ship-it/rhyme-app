@@ -704,6 +704,10 @@ window.songSheet = (() => {
         filter.classification === "Compound" ? "Matching sounds span words in either reading." : "",
         filter.classification === "Mosaic" ? "Matching sounds span words in the result." : "",
         filter.classification === "Cross-word" ? "Matching sounds span words in your search." : "",
+        filter.focusSound === "Singing" && filter.mode !== "Related words only"
+          ? "Singing estimates sustained vowels, not exact rhymes." +
+            (+filter.range < 14 ? " Move toward Creative to show them." : "")
+          : "",
         filter.match === "v2" || filter.match === "v3"
           ? "Last " + filter.match[1] + " vowels match. Consonants can differ."
           : "",

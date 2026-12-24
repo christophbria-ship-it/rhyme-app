@@ -162,4 +162,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 123 | 9.3 / relevance follow-up | P229 partial — default excludes confirmed case-only proper names, explicit opt-in restores them, unclassified legitimate words remain ranked later; 168 oracle cases, 239 opt-in name occurrences, three verifier suites. 9.3 still open. |
 | 124 | 14.2 | ✅ P230 — 36 rapper-oriented UI tasks, actual missing phone multi-word internal rhymes restored, chosen reading and broken-rhyme controls verified, 45 focused + 312 nonbrowser. |
 | 125 | 14.3 | ✅ P231 — 36 actual first-use workflows, offline definition recovery now directly opens optional data panel without download; 45 final static + 312 nonbrowser, no claim of novice panel. |
-| 126 | 14.4 | Review recording-artist text workflow: performed readings, cadence/section annotations, selected line, exact export and browser voice control limits. |
+| 126 | 14.4 | ✅ P232 — 36 recording-oriented text workflows; phone held vowel choices and normalized ranked endings fixed, explicit singing hint, voice privacy mock; 63 final static +312 nonbrowser. |
+| 127 | 14.5 | Recheck from mobile accessibility perspective with fresh automated/manual contrast and keyboard/touch audits of recent controls, disclose physical assistive-technology limits. |

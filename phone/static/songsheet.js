@@ -672,6 +672,10 @@ window.songSheet = (() => {
         filter.classification === "Compound" ? "Matching sounds span words in either reading." : "",
         filter.classification === "Cross-word" ? "Matching sounds span words in your search." : "",
         filter.classification === "Mosaic" ? "Matching sounds span words in the result." : "",
+        filter.focusSound === "Singing" && filter.mode !== "Related words only"
+          ? "Singing estimates sustained vowels, not exact rhymes." +
+            (+filter.range < 14 ? " Move toward Creative to show them." : "")
+          : "",
         filter.match === "v2" || filter.match === "v3"
           ? "Last " + filter.match[1] + " vowels match. Consonants can differ."
           : "",
@@ -692,7 +696,11 @@ window.songSheet = (() => {
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "") +
         (data.activePerformance ? '<br><a target="_blank" rel="noopener noreferrer" href="'+esc(data.activePerformance.url)+'">Pronunciation evidence</a>' : "");
       if (offline || phraseError) offerRetry(word);
-      for(const {label,value:choice,reset,hint,source} of data.spellingChoices||[]){
+      const choices=(data.heldChoices||[])
+        .filter(choice=>choice!==(filter.readAs||data.reading))
+        .map(choice=>({label:choice,value:choice}));
+      choices.push(...(data.spellingChoices||[]));
+      for(const {label,value:choice,reset,hint,source} of choices){
         if(filter.clean&&SoundSearch.hasProfanity(label))continue;
         const button=document.createElement("button");
         button.className="ghost";button.textContent=reset?"Use original reading":"Read as "+label;
