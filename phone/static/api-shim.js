@@ -207,7 +207,7 @@ let W=null;const ready=(async()=>{
   const themes=await themeData;
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
   const lx=await lexData;
-  const lex={rare:new Map(Object.entries(lx.rare||{})),supplements:lx.supplements||{},contextual:Object.assign(Object.create(null),lx.contextual_readings||{}),examples:lx.reading_examples||{},contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},informalWords:new Map(Object.entries(lx.informal_words||{})),reviewedWords:new Map(Object.entries(lx.reviewed_words||{})),lyricSpellings:new Set(lx.lyric_spellings||[]),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
+  const lex={rare:new Map(Object.entries(lx.rare||{})),supplements:lx.supplements||{},contextual:Object.assign(Object.create(null),lx.contextual_readings||{}),performance:Object.assign(Object.create(null),lx.performance_readings||{}),examples:lx.reading_examples||{},contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},informalWords:new Map(Object.entries(lx.informal_words||{})),reviewedWords:new Map(Object.entries(lx.reviewed_words||{})),lyricSpellings:new Set(lx.lyric_spellings||[]),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
   W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
@@ -396,10 +396,15 @@ function lyricKey(raw){
   return W.lex.aliases.get(word)||word;
 }
 
+function selectableReadings(word) {
+  const ordinary=W.info.get(word)?.prons||[];
+  const extra=W.lex.performance[word]?.choices||[];
+  return extra.length ? ordinary.concat(extra.map(c=>c.phones.split(" "))) : ordinary;
+}
 function wordInfo(raw,choice){let w=lyricKey(heldReading(lookupText(raw), W));let[pl,guessed]=w?prons(w):[[],true];let selected,base;
   if(choice&&(choice.norm===w||choice.norm===window.SoundSearch?.alternateSpelling?.(w))){
-    const entry=W.info.get(choice.norm),index=entry?.prons.findIndex(p=>p.join(" ")===choice.phones);
-    if(index>=0&&entry.conf!=="g2p"){base=w;w=choice.norm;pl=[entry.prons[index]];guessed=false;selected=index}
+    const entry=W.info.get(choice.norm),available=selectableReadings(choice.norm),index=available.findIndex(p=>p.join(" ")===choice.phones);
+    if(index>=0&&entry.conf!=="g2p"){base=w;w=choice.norm;pl=[available[index]];guessed=false;selected=index}
   }
   const ph=pl[0]||[];
   let stress=ph.filter(p=>VOWELS.has(strip(p))).map(p=>/[12]$/.test(p)?"/":"u").join("");
@@ -488,7 +493,7 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
     const ws=spoken.map((token,i)=>({...wordInfo(token,choices?.[i]),word:toks[i]})),end=ws[ws.length-1],pk=new Set(end.keys),fk=new Set(end.fkeys);let let_=null,match=null;
     if(combinations&&end.known){
       const all=W.info.get(end.norm).prons;
-      const choices=end.selected==null?all:[all[end.selected]];
+      const choices=end.selected==null?all:[selectableReadings(end.norm)[end.selected]];
       const anchored=choices.filter(p=>p?.some(phone=>/[12]$/.test(phone))).map(keys);
       if(anchored.length)endings.push({line:lines.length+1,word:end.norm,
         pk:new Set(anchored.map(k=>k.perfect)),fk:new Set(anchored.map(k=>k.family))});
@@ -736,7 +741,8 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
 function rhymeDensity(text,lines){const seq=[],ends=[];const words=lines?lines.flatMap(line=>line.words):lookupTokens(text||"");for(const raw of words){const w=lines?raw.norm:lyricKey(raw);const entry=W.info.get(w);if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}const pl=entry.prons;
-    const vs=pl.length?pl[raw.selected??0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
+    const chosen=pl[raw.selected??0]||selectableReadings(w)[raw.selected??0];
+    const vs=chosen?.length?chosen.filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
       while(pj-n>=0&&pi-n>pj&&seq[pi-n]!==null&&seq[pi-n]===seq[pj-n])n++;if(n>best)best=n}tot+=best}
@@ -765,5 +771,5 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   catch(e){r=[500,{error:"internal error"}]}
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 window.RHYME_READY=ready;
-window.soundData=()=>({W,caseKey,optionalData,performedText,expandNumbers,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,selectableReadings,caseKey,optionalData,performedText,expandNumbers,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();

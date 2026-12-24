@@ -213,11 +213,13 @@ window.SoundSearch = (() => {
       query.informal = true;
       query.reading = reading;
     }
+    let alt = null;
     if (o.readAs?.trim()) {
-      const alt = resolve(o.readAs, W);
+      alt = resolve(o.readAs, W);
       if (alt.missing.length || alt.estimated || !alt.variants.length)
         throw Error("Use known words in the Read as field or clear it.");
       query.variants = alt.variants;
+      query.finalStart = alt.finalStart;
       query.estimated = false;
       query.informal = true;
       query.missing = [];
@@ -230,7 +232,16 @@ window.SoundSearch = (() => {
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
-    const result = { ...query, rows: [], phraseError:false };
+    const result = { ...query, performedLast:alt?.last||last, rows: [], phraseError:false };
+    const perfWord = result.performedLast, perf = W.lex.performance[perfWord];
+    if (perf && !query.missing.length && !query.estimated && variants.length) {
+      const prefix=variants[0].slice(0,query.finalStart||0);
+      result.performanceChoices=perf.choices.map(c=>({
+        value:"performance:"+perfWord+":"+c.id, label:c.label,
+        phones:prefix.concat(c.phones.split(" ")), source:perf.source, url:perf.url, note:perf.note,
+      }));
+      result.activePerformance=result.performanceChoices.find(c=>c.value===o.pron);
+    }
     if (!o.readAs?.trim() && (query.missing.length || query.estimated)) {
       // Keep source offsets even when numbers or performed spellings expand.
       // Try each distinct miss once, starting at the end of the line.
@@ -284,6 +295,7 @@ window.SoundSearch = (() => {
     }
     const mood = await emotionalWords(o.emotion);
     const active =
+      result.activePerformance ? [result.activePerformance.phones] :
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
       const target = adapt(original),

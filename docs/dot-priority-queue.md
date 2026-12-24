@@ -120,4 +120,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 87 | 17.80 | ✅ P191 — historical 55-count reconstruction covered in 101-pair review; exact correction parity, preview source-span repair, 500-token paste speed |
 | 88 | 17.106 | ✅ P192 — exactly reconstructed 43 original candidates, 27 newly admitted, 10 retained, six withheld; 28 records changed, context and duplicate parity |
 | 89 | 17.48 | ✅ P193 — 20 contextual records reviewed, 12 missing readings, preserve old indices; primary/preview selection and offline license |
-| 90 | 17.68 | Review reduced syllable and final V omission in double contractions; explicit performance selection and separate labels |
+| 90 | 17.68 | ✅ P194 — 12 opt-in double-contraction performance variants, separate labels, explicit phrase/occurrence selections, unchanged index |
+| 91 | 17.63 | Review bare informal verbs, names, and supported performed variants without overwriting known readings |

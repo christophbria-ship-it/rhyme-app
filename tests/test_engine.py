@@ -836,3 +836,19 @@ def test_contextual_noun_verb_readings(engine):
     # No invented stress shift for ordinary noun/verb conversions.
     for word in ("contact","dispute","interview"):
         assert len(engine.info[word]["prons"])==1
+
+
+def test_double_contraction_performance_readings_are_not_dictionary_variants(engine):
+    from build_index import PERFORMANCE_READINGS, DOUBLE_CONTRACTIONS, is_v
+    assert set(PERFORMANCE_READINGS)==set(DOUBLE_CONTRACTIONS)
+    for word, reference in PERFORMANCE_READINGS.items():
+        record=engine.info[word]
+        assert len(record["prons"])==2 and record["conf"]=="derived"
+        assert all(p.endswith(" V") for p in record["prons"])
+        choices=reference["choices"]
+        assert len(choices)==len({x["phones"] for x in choices})==4
+        assert not set(record["prons"]) & {c["phones"] for c in choices}
+        assert [sum(is_v(p) for p in c["phones"].split()) for c in choices]==[3,3,2,2]
+        assert [c["phones"].endswith(" V") for c in choices]==[False,False,True,False]
+        assert reference["url"].startswith("https://") and "syllabic" in reference["note"]
+        assert engine.word_info(word)["syllables"]==3

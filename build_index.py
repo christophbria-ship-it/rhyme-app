@@ -46,6 +46,9 @@ ADDITIONAL_READINGS = {
 # ordering and append only explicitly documented missing readings.
 with open(os.path.join(D, "contextual-readings.json"), encoding="utf-8") as source:
     CONTEXTUAL_READINGS = json.load(source)
+with open(os.path.join(D, "performance-readings.json"), encoding="utf-8") as source:
+    PERFORMANCE_READINGS = json.load(source)
+
 
 
 # Dictionary readings transcribed into the rhotic phone inventory used

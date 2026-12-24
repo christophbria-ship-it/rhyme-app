@@ -724,6 +724,15 @@ window.SoundSearch = (() => {
     );
     const openingMissing = beginning && query.tokens.length > 1 && !query.firstEnd;
     const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false, openingMissing };
+    const perfWord = result.performedLast, perf = W.lex.performance[perfWord];
+    if (perf && !query.missing.length && !query.estimated && variants.length) {
+      const prefix=variants[0].slice(0,query.finalStart||0);
+      result.performanceChoices=perf.choices.map(c=>({
+        value:"performance:"+perfWord+":"+c.id, label:c.label,
+        phones:prefix.concat(c.phones.split(" ")), source:perf.source, url:perf.url, note:perf.note,
+      }));
+      result.activePerformance=result.performanceChoices.find(c=>c.value===o.pron);
+    }
     if (!alt && (query.missing.length || query.estimated)) {
       // Keep source offsets even when numbers or performed spellings expand.
       // Try each distinct miss once, starting at the end of the line.
@@ -781,6 +790,7 @@ window.SoundSearch = (() => {
     }
     const mood = await emotionalWords(o.emotion);
     const active =
+      result.activePerformance ? [result.activePerformance.phones] :
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
       // Prefer a complete ending when both readings are active. An explicit

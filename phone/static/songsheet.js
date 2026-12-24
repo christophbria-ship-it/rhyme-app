@@ -582,9 +582,10 @@ window.songSheet = (() => {
         variants
           .map(
             (p, i) =>
-              '<option value="' + i + '">' + esc([readingExample(data.last,p.slice(data.finalStart||0)),p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
+              '<option value="' + i + '">' + esc([readingExample(data.performedLast,p.slice(data.finalStart||0)),p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
           )
-          .join("");
+          .join("") +
+        (data.performanceChoices||[]).map(c=>'<option value="'+esc(c.value)+'">Performance only · '+esc(c.label+' · '+c.phones.join(" "))+'</option>').join("");
       $("#pron").value = filter.pron || "";
       let rows = data.rows;
       if (rhymeView === "common")
@@ -628,6 +629,7 @@ window.songSheet = (() => {
         filter.accent ? "Adjusted sounds · " + adjustmentName(filter.accent) + " (approximate rule)" : "",
         filter.genre && filter.genre !== "Any" ? filter.genre + " vocabulary favored" : "",
         offline ? "Related data unavailable. Reconnect to retry." : "",
+        data.activePerformance ? "Performance only · "+data.activePerformance.label+". "+data.activePerformance.note : "",
         phraseError ? "Phrases unavailable." : "",
       ].filter(Boolean);
       status.dataset.state = rows.length ? "done" : "empty";
@@ -639,11 +641,12 @@ window.songSheet = (() => {
         " results" +
         (variants.length
           ? " · " +
-            SoundSearch.stress(variants[+filter.pron || 0] || variants[0])
+            SoundSearch.stress(data.activePerformance?.phones || variants[+filter.pron || 0] || variants[0])
               .length +
             " syll."
           : "") +
-        (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
+        (notes.length ? "<br>" + esc(notes.join(" · ")) : "") +
+        (data.activePerformance ? '<br><a target="_blank" rel="noopener noreferrer" href="'+esc(data.activePerformance.url)+'">Pronunciation evidence</a>' : "");
       if (offline || phraseError) offerRetry(word);
       if (!rows.length)
         results.innerHTML =
@@ -718,6 +721,7 @@ window.songSheet = (() => {
       const restoredDetails = [];
       const lex = soundData().W.lex;
       const queryCaveats = [
+        data.activePerformance ? "Selected performance only: "+data.activePerformance.label+"." : "",
         estimated ? "The query pronunciation is estimated; these sound comparisons are provisional." : "",
         missing.length ? "Unrecognized words in the query were not compared." : "",
       ].filter(Boolean);
@@ -1282,7 +1286,7 @@ window.songSheet = (() => {
       const word = line.words.at(-1);
       if (!word?.known) continue;
       const prons = W.info.get(word.norm)?.prons || [];
-      const active = word.selected == null ? prons : prons.slice(word.selected, word.selected + 1);
+      const active = word.selected == null ? prons : [soundData().selectableReadings(word.norm)[word.selected]].filter(Boolean);
       for (const reading of active) {
         if (!reading.some(isV)) continue;
         const key = rhymeKey(reading);
@@ -1351,8 +1355,9 @@ window.songSheet = (() => {
       const suffix = [];
       for (let j = line.words.length - 1; j >= Math.max(0, line.words.length - 5); j--) {
         const word = line.words[j], record = W.info.get(word.norm);
-        if (!word.known || record?.conf === "g2p" || !record?.prons[word.selected ?? 0]?.length) break;
-        suffix.unshift({ word: word.norm, phones: record.prons[word.selected ?? 0] });
+        const chosen=soundData().selectableReadings(word.norm)[word.selected??0];
+        if (!word.known || record?.conf === "g2p" || !chosen?.length) break;
+        suffix.unshift({ word: word.norm, phones: chosen });
       }
       const phones = suffix.flatMap(reading => reading.phones);
       let count = 0, offset = phones.length;

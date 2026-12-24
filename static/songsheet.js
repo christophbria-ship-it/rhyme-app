@@ -621,7 +621,8 @@ window.songSheet = (() => {
             (p, i) =>
               '<option value="' + i + '">' + esc([queryExample(p), p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
           )
-          .join("");
+          .join("") +
+        (data.performanceChoices||[]).map(c=>'<option value="'+esc(c.value)+'">Performance only · '+esc(c.label+' · '+c.phones.join(" "))+'</option>').join("");
       $("#pron").value = filter.pron || "";
       let rows = data.rows;
       if (rhymeView === "common") {
@@ -644,7 +645,7 @@ window.songSheet = (() => {
         filter.focusSound !== "End rhyme";
       if (filter.mode === "Related words only") rows = data.rows;
       if (variants.length && !restoring) rememberSearch(word);
-      const readings = filter.pron !== "" && variants[filter.pron]
+      const readings = data.activePerformance ? [data.activePerformance.phones] : filter.pron !== "" && variants[filter.pron]
         ? [variants[filter.pron]] : variants;
       const noVowel = readings.length && readings.every(p => !SoundSearch.stress(p));
       const notes = [
@@ -686,6 +687,7 @@ window.songSheet = (() => {
           ? "Last " + filter.match[1] + " vowels match. Consonants can differ."
           : "",
         offline ? "Related data unavailable." : "",
+        data.activePerformance ? "Performance only · "+data.activePerformance.label+". "+data.activePerformance.note : "",
         phraseError ? "Phrases unavailable." : "",
       ].filter(Boolean);
       status.dataset.state = rows.length ? "done" : "empty";
@@ -697,11 +699,12 @@ window.songSheet = (() => {
         " results" +
         (variants.length
           ? " · " +
-            SoundSearch.stress(variants[+filter.pron || 0] || variants[0])
+            SoundSearch.stress(data.activePerformance?.phones || variants[+filter.pron || 0] || variants[0])
               .length +
             " syll."
           : "") +
-        (notes.length ? "<br>" + esc(notes.join(" · ")) : "");
+        (notes.length ? "<br>" + esc(notes.join(" · ")) : "") +
+        (data.activePerformance ? '<br><a target="_blank" rel="noopener noreferrer" href="'+esc(data.activePerformance.url)+'">Pronunciation evidence</a>' : "");
       if (offline || phraseError) offerRetry(word);
       const choices = (data.heldChoices || [])
         .filter(choice => choice !== (filter.readAs || data.reading))
@@ -819,6 +822,7 @@ window.songSheet = (() => {
       const restoredDetails = [];
       const lex = soundData().W.lex;
       const queryCaveats = [
+        data.activePerformance ? "Selected performance only: "+data.activePerformance.label+"." : "",
         estimated ? "The query pronunciation is estimated; these sound comparisons are provisional." : "",
         missing.length ? "Unrecognized words in the query were not compared." : "",
       ].filter(Boolean);
@@ -1645,13 +1649,15 @@ window.songSheet = (() => {
     for (const norm of [base, SoundSearch.alternateSpelling(base)]) {
       const entry = soundData().W.info.get(norm);
       if (!entry || entry.conf === "g2p") continue;
-      entry.prons.forEach((ph, index) => {
+      soundData().selectableReadings(norm).forEach((ph, index) => {
         const count = SoundSearch.stress(ph).length;
         const vowel = ph.find(p => p.endsWith("1")) || ph.find(p => p.endsWith("2"));
         const clue = vowel && vowelGuide[vowel.slice(0,-1)];
-        const label = (readingExample(norm, ph) || norm) + (clue ? " · vowel in " + clue : "") +
-          " · " + count + (count===1 ? " syllable" : " syllables") + " · " + ph.join(" ");
+        const perf = soundData().W.lex.performance[norm]?.choices[index-entry.prons.length];
+        const label = (perf ? "Performance only · "+perf.label : (readingExample(norm, ph) || norm)) + (clue ? " · vowel in " + clue : "") +
+          (perf ? "" : " · " + count + (count===1 ? " syllable" : " syllables")) + " · " + ph.join(" ");
         const opt = new Option(label, JSON.stringify({norm, phones:ph.join(" ")}));
+        if(perf) opt.title=soundData().W.lex.performance[norm].note;
         opt.selected = word.norm === norm && word.selected === index;
         soundPick.add(opt);
       });
@@ -1717,7 +1723,7 @@ window.songSheet = (() => {
       const word = line.words.at(-1);
       if (!word?.known) continue;
       const prons = W.info.get(word.norm)?.prons || [];
-      const active = word.selected == null ? prons : prons.slice(word.selected, word.selected + 1);
+      const active = word.selected == null ? prons : [soundData().selectableReadings(word.norm)[word.selected]].filter(Boolean);
       for (const reading of active) {
         if (!reading.some(isV)) continue;
         const key = rhymeKey(reading);
@@ -1793,8 +1799,9 @@ window.songSheet = (() => {
       const suffix = [];
       for (let j = line.words.length - 1; j >= Math.max(0, line.words.length - 5); j--) {
         const word = line.words[j], record = W.info.get(word.norm);
-        if (!word.known || record?.conf === "g2p" || !record?.prons[word.selected ?? 0]?.length) break;
-        suffix.unshift({ word: word.norm, phones: record.prons[word.selected ?? 0] });
+        const chosen=soundData().selectableReadings(word.norm)[word.selected??0];
+        if (!word.known || record?.conf === "g2p" || !chosen?.length) break;
+        suffix.unshift({ word: word.norm, phones: chosen });
       }
       const phones = suffix.flatMap(reading => reading.phones);
       let count = 0, offset = phones.length;

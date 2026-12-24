@@ -9590,3 +9590,86 @@ def test_contextual_noun_verb_readings_offline(browser, site_url, engine, scope)
         expect(detail).to_contain_text("CMUdict")
         expect(detail.get_by_role("link",name=re.compile("Pronunciation reference"))).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_explicit_double_contraction_performance_offline(browser,site_url,engine,scope):
+    from build_index import PERFORMANCE_READINGS
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=shouldntve")
+        expect(page.locator("#status strong")).to_have_text("shouldntve",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for word, entry in PERFORMANCE_READINGS.items():
+            data=page.evaluate("""async ([word,entry])=>{
+                const W=soundData().W;
+                const ordinary=await SoundSearch.run(word,{kind:"Words",range:0});
+                const chosen=[];
+                for(const choice of ordinary.performanceChoices){
+                    const result=await SoundSearch.run(word,{kind:"Words",range:0,pron:choice.value});
+                    chosen.push({value:result.activePerformance?.value,phones:result.activePerformance?.phones,
+                        used:result.rows.every(r=>r.original.join(" ")===choice.phones.join(" ")),
+                        count:SoundSearch.stress(choice.phones).length});
+                }
+                const invalid=await SoundSearch.run(word,{kind:"Words",range:0,pron:"performance:other:compress-no-v"});
+                const read=await SoundSearch.run("we "+word,{kind:"Words",range:0,pron:ordinary.performanceChoices[3].value});
+                const analyze=async readings=>(await (await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:[word,word].join(String.fromCharCode(10)),readings,combinations:true})})).json());
+                const normal=await analyze(undefined);
+                const changed=await analyze({0:{0:{norm:word,phones:entry.choices[3].phones}}});
+                const forged=await analyze({0:{0:{norm:word,phones:"K AE1 T"}}});
+                const defaults=ordinary.rows.map(x=>[x.word,x.strength,x.original.join(" ")]);
+                return {prons:W.info.get(word).prons.map(p=>p.join(" ")),
+                    choices:ordinary.performanceChoices,selected:ordinary.activePerformance||null,
+                    defaults,invalid:invalid.rows.map(x=>[x.word,x.strength,x.original.join(" ")]),
+                    chosen,read:read.activePerformance?.phones,normal,changed,forged};
+            }""",[word,entry])
+            assert data["prons"]==engine.info[word]["prons"]
+            assert data["selected"] is None and data["defaults"]==data["invalid"]
+            assert len(data["choices"])==len(data["chosen"])==4
+            for choice,out,record in zip(data["choices"],data["chosen"],entry["choices"]):
+                assert choice["phones"]==record["phones"].split()
+                assert out["value"]==choice["value"] and out["phones"]==choice["phones"] and out["used"]
+            assert [r["count"] for r in data["chosen"]]==[3,3,2,2]
+            assert data["read"][-len(entry["choices"][3]["phones"].split()):]==entry["choices"][3]["phones"].split()
+            assert data["normal"]["total_syllables"]==data["forged"]["total_syllables"]==6
+            assert data["changed"]["total_syllables"]==5
+            assert data["changed"]["lines"][0]["text"]==word and data["changed"]["lines"][1]["text"]==word
+            assert data["changed"]["lines"][0]["words"][0]["selected"]==5
+        page.tap("#filters summary")
+        page.select_option("#kind","Words")
+        page.select_option("#pron","performance:shouldn't've:compress-no-v")
+        expect(page.locator("#status")).to_contain_text("2 syll.")
+        expect(page.locator("#status")).to_contain_text("Performance only")
+        expect(page.get_by_role("link",name="Pronunciation evidence")).to_be_visible()
+        expect(page.locator("#q")).to_have_value("shouldntve")
+        page.reload()
+        expect(page.locator("#status")).to_contain_text("Performance only",timeout=30000)
+        expect(page.locator("#pron")).to_have_value("performance:shouldn't've:compress-no-v")
+        if not page.locator("#pron").is_visible(): page.tap("#filters summary")
+        page.select_option("#pron","")
+        expect(page.locator("#status")).to_contain_text("3 syll.")
+        expect(page.locator("#status")).not_to_contain_text("Performance only")
+        if not scope:
+            result=page.evaluate("""async ()=>{
+                const q="shouldn't've",line="couldn't've",choice={norm:line,phones:"K UH1 D N AH0"};
+                const args={kind:"My lyric lines",range:0,lyrics:line,lyricReadings:{0:{0:choice}}};
+                const ordinary=await SoundSearch.run(q,args);
+                const performed=await SoundSearch.run(q,{...args,pron:"performance:"+q+":compress-no-v"});
+                return {ordinary:ordinary.rows.map(r=>r.word),performed:performed.rows.filter(r=>r.strength===100).map(r=>r.word)};
+            }""")
+            assert result["ordinary"]==[] and result["performed"]==["couldn't've"]
+            page.tap("#t-pad")
+            page.fill("#pad","shouldn't've\ncouldn't've")
+            page.locator("#padReadings summary").tap()
+            page.select_option("#readingLine","0")
+            expect(page.locator("#readingSound option").last).to_contain_text("2 counted vowels")
+            page.select_option("#readingSound",index=page.locator("#readingSound option").count()-1)
+            expect(page.locator("#pad")).to_have_value("shouldn't've\ncouldn't've")
+            # The chosen exact phones must remain selected across reload.
+            page.reload()
+            page.tap("#t-pad")
+            page.locator("#padReadings summary").tap()
+            page.select_option("#readingLine","0")
+            expect(page.locator("#readingSound")).to_have_value(json.dumps({"norm":"shouldn't've","phones":"SH UH1 D N AH0"},separators=(",",":")))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

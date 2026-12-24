@@ -673,7 +673,7 @@ Based on 536b6f5. Three passes of 212 Python cases, 20 browser cases, index comp
 
 Based on f526237. Three passes of 213 Python tests, 21 Chromium cases and 40 offline comparisons per pass, plus touch checks at three widths. See [acceptance evidence](acceptance.md). Further vocabulary and context review under 17.38, 17.39 and 17.63 remains open.
 
-- [ ] 17.68 Review reduced syllable counts and omitted final /v/ in double contractions, with separate labels and explicit performance selection.
+- [x] 17.68 Review reduced syllable counts and omitted final /v/ in double contractions, with separate labels and explicit performance selection. · **P194**
 - [x] 17.69 Compare rocknroll and partially marked versions against the dictionary reading of rock'n'roll. Inspect spaced forms and proper-name collisions before expanding the rule. · **P53**
 
 ### P52 · December 17, 2026
