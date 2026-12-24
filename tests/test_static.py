@@ -2622,13 +2622,15 @@ def test_song_boundaries_and_recovery_offline(browser, site_url):
     page.close()
 
 
-def test_estimated_cadence_and_density_offline(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_estimated_cadence_and_density_offline(browser, site_url, engine, scope):
     page = browser.new_page(viewport={"width": 360, "height": 740}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     for text, scheme, density, match in [
         ("zzqxnight\nlight", "AB", 0, None),
+        ("vlog\nfog", "AB", 0, None),
         ("light\nzzqxnight", "AB", 0, None),
         ("zzqxnight\nzzzqbright", "AB", 0, None),
         ("zzzqwalking\ntalking", "AB", 0, None),
@@ -2643,7 +2645,7 @@ def test_estimated_cadence_and_density_offline(browser, site_url, engine):
             scheme, density, match), text
         for line in result["lines"]:
             for word in line["words"]:
-                if word["norm"].startswith("zz"):
+                if word["norm"].startswith("zz") or word["norm"]=="vlog":
                     assert not word["known"]
                     assert word["stress"] == "?" * word["syllables"]
                     assert word["syllables"] >= 1
@@ -2651,6 +2653,8 @@ def test_estimated_cadence_and_density_offline(browser, site_url, engine):
     page.fill("#pad", "zzqxnight\nlight")
     expect(page.locator("#scheme")).to_have_text("Scheme AB")
     expect(page.locator("#beats")).to_contain_text("? Unknown stress")
+    expect(page.locator("#padStats")).to_contain_text("Unknown sounds do not count toward rhyme matches")
+    expect(page.locator("#padLines li").first.locator(".let")).to_have_attribute("title","Unverified ending; not grouped by sound")
     expect(page.locator("#density")).to_contain_text("0.00")
     expect(page.locator("#pad")).to_have_value("zzqxnight\nlight")
     page.fill("#pad", "night\nlight")
@@ -7056,4 +7060,61 @@ def test_uncertain_query_pronunciation_flags_survive_offline_navigation(browser,
         page.press("#q","Enter")
         expect(page.locator("#status")).to_contain_text("Unknown words: qxzqzq")
         expect(page.locator("#results .w")).to_have_count(0)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_line_tools_do_not_promote_estimated_readings(browser, site_url, engine, scope):
+    cases=[
+        ("zzqxnight",["light","zzqxnight","blue"]),
+        ("vlog",["fog","dog","blue"]),
+        ("night",["zzqxnight","light","blue"]),
+        ("blue night",["true zzqxnight light","true light"]),
+    ]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=night")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        context.set_offline(True)
+        for line,candidates in cases:
+            expected=engine.rank_lines(line,candidates)
+            actual=page.evaluate("""async ({line,lines})=>(await fetch("api/rank_lines",{method:"POST",body:JSON.stringify({line,lines})})).json()""",{"line":line,"lines":candidates})
+            by_text=lambda result:{row["text"]:(row["tier"],row["multi"]) for row in result["lines"]}
+            assert by_text(actual)==by_text(expected),(line,actual,expected)
+            if line in ("zzqxnight","vlog"):
+                assert all(row["tier"] in ("none","repeat") and row["multi"]==0 for row in actual["lines"])
+            if line=="night":
+                assert by_text(actual)["zzqxnight"]==("none",0)
+                assert by_text(actual)["light"]==("perfect",0)
+            if line=="blue night":
+                assert by_text(actual)["true zzqxnight light"]==("perfect",0)
+        for query in ("vlog","zzqxnight","night"):
+            actual=page.evaluate("""async q=>(await fetch("api/line?"+new URLSearchParams({prev:q,line:"",limit:"20"}))).json()""",query)
+            expected=engine.line_help(query,limit=20)
+            assert actual["suggestions"]==expected["suggestions"],query
+            if query=="night":
+                assert actual["suggestions"]["perfect"]
+                assert all(row["conf"] in ("dict","derived") for rows in actual["suggestions"].values() for row in rows)
+            else:
+                assert not any(actual["suggestions"].values())
+                assert not actual["prev"]["words"][-1]["known"]
+        for word,items in [("vlog",["fog","dog"]),("zzqxnight",["light"]),("night",["light","vlog light","zzqxnight light"])]:
+            result=page.evaluate("""async ({word,items})=>(await fetch("api/verify",{method:"POST",body:JSON.stringify({word,items})})).json()""",{"word":word,"items":items})
+            assert result==engine.verify(word,items)
+            assert [x["text"] for x in result["items"]]==(["light"] if word=="night" else [])
+        page.tap("#t-line")
+        for query in ("zzqxnight","vlog"):
+            page.fill("#prevLine",query)
+            page.fill("#curLine","")
+            page.tap("#lineGo")
+            expect(page.locator("#lineStatus")).to_contain_text("No verified pronunciation")
+            expect(page.locator("#lineOut .sugw")).to_have_count(0)
+        page.fill("#prevLine","night")
+        page.tap("#lineGo")
+        expect(page.locator("#lineOut [data-w='light']")).to_be_visible()
+        page.tap("#t-pad")
+        page.fill("#pad","blue zzqxnight light\ntrue light")
+        expect(page.locator("#beats .links")).to_be_empty()
+        page.fill("#pad","zzzqx motion\nocean")
+        expect(page.locator("#beats .links")).to_contain_text("2 matching syllables")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

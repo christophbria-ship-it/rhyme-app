@@ -63,7 +63,7 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 33 | 2.6 | ✅ P136 — 73 reviewed words/variants, 12 sourced entries, eight corrected estimates, two new informal readings |
 | 34 | 2.7 | ✅ P137 — 92 verified explicit/neutral terms, 12 reviewed source records, three derived forms, precise register labels |
 | 35 | 9.5 | ✅ P138 — provisional/partial query labels and details persist across reload; verified explicit reading clears warning |
-| 36 | 9.7 | Never present unverified pronunciation as fact |
+| 36 | 9.7 | ✅ P139 — unknown stress and density boundary, known-reading requirement for line suggestions, ranking and AI verification |
 | 37 | 9.6 | Never fabricate definitions |
 | 38 | 2.37 | Exclude invented words |
 | 39 | 2.36 | Exclude meaningless padding |

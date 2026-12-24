@@ -1166,9 +1166,13 @@ window.songSheet = (() => {
             next,
         );
       }
-      const ph = line.words
-        .slice(-5)
-        .flatMap((w) => W.info.get(w.norm)?.prons[0] || []);
+      const suffix = [];
+      for(let j=line.words.length-1;j>=Math.max(0,line.words.length-5);j--){
+        const word=line.words[j],record=W.info.get(word.norm);
+        if(!word.known||record?.conf==="g2p"||!record?.prons[0]?.length)break;
+        suffix.unshift(record.prons[0]);
+      }
+      const ph=suffix.flat();
       for (const entry of prior) {
         const count = matched(entry.ph, ph);
         if (count >= 2 && last !== entry.last)
@@ -1191,10 +1195,13 @@ window.songSheet = (() => {
     $("#beats").append(linksBox);
 
     const counts = new Map();
+    let estimates=0;
     const bars = lines.map((line, i) => {
       const words = line.words || [];
-      for (const { norm } of words)
+      for (const { norm, known } of words) {
+        if(!known)estimates++;
         counts.set(norm, (counts.get(norm) || 0) + 1);
+      }
       return words.length
         ? "<p>" +
             (i + 1) +
@@ -1218,7 +1225,7 @@ window.songSheet = (() => {
       pickRequest++;
     } else if (value("swapPick") !== current) showAlternatives();
     $("#beats div").innerHTML =
-      "● Strong · ○ Weak · dictionary estimate<p>" +
+      "● Strong · ○ Weak · dictionary estimate" + (estimates ? " · ? Unknown stress" : "") + "<p>" +
       [...counts]
         .filter(([, n]) => n > 1)
         .sort((a, b) => b[1] - a[1])
@@ -1226,6 +1233,7 @@ window.songSheet = (() => {
         .join(", ") +
       "</p>" +
       bars.join("");
+    return estimates;
   }
   return { find, restore, beforeTabChange, beforeBank, scan };
 })();

@@ -162,7 +162,8 @@ function renderLine(result){lastLineResult=result;
   const all=['perfect','near','slant'].flatMap(t=>d.suggestions[t].map(x=>({...x,tier:t})));
   const need=d.needed?`needs <strong>${d.needed}</strong> more syllable${d.needed==1?'':'s'}`:'is already as long as the first line';
   lineStatus.dataset.state=all.length?'done':'empty';
-  lineStatus.innerHTML=`<span class="meta">Rhyming with “${esc(d.end_word)}” · ${d.target_syllables} syllables · your line ${need}${d.needed&&!d.fits_count?' — no rhymes fit exactly, showing any length':''}</span>`;
+  const endingKnown=d.prev.words.at(-1)?.known,estimatedCount=[...d.prev.words,...d.line.words].some(w=>!w.known);
+  lineStatus.innerHTML=!endingKnown?`<span class="meta">No verified pronunciation for “${esc(d.end_word)}”. Check spelling or use the rhyme search to explore estimated sounds.</span>`:`<span class="meta">Rhyming with “${esc(d.end_word)}” · ${d.target_syllables} syllables${estimatedCount?" (estimated count)":""} · your line ${need}${d.needed&&!d.fits_count?' — no rhymes fit exactly, showing any length':''}</span>`;
   lineOut.innerHTML=`<div class="card meters"><div class="mrow"><span class="ml">${d.prev.syllables}</span><div class="mws">${meter(d.prev)}</div></div>
     <div class="mrow"><span class="ml">${d.line.syllables}</span><div class="mws">${meter(d.line)}</div></div></div>`+
     (all.length?['perfect','near','slant'].filter(t=>d.suggestions[t].length).map(t=>`<section class="tier" data-tier="${t}"><h2>${{perfect:'Perfect endings',near:'Near endings',slant:'Slant endings'}[t]}<span class="badge b-${t}">${d.suggestions[t].length}</span></h2><div class="words">`+
@@ -186,9 +187,10 @@ async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=p
     padLines.innerHTML=d.lines.map((l,i)=>{
       if(l.section)return `<li class="sec" data-n="${i+1}"><span class="stag">[${esc(l.section)}]</span></li>`;
       if(!l.words.length)return '<li class="blank"></li>';
-      const tip=l.plan==='hit'?'matches the target scheme':l.plan==='miss'?'does not match the target scheme':l.plan==='need'?'still needs a rhyme':(l.match?l.match+' rhyme':'new rhyme sound');
+      const tip=l.plan==='hit'?'matches the target scheme':l.plan==='miss'?'does not match the target scheme':l.plan==='need'?'still needs a rhyme':(l.match==='repeat'?'Repeated ending spelling':!l.words.at(-1).known?'Unverified ending; not grouped by sound':l.match?l.match+' rhyme':'new rhyme sound');
       return `<li data-n="${i+1}"><span class="syl" title="syllables">${l.syllables}</span><span class="let${l.match?' m-'+l.match:''}${l.plan?' plan-'+l.plan:''}" style="--c:${LCOL[(l.letter.charCodeAt(0)-65)%LCOL.length]}" title="${esc(tip)}">${l.letter}</span><button type="button" class="endw" data-w="${esc(l.end)}">${esc(l.end)}</button>${starBtn(l.end,'word')}</li>`}).join('');
-    window.songSheet?.scan(d.lines);
+    const estimates=window.songSheet?.scan(d.lines)||0;
+    const estimateNote=estimates?"Estimated readings for "+estimates+" word"+(estimates===1?"":"s")+". Check syllable counts. Unknown sounds do not count toward rhyme matches.":"";
     const internal=d.lines.flatMap((l,i)=>(l.internal||[]).map(x=>({...x,line:i+1})));
     $('#internalCount').textContent=String(internal.length);
     $('#internalList').innerHTML=internal.length?internal.map(x=>`<li><span class="internal-line">Line ${x.line}</span> <strong>${esc(x.left)} / ${esc(x.right)}</strong> <span>${x.tier==='perfect'?'Perfect':'Near'}</span></li>`).join(''):'<li>No internal rhymes found yet.</li>';
@@ -201,7 +203,7 @@ async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=p
       if(typed!==norm && typed.replace(/['‐‑-]/g,"")===norm.replaceAll("'",""))restored.add(norm);
     }
     const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
-    const notes=[readingNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
+    const notes=[estimateNote,readingNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
   }catch(e){if(seq===padSeq){$('#internalCount').textContent='0';$('#internalList').replaceChildren();$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}}
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});

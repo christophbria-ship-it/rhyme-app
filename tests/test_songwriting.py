@@ -256,3 +256,25 @@ def test_connector_boundaries_and_quoted_phrases(engine):
     assert engine.lookup_tokens("‘cause and effect’")[0] == "cause"
     assert engine.lookup_tokens("’cause I can")[0] == "'cause"
     assert engine.analyze("‘cause and effect’")["lines"][0]["words"][0]["stress"] == "/"
+
+
+def test_line_tools_require_verified_pronunciation(engine):
+    for source in ("zzqxnight","vlog"):
+        assert not engine.word_info(source)["known"]
+        suggestions=engine.line_help(source)["suggestions"]
+        assert not any(suggestions.values())
+        ranked=engine.rank_lines(source,["light","fog","dog",source])["lines"]
+        assert all(row["tier"] in ("none","repeat") and row["multi"]==0 for row in ranked)
+    candidates={row["text"]:row for row in engine.rank_lines("night",["zzqxnight","light"])["lines"]}
+    assert candidates["zzqxnight"]["tier"]=="none" and not candidates["zzqxnight"]["keep"]
+    assert candidates["light"]["tier"]=="perfect"
+    candidates={row["text"]:row for row in engine.rank_lines("blue night",["true zzqxnight light","true light"])["lines"]}
+    assert candidates["true zzqxnight light"]["tier"]=="perfect"
+    assert candidates["true zzqxnight light"]["multi"]==0
+    assert candidates["true light"]["multi"]>=1
+    for source in ("zzqxnight","vlog"):
+        assert engine.verify(source,["light","fog","dog"])["items"]==[]
+    verified=engine.verify("night",["light","vlog light","zzqxnight light"])
+    assert [x["text"] for x in verified["items"]]==["light"]
+    assert engine.line_help("night")["suggestions"]["perfect"]
+    assert all(row["conf"] in ("dict","derived") for rows in engine.line_help("night")["suggestions"].values() for row in rows)

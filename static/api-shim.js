@@ -641,17 +641,19 @@ function lineHelp(q){const prev=q.get("prev")||"";if(!prev.trim())return[400,{er
   const theme=q.get("theme")||null,limit=Math.min(parseInt(q.get("limit")||"40",10),500);
   const a=analyzeText(prev.trim()+"\n"+(q.get("line")||"").trim()),p=a.lines[0],l=a.lines[1];
   if(!p.words.length)return[400,{error:"previous line has no words"}];
-  const needed=p.syllables-l.syllables;
+  if(theme&&theme!=="related"&&!W.tsets[theme])return[400,{error:"unknown theme"}];
+  const needed=p.syllables-l.syllables,known=p.words.at(-1).known,tiers=["perfect","near","slant"];
   const call=syl=>{const u=new URLSearchParams({word:p.end,min_freq:"2",limit:String(limit),sort:"score"});if(theme)u.set("theme",theme);if(syl)u.set("syllables",String(syl));return rhymes(u)};
-  let[st,r]=call(needed>=1?needed:null);if(st!==200)return[st,r];let fit=needed>=1;
-  if(fit&&!(r.perfect.length||r.near.length)){[st,r]=call(null);fit=false;if(st!==200)return[st,r]}
-  const sug={};for(const t of["perfect","near","slant"])sug[t]=r[t].filter(x=>/[aeiouy]/.test(x.word));
+  const verified=r=>Object.fromEntries(tiers.map(t=>[t,r[t].filter(x=>["dict","derived"].includes(x.conf)&&/[aeiouy]/.test(x.word))]));
+  let fit=needed>=1&&known,sug=Object.fromEntries(tiers.map(t=>[t,[]]));
+  if(known){let[st,r]=call(fit?needed:null);if(st!==200)return[st,r];sug=verified(r);
+    if(fit&&!(sug.perfect.length||sug.near.length)){[st,r]=call(null);if(st!==200)return[st,r];sug=verified(r);fit=false}}
   return[200,{prev:p,line:l,target_syllables:p.syllables,needed:needed>=1?needed:null,fits_count:fit,end_word:p.end,theme,echo:echo(p),suggestions:sug}]}
-function echo(pl,limit=12){const ws=pl?pl.words:[];if(ws.length<2)return null;const w=ws[ws.length-2].norm;if(LX().stop.has(w)||!W.info.has(w))return null;
+function echo(pl,limit=12){const ws=pl?pl.words:[];if(ws.length<2)return null;const w=ws[ws.length-2].norm;if(LX().stop.has(w)||!ws[ws.length-2].known)return null;
   const best=new Map();for(const ph of W.info.get(w).prons.slice(0,1)){const k=keys(ph).asson,sg=segments(ph);if(k.startsWith("u:"))continue;
     const ks=[...new Set([k,k.split(" ").map(x=>x==="AA"?"AO":x).join(" "),k.split(" ").map(x=>x==="AO"?"AA":x).join(" ")])].sort();
     for(const kk of ks)for(const{sig,ids}of(W.assonsig.get(kk)||new Map()).values()){const sc=consSim(sg,sig);if(sc<0.5)continue;
-      for(const i of ids){const c=W.words[i],inf=W.info.get(c);if(c===w||LX().stop.has(c)||inf.freq<3.5||!inf.pos.length||c.includes("'")||stemClash(w,c))continue;
+      for(const i of ids){const c=W.words[i],inf=W.info.get(c);if(c===w||LX().stop.has(c)||inf.conf==="g2p"||inf.freq<3.5||!inf.pos.length||c.includes("'")||stemClash(w,c))continue;
         if(sc>(best.get(c)||0))best.set(c,sc)}}}
   const out=[...best].map(([c,sc])=>[-Math.round(sc*1000)/1000,-W.info.get(c).freq,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||cmp(a[2],b[2]));
   return out.length?{word:w,words:out.slice(0,limit).map(x=>x[2])}:null}
@@ -684,7 +686,6 @@ const LX=()=>W.lex;
 function phrasePhones(toks,guess,key){const out=[];for(let k=0;k<toks.length;k++){const t=key?key(toks[k]):toks[k].toLowerCase().replace(/^'+|'+$/g,"");if(!t)continue;
   let ph=W.info.has(t)?W.info.get(t).prons[0]:guess?guess(t):null;if(!ph||!ph.length)return null;
   if(LX().func.has(t)&&!(k===toks.length-1&&LX().particles.has(t)))ph=ph.map(p=>/[12]$/.test(p)?p.slice(0,-1)+"0":p);out.push(...ph)}return out}
-const guessPron=t=>{const pl=prons(t)[0];return pl.length?pl[0]:null};
 function vowelMatch(a,b){const va=a.filter(isV).map(nv),vb=b.filter(isV).map(nv);let n=0;while(n<va.length&&n<vb.length&&va[va.length-1-n]===vb[vb.length-1-n])n++;return n}
 function tailTier(qph,cph){const qt=tail(qph),ct=tail(cph);if(!qt.length||!ct.length||!isV(qt[0])||strip(qt[0])!==strip(ct[0]))return null;
   const qv=qt.filter(isV),cv=ct.filter(isV);if(qv.length!==cv.length)return"assonant";
@@ -801,26 +802,27 @@ function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{err
 // ---- verify AI brainstorm items (port of Engine.verify) ----
 function verify(word,items){const w=lookupText(String(word||"")).trim().toLowerCase();if(!WORD_RE.test(w))throw new RangeError("invalid word");
   if(!Array.isArray(items)||items.length>200||!items.every(x=>typeof x==="string"&&x.length>0&&x.length<=60))throw new RangeError("invalid items");
-  const cd=candidates(w),qph=cd.prons.length?cd.prons[0]:[],tierOf=new Map();for(const t of["slant","near","perfect"])for(const[c]of cd[t])tierOf.set(c,t);
+  const reading=wordInfo(w);if(!reading.known)return{word:w,items:[]};
+  const cd=candidates(reading.norm),qph=cd.prons.length?cd.prons[0]:[],tierOf=new Map();for(const t of["slant","near","perfect"])for(const[c]of cd[t])tierOf.set(c,t);
   const qtail=qph.length?tailVowels(qph):1,out=[],seen=new Set(),pre=new Map(),ends=new Map();
   for(const raw of items){const text=lookupText(raw).toLowerCase().replace(/[^a-z' \-]/g," ").replace(/\s+/g," ").trim();const toks=text.replace(/-/g," ").split(" ").filter(Boolean);
-    if(!toks.length||seen.has(text)||toks[toks.length-1]===w||badEnding(text,new Set([w])))continue;seen.add(text);let t;
+    if(!toks.length||seen.has(text)||[w,reading.norm].includes(toks[toks.length-1])||badEnding(text,new Set([w])))continue;seen.add(text);let t;
     const lw=toks[toks.length-1],last=W.info.get(lw);
     if(!last||!last.pos.length||last.freq<2.8||lw.length<2||(toks.length===1&&LX().relStop.has(lw))||LX().filler.has(lw))continue;
-    if(toks.some(x=>!W.info.has(x)||W.info.get(x).freq<2.5))continue;
+    if(toks.some(x=>!W.info.has(x)||W.info.get(x).conf==="g2p"||W.info.get(x).freq<2.5))continue;
     if(toks.length>1&&toks.slice(0,-1).every(x=>LX().func.has(x)||PREP.has(x)||DETS.has(x)||LX().relStop.has(x))){
       if(!last.pos.includes("n")||WEAK_END.has(lw)||last.freq<3.6)continue}
     if(toks.length>1){const k2=toks.slice(0,2).join(" ");pre.set(k2,(pre.get(k2)||0)+1);ends.set(lw,(ends.get(lw)||0)+1);if(pre.get(k2)>2||ends.get(lw)>2)continue}
-    if(toks.length===1&&tierOf.has(toks[0]))t=tierOf.get(toks[0]);else{const ph=phrasePhones(toks,guessPron);t=ph&&qph.length?tailTier(qph,ph):null}
-    if(t===null)continue;const ph=phrasePhones(toks,guessPron)||[],vm=qph.length?vowelMatch(qph,ph):0;
+    if(toks.length===1&&tierOf.has(toks[0]))t=tierOf.get(toks[0]);else{const ph=phrasePhones(toks,null);t=ph&&qph.length?tailTier(qph,ph):null}
+    if(t===null)continue;const ph=phrasePhones(toks,null)||[],vm=qph.length?vowelMatch(qph,ph):0;
     if(t==="assonant"&&vm<2&&toks.length>1)continue;const syl=ph.filter(isV).length;
     const g=toks.length>1?"phrase":(qtail>=2&&vm>=2)||(qtail===1&&(t==="perfect"||t==="near")&&syl>=2)?"multi":(t==="perfect"||t==="near")?"perfect":"slant";
     out.push({text,tier:t,group:g,matched:vm,syllables:syl})}
   return{word:w,items:out}}
 // ---- AI line post-check (port of Engine.rank_lines v2) ----
 const RANK_ORDER={perfect:0,near:1,slant:2,assonant:3,none:4,repeat:5},TIER_BASE={perfect:55,near:47,slant:38,assonant:26,none:0,repeat:4};
-function stressedVowels(w){const[pl]=prons(w),out=new Set();for(const p of pl){const v=tail(p).map(strip).filter(x=>VOWELS.has(x));if(v.length)out.add(v[0])}return out}
-const linePhones=toks=>phrasePhones(toks.slice(-4),guessPron,lyricKey)||[];
+function stressedVowels(w){if(!wordInfo(w).known)return new Set();const[pl]=prons(w),out=new Set();for(const p of pl){const v=tail(p).map(strip).filter(x=>VOWELS.has(x));if(v.length)out.add(v[0])}return out}
+const linePhones=toks=>{const suffix=[];for(const token of toks.slice(-4).reverse()){if(!wordInfo(token).known)break;suffix.unshift(token)}return phrasePhones(suffix,null,lyricKey)||[]};
 function internal(toks){const ks=new Map();for(let t of toks){t=t.toLowerCase().replace(/^'+|'+$/g,"");if(LX().stop.has(t)||t.length<2)continue;
   for(const k of wordInfo(t).keys.slice(0,1)){const kk=k.split("AO").join("AA");if(!ks.has(kk))ks.set(kk,new Set());ks.get(kk).add(t)}}
   let n=0;for(const v of ks.values())if(v.size>1)n+=v.size-1;return n}
@@ -830,12 +832,12 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   if(line.length>200)throw new RangeError("line too long");
   const src=analyzeText(line.trim()).lines[0];if(!src.words.length)throw new RangeError("line has no words");
   const end=src.end,ew=wordInfo(end),tiers=new Map();
-  if(WORD_RE.test(end)){const cd=candidates(end);for(const t of["slant","near","perfect"])for(const[c]of cd[t])tiers.set(c,t)}
-  const sv=stressedVowels(end),stoks=lookupTokens(line),sph=linePhones(stoks),ep=prons(end)[0],tailV=ep.length?tailVowels(ep[0]):1;
-  const qa=WORD_RE.test(end)?aquery(end):null,evs=qa?svowelsPh(ep):[],allow=new Set((line.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]));
+  if(ew.known&&WORD_RE.test(end)){const cd=candidates(end);for(const t of["slant","near","perfect"])for(const[c]of cd[t])tiers.set(c,t)}
+  const sv=stressedVowels(end),stoks=lookupTokens(line),sph=linePhones(stoks),ep=ew.known?prons(end)[0]:[],tailV=ep.length?tailVowels(ep[0]):1;
+  const qa=ew.known&&WORD_RE.test(end)?aquery(end):null,evs=qa?svowelsPh(ep):[],allow=new Set((line.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]));
   const out=lines.map((text,i)=>{const a=text.trim()?analyzeText(text.trim()).lines[0]:{words:[]};
     if(!a.words.length)return{text,end:null,tier:"none",syllables:0,syllable_diff:src.syllables,multi:0,internal:0,filler:false,cliche:false,forced:false,assoc:null,sense:null,score:0,_i:i};
-    const e=a.end;let t;if(e===end)t="repeat";else if(tiers.has(e))t=tiers.get(e);else if(wordInfo(e).keys.some(k=>ew.keys.includes(k)))t="perfect";
+    const e=a.end;let t;if(e===end)t="repeat";else if(!ew.known||!wordInfo(e).known)t="none";else if(tiers.has(e))t=tiers.get(e);else if(wordInfo(e).keys.some(k=>ew.keys.includes(k)))t="perfect";
     else if([...stressedVowels(e)].some(v=>sv.has(v)))t="assonant";else t="none";
     const toks=lookupTokens(text),filler=LX().filler.has(e)&&!LX().filler.has(end);
     const vm=["perfect","near","slant","assonant"].includes(t)?vowelMatch(sph,linePhones(toks)):0;

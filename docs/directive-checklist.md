@@ -286,7 +286,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 9.4 Distinguish rhymes from loose associations · **S**
 - [x] 9.5 Flag unconventional pronunciations · **P138**
 - [ ] 9.6 Never fabricate definitions
-- [ ] 9.7 Never fabricate pronunciation data
+- [x] 9.7 Never fabricate pronunciation data · **P139**
 - [x] 9.8 Remove arbitrary result limits and verify paths beyond the 30-common shortcut · **P76**
 - [ ] 9.9 Make every legitimate match discoverable
 - [x] 9.10 Best-match ranking with varied equally strong endings · **V**
@@ -962,3 +962,7 @@ Verified the 92-word explicit/general/anatomical review set, 12 sourced vocabula
 ### P138 · Explicit pronunciation caveats
 
 Estimated and partially unresolved queries carry clear row and detail warnings, including after offline reload. Verified alternatives clear provisional warnings. Three repetitions of nine tests passed 27/27. See [acceptance evidence](acceptance.md).
+
+### P139 · Do not promote estimates to verified sound evidence
+
+Unknown or estimated readings remain explicit estimates for search exploration, not verified cadence, rhyme density, line suggestions, AI brainstorm verification or line ranking. Python and both offline formats enforce the distinction. Final 18 repeated browser cases and 229 Python/API cases passed after correction; 30 additional repeated regression cases and three parity cases passed. See [acceptance evidence](acceptance.md).
