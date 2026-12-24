@@ -81,4 +81,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 51 | 2.11 | ✅ P154 — 13 historical forms and bounded accented-Latin lookup/pad support |
 | 52 | 2.12 | ✅ P155 — 15 literary and archaic forms with verified sound and historical usage labels |
 | 53 | 2.13 | ✅ P156 — 16 verified scientific terms and 2 documented matching variants |
-| 54 | 2.14 | Medical terminology: audit pronunciation and non-advisory definitions from reliable sources |
+| 54 | 2.14 | ✅ P157 — 17 medically defined and phonetically reviewed words, reliable source links |
+| 55 | 2.15 | Technical terminology: verify computing/audio/engineering terms useful for songwriters |

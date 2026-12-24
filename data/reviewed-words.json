@@ -1874,5 +1874,189 @@
     "meaning": "The origin or beginning of something.",
     "source": "CMUdict; Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/genesis"
+  },
+  "anhedonia": {
+    "phones": "AE2 N HH IH0 D OW1 N IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Mental health",
+    "meaning": "Reduced or absent ability to feel pleasure.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/anhedonia"
+  },
+  "dysphoria": {
+    "phones": "D IH0 S F AO1 R IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Mental health",
+    "meaning": "A state of distress, unease or dissatisfaction.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dysphoria"
+  },
+  "dysarthria": {
+    "phones": "D IH0 S AA1 R TH R IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Neurology",
+    "meaning": "Difficulty articulating speech due to impaired control of speech muscles.",
+    "source": "Cambridge Dictionary; MedlinePlus",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dysarthria"
+  },
+  "anoxia": {
+    "phones": "AE0 N AA1 K S IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "An absence of physiologically available oxygen in tissue.",
+    "source": "Cambridge Dictionary; NCBI MedGen",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/anoxia"
+  },
+  "cyanosis": {
+    "phones": "S AY2 AH0 N OW1 S IH0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "Bluish or purplish discoloration associated with insufficient oxygenation of blood.",
+    "source": "Cambridge Dictionary; NCI",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/cyanosis"
+  },
+  "paresthesia": {
+    "phones": "P EH2 R AH0 S TH IY1 Z IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Neurology",
+    "meaning": "An abnormal sensation such as tingling or prickling without an external stimulus.",
+    "source": "Cambridge Dictionary; NCI",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/paresthesia"
+  },
+  "neuralgia": {
+    "phones": "N UH0 R AE1 L JH AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Neurology",
+    "meaning": "Pain arising along the course of a nerve.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/neuralgia"
+  },
+  "myalgia": {
+    "phones": "M AY0 AE1 L JH AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "Pain in muscles.",
+    "source": "Cambridge Dictionary; NCI",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/myalgia"
+  },
+  "leukocytosis": {
+    "phones": "L UW2 K OW0 S AY0 T OW1 S IH0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Hematology",
+    "meaning": "An elevated white blood cell count.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/leukocytosis",
+    "alternate_phones": [
+      "L UW2 K AH0 S AY0 T OW1 S IH0 S"
+    ]
+  },
+  "catatonia": {
+    "phones": "K AE2 T AH0 T OW1 N IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Mental health · neurology",
+    "meaning": "A syndrome involving marked changes in movement and behavior.",
+    "source": "Cambridge Dictionary; NCBI Bookshelf",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/catatonia"
+  },
+  "akathisia": {
+    "phones": "AE2 K AH0 TH IH1 ZH AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Neurology",
+    "meaning": "A state of motor restlessness or a strong inner urge to move.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/akathisia",
+    "alternate_phones": [
+      "AE2 K AH0 TH IH1 Z IY0 AH0",
+      "AE2 K AH0 TH IY1 Z IH0 AH0"
+    ]
+  },
+  "analgesia": {
+    "phones": "AE2 N AH0 L JH IY1 Z IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "Relief or reduction of pain.",
+    "source": "Cambridge Dictionary; NCI; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/analgesia",
+    "alternate_phones": [
+      "AE2 N AH0 L JH IY1 S IY0 AH0"
+    ]
+  },
+  "anosmia": {
+    "phones": "AE0 N AA1 Z M IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "Loss of the sense of smell.",
+    "source": "Cambridge Dictionary; MedlinePlus",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/anosmia"
+  },
+  "dysgeusia": {
+    "phones": "D IH0 S G Y UW1 Z IY0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "An alteration or distortion of the sense of taste.",
+    "source": "Cambridge Dictionary; MedlinePlus",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dysgeusia"
+  },
+  "hematoma": {
+    "phones": "HH IY2 M AH0 T OW1 M AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "A localized collection of blood outside blood vessels.",
+    "source": "Cambridge Dictionary; NCI",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/hematoma"
+  },
+  "ecchymosis": {
+    "phones": "EH2 K AH0 M OW1 S IH0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine",
+    "meaning": "Discoloration caused by blood leaking into surrounding tissue.",
+    "source": "Cambridge Dictionary; NCI",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/ecchymosis"
+  },
+  "petechiae": {
+    "phones": "P AH0 T IY1 K IY0 IY2",
+    "pos": [
+      "n"
+    ],
+    "register": "Medicine · plural noun",
+    "meaning": "Tiny flat spots resulting from bleeding into skin or mucous membranes.",
+    "source": "Collins English Dictionary; NCI",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/petechia",
+    "alternate_phones": [
+      "P IH0 T IY1 K IY0 IY2",
+      "P IH0 T EH1 K IY0 IY2"
+    ]
   }
 }

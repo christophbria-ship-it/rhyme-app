@@ -7955,3 +7955,48 @@ def test_verified_scientific_vocabulary_offline(browser, site_url, engine, scope
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_medical_vocabulary_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="anhedonia dysphoria dysarthria anoxia cyanosis paresthesia neuralgia myalgia leukocytosis catatonia akathisia analgesia anosmia dysgeusia hematoma ecchymosis petechiae".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=coma")
+        expect(page.locator("#status strong")).to_have_text("coma",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            const readings=[entry.phones,...(entry.alternate_phones||[])];
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               q.variants.map(p=>p.join(" ")).join("|")!==readings.join("|")||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word))
+              throw Error("Unverified medical vocabulary "+word);
+          }
+          for(const [a,b] of [["anhedonia","catatonia"],["cyanosis","ecchymosis"],["ecchymosis","leukocytosis"],["neuralgia","myalgia"],["hematoma","coma"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        page.tap("#filters summary")
+        page.fill("#maxl","8")
+        page.fill("#q","coma")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("coma",timeout=30000)
+        row=page.locator('#results [data-w="hematoma"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Medicine")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("collection of blood")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["hematoma"]["url"])
+        original="Anhedonia and dysphoria\nMyalgia and neuralgia\nAnoxia, cyanosis, petechiae"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

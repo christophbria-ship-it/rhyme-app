@@ -480,3 +480,22 @@ def test_verified_scientific_vocabulary(engine):
     for a,b in [("chiral","viral"),("bioluminescence","chemiluminescence"),("nucleosynthesis","synthesis"),("abiogenesis","genesis")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_medical_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    words="anhedonia dysphoria dysarthria anoxia cyanosis paresthesia neuralgia myalgia leukocytosis catatonia akathisia analgesia anosmia dysgeusia hematoma ecchymosis petechiae".split()
+    for word in words:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert engine.info[word]["prons"]==[entry["phones"],*entry.get("alternate_phones",[])]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["cyanosis"]["prons"]==["S AY2 AH0 N OW1 S IH0 S"]
+    assert engine.info["myalgia"]["prons"]==["M AY0 AE1 L JH AH0"]
+    assert engine.info["anosmia"]["prons"]==["AE0 N AA1 Z M IY0 AH0"]
+    assert engine.info["petechiae"]["prons"][0]=="P AH0 T IY1 K IY0 IY2"
+    for a,b in [("anhedonia","catatonia"),("cyanosis","ecchymosis"),("ecchymosis","leukocytosis"),("neuralgia","myalgia"),("hematoma","coma")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
