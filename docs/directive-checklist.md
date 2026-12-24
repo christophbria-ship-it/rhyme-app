@@ -402,7 +402,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 14. Final acceptance and reporting
 
-- [ ] 14.1 Review from a professional songwriter’s perspective
+- [x] 14.1 Review from a professional songwriter’s perspective · **P228**
 - [ ] 14.2 Review from a professional rapper’s perspective
 - [ ] 14.3 Review from a beginner’s perspective
 - [ ] 14.4 Review from a recording artist’s perspective

@@ -158,4 +158,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 119 | prerequisite | P225 — reproduced detached-marker empty CSSOM color in both formats using actual analysis redraw; fresh unique visible marker read after paint, 18 focused checks and 309 nonbrowser. No additional box. |
 | 120 | 10.7 | ✅ P226 — packed association groups reduce renderer retained JS heap by about 8 MiB in both formats, all 738 paired response digests identical; six paired cohorts, 45 static + 309 nonbrowser, latency tradeoff disclosed. |
 | 121 | 17.6 | P227 partial — three hosted strict-gate successes, but six full local attempts fail; GC overlap measured, candidate threshold and engine alternatives rejected; production source unchanged. No new checkbox. |
-| 122 | 14.1 | Review real end-to-end common songwriting workflows from a songwriter-oriented perspective, record successes and friction without claiming a human participant panel. |
+| 122 | 14.1 | ✅ P228 — 36 songwriter-oriented browser workflows, discovered and repaired missing phone 2/3 ending-vowel filters, 54 final regression checks and 309 nonbrowser; human taste and line relevance still open. |
+| 123 | 9.3 / relevance follow-up | Review the local Line helper default suggestions for unnecessary proper-name/fragments and preserve meaningful opt-in choices and meter parity. |

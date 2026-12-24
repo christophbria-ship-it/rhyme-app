@@ -1982,9 +1982,10 @@ def test_directive_syllables_and_rhyme_classes(browser, site_url):
     page.close()
 
 
-def test_multisyllable_phrase_vowels_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_multisyllable_phrase_vowels_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=never%20met")
+    page.goto(site_url + scope + "?w=never%20met")
     status = page.locator("#status")
     expect(status).to_have_attribute("data-state", "done", timeout=30000)
     page.evaluate("navigator.serviceWorker.ready")
@@ -2034,9 +2035,10 @@ def test_multisyllable_phrase_vowels_offline(browser, site_url):
     page.close()
 
 
-def test_multisyllable_personal_lines_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_multisyllable_personal_lines_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800})
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.evaluate(r"""async () => {

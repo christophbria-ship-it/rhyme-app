@@ -336,6 +336,8 @@ window.SoundSearch = (() => {
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
     const emphasize = o.emphasize && focus === "End rhyme" && wide >= 6;
+    const vowelMinimum = o.match === "v2" ? 2 : o.match === "v3" ? 3 : 0;
+    const strictMinimum = vowelMinimum ? 0 : Number(o.match || 0);
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
@@ -598,7 +600,7 @@ window.SoundSearch = (() => {
             asson = k.asson === ck.asson,
             cons = k.conson === ck.conson && /[^* ]/.test(k.conson),
             exact = same && pattern(ct) === pattern(end);
-          if (o.match && m < +o.match) continue;
+          if (m < strictMinimum) continue;
           if (o.endingSize) {
             const count=ct.filter(isV).length;
             if (o.endingSize==="4+" ? count<4 : count!==Number(o.endingSize)) continue;
@@ -764,6 +766,7 @@ window.SoundSearch = (() => {
             backing.at(-1 - shared) === other.at(-1 - shared)
           )
             shared++;
+          if (shared < vowelMinimum) continue;
           const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
           const variant = last.length >= 4 && root(last) === root(parts.at(-1));
           const genreWord = genreWords.match(o.genre, parts);
@@ -796,6 +799,7 @@ window.SoundSearch = (() => {
               original,
               syl,
               m,
+              shared,
               on,
               type,
               strength,
