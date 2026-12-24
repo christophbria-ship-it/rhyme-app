@@ -216,7 +216,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.3 Effortless one-handed operation
 - [x] 7.4 Large comfortable touch targets throughout · **P79**, **P84**
 - [ ] 7.5 Immediate search response
-- [ ] 7.6 Minimal typing
+- [x] 7.6 Minimal typing · **P130**
 - [ ] 7.7 Logical navigation
 - [ ] 7.8 No unnecessary screens
 - [x] 7.9 No horizontal scrolling across six tested result widths · **H**
@@ -243,11 +243,11 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.30 Verify offline coverage of every feasible tool · **P128**
 - [x] 7.31 Restore the submitted search automatically · **P70**
 - [x] 7.32 Restore filters automatically · **P70**
-- [ ] 7.33 Restore scroll position automatically · Reopened after P122 hosted delayed-definition restore failure; P126 local correction verified, hosted confirmation pending
+- [x] 7.33 Restore scroll position automatically · **P126/P130**, corrected hosted restore tests passed
 - [x] 7.34 Restore expanded results after reload · **H**
 - [x] 7.35 Verify all four states when navigating between screens · **P70**
 - [ ] 7.36 Verify all four states when switching applications
-- [ ] 7.37 Verify all four states on refresh · Reopened after P122 hosted delayed-definition restore failure; P126 local correction verified, hosted confirmation pending
+- [x] 7.37 Verify all four states on refresh · **P126/P130**, corrected hosted restore tests passed
 - [x] 7.38 Verify all four states on returning later · Reopened in **P91**, verified in **P101**
 
 ## 8. Visual design

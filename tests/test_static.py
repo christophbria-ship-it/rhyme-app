@@ -6473,3 +6473,57 @@ def test_full_offline_pack_supports_local_songwriter_workflow(browser, site_url,
         # external mock endpoint; nothing else needs a live service.
         external=[r for r in requests if urlsplit(r).netloc not in ("",urlsplit(url).netloc)]
         assert all(urlsplit(r).netloc=="rhymer-ai.mock.invalid" for r in external),external
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,360,412])
+def test_short_prefix_and_one_tap_songwriter_navigation(browser, site_url, scope, width):
+    # A writer can move from a short typed prefix to successive rhyme searches,
+    # recent searches, the draft and line suggestions without retyping words.
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.evaluate("window.RHYME_READY")
+        context.set_offline(True)
+        page.fill("#q","forg")
+        suggestion=page.locator('#sug [data-w="forget"]')
+        expect(suggestion).to_be_visible(timeout=30000)
+        suggestion.tap()
+        expect(page.locator("#q")).to_have_value("forget")
+        expect(page.locator("#status strong")).to_have_text("forget")
+        page.tap('#results [data-w="regret"]')
+        page.locator('#results .info [data-search="regret"]').tap()
+        expect(page.locator("#status strong")).to_have_text("regret")
+        expect(page.locator("#q")).to_have_value("regret")
+        history=page.locator("#historyBox")
+        history.locator("summary").tap()
+        history.get_by_role("button",name="forget",exact=True).tap()
+        expect(page.locator("#status strong")).to_have_text("forget")
+        page.tap("#t-pad")
+        page.fill("#pad","Keep original")
+        page.evaluate("()=>{const p=document.querySelector('#pad');p.setSelectionRange(p.value.length,p.value.length)}")
+        page.tap("#t-rhymes")
+        row=page.locator('#results [data-w="regret"]')
+        if row.get_attribute("aria-expanded")!="true":
+            row.tap()
+        page.locator('#results .info [data-insert="regret"]').tap()
+        expect(page.locator("#pad")).to_have_value("Keep original regret")
+        page.tap("#t-line")
+        page.tap("#lineSample")
+        expect(page.locator("#lineStatus")).to_contain_text("needs 3 more syllables")
+        expect(page.locator("#lineOut [data-w]").first).to_be_visible()
+        page.tap("#t-rhymes")
+        page.fill("#q","oran")
+        items=page.locator("#sug [role=option]")
+        expect(items.first).to_be_visible()
+        index=items.evaluate_all("(els)=>els.findIndex(el=>el.dataset.w==='orange')")
+        assert index>=0
+        for _ in range(index+1):
+            page.press("#q","ArrowDown")
+        expect(page.locator('#sug [data-w="orange"]')).to_have_attribute("aria-selected","true")
+        page.press("#q","Enter")
+        expect(page.locator("#q")).to_have_value("orange")
+        expect(page.locator("#status strong")).to_have_text("orange")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        expect(page.locator("#pad")).to_have_value("Keep original regret")

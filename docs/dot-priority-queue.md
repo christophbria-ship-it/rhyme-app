@@ -49,10 +49,13 @@ Queue 4 (17.74) may be necessary for performance pronunciations. Do not claim ac
 | 24 | 4.21 | ✅ P124 — first-time blank search and default rhyme-only mode |
 | 25 | 4.22 | ✅ P124 — advanced controls hidden until opened, settings retained at three phone widths |
 
-Next: confirm P129 hosted CI stage split; P126 corrected reopened 7.33/7.37 locally; await hosted CI; then queue 26–28.
+Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and confirmed hosted CI; then queue 26–28.
 
 | Queue number | Master ID | Scope |
 |---:|---|---|
 | 26 | 7.16 | ✅ P127 — typing and Escape do not discard submitted results; real offline restart and invalid-query recovery |
 | 27 | 7.30 | ✅ P128 — full asset integrity audit and offline local tools |
-| 28 | 7.6 | Minimal typing |
+| 28 | 7.6 | ✅ P130 — short-prefix autocomplete, existing word navigation, recent search, one-tap insert and sample |
+| 29 | 2.34 | Explicit identification of regional adjustments |
+| 30 | 2.9 | Conventional contractions and verified readings |
+| 31 | 2.10 | Informal pronunciation coverage |
