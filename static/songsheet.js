@@ -905,7 +905,12 @@ window.songSheet = (() => {
             x.type === "Perfect" ? "" : x.type,
           ].filter(Boolean);
           const label = [...new Set(labels)].map(esc).join(" · ");
-          const displayed=esc(lex.reviewedWords.get(x.word)?.display||x.word);
+          const displayText=lex.reviewedWords.get(x.word)?.display||x.word;
+          // A long uninterrupted spelling gets a full-width word line on
+          // very narrow displays, even when a fallback font is wider.
+          if (Array.from(displayText).length >= 11 && !/[\s-]/.test(displayText))
+            li.classList.add("wide-token");
+          const displayed=esc(displayText);
           li.innerHTML =
             '<span class="rhyme-rank" aria-hidden="true">' +
             index +

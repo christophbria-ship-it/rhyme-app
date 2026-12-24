@@ -150,4 +150,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 114 | 8.12 | ✅ P219 — removed ornamental sparkle labels and decorative empty-card flourish; existing meaningful symbols, brand and all AI controls retained; 30 static + 54 legacy UI |
 | 115 | 8.14 | ✅ P220 — original header mark now consistently used for flat cream/brown SVG and five install PNGs, deterministic vector regeneration without remote fonts, 36 final static checks |
 
-**Prerequisite before #116:** Reopened #110 (8.25) after hosted P214 discovered long words split under a wider fallback font at 320px increased text; reproduced on P219 with DejaVu Sans locally. Repair and verify without hiding or truncating words; restore checklist credit only after appropriate testing.
+**Prerequisite before #116:** ✅ P221 restored #110 (8.25) after reproducing exact hosted wider-font long-word break and correcting it in both formats. 63 final static + 308 nonbrowser; hosted confirmation pending.
+
+| 116 | 9.1 | Audit strongest-match ordering and bounded relevance tradeoffs across verified engine and both browser formats. |

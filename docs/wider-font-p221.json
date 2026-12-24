@@ -1,0 +1,383 @@
+{
+  "font": "DejaVu Sans applied to body/word/metadata in both formats, 277 forget results, normal/increased text, four widths. The wider fallback reproduces hosted exact long-word split.",
+  "measurements": {
+    "before": [
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 47,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 25,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 11,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 2,
+        "multi": 69,
+        "overlap": 0,
+        "examples": [
+          [
+            "thoroughbred",
+            146.15625,
+            2
+          ],
+          [
+            "videocassette",
+            146.15625,
+            2
+          ]
+        ],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 41,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 17,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 41,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 21,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 10,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 2,
+        "multi": 59,
+        "overlap": 0,
+        "examples": [
+          [
+            "thoroughbred",
+            154.15625,
+            2
+          ],
+          [
+            "videocassette",
+            154.15625,
+            2
+          ]
+        ],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 36,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 16,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      }
+    ],
+    "after": [
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 47,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 25,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 11,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 67,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 41,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 17,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 41,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 21,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 10,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": false,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 320,
+        "rows": 277,
+        "split": 0,
+        "multi": 57,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 360,
+        "rows": 277,
+        "split": 0,
+        "multi": 36,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 412,
+        "rows": 277,
+        "split": 0,
+        "multi": 16,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "large": true,
+        "width": 800,
+        "rows": 277,
+        "split": 0,
+        "multi": 0,
+        "overlap": 0,
+        "examples": [],
+        "overflow": false
+      }
+    ]
+  }
+}

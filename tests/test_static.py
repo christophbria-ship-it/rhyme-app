@@ -11177,7 +11177,8 @@ def test_writer_first_desktop_keeps_editor_and_line_analysis_aligned(browser, si
 
 
 @pytest.mark.parametrize("scope", ["", "phone/"])
-def test_readable_primary_result_rows_at_mobile_sizes(browser, site_url, scope):
+@pytest.mark.parametrize("font", ["default", "DejaVu Sans"])
+def test_readable_primary_result_rows_at_mobile_sizes(browser, site_url, scope, font):
     """Keep whole words and all metadata visible, including at increased text size."""
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
         page=context.new_page()
@@ -11185,6 +11186,8 @@ def test_readable_primary_result_rows_at_mobile_sizes(browser, site_url, scope):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         context.set_offline(True)
+        if font!="default":
+            page.add_style_tag(content=f"body, #results .w, #results small {{font-family: {font}, sans-serif !important;}}")
         page.evaluate("""()=>{while(document.querySelector('#results .next'))
           document.querySelector('#results .next').click()}""")
         canonical=page.evaluate("""()=>[...document.querySelectorAll('#results .rhyme-row')].map(r=>
@@ -11220,19 +11223,34 @@ def test_readable_primary_result_rows_at_mobile_sizes(browser, site_url, scope):
                           issues.push(['clipped count',n.textContent]);
                         for(const sel of ['.duplicate','.star']){
                           const a=r.querySelector(sel).getBoundingClientRect();
-                          if(a.width<43.5||a.height<43.5||a.left<b.right-1)
+                          const horizontal=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+                          const vertical=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+                          if(a.width<43.5||a.height<43.5||(horizontal>1&&vertical>1))
                             issues.push(['touch geometry',n.textContent,sel,a.width,a.height]);
+                          const star=r.querySelector('.star').getBoundingClientRect(), copy=r.querySelector('.duplicate').getBoundingClientRect();
+                          if(Math.min(star.right,copy.right)-Math.max(star.left,copy.left)>1&&
+                             Math.min(star.bottom,copy.bottom)-Math.max(star.top,copy.top)>1)
+                            issues.push(['action overlap',n.textContent]);
+
                         }
                       }
                       return {rows:rows.map(r=>[r.value,r.querySelector('.w').dataset.w,r.querySelector('.w').textContent]),
                         multiline,issues,overflow:document.documentElement.scrollWidth>innerWidth};
                     }""")
                     assert metrics["rows"]==canonical
-                    assert not metrics["issues"] and not metrics["overflow"],(scope,width,large,dark,metrics["issues"][:10])
+                    assert not metrics["issues"] and not metrics["overflow"],(scope,width,large,dark,font,metrics["issues"][:10])
                     print("readable rows",scope or "primary",width,large,dark,len(canonical),metrics["multiline"])
         page.set_viewport_size({"width":320,"height":780})
         word=page.locator('#results .w[data-w="videocassette"]')
         expect(word).to_be_visible()
+        assert word.evaluate("""e=>{
+          const row=e.parentElement,wr=e.getBoundingClientRect();
+          return ['.duplicate','.star'].every(s=>row.querySelector(s).getBoundingClientRect().top>=wr.bottom-1)
+        }""")
+        assert page.locator('#results .w[data-w="regret"]').evaluate("""e=>{
+          const wr=e.getBoundingClientRect(),cr=e.parentElement.querySelector('.duplicate').getBoundingClientRect();
+          return Math.min(wr.bottom,cr.bottom)-Math.max(wr.top,cr.top)>5;
+        }""")
         word.tap()
         expect(word).to_have_attribute("aria-expanded","true")
         info=word.locator("..").locator(".info")
@@ -11366,7 +11384,8 @@ def test_primary_local_action_visual_hierarchy_both_palettes(browser, site_url, 
 
 
 @pytest.mark.parametrize("scope", ["", "phone/"])
-def test_scaled_typography_keeps_four_digit_ranks_aligned(browser, site_url, scope):
+@pytest.mark.parametrize("font", ["default", "DejaVu Sans"])
+def test_scaled_typography_keeps_four_digit_ranks_aligned(browser, site_url, scope, font):
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=night")
@@ -11380,6 +11399,8 @@ def test_scaled_typography_keeps_four_digit_ranks_aligned(browser, site_url, sco
         assert len(expected)>1000
         expect(page.locator("#status")).to_contain_text(f"{len(expected)} results",timeout=60000)
         page.locator("#filters summary").tap()
+        if font!="default":
+            page.add_style_tag(content=f"body, #results .w, #results small {{font-family: {font}, sans-serif !important;}}")
         page.evaluate("""()=>{while(document.querySelector('#results .next'))document.querySelector('#results .next').click()}""")
         for large in (False,True):
             page.evaluate("""v=>{const e=document.getElementById('large');if(e.checked!==v)e.click()}""",large)

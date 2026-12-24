@@ -377,6 +377,30 @@ summary {
     margin-inline-start: auto;
   }
 }
+/* Long single words are given a full word line only on very narrow
+   displays. The two independent actions remain full-size and reachable;
+   short/common results keep the same compact single-row layout. */
+@media (max-width: 360px) {
+  #results .rhyme-row.wide-token > .rhyme-rank {
+    grid-row: 1;
+  }
+  #results .rhyme-row.wide-token > .w {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  #results .rhyme-row.wide-token > .duplicate {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  #results .rhyme-row.wide-token > .star {
+    grid-column: 4;
+    grid-row: 2;
+  }
+  #results .rhyme-row.wide-token > .info {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
 #results .w.on span {
   text-decoration: underline;
   text-decoration-color: var(--copper);
