@@ -690,3 +690,23 @@ def test_verified_canadian_english_readings(engine):
     for a,b in [("loonie","toonie"),("toque","tuque"),("poutine","routine"),("parkade","arcade"),("depanneur","dépanneur"),("serviette","get"),("hoser","poser")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_new_zealand_english_readings(engine):
+    from build_index import REVIEWED_WORDS
+    terms="jandal jandals scroggin pavlova haka kai mana hangi marae kauri tui puku moa kumara waka rimu pukeko kea weta".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert "New Zealand" in entry["register"]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"] in {"dict","derived"}
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])==set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    assert engine.info["jandals"]["prons"]==["JH AE1 N D AH0 L Z"] and engine.info["jandals"]["conf"]=="derived"
+    assert engine.info["hangi"]["prons"]==["HH AH1 NG IY0"]
+    assert engine.info["marae"]["prons"]==["M AH0 R AY1"]
+    assert engine.info["kea"]["prons"]==["K EY1 AH0","K IY1 AH0"]
+    assert "key" not in {r["word"] for r in engine.rhymes("kea",limit=5000,verified_words=True)["perfect"]}
+    for a,b in [("jandal","sandal"),("jandals","sandals"),("pavlova","nova"),("haka","waka"),("kai","high"),("marae","try"),("moa","boa")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)

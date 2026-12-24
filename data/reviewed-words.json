@@ -3876,5 +3876,243 @@
     "meaning": "A long sled; to ride a sled of this kind.",
     "source": "Collins English Dictionary",
     "url": "https://www.collinsdictionary.com/dictionary/english/toboggan"
+  },
+  "jandal": {
+    "phones": "JH AE1 N D AH0 L",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English trademark",
+    "meaning": "A flip-flop sandal; a trademark used colloquially for the footwear.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/jandal",
+    "display": "Jandal"
+  },
+  "jandals": {
+    "phones": "JH AE1 N D AH0 L Z",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English informal",
+    "meaning": "Plural of jandal, a flip-flop sandal.",
+    "source": "Collins English Dictionary; regular voiced plural",
+    "url": "https://www.collinsdictionary.com/dictionary/english/jandal",
+    "plural_of": "jandal"
+  },
+  "scroggin": {
+    "phones": "S K R AA1 G IH0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English informal",
+    "meaning": "A mixture of nuts, dried fruit and other snacks taken on a hike.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/scroggin"
+  },
+  "pavlova": {
+    "phones": "P AE0 V L OW1 V AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand and Australian cultural vocabulary",
+    "meaning": "A meringue-based dessert often topped with cream and fruit.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/pavlova",
+    "alternate_phones": [
+      "P AA0 V L OW1 V AH0"
+    ]
+  },
+  "haka": {
+    "phones": "HH AA1 K AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A traditional Māori performance combining coordinated movements and chanted words, used on many ceremonial occasions.",
+    "source": "Collins English Dictionary; Te Ara Encyclopedia of New Zealand",
+    "url": "https://teara.govt.nz/en/kapa-haka/page-1"
+  },
+  "kai": {
+    "phones": "K AY1",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "Food; a Māori word used in New Zealand English.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/kai"
+  },
+  "mana": {
+    "phones": "M AA1 N AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand and Pacific cultural vocabulary",
+    "meaning": "A concept associated with authority, prestige and spiritual power in Māori and other Pacific cultures.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/mana",
+    "alternate_phones": [
+      "M AA1 N AA0"
+    ]
+  },
+  "hangi": {
+    "phones": "HH AH1 NG IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "An earth oven or the meal cooked in it; the Māori spelling is hāngi.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/hangi"
+  },
+  "marae": {
+    "phones": "M AH0 R AY1",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A communal Māori meeting place and associated grounds and buildings.",
+    "source": "Collins English Dictionary; Te Ara Encyclopedia of New Zealand",
+    "url": "https://teara.govt.nz/en/marae-management-te-whakahaere-marae"
+  },
+  "kauri": {
+    "phones": "K AW1 R IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A native New Zealand conifer, Agathis australis.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/kauri"
+  },
+  "tui": {
+    "phones": "T UW1 IH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A native honeyeater bird with white throat feathers; the Māori spelling is tūī.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/tui",
+    "alternate_phones": [
+      "T UW1 IY0"
+    ]
+  },
+  "puku": {
+    "phones": "P UW1 K UW0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A belly or stomach.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/puku"
+  },
+  "moa": {
+    "phones": "M OW1 AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "An extinct group of large flightless birds native to New Zealand.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/moa"
+  },
+  "kumara": {
+    "phones": "K UW1 M ER0 AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "Sweet potato; also written kūmara in Māori.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/kumara"
+  },
+  "waka": {
+    "phones": "W AO1 K AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A Māori canoe; also a group linked by descent from a traditional ancestral canoe.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/waka",
+    "alternate_phones": [
+      "W AA1 K AH0"
+    ],
+    "expanded_readings": {
+      "W AO1 K AH0": "Collins UK reading",
+      "W AA1 K AH0": "Collins US reading"
+    }
+  },
+  "rimu": {
+    "phones": "R IY1 M UW0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A native New Zealand conifer sometimes called red pine.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/rimu"
+  },
+  "pukeko": {
+    "phones": "P UH1 K AH0 K OW0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A native purple swamphen found in New Zealand; also written pūkeko.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/pukeko"
+  },
+  "kea": {
+    "phones": "K EY1 AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "A native large alpine parrot.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/kea",
+    "alternate_phones": [
+      "K IY1 AH0"
+    ],
+    "excluded_phones": [
+      "K IY1"
+    ],
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "K EY1 AH0": "Documented English reading",
+      "K IY1 AH0": "Collins English alternate"
+    }
+  },
+  "weta": {
+    "phones": "W EH1 T AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "New Zealand English · Māori loan",
+    "meaning": "Any of several large native insects with spiny legs; the Māori spelling is wētā.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/weta"
   }
 }

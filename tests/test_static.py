@@ -8475,3 +8475,51 @@ def test_verified_canadian_english_readings_offline(browser, site_url, engine, s
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_new_zealand_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="jandal jandals scroggin pavlova haka kai mana hangi marae kauri tui puku moa kumara waka rimu pukeko kea weta".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=sandal")
+        expect(page.locator("#status strong")).to_have_text("sandal",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||!r.suggestions.includes(word))
+              throw Error("Unverified New Zealand reading "+word);
+          }
+          for(const [a,b] of [["jandal","sandal"],["jandals","sandals"],["pavlova","nova"],["haka","waka"],["kai","high"],["marae","try"],["moa","boa"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+          if(W.info.get("hangi").prons.map(p=>p.join(" ")).join("|")!=="HH AH1 NG IY0")throw Error("Hangi guess retained");
+          if(W.info.get("marae").prons.map(p=>p.join(" ")).join("|")!=="M AH0 R AY1")throw Error("Marae guess retained");
+          const kea=await SoundSearch.run("kea",{kind:"Words",range:0});
+          if(kea.rows.some(r=>r.word==="key"&&r.strength===100))throw Error("Kea falsely rhymes with key");
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        row=page.locator('#results [data-w="jandal"]')
+        expect(row).to_contain_text("Jandal")
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("New Zealand English trademark")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("flip-flop sandal")
+        expect(box.get_by_role("link",name=re.compile("Collins English Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["jandal"]["url"])
+        page.locator("#q").fill("kea")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("kea",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text="Documented English reading")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Collins English alternate")).to_have_count(1)
+        original="A haka at the marae\nKai and kumara\nJandals and a kea"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)
