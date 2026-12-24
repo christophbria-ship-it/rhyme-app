@@ -4712,10 +4712,11 @@ def test_marked_and_possible_unmarked_broken_rhymes_offline(browser, site_url, s
     context.close()
 
 
-def test_match_details_explain_the_selected_sound_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_match_details_explain_the_selected_sound_offline(browser, site_url, scope):
     with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
         page = context.new_page()
-        page.goto(site_url + "?w=cat")
+        page.goto(site_url + scope + "?w=cat")
         expect(page.locator("#status strong")).to_have_text("cat", timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
@@ -11863,3 +11864,43 @@ def test_mobile_writing_action_hierarchy_and_label_hit_area(browser, site_url, s
             assert tags["y"]>=tools["y"]+tools["height"]+11
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             expect(page.locator("#pad")).to_have_value("Keep the night\nFind the light")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_rank_breakdown_matches_actual_points_and_is_visible_offline(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.get_by_role("button",name="30 common rhymes").tap()
+        regret=page.locator('#results .w[data-w="regret"]')
+        regret.tap()
+        info=regret.locator("..").locator(".info")
+        ranking=info.locator("details").filter(has_text="How this ranks")
+        expect(ranking).to_have_attribute("open","")
+        expect(ranking).to_contain_text("The common list selects")
+        expect(ranking).to_contain_text("Sound strength +100")
+        expect(ranking).to_contain_text("Same stress pattern +3")
+        expect(ranking).to_contain_text("Best match points")
+        ranking.locator("summary").tap()
+        expect(ranking).not_to_have_attribute("open","")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        result=page.evaluate(r"""async()=>{
+          const options=[{range:100},{range:0,kind:"Words"},{focus:"Beginning"},
+            {focus:"Vowel echoes"},{kind:"My lyric lines",lyrics:"I still regret\nNever met\nBlue sky"}];
+          let checked=0;
+          for(const o of options){
+            const {rows}=await SoundSearch.run("forget",o);
+            for(const row of rows){
+              if(!row.strength)continue;
+              const factors=SoundSearch.ranking(row),sum=factors.reduce((total,[,pts])=>total+pts,0);
+              if(Math.abs(sum-row.score)>1e-7||!factors.some(([n,v])=>n==="Sound strength"&&v===row.strength))
+                throw Error("Ranking mismatch: "+row.word);
+              checked++;
+            }
+          }
+          return checked;
+        }""")
+        assert result>100

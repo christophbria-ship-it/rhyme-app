@@ -1,0 +1,2116 @@
+{
+  "checklist_before_review": {
+    "0": {
+      "total": 6,
+      "checked": 1,
+      "open": [
+        {
+          "id": "0.2",
+          "requirement": "Complete the existing app to a flagship commercial standard"
+        },
+        {
+          "id": "0.3",
+          "requirement": "Make it comprehensive, accurate, intelligent, intuitive and enjoyable"
+        },
+        {
+          "id": "0.4",
+          "requirement": "Review every feature for usefulness to songwriters"
+        },
+        {
+          "id": "0.5",
+          "requirement": "Make finding the right word easier than thinking of it"
+        },
+        {
+          "id": "0.6",
+          "requirement": "Establish a durable competitive advantage with measurable evidence"
+        }
+      ]
+    },
+    "1": {
+      "total": 46,
+      "checked": 44,
+      "open": [
+        {
+          "id": "1.3",
+          "requirement": "Model how words sound when sung"
+        },
+        {
+          "id": "1.4",
+          "requirement": "Model how words sound when rapped"
+        }
+      ]
+    },
+    "2": {
+      "total": 38,
+      "checked": 37,
+      "open": [
+        {
+          "id": "2.1",
+          "requirement": "Audit licensing and expand to the widest legally available vocabulary"
+        }
+      ]
+    },
+    "3": {
+      "total": 31,
+      "checked": 31,
+      "open": []
+    },
+    "4": {
+      "total": 22,
+      "checked": 21,
+      "open": [
+        {
+          "id": "4.20",
+          "requirement": "Validate continuous perceived strength across the full slider"
+        }
+      ]
+    },
+    "5": {
+      "total": 20,
+      "checked": 16,
+      "open": [
+        {
+          "id": "5.16",
+          "requirement": "Preserve intended meaning"
+        },
+        {
+          "id": "5.17",
+          "requirement": "Preserve intended emotion"
+        },
+        {
+          "id": "5.18",
+          "requirement": "Preserve vocabulary"
+        },
+        {
+          "id": "5.19",
+          "requirement": "Preserve individual personality"
+        }
+      ]
+    },
+    "6": {
+      "total": 19,
+      "checked": 18,
+      "open": [
+        {
+          "id": "6.3",
+          "requirement": "Audio pronunciation where available"
+        }
+      ]
+    },
+    "7": {
+      "total": 38,
+      "checked": 31,
+      "open": [
+        {
+          "id": "7.1",
+          "requirement": "Design primarily for smartphones including Samsung Galaxy A16"
+        },
+        {
+          "id": "7.3",
+          "requirement": "Effortless one-handed operation"
+        },
+        {
+          "id": "7.5",
+          "requirement": "Immediate search response"
+        },
+        {
+          "id": "7.15",
+          "requirement": "No frustrating double taps"
+        },
+        {
+          "id": "7.17",
+          "requirement": "No keyboard obstruction"
+        },
+        {
+          "id": "7.19",
+          "requirement": "Smooth continuous scrolling"
+        },
+        {
+          "id": "7.36",
+          "requirement": "Verify all four states when switching applications"
+        }
+      ]
+    },
+    "8": {
+      "total": 25,
+      "checked": 23,
+      "open": [
+        {
+          "id": "8.1",
+          "requirement": "Polished, timeless professional interface"
+        },
+        {
+          "id": "8.23",
+          "requirement": "Check prolonged scanning of hundreds of results for eye fatigue"
+        }
+      ]
+    },
+    "9": {
+      "total": 20,
+      "checked": 18,
+      "open": [
+        {
+          "id": "9.3",
+          "requirement": "Remove remaining meaningless results"
+        },
+        {
+          "id": "9.9",
+          "requirement": "Make every legitimate match discoverable"
+        }
+      ]
+    },
+    "10": {
+      "total": 15,
+      "checked": 7,
+      "open": [
+        {
+          "id": "10.1",
+          "requirement": "Optimize for affordable smartphones"
+        },
+        {
+          "id": "10.2",
+          "requirement": "Optimize for midrange smartphones"
+        },
+        {
+          "id": "10.3",
+          "requirement": "Local results within 100 ms for typical searches on representative hardware"
+        },
+        {
+          "id": "10.4",
+          "requirement": "Initial usable interface within two seconds under representative mobile conditions"
+        },
+        {
+          "id": "10.5",
+          "requirement": "Smooth scrolling through thousands of results"
+        },
+        {
+          "id": "10.6",
+          "requirement": "Measure and minimize battery consumption"
+        },
+        {
+          "id": "10.14",
+          "requirement": "Verify home-screen icon"
+        },
+        {
+          "id": "10.15",
+          "requirement": "Verify standalone operation"
+        }
+      ]
+    },
+    "11": {
+      "total": 13,
+      "checked": 13,
+      "open": []
+    },
+    "12": {
+      "total": 41,
+      "checked": 36,
+      "open": [
+        {
+          "id": "12.1",
+          "requirement": "Run comprehensive automated checks"
+        },
+        {
+          "id": "12.2",
+          "requirement": "Run comprehensive manual checks"
+        },
+        {
+          "id": "12.38",
+          "requirement": "Investigate each failure including empty searches"
+        },
+        {
+          "id": "12.39",
+          "requirement": "Correct root causes"
+        },
+        {
+          "id": "12.40",
+          "requirement": "Repeat corrected tests and regressions three times"
+        }
+      ]
+    },
+    "13": {
+      "total": 18,
+      "checked": 4,
+      "open": [
+        {
+          "id": "13.1",
+          "requirement": "Inspect the existing app and preserve working behavior"
+        },
+        {
+          "id": "13.2",
+          "requirement": "Independently identify weaknesses"
+        },
+        {
+          "id": "13.3",
+          "requirement": "Independently identify missing functionality"
+        },
+        {
+          "id": "13.4",
+          "requirement": "Independently identify bugs"
+        },
+        {
+          "id": "13.5",
+          "requirement": "Independently identify opportunities for improvement"
+        },
+        {
+          "id": "13.6",
+          "requirement": "Continue through implementation"
+        },
+        {
+          "id": "13.7",
+          "requirement": "Continue through testing"
+        },
+        {
+          "id": "13.8",
+          "requirement": "Continue through correction"
+        },
+        {
+          "id": "13.9",
+          "requirement": "Continue through optimization"
+        },
+        {
+          "id": "13.10",
+          "requirement": "Continue through refinement"
+        },
+        {
+          "id": "13.11",
+          "requirement": "Deliver the working product beyond plans, mockups, prototypes and partial implementations"
+        },
+        {
+          "id": "13.12",
+          "requirement": "Handle routine technical decisions without repeated interruptions"
+        },
+        {
+          "id": "13.14",
+          "requirement": "Deploy to the live application only if later authorized"
+        },
+        {
+          "id": "13.18",
+          "requirement": "Never deploy known broken functionality"
+        }
+      ]
+    },
+    "14": {
+      "total": 23,
+      "checked": 8,
+      "open": [
+        {
+          "id": "14.9",
+          "requirement": "Correct every significant weakness discovered"
+        },
+        {
+          "id": "14.10",
+          "requirement": "Repeat the missing-feature review"
+        },
+        {
+          "id": "14.11",
+          "requirement": "Repeat the speed review"
+        },
+        {
+          "id": "14.12",
+          "requirement": "Repeat the simplicity review"
+        },
+        {
+          "id": "14.13",
+          "requirement": "Repeat the accuracy review"
+        },
+        {
+          "id": "14.14",
+          "requirement": "Repeat the readability review"
+        },
+        {
+          "id": "14.15",
+          "requirement": "Repeat the songwriter frustration review"
+        },
+        {
+          "id": "14.16",
+          "requirement": "Evaluate why a songwriter would choose this app over competing products"
+        },
+        {
+          "id": "14.17",
+          "requirement": "Implement and verify every worthwhile improvement reasonably achievable"
+        },
+        {
+          "id": "14.18",
+          "requirement": "Avoid claims of perfection or worldwide superiority without supporting measurements"
+        },
+        {
+          "id": "14.19",
+          "requirement": "Deliver the fully functional application"
+        },
+        {
+          "id": "14.20",
+          "requirement": "Report verified test results"
+        },
+        {
+          "id": "14.21",
+          "requirement": "Report deployment status"
+        },
+        {
+          "id": "14.22",
+          "requirement": "Report performance measurements"
+        },
+        {
+          "id": "14.23",
+          "requirement": "Disclose remaining limitations honestly"
+        }
+      ]
+    },
+    "15": {
+      "total": 10,
+      "checked": 0,
+      "open": [
+        {
+          "id": "15.1",
+          "requirement": "1. Rhyme accuracy and comprehensiveness"
+        },
+        {
+          "id": "15.2",
+          "requirement": "2. Ease of use"
+        },
+        {
+          "id": "15.3",
+          "requirement": "3. Mobile usability"
+        },
+        {
+          "id": "15.4",
+          "requirement": "4. Result relevance"
+        },
+        {
+          "id": "15.5",
+          "requirement": "5. Speed"
+        },
+        {
+          "id": "15.6",
+          "requirement": "6. Readability"
+        },
+        {
+          "id": "15.7",
+          "requirement": "7. Reliability"
+        },
+        {
+          "id": "15.8",
+          "requirement": "8. Professional appearance"
+        },
+        {
+          "id": "15.9",
+          "requirement": "9. Advanced functionality"
+        },
+        {
+          "id": "15.10",
+          "requirement": "Confirm a powerful app can be used immediately without instructions"
+        }
+      ]
+    },
+    "16": {
+      "total": 14,
+      "checked": 1,
+      "open": [
+        {
+          "id": "16.1",
+          "requirement": "Check current instructions and repository before each change"
+        },
+        {
+          "id": "16.2",
+          "requirement": "Read the original directive and acceptance evidence and avoid duplicating prior work"
+        },
+        {
+          "id": "16.3",
+          "requirement": "Inspect development and main\u2019s separate phone preview without modifying main"
+        },
+        {
+          "id": "16.4",
+          "requirement": "Choose the highest-impact reproducible remaining issue"
+        },
+        {
+          "id": "16.5",
+          "requirement": "Protect other work and the active published app and phone preview"
+        },
+        {
+          "id": "16.6",
+          "requirement": "Use no paid services and send no messages to other people"
+        },
+        {
+          "id": "16.7",
+          "requirement": "Maintain this numbered checklist and record evidence for each completed item"
+        },
+        {
+          "id": "16.8",
+          "requirement": "Triple-check changes and regressions before checking them off"
+        },
+        {
+          "id": "16.9",
+          "requirement": "Resolve all independently achievable work before requesting a phone test"
+        },
+        {
+          "id": "16.11",
+          "requirement": "Verify the exact candidate and a phone-accessible path without changing protected deployments"
+        },
+        {
+          "id": "16.12",
+          "requirement": "Withhold routine updates and readiness claims until only the handset test remains"
+        },
+        {
+          "id": "16.13",
+          "requirement": "Perform the final physical Samsung Galaxy A16 test with the user"
+        },
+        {
+          "id": "16.14",
+          "requirement": "Record phone feedback and correct outstanding failures before final acceptance"
+        }
+      ]
+    },
+    "17": {
+      "total": 110,
+      "checked": 99,
+      "open": [
+        {
+          "id": "17.5",
+          "requirement": "Evaluate the musical usefulness of the vowel matches across varied delivery and stress patterns."
+        },
+        {
+          "id": "17.6",
+          "requirement": "Investigate variable cold HTTP p99 under 16 concurrent requests. See the two attempts on 4935592 in the acceptance evidence. Keep the existing 200 ms gate."
+        },
+        {
+          "id": "17.14",
+          "requirement": "Reduce the first vowel echo lookup cost and measure switching accents on mobile. Check perceived relevance on long lists and with alternate deliveries."
+        },
+        {
+          "id": "17.23",
+          "requirement": "Compare the optional emphasis ranking against sung and rapped performances and review whether the preference should vary by cadence."
+        },
+        {
+          "id": "17.35",
+          "requirement": "Evaluate a rhyme length distribution and a syllable coverage measure separately from vowel density. Test against manually annotated performances."
+        },
+        {
+          "id": "17.49",
+          "requirement": "Check automatic refresh of personal matches when returning from an edited draft and whether device speech reflects a selected reading."
+        },
+        {
+          "id": "17.52",
+          "requirement": "Distinguish uncommon senses in the pronunciation picker and review default ranking for does and row with writers."
+        },
+        {
+          "id": "17.56",
+          "requirement": "Verify actual offline playback, voice selection and pronunciation on supported browsers. Check clarity with native select menus and screen readers."
+        },
+        {
+          "id": "17.94",
+          "requirement": "Verify genuine OS eviction, suspended timers, and process restarts under pressure. Measure recovery on slow connections that still transfer data."
+        },
+        {
+          "id": "17.96",
+          "requirement": "Verify optional definition integrity and recovery. Measure slow successful transfers across sequential association files and assess keyboard focus and spoken retry feedback."
+        },
+        {
+          "id": "17.99",
+          "requirement": "Review strict-match omissions in the five-query published comparison, separating rare forms, names, compounds and dialect-dependent pronunciations. Test serial slow files and real spoken retry feedback."
+        }
+      ]
+    }
+  },
+  "baseline_ui": [
+    {
+      "focus": "Assonance",
+      "strong": "Assonance \u00b7 100/100 \u00b7 AE T \u2192 AE T",
+      "ranking_count": 0
+    },
+    {
+      "focus": "Consonance",
+      "strong": "Consonance \u00b7 100/100 \u00b7 AE T \u2192 AE T",
+      "ranking_count": 0
+    },
+    {
+      "focus": "Beginning",
+      "strong": "Beginning \u00b7 86/100 \u00b7 K \u2192 K",
+      "ranking_count": 0
+    },
+    {
+      "focus": "End rhyme",
+      "strong": "Perfect \u00b7 100/100 \u00b7 AE T \u2192 AE T",
+      "ranking_count": 0
+    }
+  ],
+  "baseline": [
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "828bc3cf6dda0461ca3e0ec0ce2ddb9e93a3caa18dfd61f1602a872c97e6d509",
+      "ranking": true,
+      "checked": 68,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "e04d091c2075be510033abf0fb4af7bb4f43925e07b00f5c9b99a5256a9dcd7b",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "1d317b9e976a2a66c57b739c6993bf8f5dd8a87500e066792020252d617f30e5",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "dd69388e6b6dceca828f21ae35639fcdbb6252dd23c72e1a0907a1c6e4041ca7",
+      "ranking": true,
+      "checked": 3717,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "8efc3a56a7cd1b83cb9caa578884822ed29abcf0301e30d918e7cb1e6f6562bd",
+      "ranking": true,
+      "checked": 1215,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "9effb1f1e33edc7129bdf145d329659484d3acfe986dd9e26de19c2a0c98554a",
+      "ranking": true,
+      "checked": 568,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "96d7b3a6415ced402859fe4f824a73bd48aae704b103b2721ec5cbcbaba4d262",
+      "ranking": true,
+      "checked": 5407,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": true,
+      "checked": 75,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "0a30eca0beada3fa2c6179a9f8945472c45b0e6c5c3718911451c899a518522d",
+      "ranking": true,
+      "checked": 525,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "a6657f581601b2e1fb1661bda2e63555aacc1f73814ab4bf832cc68658b0273e",
+      "ranking": true,
+      "checked": 346,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "1bee139fbd33abdbf77b9c0be52e3166267e25cbe709c3c9dfdb3de04edf9834",
+      "ranking": true,
+      "checked": 7712,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": true,
+      "checked": 3,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "ace327afda3006bdec8c2e9128588a02d3cd8ed25b7fa2163fc209851f938c88",
+      "ranking": true,
+      "checked": 2480,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "a8d19d3acd55c6310e7cf8854383e0fcc88b69c85503a12fea62613ba36fe747",
+      "ranking": true,
+      "checked": 3514,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "3068e9a0bd46cdad6cf551269b86ecfca06ed2e1a45a4887f0448a0d69996c2d",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "1c3df0517a3b2ff1080be6e5ba24076cfb52871f4bd4eacfdbfc29562846beb7",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "af5dc5c4d6dc3cb03fc353f8106a657cf7ed4e3bb8851abe977fe5bb448c813f",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "b9dee5c596594a532ad048d62fdda5bc261ee492e0d8f0f8d8424fcfeb71a55d",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "e0a0eaac53ebbfb519b88a878d7c623a8d18bbb00df690a6468dd22ddcb133b4",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "2cfe062a2c6ee1e7f75b511c6985de9d5638e1093a9673926e408b345f28cadd",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "8b288fedebf4219ab4187835a4687f1e1e5f4d1027b1314b3228064bd77fde85",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "94cd6e536858bf28737acb729168fbd52f31fbbb88fb90e9c40481d1cae29651",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "3799d9173c46273e79bf603a329559b93f5b28c12bae725ec868f3d344eda2fe",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "674c64b1f6020886debad9acddd5ce55d7e48ebdeb85c3643de947483f794193",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "0a3f28babef5ed1ff9aca44f491791b382ba4b1838c0338d445dbfea13f1ee59",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "f1c999a08bc4ac9276972a2da25f8da06d2275766b8b9d9cdc762f8cb77fffdb",
+      "ranking": false,
+      "checked": 0,
+      "errors": []
+    }
+  ],
+  "final": [
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "828bc3cf6dda0461ca3e0ec0ce2ddb9e93a3caa18dfd61f1602a872c97e6d509",
+      "ranking": true,
+      "checked": 68,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "e04d091c2075be510033abf0fb4af7bb4f43925e07b00f5c9b99a5256a9dcd7b",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "1d317b9e976a2a66c57b739c6993bf8f5dd8a87500e066792020252d617f30e5",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "dd69388e6b6dceca828f21ae35639fcdbb6252dd23c72e1a0907a1c6e4041ca7",
+      "ranking": true,
+      "checked": 3717,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "8efc3a56a7cd1b83cb9caa578884822ed29abcf0301e30d918e7cb1e6f6562bd",
+      "ranking": true,
+      "checked": 1215,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "9effb1f1e33edc7129bdf145d329659484d3acfe986dd9e26de19c2a0c98554a",
+      "ranking": true,
+      "checked": 568,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "96d7b3a6415ced402859fe4f824a73bd48aae704b103b2721ec5cbcbaba4d262",
+      "ranking": true,
+      "checked": 5407,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": true,
+      "checked": 75,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "0a30eca0beada3fa2c6179a9f8945472c45b0e6c5c3718911451c899a518522d",
+      "ranking": true,
+      "checked": 525,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "a6657f581601b2e1fb1661bda2e63555aacc1f73814ab4bf832cc68658b0273e",
+      "ranking": true,
+      "checked": 346,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "1bee139fbd33abdbf77b9c0be52e3166267e25cbe709c3c9dfdb3de04edf9834",
+      "ranking": true,
+      "checked": 7712,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": true,
+      "checked": 3,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "ace327afda3006bdec8c2e9128588a02d3cd8ed25b7fa2163fc209851f938c88",
+      "ranking": true,
+      "checked": 2480,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "a8d19d3acd55c6310e7cf8854383e0fcc88b69c85503a12fea62613ba36fe747",
+      "ranking": true,
+      "checked": 3514,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "3068e9a0bd46cdad6cf551269b86ecfca06ed2e1a45a4887f0448a0d69996c2d",
+      "ranking": true,
+      "checked": 68,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "1c3df0517a3b2ff1080be6e5ba24076cfb52871f4bd4eacfdbfc29562846beb7",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "af5dc5c4d6dc3cb03fc353f8106a657cf7ed4e3bb8851abe977fe5bb448c813f",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "b9dee5c596594a532ad048d62fdda5bc261ee492e0d8f0f8d8424fcfeb71a55d",
+      "ranking": true,
+      "checked": 3717,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "e0a0eaac53ebbfb519b88a878d7c623a8d18bbb00df690a6468dd22ddcb133b4",
+      "ranking": true,
+      "checked": 1215,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "2cfe062a2c6ee1e7f75b511c6985de9d5638e1093a9673926e408b345f28cadd",
+      "ranking": true,
+      "checked": 568,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "8b288fedebf4219ab4187835a4687f1e1e5f4d1027b1314b3228064bd77fde85",
+      "ranking": true,
+      "checked": 5407,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": true,
+      "checked": 75,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "94cd6e536858bf28737acb729168fbd52f31fbbb88fb90e9c40481d1cae29651",
+      "ranking": true,
+      "checked": 525,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "3799d9173c46273e79bf603a329559b93f5b28c12bae725ec868f3d344eda2fe",
+      "ranking": true,
+      "checked": 346,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "674c64b1f6020886debad9acddd5ce55d7e48ebdeb85c3643de947483f794193",
+      "ranking": true,
+      "checked": 7712,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": true,
+      "checked": 3,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "0a3f28babef5ed1ff9aca44f491791b382ba4b1838c0338d445dbfea13f1ee59",
+      "ranking": true,
+      "checked": 2480,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "f1c999a08bc4ac9276972a2da25f8da06d2275766b8b9d9cdc762f8cb77fffdb",
+      "ranking": true,
+      "checked": 3514,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "828bc3cf6dda0461ca3e0ec0ce2ddb9e93a3caa18dfd61f1602a872c97e6d509",
+      "ranking": true,
+      "checked": 68,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "e04d091c2075be510033abf0fb4af7bb4f43925e07b00f5c9b99a5256a9dcd7b",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "1d317b9e976a2a66c57b739c6993bf8f5dd8a87500e066792020252d617f30e5",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "dd69388e6b6dceca828f21ae35639fcdbb6252dd23c72e1a0907a1c6e4041ca7",
+      "ranking": true,
+      "checked": 3717,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "8efc3a56a7cd1b83cb9caa578884822ed29abcf0301e30d918e7cb1e6f6562bd",
+      "ranking": true,
+      "checked": 1215,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "9effb1f1e33edc7129bdf145d329659484d3acfe986dd9e26de19c2a0c98554a",
+      "ranking": true,
+      "checked": 568,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "96d7b3a6415ced402859fe4f824a73bd48aae704b103b2721ec5cbcbaba4d262",
+      "ranking": true,
+      "checked": 5407,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": true,
+      "checked": 75,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "0a30eca0beada3fa2c6179a9f8945472c45b0e6c5c3718911451c899a518522d",
+      "ranking": true,
+      "checked": 525,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "a6657f581601b2e1fb1661bda2e63555aacc1f73814ab4bf832cc68658b0273e",
+      "ranking": true,
+      "checked": 346,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "1bee139fbd33abdbf77b9c0be52e3166267e25cbe709c3c9dfdb3de04edf9834",
+      "ranking": true,
+      "checked": 7712,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": true,
+      "checked": 3,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "ace327afda3006bdec8c2e9128588a02d3cd8ed25b7fa2163fc209851f938c88",
+      "ranking": true,
+      "checked": 2480,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "a8d19d3acd55c6310e7cf8854383e0fcc88b69c85503a12fea62613ba36fe747",
+      "ranking": true,
+      "checked": 3514,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "3068e9a0bd46cdad6cf551269b86ecfca06ed2e1a45a4887f0448a0d69996c2d",
+      "ranking": true,
+      "checked": 68,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "1c3df0517a3b2ff1080be6e5ba24076cfb52871f4bd4eacfdbfc29562846beb7",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "af5dc5c4d6dc3cb03fc353f8106a657cf7ed4e3bb8851abe977fe5bb448c813f",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "b9dee5c596594a532ad048d62fdda5bc261ee492e0d8f0f8d8424fcfeb71a55d",
+      "ranking": true,
+      "checked": 3717,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "e0a0eaac53ebbfb519b88a878d7c623a8d18bbb00df690a6468dd22ddcb133b4",
+      "ranking": true,
+      "checked": 1215,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "2cfe062a2c6ee1e7f75b511c6985de9d5638e1093a9673926e408b345f28cadd",
+      "ranking": true,
+      "checked": 568,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "8b288fedebf4219ab4187835a4687f1e1e5f4d1027b1314b3228064bd77fde85",
+      "ranking": true,
+      "checked": 5407,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": true,
+      "checked": 75,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "94cd6e536858bf28737acb729168fbd52f31fbbb88fb90e9c40481d1cae29651",
+      "ranking": true,
+      "checked": 525,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "3799d9173c46273e79bf603a329559b93f5b28c12bae725ec868f3d344eda2fe",
+      "ranking": true,
+      "checked": 346,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "674c64b1f6020886debad9acddd5ce55d7e48ebdeb85c3643de947483f794193",
+      "ranking": true,
+      "checked": 7712,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": true,
+      "checked": 3,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "0a3f28babef5ed1ff9aca44f491791b382ba4b1838c0338d445dbfea13f1ee59",
+      "ranking": true,
+      "checked": 2480,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "f1c999a08bc4ac9276972a2da25f8da06d2275766b8b9d9cdc762f8cb77fffdb",
+      "ranking": true,
+      "checked": 3514,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "828bc3cf6dda0461ca3e0ec0ce2ddb9e93a3caa18dfd61f1602a872c97e6d509",
+      "ranking": true,
+      "checked": 68,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "e04d091c2075be510033abf0fb4af7bb4f43925e07b00f5c9b99a5256a9dcd7b",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "1d317b9e976a2a66c57b739c6993bf8f5dd8a87500e066792020252d617f30e5",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "dd69388e6b6dceca828f21ae35639fcdbb6252dd23c72e1a0907a1c6e4041ca7",
+      "ranking": true,
+      "checked": 3717,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "8efc3a56a7cd1b83cb9caa578884822ed29abcf0301e30d918e7cb1e6f6562bd",
+      "ranking": true,
+      "checked": 1215,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "9effb1f1e33edc7129bdf145d329659484d3acfe986dd9e26de19c2a0c98554a",
+      "ranking": true,
+      "checked": 568,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "96d7b3a6415ced402859fe4f824a73bd48aae704b103b2721ec5cbcbaba4d262",
+      "ranking": true,
+      "checked": 5407,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": true,
+      "checked": 75,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "0a30eca0beada3fa2c6179a9f8945472c45b0e6c5c3718911451c899a518522d",
+      "ranking": true,
+      "checked": 525,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "a6657f581601b2e1fb1661bda2e63555aacc1f73814ab4bf832cc68658b0273e",
+      "ranking": true,
+      "checked": 346,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "1bee139fbd33abdbf77b9c0be52e3166267e25cbe709c3c9dfdb3de04edf9834",
+      "ranking": true,
+      "checked": 7712,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": true,
+      "checked": 3,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "ace327afda3006bdec8c2e9128588a02d3cd8ed25b7fa2163fc209851f938c88",
+      "ranking": true,
+      "checked": 2480,
+      "errors": []
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "a8d19d3acd55c6310e7cf8854383e0fcc88b69c85503a12fea62613ba36fe747",
+      "ranking": true,
+      "checked": 3514,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "range": 0,
+        "kind": "Words"
+      },
+      "count": 68,
+      "hash": "3068e9a0bd46cdad6cf551269b86ecfca06ed2e1a45a4887f0448a0d69996c2d",
+      "ranking": true,
+      "checked": 68,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "range": 100
+      },
+      "count": 3940,
+      "hash": "1c3df0517a3b2ff1080be6e5ba24076cfb52871f4bd4eacfdbfc29562846beb7",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "range": 100,
+        "emphasize": true
+      },
+      "count": 3940,
+      "hash": "af5dc5c4d6dc3cb03fc353f8106a657cf7ed4e3bb8851abe977fe5bb448c813f",
+      "ranking": true,
+      "checked": 3940,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "range": 100
+      },
+      "count": 3717,
+      "hash": "b9dee5c596594a532ad048d62fdda5bc261ee492e0d8f0f8d8424fcfeb71a55d",
+      "ranking": true,
+      "checked": 3717,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "Assonance",
+        "kind": "Words"
+      },
+      "count": 1215,
+      "hash": "e0a0eaac53ebbfb519b88a878d7c623a8d18bbb00df690a6468dd22ddcb133b4",
+      "ranking": true,
+      "checked": 1215,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "Consonance",
+        "kind": "Words"
+      },
+      "count": 568,
+      "hash": "2cfe062a2c6ee1e7f75b511c6985de9d5638e1093a9673926e408b345f28cadd",
+      "ranking": true,
+      "checked": 568,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "Beginning",
+        "kind": "Words"
+      },
+      "count": 5407,
+      "hash": "8b288fedebf4219ab4187835a4687f1e1e5f4d1027b1314b3228064bd77fde85",
+      "ranking": true,
+      "checked": 5407,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "cat",
+      "options": {
+        "focus": "First syllable",
+        "kind": "Words"
+      },
+      "count": 75,
+      "hash": "4b4ccc81ab5232b2280f5071d0d51e976cbf5c0d1791f97978471f012fd24fa8",
+      "ranking": true,
+      "checked": 75,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "warmongering",
+      "options": {
+        "focus": "Vowel echoes",
+        "kind": "Words"
+      },
+      "count": 525,
+      "hash": "94cd6e536858bf28737acb729168fbd52f31fbbb88fb90e9c40481d1cae29651",
+      "ranking": true,
+      "checked": 525,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "running",
+      "options": {
+        "focus": "Vowel echoes",
+        "accent": "North",
+        "kind": "Words"
+      },
+      "count": 346,
+      "hash": "3799d9173c46273e79bf603a329559b93f5b28c12bae725ec868f3d344eda2fe",
+      "ranking": true,
+      "checked": 346,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "near",
+      "options": {
+        "focus": "Singing",
+        "kind": "Words"
+      },
+      "count": 7712,
+      "hash": "674c64b1f6020886debad9acddd5ce55d7e48ebdeb85c3643de947483f794193",
+      "ranking": true,
+      "checked": 7712,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "forget",
+      "options": {
+        "kind": "My lyric lines",
+        "lyrics": "I still regret\nLook at the sunset\nBefore the night",
+        "range": 100
+      },
+      "count": 3,
+      "hash": "e21da32497280b1791030a7aaeeb50a914993bdb329940824477e4166f3b4633",
+      "ranking": true,
+      "checked": 3,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "love",
+      "options": {
+        "mode": "Rhymes and related words",
+        "theme": "related",
+        "range": 100
+      },
+      "count": 2503,
+      "hash": "0a3f28babef5ed1ff9aca44f491791b382ba4b1838c0338d445dbfea13f1ee59",
+      "ranking": true,
+      "checked": 2480,
+      "errors": []
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "q": "light",
+      "options": {
+        "genre": "Rap",
+        "range": 100
+      },
+      "count": 3514,
+      "hash": "f1c999a08bc4ac9276972a2da25f8da06d2275766b8b9d9cdc762f8cb77fffdb",
+      "ranking": true,
+      "checked": 3514,
+      "errors": []
+    }
+  ]
+}

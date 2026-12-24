@@ -363,6 +363,42 @@ window.SoundSearch = (() => {
     const frame=paraFrame(a);
     return !!frame && frame===paraFrame(b) && stress(a)===stress(b) && a.join(" ")!==b.join(" ");
   }
+  // One arithmetic path serves ranking and its user-facing explanation.
+  // Preserve the phone engine's existing score, including its stop-word
+  // and variant policies; the details array is built only when requested.
+  function rankScore(strength, abbreviation, vocalExpression, variant, shared, type,
+                     commonWord, record, m, sameMeter, on, genreWord, phrase, details) {
+    const abbreviationCost = abbreviation ? 10 : 0;
+    const vocalCost = vocalExpression ? 6 : 0;
+    const variantCost = variant ? 16 : 0;
+    const vowels = Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3);
+    const stopCost = commonWord ? 6 : 0;
+    const derivedCost = record.conf === "derived" ? 1 : 0;
+    const syllables = Math.min(3, m) * 2;
+    const popularity = Math.min(5, record.freq) * 1.35;
+    const cadence = sameMeter ? 3 : 0;
+    const theme = on ? 1.25 : 0;
+    const genre = genreWord ? 3 : 0;
+    const phraseCost = phrase ? 1 : 0;
+    if (details) details.push(
+      ["Sound strength", strength], ["Written abbreviation", -abbreviationCost],
+      ["Vocal expression", -vocalCost], ["Similar spelling", -variantCost],
+      ["Extra matching vowels", vowels], ["Common stop-list word", -stopCost],
+      ["Derived reading", -derivedCost], ["Matching syllables", syllables],
+      ["Frequency", popularity], ["Same stress pattern", cadence],
+      ["Theme", theme], ["Favored vocabulary", genre], ["Phrase or line", -phraseCost],
+    );
+    return strength - abbreviationCost - vocalCost - variantCost + vowels - stopCost -
+      derivedCost + syllables + popularity + cadence + theme + genre - phraseCost;
+  }
+  function ranking(x) {
+    const details=[];
+    rankScore(x.strength, x.abbreviation, x.vocalExpression, x.variant, x.shared, x.type,
+      window.soundData().W.lex.stop.has(x.word), x.record, x.m,
+      pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.genreWord,
+      x.record.conf === "phrase" || x.record.conf === "line", details);
+    return details.filter(([,points])=>points!==0);
+  }
   async function run(text, o = {}) {
     await window.ensureDictionary();
     if (o.theme && o.theme !== "related") await window.ensureThemes?.();
@@ -885,20 +921,8 @@ window.SoundSearch = (() => {
           const genreWord = genreWords.match(o.genre, parts);
           const abbreviation = !phrase && W.lex.reviewedWords.get(word)?.register === "Written abbreviation";
           const vocalExpression = !phrase && W.lex.reviewedWords.get(word)?.register === "Vocal expression" && W.lex.reviewedWords.get(last)?.register !== "Vocal expression";
-          const score =
-            strength -
-            (abbreviation ? 10 : 0) -
-            (vocalExpression ? 6 : 0) -
-            (variant ? 16 : 0) +
-            Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3) -
-            (W.lex.stop.has(word) ? 6 : 0) -
-            (record.conf === "derived" ? 1 : 0) +
-            Math.min(3, m) * 2 +
-            Math.min(5, record.freq) * 1.35 +
-            (beat === meter ? 3 : 0) +
-            (on ? 1.25 : 0) +
-            (genreWord ? 3 : 0) -
-            (phrase ? 1 : 0);
+          const score = rankScore(strength, abbreviation, vocalExpression, variant, shared, type,
+            W.lex.stop.has(word), record, m, beat === meter, on, genreWord, phrase);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||
@@ -923,6 +947,8 @@ window.SoundSearch = (() => {
               score,
               genreWord,
               variant,
+              abbreviation,
+              vocalExpression,
               adjustedQuery: target,
               adjustedWord: ph,
               regional:
@@ -1011,5 +1037,5 @@ window.SoundSearch = (() => {
       Number(writtenWords.has(b)) - Number(writtenWords.has(a)) ||
       W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
-  return { run, stress, resolve, hasProfanity, alternateSpelling:word=>word==="'n"?"n":alternateFor(word,window.soundData().W) };
+  return { run, stress, resolve, ranking, hasProfanity, alternateSpelling:word=>word==="'n"?"n":alternateFor(word,window.soundData().W) };
 })();

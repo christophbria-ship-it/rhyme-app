@@ -168,4 +168,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 129 | 14.7 | ✅ P235 — writing actions, checkbox parity, section grouping and enlarged-text word wrapping repaired; 54 final screenshots, 36 axe states, 34 final static +312 nonbrowser. |
 | 130 | 14.8 | ✅ P236 — seven actual phone failures reproduced and repaired: stale tab drafts, history-save fault, blocked/full storage, clipboard failure and synchronized recent searches; 70 final static +312 nonbrowser. |
 | 131 | 14.9 | Partial P237 — role repair ledger and 24/24 same-origin P199-to-P236 browser migration steps; known speed/relevance/native/hosted-preview issues remain, gate open. |
-| 132 | 14.10 | Repeat missing-feature review: compare actual controls, implementation and remaining product requirements; repair independently reproducible omissions. |
+| 132 | 14.10 | ✅ P238 — audited all 509 checklist IDs and added missing phone match/ranking explanations; 84 unchanged ranking digests, 201,060 explained rows, 40 final static +312 nonbrowser. |
+| 133 | 14.11 | Repeat speed review: measure current mobile cold/warm search, first vowel-echo/adjusted search and outstanding bottlenecks; preserve thresholds. |

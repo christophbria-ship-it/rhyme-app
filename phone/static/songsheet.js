@@ -1058,14 +1058,42 @@ window.songSheet = (() => {
     return lex.supplements[word]===key || lex.contextual[word]?.added.includes(key)
       ? "Supplemental reading" : "CMUdict";
   }
+  function matchSounds(x, tail, strip, isV) {
+    if (x.type === "Vowel echo")
+      return "Last two matching ending vowels · " +
+        x.adjustedWord.filter(isV).slice(-2).map(strip).join(" ") + " · stress can differ";
+    if (x.opening)
+      return x.opening + (x.type === "First syllable" ? " · estimated boundary" : "");
+    if (x.type === "Pararhyme")
+      return "Shared consonant frame · " + x.adjustedWord.map(p=>isV(p)?"*":p).join(" ") +
+        " · different vowels, not exact rhyme";
+    if (["Sustained vowel", "Approximate vowel glide"].includes(x.type)) {
+      const nucleus = p => p.findLast(v => v.endsWith("1")) || p.findLast(v => v.endsWith("2"));
+      return "Held vowel estimate · " + strip(nucleus(x.adjustedQuery)) + " → " +
+        strip(nucleus(x.adjustedWord)) + " · not exact rhyme";
+    }
+    if (x.type === "Beginning") {
+      const first = x.adjustedWord.slice(0, 2).map(strip);
+      const secondMatches = first.length === 2 && first[1] === strip(x.adjustedQuery[1] || "");
+      return "Shared first sounds · " + first.slice(0, secondMatches ? 2 : 1).join(" ");
+    }
+    const queryEnd = tail(x.adjustedQuery);
+    const wordEnd = tail(x.adjustedWord);
+    if (x.type === "Assonance")
+      return "Shared ending vowels · " + wordEnd.filter(isV).map(strip).join(" ");
+    if (x.type === "Consonance" || x.type === "Half rhyme")
+      return "Shared ending consonants · " + wordEnd.filter(p => !isV(p)).map(strip).join(" ");
+    if (x.type === "Embedded")
+      return queryEnd.map(strip).join(" ") + " within " + x.adjustedWord.map(strip).join(" ");
+    return queryEnd.map(strip).join(" ") + " → " + wordEnd.map(strip).join(" ");
+  }
   async function open(li, x, queryCaveats = []) {
     expanded.add(x.word);
     li.querySelector(".w").setAttribute("aria-expanded", "true");
     const info = document.createElement("div");
     info.className = "info";
     li.append(info);
-    const { tail, strip, W } = soundData(),
-      ending = (ph) => tail(ph).map(strip).join(" ");
+    const { tail, strip, isV, W } = soundData();
     const documented = W.lex.informalWords.get(x.word) || W.lex.reviewedWords.get(x.word);
     function describe(ph) {
       const hint=readingExample(x.word,ph);
@@ -1078,21 +1106,7 @@ window.songSheet = (() => {
       { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
       "multisyllabic";
     const why = x.strength
-      ? x.type +
-        " · " +
-        x.strength +
-        "/100 · " +
-        (x.type === "Pararhyme"
-          ? "Shared consonant frame · different vowels, not exact rhyme"
-          : ["Sustained vowel", "Approximate vowel glide"].includes(x.type)
-          ? "Held vowel estimate · not exact rhyme"
-          : x.type === "Vowel echo"
-          ? "Last two matching ending vowels · stress can differ"
-          : x.opening
-          ? x.opening + (x.type === "First syllable" ? " · estimated boundary" : "")
-          : x.type === "Beginning"
-          ? x.original[0] + " → " + x.raw[0]
-          : ending(x.adjustedQuery) + " → " + ending(x.adjustedWord))
+      ? x.type + " · " + x.strength + "/100 · " + matchSounds(x, tail, strip, isV)
       : "Meaning association only";
     const meter = SoundSearch.stress(x.raw)
       .split("")
@@ -1152,12 +1166,36 @@ window.songSheet = (() => {
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
-      (x.strength ? '<br><strong>Best match points · ' + Number(x.score.toFixed(4)) + '</strong><p>Best match puts exact sounds first, then uses points. Equally strong end rhymes can trade places within six ranking points to vary endings. Other sorts use your chosen order first.</p>' : "") +
       '<div class="actions"><button class="ghost" data-search="' +
       esc(x.word) +
       '">Find rhymes</button><button class="ghost bins" data-insert="' +
       esc(documented?.display||x.word) +
       '">Insert</button></div><div class="senses">Looking up senses…</div>';
+    if (x.strength) {
+      const ranking = document.createElement("details");
+      // A result tap reveals its available details, including how it ranks.
+      // Each section remains collapsible for scanning long definitions.
+      ranking.open = true;
+      const title = document.createElement("summary");
+      title.textContent = "How this ranks";
+      const description = document.createElement("p");
+      description.textContent = (rhymeView === "common"
+        ? "The common list selects up to 30 words by sound strength, then frequency. "
+        : "") +
+        "Best match puts 100/100 sounds first, then uses points. " +
+        "To vary end rhymes, equally strong endings can trade places within six ranking points. " +
+        "Other sorts use your chosen order first.";
+      const factors = document.createElement("ul");
+      for (const [label, points] of SoundSearch.ranking(x)) {
+        const item = document.createElement("li");
+        item.textContent = label + " " + (points > 0 ? "+" : "") + Number(points.toFixed(4));
+        factors.append(item);
+      }
+      const total = document.createElement("strong");
+      total.textContent = "Best match points · " + Number(x.score.toFixed(4));
+      ranking.append(title, description, factors, total);
+      info.querySelector(".actions").before(ranking);
+    }
     if ("speechSynthesis" in window) {
       const audio = document.createElement("button");
       audio.className = "ghost";

@@ -411,7 +411,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 14.7 Review from a professional interface designer’s perspective · **P235**
 - [x] 14.8 Review from a demanding everyday smartphone user’s perspective · **P236**
 - [ ] 14.9 Correct every significant weakness discovered
-- [ ] 14.10 Repeat the missing-feature review
+- [x] 14.10 Repeat the missing-feature review · **P238**
 - [ ] 14.11 Repeat the speed review
 - [ ] 14.12 Repeat the simplicity review
 - [ ] 14.13 Repeat the accuracy review
