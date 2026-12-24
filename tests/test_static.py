@@ -2240,9 +2240,10 @@ def test_search_profanity_preference_offline(browser, site_url):
     page.close()
 
 
-def test_partial_vowel_echoes_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_partial_vowel_echoes_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=warmongering")
+    page.goto(site_url + scope + "?w=warmongering")
     expect(page.locator("#exploreSounds")).to_be_visible(timeout=30000)
     page.context.set_offline(True)
     page.locator("#exploreSounds").tap()
@@ -2287,9 +2288,10 @@ def test_partial_vowel_echoes_offline(browser, site_url):
     page.close()
 
 
-def test_echo_accent_switching_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_echo_accent_switching_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=running")
+    page.goto(site_url + scope + "?w=running")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.evaluate("""async () => {
@@ -4594,10 +4596,11 @@ def test_embedded_index_offline(browser, site_url):
 
 
 @pytest.mark.parametrize("width", [320, 360, 412])
-def test_opening_vowel_and_first_syllable_offline(browser, site_url, width):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_opening_vowel_and_first_syllable_offline(browser, site_url, scope, width):
     context = browser.new_context(viewport={"width": width, "height": 800}, has_touch=True)
     page = context.new_page()
-    page.goto(site_url + "?w=cat")
+    page.goto(site_url + scope + "?w=cat")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.wait_for_function("!!navigator.serviceWorker.controller")
     context.set_offline(True)
@@ -4637,10 +4640,11 @@ def test_opening_vowel_and_first_syllable_offline(browser, site_url, width):
 
 
 @pytest.mark.parametrize("width", [320, 360, 412])
-def test_opening_matches_require_first_word_reading(browser, site_url, width):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_opening_matches_require_first_word_reading(browser, site_url, scope, width):
     with browser.new_context(viewport={"width": width, "height": 800}, has_touch=True) as context:
         page = context.new_page()
-        page.goto(site_url + "?w=night")
+        page.goto(site_url + scope + "?w=night")
         page.wait_for_function("navigator.serviceWorker.controller !== null")
         expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
         context.set_offline(True)
@@ -11790,3 +11794,12 @@ def test_mobile_autocomplete_and_recovery_do_not_obscure_controls(browser,site_u
             page.tap("#devicePanel summary")
             assert not page.locator("#devicePanel").evaluate("e=>e.open")
             assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="sticky"
+
+
+def test_shared_static_format_controls_and_api_parity(browser, site_url):
+    from tools.audit_format_parity import snapshot
+    primary, phone = [snapshot(browser, site_url, scope, 1) for scope in ("", "phone/")]
+    assert len(primary["controls"]) >= 80
+    assert primary["controls"] == phone["controls"]
+    assert len(primary["api"]) == 20
+    assert primary["api"] == phone["api"]

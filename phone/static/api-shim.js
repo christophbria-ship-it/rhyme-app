@@ -122,7 +122,7 @@ async function buildDictionary(){
   let maxWordLength=0;
   const words=[],info=new Map(),alternate=new Map(),suffixBuckets=new Array(26*26),extendedSuffixBuckets=new Map();
   const spelling=/^[a-zà-öø-ÿ]{2,}$/;
-  const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map()};
+  const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map(),echo:new Map()};
   const groups=new Map(),phones=new Map(),positions=new Map();
   const intern=p=>{if(!phones.has(p))phones.set(p,p);return phones.get(p)};
   function add(map,key,id){
@@ -161,14 +161,16 @@ async function buildDictionary(){
       const pl=raw.split("|").map(p=>p.split(" ").map(intern));
       info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:["dict","derived","g2p"][cf||0]});
       for(const ph of pl){
-        let primary=-1,secondary=-1,weak=-1;
+        let primary=-1,secondary=-1,weak=-1,previous=-1,lastVowel=-1;
         for(let i=0;i<ph.length;i++){
+          if(/[012]$/.test(ph[i])){previous=lastVowel;lastVowel=i;}
           switch(ph[i].at(-1)){
             case "1":primary=i;break;
             case "2":secondary=i;break;
             case "0":weak=i;break;
           }
         }
+        if(cf!==2&&previous>=0)add(idx.echo,strip(ph[previous])+" "+strip(ph[lastVowel]),id);
         if(cf!==2&&secondary>primary&&primary>=0)add(alternate,ph.slice(secondary).map(strip).join(" "),w);
         const start=primary>=0?primary:secondary>=0?secondary:weak;
         let perfect="",family="",asson="",conson="",gap="";

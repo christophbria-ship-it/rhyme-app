@@ -66,8 +66,11 @@ window.songSheet = (() => {
       ["Singing", "Singing · sustained vowel"],
       ["Pararhyme", "Pararhyme · same consonant frame"],
       "Beginning",
+      ["Opening vowel", "Opening through first vowel"],
+      ["First syllable", "First syllable (estimated)"],
       "Alliteration",
       "Assonance",
+      "Vowel echoes",
       "Consonance",
       "Embedded",
     ]) +
@@ -659,6 +662,8 @@ window.songSheet = (() => {
         readings.length && readings.every(p => !SoundSearch.stress(p))
           ? "No vowel in this reading"
           : "",
+        filter.focusSound === "Vowel echoes" && filter.mode !== "Related words only"
+          ? "Vowel echoes share the last two vowels and any sounds after them. Stress can differ." : "",
         estimated ? "Estimated pronunciation" : "",
         informal ? "Informal reading" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
@@ -716,6 +721,9 @@ window.songSheet = (() => {
         }
         status.append(" ",button);
       }
+      const canEcho = !rows.length && !offline && !phraseError && filter.mode === "Rhymes only" &&
+        filter.focusSound === "End rhyme" && !filter.classification &&
+        readings.some(p => SoundSearch.stress(p).length >= 2);
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
@@ -723,13 +731,19 @@ window.songSheet = (() => {
             ? "Related words could not load. Check your connection and retry."
             : phraseError && filter.kind === "Phrases"
             ? "Phrase download failed. Check your connection and search again."
+            : data.openingMissing && filter.mode !== "Related words only"
+            ? "No pronunciation for the first word. Check its spelling or use Read as."
             : !variants.length
             ? "No pronunciation found. Check spelling."
             : filter.mode === "Related words only"
               ? "No associations available for this word."
               : noVowel && filter.focusSound === "Assonance"
                 ? "Try Beginning or Consonance for consonant sounds."
-                : "No matches here. Try Creative, Full results or reset filters.") +
+                : canEcho
+                  ? "No end rhymes here. Try the last two vowels with the same final consonants."
+                  : filter.focusSound === "Vowel echoes"
+                  ? "Try a longer phrase with at least two vowels or change your filters."
+                  : "No matches here. Try Creative, Full results or reset filters.") +
           "</p>";
       if (spelling?.length) {
         const { start, word: typed } = data.correction;
@@ -778,6 +792,16 @@ window.songSheet = (() => {
           $("#range").dispatchEvent(new Event("change"));
         };
         results.append(explore);
+      }
+      if (canEcho) {
+        const button = document.createElement("button");
+        button.className = "ghost";
+        button.textContent = "Try vowel echoes";
+        button.onclick = () => {
+          $("#focusSound").value = "Vowel echoes";
+          $("#focusSound").dispatchEvent(new Event("change"));
+        };
+        results.append(button);
       }
       expanded = new Set(restoring ? resume.expanded : []);
       if (expanded.size && filter.kind === "My lyric lines") {
@@ -1062,7 +1086,11 @@ window.songSheet = (() => {
           ? "Shared consonant frame · different vowels, not exact rhyme"
           : ["Sustained vowel", "Approximate vowel glide"].includes(x.type)
           ? "Held vowel estimate · not exact rhyme"
-          : ["Beginning", "Alliteration"].includes(x.type)
+          : x.type === "Vowel echo"
+          ? "Last two matching ending vowels · stress can differ"
+          : x.opening
+          ? x.opening + (x.type === "First syllable" ? " · estimated boundary" : "")
+          : x.type === "Beginning"
           ? x.original[0] + " → " + x.raw[0]
           : ending(x.adjustedQuery) + " → " + ending(x.adjustedWord))
       : "Meaning association only";

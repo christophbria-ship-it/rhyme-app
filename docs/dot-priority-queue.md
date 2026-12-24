@@ -164,4 +164,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 125 | 14.3 | ✅ P231 — 36 actual first-use workflows, offline definition recovery now directly opens optional data panel without download; 45 final static + 312 nonbrowser, no claim of novice panel. |
 | 126 | 14.4 | ✅ P232 — 36 recording-oriented text workflows; phone held vowel choices and normalized ranked endings fixed, explicit singing hint, voice privacy mock; 63 final static +312 nonbrowser. |
 | 127 | 14.5 | ✅ P233 — 144 actual axe states, 4,118 manual contrast appearances resolved, mobile popup/sticky form obstruction repaired, 78 final static +312 nonbrowser; physical accessibility acceptance still open. |
-| 128 | 14.6 | Senior-engineer review: investigate cross-format feature drift, validate shared controls and comparable API behavior, strengthen regression safeguards. |
+| 128 | 14.6 | ✅ P234 — restored three missing phone sound modes; 80/80 shared controls, 60/60 API parity comparisons; 67 final static +312 nonbrowser. |
+| 129 | 14.7 | Interface-designer review: inspect responsive hierarchy, density, affordances and workflow consistency; repair significant visual defects. |

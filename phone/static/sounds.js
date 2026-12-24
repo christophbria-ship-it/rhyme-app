@@ -42,7 +42,10 @@ window.SoundSearch = (() => {
           tokens = word.split(" ");
         if (tokens.length < 2 || tokens.some(t => !W.info.has(t) || !["dict", "derived"].includes(W.info.get(t).conf)))
           continue;
-        add(index,keys(ph).asson,[word,{prons:[ph],freq:Math.min(...tokens.map(t=>W.info.get(t).freq)),pos:[],conf:"phrase"}]);
+        const firstReading = W.info.get(tokens[0]).prons.find(p =>
+          p.length < ph.length && p.every((phone, i) =>
+            phone.replace(/[012]$/, "") === ph[i].replace(/[012]$/, "")));
+        add(index,keys(ph).asson,[word,{prons:[ph],freq:Math.min(...tokens.map(t=>W.info.get(t).freq)),pos:[],conf:"phrase",firstEnd:firstReading?.length}]);
       }
       if (!index.size) throw Error("Empty phrase index");
       extras = index;
@@ -91,6 +94,86 @@ window.SoundSearch = (() => {
       }
       return W.info.has(word)?[word]:word.split("-");
     });
+  }
+  // English onsets are limited to clusters attested at the start of common
+  // dictionary words. The boundary remains an estimate for compounds and
+  // other words whose morphological boundary differs from the sound pattern.
+  const onsetInventories = new WeakMap();
+  function knownOnsets(W) {
+    if (onsetInventories.has(W)) return onsetInventories.get(W);
+    const onsets = new Set();
+    for (const record of W.info.values()) {
+      if (record.conf !== "dict" || record.freq < 3 || !record.pos.length) continue;
+      for (const phones of record.prons) {
+        const vowel = phones.findIndex(p => /[012]$/.test(p));
+        if (vowel > 1) onsets.add(phones.slice(0, vowel).join(" "));
+      }
+    }
+    onsetInventories.set(W, onsets);
+    return onsets;
+  }
+  function openingKey(phones, focus, isV, strip, onsets) {
+    const vowel = phones.findIndex(isV);
+    if (vowel < 0) return "";
+    if (focus === "Alliteration") return phones.slice(0, vowel).join(" ");
+    let stop = vowel + 1;
+    if (focus === "First syllable") {
+      const next = phones.findIndex((p, i) => i > vowel && isV(p));
+      if (next === -1) stop = phones.length;
+      else {
+        // Keep the first consonant after a stressed lax vowel in the coda.
+        if (stop < next && /^(AE|AH|EH|IH|UH)[12]$/.test(phones[vowel])) stop++;
+        while (next - stop > 1 && !onsets.has(phones.slice(stop, next).join(" "))) stop++;
+      }
+    }
+    return phones.slice(0, stop).map(strip).join(" ");
+  }
+  // Echoes can start after the stressed vowel or before it. The stressed
+  // rhyme index cannot retrieve both. Share one unadjusted index across accents.
+  const phraseEchoes = new WeakMap();
+  function echoKey(ph) {
+    let last = -1;
+    for (let i = ph.length - 1; i >= 0; i--) {
+      if (!/[012]$/.test(ph[i])) continue;
+      if (last >= 0)
+        return ph[i].slice(0, -1) + " " + ph[last].slice(0, -1) +
+          " " + ph.slice(last + 1).join(" ");
+      last = i;
+    }
+    return "";
+  }
+  function* expressionEntries(phrases) {
+    for (const entries of phrases.values()) yield* entries;
+  }
+  function expressionEchoes(index) {
+    if (phraseEchoes.has(index)) return phraseEchoes.get(index);
+    const buckets = new Map();
+    for (const entry of expressionEntries(index)) {
+      const ph = entry[1].prons[0];
+      let last = "";
+      for (let i = ph.length - 1; i >= 0; i--) {
+        if (!/[012]$/.test(ph[i])) continue;
+        const vowel = ph[i].slice(0, -1);
+        if (last) {
+          add(buckets, vowel + " " + last, entry);
+          break;
+        }
+        last = vowel;
+      }
+    }
+    phraseEchoes.set(index, buckets);
+    return buckets;
+  }
+  function collectEchoes(W, pool, backing, accent, phrases) {
+    const buckets = phrases ? expressionEchoes(phrases) : W.idx.echo;
+    const source = ({Nonrhotic:["AH","ER"], North:["UH","AH"], PinPen:["IH","EH"], Merged:["AA","AO"]})[accent];
+    const originals = v => source && source[0] === v ? [v, source[1]] : [v];
+    for (const first of originals(backing.at(-2)))
+      for (const last of originals(backing.at(-1)))
+        for (const item of buckets.get(first + " " + last) || []) {
+          if (phrases) pool.set(item[0], item[1]);
+          else { const word = W.words[item]; pool.set(word, W.info.get(word)); }
+        }
   }
   const hasProfanity = SuggestionLanguage.hasProfanity;
   function resolveLine(text, W, readings, compress) {
@@ -347,7 +430,15 @@ window.SoundSearch = (() => {
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
-    const result = { ...query, performedLast:alt?.last||last, rows: [], phraseError:false };
+    const syllableOpening = focus === "First syllable";
+    const detailedOpening = syllableOpening || focus === "Opening vowel" || focus === "Alliteration";
+    const beginning = focus === "Beginning" || detailedOpening;
+    const echo = focus === "Vowel echoes";
+    const onsets = syllableOpening ? knownOnsets(W) : null;
+    const opening = (raw, adjusted, firstEnd) => openingKey(
+      firstEnd ? adapt(raw.slice(0, firstEnd)) : adjusted, focus, isV, strip, onsets);
+    const openingMissing = beginning && query.tokens.length > 1 && !query.firstEnd;
+    const result = { ...query, performedLast:alt?.last||last, rows: [], phraseError:false, openingMissing };
     const perfWord = result.performedLast, perf = W.lex.performance[perfWord];
     if (perf && !query.missing.length && !query.estimated && variants.length) {
       const prefix=variants[0].slice(0,query.finalStart||0);
@@ -420,6 +511,11 @@ window.SoundSearch = (() => {
         beat = pattern(target),
         queryFinal = CompoundBoundaryReview.recordedFinal(original,query.finalStart),
         suffix = end.map(strip).join(" ");
+      const backing = target.filter(isV).map(strip);
+      const echoTarget = echo && echoKey(target);
+      const initial = beginning && !openingMissing ? strip(target[0]) : "";
+      const targetOpening = detailedOpening && !openingMissing ? opening(original, target, query.firstEnd) : "";
+      if (mode === "Rhymes only" && ((echo && !echoTarget) || (beginning && !initial) || (detailedOpening && !targetOpening))) continue;
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
         secondary > 0 ? end.slice(secondary).map(strip).join(" ") : "";
@@ -477,9 +573,10 @@ window.SoundSearch = (() => {
           const anchor = sustainedVowel(target);
           if (anchor) for (const [key, ids] of W.idx.asson)
             if (sustainedBucket(key, anchor, o.accent)) collect(ids);
+        } else if (echo) {
+          if (echoTarget) collectEchoes(W, pool, backing, o.accent);
         } else if (
-          focus === "Beginning" ||
-          focus === "Alliteration" ||
+          beginning ||
           focus === "Embedded" ||
           o.accent
         ) {
@@ -488,8 +585,8 @@ window.SoundSearch = (() => {
             if (
               record.conf !== "g2p" &&
               record.prons.some((p) =>
-                focus === "Beginning" || focus === "Alliteration"
-                  ? strip(p[0]) === strip(target[0])
+                beginning
+                  ? !!initial && strip(adapt(p)[0]) === initial
                   : focus === "Embedded"
                     ? p.some((x) => strip(x) === strip(end[0]))
                     : wide >= 60 ||
@@ -528,7 +625,9 @@ window.SoundSearch = (() => {
               pool.set(w, W.info.get(w));
           }
         }
-        if (phrases)
+        if (phrases && echo) {
+          if (echoTarget) collectEchoes(W, pool, backing, o.accent, phrases);
+        } else if (phrases)
           for (const [v, items] of phrases)
             if (
               v === k.asson ||
@@ -622,14 +721,23 @@ window.SoundSearch = (() => {
             } else if (focus === "Singing") {
               strength = sustainedMatch(target, ph);
               if (strength) type = strength === 86 ? "Sustained vowel" : "Approximate vowel glide";
-            } else if (focus === "Alliteration") {
-              const onset = (p) => p.slice(0, p.findIndex(isV)).join(" ");
-              if (onset(target) && onset(ph) === onset(target)) {
+            } else if (echo) {
+              if (echoTarget && echoKey(ph) === echoTarget) {
+                type = "Vowel echo";
+                let run = 0;
+                while (run < Math.min(target.length, ph.length, 7) &&
+                       strip(target.at(-1 - run)) === strip(ph.at(-1 - run))) run++;
+                strength = 35 + 5 * run + (beat.slice(-2) === meter.slice(-2) ? 8 : 0);
+              }
+            } else if (detailedOpening) {
+              if (targetOpening && strip(ph[0]) === initial &&
+                  (!(phrase && parts.length > 1) || record.firstEnd) &&
+                  opening(raw, ph, record.firstEnd) === targetOpening) {
                 strength = 86;
-                type = "Alliteration";
+                type = focus;
               }
             } else if (focus === "Beginning") {
-              if (strip(target[0]) === strip(ph[0])) {
+              if (initial && strip(ph[0]) === initial) {
                 type = "Beginning";
                 strength =
                   strip(target[1] || "") === strip(ph[1] || "") ? 86 : 66;
@@ -764,8 +872,7 @@ window.SoundSearch = (() => {
           }
           if (strength && o.classification && type !== o.classification)
             continue;
-          const backing = target.filter(isV).map(strip),
-            other = ph.filter(isV).map(strip);
+          const other = ph.filter(isV).map(strip);
           let shared = 0;
           while (
             shared < Math.min(backing.length, other.length) &&
@@ -806,6 +913,7 @@ window.SoundSearch = (() => {
               syl,
               m,
               shared,
+              opening: strength && detailedOpening ? targetOpening : "",
               on,
               type,
               strength,
