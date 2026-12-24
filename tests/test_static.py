@@ -195,7 +195,8 @@ def test_full_brand_across_development_surfaces(browser, site_url, scope):
         manifest = page.evaluate("async () => (await fetch('manifest.webmanifest')).json()")
         assert manifest["name"] == brand + (" · Test" if scope else "")
         assert manifest["short_name"] == ("Sound Similar Test" if scope else "Sound Similar")
-        assert manifest["id"] == manifest["scope"] == manifest["start_url"] == "./"
+        assert manifest["id"] == ("/words-that-kind-of-sound-similar-test" if scope else "./")
+        assert manifest["scope"] == manifest["start_url"] == "./"
         if scope:
             expect(page.locator(".testflag")).to_contain_text("Phone test")
         for tab in ("#t-line", "#t-pad", "#t-rhymes"):
@@ -10622,3 +10623,50 @@ def test_masked_ai_candidates_restore_without_request(browser, site_url, scope):
         assert len(calls)==2
         expect(pad).to_have_value(draft)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("width",[320,360,412])
+def test_pwa_local_manifest_and_offline_start_urls(browser,site_url,width):
+    """Local eligibility diagnostics, not an OS-level install claim."""
+    from urllib.parse import urljoin
+    with browser.new_context(viewport={"width":width,"height":780},is_mobile=True,has_touch=True) as context:
+        for scope in ("","phone/"):
+            base=site_url+scope
+            page=context.new_page()
+            page.goto(base)
+            page.evaluate("window.RHYME_READY")
+            page.evaluate("navigator.serviceWorker.ready")
+            page.reload()
+            page.wait_for_function("!!navigator.serviceWorker.controller")
+            report=context.new_cdp_session(page).send("Page.getAppManifest")
+            assert report["errors"]==[]
+            parsed=report["manifest"]
+            assert parsed["id"]==urljoin(base,"/words-that-kind-of-sound-similar-test" if scope else "/")
+            assert parsed["scope"]==parsed["startUrl"]==base
+            assert parsed["display"]=="kStandalone"
+            result=page.evaluate("""async()=>{const manifest=(await (await fetch('manifest.webmanifest')).json());
+              const icons=[];
+              for(const i of manifest.icons){const response=await fetch(i.src);
+                const image=await createImageBitmap(await response.blob());
+                icons.push({size:image.width+'x'+image.height,purpose:i.purpose,status:response.status});
+                image.close();}
+              return {secure:isSecureContext,controller:navigator.serviceWorker.controller.scriptURL,
+                icons,scope:(await navigator.serviceWorker.getRegistration()).scope};
+            }""")
+            assert result["secure"] and result["scope"]==base
+            assert result["controller"]==urljoin(base,"sw.js")
+            assert {(x["size"],x["purpose"],x["status"]) for x in result["icons"]}=={
+                ("192x192","any",200),("512x512","any",200),
+                ("192x192","maskable",200),("512x512","maskable",200)}
+            page.close()
+        context.set_offline(True)
+        for scope in ("","phone/"):
+            page=context.new_page()
+            page.goto(site_url+scope)
+            page.evaluate("window.RHYME_READY")
+            page.fill("#q","forget")
+            page.press("#q","Enter")
+            expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+            expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+            assert page.evaluate("!!navigator.serviceWorker.controller")
+            page.close()

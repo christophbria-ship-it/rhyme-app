@@ -1,0 +1,36 @@
+name: PWA installability
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - '.github/workflows/pwa-installability.yml'
+      - 'tools/audit_pwa_installability.py'
+      - 'static/manifest.webmanifest'
+      - 'build_phone.py'
+      - 'static/icons/**'
+      - 'phone/static/icons/**'
+  workflow_dispatch:
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install 'playwright==1.65.0'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-1.65.0-${{ runner.os }}-pwa-full-chromium
+      - name: Install full Chromium
+        timeout-minutes: 8
+        run: python -m playwright install chromium --no-shell
+      - name: Build isolated test app
+        timeout-minutes: 4
+        env:
+          RHYMER_AI_URL: https://rhymer-ai.mock.invalid
+        run: python build_index.py && python build_static.py
+      - name: Install and launch both PWAs in disposable profile
+        timeout-minutes: 4
+        run: xvfb-run -a python tools/audit_pwa_installability.py

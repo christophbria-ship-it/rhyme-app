@@ -1,6 +1,6 @@
 """Build the isolated phone preview after hashing the stable site."""
 from pathlib import Path
-import shutil, subprocess, sys, tempfile
+import json, shutil, subprocess, sys, tempfile
 
 
 def build(root, out):
@@ -24,6 +24,13 @@ def build(root, out):
         html = js / "index.html"
         html.write_text(html.read_text().replace("<body>", '<body><div class="testflag">Phone test · Separate drafts</div>').replace('</body>', '<script src="drafts.js"></script></body>'))
         manifest = js / "manifest.webmanifest"
-        manifest.write_text(manifest.read_text().replace('Sound Similar"', 'Sound Similar Test"').replace('Similar . Com"', 'Similar . Com · Test"'))
+        metadata = json.loads(manifest.read_text())
+        metadata["name"] += " · Test"
+        metadata["short_name"] += " Test"
+        # Manifest IDs resolve against the start URL origin, not against
+        # the manifest's folder. "./" otherwise aliases the primary app.
+        # Preserve the established primary identity; isolate the phone test.
+        metadata["id"] = "/words-that-kind-of-sound-similar-test"
+        manifest.write_text(json.dumps(metadata, indent=2) + "\n")
         subprocess.run([sys.executable, str(work / "build_static.py")], cwd=work, check=True)
         shutil.copytree(work / "site", out / "phone")
