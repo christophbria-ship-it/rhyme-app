@@ -447,6 +447,37 @@ window.songSheet = (() => {
     search();
     scrollTo(0, 0);
   }
+  // Personal results depend on both the draft and its performed readings.
+  // Refresh only the submitted query. An unfinished search stays in the input.
+  let personalStale = false;
+  function invalidatePersonalResults() {
+    if (value("kind") !== "My lyric lines") return;
+    if (!personalStale) {
+      // Stop delayed results and pagination from restoring a deleted line.
+      personalStale = true;
+      ctrl?.abort();
+      listener?.disconnect();
+      results.replaceChildren();
+      results.onclick = null;
+    }
+    if (!expanded.size) return;
+    // A writer can leave the app from the pad without returning to search.
+    // Remove deleted lines from the saved selections at edit time.
+    const lines = new Set(pad.value.split("\n").map(line => line.trim()));
+    const previous = expanded.size;
+    for (const word of expanded) {
+      if (!lines.has(word)) expanded.delete(word);
+    }
+    if (expanded.size !== previous) persist();
+  }
+  addEventListener("hashchange", () => {
+    if (!personalStale || document.body.dataset.tab !== "rhymes" ||
+        !prior || value("kind") !== "My lyric lines") return;
+    ctrl?.abort();
+    ctrl = new AbortController();
+    returning = snapshot();
+    find(prior, ctrl.signal);
+  });
   function offerRetry(word) {
     const retry = document.createElement("button");
     retry.type = "button";
@@ -510,6 +541,7 @@ window.songSheet = (() => {
     listener?.disconnect();
     results.replaceChildren();
     try {
+      personalStale = false;
       const data = await SoundSearch.run(word, {
         ...filter,
         lyrics: pad.value,
@@ -552,7 +584,7 @@ window.songSheet = (() => {
         ["Phrases", "My lyric lines"].includes(filter.kind) ||
         filter.focusSound !== "End rhyme";
       if (filter.mode === "Related words only") rows = data.rows;
-      if (variants.length) rememberSearch(word);
+      if (variants.length && !restoring) rememberSearch(word);
       const notes = [
         filter.mode !== "Related words only" &&
         rhymeView === "all" &&
@@ -633,6 +665,14 @@ window.songSheet = (() => {
         results.append(explore);
       }
       expanded = new Set(restoring ? resume.expanded : []);
+      if (expanded.size && filter.kind === "My lyric lines") {
+        // History can predate a pad edit or a pronunciation change.
+        const retained = new Set();
+        for (const row of rows) {
+          if (expanded.has(row.word)) retained.add(row.word);
+        }
+        expanded = retained;
+      }
       index = 0;
       const more = document.createElement("button");
       more.className = "ghost next";
@@ -1029,14 +1069,29 @@ window.songSheet = (() => {
     const button = e.target.closest("[data-search]");
     if (button) go(button.dataset.search);
   });
-  $("#bankBox").insertAdjacentHTML("beforeend", '<button class="ghost" id="undoSave" disabled>Undo</button>');
+  $("#bankBox").insertAdjacentHTML("beforeend", '<button class="ghost" id="undoSave" disabled>Undo word change</button>');
+  const sameItems = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   let undo;
-  function beforeBank() {
-    undo = bankRead();
+  function beforeBank(next, previous=bankRead()) {
+    if (sameItems(previous, next)) return;
+    undo = {previous, next};
     $("#undoSave").disabled = false;
+    $("#undoSave").textContent = "Undo word change";
   }
-  $("#undoSave").onclick = () => { if (undo) bankWrite(undo); };
-  setupCollections({bankRead, bankWrite});
+  $("#undoSave").onclick = () => {
+    if (!undo) return;
+    if (!sameItems(bankRead(), undo.next)) {
+      renderBank();
+      $("#undoSave").disabled = true;
+      collections.report("Saved words changed elsewhere. Kept the latest words.");
+      return;
+    }
+    const redo = undo.redo;
+    bankWrite(undo.previous);
+    undo.redo = !redo;
+    $("#undoSave").textContent = redo ? "Undo word change" : "Redo word change";
+  };
+  const collections = setupCollections({bankRead, bankWrite});
   $("#padStats").insertAdjacentHTML(
     "afterend",
     '<details id="beats"><summary>Cadence & repeated words</summary><div></div></details>',
@@ -1127,6 +1182,7 @@ window.songSheet = (() => {
     previous = null;
   function rememberPad() {
     if (lastPad !== pad.value) {
+      invalidatePersonalResults();
       previous = lastPad;
       lastPad = pad.value;
       undoPad.disabled = false;

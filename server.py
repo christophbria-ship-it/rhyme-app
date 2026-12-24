@@ -109,7 +109,13 @@ class H(BaseHTTPRequestHandler):
             if not f.startswith(os.path.join(ROOT, "static")) or not os.path.isfile(f):
                 return self.send(404, b"not found", "text/plain")
             ct = {"html": "text/html", "js": "application/javascript", "css": "text/css"}.get(f.rsplit(".", 1)[-1], "application/octet-stream")
-            self.send(200, open(f, "rb").read(), ct + "; charset=utf-8")
+            with open(f, "rb") as stream:
+                body = stream.read()
+            if path == "app.js":
+                # Match the static builds' shared word-bank runtime assembly.
+                with open(os.path.join(ROOT, "static", "word-bank.js"), "rb") as stream:
+                    body = stream.read() + body
+            self.send(200, body, ct + "; charset=utf-8")
         except ValueError as e:
             self.send(400, {"error": str(e)})
         except Exception as e:

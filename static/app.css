@@ -238,3 +238,7 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
 #padGuide p{line-height:1.55;margin:0 0 .8rem}
 
 #padStats button.ghost, #themebar button.ghost {min-height:48px;max-width:100%}
+
+/* Personal lyric favorites retain and display the entire saved line. */
+.bankitem[data-kind="line"]{flex-wrap:wrap;border-radius:12px;max-width:100%;min-width:0}
+.bankitem[data-kind="line"] .banktxt{flex:1 0 100%;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;text-overflow:unset}

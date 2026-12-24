@@ -240,18 +240,38 @@ const savedPlan=localStorage.getItem('rhymer-plan');if(savedPlan)$('#padPlan').v
 $('#padPlan').addEventListener('input',()=>{localStorage.setItem('rhymer-plan',$('#padPlan').value);clearTimeout(padTimer);padTimer=setTimeout(padAnalyze,180)});
 // ---------------- word bank (separate from rhymer-pad) ----------------
 const BANK_KEY='rhymer-bank';
-let bankSet=new Set();
-function bankRead(){try{const a=JSON.parse(localStorage.getItem(BANK_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&x.text&&x.text.length<=200):[]}catch(e){return []}}
-function bankHas(text){return bankSet.has(String(text||'').toLowerCase())}
-function renderBank(){const a=bankRead();bankSet=new Set(a.map(x=>x.text.toLowerCase()));
-  const html=a.length?a.map(x=>`<span class="bankitem"><span class="banktxt">${esc(x.text)}</span><button type="button" class="ghost bcopy" data-copy="${esc(x.text)}">Copy</button><button type="button" class="ghost bins" data-insert="${esc(x.text)}" data-kind="${esc(x.kind||'word')}">Insert</button><button type="button" class="star on" data-save="${esc(x.text)}" data-kind="${esc(x.kind||'word')}" aria-pressed="true" aria-label="Remove from word bank">★</button></span>`).join(''):'<p class="hint">Nothing saved yet. Tap ★ on a rhyme, phrase, or line.</p>';
+let bankSet=new Set(), bankMessage="";
+const bankState=createWordBank(BANK_KEY,message=>{
+  if(message!==undefined)bankMessage=message;
+  renderBank();
+});
+for(const id of ['bankBox','padBankBox']){
+  document.getElementById(id)?.insertAdjacentHTML('beforeend',
+    '<p role="status" data-bank-status hidden></p><div data-bank-pending hidden>'+
+    '<p>Unsaved word-bank edits are only in this tab. Download them before leaving.</p>'+
+    '<button type="button" class="ghost" data-bank-retry>Retry word bank</button> '+
+    '<button type="button" class="ghost" data-bank-download>Download unsaved words</button> '+
+    '<button type="button" class="ghost" data-bank-discard>Discard unsaved words</button></div>');
+}
+document.querySelectorAll('[data-bank-retry]').forEach(b=>b.onclick=()=>bankState.flush());
+document.querySelectorAll('[data-bank-download]').forEach(b=>b.onclick=()=>downloadText('unsaved-word-bank.json',JSON.stringify(bankState.exportEdits(),null,2)));
+document.querySelectorAll('[data-bank-discard]').forEach(b=>b.onclick=()=>{
+  if(!bankState.busy()&&confirm('Discard word-bank edits kept only in this tab?'))bankState.discard();
+});
+
+function bankRead(){return bankState.snapshot()}
+function bankHas(text,kind){return bankSet.has(bankIdentity(String(text||''),kind))}
+function renderBank(){const a=bankRead();bankSet=new Set(a.map(x=>bankIdentity(x.text,x.kind)));
+  const html=a.length?a.map(x=>`<span class="bankitem" data-kind="${esc(x.kind||'word')}"><span class="banktxt">${esc(x.text)}</span><button type="button" class="ghost bcopy" data-copy="${esc(x.text)}">Copy</button><button type="button" class="ghost bins" data-insert="${esc(x.text)}" data-kind="${esc(x.kind||'word')}">Insert</button><button type="button" class="star on" data-save="${esc(x.text)}" data-kind="${esc(x.kind||'word')}" aria-pressed="true" aria-label="Remove from word bank">★</button></span>`).join(''):'<p class="hint">Nothing saved yet. Tap ★ on a rhyme, phrase, or line.</p>';
   ['#bankList','#padBank'].forEach(id=>{const n=$(id);if(n)n.innerHTML=html});
   const n=a.length;const c=$('#bankCount');if(c)c.textContent=String(n);const c2=$('#padBankCount');if(c2)c2.textContent=String(n);
-  document.querySelectorAll('.star[data-save]').forEach(s=>{const on=bankHas(s.dataset.save);s.classList.toggle('on',on);s.setAttribute('aria-pressed',on?'true':'false');s.setAttribute('aria-label',on?'Remove from word bank':'Save to word bank')})}
-function bankWrite(a){window.songSheet?.beforeBank();localStorage.setItem(BANK_KEY,JSON.stringify(a));renderBank()}
-function bankToggle(text,kind){text=String(text||'').trim().slice(0,200);if(!text)return;const a=bankRead();const i=a.findIndex(x=>x.text.toLowerCase()===text.toLowerCase());
-  if(i>=0)a.splice(i,1);else a.unshift({text,kind:kind||'word'});bankWrite(a)}
-function starBtn(text,kind){const on=bankHas(text);return `<button type="button" class="star${on?' on':''}" data-save="${esc(text)}" data-kind="${kind||'word'}" aria-pressed="${on}" aria-label="${on?'Remove from word bank':'Save to word bank'}">★</button>`}
+  document.querySelectorAll('.star[data-save]').forEach(s=>{const on=bankHas(s.dataset.save,s.dataset.kind);s.classList.toggle('on',on);s.setAttribute('aria-pressed',on?'true':'false');s.setAttribute('aria-label',on?'Remove from word bank':'Save to word bank')});
+  document.querySelectorAll('[data-bank-status]').forEach(n=>{n.textContent=bankMessage;n.hidden=!bankMessage});
+  document.querySelectorAll('[data-bank-pending]').forEach(n=>{n.hidden=!bankState.unsaved()});
+}
+function bankWrite(a){return bankState.replace(a,(next,previous)=>window.songSheet?.beforeBank(next,previous))}
+function bankToggle(text,kind){return bankState.toggle(text,kind,(next,previous)=>window.songSheet?.beforeBank(next,previous))}
+function starBtn(text,kind){const on=bankHas(text,kind);return `<button type="button" class="star${on?' on':''}" data-save="${esc(text)}" data-kind="${kind||'word'}" aria-pressed="${on}" aria-label="${on?'Remove from word bank':'Save to word bank'}">★</button>`}
 function insertIntoPad(text,kind){const el=pad;const i=el.selectionStart??el.value.length,j=el.selectionEnd??i;const before=el.value.slice(0,i),after=el.value.slice(j);let chunk;
   if(kind==='word'){const L=before&&!/\s$/.test(before)?' ':'';const R=after&&!/^\s/.test(after)?' ':'';chunk=L+text+R}
   else{const lead=before&&!before.endsWith('\n')?'\n':'';const trail=after===''||after.startsWith('\n')?'':'\n';chunk=lead+text+trail}

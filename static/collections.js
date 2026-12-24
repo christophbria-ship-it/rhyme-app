@@ -30,7 +30,7 @@ function setupCollections({bankRead, bankWrite}) {
       const entries = JSON.parse(raw ?? "[]");
       if (!Array.isArray(entries) || entries.some(pair =>
           !Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== "string" ||
-          !Array.isArray(pair[1]) || pair[1].some(item => typeof item?.text !== "string")) ||
+          !Array.isArray(pair[1]) || pair[1].some(item => typeof item?.text !== "string" || !item.text.trim() || item.text.length>10000)) ||
           new Map(entries).size !== entries.length)
         throw new TypeError("Invalid saved collections");
       durable = new Map(entries);
@@ -60,7 +60,7 @@ function setupCollections({bankRead, bankWrite}) {
       btn.style.overflowWrap = "anywhere";
       btn.style.maxWidth = "100%";
       btn.textContent = "Load " + name + " (" + items.length + ")";
-      btn.onclick = () => {
+      btn.onclick = async () => {
         const state = read();
         if (state.reason === "malformed") {
           report("Could not read collections. Existing data was left untouched.");
@@ -72,9 +72,9 @@ function setupCollections({bankRead, bankWrite}) {
           return;
         }
         try {
-          bankWrite(items);
+          const saved = await bankWrite(items);
           $("collection").value = name;
-          report("Loaded " + name + (pending.has(name) ? " (this tab only)" : ""));
+          report("Loaded " + name + (pending.has(name)||!saved ? " (this tab only)" : ""));
         } catch (error) {
           window.deviceHealth?.log("Collection load", error);
           report("Could not load into the word bank. The collection is retained.");
@@ -230,7 +230,6 @@ function setupCollections({bankRead, bankWrite}) {
   };
   addEventListener("storage", e => {
     if (e.key === key || e.key === null) { read(); show(); }
-    if (e.key === BANK_KEY || e.key === null) renderBank();
   });
   const state = read();
   show();

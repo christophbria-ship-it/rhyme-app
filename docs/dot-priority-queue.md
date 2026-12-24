@@ -105,4 +105,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 75 | 12.31 | ✅ P178 — 24 queries, 88 judged positives per format, ranked recall and raw-source disagreement recorded |
 | 76 | 12.37 | ✅ P179 — all eight assessed under same fixed rubric; four accessible, four unmeasured, mixed/strict separate |
 | 77 | 17.17 | ✅ P180 — serialized collection writes, pending per-name recovery, conflicts retained/downloadable, 57 final repeated browser tests |
-| 78 | 17.61 | Review retention of personal lines and word-bank edits across tabs, interrupted writes and reload |
+| 78 | 17.61 | ✅ P181 — preserve full saved lyric lines, concurrent/failure-safe word bank, preview refresh and stale undo; 96 browser checks |
+| 79 | 12.32 | Measure search speed on fixed representative simulated device profiles; retain adverse latency |

@@ -9060,3 +9060,227 @@ def test_collection_waiting_lock_times_out_without_losing_edit(browser, site_url
         b.tap("#retryCollections")
         expect(b.locator("#collectionPending")).to_be_hidden()
         assert b.evaluate("key=>Object.fromEntries(JSON.parse(localStorage.getItem(key)))",key)=={"Waiting":[]}
+
+
+def _personal_bank_search(page, text, *, query="night"):
+    page.tap("#t-pad")
+    page.fill("#pad",text)
+    page.tap("#t-rhymes")
+    page.fill("#q",query)
+    page.press("#q","Enter")
+    expect(page.locator("#status strong")).to_have_text(query)
+    if not page.locator("#filters").evaluate("e=>e.open"):
+        page.tap("#filters summary")
+    page.select_option("#kind","My lyric lines")
+    page.tap("#filters summary")
+    expect(page.locator("#status")).to_have_attribute("data-state","done")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_personal_bank_retains_long_lines_across_offline_visits_and_reload(browser, site_url, scope):
+    line = ("I heard the words again and again " * 8) + "until the light"
+    assert len(line)>200
+    key = "phone-rhymer-bank" if scope else "rhymer-bank"
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        p=ctx.new_page()
+        p.goto(site_url+scope+"?w=night")
+        expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+        p.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        _personal_bank_search(p,line)
+        star=p.locator("#results .star[data-kind=line]")
+        expect(star).to_have_count(1)
+        star.tap()
+        expect(star).to_have_attribute("aria-pressed","true")
+        p.wait_for_function("""([key,line])=>JSON.parse(localStorage.getItem(key)||"[]")
+            .some(item=>item.kind==="line"&&item.text===line)""",arg=[key,line],timeout=5000)
+        p.tap("#t-pad")
+        p.fill("#pad","Another light")
+        p.tap("#t-rhymes")
+        expect(p.locator("#results")).not_to_contain_text(line)
+        p.locator("#bankBox summary").tap()
+        expect(p.locator("#bankList .banktxt")).to_have_text(line)
+        p.fill("#q","rain")
+        p.press("#q","Enter")
+        expect(p.locator("#status strong")).to_have_text("rain")
+        p.go_back()
+        expect(p.locator("#status strong")).to_have_text("night")
+        expect(p.locator("#bankList .banktxt")).to_have_text(line)
+        p.reload()
+        expect(p.locator("#bankCount")).to_have_text("1",timeout=30000)
+        expect(p.locator("#bankList .banktxt")).to_have_text(line)
+        assert p.evaluate("key=>JSON.parse(localStorage.getItem(key))",key)==[{"text":line,"kind":"line"}]
+        p.tap("#t-pad")
+        p.fill("#pad","")
+        if not p.locator("#padBankBox").evaluate("e=>e.open"):
+            p.tap("#padBankBox summary")
+        p.locator("#padBank .bins").tap()
+        expect(p.locator("#pad")).to_have_value(line)
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_personal_bank_failed_write_merges_other_tab_and_reloads(browser, site_url, scope):
+    key = "phone-rhymer-bank" if scope else "rhymer-bank"
+    lines = ["I wait for light","We fight","The sky is bright"]
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        a,b=ctx.new_page(),ctx.new_page()
+        for p in (a,b):
+            p.goto(site_url+scope+"?w=night")
+            expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+            p.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        for p in (a,b):
+            _personal_bank_search(p,"\n".join(lines))
+            expect(p.locator("#results .star[data-kind=line]")).to_have_count(3)
+        a.evaluate("""key=>{
+          window.savedBankWrite=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(k,v){
+            if(k===key)throw new DOMException("Full","QuotaExceededError");
+            return window.savedBankWrite.call(this,k,v);
+          }
+        }""",key)
+        def save(p,line):
+            star=p.locator(f'#results .star[data-save="{line}"]')
+            star.tap()
+            expect(star).to_have_attribute("aria-pressed","true")
+        save(a,lines[0])
+        save(b,lines[1])
+        b.wait_for_function("""([key,line])=>JSON.parse(localStorage.getItem(key)||"[]").some(x=>x.text===line)""",arg=[key,lines[1]])
+        a.evaluate("()=>{Storage.prototype.setItem=window.savedBankWrite}")
+        save(a,lines[2])
+        a.wait_for_function("""([key,lines])=>{
+          const saved=JSON.parse(localStorage.getItem(key)||"[]");
+          return saved.length===3&&lines.every(line=>saved.some(x=>x.text===line&&x.kind==="line"));
+        }""",arg=[key,lines],timeout=5000)
+        for p in (a,b):
+            p.reload()
+            expect(p.locator("#bankCount")).to_have_text("3",timeout=30000)
+            assert set(p.locator("#bankList .banktxt").all_text_contents())==set(lines)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_personal_bank_simultaneous_saves_and_exact_case_identity(browser, site_url, scope):
+    key = "phone-rhymer-bank" if scope else "rhymer-bank"
+    lines=["I wait for light","I WAIT FOR LIGHT","We fight"]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as ctx:
+        a,b=ctx.new_page(),ctx.new_page()
+        for p in (a,b):
+            p.goto(site_url+scope+"?w=night")
+            expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+            p.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        for p in (a,b):
+            _personal_bank_search(p,"\n".join(lines))
+            expect(p.locator("#results .star[data-kind=line]")).to_have_count(3)
+        a.evaluate("""key=>{
+          window.bankLockHeld=false;
+          navigator.locks.request("word-bank-edit:"+key,()=>new Promise(resolve=>{
+            window.bankRelease=resolve;window.bankLockHeld=true;
+          }));
+        }""",key)
+        a.wait_for_function("window.bankLockHeld")
+        for p,line in ((a,lines[0]),(b,lines[1]),(b,lines[2])):
+            star=p.locator(f'#results .star[data-save="{line}"]')
+            star.tap()
+            expect(star).to_have_attribute("aria-pressed","true")
+        assert a.evaluate("key=>localStorage.getItem(key)",key) is None
+        a.evaluate("window.bankRelease()")
+        a.wait_for_function("""([key,lines])=>{
+          const stored=JSON.parse(localStorage.getItem(key)||"[]");
+          return stored.length===3&&lines.every(line=>stored.some(x=>x.text===line&&x.kind==="line"));
+        }""",arg=[key,lines])
+        for p in (a,b):
+            expect(p.locator("#bankCount")).to_have_text("3")
+        # Stale undo cannot erase favorites saved by a different tab.
+        a.locator("#bankBox summary").tap()
+        a.tap("#undoSave")
+        expect(a.locator("#collectionStatus")).to_contain_text("changed elsewhere")
+        assert len(a.evaluate("key=>JSON.parse(localStorage.getItem(key))",key))==3
+        # Removing one case variant must not remove the other.
+        a.locator(f'#results .star[data-save="{lines[0]}"]').tap()
+        expect(b.locator(f'#results .star[data-save="{lines[1]}"]')).to_have_attribute("aria-pressed","true")
+        b.wait_for_function("""([key,line])=>!JSON.parse(localStorage.getItem(key)||"[]").some(x=>x.text===line)""",arg=[key,lines[0]])
+        expect(b.locator("#bankCount")).to_have_text("2")
+        p=b
+        p.reload()
+        expect(p.locator("#bankCount")).to_have_text("2",timeout=30000)
+        assert set(p.locator("#bankList .banktxt").all_text_contents())==set(lines[1:])
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_personal_bank_pending_export_and_retry_when_storage_denied(browser, site_url, scope):
+    key = "phone-rhymer-bank" if scope else "rhymer-bank"
+    line="I hear the truth tonight"
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True,accept_downloads=True) as ctx:
+        p=ctx.new_page()
+        p.goto(site_url+scope+"?w=light")
+        expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+        p.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        _personal_bank_search(p,line,query="light")
+        p.evaluate("""key=>{
+          window.bankSavedGet=Storage.prototype.getItem;
+          Storage.prototype.getItem=function(k){
+            if(k===key)throw new DOMException("Denied","SecurityError");
+            return window.bankSavedGet.call(this,k);
+          }
+        }""",key)
+        p.locator("#results .star[data-kind=line]").tap()
+        expect(p.locator("#bankCount")).to_have_text("1")
+        p.locator("#bankBox summary").tap()
+        expect(p.locator("#bankBox [data-bank-status]")).to_contain_text("this tab only")
+        with p.expect_download() as download:
+            p.locator("#bankBox [data-bank-download]").tap()
+        data=json.loads(download.value.path().read_text())
+        assert data["bank"]==[{"text":line,"kind":"line"}]
+        assert data["pending"][0]["next"]=={"text":line,"kind":"line"}
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        p.evaluate("()=>{Storage.prototype.getItem=window.bankSavedGet}")
+        p.locator("#bankBox [data-bank-retry]").tap()
+        expect(p.locator("#bankBox [data-bank-pending]")).to_be_hidden()
+        p.wait_for_function("""([key,line])=>JSON.parse(localStorage.getItem(key)||"[]").some(x=>x.text===line)""",arg=[key,line])
+        p.reload()
+        expect(p.locator("#bankCount")).to_have_text("1",timeout=30000)
+        expect(p.locator("#bankList .banktxt")).to_have_text(line)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_word_bank_stale_collection_load_does_not_overwrite_newer_tab(browser, site_url, scope):
+    key = "phone-rhymer-bank" if scope else "rhymer-bank"
+    collection_key = "phone-song-collections" if scope else "song-collections"
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True,accept_downloads=True) as ctx:
+        a,b=ctx.new_page(),ctx.new_page()
+        for p in (a,b):
+            p.goto(site_url+scope+"?w=night")
+            expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+            p.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        a.evaluate("""key=>localStorage.setItem(key,JSON.stringify([["Draft",[{text:"Old line",kind:"line"}]]]))""",collection_key)
+        b.locator("#bankBox summary").tap()
+        expect(b.get_by_role("button",name="Load Draft (1)")).to_be_visible()
+        a.evaluate("""key=>{
+          window.bankHeld=false;
+          navigator.locks.request("word-bank-edit:"+key,()=>new Promise(resolve=>{
+            window.bankUnlock=resolve;window.bankHeld=true;
+          }));
+        }""",key)
+        a.wait_for_function("window.bankHeld")
+        a.locator("#results .star").first.tap()
+        saved_word=a.locator("#results .star").first.get_attribute("data-save")
+        expect(a.locator("#bankCount")).to_have_text("1")
+        b.get_by_role("button",name="Load Draft (1)").tap()
+        expect(b.locator("#bankList .banktxt")).to_have_text("Old line")
+        a.evaluate("window.bankUnlock()")
+        expect(b.locator("#bankBox [data-bank-status]")).to_contain_text("changed elsewhere")
+        expect(b.locator("#bankBox [data-bank-pending]")).to_be_visible()
+        assert b.evaluate("key=>JSON.parse(localStorage.getItem(key))",key)==[{"text":saved_word,"kind":"word"}]
+        with b.expect_download() as download:
+            b.locator("#bankBox [data-bank-download]").tap()
+        assert json.loads(download.value.path().read_text())["bank"]==[{"text":"Old line","kind":"line"}]
+        b.once("dialog",lambda d:d.accept())
+        b.locator("#bankBox [data-bank-discard]").tap()
+        expect(b.locator("#bankBox [data-bank-pending]")).to_be_hidden()
+        expect(b.locator("#bankList .banktxt")).to_have_text(saved_word)
+        b.reload()
+        expect(b.locator("#bankList .banktxt")).to_have_text(saved_word,timeout=30000)

@@ -25,6 +25,11 @@ json.dump({"rare": rare, "supplements": ADDITIONAL_READINGS, "contractions": CON
 for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest", "data-sources.html"):
     shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
+with open(os.path.join(OUT, "app.js"), "wb") as app:
+    for asset in ("word-bank.js", "app.js"):
+        with open(os.path.join(ROOT, "static", asset),"rb") as source:
+            shutil.copyfileobj(source,app)
+
 shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
 html = open(os.path.join(ROOT, "static", "index.html")).read()
 install_slot = "<!-- static-install-metadata -->"

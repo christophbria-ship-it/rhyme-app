@@ -1292,8 +1292,7 @@ window.songSheet = (() => {
   $("#bankBox").insertAdjacentHTML("beforeend", '<button class="ghost" id="undoSave" disabled>Undo word change</button>');
   const sameItems = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   let undo;
-  function beforeBank(next) {
-    const previous = bankRead();
+  function beforeBank(next, previous=bankRead()) {
     if (sameItems(previous, next)) return;
     undo = {previous, next};
     $("#undoSave").disabled = false;

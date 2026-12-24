@@ -651,7 +651,7 @@ Based on 86ef42b. Three local passes of 19 browser cases plus six widths each. S
 
 
 - [x] 17.60 Remove deleted personal results from saved expanded selections on edit or clear, including when leaving directly from the pad. · **P49**
-- [ ] 17.61 Review retention of personal lines across in-memory visits, the word bank and separate browser tabs, including interrupted writes and reload.
+- [x] 17.61 Review retention of personal lines across in-memory visits, the word bank and separate browser tabs, including interrupted writes and reload. · **P181**
 
 ### P49 · December 17, 2026
 
