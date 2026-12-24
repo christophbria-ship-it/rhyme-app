@@ -90,4 +90,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 60 | 2.27 | ✅ P163 — 16 reviewed Scottish English/Scots and cultural entries, seven new spellings, selectable regional readings |
 | 61 | 2.28 | ✅ P164 — 17 reviewed Irish-origin/Irish English entries, ten new spellings, plural and clean-filter safeguards |
 | 62 | 2.29 | ✅ P165 — 19 Australian vocabulary entries and documented variants, four new spellings |
-| 63 | 2.30 | Canadian English coverage: reviewed Canadian vocabulary and pronunciation variants |
+| 63 | 2.30 | ✅ P166 — 18 Canadian English/cultural entries and documented variants, four new spellings |
+| 64 | 2.31 | New Zealand English coverage: reviewed New Zealand vocabulary and pronunciation variants |

@@ -8426,3 +8426,52 @@ def test_verified_australian_english_readings_offline(browser, site_url, engine,
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_canadian_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="loonie toque tuque poutine parkade garburator eavestrough depanneur dépanneur serviette chesterfield washroom canuck hoser snowbird skookum mukluk toboggan".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=toonie")
+        expect(page.locator("#status strong")).to_have_text("toonie",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||!r.suggestions.includes(word))
+              throw Error("Unverified Canadian reading "+word);
+          }
+          for(const [a,b] of [["loonie","toonie"],["toque","tuque"],["poutine","routine"],["parkade","arcade"],["depanneur","dépanneur"],["serviette","get"],["hoser","poser"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+          const readings=W.info.get("toque").prons.map(p=>p.join(" "));
+          for(const [reading,yes,no] of [["T UW1 K","tuque","joke"],["T OW1 K","joke","tuque"]]){
+            const q=await SoundSearch.run("toque",{kind:"Words",range:0,pron:String(readings.indexOf(reading))});
+            if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))throw Error("Toque variant "+reading);
+          }
+          if(W.info.get("poutine").prons.map(p=>p.join(" ")).join("|")!=="P UW0 T IY1 N")throw Error("Poutine guess retained");
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        row=page.locator('#results [data-w="loonie"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Canadian English informal")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Canadian one-dollar coin")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["loonie"]["url"])
+        page.locator("#q").fill("toque")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("toque",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text="Canadian winter hat")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Chef's hat reading")).to_have_count(1)
+        original="Poutine at a dépanneur\nA loonie and a toonie\nA toque and a mukluk"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

@@ -3657,5 +3657,224 @@
       "B AA1 B IY0": "Documented nonrhotic reading",
       "B AA1 R B IY0": "Documented US rhotic reading"
     }
+  },
+  "loonie": {
+    "phones": "L UW1 N IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English informal",
+    "meaning": "A Canadian one-dollar coin.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/loonie"
+  },
+  "toque": {
+    "phones": "T UW1 K",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English and other English senses",
+    "meaning": "In Canada, a warm knitted winter hat; elsewhere, also a chef's tall hat.",
+    "source": "Collins English Dictionary; Dictionary of Canadianisms",
+    "url": "https://www.collinsdictionary.com/dictionary/english/tuque",
+    "alternate_phones": [
+      "T OW1 K"
+    ],
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "T UW1 K": "Canadian winter hat",
+      "T OW1 K": "Chef's hat reading"
+    }
+  },
+  "tuque": {
+    "phones": "T UW1 K",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English",
+    "meaning": "A knitted winter hat, also spelled toque.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/tuque"
+  },
+  "poutine": {
+    "phones": "P UW0 T IY1 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian cultural vocabulary",
+    "meaning": "A Quebec-origin dish of fries, cheese curds and gravy.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/poutine"
+  },
+  "parkade": {
+    "phones": "P AA0 R K EY1 D",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English",
+    "meaning": "A parking garage or multilevel parking facility.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/parkade",
+    "alternate_phones": [
+      "P AA1 K EY0 D"
+    ],
+    "expanded_readings": {
+      "P AA0 R K EY1 D": "Cambridge North American reading",
+      "P AA1 K EY0 D": "Collins UK reading"
+    }
+  },
+  "garburator": {
+    "phones": "G AA1 B AH0 R EY2 T AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English",
+    "meaning": "A food-waste grinding appliance attached to a sink drain.",
+    "source": "Collins English Dictionary; Dictionary of Canadianisms",
+    "url": "https://www.collinsdictionary.com/dictionary/english/garburator"
+  },
+  "eavestrough": {
+    "phones": "IY1 V Z T R AA2 F",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English",
+    "meaning": "A gutter that collects rainwater along the edge of a roof.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/eavestrough"
+  },
+  "depanneur": {
+    "phones": "D EH2 P AH0 N ER1",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English · Quebec",
+    "meaning": "A convenience store in Quebec; also spelled dépanneur.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/depanneur"
+  },
+  "dépanneur": {
+    "phones": "D EH2 P AH0 N ER1",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English · Quebec",
+    "meaning": "Accented spelling of depanneur, a convenience store.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/depanneur"
+  },
+  "serviette": {
+    "phones": "S ER2 V IY0 EH1 T",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian and British English",
+    "meaning": "A table napkin.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/serviette"
+  },
+  "chesterfield": {
+    "phones": "CH EH1 S T ER0 F IY0 L D",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English and other English senses",
+    "meaning": "In Canadian usage, a sofa or couch.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/chesterfield"
+  },
+  "washroom": {
+    "phones": "W AA1 SH R UW0 M",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian and US English",
+    "meaning": "A restroom or toilet room.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/washroom"
+  },
+  "canuck": {
+    "phones": "K AH0 N AH1 K",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian and US informal demonym",
+    "meaning": "A Canadian person; the term can be affectionate within Canada but may be derogatory in some contexts.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/canuck",
+    "display": "Canuck",
+    "prefer_reviewed": true,
+    "excluded_phones": [
+      "K EY1 N AH0 K"
+    ]
+  },
+  "hoser": {
+    "phones": "HH OW1 Z ER0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian English slang",
+    "meaning": "An informal, usually humorous or mildly insulting term for a foolish person.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/hoser"
+  },
+  "snowbird": {
+    "phones": "S N OW1 B ER0 D",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "North American English · Canadian usage",
+    "meaning": "A person who migrates to a warmer region for the winter; also used for certain birds.",
+    "source": "Cambridge Dictionary; Dictionary of Canadianisms",
+    "url": "https://dchp.arts.ubc.ca/entries/snowbird"
+  },
+  "skookum": {
+    "phones": "S K UW1 K AH0 M",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Canadian and Pacific Northwest US dialect",
+    "meaning": "Strong, impressive or excellent; a word of Chinook Jargon origin.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/skookum"
+  },
+  "mukluk": {
+    "phones": "M AH1 K L AH0 K",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Canadian and Arctic North American vocabulary",
+    "meaning": "A traditional soft winter boot associated with Arctic Indigenous clothing.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/mukluk"
+  },
+  "toboggan": {
+    "phones": "T AH0 B AA1 G AH0 N",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Canadian-origin North American vocabulary",
+    "meaning": "A long sled; to ride a sled of this kind.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/toboggan"
   }
 }

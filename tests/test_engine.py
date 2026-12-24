@@ -670,3 +670,23 @@ def test_verified_australian_english_readings(engine):
     for a,b in [("chook","look"),("dunny","funny"),("bikkie","bickie"),("tradie","lady"),("sook","book"),("strewth","truth"),("esky","pesky")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_canadian_english_readings(engine):
+    from build_index import REVIEWED_WORDS, DOCUMENTED_WORDS
+    terms="loonie toque tuque poutine parkade garburator eavestrough depanneur dépanneur serviette chesterfield washroom canuck hoser snowbird skookum mukluk toboggan".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert "Canadian" in entry["register"]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])==set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    assert "toonie" in DOCUMENTED_WORDS and engine.verified_result_word("toonie")
+    assert engine.info["poutine"]["prons"]==["P UW0 T IY1 N"]
+    assert engine.info["serviette"]["prons"]==["S ER2 V IY0 EH1 T"]
+    assert engine.info["canuck"]["prons"]==["K AH0 N AH1 K"]
+    assert engine.info["toque"]["prons"]==["T UW1 K","T OW1 K"]
+    for a,b in [("loonie","toonie"),("toque","tuque"),("poutine","routine"),("parkade","arcade"),("depanneur","dépanneur"),("serviette","get"),("hoser","poser")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
