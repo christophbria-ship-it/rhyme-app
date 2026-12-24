@@ -712,7 +712,7 @@ Based on ccc0641. Three runs each of 227 Python tests, 25 Chromium test function
 Based on c4c1ce1. Three passes on 9254887d7e78 covered ten Chromium test functions, 500 moved doubles, 2,000 single edits and nine exhaustive comparisons each. See [acceptance evidence](acceptance.md). The wider 17.77 review remains open.
 
 - [x] 17.81 Avoid scanning the word dictionary on the first echo request. Verify every pair bucket and preserve ranked results for twenty queries under nine settings. · **P57**
-- [ ] 17.82 Profile cold dictionary startup, the additional retained memory before echo use and variable PinPen switch time on slower devices. Measure first usable input separately from first rendered results.
+- [x] 17.82 Profile cold dictionary startup, the additional retained memory before echo use and variable PinPen switch time on slower devices. Measure first usable input separately from first rendered results. · **P187**
 
 ### P57 · December 17, 2026
 

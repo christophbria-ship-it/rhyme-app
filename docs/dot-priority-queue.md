@@ -113,4 +113,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 **Prerequisite before #82:** P185 repaired and verified the word-bank save/navigation regression found at P181/P182 (48 browser checks). No extra checklist box; hosted rerun pending.
 
 | 82 | 17.25 | ✅ P186 — unknown readings, held-note parity, alternate reading comparison and explicit analysis caveat |
-| 83 | 17.82 | Profile cold dictionary startup, echo index retention and accent switch timings, separate input ready from results |
+| 83 | 17.82 | ✅ P187 — six eager/lazy startup and echo profiles, 39 matching probes, quantified memory/first-use tradeoff and PinPen outliers |
+| 84 | 17.84 | Isolate remaining cold-load and render phases, including long main-thread tasks |
