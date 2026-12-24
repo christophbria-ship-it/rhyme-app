@@ -154,4 +154,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 116 | 9.1 | ✅ P222 — same-strength ending diversification with explicit six-point limit in both engines; 224 paired cohorts, phone never mind variety 2→10, 51 final browser checks |
 | 117 | 9.3 | P223 partial — three actual malformed imported phrases removed, five documented spoken forms restored, 12,500 existing readings unchanged; broader contextual quality still open. No checkbox. |
-| 118 | 12.35 | Measure actual mobile core workflows on multiple emulated screen sizes, including taps, reachability, recovery and offline use; record adverse observations and distinguish handset acceptance. |
+| 118 | 12.35 | ✅ P224 — 18 touch-enabled offline mobile workflow cohorts, 162/162 steps, 378 taps, 44 px minimum target, 240 px immediately visible editor; slow cold search/reload recorded, physical device pending. |
+| 119 | prerequisite | Investigate intermittent hosted contrast check: stale detached marker during asynchronous analysis redraw; verify exact cause and preserve contrast threshold. |

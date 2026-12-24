@@ -1,0 +1,4080 @@
+{
+  "method": {
+    "cpu": 4,
+    "touch": true,
+    "height": 780,
+    "native_keyboard": false,
+    "physical_handset": false,
+    "offline_after_install": true
+  },
+  "summary": {
+    "cases": 18,
+    "tasks": 162,
+    "completed": 162,
+    "all_ok": 18,
+    "undersized_touches": [],
+    "task_median_ms": {
+      "find rhymes": 8767.74,
+      "install and offline": 2996.33,
+      "expand and save": 790.16,
+      "offline reload recovery": 7980.25,
+      "direct bank lookup": 614.19,
+      "common shortlist": 426.83,
+      "line helper": 856.76,
+      "filter change and reset": 1439.38,
+      "draft and switch": 1199.44
+    }
+  },
+  "cases": [
+    {
+      "scope": "primary",
+      "width": 320,
+      "iteration": 1,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 3212.88,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 10734.05,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 824.33,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 885.52,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 612.94,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1461.94,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 873.13,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1221.59,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8184.51,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 177.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 144,
+          "height": 53.65625
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 161.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 258,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 260,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 260,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 298,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 360,
+      "iteration": 1,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2561.57,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 8792.7,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 479.92,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 822.11,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 530.32,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1099.09,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 763.85,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1261.09,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8656.37,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 213.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 164,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 201.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 298,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 300,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 300,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 163,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 412,
+      "iteration": 1,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 4989.06,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 7229.72,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 418.77,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 700.91,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 501.08,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1287.31,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 1079.89,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1469.1,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7655.89,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 254.484375,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 113.515625,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 190,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 253.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 350,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 352,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 352,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 189,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "iteration": 1,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 3541.95,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 8731.18,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 432.8,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 836.33,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 656.01,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1205.1,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 848.26,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1865.13,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7130.36,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 177.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 144,
+          "height": 53.65625
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 169.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 258,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 260,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 260,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 44.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 298,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "iteration": 1,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 3826.79,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 9677.21,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 627.02,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 887.66,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 633.58,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1149.59,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 857.3,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1486.76,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7825.15,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 213.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 164,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 209.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 298,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 300,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 300,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 44.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 163,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 412,
+      "iteration": 1,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2224.45,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 10829.82,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 578.72,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 758.05,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 705.45,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1207.95,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 1122.46,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1469.2,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8158.16,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 254.484375,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 113.515625,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 190,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 261.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 350,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 352,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 352,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 46.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 189,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 320,
+      "iteration": 2,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2808.23,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 7643.04,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 401.87,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 723.79,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 572.73,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1116.95,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 975.37,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1437.35,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8378.77,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 177.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 144,
+          "height": 53.65625
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 161.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 258,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 260,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 260,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 298,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 360,
+      "iteration": 2,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 3536.43,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 7532.78,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 339.83,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 725.4,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 553.47,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1248.46,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 785.15,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1260.7,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8363.68,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 213.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 164,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 201.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 298,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 300,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 300,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 163,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 412,
+      "iteration": 2,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2016.03,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 12995.4,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 1008.53,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 1099.53,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 1038.2,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 2261.98,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 1900.29,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 2388.02,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8713.4,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 254.484375,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 113.515625,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 190,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 253.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 350,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 352,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 352,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 189,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "iteration": 2,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 3891.13,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 11001.78,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 509.98,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 1005.28,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 730.69,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1152.15,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 785.37,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1342.42,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7942.39,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 177.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 144,
+          "height": 53.65625
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 169.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 258,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 260,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 260,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 44.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 298,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "iteration": 2,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 4334.2,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 8709.05,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 672.47,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 754.08,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 598.4,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1060.09,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 861.26,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1266.57,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7624.19,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 213.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 164,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 209.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 298,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 300,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 300,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 44.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 163,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 412,
+      "iteration": 2,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2121.77,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 10547.55,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 550.75,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 664.9,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 790.78,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1141.75,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 891.59,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1441.4,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8018.1,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 254.484375,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 113.515625,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 190,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 261.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 350,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 352,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 352,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 46.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 189,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 320,
+      "iteration": 3,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2433.97,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 7994.19,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 409.9,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 771.02,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 533.37,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1339.2,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 1003.27,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1515.77,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8549.46,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 177.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 144,
+          "height": 53.65625
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 161.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 258,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 260,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 260,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 298,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 360,
+      "iteration": 3,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 3197.89,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 7676.27,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 401.99,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 903.36,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 786.85,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1291.86,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 831.4,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1668.52,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7884.27,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 213.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 164,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 201.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 298,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 300,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 300,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 163,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "primary",
+      "width": 412,
+      "iteration": 3,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2250.0,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 7355.79,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 348.81,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 787.14,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 519.82,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1193.79,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 856.23,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1552.5,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 8055.63,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 254.484375,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 113.515625,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 190,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 253.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 48,
+          "height": 52
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#pad",
+          "width": 350,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#t-line",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#prevLine",
+          "width": 352,
+          "height": 48
+        },
+        {
+          "target": "#curLine",
+          "width": 352,
+          "height": 48
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 48
+        },
+        {
+          "target": "#syl",
+          "width": 189,
+          "height": 48
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 48
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 48
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 48
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "iteration": 3,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2434.97,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 8742.78,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 393.64,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 800.13,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 543.33,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1132.78,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 819.29,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1130.67,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7404.32,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 320,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 177.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 144,
+          "height": 53.65625
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 169.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 258,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 260,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 260,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 44.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 298,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 96.671875,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 96.65625,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "iteration": 3,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 3184.43,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 9225.97,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 411.88,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 710.84,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 615.44,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1068.52,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 843.0,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1386.43,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7812.94,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 360,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 213.265625,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 102.734375,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 164,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 209.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 298,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 300,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 300,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 44.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 163,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 108,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    },
+    {
+      "scope": "phone/",
+      "width": 412,
+      "iteration": 3,
+      "tasks": [
+        {
+          "task": "install and offline",
+          "ok": true,
+          "ms": 2381.58,
+          "taps": 0,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "find rhymes",
+          "ok": true,
+          "ms": 9231.76,
+          "taps": 2,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "common shortlist",
+          "ok": true,
+          "ms": 420.86,
+          "taps": 1,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "expand and save",
+          "ok": true,
+          "ms": 793.19,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "direct bank lookup",
+          "ok": true,
+          "ms": 688.48,
+          "taps": 2,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "draft and switch",
+          "ok": true,
+          "ms": 1295.36,
+          "taps": 4,
+          "synthetic_fills": 1,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "line helper",
+          "ok": true,
+          "ms": 775.63,
+          "taps": 4,
+          "synthetic_fills": 2,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "filter change and reset",
+          "ok": true,
+          "ms": 1289.48,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 2,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        },
+        {
+          "task": "offline reload recovery",
+          "ok": true,
+          "ms": 7513.94,
+          "taps": 3,
+          "synthetic_fills": 0,
+          "synthetic_selects": 0,
+          "horizontal_overflow": false,
+          "hidden_focus": false,
+          "visual_width": 412,
+          "viewport_height": 780
+        }
+      ],
+      "target_observations": [
+        {
+          "target": "#q",
+          "width": 254.484375,
+          "height": 48
+        },
+        {
+          "target": "#go",
+          "width": 113.515625,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='internal:role=button[name=\"30 common rhymes\"i]'>",
+          "width": 190,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"]'>",
+          "width": 261.671875,
+          "height": 48
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#results .w[data-w=\"regret\"] >> xpath=ancestor::*[contains(@class,\\'rhyme-row\\')] >> .star'>",
+          "width": 44,
+          "height": 50
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        },
+        {
+          "target": "<Locator frame=<Frame name= url='http://127.0.0.1:44373/phone/?w=forget'> selector='#bankList >> internal:role=button[name=\"Find rhymes for regret\"s]'>",
+          "width": 52.25,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#pad",
+          "width": 350,
+          "height": 240
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#t-line",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#prevLine",
+          "width": 352,
+          "height": 44.828125
+        },
+        {
+          "target": "#curLine",
+          "width": 352,
+          "height": 44.828125
+        },
+        {
+          "target": "#lineGo",
+          "width": 178.15625,
+          "height": 46.796875
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#filters summary",
+          "width": 93.703125,
+          "height": 44
+        },
+        {
+          "target": "#syl",
+          "width": 189,
+          "height": 44
+        },
+        {
+          "target": "#t-pad",
+          "width": 125.09375,
+          "height": 46
+        },
+        {
+          "target": "#t-rhymes",
+          "width": 125.078125,
+          "height": 46
+        },
+        {
+          "target": "#bankBox summary",
+          "width": 61.578125,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "editor_initial_visible_px": 240.0,
+      "all_ok": true
+    }
+  ]
+}

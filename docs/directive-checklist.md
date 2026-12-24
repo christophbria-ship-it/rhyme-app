@@ -371,7 +371,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.32 Measure search speed on representative device profiles · **P182**
 - [x] 12.33 Measure accessibility · **P175**
 - [x] 12.34 Measure memory usage · **P81**
-- [ ] 12.35 Measure mobile usability
+- [x] 12.35 Measure mobile usability
 - [x] 12.36 Compare actual results with leading competitors using identical search terms · **P74**
 - [x] 12.37 Apply identical evaluation criteria to all competitors · **P179**
 - [ ] 12.38 Investigate each failure including empty searches
