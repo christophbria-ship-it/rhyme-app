@@ -813,7 +813,7 @@ window.songSheet = (() => {
       more.className = "ghost next";
       more.textContent = "Show more";
       const restoredDetails = [];
-      const { rare: rareEntries, informalWords } = soundData().W.lex;
+      const lex = soundData().W.lex;
       let list, tier;
       function append(limit = 40) {
         const until = Math.min(rows.length, index + limit);
@@ -846,21 +846,24 @@ window.songSheet = (() => {
           const li = document.createElement("li");
           li.className = "rhyme-row";
           li.value = ++index;
-          const rare = x.record.conf === "dict" && rareEntries.has(x.word);
-          const register = informalWords.get(x.word)?.register;
-          const label = [
+          const rare = x.record.conf === "dict" && lex.rare.has(x.word);
+          const contraction = Object.hasOwn(lex.contractions.forms,x.word);
+          const register = lex.informalWords.get(x.word)?.register;
+          const labels = [
+            rare ? "Rare" : filter.rare && x.record.freq < 3 && x.record.conf !== "phrase" && x.record.conf !== "line" ? "Low frequency" : "",
+            register || (!contraction && (x.word.endsWith("in'") || x.word.endsWith("n't've") ||
+              lex.lyricSpellings.has(x.word)) ? "Informal" : ""),
+            contraction ? "Contraction" : "",
+            x.record.conf === "derived" ? "Derived reading" : "",
+            lex.caseOnly.has(x.word) ? "Capitalized entry" : "",
+            x.fragment ? "Spelling fragment" : "",
             x.regional ? "Adjusted · " + adjustmentName(filter.accent) : "",
-            Object.hasOwn(soundData().W.lex.contractions.forms,x.word) ? "Contraction" : "",
-            x.dropped && x.type === "Perfect"
-              ? "Drop final " + x.dropped
-              : x.emphasized
-              ? "Extra emphasis"
-              : x.variant
-              ? "Similar spelling"
-              : x.type === "Perfect"
-                ? ((x.word.endsWith("in'") || x.word.endsWith("n't've")) ? "Informal" : "")
-                : x.type,
-          ].filter(Boolean).join(" · ");
+            x.dropped ? "Drop final " + x.dropped : "",
+            x.emphasized ? "Extra emphasis" : "",
+            x.variant ? "Similar spelling" : "",
+            x.type === "Perfect" ? "" : x.type,
+          ].filter(Boolean);
+          const label = [...new Set(labels)].map(esc).join(" · ");
           li.innerHTML =
             '<span class="rhyme-rank" aria-hidden="true">' +
             index +
@@ -870,7 +873,7 @@ window.songSheet = (() => {
             w +
             '" aria-expanded="false"><span>' +
             w +
-            (rare || label || register ? "<small>" + [rare && "Rare", esc(register || ""), label].filter(Boolean).join(" · ") + "</small>" : "") +
+            (label ? "<small>" + label + "</small>" : "") +
             "</span><small>" +
             (x.syl ? x.syl + " syll." : "No vowel") +
             '</small></button><button class="duplicate" aria-label="Copy ' +
@@ -1136,7 +1139,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source ?? informal?.register ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? W.lex.contractions.readings[x.word]?.source ?? informal?.source ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +

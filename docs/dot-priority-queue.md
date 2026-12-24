@@ -59,6 +59,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 29 | 2.34 | ✅ P131 — explicit rule labels and approximate adjusted reading details |
 | 30 | 2.9 | ✅ P133 — 87 reviewed forms, three independently sourced pronunciation corrections, expanded result eligibility |
 | 31 | 2.10 | ✅ P134 — 14 documented informal terms, 22 reviewed verb endings, three double contractions and alias parity |
-| 32 | 2.35 | Clear identification of unconventional matches |
+| 32 | 2.35 | ✅ P135 — separate rare, informal, derived, capitalized, spelling and adjustment labels; source parity |
 | 33 | 2.6 | Verified profanity vocabulary coverage |
 | 34 | 2.7 | Verified explicit language vocabulary coverage |

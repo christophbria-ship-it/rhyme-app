@@ -100,7 +100,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.32 Yorkshire English coverage
 - [ ] 2.33 Other English pronunciation variations
 - [x] 2.34 Clearly identify regional matches · **P131**
-- [ ] 2.35 Clearly identify unconventional matches
+- [x] 2.35 Clearly identify unconventional matches · **P135**
 - [ ] 2.36 Exclude meaningless padding
 - [ ] 2.37 Exclude invented words
 - [ ] 2.38 Exclude irrelevant results
@@ -946,3 +946,7 @@ Ten optional genre vocabulary preferences work in both development formats. Thre
 ### P134 · Informal pronunciations
 
 Both offline formats expose the 14 reviewed source entries, 22 derived informal verb endings and three derived double contractions. Three repetitions of eleven focused cases passed, 33/33. See [acceptance evidence](acceptance.md). Broader slang coverage and device speech remain open.
+
+### P135 · Unconventional match identification
+
+Both offline formats label reviewed rare entries, informal and derived readings, capitalized entries, similar spelling, and sound changes separately from rhyme classification. Three repetitions of ten tests passed 30/30. See [acceptance evidence](acceptance.md).

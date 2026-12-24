@@ -143,7 +143,7 @@ let W=null;const ready=(async()=>{
   const themes=await themeData;
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
   const lx=await lexData;
-  const lex={contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},informalWords:new Map(Object.entries(lx.informal_words||{})),lyricSpellings:new Set(lx.lyric_spellings||[]),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
+  const lex={rare:new Map(Object.entries(lx.rare||{})),supplements:lx.supplements||{},contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},informalWords:new Map(Object.entries(lx.informal_words||{})),lyricSpellings:new Set(lx.lyric_spellings||[]),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
   W={words,info,idx,get suffix(){return suffixIndex()},sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
