@@ -11803,3 +11803,54 @@ def test_shared_static_format_controls_and_api_parity(browser, site_url):
     assert primary["controls"] == phone["controls"]
     assert len(primary["api"]) == 20
     assert primary["api"] == phone["api"]
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320, 360, 412])
+def test_mobile_writing_action_hierarchy_and_label_hit_area(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780}, has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"#line")
+        page.evaluate("window.RHYME_READY")
+        for large in (False, True):
+            page.eval_on_selector("html", "(el, large)=>el.style.fontSize=large?'130%':''", large)
+            page.locator("#t-line").tap()
+            button=page.locator("#lineGo").bounding_box()
+            other=page.locator("#aiGo").bounding_box()
+            sample=page.locator("#lineSample").bounding_box()
+            assert button["height"]>=48 and other["height"]>=48 and sample["height"]>=48
+            assert abs(other["y"]-sample["y"])<1
+            assert abs(button["width"]-other["width"]-sample["width"]-8)<2
+            assert other["y"]>=button["y"]+button["height"]
+            names=page.locator("#lineNames")
+            mark=names.bounding_box()
+            label=names.locator("xpath=..")
+            area=label.bounding_box()
+            assert 19<=mark["height"]<=21 and area["height"]>=48
+            before=names.is_checked()
+            label.tap(position={"x":area["width"]-5,"y":area["height"]/2})
+            assert names.is_checked()!=before
+            names.focus();names.press("Space")
+            assert names.is_checked()==before
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            page.locator("#t-pad").tap()
+            page.locator("#pad").fill("Keep the night\nFind the light")
+            expect(page.locator("#padSaved")).to_have_text("Saved")
+            actions=page.locator(".pad-editor-tools .padtools button")
+            visible=[el.bounding_box() for el in actions.all() if el.is_visible()]
+            assert len(visible)>=6
+            for i,rect in enumerate(visible):
+                assert rect["height"]>=48 and rect["width"]>=44
+                if i%2==1:
+                    left=visible[i-1]
+                    assert abs(rect["y"]-left["y"])<1 and abs(rect["width"]-left["width"])<1
+                    assert rect["x"]>=left["x"]+left["width"]
+            assert page.locator("#padDownload").evaluate("""e=>{
+                const r=document.createRange();r.selectNodeContents(e);
+                return r.getClientRects().length===1;
+            }"""),"Download must not split across lines"
+            tags=page.locator(".pad-editor-tools .tagrow").bounding_box()
+            tools=page.locator(".pad-editor-tools .padtools").bounding_box()
+            assert tags["y"]>=tools["y"]+tools["height"]+11
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            expect(page.locator("#pad")).to_have_value("Keep the night\nFind the light")

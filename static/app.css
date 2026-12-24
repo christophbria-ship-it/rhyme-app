@@ -288,3 +288,32 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
 @media (pointer:coarse){
   #sug [role="option"]{min-height:48px;display:flex;align-items:center}
 }
+
+/* Mobile writing actions share a predictable grid and a clear primary
+   action. Keep DOM/tab order, wrapping, and the full-size label hit area. */
+#tab-line .chk:has(#lineNames){min-height:48px;gap:10px;cursor:pointer}
+#tab-line .chk #lineNames{
+  appearance:auto;flex:0 0 20px;width:20px;height:20px;
+  min-width:20px;min-height:20px;margin:0;
+}
+@media(max-width:600px){
+  #tab-line .row:has(>#lineGo){
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  }
+  #tab-line .row:has(>#lineGo)>#lineGo{grid-column:1/-1}
+  #tab-line .row:has(>#lineGo)>button{
+    min-width:0;min-height:48px;white-space:normal;overflow-wrap:anywhere;
+  }
+  .pad-editor-tools .padtools{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;align-items:stretch;
+  }
+  .pad-editor-tools .tagrow{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));
+    gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+  }
+  .pad-editor-tools :is(.padtools,.tagrow)>button{
+    min-width:0;min-height:48px;width:100%;
+    white-space:normal;overflow-wrap:anywhere;margin:0;padding-inline:8px;
+  }
+}

@@ -1,0 +1,3265 @@
+{
+  "baseline_captures": {
+    "phone320-detail.png": "895df5c284e3a8908166e7704d31c2ec0210dbaf09af2f10b0af6072f2063bef",
+    "phone320-filter.png": "055850a59d6dd1c92732c776e45faa085fcc9060be11498448d3fb487f30c59b",
+    "phone320-line.png": "0551a4c3f18346e5c62d0f4bdbad2882ce4bc2d209cb4d30b7c8a45c2b7d790e",
+    "phone320-pad.png": "e41cbecd8486405bf66fed83b426f37c54c8bb63e6cd07300db38ed2cbf7f909",
+    "phone320-rhymes.png": "08e396fb71ee82a6f53e729798114bc3a93e2814a29fac8e0d45f4affaae54c2",
+    "phone360-detail.png": "543e1a1d5160b12bd570e815bce9f4015037439221690bc6daa3ab8e6e6f1851",
+    "phone360-filter.png": "60c32801b23d27ba354bc9c37afe5c3d48d5f3ca1ad3698559274ef1de782cfc",
+    "phone360-line.png": "869b206283dbf51c701455e683d8ece6f73ac9195735681c311726a5efaf509f",
+    "phone360-pad.png": "467d7f2a744f93f67b131da6c1fa8f6934389ab9212c96426c291e1468426dc1",
+    "phone360-rhymes.png": "d2a4d7a6af246662cf657edaab62822d62ab64a2ecab6a08f0545b34aa151bdb",
+    "phone412-detail.png": "8e4b19fa63532a9e2a4372a99d0b835efe00d6394941e0ed17cdfe9429fd319c",
+    "phone412-filter.png": "1472a1695a653dd576f9e770e31d7720ac877292f7e578a015e442729ede3259",
+    "phone412-line.png": "01459aea2d2b6cc687ef7db2fb5fcc3bd4a0246bd5e22afe38b2e14a67d3a45f",
+    "phone412-pad.png": "551e65b7d07c111731caffd16fcd5f805ac4577c2347d31266a2ff7c718384d7",
+    "phone412-rhymes.png": "7a8f6a4238bc7ed07985b57fc7d5d608507e7ea103acb2180c11db647fddb30f",
+    "primary320-detail.png": "6f404f94395d2cb032dc679d4e39a2c5864a0d97da865965cfbd56d0b8017e55",
+    "primary320-filter.png": "41efa2dc1ea5705b90fce1f1c96a3322d2532ef0b118d0e8465a23623606050e",
+    "primary320-line.png": "6c96c1c940794a733f08d1f230ff537b308527768c9828b4e31acd62fccc3b23",
+    "primary320-pad.png": "f26ea1c8ad05aab140b431bb1b03c9ff83d01a19dfba71c5fc032f41fca775cc",
+    "primary320-rhymes.png": "92f443a83d26789cedffdc4894b8e7edf3097c326b6bd6c32e37a6cb0980d5b9",
+    "primary360-detail.png": "0edb6c535e367d17033d29f5b99ff168f258c742b378d4d4219a664e9ecb99d8",
+    "primary360-filter.png": "5507a7e662f7a2fe0d333e7211c55c65a77d714cb8816b64ad245962eca11b98",
+    "primary360-line.png": "1b0f7bda4d330e358dbc497c2ba734db84129ed6d3c09df70e46d1aab6dab6c2",
+    "primary360-pad.png": "b8d1789fadc3feee399545157fbed007a2e2762a2344b52f04e15d4f23c0a06d",
+    "primary360-rhymes.png": "3c901c09feda70428c2742abf5bc91dd34ad0520469040bdf97a8356580450d0",
+    "primary412-detail.png": "621e3e163a3649e78414c0c858ff82041f92d566713300c6ba5c5a1be980b048",
+    "primary412-filter.png": "4b91d3b634802b4df8fc61fccf63b6275681e52ff162631416d5688d85832f29",
+    "primary412-line.png": "129dd81aac75b1530dfbad44990b51f30314fcc1d4a16edcb9b89db7ceaa689f",
+    "primary412-pad.png": "84e254bcef860bba74da99cf41263f0f4a3bc3b2e5f96d55471b9fcdf9619518",
+    "primary412-rhymes.png": "25dfba701f5ce1ac86774a2a971ac7911aa0f6a7dbc0d6c76d4a508e5940abec"
+  },
+  "intermediate_large_text_wrap": {
+    "screenshot": "primary320-pad-dark-large.png",
+    "sha256": "49c6fb34318c2c7b34fb30ffff369ad2284a86eb7775f6a9df785db821c5f367",
+    "finding": "Download wrapped at its last letter at 130% root font"
+  },
+  "final_captures": {
+    "phone320-detail.png": "895df5c284e3a8908166e7704d31c2ec0210dbaf09af2f10b0af6072f2063bef",
+    "phone320-filter.png": "8caafc8b69c8b3d533d9fac4881fc94794aa26e8ae60aade0be47c8d8ff7e8ab",
+    "phone320-line-dark-large.png": "615d2e2ccbefee9942d69e6dbc2bf1ad2e8c3b6562c91ed9845b4ce35de77780",
+    "phone320-line-large.png": "9fd719552050ef30d2b53b6542253cd926888a731e3f4d7603912fd32b835f28",
+    "phone320-line.png": "51e834db299eb39fb8f620742f417a97364b965025a45536e6306d7259a60615",
+    "phone320-pad-dark-large.png": "c0c94007b4c80c12a1066de4a57faa02f10ccf898a4f888b66b4802994daa821",
+    "phone320-pad-large.png": "011be27bd829f546e9028986ec2e4f06849f34a964b061480c1775f91b70ac2c",
+    "phone320-pad.png": "0d2f080562df954e0016e5056befc12c21b873fc6225bb7ab9ee7dab35200397",
+    "phone320-rhymes.png": "91323b1a0f1fa383c29fd5d8dd1bff5a52b27343cbc1334dc3a3457c7bf07cbe",
+    "phone360-detail.png": "543e1a1d5160b12bd570e815bce9f4015037439221690bc6daa3ab8e6e6f1851",
+    "phone360-filter.png": "60c32801b23d27ba354bc9c37afe5c3d48d5f3ca1ad3698559274ef1de782cfc",
+    "phone360-line-dark-large.png": "1c2797eccb9d09c38694e3c304c522ecb639c1430faf785f46806c823fa26326",
+    "phone360-line-large.png": "4026cc17bc85c327f9645a35f6b3a413b92f506e83777b99baccb29dc26c7827",
+    "phone360-line.png": "f1a48ef3938847fa337aa0a3d782b906b2f453791cc16445b58bb99094ac071e",
+    "phone360-pad-dark-large.png": "20bac8a90b1eec539fb53540dc7ab3c4edf9c5feb96c9e3f510a07c4adde01fa",
+    "phone360-pad-large.png": "cf51262276f5a414e7b8f61d0d9d80c2ea22d206e4439c4514bfa6b629c2540d",
+    "phone360-pad.png": "f1012ba9b1dead69418e39965499ea3b581558dca3cf1c44fa5b24e3ba344455",
+    "phone360-rhymes.png": "73082d1e3ff6f6909ebb7c56884f427eb0f6342861d6b7280e30e32c3350b8d0",
+    "phone412-detail.png": "8e4b19fa63532a9e2a4372a99d0b835efe00d6394941e0ed17cdfe9429fd319c",
+    "phone412-filter.png": "7b0b27cab3f5bf8beeeeb41bf78f833f92e401be0750f78665c49f08e8f05626",
+    "phone412-line-dark-large.png": "78ab855d89dba2e918b5fc58780e2d5fc602318990c5789f27ac3778255aa00f",
+    "phone412-line-large.png": "eb2c402b68e557b5404062480419cddd6325394b9ce19bdb63c8ab2ab438b54c",
+    "phone412-line.png": "e8465b5c3ba1bee7041bcb1a84f23d1cf043ceeee783b73c7d1f4d5a762006dc",
+    "phone412-pad-dark-large.png": "7642bffa1a244cbb4062a40f5da919a4eca71716e9d7cc482d584ff1162e7507",
+    "phone412-pad-large.png": "75ac898344c6fdaeeac57cd8650e83e8bc1a422234d0aff3fae1b9455c2a243f",
+    "phone412-pad.png": "bc61dd68b6e0b7dfa23c85588319558114d369eff5c8703f58b63327d8522fb7",
+    "phone412-rhymes.png": "6486eaa9d79acd52edf808d49e05e642b546c3214716872e88564dfc65847af2",
+    "primary320-detail.png": "6f404f94395d2cb032dc679d4e39a2c5864a0d97da865965cfbd56d0b8017e55",
+    "primary320-filter.png": "87d1a15062afe5b97373788a0e07181997247ff25bb34fa68454d0697c80e0be",
+    "primary320-line-dark-large.png": "fcc9f48afa1d33f01c815464eee38c7ff5f1e3bff34a0ab5f95a5fbb06908fa7",
+    "primary320-line-large.png": "3cf0d8144d9bb970a0fff9bd32682c08a5a0831adae26087dbc05e2304cdbf46",
+    "primary320-line.png": "710f25657c78ac6c22ed1335ff96c955a070faf0b6c7f07ad7dc1d38a7602ce3",
+    "primary320-pad-dark-large.png": "28dc915f84d6ad75b1275d775ff4aac58cc5d4fad3203649dba4ea34f15bf09b",
+    "primary320-pad-large.png": "874571f7019ef9cb1412c1ed69f1a9f1e28b561e487c9af65ac2e1f04b1212f8",
+    "primary320-pad.png": "34ed22242ee8354a44c0de38c65d83d95ee8e5ee32b613af207049101393625c",
+    "primary320-rhymes.png": "aca644d30747018e971f535c593b6acf5c694e949add2db8525aa9d6679af8b3",
+    "primary360-detail.png": "0edb6c535e367d17033d29f5b99ff168f258c742b378d4d4219a664e9ecb99d8",
+    "primary360-filter.png": "c553b448c01ffa9786f5dfbf1e01b83012b85f2ec15ae461631ed7ef170307ef",
+    "primary360-line-dark-large.png": "9f0ce7f7cd3deb93ae3de641660262f24271f6e8bbb3c673420800f879a11f74",
+    "primary360-line-large.png": "595663ae61d38e6c30c0eee35d2eb7dc5287145842d105670da0d4928e72d929",
+    "primary360-line.png": "afd467af8498b400f4cad2542ec67e61e63c89577290a83c5a6b1c7793c71060",
+    "primary360-pad-dark-large.png": "00d362153a7e588433abe4948f63104648045cf0102b167c1cb99c23f68f438f",
+    "primary360-pad-large.png": "d9cefce2a0609a8eb0020aaecc85caa8af420d1e67e794a2caf66d531164a403",
+    "primary360-pad.png": "7f446241b4cf9eadecdeeb9b9cff9363c865952cd01ddad28cb4dfe9a2354281",
+    "primary360-rhymes.png": "f2132b74420d1a6c214b75bd03312811f91c17df417d86ebfc514d27d156289e",
+    "primary412-detail.png": "621e3e163a3649e78414c0c858ff82041f92d566713300c6ba5c5a1be980b048",
+    "primary412-filter.png": "5f15bfaed3aa2ce886084fbf4a3dc9def7c56758fb6a6fe750bdb2aa1990193a",
+    "primary412-line-dark-large.png": "5e38a65ae444d9ddc62425789d14ae4c72141d2ec2942906d8707822ed8c4e15",
+    "primary412-line-large.png": "31192f15defc3ac823cff0b6a96e0269bba0059328e6ec540ce7be401fcf4643",
+    "primary412-line.png": "255ebf38598d450cb13e356eff272481191270133c0b271bd2f7bcd8ef2347f4",
+    "primary412-pad-dark-large.png": "7071e9be5d2a402ed084c7d9b5cfb27ccb9fc4bfc9298f5f0f957e0fa53bc1ea",
+    "primary412-pad-large.png": "56c688f39816c34430c8d91c0e4fcd9a909687a67a27a93f95bc0f8e5adfca27",
+    "primary412-pad.png": "6726c2609cdcc7e6cc9f4ab1cb16be826ed2ffbf7ce9b6e8d8a8d35e4ea90716",
+    "primary412-rhymes.png": "8fb0ef5419be8e4c2d8b09f8439d4535462558f67b5eb472acfa4a5a5cfb2279"
+  },
+  "final_cases": [
+    {
+      "case": "primary320",
+      "state": "rhymes",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary320",
+      "state": "filter",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary320",
+      "state": "line",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 475.40625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 509.40625,
+          "w": 260,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 565.40625,
+          "w": 126,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 164,
+          "y": 565.40625,
+          "w": 126,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary320",
+      "state": "pad",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 0.125,
+          "w": 258,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 327.5625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 164,
+          "y": 327.5625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 383.5625,
+          "w": 115,
+          "h": 59.625
+        },
+        {
+          "id": "padSunoDl",
+          "x": 164,
+          "y": 383.5625,
+          "w": 115,
+          "h": 59.625
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 451.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 164,
+          "y": 451.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 507.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 164,
+          "y": 507.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 580.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 164,
+          "y": 580.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 636.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 164,
+          "y": 636.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 692.1875,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 164,
+          "y": 692.1875,
+          "w": 115,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 30,
+        "not_applicable_rules": 32,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary320",
+      "state": "detail",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary320",
+      "state": "line-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 606.375,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 646.03125,
+          "w": 260,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 702.03125,
+          "w": 126,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 164,
+          "y": 702.03125,
+          "w": 126,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary320",
+      "state": "pad-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": -0.125,
+          "w": 258,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 374.40625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padCopy",
+          "x": 164,
+          "y": 374.40625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 455.125,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 164,
+          "y": 455.125,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 535.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 164,
+          "y": 535.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 591.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 164,
+          "y": 591.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 664.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 720.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 776.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 832.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 888.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 944.84375,
+          "w": 238,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary320",
+      "state": "line-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 606.375,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 646.03125,
+          "w": 260,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 702.03125,
+          "w": 126,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 164,
+          "y": 702.03125,
+          "w": 126,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary320",
+      "state": "pad-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": -0.125,
+          "w": 258,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 374.40625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padCopy",
+          "x": 164,
+          "y": 374.40625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 455.125,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 164,
+          "y": 455.125,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 535.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 164,
+          "y": 535.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 591.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 164,
+          "y": 591.84375,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 664.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 720.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 776.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 832.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 888.84375,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 944.84375,
+          "w": 238,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary360",
+      "state": "rhymes",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary360",
+      "state": "filter",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary360",
+      "state": "line",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 475.40625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 509.40625,
+          "w": 300,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 565.40625,
+          "w": 146,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 184,
+          "y": 565.40625,
+          "w": 146,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary360",
+      "state": "pad",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 0.125,
+          "w": 298,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 327.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 184,
+          "y": 327.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 383.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 184,
+          "y": 383.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 439.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 184,
+          "y": 439.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 495.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 184,
+          "y": 495.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 568.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 184,
+          "y": 568.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 624.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 184,
+          "y": 624.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 680.5625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 184,
+          "y": 680.5625,
+          "w": 135,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 30,
+        "not_applicable_rules": 32,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary360",
+      "state": "detail",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary360",
+      "state": "line-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 606.375,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 646.03125,
+          "w": 300,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 702.03125,
+          "w": 146,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 184,
+          "y": 702.03125,
+          "w": 146,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary360",
+      "state": "pad-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": -0.09375,
+          "w": 298,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 350.3125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 184,
+          "y": 350.3125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 406.3125,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 184,
+          "y": 406.3125,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 487.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 184,
+          "y": 487.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 543.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 184,
+          "y": 543.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 616.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 672.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 728.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 784.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 840.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 896.03125,
+          "w": 278,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary360",
+      "state": "line-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 606.375,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 646.03125,
+          "w": 300,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 702.03125,
+          "w": 146,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 184,
+          "y": 702.03125,
+          "w": 146,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary360",
+      "state": "pad-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": -0.09375,
+          "w": 298,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 350.3125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 184,
+          "y": 350.3125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 406.3125,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 184,
+          "y": 406.3125,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 487.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 184,
+          "y": 487.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 543.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 184,
+          "y": 543.03125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 616.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 672.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 728.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 784.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 840.03125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 896.03125,
+          "w": 278,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary412",
+      "state": "rhymes",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary412",
+      "state": "filter",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary412",
+      "state": "line",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 452.359375,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 486.359375,
+          "w": 352,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 542.359375,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "id": "lineSample",
+          "x": 210,
+          "y": 542.359375,
+          "w": 172,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary412",
+      "state": "pad",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 0.078125,
+          "w": 350,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 308.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 210,
+          "y": 308.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 364.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 210,
+          "y": 364.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 420.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 210,
+          "y": 420.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 476.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 210,
+          "y": 476.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 549.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 210,
+          "y": 549.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 605.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 210,
+          "y": 605.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 661.96875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 210,
+          "y": 661.96875,
+          "w": 161,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 30,
+        "not_applicable_rules": 32,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary412",
+      "state": "detail",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "primary412",
+      "state": "line-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 539.75,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 573.75,
+          "w": 352,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 629.75,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "id": "lineSample",
+          "x": 210,
+          "y": 629.75,
+          "w": 172,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary412",
+      "state": "pad-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": -0.09375,
+          "w": 350,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 350.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 210,
+          "y": 350.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 406.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 210,
+          "y": 406.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 462.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 210,
+          "y": 462.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 518.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 210,
+          "y": 518.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 591.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 210,
+          "y": 591.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 647.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 210,
+          "y": 647.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 703.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 210,
+          "y": 703.3125,
+          "w": 161,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary412",
+      "state": "line-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 539.75,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 573.75,
+          "w": 352,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 629.75,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "id": "lineSample",
+          "x": 210,
+          "y": 629.75,
+          "w": 172,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "primary412",
+      "state": "pad-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": -0.09375,
+          "w": 350,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 350.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 210,
+          "y": 350.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 406.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 210,
+          "y": 406.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 462.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 210,
+          "y": 462.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 518.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 210,
+          "y": 518.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 591.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 210,
+          "y": 591.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 647.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 210,
+          "y": 647.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 703.3125,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 210,
+          "y": 703.3125,
+          "w": 161,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone320",
+      "state": "rhymes",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone320",
+      "state": "filter",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone320",
+      "state": "line",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 496.890625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 530.890625,
+          "w": 260,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 586.890625,
+          "w": 126,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 164,
+          "y": 586.890625,
+          "w": 126,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone320",
+      "state": "pad",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.953125,
+          "w": 258,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 397.390625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 164,
+          "y": 397.390625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 453.390625,
+          "w": 115,
+          "h": 59.625
+        },
+        {
+          "id": "padSunoDl",
+          "x": 164,
+          "y": 453.390625,
+          "w": 115,
+          "h": 59.625
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 521.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 164,
+          "y": 521.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 577.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 164,
+          "y": 577.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 650.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 164,
+          "y": 650.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 706.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 164,
+          "y": 706.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 762.015625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 164,
+          "y": 762.015625,
+          "w": 115,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone320",
+      "state": "detail",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone320",
+      "state": "line-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 640.15625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 679.8125,
+          "w": 260,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 735.8125,
+          "w": 126,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 164,
+          "y": 735.8125,
+          "w": 126,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone320",
+      "state": "pad-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.65625,
+          "w": 258,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 444.1875,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padCopy",
+          "x": 164,
+          "y": 444.1875,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 524.90625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 164,
+          "y": 524.90625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 605.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 164,
+          "y": 605.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 661.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 164,
+          "y": 661.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 734.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 790.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 846.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 902.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 958.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 1014.625,
+          "w": 238,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone320",
+      "state": "line-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 640.15625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 679.8125,
+          "w": 260,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 735.8125,
+          "w": 126,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 164,
+          "y": 735.8125,
+          "w": 126,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone320",
+      "state": "pad-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.65625,
+          "w": 258,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 444.1875,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padCopy",
+          "x": 164,
+          "y": 444.1875,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 524.90625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 164,
+          "y": 524.90625,
+          "w": 115,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 605.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 164,
+          "y": 605.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 661.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 164,
+          "y": 661.625,
+          "w": 115,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 734.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 790.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 846.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 902.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 958.625,
+          "w": 238,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 1014.625,
+          "w": 238,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone360",
+      "state": "rhymes",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone360",
+      "state": "filter",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone360",
+      "state": "line",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 496.890625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 530.890625,
+          "w": 300,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 586.890625,
+          "w": 146,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 184,
+          "y": 586.890625,
+          "w": 146,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone360",
+      "state": "pad",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.953125,
+          "w": 298,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 397.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 184,
+          "y": 397.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 453.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 184,
+          "y": 453.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 509.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 184,
+          "y": 509.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 565.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 184,
+          "y": 565.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 638.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 184,
+          "y": 638.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 694.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 184,
+          "y": 694.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 750.390625,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 184,
+          "y": 750.390625,
+          "w": 135,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 30,
+        "not_applicable_rules": 32,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone360",
+      "state": "detail",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone360",
+      "state": "line-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 640.15625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 679.8125,
+          "w": 300,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 735.8125,
+          "w": 146,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 184,
+          "y": 735.8125,
+          "w": 146,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone360",
+      "state": "pad-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.6875,
+          "w": 298,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 420.09375,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 184,
+          "y": 420.09375,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 476.09375,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 184,
+          "y": 476.09375,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 556.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 184,
+          "y": 556.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 612.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 184,
+          "y": 612.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 685.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 741.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 797.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 853.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 909.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 965.8125,
+          "w": 278,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone360",
+      "state": "line-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 640.15625,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 679.8125,
+          "w": 300,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 735.8125,
+          "w": 146,
+          "h": 71.59375
+        },
+        {
+          "id": "lineSample",
+          "x": 184,
+          "y": 735.8125,
+          "w": 146,
+          "h": 71.59375
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone360",
+      "state": "pad-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.6875,
+          "w": 298,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 420.09375,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 184,
+          "y": 420.09375,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 476.09375,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padSunoDl",
+          "x": 184,
+          "y": 476.09375,
+          "w": 135,
+          "h": 72.71875
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 556.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 184,
+          "y": 556.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 612.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 184,
+          "y": 612.8125,
+          "w": 135,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 685.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 41,
+          "y": 741.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 797.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 41,
+          "y": 853.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 909.8125,
+          "w": 278,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 41,
+          "y": 965.8125,
+          "w": 278,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone412",
+      "state": "rhymes",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone412",
+      "state": "filter",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone412",
+      "state": "line",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 473.84375,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 507.84375,
+          "w": 352,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 563.84375,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "id": "lineSample",
+          "x": 210,
+          "y": 563.84375,
+          "w": 172,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone412",
+      "state": "pad",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.90625,
+          "w": 350,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 378.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 210,
+          "y": 378.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 434.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 210,
+          "y": 434.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 490.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 210,
+          "y": 490.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 546.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 210,
+          "y": 546.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 619.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 210,
+          "y": 619.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 675.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 210,
+          "y": 675.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 731.796875,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 210,
+          "y": 731.796875,
+          "w": 161,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 30,
+        "not_applicable_rules": 32,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone412",
+      "state": "detail",
+      "overflow": false,
+      "rootFont": "16px",
+      "elements": []
+    },
+    {
+      "case": "phone412",
+      "state": "line-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 573.53125,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 607.53125,
+          "w": 352,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 663.53125,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "id": "lineSample",
+          "x": 210,
+          "y": 663.53125,
+          "w": 172,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone412",
+      "state": "pad-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.6875,
+          "w": 350,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 420.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 210,
+          "y": 420.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 476.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 210,
+          "y": 476.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 532.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 210,
+          "y": 532.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 588.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 210,
+          "y": 588.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 661.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 210,
+          "y": 661.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 717.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 210,
+          "y": 717.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 773.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 210,
+          "y": 773.09375,
+          "w": 161,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 1,
+        "manual": 1,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone412",
+      "state": "line-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "lineNames",
+          "x": 30,
+          "y": 573.53125,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "lineGo",
+          "x": 30,
+          "y": 607.53125,
+          "w": 352,
+          "h": 48
+        },
+        {
+          "id": "aiGo",
+          "x": 30,
+          "y": 663.53125,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "id": "lineSample",
+          "x": 210,
+          "y": 663.53125,
+          "w": 172,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 29,
+        "not_applicable_rules": 33,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "case": "phone412",
+      "state": "pad-dark-large",
+      "overflow": false,
+      "rootFont": "20.8px",
+      "elements": [
+        {
+          "id": "pad",
+          "x": 31,
+          "y": 69.6875,
+          "w": 350,
+          "h": 240
+        },
+        {
+          "id": "padAI",
+          "x": 41,
+          "y": 420.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padCopy",
+          "x": 210,
+          "y": 420.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSuno",
+          "x": 41,
+          "y": 476.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padSunoDl",
+          "x": 210,
+          "y": 476.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padDownload",
+          "x": 41,
+          "y": 532.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Undo edit",
+          "x": 210,
+          "y": 532.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "Redo edit",
+          "x": 41,
+          "y": 588.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "padClear",
+          "x": 210,
+          "y": 588.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Intro]",
+          "x": 41,
+          "y": 661.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Verse 1]",
+          "x": 210,
+          "y": 661.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Pre-Chorus]",
+          "x": 41,
+          "y": 717.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Chorus]",
+          "x": 210,
+          "y": 717.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Bridge]",
+          "x": 41,
+          "y": 773.09375,
+          "w": 161,
+          "h": 48
+        },
+        {
+          "id": "[Outro]",
+          "x": 210,
+          "y": 773.09375,
+          "w": 161,
+          "h": 48
+        }
+      ],
+      "axe": {
+        "version": "4.11.1",
+        "passed_rules": 31,
+        "not_applicable_rules": 31,
+        "violations": 0,
+        "incomplete": 0,
+        "manual": 0,
+        "manual_failures": 0,
+        "unresolved": 0
+      }
+    }
+  ]
+}

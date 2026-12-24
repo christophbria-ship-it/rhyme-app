@@ -408,7 +408,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 14.4 Review from a recording artist’s perspective · **P232**
 - [x] 14.5 Review from a mobile accessibility specialist’s perspective · **P233**
 - [x] 14.6 Review from a senior software engineer’s perspective · **P234**
-- [ ] 14.7 Review from a professional interface designer’s perspective
+- [x] 14.7 Review from a professional interface designer’s perspective · **P235**
 - [ ] 14.8 Review from a demanding everyday smartphone user’s perspective
 - [ ] 14.9 Correct every significant weakness discovered
 - [ ] 14.10 Repeat the missing-feature review
