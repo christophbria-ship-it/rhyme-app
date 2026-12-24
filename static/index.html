@@ -53,10 +53,11 @@
 <section id="tab-line" class="panel" role="tabpanel" aria-labelledby="t-line" hidden>
   <div class="card">
     <h2 class="ptitle">Line helper</h2>
-    <p class="hint">Write the line you need to rhyme with, then start your next line. The line helper counts syllables and suggests endings that rhyme <em>and</em> fit the meter. AI writing sends the selected line to the cloud only when you request it.</p>
+    <p class="hint">Enter a line and start the next one. Suggestions match the ending sound and syllable count.</p>
     <label class="fl">Line to rhyme with<input id="prevLine" type="text" placeholder="e.g. The waves were crashing at my feet" autocomplete="off"></label>
     <label class="fl">Your next line, so far<input id="curLine" type="text" placeholder="e.g. My heart was skipping" autocomplete="off"></label>
-    <div class="row"><button type="button" id="lineGo">Suggest endings</button><button type="button" class="aibtn" id="aiGo">✨ AI write lines</button><button type="button" class="ghost" id="lineSample">Try an example</button></div>
+    <div class="row"><button type="button" id="lineGo">Suggest endings</button><button type="button" class="aibtn" id="aiGo" aria-describedby="lineAIPrivacy">✨ AI write lines</button><button type="button" class="ghost" id="lineSample">Try an example</button></div>
+    <p class="hint ai-privacy" id="lineAIPrivacy">AI writing sends the selected line to the cloud only when requested.</p>
   </div>
   <div class="aibox" id="aiLine" hidden></div>
   <section id="lineStatus" aria-live="polite"></section>
@@ -64,17 +65,23 @@
 </section>
 <section id="tab-pad" class="panel" role="tabpanel" aria-labelledby="t-pad" hidden>
   <div class="card padcard">
-    <div class="padhead"><h2 class="ptitle">Lyrics pad</h2>
-      <div class="padtools"><span id="padSaved" class="saved" aria-live="polite"></span><button type="button" class="aibtn" id="padAI">✨ AI next line</button><button type="button" class="ghost" id="padCopy">Copy</button><button type="button" class="ghost" id="padSuno">Copy for Suno</button><button type="button" class="ghost" id="padSunoDl">Suno file</button><button type="button" class="ghost" id="padDownload">Download</button><button type="button" class="ghost" id="padClear">Clear</button></div></div>
-    <p class="hint">Write freely — syllables per line and the rhyme scheme update as you type. Saved on this device. Click an end word to find its rhymes. Section tags don’t count as lyric lines. AI Next Line sends the selected lyric and up to four preceding lines to the cloud when you request it.</p>
-    <div class="row tagrow" id="tagRow"></div>
-    <label class="planlab">Target scheme <input id="padPlan" list="schemeList" maxlength="8" placeholder="Free" aria-label="Target rhyme scheme" autocomplete="off"></label>
-    <datalist id="schemeList"><option value="AABB"><option value="ABAB"><option value="ABCB"><option value="AAAA"><option value="ABBA"></datalist>
-    <div class="padgrid"><textarea id="pad" spellcheck="true" aria-label="Lyrics" placeholder="Start writing your verse here…&#10;&#10;Leave a blank line between verses."></textarea>
-    <ol id="padLines" aria-label="Line analysis"></ol></div>
+    <div class="padhead"><h2 class="ptitle">Lyrics pad</h2><span id="padSaved" class="saved" aria-live="polite"></span></div>
+    <p class="hint pad-intro">Write freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.</p>
+    <div class="padgrid">
+      <textarea id="pad" spellcheck="true" aria-label="Lyrics" placeholder="Start writing your verse here…&#10;&#10;Leave a blank line between verses."></textarea>
+      <div class="pad-editor-tools">
+        <p class="hint ai-privacy" id="padAIPrivacy">AI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.</p>
+        <div class="padtools"><button type="button" class="aibtn" id="padAI" aria-describedby="padAIPrivacy">✨ AI next line</button><button type="button" class="ghost" id="padCopy">Copy</button><button type="button" class="ghost" id="padSuno">Copy for Suno</button><button type="button" class="ghost" id="padSunoDl">Suno file</button><button type="button" class="ghost" id="padDownload">Download</button><button type="button" class="ghost" id="padClear">Clear</button></div>
+        <div class="row tagrow" id="tagRow"></div>
+        <label class="planlab">Target scheme <input id="padPlan" list="schemeList" maxlength="8" placeholder="Free" aria-label="Target rhyme scheme" autocomplete="off"></label>
+        <datalist id="schemeList"><option value="AABB"><option value="ABAB"><option value="ABCB"><option value="AAAA"><option value="ABBA"></datalist>
+      </div>
+      <ol id="padLines" aria-label="Line analysis"></ol>
+    </div>
     <div id="padStats" class="meta"></div>
     <details id="padGuide">
       <summary>How to read the rhyme scheme and density</summary>
+      <p>Tap an end word in the line analysis to find its rhymes. Section tags don’t count as lyric lines.</p>
       <p>Matching letters group line endings that rhyme, nearly rhyme or repeat. A blank line restarts the letters. A target like ABAB checks whether lines 1 and 3 go together, and lines 2 and 4 share a different sound.</p>
       <p>Rhyme density measures vowel echoes. After the first word, each word scores its longest matching run of vowel sounds against the previous 15 words. The average can exceed 1 when several vowels match. For example, “night light” scores 1.00 and “walking talking” scores 2.00.</p>
       <p>Repeating the same word earns no match with itself. Unknown readings score zero and break a run. Unless you choose a pronunciation, density uses the first dictionary reading, so a word like “read” can sound different in your rhyme scheme.</p>

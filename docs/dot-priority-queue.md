@@ -138,4 +138,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 105 | 10.9 | ✅ P209 — real 64 KiB/s cold transfers in both formats, three paired final cohorts including paced PWA installation, verified origin outage and retry, preserved SRI and normal stall limits |
 | 106 | 7.8 | ✅ P210 — direct word-bank and draft-ending search, one history entry across tabs, private lyric queries, full readable mobile labels, 75 static and 36 legacy UI passes |
 | 107 | 7.7 | ✅ P211 — direct search and history focus follows visible tab, keyboard arrow/Home/End and Tab routes, no forced input focus, 99 static + 27 legacy UI checks |
-| 108 | 7.12 | Review initial mobile writer screens: textarea is below first viewport behind tool rows; expose editor first, hide disabled theme controls and preserve all shortcuts and privacy notices |
+| 108 | 7.12 | ✅ P212 — editor moved above all secondary controls, 240 px of editable space visible immediately, inactive theme controls hidden, full writing/AI/Suno shortcuts retained; 126 static + 54 legacy UI checks |
+| 109 | 7.19 | Audit actual continuous scroll and lazy result loading on long lists at mobile widths and constrained CPU; fix reproducible jank or unreachable ranks without weakening accuracy |

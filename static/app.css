@@ -251,3 +251,22 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
 .bank-actions :is(button.ghost,button.star){min-height:44px;min-width:44px}
 .bankitem .bank-search:hover,.bankitem .bank-search:focus-visible{background:var(--chip-hover);transform:none}
 .bankitem[data-kind="line"] .bank-search{flex:1 0 100%}
+
+
+/* Start with the writing surface; show optional tools after the editor. */
+#themebar:not(:has(#themeToggle:checked)) :is(#theme,.chk){display:none}
+.pad-intro{margin:.4rem 0 .7rem}
+.padgrid{grid-template-columns:minmax(0,1fr) 190px}
+.padgrid>#pad{grid-column:1;grid-row:1;min-width:0;width:100%;display:block}
+.padgrid>#padLines{grid-column:2;grid-row:1;min-width:0}
+.pad-editor-tools{grid-column:1/-1;grid-row:2;padding:12px;min-width:0;border-top:1px solid var(--line)}
+.pad-editor-tools .padtools{flex-wrap:wrap;gap:6px}
+.pad-editor-tools .padtools button,.pad-editor-tools .tagrow button{min-height:44px;max-width:100%}
+.ai-privacy{font-size:.8rem;line-height:1.45;margin:.55rem 0 .75rem}
+.pad-editor-tools .planlab{margin:0}
+@media(max-width:600px){
+  .padgrid{grid-template-columns:minmax(0,1fr)}
+  .padgrid>#pad{grid-column:1;grid-row:1}
+  .pad-editor-tools{grid-column:1;grid-row:2;padding:10px}
+  .padgrid>#padLines{grid-column:1;grid-row:3}
+}

@@ -11052,3 +11052,113 @@ def test_result_recent_and_query_searches_keep_logical_keyboard_focus(browser, s
         expect(page.locator("#t-rhymes")).to_be_focused()
         page.keyboard.press("Tab")
         assert page.evaluate("document.activeElement.closest('#tab-rhymes')!==null")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,360,412])
+def test_mobile_lyrics_editor_visible_before_secondary_tools(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"#pad")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#tab-pad")).to_be_visible()
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        metrics=page.evaluate("""() => {
+          const pad=document.querySelector('#pad').getBoundingClientRect();
+          return {top:pad.top,bottom:pad.bottom,height:pad.height,
+            viewport:innerHeight,toolsTop:document.querySelector('.padtools').getBoundingClientRect().top,
+            visible:Math.max(0,Math.min(pad.bottom,innerHeight)-Math.max(pad.top,0))};
+        }""")
+        print("writer-first",scope or "primary",width,metrics)
+        assert metrics["top"]<350 and metrics["visible"]>=220,metrics
+        assert metrics["toolsTop"]>=metrics["bottom"],metrics
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        context.set_offline(True)
+        page.fill("#pad","I remember the night\nI see the light")
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        # The editor is immediately usable while the cold pronunciation index
+        # initializes. Analysis completion is separately bounded, not a speed claim.
+        expect(page.locator("#padLines .endw")).to_have_text(["night","light"],timeout=30000)
+        for sel in ("#padAI","#padCopy","#padSuno","#padSunoDl","#padDownload","#padClear","#tagRow","#padPlan"):
+            expect(page.locator(sel)).to_be_visible()
+        expect(page.locator("#padAI")).to_have_attribute("aria-describedby","padAIPrivacy")
+        expect(page.locator("#padAIPrivacy")).to_contain_text("only when requested")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,360,412])
+def test_line_helper_hides_inactive_theme_controls_and_keeps_inputs_visible(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"#line")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#tab-line")).to_be_visible()
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        expect(page.locator("#themeToggle")).not_to_be_checked()
+        metrics=page.evaluate("""() => ({
+          prevTop:document.querySelector('#prevLine').getBoundingClientRect().top,
+          nextBottom:document.querySelector('#curLine').getBoundingClientRect().bottom,
+          goBottom:document.querySelector('#lineGo').getBoundingClientRect().bottom,
+          themeVisible:getComputedStyle(document.querySelector('#theme')).display!=='none'
+        })""")
+        print("line-first",scope or "primary",width,metrics)
+        expect(page.locator("#theme")).to_be_hidden()
+        expect(page.locator("#themeOnly")).to_be_hidden()
+        assert metrics["prevTop"]<350 and metrics["goBottom"]<780,metrics
+        expect(page.locator("#aiGo")).to_have_attribute("aria-describedby","lineAIPrivacy")
+        expect(page.locator("#lineAIPrivacy")).to_contain_text("only when requested")
+        context.set_offline(True)
+        page.locator("#themebar .switch").tap()
+        expect(page.locator("#theme")).to_be_visible()
+        expect(page.locator("#themeOnly")).to_be_visible()
+        page.locator("#themebar .switch").tap()
+        expect(page.locator("#theme")).to_be_hidden()
+        page.locator("#lineSample").tap()
+        expect(page.locator("#lineStatus")).to_contain_text("needs 3 more syllables",timeout=30000)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,412])
+def test_writer_first_layout_preserves_larger_text_and_touch_controls(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#filters summary")
+        page.locator("#large").check()
+        page.tap("#t-pad")
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        rect=page.locator("#pad").bounding_box()
+        assert rect["y"]<450 and min(780,rect["y"]+rect["height"])-max(0,rect["y"])>=180,rect
+        page.fill("#pad","A line to keep")
+        for sel in ("#padCopy","#padSuno","#padDownload","#padClear","#tagRow button"):
+            target=page.locator(sel).first
+            expect(target).to_be_visible()
+            size=target.bounding_box()
+            assert size["height"]>=44 and size["width"]>=44,(sel,size)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.tap("#t-line")
+        expect(page.locator("#theme")).to_be_hidden()
+        expect(page.locator("#themeOnly")).to_be_hidden()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_writer_first_desktop_keeps_editor_and_line_analysis_aligned(browser, site_url, scope):
+    page=browser.new_page(viewport={"width":1024,"height":900})
+    page.goto(site_url+scope+"#pad")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.fill("#pad","The light\nThe night\nKeep writing")
+    expect(page.locator("#padLines .endw")).to_have_text(["light","night","writing"],timeout=30000)
+    editor=page.locator("#pad").bounding_box()
+    analysis=page.locator("#padLines").bounding_box()
+    tools=page.locator(".pad-editor-tools").bounding_box()
+    assert abs(editor["y"]-analysis["y"])<2
+    assert analysis["x"]>=editor["x"]+editor["width"]-1
+    assert tools["y"]>=max(editor["y"]+editor["height"],analysis["y"]+analysis["height"])-1
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.close()

@@ -222,7 +222,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.9 No horizontal scrolling across six tested result widths · **H**
 - [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
 - [x] 7.11 No horizontal scrolling in remaining states including zoom · **P125/P128**, all hosted reflow cases passed
-- [ ] 7.12 No clutter
+- [x] 7.12 No clutter
 - [x] 7.13 No excessive animations · **P78**
 - [x] 7.14 No intrusive pop-ups · **P116**
 - [ ] 7.15 No frustrating double taps
