@@ -298,7 +298,7 @@ def build():
             # Validate the documented plural's allomorph rather than
             # promoting a spelling-model guess. Current reviewed bases end
             # in either a voiced sound or voiceless /p/ or /t/.
-            if reading[-1] in {"B", "IY0", "L"}:
+            if is_v(reading[-1]) or reading[-1] in {"B", "L"}:
                 reading = reading + ["Z"]
             elif reading[-1] in {"P", "T"}:
                 reading = reading + ["S"]

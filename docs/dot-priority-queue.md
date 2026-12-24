@@ -188,4 +188,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 149 | 5.18 | Partial P255 — two reproduced stale AI pad insertions corrected; fresh context resets pools/scores and no extra transmitted data; author-diction prompt improved, 24 static +6 server +326 core +42 worker; live semantic preference open. |
 | 150 | 17.6 | Partial P256 — three current baseline full local failures, 6,462 exact paired signature-cache responses, three candidate full regressions rejected; unchanged gate and production source. |
 | 151 | 10.3 | Partial P257 — corrected callback regression, 162 exact paired cases, primary UI median 44.85→31.25ms/p95 87.9; adverse phone candidate rejected. 260747-reading oracle and P253 historical phrase count delta fixed. 21 static +326 core. |
-| 152 | 9.3 | Review specific high-ranked unverifiable forms without dropping legitimate slang, names or dialect; improve evidence-based filtering where possible. |
+| 152 | 9.3 | Partial P258 — 114 query cases; fixed incorrect didgeridoo OW1, verified alternate spelling/plurals and reciprocal UW rhymes. Removed fields’ self-possessive duplicate only; 22 static +326 core. Remaining unclassified provenance open. |
+| 153 | 9.9 | Review source-supported same-lexeme alternate spelling self-match grouping and relevant music-term pronunciation coverage; preserve legitimate matches. |

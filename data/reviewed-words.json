@@ -5768,5 +5768,53 @@
     "meaning": "A feminine given name, commonly associated with Barbara.",
     "source": "CMUdict; Dictionary.com",
     "url": "https://www.dictionary.com/browse/babette"
+  },
+  "didgeridoo": {
+    "phones": "D IH2 JH ER0 IY0 D UW1",
+    "alternate_phones": [
+      "D IH1 JH AH0 R IY0 D UW2"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Musical instrument",
+    "meaning": "Long tubular wind instrument originating with Aboriginal Australian peoples.",
+    "source": "Cambridge Dictionary; Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/didgeridoo"
+  },
+  "didgeridoos": {
+    "phones": "D IH2 JH ER0 IY0 D UW1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Regular plural",
+    "meaning": "Plural of didgeridoo.",
+    "source": "Merriam-Webster; regular voiced plural of reviewed base",
+    "url": "https://www.merriam-webster.com/dictionary/didgeridoo",
+    "plural_of": "didgeridoo"
+  },
+  "didjeridoo": {
+    "phones": "D IH2 JH ER0 IY0 D UW1",
+    "alternate_phones": [
+      "D IH1 JH AH0 R IY0 D UW2"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Alternate spelling · musical instrument",
+    "meaning": "Long tubular wind instrument originating with Aboriginal Australian peoples.",
+    "source": "Cambridge Dictionary; Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/didgeridoo"
+  },
+  "didjeridoos": {
+    "phones": "D IH2 JH ER0 IY0 D UW1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Regular plural",
+    "meaning": "Plural of didjeridoo.",
+    "source": "Merriam-Webster; regular voiced plural of reviewed base",
+    "url": "https://www.merriam-webster.com/dictionary/didgeridoo",
+    "plural_of": "didjeridoo"
   }
 }

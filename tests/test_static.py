@@ -12486,3 +12486,47 @@ def test_tail_key_direct_callback_and_reused_anchor_equivalence(browser,site_url
           return n;
         }""")
         assert count==sum(len(row["prons"]) for row in engine.info.values())
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_instrument_and_self_possessive_rhymes_offline(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=didgeridoo")
+        expect(page.locator("#status strong")).to_have_text("didgeridoo",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async ()=>{
+          const {W}=soundData();
+          const opts={kind:"Words",range:0,mode:"Rhymes only"};
+          async function exact(query,more={}) {
+            const q=await SoundSearch.run(query,{...opts,...more});
+            return [q,new Set(q.rows.map(r=>r.word))]
+          }
+          for(const instrument of ["didgeridoo","didjeridoo"]){
+            const [q,rows]=await exact(instrument,{pron:"0"});
+            const info=W.info.get(instrument);
+            if(!info||info.conf!=="dict"||q.estimated||!q.variants.some(p=>p.join(" ")==="D IH2 JH ER0 IY0 D UW1"))
+              throw Error("Unverified instrument "+instrument);
+            if(!rows.has("blue")||!rows.has("true")||rows.has("go")||rows.has("joe"))
+              throw Error("Wrong instrument ending "+instrument);
+          }
+          const [,blue]=await exact("blue");
+          if(!blue.has("didgeridoo")||!blue.has("didjeridoo"))throw Error("Reverse instrument rhyme");
+          const [,plural]=await exact("didgeridoos");
+          if(!plural.has("shoes")||plural.has("goes"))throw Error("Wrong plural sound");
+          for(const q of ["fields","fields'"]){
+            const [,rows]=await exact(q);
+            if(rows.has("fields")||rows.has("fields'")||!rows.has("yields"))throw Error("Possessive self rhyme "+q);
+          }
+          const [,rain]=await exact("rain",{range:24});
+          if(!rain.has("pain"))throw Error("Ordinary rhyme lost");
+        }""")
+        page.locator("#filters summary").tap()
+        page.select_option("#kind","Words")
+        page.select_option("#sort","alpha")
+        page.locator("#range").press("Home")
+        page.locator("#filters summary").tap()
+        row=page.locator('#results [data-w="blue"]')
+        expect(row).to_be_visible(timeout=30000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

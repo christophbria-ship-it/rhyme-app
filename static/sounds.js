@@ -601,7 +601,11 @@ window.SoundSearch = (() => {
     }
     // Exclude the performed ending as well as the written one. Otherwise
     // "ill" read as "I'll" can return "I'll" as its own best rhyme.
-    const selfEnding = word => word === query.last || word === writtenEnd || word === alt?.last;
+    // A plural possessive apostrophe does not create a different rhyme
+    // from the same written base. Keep other informal spellings distinct.
+    const sameEnding = word => word?.endsWith("s'") ? word.slice(0,-1) : word;
+    const selfEndings = new Set([query.last,writtenEnd,alt?.last].filter(Boolean).map(sameEnding));
+    const selfEnding = word => selfEndings.has(sameEnding(word));
     const { variants, last } = query,
       rows = new Map(),
       mode = o.mode || "Rhymes only",
