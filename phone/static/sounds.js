@@ -1,23 +1,60 @@
 // Search the static dictionary by sound. Keep the original API for line and pad tools.
 window.SoundSearch = (() => {
-  let extras, phraseRequest, moodData;
-  async function phraseIndex(W,keys) {
-    if(extras)return extras;
-    if(!phraseRequest){
-      phraseRequest=window.soundData().optionalData("data/expressions.json","json","Phrases").then(data=>{
-        if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Invalid phrase index");
-        const index=new Map();
-        for(const [word,raw] of Object.entries(data)){
-          if(typeof raw!=="string"||!raw.trim())throw Error("Invalid phrase pronunciation");
-          const tokens=word.split(" "),ph=raw.split(" ");
-          if(tokens.length<2||tokens.some(t=>!W.info.has(t)||!["dict","derived"].includes(W.info.get(t).conf)))continue;
-          add(index,keys(ph).asson,[word,{prons:[ph],freq:Math.min(...tokens.map(t=>W.info.get(t).freq)),pos:[],conf:"phrase"}]);
-        }
-        if(!index.size)throw Error("Empty phrase index");
-        extras=index;return extras;
-      }).catch(error=>{window.deviceHealth?.log("Phrase index",error);return null}).finally(()=>{phraseRequest=null});
+  let extras, moodData;
+  // Share a download across overlapping searches. Only publish a complete index.
+  let phraseRequest;
+  function requestPhrases(cache = "default") {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    const data = fetch("data/expressions.json", {
+      signal: controller.signal, cache, integrity: window.soundData().phraseIntegrity,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw Error("Phrase index HTTP " + response.status);
+        const entries = await response.json();
+        if (!entries || typeof entries !== "object" || Array.isArray(entries))
+          throw Error("Invalid phrase index");
+        return entries;
+      })
+      .catch((error) => {
+        window.deviceHealth?.log("Phrase download", error);
+        console.warn("Phrase download failed", error.name);
+        return null;
+      })
+      .finally(() => clearTimeout(timeout));
+    return { data, controller };
+  }
+  // Overlap the small phrase download with dictionary startup.
+  phraseRequest = requestPhrases();
+  async function phraseIndex(W, keys) {
+    if (extras) return extras;
+    const request = (phraseRequest ??= requestPhrases("reload"));
+    const timer = setTimeout(() => request.controller.abort(), 4000);
+    try {
+      const data = await request.data;
+      if (extras) return extras;
+      if (!data) return null;
+      const index = new Map();
+      for (const [word, raw] of Object.entries(data)) {
+        if (typeof raw !== "string" || !raw.trim())
+          throw Error("Invalid phrase pronunciation");
+        const ph = raw.split(" "),
+          tokens = word.split(" ");
+        if (tokens.length < 2 || tokens.some(t => !W.info.has(t) || !["dict", "derived"].includes(W.info.get(t).conf)))
+          continue;
+        add(index,keys(ph).asson,[word,{prons:[ph],freq:Math.min(...tokens.map(t=>W.info.get(t).freq)),pos:[],conf:"phrase"}]);
+      }
+      if (!index.size) throw Error("Empty phrase index");
+      extras = index;
+      return extras;
+    } catch (error) {
+      window.deviceHealth?.log("Phrase index", error);
+      console.warn("Phrase index unavailable", error.name);
+      return null;
+    } finally {
+      clearTimeout(timer);
+      if (phraseRequest === request) phraseRequest = null;
     }
-    return phraseRequest;
   }
   async function emotionalWords(name) {
     if (!name) return null;
@@ -245,7 +282,8 @@ window.SoundSearch = (() => {
     return !!frame && frame===paraFrame(b) && stress(a)===stress(b) && a.join(" ")!==b.join(" ");
   }
   async function run(text, o = {}) {
-    await window.RHYME_READY;
+    await window.ensureDictionary();
+    if (o.theme && o.theme !== "related") await window.ensureThemes?.();
     const {
       W,
       keys,

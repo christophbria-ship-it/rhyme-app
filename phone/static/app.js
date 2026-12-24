@@ -60,7 +60,7 @@ function rememberSearch(w){
 $('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
 $('#historyClear').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
 displayRecent();
-async function search({lookupMeaning=true}={}){closeSug();
+async function search({lookupMeaning=true,initial=false}={}){closeSug();
   const w=q.value.trim();
   if(!w){
     // An empty submission is a validation error, not a destructive search.
@@ -74,7 +74,7 @@ async function search({lookupMeaning=true}={}){closeSug();
   const request=new AbortController();ctrl=request;
   const dictionary=window.RhymerMeanings;
   if(lookupMeaning)dictionary?.lookup(w);
-  if(window.songSheet)return window.songSheet.find(w,request.signal);
+  if(window.songSheet)return window.songSheet.find(w,request.signal,initial);
   const p=themeParams(new URLSearchParams({word:w,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});
   history.replaceState(null,'','?'+new URLSearchParams({w})+location.hash);
@@ -135,18 +135,54 @@ $('.skip-link').addEventListener('click',e=>{e.preventDefault();$('#main').focus
 // ---------------- themed rhymes toggle ----------------
 const tToggle=$('#themeToggle'),tSel=$('#theme'),tOnly=$('#themeOnly');let themesLoaded=false;
 let THEMES=[];
-async function loadThemes(){if(themesLoaded)return;
-  tSel.innerHTML='<option value="related">Related to my word</option>';tSel.value='related';
-  try{const r=await fetch('api/themes');const d=await r.json();THEMES=d.themes;
-    tSel.innerHTML+='<optgroup label="Mood themes">'+d.themes.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')+'</optgroup>';themesLoaded=true;
-    fillMoods()}catch(e){}
-  const saved=localStorage.getItem('rhymer-theme');if(saved&&(saved==='related'||THEMES.some(t=>t.id===saved)))tSel.value=saved}
+const retryThemesButton=document.createElement("button");
+retryThemesButton.type="button";
+retryThemesButton.className="ghost";
+retryThemesButton.textContent="Retry mood themes";
+retryThemesButton.hidden=true;
+$("#themebar").append(retryThemesButton);
+let themeRequest;
+async function loadThemes(retry=false){
+  if(themesLoaded)return;
+  if(themeRequest)return themeRequest;
+  themeRequest=fetchThemes(retry);
+  try{await themeRequest}finally{themeRequest=null}
+}
+async function fetchThemes(retry){
+  retryThemesButton.disabled=true;
+  if(!retry)tSel.replaceChildren(new Option("Related to my word","related"));
+  try{
+    const response=await fetch(retry?"api/themes?retry=1":"api/themes");
+    if(!response.ok)throw new Error("Themes HTTP "+response.status);
+    const data=await response.json();
+    if(!data.themes?.length)throw new Error("Mood themes unavailable");
+    THEMES=data.themes;
+    const group=document.createElement("optgroup");
+    group.label="Mood themes";
+    for(const theme of THEMES)group.append(new Option(theme.label,theme.id));
+    tSel.append(group);
+    const saved=localStorage.getItem("rhymer-theme");
+    if(!retry && saved && THEMES.some(t=>t.id===saved))tSel.value=saved;
+    themesLoaded=true;
+    fillMoods();
+  }catch(error){
+    window.deviceHealth?.log("Mood themes",error);
+  }finally{
+    retryThemesButton.disabled=false;
+    retryThemesButton.hidden=themesLoaded||!tToggle.checked;
+  }
+}
+retryThemesButton.onclick=async()=>{
+  await loadThemes(true);
+  // Loading more options must not submit a draft or change the active filter.
+  if(themesLoaded && tToggle.checked)tSel.focus();
+};
 function themeParams(p){if(tToggle.checked&&tSel.value){p.set('theme',tSel.value);if(tOnly.checked)p.set('theme_only','1')}return p}
-function themeChanged(){tToggle.setAttribute('aria-checked',tToggle.checked);tSel.disabled=tOnly.disabled=!tToggle.checked;
+function themeChanged(){retryThemesButton.hidden=themesLoaded||!tToggle.checked;tToggle.setAttribute('aria-checked',tToggle.checked);tSel.disabled=tOnly.disabled=!tToggle.checked;
   document.body.classList.toggle('themed',tToggle.checked&&!!tSel.value);localStorage.setItem('rhymer-theme-on',tToggle.checked?'1':'');
-  if(tSel.value)localStorage.setItem('rhymer-theme',tSel.value);rerun()}
+  if(themesLoaded&&tSel.value)localStorage.setItem('rhymer-theme',tSel.value);rerun()}
 function rerun(){const t=document.body.dataset.tab;if(t==='line'){if($('#prevLine').value.trim())lineHelp()}else if(q.value.trim())search()}
-tToggle.addEventListener('change',async()=>{if(tToggle.checked){await loadThemes();if(!tSel.value)tSel.value='related'}themeChanged()});
+tToggle.addEventListener('change',async()=>{if(tToggle.checked){await loadThemes(true);if(!tSel.value)tSel.value='related'}themeChanged()});
 tSel.addEventListener('change',themeChanged);tOnly.addEventListener('change',themeChanged);
 // ---------------- line helper ----------------
 const lineStatus=$('#lineStatus'),lineOut=$('#lineOut');
@@ -195,8 +231,8 @@ function renderCombinations(rows, reset=true){
 $('#combinationMore').addEventListener('click',()=>{combinationVisible+=12;renderCombinations([],false)});
 $('#combinationBox').addEventListener('toggle',()=>{if($('#combinationBox').open)padAnalyze()});
 function scheduleAnalysis(){padSeq++;clearTimeout(padTimer);padTimer=setTimeout(padAnalyze,180)}
-async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
-  try{const body={text,readings:window.songSheet?.padReadings(text),combinations:$("#combinationBox").open};if(plan)body.plan=plan;
+async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
+  try{if(retry===true)await window.ensureDictionary?.();const body={text,readings:window.songSheet?.padReadings(text),combinations:$("#combinationBox").open};if(plan)body.plan=plan;
     const r=await fetch('api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
     if(seq!==padSeq)return;if(!r.ok)throw new Error(d.error);
     if(body.combinations)renderCombinations(d.rhyme_combinations||[]);
@@ -224,7 +260,28 @@ async function padAnalyze(){clearTimeout(padTimer);const seq=++padSeq,text=pad.v
     const readingBasis=ambiguous?"Scheme may use alternative dictionary readings; cadence and density use the first reading unless a reading is chosen.":"";
     const notes=[estimateNote,readingNote,readingBasis,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
-  }catch(e){if(seq===padSeq){renderCombinations([]);padLines.replaceChildren();$('#internalCount').textContent='0';$('#internalList').replaceChildren();window.songSheet?.scan(null);$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}}
+  }catch(e){
+    if(seq!==padSeq)return;
+    renderCombinations([]);
+    padLines.replaceChildren();
+    $('#internalCount').textContent='0';
+    $('#internalList').replaceChildren();
+    window.songSheet?.scan(null);
+    $('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`;
+    if(window.ensureDictionary && !window.soundData().W){
+      const retryButton=document.createElement("button");
+      retryButton.type="button";
+      retryButton.className="ghost";
+      retryButton.textContent="Retry analysis";
+      retryButton.onclick=()=>{
+        retryButton.disabled=true;
+        retryButton.textContent="Retrying…";
+        padAnalyze(true);
+      };
+      $("#padStats").append(retryButton);
+    }
+  }
+}
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});
 $('#padClear').addEventListener('click',()=>{if(!pad.value||confirm('Clear the lyrics pad?')){pad.value='';localStorage.removeItem('rhymer-pad');padAnalyze()}});
 function copyPad(label){const text=pad.value;const done=()=>{$('#padSaved').textContent=label};
@@ -287,12 +344,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)r
   navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied'}).catch(()=>{});setTimeout(()=>{b.textContent='Copy'},900)});
 renderBank();
 // restore theme toggle + initial tab
-(async()=>{const on=localStorage.getItem('rhymer-theme-on');await loadThemes();  // default: off; preserve a saved choice
-  if(on==='1'){tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value)}
+addEventListener('DOMContentLoaded',async()=>{
   showTab(location.hash.slice(1));
+  const on=localStorage.getItem('rhymer-theme-on');
+  const optionsReady=loadThemes();
+  if(on==='1'){
+    await optionsReady;
+    retryThemesButton.hidden=themesLoaded;tToggle.checked=true;tToggle.setAttribute('aria-checked','true');tSel.disabled=tOnly.disabled=false;document.body.classList.toggle('themed',!!tSel.value);
+  }
   const restored=window.songSheet?.restore()??(init||recentSearches()[0]);
-  if(restored&&!q.value){q.value=restored;search({lookupMeaning:!!init})}
-})();
+  if(restored&&!q.value){q.value=restored;search({lookupMeaning:!!init,initial:true})}
+});
 
 // ---------------- optional AI line writer ----------------
 const AI_BASE=window.RHYMER_AI_BASE||(window.RHYMER_AI_URL?window.RHYMER_AI_URL.replace(/lines$/,''):'api/ai/');

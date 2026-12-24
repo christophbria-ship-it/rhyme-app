@@ -1,7 +1,7 @@
 // No uploads. Keep only sanitized stack locations and aggregate timings.
 (() => {
   const report = { errors: [], searches: [] };
-  const build = document.currentScript.dataset.build;
+  const {build,packIntegrity} = document.currentScript.dataset;
   function log(component, error) {
     const frames = String(error?.stack || "")
       .split("\n")
@@ -78,7 +78,33 @@
       const cacheName = "rhymer-" + build;
       if (!(await caches.has(cacheName))) throw Error("Version changed");
       const cache = await caches.open(cacheName);
-      const files = await (await cache.match("offline-files.json")).json();
+      // The shell pins the exact pack manifest for this build. A valid-looking
+      // but shortened manifest must never make an incomplete pack look ready.
+      async function checkedManifest(response) {
+        if (!response?.ok || !packIntegrity) throw Error("Offline manifest missing");
+        const bytes = await response.arrayBuffer();
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+        if ("sha256-"+btoa(String.fromCharCode(...digest)) !== packIntegrity)
+          throw Error("Offline manifest mismatch");
+        const rows = JSON.parse(new TextDecoder().decode(bytes));
+        if (!Array.isArray(rows) || !rows.length) throw Error("Offline manifest empty");
+        return rows;
+      }
+      let files;
+      try {
+        files = await checkedManifest(await cache.match("offline-files.json"));
+      } catch (error) {
+        log("Offline manifest",error);
+        if (!download) throw error;
+        state.textContent = "Repairing offline file list…";
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),30000);
+        try {
+          const response=await fetch("offline-files.json",{cache:"no-store",integrity:packIntegrity,signal:controller.signal});
+          files=await checkedManifest(response.clone());
+          await cache.put("offline-files.json",response);
+        } finally { clearTimeout(timer); }
+      }
       const saved = new Set((await cache.keys()).map((r) => r.url));
       const pending = files.filter(
         ([path]) => !saved.has(new URL(path, document.baseURI).href),

@@ -126,4 +126,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 93 | 17.21 | ✅ P197 — 96 source rows reviewed, five corrected, 91 retained; fixed preview weak/zero-stress scoring and vowel-less assonance |
 | 94 | 17.44 | ✅ P198 — preview occurrence picker, isolated persistence, edit/cut/undo/redo, explicit personal lines and Python analysis parity |
 | 95 | 17.43 | ✅ P199 — 15 stanza fixtures, nine clear advisory leads, six undecided; explicit choice retained in both formats |
-| 96 | 17.87 | Review manifest and optional asset failures, in-place recovery and constrained first-render performance in both formats |
+| 96 | 17.87 | ✅ P200 — pinned pack manifest, in-place preview dictionary and optional recovery, 120 repeat checks and measured constrained first paint |
+| 97 | 17.92 | Repeated disconnections and optional hangs, memory-pressure cache loss, line-helper fallback and recovery |

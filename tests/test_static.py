@@ -354,39 +354,41 @@ def test_cream_palette_without_saturated_yellow_or_decorative_gradients(browser,
         assert icons >= 2
 
 
-def test_service_worker_update_replaces_old_cache(browser, site_url):
-    path = os.path.join(ROOT, "site", "sw.js"); orig = open(path).read()
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_service_worker_update_replaces_old_cache(browser, site_url, scope):
+    path = os.path.join(ROOT, "site", scope, "sw.js"); orig = open(path).read()
     old = orig.split('const VERSION = "')[1].split('"')[0]
-    ctx = browser.new_context(); pg = ctx.new_page(); pg.goto(site_url)
+    ctx = browser.new_context(); pg = ctx.new_page(); pg.goto(site_url + scope)
     pg.evaluate("navigator.serviceWorker.ready"); pg.reload(); pg.wait_for_function("navigator.serviceWorker.controller !== null")
     # Use the actual pack, including an incomplete download and a same-size bad file.
     pg.click('#devicePanel summary')
     pg.click('#pack')
     expect(pg.locator('#packState')).to_contain_text('Saved for offline', timeout=60000)
-    pg.evaluate("""async old => {
-        const cache = await caches.open("rhymer-"+old)
+    prefix = "phone-rhymer-" if scope else "rhymer-"
+    pg.evaluate("""async ([old,prefix]) => {
+        const cache = await caches.open(prefix+old)
         const bad = "data/definitions/z.json"
         const body = new Uint8Array(await (await cache.match(bad)).arrayBuffer())
         body[0] ^= 1
         await cache.put(bad, new Response(body))
         await cache.delete("data/definitions/x.json")
-        const other = await caches.open("rhymer-abcdef123456")
+        const other = await caches.open(prefix+"abcdef123456")
         await other.put("/other/offline-files.json", new Response("[]"))
-    }""", old)
+    }""", [old,prefix])
     try:
         open(path, "w").write(orig.replace(old, "test-update1"))
         pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
-        pg.wait_for_function("caches.keys().then(k => window._k = k), (window._k||[]).includes('rhymer-test-update1') && !(window._k||[]).includes('rhymer-%s')" % old, timeout=60000, polling=300)
-        assert pg.evaluate("caches.has('rhymer-abcdef123456')")
-        missing = pg.evaluate("""async () => {
-            const cache = await caches.open("rhymer-test-update1")
+        pg.wait_for_function("caches.keys().then(k => window._k = k), (window._k||[]).includes('%stest-update1') && !(window._k||[]).includes('%s%s')" % (prefix,prefix,old), timeout=60000, polling=300)
+        assert pg.evaluate("name=>caches.has(name)", prefix+"abcdef123456")
+        missing = pg.evaluate("""async prefix => {
+            const cache = await caches.open(prefix+"test-update1")
             const manifest = await (await cache.match("offline-files.json")).json()
             const saved = new Set((await cache.keys()).map(r => r.url))
             return manifest.map(([path]) => path).filter(path => !saved.has(new URL(path, document.baseURI).href))
-        }""")
+        }""",prefix)
         assert sorted(missing) == ["data/definitions/x.json", "data/definitions/z.json"]
         ctx.set_offline(True)
-        pg.goto(site_url + "?w=forget")
+        pg.goto(site_url + scope + "?w=forget")
         expect(pg.locator('#status')).to_have_attribute("data-state", "done", timeout=30000)
         pg.click('[data-w=regret]')
         expect(pg.locator('.senses')).to_contain_text('WordNet')
@@ -998,7 +1000,8 @@ def test_storage_failure_preserves_editor(browser, site_url, fault):
 
 
 @pytest.mark.parametrize("fault", ["timeout", "http", "malformed"])
-def test_phrase_recovery_without_reload(browser, site_url, fault):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_phrase_recovery_without_reload(browser, site_url, fault, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, service_workers="block")
     page.add_init_script("""
         const originalFetch = window.fetch.bind(window);
@@ -1017,7 +1020,7 @@ def test_phrase_recovery_without_reload(browser, site_url, fault):
           return originalFetch(url, options);
         };
     """.replace("FAULT", json.dumps(fault)))
-    page.goto(site_url, wait_until="domcontentloaded")
+    page.goto(site_url + scope, wait_until="domcontentloaded")
     page.evaluate("""async () => {
       await RHYME_READY;
       const words = await SoundSearch.run('forget', {kind:'Words'});
@@ -3902,7 +3905,8 @@ def test_dictionary_startup_without_scheduler(browser, site_url, scope):
     page.close()
 
 
-def test_dictionary_shard_recovery(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_dictionary_shard_recovery(browser, site_url, scope):
     page = browser.new_page(service_workers="block")
     attempts = []
 
@@ -3914,7 +3918,7 @@ def test_dictionary_shard_recovery(browser, site_url):
             route.continue_()
 
     page.route("**/data/words-2.json", transient)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
     assert len(attempts) == 2
     assert page.evaluate("soundData().W.info.size") > 200000
@@ -3952,13 +3956,14 @@ def test_dictionary_cache_repair(browser, site_url):
     page.close()
 
 
-def test_dictionary_retry_keeps_draft_and_files(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_dictionary_retry_keeps_draft_and_files(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
     requests = []
     page.on("request", lambda r: requests.append(r.url.split("/")[-1]))
     page.route("**/data/manifest.json", lambda r: r.abort())
     page.route("**/data/words-2.json", lambda r: r.abort())
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     retry = page.get_by_role("button", name="Retry search")
     expect(retry).to_be_visible(timeout=30000)
     expect(page.locator("#status")).to_contain_text("words-2.json")
@@ -3977,10 +3982,11 @@ def test_dictionary_retry_keeps_draft_and_files(browser, site_url):
     page.close()
 
 
-def test_dictionary_retry_rejects_altered_lexicon(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_dictionary_retry_rejects_altered_lexicon(browser, site_url, scope):
     page = browser.new_page(service_workers="block")
     page.route("**/data/lex.json", lambda route: route.fulfill(json={"stop": []}))
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_contain_text("lex.json", timeout=30000)
     assert page.evaluate("soundData().W === null")
     page.unroute("**/data/lex.json")
@@ -3997,14 +4003,15 @@ def test_dictionary_retry_rejects_altered_lexicon(browser, site_url):
     page.close()
 
 
-def test_pad_only_dictionary_retry(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_pad_only_dictionary_retry(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
     attempts = []
     def unavailable(route):
         attempts.append(route.request.url)
         route.abort()
     page.route("**/data/words-2.json", unavailable)
-    page.goto(site_url + "#pad")
+    page.goto(site_url + scope + "#pad")
     page.locator("#padPlan").fill("AA")
     draft = "Walk at night\nSee the light"
     page.locator("#pad").fill(draft)
@@ -4012,7 +4019,7 @@ def test_pad_only_dictionary_retry(browser, site_url):
     expect(retry).to_be_visible()
     assert retry.bounding_box()["height"] >= 48
     expect(page.locator("#padStats")).to_contain_text("words-2.json")
-    assert page.evaluate("localStorage.getItem('rhymer-pad')") == draft
+    assert page.evaluate("key=>localStorage.getItem(key)", "phone-rhymer-pad" if scope else "rhymer-pad") == draft
     assert len(attempts) == 2
     page.unroute("**/data/words-2.json")
     retry.tap()
@@ -4028,10 +4035,11 @@ def test_pad_only_dictionary_retry(browser, site_url):
     page.close()
 
 
-def test_retry_mood_themes(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_retry_mood_themes(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
     page.route("**/data/themes.json", lambda route: route.abort())
-    page.goto(site_url + "?w=night")
+    page.goto(site_url + scope + "?w=night")
     expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
     page.locator("#themebar .switch").tap()
     retry = page.get_by_role("button", name="Retry mood themes")
@@ -4060,13 +4068,14 @@ def test_retry_mood_themes(browser, site_url):
     page.close()
 
 
-def test_stalled_mood_download(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_stalled_mood_download(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 360, "height": 780}, has_touch=True)
     page.add_init_script("""const wait = window.setTimeout;
         window.setTimeout = (fn, ms, ...args) => wait(fn, ms === 4000 ? 25000 : ms, ...args);""")
     held = []
     page.route("**/data/themes.json", lambda route: held.append(route))
-    page.goto(site_url + "?w=forget", wait_until="domcontentloaded")
+    page.goto(site_url + scope + "?w=forget", wait_until="domcontentloaded")
     expect(page.locator("#status strong")).to_have_text("forget", timeout=12000)
     assert len(held) == 1
     assert page.evaluate("Object.keys(soundData().W.themes).length === 0")
@@ -4083,13 +4092,14 @@ def test_stalled_mood_download(browser, site_url):
     page.close()
 
 
-def test_repeated_shard_stalls(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_repeated_shard_stalls(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
     held = []
     requests = []
     page.on("request", lambda request: requests.append(request.url.split("/")[-1]))
     page.route("**/data/words-2.json", lambda route: held.append(route))
-    page.goto(site_url + "?w=night", wait_until="domcontentloaded")
+    page.goto(site_url + scope + "?w=night", wait_until="domcontentloaded")
     retry = page.get_by_role("button", name="Retry search")
     for attempt in range(1, 3):
         expect(retry).to_be_visible(timeout=45000)
@@ -4109,12 +4119,13 @@ def test_repeated_shard_stalls(browser, site_url):
     page.close()
 
 
-def test_offline_cache_loss_reconnect(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_cache_loss_reconnect(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 780}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
     page.wait_for_function("script => navigator.serviceWorker.controller?.scriptURL === script",
-                           arg=site_url + "sw.js")
+                           arg=site_url + scope + "sw.js")
     expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
     # Apply a Chromium pressure notification and deterministically model
     # eviction. Clear the separate HTTP cache too; a successful HTTP-cache
@@ -4123,15 +4134,15 @@ def test_offline_cache_loss_reconnect(browser, site_url):
     session.send("Network.enable")
     for name in ("words-2.json", "lex.json"):
         session.send("Memory.simulatePressureNotification", {"level": "critical"})
-        assert page.evaluate("""async file => {
-          const key = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+        assert page.evaluate("""async ([file,prefix]) => {
+          const key = (await caches.keys()).find(k => new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k));
           return (await caches.open(key)).delete("data/" + file);
-        }""", name)
+        }""", [name,"phone-rhymer-" if scope else "rhymer-"])
         session.send("Network.clearBrowserCache")
-        assert page.evaluate("""async file => {
-          const key = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+        assert page.evaluate("""async ([file,prefix]) => {
+          const key = (await caches.keys()).find(k => new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k));
           return !(await (await caches.open(key)).match("data/" + file));
-        }""", name)
+        }""", [name,"phone-rhymer-" if scope else "rhymer-"])
         page.context.set_offline(True)
         page.reload()
         expect(page.locator("#status")).to_contain_text(name, timeout=30000)
@@ -4148,11 +4159,12 @@ def test_offline_cache_loss_reconnect(browser, site_url):
     page.close()
 
 
-def test_stalled_related_search_retry(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_stalled_related_search_retry(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
     held = []
     page.route("**/assoc/vocab.json", lambda route: held.append(route))
-    page.goto(site_url + "?w=night")
+    page.goto(site_url + scope + "?w=night")
     expect(page.locator('#results [data-w="light"]').first).to_be_visible(timeout=30000)
     page.locator("#themebar .switch").tap()
     retry = page.get_by_role("button", name="Retry search")
@@ -4173,10 +4185,11 @@ def test_stalled_related_search_retry(browser, site_url):
     page.close()
 
 
-def test_related_only_shard_retry(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_related_only_shard_retry(browser, site_url, scope):
     page = browser.new_page(service_workers="block")
     page.route("**/assoc/q-*.bin", lambda route: route.abort())
-    page.goto(site_url + "?w=night")
+    page.goto(site_url + scope + "?w=night")
     expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
     page.select_option("#mode", "Related words only")
     expect(page.locator("#empty")).to_contain_text("could not load")
@@ -4188,11 +4201,12 @@ def test_related_only_shard_retry(browser, site_url):
     page.close()
 
 
-def test_stalled_emotion_filter_retry(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_stalled_emotion_filter_retry(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 360, "height": 800}, has_touch=True)
     held = []
     page.route("**/data/feelings.json", lambda route: held.append(route))
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
     page.locator("#filters summary").first.tap()
     page.select_option("#emotion", "Grief")
@@ -4208,9 +4222,10 @@ def test_stalled_emotion_filter_retry(browser, site_url):
     page.close()
 
 
-def test_corrupt_related_vectors_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_corrupt_related_vectors_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=night")
+    page.goto(site_url + scope + "?w=night")
     page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
     page.reload()
     expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
@@ -4219,13 +4234,13 @@ def test_corrupt_related_vectors_offline(browser, site_url):
     expect(words.first).to_be_visible(timeout=15000)
     original = words.all_inner_texts()
     # Correct size and readable as vectors, but unrelated to this dictionary.
-    page.evaluate("""async () => {
-      const name = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+    page.evaluate("""async prefix => {
+      const name = (await caches.keys()).find(k => new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k));
       const cache = await caches.open(name);
       const key = (await cache.keys()).find(r => r.url.includes('/assoc/q-'));
       const bytes = await (await cache.match(key)).arrayBuffer();
       await cache.put(key, new Response(new Uint8Array(bytes.byteLength)));
-    }""")
+    }""", "phone-rhymer-" if scope else "rhymer-")
     page.context.set_offline(True)
     page.reload()
     expect(page.locator("#empty")).to_contain_text("could not load", timeout=30000)
@@ -4303,11 +4318,12 @@ def test_definition_integrity_retry(browser, site_url, scope):
     page.close()
 
 
-def test_synonym_stall_retry(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_synonym_stall_retry(browser, site_url, scope):
     page = browser.new_page(service_workers="block", viewport={"width": 360, "height": 800}, has_touch=True)
     held = []
     page.route("**/definitions/l.json", lambda route: held.append(route))
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
     page.locator("#t-pad").tap()
     original = "Love in the night\nLight shines bright"
@@ -4347,9 +4363,10 @@ def test_shared_pending_definition(browser, site_url):
     page.close()
 
 
-def test_offline_pack_repairs_existing_entries(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_pack_repairs_existing_entries(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     page.evaluate("navigator.serviceWorker.ready")
     page.wait_for_function("!!navigator.serviceWorker.controller")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
@@ -4365,15 +4382,15 @@ def test_offline_pack_repairs_existing_entries(browser, site_url):
     expect(state).to_contain_text(saved_message, timeout=60000)
     repair_label = "Check and repair offline data"
     expect(button).to_have_text(repair_label)
-    damage_cache = """async () => {
-      const name = (await caches.keys()).find(k => /^rhymer-[0-9a-f]{12}$/.test(k));
+    damage_cache = """async prefix => {
+      const name = (await caches.keys()).find(k => new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k));
       const cache = await caches.open(name);
       const key = 'data/definitions/r.json';
       const bytes = new Uint8Array(await (await cache.match(key)).arrayBuffer());
       bytes[0] ^= 1;
       await cache.put(key, new Response(bytes));
     }"""
-    page.evaluate(damage_cache)
+    page.evaluate(damage_cache,"phone-rhymer-" if scope else "rhymer-")
     page.context.set_offline(True)
     button.tap()
     expect(state).to_contain_text("incomplete", timeout=30000)
@@ -4382,7 +4399,7 @@ def test_offline_pack_repairs_existing_entries(browser, site_url):
     page.on("request", lambda req: fetched.append(req.url) if "/data/" in req.url else None)
     button.tap()
     expect(state).to_contain_text(saved_message, timeout=30000)
-    assert fetched == [site_url + "data/definitions/r.json"], fetched
+    assert fetched == [site_url + scope + "data/definitions/r.json"], fetched
     page.context.set_offline(True)
     page.locator('[data-w="regret"]').first.tap()
     expect(page.locator(".senses")).to_contain_text("sadness associated")
@@ -9993,3 +10010,114 @@ def test_stanza_reading_evidence_and_manual_choice_offline(browser,site_url,scop
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.fill("#pad","I read tonight\nseed")
         expect(review).to_contain_text("internal word")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_constrained_first_result_ignores_optional_stall(browser, site_url, scope):
+    """Measure actual visible result and a post-render frame under 4x CPU.
+
+    The theme remains unavailable until after the observed first paint.
+    This is a browser CPU proxy, not physical phone timing.
+    """
+    page = browser.new_page(service_workers="block", viewport={"width": 320, "height": 740}, has_touch=True)
+    page.add_init_script("""(() => {
+      window.reviewTasks=[];
+      new PerformanceObserver(list=>window.reviewTasks.push(...list.getEntries().map(t=>t.duration)))
+        .observe({type:'longtask',buffered:true});
+      const wait=setTimeout;
+      window.setTimeout=(fn,ms,...args)=>wait(fn,ms===4000?60000:ms,...args);
+    })()""")
+    cdp = page.context.new_cdp_session(page)
+    cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+    held=[]
+    page.route("**/data/themes.json", lambda route: held.append(route))
+    page.goto(site_url + scope + "?w=forget", wait_until="domcontentloaded")
+    expect(page.locator('#results [data-w="regret"]').first).to_be_visible(timeout=45000)
+    assert len(held)==1
+    metrics=page.evaluate("""async ()=> {
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      return {result_frame_ms:performance.now(),long_tasks:window.reviewTasks,
+        rows:document.querySelectorAll('#results .w').length,
+        themes:Object.keys(soundData().W.themes).length};
+    }""")
+    assert metrics["rows"]>0 and metrics["themes"]==0
+    print("P200 first-result", scope or "primary", json.dumps(metrics), flush=True)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("window.p200SamePage = true")
+    held[0].continue_()
+    page.unroute("**/data/themes.json")
+    page.locator("#themebar .switch").tap()
+    expect(page.locator('#theme option[value="love"]')).to_have_count(1)
+    assert page.evaluate("window.p200SamePage")
+    cdp.detach()
+    page.close()
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_pack_manifest_repair_without_reload(browser, site_url, scope):
+    page = browser.new_page(viewport={"width":320,"height":740},has_touch=True)
+    page.goto(site_url + scope + "?w=forget")
+    page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")
+    page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
+    expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+    pack=page.locator("#pack")
+    state=page.locator("#packState")
+    prefix="phone-rhymer-" if scope else "rhymer-"
+    page.locator("#devicePanel summary").tap()
+    expect(pack).to_be_enabled()
+    pack.tap()
+    expect(state).to_contain_text("Saved for offline",timeout=60000)
+    # Preserve filenames, syntax and one valid row but remove all others.
+    # A checksum of the manifest itself must be required, not just its rows.
+    page.evaluate("""async prefix=>{
+      const cache=await caches.open((await caches.keys()).find(k=>new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k)));
+      const manifest=await (await cache.match("offline-files.json")).json();
+      await cache.put("offline-files.json",new Response(JSON.stringify(manifest.slice(0,1))));
+      const r=await cache.match("data/definitions/z.json");
+      const bytes=new Uint8Array(await r.arrayBuffer());bytes[0]^=1;
+      await cache.put("data/definitions/z.json",new Response(bytes));
+      window.p200PackSamePage=true;
+      window.p200ExpectedRows=manifest.length;
+    }""",prefix)
+    page.locator("#q").fill("unsent draft")
+    page.context.set_offline(True)
+    pack.tap()
+    expect(state).to_contain_text("Offline data incomplete",timeout=15000)
+    expect(pack).to_be_enabled()
+    page.context.set_offline(False)
+    page.route("**/offline-files.json",lambda route:route.fulfill(json=[]))
+    pack.tap()
+    expect(state).to_contain_text("Offline data incomplete",timeout=15000)
+    page.unroute("**/offline-files.json")
+    pack.tap()
+    expect(state).to_contain_text("Saved for offline",timeout=60000)
+    page.context.set_offline(True)
+    assert page.evaluate("""async prefix=>{
+      const cache=await caches.open((await caches.keys()).find(k=>new RegExp("^"+prefix+"[0-9a-f]{12}$").test(k)));
+      const rows=await (await cache.match("offline-files.json")).json();
+      const checked=await Promise.all(rows.map(async ([path,size,hash])=>{
+        const data=await (await cache.match(path)).arrayBuffer();
+        const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),x=>x.toString(16).padStart(2,"0")).join("");
+        return data.byteLength===size && digest===hash;
+      }));
+      return window.p200PackSamePage && rows.length===window.p200ExpectedRows && checked.every(Boolean);
+    }""",prefix)
+    expect(page.locator("#q")).to_have_value("unsent draft")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_pack_manifest_pinned_to_shell_and_worker(site_url, scope):
+    import base64, hashlib
+    from pathlib import Path
+    root=Path(ROOT)/"site"/scope
+    manifest=(root/"offline-files.json").read_bytes()
+    digest="sha256-"+base64.b64encode(hashlib.sha256(manifest).digest()).decode("ascii")
+    assert f'data-pack-integrity="{digest}"' in (root/"index.html").read_text()
+    assert digest in (root/"sw.js").read_text()
+    rows=json.loads(manifest)
+    seen=set()
+    for path,size,sha in rows:
+        assert path not in seen
+        seen.add(path)
+        data=(root/path).read_bytes()
+        assert len(data)==size and hashlib.sha256(data).hexdigest()==sha,path
+    assert len(rows)>=103 and sum(size for _,size,_ in rows)>26_000_000

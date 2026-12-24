@@ -24,7 +24,8 @@ def instrument(source, dest, phone):
         nonlocal s
         if s.count(old)!=1:raise ValueError("Missing or ambiguous anchor: "+old)
         s=s.replace(old,new,1)
-    if phone:
+    legacy_phone = phone and "async function bootstrapFile(path){" in s
+    if legacy_phone:
         patch("async function bootstrapFile(path){","async function bootstrapFile(path){performance.mark('file-start:'+path);")
         patch("  return response.json();","  performance.mark('file-headers:'+path);const result=await response.json();performance.mark('file-json:'+path);return result;")
         patch("let W=null;const ready=(async()=>{","let W=null;const ready=(async()=>{performance.mark('dictionary-start');")
@@ -36,13 +37,15 @@ def instrument(source, dest, phone):
         patch("  for(const name of pendingFiles.keys())if(name!==","  performance.mark('shards-decoded');for(const name of pendingFiles.keys())if(name!==")
     patch("  const assonsig=new Map();","  performance.mark('index-built');const assonsig=new Map();")
     patch("  const sorted=words.slice().sort();","  performance.mark('sort-start');const sorted=words.slice().sort();performance.mark('sort-end');")
-    if phone:
-        patch("  W={words,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();","  W={words,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};performance.mark('dictionary-ready');})();")
+    if legacy_phone:
+        anchor = "  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();"
+        if anchor not in s: anchor = anchor.replace("maxWordLength,","")
+        patch(anchor, anchor.replace("})();","performance.mark('dictionary-ready');})();"))
     else:
         patch("  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,...moodData,lex};","  W={words,maxWordLength,info,idx,suffix,sorted,assonsig:{get:getSegments},alternate,...moodData,lex};performance.mark('dictionary-ready');")
     (dest/"api-shim.js").write_text(s)
 
-def run(site):
+def run(site, widths=(320,360,412)):
     class Quiet(SimpleHTTPRequestHandler):
         def log_message(self,*_):pass
     rows=[]
@@ -55,7 +58,7 @@ def run(site):
         try:
             with sync_playwright() as p:
                 b=p.chromium.launch()
-                for width in (320,360,412):
+                for width in widths:
                     for format in ("primary","preview"):
                         with b.new_context(viewport={"width":width,"height":800},has_touch=True,
                                             is_mobile=True,device_scale_factor=2) as ctx:
@@ -85,4 +88,6 @@ def run(site):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site",type=Path,default=ROOT/"site")
-    print(json.dumps(run(parser.parse_args().site),indent=2))
+    parser.add_argument("--widths",type=int,nargs="+",default=[320,360,412])
+    args=parser.parse_args()
+    print(json.dumps(run(args.site,args.widths),indent=2))

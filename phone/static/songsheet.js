@@ -511,7 +511,7 @@ window.songSheet = (() => {
     };
     status.append(retry);
   }
-  async function find(word, signal) {
+  async function find(word, signal, initial = false) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
     returning = null;
@@ -561,6 +561,7 @@ window.songSheet = (() => {
     results.replaceChildren();
     try {
       personalStale = false;
+      if (initial) await window.RHYME_READY;
       const data = await SoundSearch.run(word, {
         ...filter,
         lyrics: pad.value,
@@ -675,7 +676,11 @@ window.songSheet = (() => {
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +
-          (!variants.length
+          (offline
+            ? "Related words could not load. Check your connection and retry."
+            : phraseError && filter.kind === "Phrases"
+            ? "Phrase download failed. Check your connection and search again."
+            : !variants.length
             ? "No pronunciation found. Check spelling."
             : filter.mode === "Related words only"
               ? "No associations available for this word."
@@ -881,7 +886,7 @@ window.songSheet = (() => {
         window.deviceHealth?.log("Search", e);
         console.error(new Date().toISOString(), e);
         if(window.soundData().W){showErr("Search unavailable. "+e.message);offerRetry(word)}
-        else showErr("Dictionary unavailable. Reload to retry. "+e.message);
+        else {showErr("Dictionary unavailable. "+e.message);offerRetry(word)}
       }
     }
   }
@@ -1258,7 +1263,7 @@ window.songSheet = (() => {
         : "No synonyms with known pronunciations for this form.";
     } catch (err) {
       if (id === pickRequest)
-        box.textContent = "Dictionary unavailable. Reconnect and retry.";
+        offerLookupRetry(box, "Retry synonyms", showAlternatives);
       console.warn("Synonyms", err);
     }
   }

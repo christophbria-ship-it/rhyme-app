@@ -727,7 +727,7 @@ Based on 28ef9a8. Three passes of 22 Chromium functions, three full index compar
 
 - [x] 17.85 Reject a damaged dictionary on update, retain the prior offline build, recover one interrupted shard and repair a same-size cache error after reconnection and reload. · **P59**
 - [x] 17.86 Profile decoding, indexing and sorting separately and verify full ordered word and index parity after batching. · **P59**
-- [ ] 17.87 Review manifest and optional data corruption, recovery without reloading, remaining long pauses and first result paint on constrained browsers.
+- [x] 17.87 Review manifest and optional data corruption, recovery without reloading, remaining long pauses and first result paint on constrained browsers. · **P200**
 
 ### P59 · December 18, 2026
 
