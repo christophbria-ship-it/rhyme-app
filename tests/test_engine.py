@@ -749,3 +749,25 @@ def test_verified_other_english_readings(engine):
     for a,b in [("prepone","alone"),("lakh","lock"),("lakh","back"),("crore","more"),("braai","try"),("bakkie","lucky"),("duppy","puppy"),("lime","time"),("liming","timing")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+
+def test_matched_syllables_lazy_suffix_matches_reference(engine):
+    import random
+    from build_index import strip,VOWELS
+    from engine import Engine
+    r=random.Random(190)
+    samples=r.sample([w for w in engine.words if engine.info[w]["prons"]],300)
+    samples+=["coronation","ionization","stems","amend","selves","de","lemley","yukari","venice","turns","pharma","hanes","guilt","pindari"]
+    for word in samples:
+        a=engine.info[word]["prons"][0].split()
+        matches=engine.idx["perfect"].get(__import__("build_index").keys(a)[0],())
+        targets=[engine.words[i] for i in matches[:8]]+r.sample(samples,3)
+        for target in targets:
+            for raw in engine.info[target]["prons"]:
+                b=raw.split()
+                expected=0
+                for x,y in zip(map(strip,reversed(a)),map(strip,reversed(b))):
+                    if x!=y:break
+                    expected+=x in VOWELS
+                assert Engine.matched_syllables(a,b)==expected
+                assert Engine._matched_stripped(tuple(map(strip,a)),b)==expected

@@ -1,0 +1,2067 @@
+{
+  "protocol": "Fixed corpus 2000 cold HTTP queries, concurrency 16, opt-in per-thread context-switch telemetry; same 200ms gate. 4-worker vs 8-worker parent and 4-worker candidate on shared host cpu_count 9. Raw reports retained locally; summaries include adverse tails.",
+  "parent": {
+    "cpu_count": 9,
+    "affinity_count": 9,
+    "corpus_sha256": "ba3fc17b4d15ea39637854898d70739cce0effea452e20636d82eac6224a0f6e",
+    "words": 2000,
+    "clients": 16,
+    "gate_ms": 200,
+    "raw_sha256": "7365ab5e703102e227d5ad0d07045bf2670c176fa722243fc28c020520780a0d",
+    "rows": [
+      {
+        "workers": 4,
+        "total_pss_mib": 1493.0166015625,
+        "throughput": 359.26231213008555,
+        "p99_ms": 238.463,
+        "engine_p99_ms": 187.07,
+        "cpu_p99_ms": 57.1,
+        "trial": 1,
+        "pass": false,
+        "top20_medians": {
+          "total_ms": 289.366,
+          "engine_ms": 255.85500000000002,
+          "cpu_ms": 62.525,
+          "voluntary": 56.5,
+          "involuntary": 14.0
+        },
+        "all_medians": {
+          "voluntary": 0.0,
+          "involuntary": 0.0
+        },
+        "top20": [
+          {
+            "word": "coronation",
+            "total_ms": 586.504,
+            "headers_ms": 569.43,
+            "engine_ms": 512.17,
+            "cpu_ms": 167.5,
+            "voluntary": 118,
+            "involuntary": 32,
+            "bytes": 99637
+          },
+          {
+            "word": "ionization",
+            "total_ms": 505.118,
+            "headers_ms": 504.961,
+            "engine_ms": 441.72,
+            "cpu_ms": 166.63,
+            "voluntary": 89,
+            "involuntary": 32,
+            "bytes": 99724
+          },
+          {
+            "word": "stems",
+            "total_ms": 476.353,
+            "headers_ms": 476.285,
+            "engine_ms": 409.61,
+            "cpu_ms": 97.45,
+            "voluntary": 83,
+            "involuntary": 22,
+            "bytes": 72702
+          },
+          {
+            "word": "pagano",
+            "total_ms": 405.2,
+            "headers_ms": 388.546,
+            "engine_ms": 342.85,
+            "cpu_ms": 70.91,
+            "voluntary": 70,
+            "involuntary": 23,
+            "bytes": 92887
+          },
+          {
+            "word": "robbie",
+            "total_ms": 322.977,
+            "headers_ms": 307.12,
+            "engine_ms": 277.21,
+            "cpu_ms": 173.22,
+            "voluntary": 41,
+            "involuntary": 5,
+            "bytes": 74263
+          },
+          {
+            "word": "amend",
+            "total_ms": 321.664,
+            "headers_ms": 321.457,
+            "engine_ms": 306.09,
+            "cpu_ms": 53.39,
+            "voluntary": 58,
+            "involuntary": 13,
+            "bytes": 60094
+          },
+          {
+            "word": "aggression",
+            "total_ms": 314.435,
+            "headers_ms": 314.305,
+            "engine_ms": 295.3,
+            "cpu_ms": 57.1,
+            "voluntary": 61,
+            "involuntary": 17,
+            "bytes": 67334
+          },
+          {
+            "word": "lemley",
+            "total_ms": 313.328,
+            "headers_ms": 313.268,
+            "engine_ms": 281.7,
+            "cpu_ms": 66.03,
+            "voluntary": 55,
+            "involuntary": 14,
+            "bytes": 47298
+          },
+          {
+            "word": "de",
+            "total_ms": 299.698,
+            "headers_ms": 274.103,
+            "engine_ms": 254.73,
+            "cpu_ms": 83.09,
+            "voluntary": 51,
+            "involuntary": 16,
+            "bytes": 43247
+          },
+          {
+            "word": "grilled",
+            "total_ms": 295.692,
+            "headers_ms": 291.698,
+            "engine_ms": 275.02,
+            "cpu_ms": 60.64,
+            "voluntary": 63,
+            "involuntary": 13,
+            "bytes": 58972
+          },
+          {
+            "word": "medication",
+            "total_ms": 283.04,
+            "headers_ms": 282.871,
+            "engine_ms": 256.98,
+            "cpu_ms": 98.1,
+            "voluntary": 63,
+            "involuntary": 24,
+            "bytes": 99658
+          },
+          {
+            "word": "betray",
+            "total_ms": 280.021,
+            "headers_ms": 256.558,
+            "engine_ms": 202.11,
+            "cpu_ms": 43.23,
+            "voluntary": 41,
+            "involuntary": 4,
+            "bytes": 43288
+          },
+          {
+            "word": "suspecting",
+            "total_ms": 272.798,
+            "headers_ms": 272.464,
+            "engine_ms": 165.81,
+            "cpu_ms": 40.71,
+            "voluntary": 38,
+            "involuntary": 12,
+            "bytes": 54017
+          },
+          {
+            "word": "arbitration",
+            "total_ms": 271.806,
+            "headers_ms": 265.811,
+            "engine_ms": 238.73,
+            "cpu_ms": 78.36,
+            "voluntary": 64,
+            "involuntary": 18,
+            "bytes": 99634
+          },
+          {
+            "word": "vfczgrlaka",
+            "total_ms": 267.104,
+            "headers_ms": 266.901,
+            "engine_ms": 220.39,
+            "cpu_ms": 64.41,
+            "voluntary": 61,
+            "involuntary": 16,
+            "bytes": 128824
+          },
+          {
+            "word": "richt",
+            "total_ms": 258.372,
+            "headers_ms": 244.018,
+            "engine_ms": 215.29,
+            "cpu_ms": 59.43,
+            "voluntary": 43,
+            "involuntary": 14,
+            "bytes": 67211
+          },
+          {
+            "word": "rust",
+            "total_ms": 257.391,
+            "headers_ms": 257.286,
+            "engine_ms": 249.61,
+            "cpu_ms": 53.85,
+            "voluntary": 50,
+            "involuntary": 7,
+            "bytes": 64026
+          },
+          {
+            "word": "cfzkgjoqi",
+            "total_ms": 257.214,
+            "headers_ms": 221.753,
+            "engine_ms": 186.8,
+            "cpu_ms": 48.86,
+            "voluntary": 40,
+            "involuntary": 6,
+            "bytes": 64002
+          },
+          {
+            "word": "l",
+            "total_ms": 254.564,
+            "headers_ms": 239.458,
+            "engine_ms": 186.27,
+            "cpu_ms": 47.59,
+            "voluntary": 40,
+            "involuntary": 10,
+            "bytes": 86628
+          },
+          {
+            "word": "rubble",
+            "total_ms": 238.463,
+            "headers_ms": 238.294,
+            "engine_ms": 211.68,
+            "cpu_ms": 34.97,
+            "voluntary": 42,
+            "involuntary": 8,
+            "bytes": 48919
+          }
+        ]
+      },
+      {
+        "workers": 8,
+        "total_pss_mib": 2309.4140625,
+        "throughput": 458.8904354803652,
+        "p99_ms": 179.842,
+        "engine_p99_ms": 142.37,
+        "cpu_p99_ms": 62.64,
+        "trial": 1,
+        "pass": true,
+        "top20_medians": {
+          "total_ms": 209.082,
+          "engine_ms": 175.755,
+          "cpu_ms": 70.775,
+          "voluntary": 32.5,
+          "involuntary": 17.0
+        },
+        "all_medians": {
+          "voluntary": 1.0,
+          "involuntary": 2.0
+        },
+        "top20": [
+          {
+            "word": "amend",
+            "total_ms": 436.225,
+            "headers_ms": 425.817,
+            "engine_ms": 387.52,
+            "cpu_ms": 224.2,
+            "voluntary": 43,
+            "involuntary": 7,
+            "bytes": 60094
+          },
+          {
+            "word": "selves",
+            "total_ms": 339.03,
+            "headers_ms": 338.009,
+            "engine_ms": 328.55,
+            "cpu_ms": 57.32,
+            "voluntary": 42,
+            "involuntary": 8,
+            "bytes": 74018
+          },
+          {
+            "word": "coronation",
+            "total_ms": 279.32,
+            "headers_ms": 267.422,
+            "engine_ms": 216.82,
+            "cpu_ms": 83.14,
+            "voluntary": 53,
+            "involuntary": 21,
+            "bytes": 99637
+          },
+          {
+            "word": "ttrhpoadz",
+            "total_ms": 259.153,
+            "headers_ms": 259.063,
+            "engine_ms": 212.55,
+            "cpu_ms": 108.06,
+            "voluntary": 26,
+            "involuntary": 4,
+            "bytes": 73037
+          },
+          {
+            "word": "vfczgrlaka",
+            "total_ms": 254.705,
+            "headers_ms": 254.626,
+            "engine_ms": 239.34,
+            "cpu_ms": 111.2,
+            "voluntary": 59,
+            "involuntary": 43,
+            "bytes": 128824
+          },
+          {
+            "word": "ttrse",
+            "total_ms": 245.418,
+            "headers_ms": 233.044,
+            "engine_ms": 221.34,
+            "cpu_ms": 70.4,
+            "voluntary": 39,
+            "involuntary": 19,
+            "bytes": 73847
+          },
+          {
+            "word": "alameda",
+            "total_ms": 225.452,
+            "headers_ms": 210.713,
+            "engine_ms": 183.61,
+            "cpu_ms": 54.14,
+            "voluntary": 40,
+            "involuntary": 25,
+            "bytes": 79337
+          },
+          {
+            "word": "medication",
+            "total_ms": 214.661,
+            "headers_ms": 213.839,
+            "engine_ms": 200.57,
+            "cpu_ms": 94.86,
+            "voluntary": 41,
+            "involuntary": 40,
+            "bytes": 99658
+          },
+          {
+            "word": "ionization",
+            "total_ms": 211.752,
+            "headers_ms": 211.467,
+            "engine_ms": 192.15,
+            "cpu_ms": 72.2,
+            "voluntary": 41,
+            "involuntary": 36,
+            "bytes": 99724
+          },
+          {
+            "word": "evaporation",
+            "total_ms": 211.428,
+            "headers_ms": 167.82,
+            "engine_ms": 129.08,
+            "cpu_ms": 44.68,
+            "voluntary": 23,
+            "involuntary": 25,
+            "bytes": 99634
+          },
+          {
+            "word": "bufoqgksl",
+            "total_ms": 206.736,
+            "headers_ms": 204.809,
+            "engine_ms": 156.06,
+            "cpu_ms": 96.19,
+            "voluntary": 21,
+            "involuntary": 9,
+            "bytes": 86664
+          },
+          {
+            "word": "de",
+            "total_ms": 195.857,
+            "headers_ms": 195.76,
+            "engine_ms": 173.78,
+            "cpu_ms": 45.74,
+            "voluntary": 35,
+            "involuntary": 17,
+            "bytes": 43247
+          },
+          {
+            "word": "xgioyrc",
+            "total_ms": 192.555,
+            "headers_ms": 192.19,
+            "engine_ms": 136.4,
+            "cpu_ms": 84.98,
+            "voluntary": 12,
+            "involuntary": 7,
+            "bytes": 68541
+          },
+          {
+            "word": "stagnation",
+            "total_ms": 188.449,
+            "headers_ms": 188.357,
+            "engine_ms": 177.73,
+            "cpu_ms": 74.45,
+            "voluntary": 39,
+            "involuntary": 32,
+            "bytes": 99622
+          },
+          {
+            "word": "arbo",
+            "total_ms": 188.081,
+            "headers_ms": 184.235,
+            "engine_ms": 148.41,
+            "cpu_ms": 41.66,
+            "voluntary": 29,
+            "involuntary": 17,
+            "bytes": 58233
+          },
+          {
+            "word": "bartone",
+            "total_ms": 183.8,
+            "headers_ms": 182.76,
+            "engine_ms": 139.42,
+            "cpu_ms": 59.57,
+            "voluntary": 21,
+            "involuntary": 8,
+            "bytes": 95698
+          },
+          {
+            "word": "longport",
+            "total_ms": 182.885,
+            "headers_ms": 158.193,
+            "engine_ms": 92.03,
+            "cpu_ms": 16.05,
+            "voluntary": 21,
+            "involuntary": 5,
+            "bytes": 77915
+          },
+          {
+            "word": "taraki",
+            "total_ms": 181.674,
+            "headers_ms": 181.582,
+            "engine_ms": 149.52,
+            "cpu_ms": 71.15,
+            "voluntary": 24,
+            "involuntary": 26,
+            "bytes": 95036
+          },
+          {
+            "word": "egjnapkc",
+            "total_ms": 180.338,
+            "headers_ms": 179.234,
+            "engine_ms": 126.29,
+            "cpu_ms": 22.94,
+            "voluntary": 17,
+            "involuntary": 8,
+            "bytes": 106662
+          },
+          {
+            "word": "antonella",
+            "total_ms": 179.842,
+            "headers_ms": 179.726,
+            "engine_ms": 132.28,
+            "cpu_ms": 53.65,
+            "voluntary": 30,
+            "involuntary": 9,
+            "bytes": 128693
+          }
+        ]
+      },
+      {
+        "workers": 8,
+        "total_pss_mib": 2311.6396484375,
+        "throughput": 294.0308536910439,
+        "p99_ms": 399.035,
+        "engine_p99_ms": 355.04,
+        "cpu_p99_ms": 149.65,
+        "trial": 2,
+        "pass": false,
+        "top20_medians": {
+          "total_ms": 743.7215,
+          "engine_ms": 599.2349999999999,
+          "cpu_ms": 226.785,
+          "voluntary": 74.0,
+          "involuntary": 43.5
+        },
+        "all_medians": {
+          "voluntary": 2.0,
+          "involuntary": 3.0
+        },
+        "top20": [
+          {
+            "word": "cfzkgjoqi",
+            "total_ms": 1291.594,
+            "headers_ms": 1291.373,
+            "engine_ms": 850.02,
+            "cpu_ms": 181.55,
+            "voluntary": 117,
+            "involuntary": 48,
+            "bytes": 64003
+          },
+          {
+            "word": "de",
+            "total_ms": 1172.636,
+            "headers_ms": 1171.563,
+            "engine_ms": 1154.33,
+            "cpu_ms": 369.5,
+            "voluntary": 155,
+            "involuntary": 60,
+            "bytes": 43248
+          },
+          {
+            "word": "lemley",
+            "total_ms": 1165.926,
+            "headers_ms": 1158.457,
+            "engine_ms": 935.06,
+            "cpu_ms": 239.57,
+            "voluntary": 127,
+            "involuntary": 42,
+            "bytes": 47299
+          },
+          {
+            "word": "aggression",
+            "total_ms": 1163.645,
+            "headers_ms": 1163.507,
+            "engine_ms": 1150.29,
+            "cpu_ms": 350.54,
+            "voluntary": 162,
+            "involuntary": 76,
+            "bytes": 67336
+          },
+          {
+            "word": "fattah",
+            "total_ms": 1161.395,
+            "headers_ms": 1156.757,
+            "engine_ms": 1074.84,
+            "cpu_ms": 328.84,
+            "voluntary": 127,
+            "involuntary": 52,
+            "bytes": 55469
+          },
+          {
+            "word": "rubble",
+            "total_ms": 1104.502,
+            "headers_ms": 1104.409,
+            "engine_ms": 994.17,
+            "cpu_ms": 214.0,
+            "voluntary": 140,
+            "involuntary": 45,
+            "bytes": 48919
+          },
+          {
+            "word": "richt",
+            "total_ms": 976.15,
+            "headers_ms": 976.073,
+            "engine_ms": 702.8,
+            "cpu_ms": 177.88,
+            "voluntary": 114,
+            "involuntary": 60,
+            "bytes": 67210
+          },
+          {
+            "word": "unloading",
+            "total_ms": 873.393,
+            "headers_ms": 861.621,
+            "engine_ms": 758.78,
+            "cpu_ms": 111.72,
+            "voluntary": 109,
+            "involuntary": 27,
+            "bytes": 52611
+          },
+          {
+            "word": "turns",
+            "total_ms": 820.897,
+            "headers_ms": 820.826,
+            "engine_ms": 780.56,
+            "cpu_ms": 284.29,
+            "voluntary": 91,
+            "involuntary": 51,
+            "bytes": 53810
+          },
+          {
+            "word": "barr",
+            "total_ms": 796.66,
+            "headers_ms": 741.627,
+            "engine_ms": 588.3,
+            "cpu_ms": 168.08,
+            "voluntary": 73,
+            "involuntary": 51,
+            "bytes": 70675
+          },
+          {
+            "word": "prompt",
+            "total_ms": 690.783,
+            "headers_ms": 687.335,
+            "engine_ms": 373.02,
+            "cpu_ms": 87.27,
+            "voluntary": 56,
+            "involuntary": 35,
+            "bytes": 51993
+          },
+          {
+            "word": "congo",
+            "total_ms": 659.394,
+            "headers_ms": 659.171,
+            "engine_ms": 587.89,
+            "cpu_ms": 427.05,
+            "voluntary": 26,
+            "involuntary": 22,
+            "bytes": 56635
+          },
+          {
+            "word": "revive",
+            "total_ms": 632.764,
+            "headers_ms": 632.721,
+            "engine_ms": 610.17,
+            "cpu_ms": 437.59,
+            "voluntary": 42,
+            "involuntary": 28,
+            "bytes": 89459
+          },
+          {
+            "word": "amend",
+            "total_ms": 612.496,
+            "headers_ms": 612.279,
+            "engine_ms": 569.93,
+            "cpu_ms": 343.96,
+            "voluntary": 75,
+            "involuntary": 61,
+            "bytes": 60094
+          },
+          {
+            "word": "vfczgrlaka",
+            "total_ms": 546.91,
+            "headers_ms": 546.833,
+            "engine_ms": 508.84,
+            "cpu_ms": 187.75,
+            "voluntary": 71,
+            "involuntary": 15,
+            "bytes": 128824
+          },
+          {
+            "word": "scripps",
+            "total_ms": 514.272,
+            "headers_ms": 514.199,
+            "engine_ms": 491.69,
+            "cpu_ms": 117.03,
+            "voluntary": 72,
+            "involuntary": 35,
+            "bytes": 99248
+          },
+          {
+            "word": "alameda",
+            "total_ms": 510.798,
+            "headers_ms": 510.716,
+            "engine_ms": 442.91,
+            "cpu_ms": 283.18,
+            "voluntary": 41,
+            "involuntary": 64,
+            "bytes": 79337
+          },
+          {
+            "word": "grilled",
+            "total_ms": 479.89,
+            "headers_ms": 479.479,
+            "engine_ms": 421.25,
+            "cpu_ms": 336.0,
+            "voluntary": 19,
+            "involuntary": 30,
+            "bytes": 58972
+          },
+          {
+            "word": "confronting",
+            "total_ms": 479.141,
+            "headers_ms": 479.071,
+            "engine_ms": 332.67,
+            "cpu_ms": 78.28,
+            "voluntary": 52,
+            "involuntary": 8,
+            "bytes": 54142
+          },
+          {
+            "word": "ionization",
+            "total_ms": 399.035,
+            "headers_ms": 398.976,
+            "engine_ms": 389.0,
+            "cpu_ms": 117.31,
+            "voluntary": 70,
+            "involuntary": 23,
+            "bytes": 99723
+          }
+        ]
+      },
+      {
+        "workers": 4,
+        "total_pss_mib": 1492.5302734375,
+        "throughput": 456.8098012410615,
+        "p99_ms": 165.875,
+        "engine_p99_ms": 122.56,
+        "cpu_p99_ms": 41.67,
+        "trial": 2,
+        "pass": true,
+        "top20_medians": {
+          "total_ms": 198.277,
+          "engine_ms": 149.7,
+          "cpu_ms": 43.519999999999996,
+          "voluntary": 30.5,
+          "involuntary": 7.0
+        },
+        "all_medians": {
+          "voluntary": 0.0,
+          "involuntary": 1.0
+        },
+        "top20": [
+          {
+            "word": "coronation",
+            "total_ms": 387.486,
+            "headers_ms": 387.426,
+            "engine_ms": 260.21,
+            "cpu_ms": 71.09,
+            "voluntary": 66,
+            "involuntary": 10,
+            "bytes": 99637
+          },
+          {
+            "word": "yukari",
+            "total_ms": 360.293,
+            "headers_ms": 360.227,
+            "engine_ms": 320.13,
+            "cpu_ms": 91.52,
+            "voluntary": 59,
+            "involuntary": 14,
+            "bytes": 118341
+          },
+          {
+            "word": "venice",
+            "total_ms": 248.096,
+            "headers_ms": 237.792,
+            "engine_ms": 163.49,
+            "cpu_ms": 36.78,
+            "voluntary": 30,
+            "involuntary": 1,
+            "bytes": 54706
+          },
+          {
+            "word": "bredon",
+            "total_ms": 236.56,
+            "headers_ms": 221.023,
+            "engine_ms": 168.88,
+            "cpu_ms": 37.88,
+            "voluntary": 31,
+            "involuntary": 1,
+            "bytes": 56084
+          },
+          {
+            "word": "reflection",
+            "total_ms": 233.029,
+            "headers_ms": 220.977,
+            "engine_ms": 188.01,
+            "cpu_ms": 42.32,
+            "voluntary": 41,
+            "involuntary": 6,
+            "bytes": 61959
+          },
+          {
+            "word": "challengers",
+            "total_ms": 232.746,
+            "headers_ms": 232.695,
+            "engine_ms": 89.66,
+            "cpu_ms": 6.38,
+            "voluntary": 17,
+            "involuntary": 1,
+            "bytes": 6869
+          },
+          {
+            "word": "alcon",
+            "total_ms": 209.848,
+            "headers_ms": 204.382,
+            "engine_ms": 127.77,
+            "cpu_ms": 29.86,
+            "voluntary": 25,
+            "involuntary": 7,
+            "bytes": 81684
+          },
+          {
+            "word": "mazama",
+            "total_ms": 208.751,
+            "headers_ms": 208.599,
+            "engine_ms": 198.51,
+            "cpu_ms": 65.31,
+            "voluntary": 40,
+            "involuntary": 27,
+            "bytes": 113508
+          },
+          {
+            "word": "de",
+            "total_ms": 201.232,
+            "headers_ms": 192.36,
+            "engine_ms": 162.8,
+            "cpu_ms": 44.72,
+            "voluntary": 37,
+            "involuntary": 3,
+            "bytes": 43246
+          },
+          {
+            "word": "vfczgrlaka",
+            "total_ms": 199.823,
+            "headers_ms": 199.75,
+            "engine_ms": 154.74,
+            "cpu_ms": 47.43,
+            "voluntary": 40,
+            "involuntary": 15,
+            "bytes": 128824
+          },
+          {
+            "word": "ramsey",
+            "total_ms": 196.731,
+            "headers_ms": 194.36,
+            "engine_ms": 122.56,
+            "cpu_ms": 25.35,
+            "voluntary": 28,
+            "involuntary": 6,
+            "bytes": 46897
+          },
+          {
+            "word": "pharma",
+            "total_ms": 192.232,
+            "headers_ms": 192.153,
+            "engine_ms": 171.99,
+            "cpu_ms": 56.21,
+            "voluntary": 36,
+            "involuntary": 11,
+            "bytes": 50079
+          },
+          {
+            "word": "meghan",
+            "total_ms": 185.419,
+            "headers_ms": 180.219,
+            "engine_ms": 91.02,
+            "cpu_ms": 47.41,
+            "voluntary": 22,
+            "involuntary": 7,
+            "bytes": 55065
+          },
+          {
+            "word": "litigation",
+            "total_ms": 182.134,
+            "headers_ms": 180.909,
+            "engine_ms": 155.7,
+            "cpu_ms": 61.71,
+            "voluntary": 37,
+            "involuntary": 0,
+            "bytes": 99612
+          },
+          {
+            "word": "grains",
+            "total_ms": 178.338,
+            "headers_ms": 176.438,
+            "engine_ms": 144.66,
+            "cpu_ms": 48.05,
+            "voluntary": 33,
+            "involuntary": 15,
+            "bytes": 80409
+          },
+          {
+            "word": "tamiko",
+            "total_ms": 175.056,
+            "headers_ms": 174.031,
+            "engine_ms": 79.42,
+            "cpu_ms": 31.64,
+            "voluntary": 15,
+            "involuntary": 13,
+            "bytes": 92841
+          },
+          {
+            "word": "itma",
+            "total_ms": 173.639,
+            "headers_ms": 173.45,
+            "engine_ms": 132.03,
+            "cpu_ms": 62.68,
+            "voluntary": 16,
+            "involuntary": 10,
+            "bytes": 43771
+          },
+          {
+            "word": "ttrhpoadz",
+            "total_ms": 172.17,
+            "headers_ms": 172.094,
+            "engine_ms": 111.75,
+            "cpu_ms": 37.04,
+            "voluntary": 26,
+            "involuntary": 11,
+            "bytes": 73037
+          },
+          {
+            "word": "diedre",
+            "total_ms": 165.928,
+            "headers_ms": 159.789,
+            "engine_ms": 38.47,
+            "cpu_ms": 5.38,
+            "voluntary": 10,
+            "involuntary": 1,
+            "bytes": 44353
+          },
+          {
+            "word": "sue",
+            "total_ms": 165.875,
+            "headers_ms": 165.698,
+            "engine_ms": 140.69,
+            "cpu_ms": 13.36,
+            "voluntary": 19,
+            "involuntary": 0,
+            "bytes": 43018
+          }
+        ]
+      },
+      {
+        "workers": 4,
+        "total_pss_mib": 1494.2763671875,
+        "throughput": 472.7509671862306,
+        "p99_ms": 150.438,
+        "engine_p99_ms": 110.7,
+        "cpu_p99_ms": 36.66,
+        "trial": 3,
+        "pass": true,
+        "top20_medians": {
+          "total_ms": 189.5385,
+          "engine_ms": 139.68,
+          "cpu_ms": 42.275,
+          "voluntary": 31.5,
+          "involuntary": 9.5
+        },
+        "all_medians": {
+          "voluntary": 0.0,
+          "involuntary": 1.0
+        },
+        "top20": [
+          {
+            "word": "turns",
+            "total_ms": 360.169,
+            "headers_ms": 360.118,
+            "engine_ms": 314.94,
+            "cpu_ms": 127.1,
+            "voluntary": 63,
+            "involuntary": 7,
+            "bytes": 53810
+          },
+          {
+            "word": "pharma",
+            "total_ms": 291.639,
+            "headers_ms": 291.586,
+            "engine_ms": 192.56,
+            "cpu_ms": 37.12,
+            "voluntary": 42,
+            "involuntary": 12,
+            "bytes": 50079
+          },
+          {
+            "word": "coronation",
+            "total_ms": 286.204,
+            "headers_ms": 285.479,
+            "engine_ms": 238.97,
+            "cpu_ms": 68.96,
+            "voluntary": 53,
+            "involuntary": 23,
+            "bytes": 99637
+          },
+          {
+            "word": "yukari",
+            "total_ms": 247.493,
+            "headers_ms": 243.72,
+            "engine_ms": 202.06,
+            "cpu_ms": 54.35,
+            "voluntary": 45,
+            "involuntary": 9,
+            "bytes": 118341
+          },
+          {
+            "word": "promoters",
+            "total_ms": 244.329,
+            "headers_ms": 243.952,
+            "engine_ms": 202.55,
+            "cpu_ms": 54.81,
+            "voluntary": 42,
+            "involuntary": 6,
+            "bytes": 50633
+          },
+          {
+            "word": "venice",
+            "total_ms": 225.728,
+            "headers_ms": 197.045,
+            "engine_ms": 177.62,
+            "cpu_ms": 66.93,
+            "voluntary": 44,
+            "involuntary": 5,
+            "bytes": 54706
+          },
+          {
+            "word": "ttrhpoadz",
+            "total_ms": 200.735,
+            "headers_ms": 200.672,
+            "engine_ms": 152.11,
+            "cpu_ms": 26.7,
+            "voluntary": 34,
+            "involuntary": 11,
+            "bytes": 73037
+          },
+          {
+            "word": "bredon",
+            "total_ms": 199.734,
+            "headers_ms": 197.949,
+            "engine_ms": 134.47,
+            "cpu_ms": 36.21,
+            "voluntary": 26,
+            "involuntary": 5,
+            "bytes": 56084
+          },
+          {
+            "word": "vfczgrlaka",
+            "total_ms": 196.809,
+            "headers_ms": 193.714,
+            "engine_ms": 180.39,
+            "cpu_ms": 52.07,
+            "voluntary": 46,
+            "involuntary": 8,
+            "bytes": 128824
+          },
+          {
+            "word": "auditions",
+            "total_ms": 191.419,
+            "headers_ms": 174.878,
+            "engine_ms": 155.67,
+            "cpu_ms": 26.71,
+            "voluntary": 36,
+            "involuntary": 13,
+            "bytes": 66729
+          },
+          {
+            "word": "seeds",
+            "total_ms": 187.658,
+            "headers_ms": 187.442,
+            "engine_ms": 126.88,
+            "cpu_ms": 38.14,
+            "voluntary": 26,
+            "involuntary": 12,
+            "bytes": 60859
+          },
+          {
+            "word": "hanes",
+            "total_ms": 183.477,
+            "headers_ms": 178.203,
+            "engine_ms": 142.18,
+            "cpu_ms": 50.83,
+            "voluntary": 29,
+            "involuntary": 13,
+            "bytes": 80412
+          },
+          {
+            "word": "randy",
+            "total_ms": 173.141,
+            "headers_ms": 169.565,
+            "engine_ms": 131.26,
+            "cpu_ms": 53.9,
+            "voluntary": 29,
+            "involuntary": 4,
+            "bytes": 57241
+          },
+          {
+            "word": "affective",
+            "total_ms": 171.942,
+            "headers_ms": 171.521,
+            "engine_ms": 126.71,
+            "cpu_ms": 46.41,
+            "voluntary": 25,
+            "involuntary": 5,
+            "bytes": 50582
+          },
+          {
+            "word": "abada",
+            "total_ms": 169.731,
+            "headers_ms": 169.63,
+            "engine_ms": 137.18,
+            "cpu_ms": 57.16,
+            "voluntary": 35,
+            "involuntary": 10,
+            "bytes": 94843
+          },
+          {
+            "word": "lemley",
+            "total_ms": 160.575,
+            "headers_ms": 142.334,
+            "engine_ms": 93.84,
+            "cpu_ms": 26.08,
+            "voluntary": 22,
+            "involuntary": 17,
+            "bytes": 47298
+          },
+          {
+            "word": "alameda",
+            "total_ms": 153.112,
+            "headers_ms": 153.063,
+            "engine_ms": 113.01,
+            "cpu_ms": 25.39,
+            "voluntary": 24,
+            "involuntary": 16,
+            "bytes": 79337
+          },
+          {
+            "word": "reflection",
+            "total_ms": 151.06,
+            "headers_ms": 150.602,
+            "engine_ms": 91.53,
+            "cpu_ms": 11.82,
+            "voluntary": 20,
+            "involuntary": 3,
+            "bytes": 61958
+          },
+          {
+            "word": "stocks",
+            "total_ms": 151.003,
+            "headers_ms": 147.379,
+            "engine_ms": 107.72,
+            "cpu_ms": 24.84,
+            "voluntary": 29,
+            "involuntary": 3,
+            "bytes": 98959
+          },
+          {
+            "word": "de",
+            "total_ms": 150.438,
+            "headers_ms": 150.379,
+            "engine_ms": 79.89,
+            "cpu_ms": 30.67,
+            "voluntary": 22,
+            "involuntary": 16,
+            "bytes": 43246
+          }
+        ]
+      },
+      {
+        "workers": 8,
+        "total_pss_mib": 2313.2392578125,
+        "throughput": 533.9809374403433,
+        "p99_ms": 173.349,
+        "engine_p99_ms": 145.58,
+        "cpu_p99_ms": 54.49,
+        "trial": 3,
+        "pass": true,
+        "top20_medians": {
+          "total_ms": 196.29450000000003,
+          "engine_ms": 176.57,
+          "cpu_ms": 62.68,
+          "voluntary": 31.5,
+          "involuntary": 12.5
+        },
+        "all_medians": {
+          "voluntary": 1.0,
+          "involuntary": 3.0
+        },
+        "top20": [
+          {
+            "word": "vfczgrlaka",
+            "total_ms": 294.924,
+            "headers_ms": 285.558,
+            "engine_ms": 271.45,
+            "cpu_ms": 84.8,
+            "voluntary": 65,
+            "involuntary": 33,
+            "bytes": 128824
+          },
+          {
+            "word": "hanes",
+            "total_ms": 269.293,
+            "headers_ms": 241.181,
+            "engine_ms": 210.1,
+            "cpu_ms": 71.67,
+            "voluntary": 41,
+            "involuntary": 52,
+            "bytes": 80411
+          },
+          {
+            "word": "guilt",
+            "total_ms": 265.991,
+            "headers_ms": 254.036,
+            "engine_ms": 249.47,
+            "cpu_ms": 106.57,
+            "voluntary": 34,
+            "involuntary": 6,
+            "bytes": 52030
+          },
+          {
+            "word": "l",
+            "total_ms": 248.837,
+            "headers_ms": 248.776,
+            "engine_ms": 228.23,
+            "cpu_ms": 88.06,
+            "voluntary": 37,
+            "involuntary": 24,
+            "bytes": 86628
+          },
+          {
+            "word": "elliot",
+            "total_ms": 236.071,
+            "headers_ms": 236.011,
+            "engine_ms": 233.02,
+            "cpu_ms": 88.97,
+            "voluntary": 27,
+            "involuntary": 17,
+            "bytes": 47921
+          },
+          {
+            "word": "caktv",
+            "total_ms": 232.228,
+            "headers_ms": 230.407,
+            "engine_ms": 199.05,
+            "cpu_ms": 102.58,
+            "voluntary": 28,
+            "involuntary": 6,
+            "bytes": 94939
+          },
+          {
+            "word": "springs",
+            "total_ms": 210.303,
+            "headers_ms": 209.211,
+            "engine_ms": 194.73,
+            "cpu_ms": 45.32,
+            "voluntary": 32,
+            "involuntary": 19,
+            "bytes": 78793
+          },
+          {
+            "word": "tadkkmbn",
+            "total_ms": 200.751,
+            "headers_ms": 200.696,
+            "engine_ms": 187.38,
+            "cpu_ms": 52.72,
+            "voluntary": 37,
+            "involuntary": 7,
+            "bytes": 55150
+          },
+          {
+            "word": "ckxkost",
+            "total_ms": 200.676,
+            "headers_ms": 200.586,
+            "engine_ms": 196.27,
+            "cpu_ms": 42.35,
+            "voluntary": 49,
+            "involuntary": 21,
+            "bytes": 54894
+          },
+          {
+            "word": "commands",
+            "total_ms": 198.241,
+            "headers_ms": 198.166,
+            "engine_ms": 156.51,
+            "cpu_ms": 61.98,
+            "voluntary": 28,
+            "involuntary": 8,
+            "bytes": 81410
+          },
+          {
+            "word": "demography",
+            "total_ms": 194.348,
+            "headers_ms": 134.891,
+            "engine_ms": 106.54,
+            "cpu_ms": 26.73,
+            "voluntary": 10,
+            "involuntary": 6,
+            "bytes": 51721
+          },
+          {
+            "word": "heal",
+            "total_ms": 190.942,
+            "headers_ms": 190.652,
+            "engine_ms": 154.6,
+            "cpu_ms": 23.66,
+            "voluntary": 16,
+            "involuntary": 4,
+            "bytes": 48351
+          },
+          {
+            "word": "marjie",
+            "total_ms": 185.925,
+            "headers_ms": 185.864,
+            "engine_ms": 180.53,
+            "cpu_ms": 77.74,
+            "voluntary": 22,
+            "involuntary": 5,
+            "bytes": 46513
+          },
+          {
+            "word": "projects",
+            "total_ms": 185.027,
+            "headers_ms": 184.941,
+            "engine_ms": 124.15,
+            "cpu_ms": 44.95,
+            "voluntary": 28,
+            "involuntary": 6,
+            "bytes": 104757
+          },
+          {
+            "word": "coronation",
+            "total_ms": 184.984,
+            "headers_ms": 184.573,
+            "engine_ms": 155.3,
+            "cpu_ms": 76.64,
+            "voluntary": 20,
+            "involuntary": 23,
+            "bytes": 99636
+          },
+          {
+            "word": "cena",
+            "total_ms": 181.86,
+            "headers_ms": 178.829,
+            "engine_ms": 164.54,
+            "cpu_ms": 97.66,
+            "voluntary": 31,
+            "involuntary": 25,
+            "bytes": 109974
+          },
+          {
+            "word": "grilled",
+            "total_ms": 181.495,
+            "headers_ms": 181.39,
+            "engine_ms": 171.5,
+            "cpu_ms": 45.69,
+            "voluntary": 35,
+            "involuntary": 12,
+            "bytes": 58971
+          },
+          {
+            "word": "kolkata",
+            "total_ms": 180.262,
+            "headers_ms": 180.077,
+            "engine_ms": 172.61,
+            "cpu_ms": 43.23,
+            "voluntary": 42,
+            "involuntary": 12,
+            "bytes": 117482
+          },
+          {
+            "word": "aunt",
+            "total_ms": 176.998,
+            "headers_ms": 142.603,
+            "engine_ms": 110.01,
+            "cpu_ms": 41.43,
+            "voluntary": 25,
+            "involuntary": 13,
+            "bytes": 84756
+          },
+          {
+            "word": "bedding",
+            "total_ms": 173.349,
+            "headers_ms": 169.499,
+            "engine_ms": 161.42,
+            "cpu_ms": 63.38,
+            "voluntary": 32,
+            "involuntary": 15,
+            "bytes": 52711
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "cpu_count": 9,
+    "affinity_count": 9,
+    "corpus_sha256": "ba3fc17b4d15ea39637854898d70739cce0effea452e20636d82eac6224a0f6e",
+    "words": 2000,
+    "clients": 16,
+    "gate_ms": 200,
+    "raw_sha256": "27bd4f535d400e71c8a69372cd41aa885badca3bf079080bb241845d357e7991",
+    "rows": [
+      {
+        "workers": 4,
+        "total_pss_mib": 1496.2216796875,
+        "throughput": 413.5536098181931,
+        "p99_ms": 203.213,
+        "engine_p99_ms": 167.52,
+        "cpu_p99_ms": 54.07,
+        "trial": 1,
+        "pass": false,
+        "top20_medians": {
+          "total_ms": 307.5585,
+          "engine_ms": 234.41500000000002,
+          "cpu_ms": 71.13499999999999,
+          "voluntary": 47.5,
+          "involuntary": 14.0
+        },
+        "all_medians": {
+          "voluntary": 0.0,
+          "involuntary": 0.0
+        },
+        "top20": [
+          {
+            "word": "lemley",
+            "total_ms": 484.339,
+            "headers_ms": 471.873,
+            "engine_ms": 428.62,
+            "cpu_ms": 75.74,
+            "voluntary": 86,
+            "involuntary": 15,
+            "bytes": 47299
+          },
+          {
+            "word": "congo",
+            "total_ms": 458.517,
+            "headers_ms": 458.399,
+            "engine_ms": 423.13,
+            "cpu_ms": 62.46,
+            "voluntary": 85,
+            "involuntary": 13,
+            "bytes": 56635
+          },
+          {
+            "word": "nomadic",
+            "total_ms": 361.282,
+            "headers_ms": 358.126,
+            "engine_ms": 333.07,
+            "cpu_ms": 60.48,
+            "voluntary": 71,
+            "involuntary": 11,
+            "bytes": 53222
+          },
+          {
+            "word": "arbitration",
+            "total_ms": 356.702,
+            "headers_ms": 350.615,
+            "engine_ms": 294.81,
+            "cpu_ms": 97.83,
+            "voluntary": 73,
+            "involuntary": 24,
+            "bytes": 99634
+          },
+          {
+            "word": "turns",
+            "total_ms": 352.594,
+            "headers_ms": 352.312,
+            "engine_ms": 309.79,
+            "cpu_ms": 79.68,
+            "voluntary": 69,
+            "involuntary": 16,
+            "bytes": 53810
+          },
+          {
+            "word": "grilled",
+            "total_ms": 346.489,
+            "headers_ms": 320.652,
+            "engine_ms": 302.02,
+            "cpu_ms": 71.39,
+            "voluntary": 66,
+            "involuntary": 18,
+            "bytes": 58972
+          },
+          {
+            "word": "de",
+            "total_ms": 338.925,
+            "headers_ms": 308.48,
+            "engine_ms": 248.81,
+            "cpu_ms": 73.99,
+            "voluntary": 47,
+            "involuntary": 14,
+            "bytes": 43247
+          },
+          {
+            "word": "ionization",
+            "total_ms": 333.64,
+            "headers_ms": 332.562,
+            "engine_ms": 325.14,
+            "cpu_ms": 92.15,
+            "voluntary": 76,
+            "involuntary": 28,
+            "bytes": 99724
+          },
+          {
+            "word": "stems",
+            "total_ms": 323.367,
+            "headers_ms": 312.473,
+            "engine_ms": 261.34,
+            "cpu_ms": 80.48,
+            "voluntary": 65,
+            "involuntary": 23,
+            "bytes": 72702
+          },
+          {
+            "word": "coronation",
+            "total_ms": 315.215,
+            "headers_ms": 309.378,
+            "engine_ms": 282.09,
+            "cpu_ms": 117.34,
+            "voluntary": 66,
+            "involuntary": 14,
+            "bytes": 99637
+          },
+          {
+            "word": "crazy",
+            "total_ms": 299.902,
+            "headers_ms": 271.6,
+            "engine_ms": 150.98,
+            "cpu_ms": 33.08,
+            "voluntary": 32,
+            "involuntary": 5,
+            "bytes": 56223
+          },
+          {
+            "word": "seeds",
+            "total_ms": 260.146,
+            "headers_ms": 244.518,
+            "engine_ms": 220.02,
+            "cpu_ms": 94.06,
+            "voluntary": 38,
+            "involuntary": 7,
+            "bytes": 60859
+          },
+          {
+            "word": "lex",
+            "total_ms": 232.613,
+            "headers_ms": 221.349,
+            "engine_ms": 167.52,
+            "cpu_ms": 57.9,
+            "voluntary": 48,
+            "involuntary": 20,
+            "bytes": 102966
+          },
+          {
+            "word": "observations",
+            "total_ms": 218.852,
+            "headers_ms": 218.309,
+            "engine_ms": 187.23,
+            "cpu_ms": 74.57,
+            "voluntary": 42,
+            "involuntary": 20,
+            "bytes": 92744
+          },
+          {
+            "word": "prompt",
+            "total_ms": 218.826,
+            "headers_ms": 195.542,
+            "engine_ms": 181.83,
+            "cpu_ms": 38.22,
+            "voluntary": 46,
+            "involuntary": 5,
+            "bytes": 51993
+          },
+          {
+            "word": "fattah",
+            "total_ms": 214.489,
+            "headers_ms": 214.383,
+            "engine_ms": 193.87,
+            "cpu_ms": 46.4,
+            "voluntary": 42,
+            "involuntary": 8,
+            "bytes": 55468
+          },
+          {
+            "word": "novels",
+            "total_ms": 213.84,
+            "headers_ms": 213.777,
+            "engine_ms": 194.42,
+            "cpu_ms": 29.46,
+            "voluntary": 36,
+            "involuntary": 11,
+            "bytes": 44790
+          },
+          {
+            "word": "arbo",
+            "total_ms": 212.471,
+            "headers_ms": 211.77,
+            "engine_ms": 179.02,
+            "cpu_ms": 70.88,
+            "voluntary": 42,
+            "involuntary": 10,
+            "bytes": 58233
+          },
+          {
+            "word": "suspecting",
+            "total_ms": 208.78,
+            "headers_ms": 206.998,
+            "engine_ms": 178.78,
+            "cpu_ms": 37.38,
+            "voluntary": 39,
+            "involuntary": 6,
+            "bytes": 54017
+          },
+          {
+            "word": "richt",
+            "total_ms": 203.213,
+            "headers_ms": 203.146,
+            "engine_ms": 154.51,
+            "cpu_ms": 53.28,
+            "voluntary": 30,
+            "involuntary": 14,
+            "bytes": 67211
+          }
+        ]
+      },
+      {
+        "workers": 4,
+        "total_pss_mib": 1494.423828125,
+        "throughput": 541.6948675611861,
+        "p99_ms": 110.844,
+        "engine_p99_ms": 67.26,
+        "cpu_p99_ms": 28.33,
+        "trial": 2,
+        "pass": true,
+        "top20_medians": {
+          "total_ms": 127.767,
+          "engine_ms": 92.185,
+          "cpu_ms": 31.86,
+          "voluntary": 21.5,
+          "involuntary": 6.5
+        },
+        "all_medians": {
+          "voluntary": 0.0,
+          "involuntary": 0.0
+        },
+        "top20": [
+          {
+            "word": "de",
+            "total_ms": 234.212,
+            "headers_ms": 227.491,
+            "engine_ms": 182.7,
+            "cpu_ms": 77.55,
+            "voluntary": 39,
+            "involuntary": 11,
+            "bytes": 43246
+          },
+          {
+            "word": "coronation",
+            "total_ms": 198.457,
+            "headers_ms": 196.448,
+            "engine_ms": 126.65,
+            "cpu_ms": 61.12,
+            "voluntary": 35,
+            "involuntary": 20,
+            "bytes": 99637
+          },
+          {
+            "word": "denomination",
+            "total_ms": 196.15,
+            "headers_ms": 196.096,
+            "engine_ms": 162.99,
+            "cpu_ms": 89.28,
+            "voluntary": 44,
+            "involuntary": 11,
+            "bytes": 99643
+          },
+          {
+            "word": "granted",
+            "total_ms": 188.839,
+            "headers_ms": 176.027,
+            "engine_ms": 119.44,
+            "cpu_ms": 60.83,
+            "voluntary": 44,
+            "involuntary": 0,
+            "bytes": 52438
+          },
+          {
+            "word": "ionization",
+            "total_ms": 167.315,
+            "headers_ms": 167.264,
+            "engine_ms": 144.48,
+            "cpu_ms": 66.84,
+            "voluntary": 41,
+            "involuntary": 12,
+            "bytes": 99724
+          },
+          {
+            "word": "stems",
+            "total_ms": 163.134,
+            "headers_ms": 153.984,
+            "engine_ms": 117.85,
+            "cpu_ms": 34.31,
+            "voluntary": 29,
+            "involuntary": 16,
+            "bytes": 72702
+          },
+          {
+            "word": "aggression",
+            "total_ms": 151.806,
+            "headers_ms": 150.906,
+            "engine_ms": 119.51,
+            "cpu_ms": 39.77,
+            "voluntary": 28,
+            "involuntary": 9,
+            "bytes": 67335
+          },
+          {
+            "word": "became",
+            "total_ms": 151.319,
+            "headers_ms": 76.425,
+            "engine_ms": 28.88,
+            "cpu_ms": 7.24,
+            "voluntary": 6,
+            "involuntary": 2,
+            "bytes": 55631
+          },
+          {
+            "word": "revive",
+            "total_ms": 133.635,
+            "headers_ms": 132.969,
+            "engine_ms": 93.97,
+            "cpu_ms": 21.84,
+            "voluntary": 21,
+            "involuntary": 3,
+            "bytes": 89458
+          },
+          {
+            "word": "prompt",
+            "total_ms": 130.374,
+            "headers_ms": 98.249,
+            "engine_ms": 61.77,
+            "cpu_ms": 16.37,
+            "voluntary": 14,
+            "involuntary": 7,
+            "bytes": 51992
+          },
+          {
+            "word": "projects",
+            "total_ms": 125.16,
+            "headers_ms": 124.917,
+            "engine_ms": 102.7,
+            "cpu_ms": 46.49,
+            "voluntary": 22,
+            "involuntary": 6,
+            "bytes": 104756
+          },
+          {
+            "word": "sunk",
+            "total_ms": 124.368,
+            "headers_ms": 124.254,
+            "engine_ms": 36.38,
+            "cpu_ms": 8.85,
+            "voluntary": 8,
+            "involuntary": 4,
+            "bytes": 63870
+          },
+          {
+            "word": "arbo",
+            "total_ms": 122.217,
+            "headers_ms": 122.166,
+            "engine_ms": 74.32,
+            "cpu_ms": 23.34,
+            "voluntary": 13,
+            "involuntary": 10,
+            "bytes": 58232
+          },
+          {
+            "word": "pagano",
+            "total_ms": 120.342,
+            "headers_ms": 120.246,
+            "engine_ms": 87.65,
+            "cpu_ms": 32.24,
+            "voluntary": 18,
+            "involuntary": 25,
+            "bytes": 92886
+          },
+          {
+            "word": "sue",
+            "total_ms": 119.955,
+            "headers_ms": 109.544,
+            "engine_ms": 90.4,
+            "cpu_ms": 14.69,
+            "voluntary": 24,
+            "involuntary": 4,
+            "bytes": 43016
+          },
+          {
+            "word": "sweaters",
+            "total_ms": 118.987,
+            "headers_ms": 118.897,
+            "engine_ms": 63.47,
+            "cpu_ms": 20.34,
+            "voluntary": 14,
+            "involuntary": 2,
+            "bytes": 50727
+          },
+          {
+            "word": "rubble",
+            "total_ms": 117.196,
+            "headers_ms": 95.826,
+            "engine_ms": 32.23,
+            "cpu_ms": 10.43,
+            "voluntary": 9,
+            "involuntary": 5,
+            "bytes": 48918
+          },
+          {
+            "word": "tamiko",
+            "total_ms": 114.859,
+            "headers_ms": 114.802,
+            "engine_ms": 26.48,
+            "cpu_ms": 11.58,
+            "voluntary": 5,
+            "involuntary": 7,
+            "bytes": 92841
+          },
+          {
+            "word": "bestor",
+            "total_ms": 113.237,
+            "headers_ms": 109.146,
+            "engine_ms": 96.59,
+            "cpu_ms": 31.48,
+            "voluntary": 33,
+            "involuntary": 3,
+            "bytes": 53589
+          },
+          {
+            "word": "frels",
+            "total_ms": 110.844,
+            "headers_ms": 95.802,
+            "engine_ms": 72.35,
+            "cpu_ms": 32.93,
+            "voluntary": 18,
+            "involuntary": 1,
+            "bytes": 97010
+          }
+        ]
+      },
+      {
+        "workers": 4,
+        "total_pss_mib": 1493.5546875,
+        "throughput": 508.80007314074516,
+        "p99_ms": 120.102,
+        "engine_p99_ms": 71.18,
+        "cpu_p99_ms": 30.72,
+        "trial": 3,
+        "pass": true,
+        "top20_medians": {
+          "total_ms": 138.049,
+          "engine_ms": 102.94,
+          "cpu_ms": 35.959999999999994,
+          "voluntary": 26.5,
+          "involuntary": 5.0
+        },
+        "all_medians": {
+          "voluntary": 0.0,
+          "involuntary": 0.0
+        },
+        "top20": [
+          {
+            "word": "aggression",
+            "total_ms": 292.1,
+            "headers_ms": 280.116,
+            "engine_ms": 261.37,
+            "cpu_ms": 113.15,
+            "voluntary": 61,
+            "involuntary": 5,
+            "bytes": 67335
+          },
+          {
+            "word": "coronation",
+            "total_ms": 202.488,
+            "headers_ms": 179.35,
+            "engine_ms": 161.3,
+            "cpu_ms": 69.33,
+            "voluntary": 34,
+            "involuntary": 14,
+            "bytes": 99636
+          },
+          {
+            "word": "clear",
+            "total_ms": 201.89,
+            "headers_ms": 196.635,
+            "engine_ms": 160.9,
+            "cpu_ms": 37.94,
+            "voluntary": 30,
+            "involuntary": 2,
+            "bytes": 69030
+          },
+          {
+            "word": "itami",
+            "total_ms": 185.556,
+            "headers_ms": 185.38,
+            "engine_ms": 157.7,
+            "cpu_ms": 48.43,
+            "voluntary": 38,
+            "involuntary": 8,
+            "bytes": 106603
+          },
+          {
+            "word": "petra",
+            "total_ms": 184.614,
+            "headers_ms": 184.51,
+            "engine_ms": 170.35,
+            "cpu_ms": 65.89,
+            "voluntary": 39,
+            "involuntary": 8,
+            "bytes": 47703
+          },
+          {
+            "word": "vhomaa",
+            "total_ms": 152.686,
+            "headers_ms": 118.733,
+            "engine_ms": 102.06,
+            "cpu_ms": 58.31,
+            "voluntary": 25,
+            "involuntary": 2,
+            "bytes": 113660
+          },
+          {
+            "word": "pagano",
+            "total_ms": 150.169,
+            "headers_ms": 128.018,
+            "engine_ms": 58.83,
+            "cpu_ms": 19.8,
+            "voluntary": 17,
+            "involuntary": 5,
+            "bytes": 92886
+          },
+          {
+            "word": "tiring",
+            "total_ms": 149.946,
+            "headers_ms": 149.59,
+            "engine_ms": 4.77,
+            "cpu_ms": 4.59,
+            "voluntary": 0,
+            "involuntary": 1,
+            "bytes": 51635
+          },
+          {
+            "word": "grell",
+            "total_ms": 139.573,
+            "headers_ms": 139.503,
+            "engine_ms": 31.08,
+            "cpu_ms": 6.64,
+            "voluntary": 6,
+            "involuntary": 1,
+            "bytes": 86641
+          },
+          {
+            "word": "mist",
+            "total_ms": 138.675,
+            "headers_ms": 138.577,
+            "engine_ms": 122.53,
+            "cpu_ms": 33.02,
+            "voluntary": 30,
+            "involuntary": 6,
+            "bytes": 76174
+          },
+          {
+            "word": "configuration",
+            "total_ms": 137.423,
+            "headers_ms": 128.816,
+            "engine_ms": 111.79,
+            "cpu_ms": 40.95,
+            "voluntary": 29,
+            "involuntary": 10,
+            "bytes": 99608
+          },
+          {
+            "word": "samples",
+            "total_ms": 134.759,
+            "headers_ms": 119.553,
+            "engine_ms": 87.97,
+            "cpu_ms": 39.49,
+            "voluntary": 18,
+            "involuntary": 3,
+            "bytes": 46410
+          },
+          {
+            "word": "robbing",
+            "total_ms": 132.01,
+            "headers_ms": 96.482,
+            "engine_ms": 42.65,
+            "cpu_ms": 11.56,
+            "voluntary": 8,
+            "involuntary": 7,
+            "bytes": 52356
+          },
+          {
+            "word": "assessed",
+            "total_ms": 128.031,
+            "headers_ms": 127.674,
+            "engine_ms": 107.82,
+            "cpu_ms": 44.43,
+            "voluntary": 27,
+            "involuntary": 7,
+            "bytes": 80142
+          },
+          {
+            "word": "arbo",
+            "total_ms": 127.392,
+            "headers_ms": 127.342,
+            "engine_ms": 123.1,
+            "cpu_ms": 32.06,
+            "voluntary": 31,
+            "involuntary": 4,
+            "bytes": 58232
+          },
+          {
+            "word": "card",
+            "total_ms": 124.862,
+            "headers_ms": 120.163,
+            "engine_ms": 67.02,
+            "cpu_ms": 19.58,
+            "voluntary": 13,
+            "involuntary": 12,
+            "bytes": 77884
+          },
+          {
+            "word": "de",
+            "total_ms": 124.298,
+            "headers_ms": 124.225,
+            "engine_ms": 93.4,
+            "cpu_ms": 29.06,
+            "voluntary": 26,
+            "involuntary": 7,
+            "bytes": 43245
+          },
+          {
+            "word": "appts",
+            "total_ms": 124.078,
+            "headers_ms": 118.018,
+            "engine_ms": 103.82,
+            "cpu_ms": 33.98,
+            "voluntary": 27,
+            "involuntary": 2,
+            "bytes": 76186
+          },
+          {
+            "word": "strittmatter",
+            "total_ms": 121.564,
+            "headers_ms": 87.55,
+            "engine_ms": 1.64,
+            "cpu_ms": 1.64,
+            "voluntary": 0,
+            "involuntary": 0,
+            "bytes": 10521
+          },
+          {
+            "word": "engineers",
+            "total_ms": 120.102,
+            "headers_ms": 120.052,
+            "engine_ms": 66.04,
+            "cpu_ms": 39.5,
+            "voluntary": 19,
+            "involuntary": 1,
+            "bytes": 79092
+          }
+        ]
+      }
+    ]
+  },
+  "engine_parity": {
+    "count": 2000,
+    "mismatches": 0,
+    "raw_before_sha256": "18cd99c363315b1c3dd16acbb26d9974086bc88d39fa33c352de7015a46fa73e",
+    "raw_after_sha256": "06d0fa0271a682f31cf3b603b5b3ae5ab4ff2fe5054c31d1566d42af7454b8ae",
+    "before": {
+      "median_ms": 2.26525,
+      "p95_ms": 10.1071,
+      "p99_ms": 18.1269,
+      "max_ms": 1049.8861
+    },
+    "after": {
+      "median_ms": 2.21075,
+      "p95_ms": 10.0626,
+      "p99_ms": 15.9475,
+      "max_ms": 1070.1197
+    }
+  },
+  "full_stress": [
+    {
+      "run": 1,
+      "sha256": "6e9d16e1875e0f4a58eb8c60f363604234fb671eec31817b3c2c2b0a821f7a11",
+      "log": "index load: 1792ms, RSS after load: 444.6 MB (baseline 17.9 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.36ms p50=2.14 p90=6.78 p95=9.06 p99=15.29 max=1094.79\n  throughput=297 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.13ms p50=2.15 p90=6.67 p95=9.08 p99=14.65 max=1110.04\n  throughput=319 q/s\n  engine RSS max=665.1 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=37.24ms p50=26.12 p90=63.78 p95=90.27 p99=234.78 max=717.95\n  engine wall: n=2000 mean=14.51ms p50=3.91 p90=31.70 p95=57.82 p99=194.92 max=621.63\n  engine CPU: n=2000 mean=7.05ms p50=3.79 p90=15.68 p95=25.38 p99=60.52 max=144.47\n  before headers outside engine: n=2000 mean=20.09ms p50=18.02 p90=32.06 p95=37.02 p99=56.94 max=128.22\n  after headers: n=2000 mean=2.64ms p50=0.17 p90=8.38 p95=12.92 p99=27.29 max=54.35\n  'coronation': total=717.95ms engine=621.63ms cpu=142.64ms outside_before_headers=70.64ms after_headers=25.68ms\n  'turns': total=710.51ms engine=597.66ms cpu=115.04ms outside_before_headers=59.70ms after_headers=53.15ms\n  'aggression': total=536.22ms engine=524.20ms cpu=144.47ms outside_before_headers=11.86ms after_headers=0.17ms\n  'grilled': total=375.80ms engine=366.84ms cpu=92.58ms outside_before_headers=8.65ms after_headers=0.31ms\n  'pagano': total=337.28ms engine=282.06ms cpu=65.87ms outside_before_headers=34.28ms after_headers=20.94ms\n  throughput=426 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=23.75ms p50=20.74 p90=38.71 p95=46.88 p99=71.83 max=144.25\n  engine wall: n=2000 mean=5.21ms p50=2.52 p90=13.25 p95=20.48 p99=40.42 max=118.06\n  engine CPU: n=2000 mean=3.83ms p50=2.42 p90=8.78 p95=12.09 p99=21.79 max=70.22\n  before headers outside engine: n=2000 mean=16.37ms p50=15.29 p90=23.37 p95=27.36 p99=37.60 max=73.58\n  after headers: n=2000 mean=2.18ms p50=0.17 p90=6.53 p95=11.06 p99=22.15 max=45.46\nHTTP 296 related (300 words + phrases), 16 concurrent: n=296 mean=537.01ms p50=469.04 p90=983.83 p95=1173.40 p99=1516.17 max=2116.81\n  throughput=29 req/s\n  server memory: master RSS=416 MB; workers=4, RSS each\u2248633 MB, total PSS=2276 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    },
+    {
+      "run": 2,
+      "sha256": "544d0797408aa902d0e57e352817d0e9bfa07c8a00aa6c0ad72af3c050c85feb",
+      "log": "index load: 1824ms, RSS after load: 444.5 MB (baseline 17.9 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.43ms p50=2.18 p90=6.79 p95=9.03 p99=14.82 max=1157.23\n  throughput=291 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.11ms p50=2.14 p90=6.60 p95=8.87 p99=14.30 max=1223.64\n  throughput=321 q/s\n  engine RSS max=665.3 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=46.72ms p50=32.08 p90=89.44 p95=129.22 p99=238.11 max=730.22\n  engine wall: n=2000 mean=19.37ms p50=4.71 p90=50.42 p95=85.58 p99=201.98 max=679.80\n  engine CPU: n=2000 mean=8.65ms p50=4.48 p90=20.73 p95=30.69 p99=69.25 max=143.31\n  before headers outside engine: n=2000 mean=24.16ms p50=21.22 p90=38.24 p95=46.89 p99=73.04 max=129.01\n  after headers: n=2000 mean=3.20ms p50=0.14 p90=10.26 p95=15.46 p99=31.29 max=131.62\n  'coronation': total=730.22ms engine=679.80ms cpu=143.31ms outside_before_headers=49.88ms after_headers=0.54ms\n  'stems': total=632.68ms engine=554.63ms cpu=137.77ms outside_before_headers=74.73ms after_headers=3.32ms\n  'lemley': total=453.72ms engine=437.03ms cpu=107.41ms outside_before_headers=7.04ms after_headers=9.65ms\n  'suspecting': total=446.78ms engine=396.61ms cpu=99.78ms outside_before_headers=23.76ms after_headers=26.41ms\n  'pagano': total=442.67ms engine=423.00ms cpu=72.34ms outside_before_headers=19.55ms after_headers=0.12ms\n  throughput=340 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=25.60ms p50=22.10 p90=42.47 p95=50.99 p99=80.16 max=163.44\n  engine wall: n=2000 mean=6.20ms p50=2.77 p90=16.38 p95=24.25 p99=56.04 max=123.79\n  engine CPU: n=2000 mean=4.20ms p50=2.65 p90=9.54 p95=13.80 p99=28.02 max=59.27\n  before headers outside engine: n=2000 mean=17.11ms p50=15.99 p90=25.20 p95=30.07 p99=44.67 max=115.90\n  after headers: n=2000 mean=2.30ms p50=0.26 p90=7.40 p95=11.35 p99=21.04 max=46.94\nHTTP 296 related (300 words + phrases), 16 concurrent: n=296 mean=535.12ms p50=473.15 p90=899.65 p95=1188.79 p99=1628.47 max=2001.03\n  throughput=29 req/s\n  server memory: master RSS=415 MB; workers=4, RSS each\u2248636 MB, total PSS=2280 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    },
+    {
+      "run": 3,
+      "sha256": "7b7f319bee765aec8df5f9e81d31e7c8a313b3698648e140887977785b5d796b",
+      "log": "index load: 1532ms, RSS after load: 444.6 MB (baseline 17.9 MB)\nengine 10k lookups (cold cache): n=10000 mean=3.28ms p50=2.10 p90=6.54 p95=8.72 p99=14.55 max=1176.14\n  throughput=305 q/s\nengine 10k lookups (warm cache): n=10000 mean=3.23ms p50=2.23 p90=7.01 p95=9.44 p99=14.85 max=1112.49\n  throughput=309 q/s\n  engine RSS max=665.3 MB\nHTTP 2k lookups, 16 concurrent, cold: n=2000 mean=60.46ms p50=40.86 p90=114.09 p95=159.07 p99=390.17 max=1250.53\n  engine wall: n=2000 mean=28.80ms p50=8.00 p90=69.87 p95=111.73 p99=350.12 max=1159.88\n  engine CPU: n=2000 mean=11.18ms p50=5.91 p90=25.00 p95=38.43 p99=87.65 max=336.39\n  before headers outside engine: n=2000 mean=27.70ms p50=24.81 p90=45.86 p95=56.73 p99=79.32 max=132.03\n  after headers: n=2000 mean=3.96ms p50=0.19 p90=12.37 p95=19.50 p99=40.47 max=120.74\n  'coronation': total=1250.53ms engine=1159.88ms cpu=336.39ms outside_before_headers=72.81ms after_headers=17.84ms\n  'turns': total=800.58ms engine=705.70ms cpu=192.01ms outside_before_headers=94.65ms after_headers=0.23ms\n  'grilled': total=780.70ms engine=768.35ms cpu=158.82ms outside_before_headers=12.00ms after_headers=0.35ms\n  'l': total=698.48ms engine=553.72ms cpu=110.90ms outside_before_headers=121.67ms after_headers=23.09ms\n  'aggression': total=695.83ms engine=667.79ms cpu=143.18ms outside_before_headers=22.29ms after_headers=5.75ms\n  throughput=263 req/s\nHTTP 2k lookups, 16 concurrent, warm: n=2000 mean=52.41ms p50=36.16 p90=99.23 p95=138.65 p99=268.75 max=846.32\n  engine wall: n=2000 mean=20.23ms p50=4.22 p90=51.07 p95=84.68 p99=222.54 max=802.36\n  engine CPU: n=2000 mean=8.69ms p50=4.02 p90=20.88 p95=30.90 p99=73.96 max=363.39\n  before headers outside engine: n=2000 mean=28.05ms p50=24.07 p90=45.94 p95=56.20 p99=86.69 max=373.38\n  after headers: n=2000 mean=4.14ms p50=0.23 p90=12.18 p95=19.35 p99=40.57 max=217.10\nHTTP 296 related (300 words + phrases), 16 concurrent: n=296 mean=748.03ms p50=593.56 p90=1383.56 p95=1889.71 p99=2834.72 max=3277.43\n  throughput=21 req/s\n  server memory: master RSS=415 MB; workers=4, RSS each\u2248634 MB, total PSS=2272 MB\nSTRESS FAIL (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)\n"
+    }
+  ]
+}

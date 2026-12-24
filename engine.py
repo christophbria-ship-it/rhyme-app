@@ -196,13 +196,17 @@ class Engine:
         return [], True, None
 
     @staticmethod
-    def matched_syllables(a, b):
-        a, b = [strip(p) for p in a], [strip(p) for p in b]
+    def _matched_stripped(a, b):
+        """Count a shared suffix; a is already stress-stripped, b is raw."""
         n = 0
         for x, y in zip(reversed(a), reversed(b)):
-            if x != y: break
+            if x != strip(y): break
             n += x in VOWELS
         return n
+
+    @staticmethod
+    def matched_syllables(a, b):
+        return Engine._matched_stripped(tuple(strip(p) for p in a), b)
 
     def verified_result_word(self, word):
         info = self.info[word]
@@ -239,13 +243,14 @@ class Engine:
         seen = {w}
         ks = [dict(zip(("perfect", "family", "asson", "conson"), keys(ph))) for ph in prons]
         segs = [tuple(tuple(coda) for coda in segments(ph)) for ph in prons]
+        stripped = [tuple(strip(p) for p in ph) for ph in prons]
         for tier, name in (("perfect", "perfect"), ("near", "family")):
-            for ph, k in zip(prons, ks):
+            for ph, k in zip(stripped, ks):
                 for i in self.idx[name].get(k[name], ()):
                     c = self.words[i]
                     if c in seen: continue
                     seen.add(c)
-                    m = max(self.matched_syllables(ph, q.split()) for q in self.info[c]["prons"]) if tier == "perfect" else 0
+                    m = max(self._matched_stripped(ph, q.split()) for q in self.info[c]["prons"]) if tier == "perfect" else 0
                     out[tier].append((c, m, 1.0))
         slant = {}
         for sg, k in zip(segs, ks):

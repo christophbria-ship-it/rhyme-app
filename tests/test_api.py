@@ -12,6 +12,7 @@ def test_rhymes(base_url):
     wall, cpu = headers["Server-Timing"].split(", ")
     assert wall == f"rhyme;dur={d['elapsed_ms']:.2f}"
     assert cpu.startswith("rhyme-cpu;dur=")
+    assert headers.get("X-Rhyme-Context-Switches") is None
     assert 0 <= float(cpu.removeprefix("rhyme-cpu;dur=")) <= d["elapsed_ms"] + 0.1
     assert all(x["syllables"] == 3 for x in d["perfect"] + d["near"] + d["slant"])
 def test_suggest(base_url):

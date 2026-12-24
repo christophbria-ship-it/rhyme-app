@@ -7,6 +7,19 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ENGINE = Engine()
 SORTS = {"score", "freq", "alpha", "length", "syllables"}
 POS = {"n", "v", "adj", "adv", "interj"}
+# Optional, local benchmark instrumentation only; normal serving is unchanged.
+_DIAGNOSTIC_SWITCHES = os.environ.get("RHYME_DIAG_SWITCHES") == "1"
+try:
+    import resource
+    _THREAD_RUSAGE = getattr(resource, "RUSAGE_THREAD", None)
+except ImportError:
+    _THREAD_RUSAGE = None
+
+def thread_switches():
+    if _DIAGNOSTIC_SWITCHES and _THREAD_RUSAGE is not None:
+        usage = resource.getrusage(_THREAD_RUSAGE)
+        return usage.ru_nvcsw, usage.ru_nivcsw
+    return None
 
 def ints(v):
     return [int(x) for x in v.split(",") if x.strip()] if v else None
@@ -17,11 +30,13 @@ class Server(ThreadingHTTPServer):
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
-    def send(self, code, body, ctype="application/json", *, timing=None):
+    def send(self, code, body, ctype="application/json", *, timing=None, switches=None):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code); self.send_header("Content-Type", ctype)
         if timing is not None:
             self.send_header("Server-Timing", timing)
+        if switches is not None:
+            self.send_header("X-Rhyme-Context-Switches", f"{switches[0]},{switches[1]}")
         self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def do_POST(self):
         """POST /api/analyze {"text"}, /api/rank_lines {"line", "lines"}, /api/verify {"word", "items"},
@@ -74,6 +89,7 @@ class H(BaseHTTPRequestHandler):
                 if sort not in SORTS: return self.send(400, {"error": "invalid sort"})
                 pos = q.get("pos", "").split(",") if q.get("pos") else None
                 if pos and not set(pos) <= POS: return self.send(400, {"error": "invalid pos"})
+                switch_start = thread_switches()
                 t = time.perf_counter()
                 cpu_start = time.thread_time()
                 mm = int(q["min_match"]) if q.get("min_match") else None
@@ -86,9 +102,11 @@ class H(BaseHTTPRequestHandler):
                                   min_match=mm, verified_words=q.get("verified_words") in ("1", "true"))
                 cpu_ms = (time.thread_time() - cpu_start) * 1000
                 elapsed_ms = round((time.perf_counter() - t) * 1000, 2)
+                switch_end = thread_switches()
+                switches = tuple(b-a for a,b in zip(switch_start,switch_end)) if switch_start is not None else None
                 r["elapsed_ms"] = elapsed_ms
                 timing = f"rhyme;dur={elapsed_ms:.2f}, rhyme-cpu;dur={cpu_ms:.2f}"
-                return self.send(200, r, timing=timing)
+                return self.send(200, r, timing=timing, switches=switches)
             if u.path == "/api/themes":
                 return self.send(200, {"themes": [{"id": k, "label": v, "size": len(ENGINE.themes[k])} for k, v in ENGINE.theme_labels.items()]})
             if u.path == "/api/related":
