@@ -33,6 +33,7 @@ def test_relevance_grading_keeps_adverse_and_unjudged_results():
 
 
 def test_empty_and_duplicate_results_are_not_counted_as_success():
+    assert summarize([])["mean_reciprocal_rank"] is None
     c = {"query":"a","range":45,"good":["b"],"bad":["c"]}
     r = grade(c, [], {})
     assert summarize([r])["empty_queries"] == ["a"]

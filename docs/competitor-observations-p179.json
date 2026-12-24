@@ -1,0 +1,16 @@
+{
+  "RhymeZone": {
+    "queries": {
+      "cat": {"observed_targets":["bat","hat","gnat"],"reported_rows":279,"source":"https://www.rhymezone.com/r/rhyme.cgi?Word=cat&org1=syl&org2=l&org3=n&typeofrhyme=perfect"},
+      "night": {"observed_targets":["light","flight","knight"],"reported_rows":793,"source":"https://www.rhymezone.com/r/rhyme.cgi?Word=night&org1=syl&org2=l&org3=n&typeofrhyme=perfect"},
+      "forget": {"observed_targets":["regret","upset","silhouette"],"reported_rows":348,"source":"https://www.rhymezone.com/r/rhyme.cgi?Word=forget&org1=syl&org2=l&org3=n&typeofrhyme=perfect"},
+      "love": {"observed_targets":["glove","above","shove"],"reported_rows":94,"source":"https://www.rhymezone.com/r/rhyme.cgi?Word=love&org1=syl&org2=l&org3=n&typeofrhyme=perfect"},
+      "time": {"observed_targets":["rhyme","chime","climb"],"reported_rows":121,"source":"https://www.rhymezone.com/r/rhyme.cgi?Word=time&org1=syl&org2=l&org3=n&typeofrhyme=perfect"},
+      "sound": {"observed_targets":["bound","ground","around"],"reported_rows":225,"source":"https://www.rhymezone.com/r/rhyme.cgi?Word=sound&org1=syl&org2=l&org3=n&typeofrhyme=perfect"}
+    }
+  },
+  "MasterWriter": {"source":"https://masterwriter.com/songwriters/faqs/","access":"restricted","reason":"Publisher documents login and licensing for the dictionaries; no free anonymous equivalent list observed."},
+  "LyricStudio": {"source":"https://blog.lyricstudio.net/2022/10/07/how-to-never-run-out-of-lyric-ideas/","access":"not retrieved","reason":"Editor guide documents rhyme options; no anonymous equivalent result-list path observed. Pricing/account access not tested."},
+  "B-Rhymes": {"source":"https://www.b-rhymes.com/rhyme/word/cat","access":"HTTP 503","reason":"Home and example result page returned HTTP 503 on this retrieval. No current output available."},
+  "Songcraft": {"source":"https://songcraft.io/resources/write-songs-on-your-phone","access":"account required for documented workflow","reason":"Publisher describes signing into the editor for its mobile Words tool. No account creation or paid access attempted."}
+}

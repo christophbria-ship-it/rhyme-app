@@ -78,7 +78,7 @@ def summarize(rows):
         "labeled_positive_hits_at_10": sum(r["positive_hits_at_10"] for r in rows),
         "labeled_negative_hits_at_10": sum(r["negative_hits_at_10"] for r in rows),
         "queries_with_labeled_positive_at_10": sum(r["positive_hits_at_10"] > 0 for r in rows),
-        "mean_reciprocal_rank": round(sum(r["reciprocal_rank"] for r in rows)/len(rows), 6),
+        "mean_reciprocal_rank": round(sum(r["reciprocal_rank"] for r in rows)/len(rows), 6) if rows else None,
         "judged_top_10": sum(r["judged_top_10"] for r in rows),
         "actual_top_10_slots": sum(len(r["top"]) for r in rows),
         "strict_reference_top_10": {k: sum(len(r[k]) for r in reference) for k in ("matching", "divergent", "unjudged")},
@@ -107,8 +107,8 @@ def capture(site, cases, cmu):
                         data = page.evaluate("""async cases => {
                           const out=[];
                           for (const c of cases) {
-                            const result=await SoundSearch.run(c.query,{range:c.range,sort:"score",mode:"Rhymes only",focus:"End rhyme"});
-                            out.push(result.rows.map(r=>({word:r.word,strength:r.strength,type:r.type,
+                            const result=await SoundSearch.run(c.query,{range:c.range,sort:"score",mode:"Rhymes only",focus:"End rhyme",...(c.kind?{kind:c.kind}:{})});
+                            out.push(result.rows.filter(r=>c.range!==0||r.strength===100).map(r=>({word:r.word,strength:r.strength,type:r.type,
                                 score:Math.round(r.score*1000)/1000})));
                           }
                           return out;

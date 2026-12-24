@@ -103,4 +103,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 73 | 12.30 | ✅ P176 — 32 categories measured with fixed samples and actual offline membership/definition data; reopened 2.22 |
 | 74 | 2.22 | ✅ P177 — three clean category audits, numbers/search/rank/pad across formats |
 | 75 | 12.31 | ✅ P178 — 24 queries, 88 judged positives per format, ranked recall and raw-source disagreement recorded |
-| 76 | 12.37 | Apply identical comparable criteria to competitor result evidence; disclose unavailable and non-equivalent modes |
+| 76 | 12.37 | ✅ P179 — all eight assessed under same fixed rubric; four accessible, four unmeasured, mixed/strict separate |
+| 77 | 17.17 | Investigate simultaneous collection edits across tabs and recovery after failed storage writes |
