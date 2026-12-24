@@ -2773,10 +2773,11 @@ def test_long_plan_and_internal_parity_offline(browser, site_url, engine):
     page.close()
 
 
-def test_offline_internal_phrase_rhymes(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_internal_phrase_rhymes(browser, site_url, engine, scope):
     context = browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True)
     page = context.new_page()
-    page.goto(site_url + "#pad")
+    page.goto(site_url + scope + "#pad")
     page.wait_for_function("!!navigator.serviceWorker.controller")
     context.set_offline(True)
     verse = ("[Verse 1]\nWe said ‘aight’ when we left at night\n"

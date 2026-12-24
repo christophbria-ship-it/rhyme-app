@@ -504,7 +504,51 @@ function internalPairs(words){
   }
   pairs.sort((a,b)=>(a.tier!=="perfect")-(b.tier!=="perfect")||(a.end-a.start)-(b.end-b.start)||a.start-b.start||a.end-b.end);
   for(const p of pairs){const key=[p.left,p.right].sort().join(":");if(seen.has(key))continue;seen.add(key);out.push(p)}
-  return out;
+  return out.concat(internalPhrasePairs(words));
+}
+function internalPhrasePairs(words){
+  if(words.length<3)return [];
+  // Use the same reading shown in the pad. An unknown word breaks the span.
+  const readings=words.map(w=>w.known ? selectableReadings(w.norm)[w.selected??0] : []);
+  const recent=new Map(), matches=new Map();
+  for(let end=0;end<words.length;end++){
+    const phones=[];
+    let count=0,stressed=false;
+    for(let start=end;start>=Math.max(0,end-2)&&count<3;start--){
+      const reading=readings[start];
+      if(!reading.length)break;
+      for(let k=reading.length-1;k>=0;k--){
+        const phone=reading[k],sound=strip(phone);
+        phones.push(sound);
+        if(!VOWELS.has(sound))continue;
+        count++;
+        stressed ||= /[12]$/.test(phone);
+        if(count>=2&&stressed){
+          const key=phones.slice().reverse().join(" "),label=words.slice(start,end+1).map(w=>w.norm).join(" ");
+          const nearby=(recent.get(key)||[]).filter(span=>end-span.start<=14);
+          for(const left of nearby){
+            if(left.end>=start||left.label===label||(left.start===left.end&&start===end))continue;
+            const pair=left.end+":"+end,old=matches.get(pair);
+            if(!old||old.matched_syllables<count)
+              matches.set(pair,{left:left.label,right:label,tier:"perfect",start:left.start,end,
+                               left_end:left.end,right_start:start,matched_syllables:count});
+          }
+          nearby.push({start,end,label});
+          recent.set(key,nearby);
+        }
+        if(count===3)break;
+      }
+    }
+  }
+  const ordered=[...matches.values()].sort((a,b)=>b.matched_syllables-a.matched_syllables||
+    (a.end-a.start)-(b.end-b.start)||a.start-b.start||a.end-b.end);
+  const seen=new Set();
+  return ordered.filter(pair=>{
+    const key=[pair.left,pair.right].sort().join(":");
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+  });
 }
 function rhymeCombinations(stanzas) {
   const output=[];

@@ -160,4 +160,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 121 | 17.6 | P227 partial — three hosted strict-gate successes, but six full local attempts fail; GC overlap measured, candidate threshold and engine alternatives rejected; production source unchanged. No new checkbox. |
 | 122 | 14.1 | ✅ P228 — 36 songwriter-oriented browser workflows, discovered and repaired missing phone 2/3 ending-vowel filters, 54 final regression checks and 309 nonbrowser; human taste and line relevance still open. |
 | 123 | 9.3 / relevance follow-up | P229 partial — default excludes confirmed case-only proper names, explicit opt-in restores them, unclassified legitimate words remain ranked later; 168 oracle cases, 239 opt-in name occurrences, three verifier suites. 9.3 still open. |
-| 124 | 14.2 | Review practical rapper-oriented workflows (rap pronunciation, multisyllabic/compound endings, internal rhyme, cadence and text integrity), record strengths and gaps. |
+| 124 | 14.2 | ✅ P230 — 36 rapper-oriented UI tasks, actual missing phone multi-word internal rhymes restored, chosen reading and broken-rhyme controls verified, 45 focused + 312 nonbrowser. |
+| 125 | 14.3 | Review novice first-use workflows, plain-language distinction between exact/loose results, spelling recovery and safe drafting without instructions. |
