@@ -11228,3 +11228,57 @@ def test_readable_primary_result_rows_at_mobile_sizes(browser, site_url, scope):
         word.tap()
         expect(word).to_have_attribute("aria-expanded","false")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_mobile_search_groups_have_consistent_spacing(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        for large in (False,True):
+            page.evaluate("""v=>{const e=document.getElementById('large');if(e.checked!==v)e.click()}""",large)
+            for width in (320,360,412):
+                page.set_viewport_size({"width":width,"height":780})
+                for expanded in (False,True):
+                    if page.locator("#filters").evaluate("e=>e.open")!=expanded:
+                        page.locator("#filters summary").tap()
+                    metrics=page.evaluate("""()=> {
+                      const r=e=>e.getBoundingClientRect(), a=[...document.querySelectorAll('.result-views button')].map(r);
+                      const theme=r(document.querySelector('#themebar')), drawer=r(document.querySelector('.drawer'));
+                      const checks=[...document.querySelectorAll('#filters .fgrid .tick')].filter(e=>r(e).height>0);
+                      const field=r(document.querySelector('#filters .fgrid'));
+                      return {aligned:a.length===2&&Math.abs(a[0].top-a[1].top)<1&&Math.abs(a[0].bottom-a[1].bottom)<1,
+                        buttonTargets:a.every(e=>e.width>=44&&e.height>=44),
+                        separation:drawer.top-theme.bottom,
+                        rowGap:parseFloat(getComputedStyle(document.querySelector('.drawer')).rowGap),
+                        checks:checks.map(e=>{const x=r(e),input=r(e.querySelector('input'));
+                          return {id:e.querySelector('input').id,width:x.width,height:x.height,
+                            fullWidth:Math.abs(x.width-field.width)<1,
+                            leading:input.left>=x.left&&input.right<x.left+40,
+                            direction:getComputedStyle(e).flexDirection,
+                            sentence:getComputedStyle(e).textTransform};
+                        }),overflow:document.documentElement.scrollWidth>innerWidth};
+                    }""")
+                    assert metrics["aligned"] and metrics["buttonTargets"] and not metrics["overflow"],metrics
+                    assert metrics["separation"]>=5.5 and metrics["rowGap"]>=5.5,metrics
+                    if expanded:
+                        assert len(metrics["checks"])>=6
+                        for c in metrics["checks"]:
+                            assert c["height"]>=44 and c["fullWidth"] and c["leading"] and c["direction"]=="row" and c["sentence"]=="none",c
+                    print("spaced controls",scope or "primary",width,large,expanded,metrics["separation"])
+        # Tap the caption, not just the small native checkbox; it must
+        # still toggle the real labeled filter and leave search operable.
+        clean=page.locator("#clean")
+        prior=clean.is_checked()
+        label=clean.locator("..")
+        label.tap(position={"x":label.bounding_box()["width"]-12,"y":24})
+        assert clean.is_checked()!=prior
+        label.tap(position={"x":label.bounding_box()["width"]-12,"y":24})
+        assert clean.is_checked()==prior
+        page.locator("#filters summary").tap()
+        page.fill("#q","night")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("night")

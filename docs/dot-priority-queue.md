@@ -141,4 +141,8 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 108 | 7.12 | ✅ P212 — editor moved above all secondary controls, 240 px of editable space visible immediately, inactive theme controls hidden, full writing/AI/Suno shortcuts retained; 126 static + 54 legacy UI checks |
 | 109 | 7.19 | P213 partial — all 1,612 ranks reached automatically in exact order; five experiments and refined baseline/candidate comparison did not meet unchanged timing gate. Original app source preserved; audit and adverse results saved. No checkbox. |
 | 110 | 8.25 | ✅ P214 — 4,432 rendered row-state observations per comparison; 13 avoidable mid-word breaks removed, multi-line spellings 533→251, all ranks and metadata preserved; 60 repeated static browser checks |
-| 111 | 8.5 | Audit and refine comfortable spacing of search/results controls and common mobile workflow without shrinking touch targets. |
+| 111 | 8.5 | ✅ P215 — aligned result choices, separated adjacent groups, readable side-by-side checkbox captions, 24 paired geometry states, 63 repeated static checks |
+
+**Prerequisite before #112:** Repair five hosted P211 test failures (two color-parsing errors and three stale history-drawer assumptions); retain all functional and contrast assertions. No checklist credit for repair.
+
+| 112 | 8.7 | Audit and refine visual hierarchy across search and writing panels after hosted regression repair. |

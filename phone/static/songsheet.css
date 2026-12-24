@@ -165,6 +165,11 @@ summary {
   accent-color: var(--copper);
   height: 44px;
 }
+.result-views {
+  /* Keep both mutually exclusive result choices aligned even when
+     a longer label wraps at increased text size. */
+  align-items: stretch;
+}
 .result-views button {
   font-size: 0.84rem;
   flex: 1;
@@ -229,6 +234,20 @@ summary {
   align-items: center;
   gap: 8px;
   min-height: 48px;
+}
+/* Checkbox captions are sentences, unlike the short uppercase
+   select-field headings. Keep each caption next to its checkbox. */
+.fgrid .tick {
+  flex-direction: row;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding-block: 4px;
+}
+.fgrid > .hint {
+  margin-block: 0;
+  line-height: 1.45;
 }
 .tick input {
   flex: 0 0 28px;
@@ -443,6 +462,16 @@ summary {
   .drawer {
     clear: both;
     justify-content: space-between;
+    row-gap: 6px;
+  }
+  .fgrid > .tick, .fgrid > .hint {
+    grid-column: 1 / -1;
+  }
+  .fgrid > .hint {
+    padding-inline-start: 36px;
+  }
+  #tab-rhymes .themebar {
+    margin-block: 6px;
   }
   #tab-rhymes .themebar:not(:has(#themeToggle:checked)) {
     float: none;
@@ -454,7 +483,7 @@ summary {
     flex: 1.25;
   }
   .result-views {
-    margin: 3px 0;
+    margin: 6px 0;
   }
   #go {
     padding-inline: 10px;
@@ -468,7 +497,7 @@ summary {
     flex-basis: 100%;
   }
   .drawer {
-    gap: 0 6px;
+    gap: 6px;
   }
   #go {
     font-size: 0.84rem;
