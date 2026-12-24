@@ -157,4 +157,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 118 | 12.35 | ✅ P224 — 18 touch-enabled offline mobile workflow cohorts, 162/162 steps, 378 taps, 44 px minimum target, 240 px immediately visible editor; slow cold search/reload recorded, physical device pending. |
 | 119 | prerequisite | P225 — reproduced detached-marker empty CSSOM color in both formats using actual analysis redraw; fresh unique visible marker read after paint, 18 focused checks and 309 nonbrowser. No additional box. |
 | 120 | 10.7 | ✅ P226 — packed association groups reduce renderer retained JS heap by about 8 MiB in both formats, all 738 paired response digests identical; six paired cohorts, 45 static + 309 nonbrowser, latency tradeoff disclosed. |
-| 121 | 17.6 | Reassess cold concurrent HTTP tail investigation with newest independent hosted stress results, unchanged 200 ms gate and P208 adverse observations. |
+| 121 | 17.6 | P227 partial — three hosted strict-gate successes, but six full local attempts fail; GC overlap measured, candidate threshold and engine alternatives rejected; production source unchanged. No new checkbox. |
+| 122 | 14.1 | Review real end-to-end common songwriting workflows from a songwriter-oriented perspective, record successes and friction without claiming a human participant panel. |

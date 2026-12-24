@@ -41,20 +41,23 @@ def one(words,workers,threads=0,engine_slots=0):
     with socket.socket() as s:
         s.bind(("127.0.0.1",0));port=s.getsockname()[1]
     base=f"http://127.0.0.1:{port}"
-    proc=subprocess.Popen([sys.executable,str(ROOT/"server.py"),str(port)],stdout=subprocess.PIPE,
+    script=ROOT/("tools/gc_profile_server.py" if os.environ.get("RHYME_DIAG_GC")=="1" else "server.py")
+    proc=subprocess.Popen([sys.executable,str(script),str(port)],stdout=subprocess.PIPE,
         text=True,env={**os.environ,"WORKERS":str(workers),"RHYME_DIAG_SWITCHES":"1","RHYME_MAX_THREADS":str(threads),"RHYME_ENGINE_SLOTS":str(engine_slots)})
     try:
         if f"listening on :{port} " not in proc.stdout.readline():raise RuntimeError("Server startup failed")
         with urllib.request.urlopen(base+"/api/health",timeout=30) as r:assert r.status==200
         def hit(word):
             start=time.perf_counter()
+            start_ns=time.perf_counter_ns()
             with urllib.request.urlopen(f"{base}/api/rhymes?word={word}&limit=300",timeout=30) as r:
                 headers=time.perf_counter();body=r.read();end=time.perf_counter()
                 metrics=dict(item.split(";dur=",1) for item in r.headers["Server-Timing"].split(", "))
                 switches=r.headers.get("X-Rhyme-Context-Switches")
                 voluntary,involuntary=map(int,switches.split(",")) if switches else (None,None)
+                pid=r.headers.get("X-Rhyme-Worker")
                 assert r.status==200
-            return {"word":word,"total_ms":round((end-start)*1000,3),
+            return {"word":word,"start_ns":start_ns,"end_ns":time.perf_counter_ns(),"pid":pid,"total_ms":round((end-start)*1000,3),
                 "headers_ms":round((headers-start)*1000,3),"engine_ms":float(metrics["rhyme"]),
                 "cpu_ms":float(metrics["rhyme-cpu"]),"voluntary":voluntary,"involuntary":involuntary,
                 "bytes":len(body)}
