@@ -131,6 +131,7 @@ window.songSheet = (() => {
       '<label>Word count<input id="count" type="number" min="1"></label><label>Starts with sound<input id="start" placeholder="SH" maxlength="2"></label><label>Ends with sound<input id="end" placeholder="T" maxlength="2"></label>' +
       check("connected", "Compress common phrases in input and lyrics") +
       check("cadence", "Same stress pattern") +
+      check("emphasize", "Emphasize final secondary stress in end rhymes") +
       check("names", "Include names") +
       check("clean", "Hide common profanity in search results and suggestions") +
       check("rare", "Rare words only"),
@@ -630,7 +631,7 @@ window.songSheet = (() => {
           : data.reading
             ? "Read as " + data.reading
             : "",
-        variants.length && !SoundSearch.stress(variants[0])
+        readings.length && readings.every(p => !SoundSearch.stress(p))
           ? "No vowel in this reading"
           : "",
         estimated ? "Estimated pronunciation" : "",
@@ -641,6 +642,8 @@ window.songSheet = (() => {
         offline ? "Related data unavailable. Reconnect to retry." : "",
         data.activePerformance ? "Performance only · "+data.activePerformance.label+". "+data.activePerformance.note : "",
         phraseError ? "Phrases unavailable." : "",
+        filter.emphasize && filter.focusSound === "End rhyme" && filter.mode !== "Related words only"
+          ? "Final secondary beats favored. Exact matches stay first in Best match." : "",
         filter.classification === "Compound" ? "Matching sounds span words in either reading." : "",
         filter.classification === "Cross-word" ? "Matching sounds span words in your search." : "",
         filter.classification === "Mosaic" ? "Matching sounds span words in the result." : "",
@@ -1032,7 +1035,9 @@ window.songSheet = (() => {
         : "") +
       meter +
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
-      (x.reducedShift ? " · Requires extra stress on a weak vowel" : "") +
+      (x.emphasized ? "<br>" + esc(StressReview.emphasis(x))
+        : x.reducedShift ? "<br>One reading needs extra stress on a weak vowel to fit." : "") +
+      (StressReview.detail(x,strip) ? "<br>" + esc(StressReview.detail(x,strip)) : "") +
       (x.strength === 100 ? " · " + classification : "") +
       (x.mosaic || x.crossWord
         ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +

@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,7 +36,10 @@ jobs:
         timeout-minutes: 5
         run: python build_index.py
       - name: Test
-        timeout-minutes: 25
+        # P201: 797/840 passed with no failure before the 25-minute
+        # runner cutoff; real 30-second failure/recovery cases add time.
+        # Retain every test and each internal performance gate.
+        timeout-minutes: 35
         run: python -m pytest -v tests
       - name: Stress
         timeout-minutes: 8

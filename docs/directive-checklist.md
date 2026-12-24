@@ -492,7 +492,7 @@ Three local Chromium passes on the changes based on `35f2eda` ran 16 focused cas
 - [ ] 17.6 Investigate variable cold HTTP p99 under 16 concurrent requests. See the two attempts on 4935592 in the acceptance evidence. Keep the existing 200 ms gate.
 
 - [x] 17.7 Reject empty vowel sequences in assonance and distinguish the selected reading from alternatives. · **P29**
-- [ ] 17.8 Evaluate stress labels for secondary accents and words stressed differently in performance.
+- [x] 17.8 Evaluate stress labels for secondary accents and words stressed differently in performance. · **P204**
 
 ### P29 · December 15, 2026
 

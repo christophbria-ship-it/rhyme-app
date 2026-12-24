@@ -223,7 +223,7 @@ window.SoundSearch = (() => {
           (x, i) => !(x === "R" && /\d/.test(p[i - 1]) && !/\d/.test(p[i + 1])),
         )
         .map((x) => x.replace(/^ER0/, "AH0")),
-    North: (p) => p.map((x) => x.replace(/^AH1/, "UH1")),
+    North: (p) => p.map((x) => x.replace(/^AH(?=[12]$)/, "UH")),
     Flap: (p) =>
       p.map((x, i) =>
         x === "T" && /[12]$/.test(p[i - 1]) && /0$/.test(p[i + 1]) ? "D" : x,
@@ -336,6 +336,7 @@ window.SoundSearch = (() => {
       mode = o.mode || "Rhymes only",
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
+    const emphasize = o.emphasize && focus === "End rhyme" && wide >= 6;
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
@@ -497,7 +498,7 @@ window.SoundSearch = (() => {
           }
         } else {
           collect(W.idx.perfect.get(k.perfect));
-          if (wide >= 18 && landing) {
+          if ((emphasize || wide >= 18) && landing) {
             collect(W.idx.perfect.get(landing));
             for (const w of alternate.get(landing) || [])
               pool.set(w, W.info.get(w));
@@ -524,7 +525,8 @@ window.SoundSearch = (() => {
           for (const [v, items] of phrases)
             if (
               v === k.asson ||
-              (wide >= 18 && v === strip(end[secondary] || "")) ||
+              ((emphasize || wide >= 18) && (v === strip(end[secondary] || "") ||
+                (beat && v.slice(-2) === k.asson.slice(-2)))) ||
               o.accent ||
               focus !== "End rhyme" ||
               wide >= 60
@@ -725,6 +727,10 @@ window.SoundSearch = (() => {
               type = "Half rhyme";
               strength = 48;
             }
+            if (emphasize && strength === 82 && m > 0 &&
+                beat.endsWith("1") && meter.endsWith("1") &&
+                (stress(target).endsWith("2") || stress(ph).endsWith("2")))
+              strength = 94;
             if (focus === "End rhyme" && strength < 100 - wide) strength = 0;
           }
           if (!strength) {
@@ -795,6 +801,7 @@ window.SoundSearch = (() => {
               type,
               strength,
               ...boundary,
+              emphasized: strength === 94,
               reducedShift: type === "Stress shift" && strength === 55,
               score,
               genreWord,

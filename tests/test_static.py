@@ -2472,9 +2472,10 @@ def test_genre_ranking_preserves_rhyme_inventory_offline(browser, site_url, scop
         expect(page.locator("#status")).not_to_contain_text("vocabulary favored")
 
 
-def test_reduced_stress_shift_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reduced_stress_shift_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=can")
+    page.goto(site_url + scope + "?w=can")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.locator("#filters summary").tap()
@@ -2558,9 +2559,10 @@ def test_sound_components_contribute_to_strength_and_ranking(browser, site_url):
         print(f"Component checks: {report}")
 
 
-def test_optional_final_emphasis_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_optional_final_emphasis_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=internet")
+    page.goto(site_url + scope + "?w=internet")
     status = page.locator("#status")
     expect(status).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
@@ -4480,9 +4482,10 @@ def test_embedded_adjustments_offline(browser, site_url):
     page.close()
 
 
-def test_northern_secondary_stress_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_northern_secondary_stress_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 780}, has_touch=True)
-    page.goto(site_url + "?w=potluck")
+    page.goto(site_url + scope + "?w=potluck")
     expect(page.locator("#status strong")).to_have_text("potluck", timeout=30000)
     page.context.set_offline(True)
     page.locator("#filters summary").first.tap()
@@ -10448,4 +10451,51 @@ def test_partial_compound_detail_and_filter_offline(browser, site_url, scope):
     page.locator("#range").press("Home")
     expect(row).to_have_count(0)
     expect(page.locator("#pad")).to_have_value("sometime")
+    page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_review_selected_stress_labels_offline(browser, site_url, scope):
+    from pathlib import Path
+    import json
+    ledger=json.loads((Path(__file__).resolve().parents[1]/"docs/stress-label-review-p204.json").read_text())
+    expected=ledger["verified"][int(bool(scope))]["rows"]
+    page=browser.new_page(viewport={"width":320,"height":780},has_touch=True)
+    page.goto(site_url+scope+"?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+    page.context.set_offline(True)
+    page.evaluate("""async expected=>{
+      const {strip}=soundData();
+      for(const e of expected) {
+        const r=await SoundSearch.run(e.q,{kind:"My lyric lines",lyrics:e.c,range:100,...e.opts});
+        const x=r.rows.find(x=>x.word===e.c);
+        const base=x?{strength:x.strength,type:x.type,score:x.score,query:x.original.join(" "),result:x.raw.join(" "),
+          adjustedQuery:x.adjustedQuery.join(" "),adjustedResult:x.adjustedWord.join(" "),
+          queryStress:SoundSearch.stress(x.original),resultStress:SoundSearch.stress(x.raw),reduced:!!x.reducedShift,
+          emphasized:!!x.emphasized,detail:StressReview.detail(x,strip),emphasis:StressReview.emphasis(x)}:null;
+        const actual={q:e.q,c:e.c,opts:e.opts,base,variant:r.variants?.map(p=>p.join(" "))||null,performance:r.activePerformance?.label||null};
+        if(JSON.stringify(actual)!==JSON.stringify(e))throw Error(JSON.stringify({expected:e,actual}));
+        if(x?.strength===100&&(base.detail||base.emphasis))throw Error("False performance hint on strict result");
+      }
+    }""",expected)
+    page.tap("#t-pad")
+    page.locator("#pad").fill("internet")
+    page.tap("#t-rhymes")
+    page.tap("#filters summary")
+    page.select_option("#kind","My lyric lines")
+    page.locator("#range").press("End")
+    page.locator('#results .w[data-w="internet"]').tap(timeout=10000)
+    info=page.locator("#results .info").first
+    expect(info).to_contain_text("EH: search primary, result secondary")
+    expect(info).to_contain_text("not a confirmed performed rhyme")
+    page.select_option("#classification","Perfect")
+    expect(page.locator('#results .w[data-w="internet"]')).to_have_count(0)
+    page.select_option("#classification","")
+    page.locator("#emphasize").set_checked(True)
+    page.locator('#results .w[data-w="internet"]').tap(timeout=10000)
+    expect(info).to_contain_text("Stress the last syllable of this result")
+    expect(info).to_contain_text("94/100")
+    page.locator("#range").press("Home")
+    expect(page.locator('#results .w[data-w="internet"]')).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()

@@ -1,0 +1,2804 @@
+{
+  "baseline_commit": "97d89fed43c869fa49d3fdd709fd56365238a2af",
+  "scope": "Fixed 32 paired lyric match probes per format; directional primary/secondary/weak stress, explicit lexical choices, northern vowel adjustment, strict/weak negatives and explicit performance choices. Dictionary and adjusted phone strings retained.",
+  "baseline": [
+    {
+      "scope": "primary",
+      "rows": [
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 85,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "book",
+          "c": "potluck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "B UH1 K",
+            "result": "P AA1 T L AH2 K",
+            "adjustedQuery": "B UH1 K",
+            "adjustedResult": "P AA1 T L UH2 K",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "B UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "potluck",
+          "c": "book",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "P AA1 T L AH2 K",
+            "result": "B UH1 K",
+            "adjustedQuery": "P AA1 T L UH2 K",
+            "adjustedResult": "B UH1 K",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "P AA1 T L AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "good",
+          "c": "lifeblood",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "G UH1 D",
+            "result": "L AY1 F B L AH2 D",
+            "adjustedQuery": "G UH1 D",
+            "adjustedResult": "L AY1 F B L UH2 D",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "G UH1 D",
+            "G IH0 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "lifeblood",
+          "c": "good",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "L AY1 F B L AH2 D",
+            "result": "G UH1 D",
+            "adjustedQuery": "L AY1 F B L UH2 D",
+            "adjustedResult": "G UH1 D",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "L AY1 F B L AH2 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "look",
+          "c": "starstruck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "L UH1 K",
+            "result": "S T AA1 R S T R AH2 K",
+            "adjustedQuery": "L UH1 K",
+            "adjustedResult": "S T AA1 R S T R UH2 K",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "L UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "starstruck",
+          "c": "look",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "S T AA1 R S T R AH2 K",
+            "result": "L UH1 K",
+            "adjustedQuery": "S T AA1 R S T R UH2 K",
+            "adjustedResult": "L UH1 K",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "S T AA1 R S T R AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "can",
+          "c": "fun",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "K AH0 N",
+            "result": "F AH1 N",
+            "adjustedQuery": "K AH0 N",
+            "adjustedResult": "F AH1 N",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "K AE1 N",
+            "K AH0 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fun",
+          "c": "can",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N",
+            "result": "K AH0 N",
+            "adjustedQuery": "F AH1 N",
+            "adjustedResult": "K AH0 N",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "F AH1 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "and",
+          "c": "fund",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "AH0 N D",
+            "result": "F AH1 N D",
+            "adjustedQuery": "AH0 N D",
+            "adjustedResult": "F AH1 N D",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "AH0 N D",
+            "AE1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fund",
+          "c": "and",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N D",
+            "result": "AH0 N D",
+            "adjustedQuery": "F AH1 N D",
+            "adjustedResult": "AH0 N D",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "F AH1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "amateur",
+          "c": "leer",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "AE1 M AH0 T ER2",
+            "result": "L AH0 ER0",
+            "adjustedQuery": "AE1 M AH0 T ER2",
+            "adjustedResult": "L AH0 ER0",
+            "queryStress": "102",
+            "resultStress": "00",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "AE1 M AH0 T ER2",
+            "AE1 M AH0 CH ER2"
+          ],
+          "performance": null
+        },
+        {
+          "q": "leer",
+          "c": "amateur",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "L AH0 ER0",
+            "result": "AE1 M AH0 T ER2",
+            "adjustedQuery": "L AH0 ER0",
+            "adjustedResult": "AE1 M AH0 T ER2",
+            "queryStress": "00",
+            "resultStress": "102",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "L AH0 ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "some time",
+          "c": "sometime",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 88.3,
+            "query": "S AH1 M T AY1 M",
+            "result": "S AH1 M T AY2 M",
+            "adjustedQuery": "S AH1 M T AY1 M",
+            "adjustedResult": "S AH1 M T AY2 M",
+            "queryStress": "11",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "S AH1 M T AY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "sometime",
+          "c": "some time",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 90,
+            "query": "S AH1 M T AY2 M",
+            "result": "S AH1 M T AY1 M",
+            "adjustedQuery": "S AH1 M T AY2 M",
+            "adjustedResult": "S AH1 M T AY1 M",
+            "queryStress": "12",
+            "resultStress": "11",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "S AH1 M T AY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "daydream",
+          "c": "dream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "D EY1 D R IY2 M",
+            "result": "D R IY1 M",
+            "adjustedQuery": "D EY1 D R IY2 M",
+            "adjustedResult": "D R IY1 M",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "D EY1 D R IY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "dream",
+          "c": "daydream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "D R IY1 M",
+            "result": "D EY1 D R IY2 M",
+            "adjustedQuery": "D R IY1 M",
+            "adjustedResult": "D EY1 D R IY2 M",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "D R IY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "night",
+          "c": "knight",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Identical",
+            "score": 104,
+            "query": "N AY1 T",
+            "result": "N AY1 T",
+            "adjustedQuery": "N AY1 T",
+            "adjustedResult": "N AY1 T",
+            "queryStress": "1",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "N AY1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "river",
+          "c": "liver",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R IH1 V ER0",
+            "result": "L IH1 V ER0",
+            "adjustedQuery": "R IH1 V ER0",
+            "adjustedResult": "L IH1 V ER0",
+            "queryStress": "10",
+            "resultStress": "10",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "R IH1 V ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "the",
+          "c": "be",
+          "opts": {},
+          "base": {
+            "strength": 84,
+            "type": "Unstressed ending",
+            "score": 82,
+            "query": "DH IY0",
+            "result": "B IY0",
+            "adjustedQuery": "DH IY0",
+            "adjustedResult": "B IY0",
+            "queryStress": "0",
+            "resultStress": "0",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "DH AH0",
+            "DH AH1",
+            "DH IY0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 94,
+            "type": "Stress shift",
+            "score": 95.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": true
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 94,
+            "type": "Secondary stress",
+            "score": 97,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": true
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "0"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R AH0 K AO1 R D",
+            "result": "AH0 K AO1 R D",
+            "adjustedQuery": "R AH0 K AO1 R D",
+            "adjustedResult": "AH0 K AO1 R D",
+            "queryStress": "01",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 101,
+            "query": "R IY2 M IH1 K S",
+            "result": "M IH1 K S",
+            "adjustedQuery": "R IY2 M IH1 K S",
+            "adjustedResult": "M IH1 K S",
+            "queryStress": "21",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "shouldn't've",
+          "c": "of",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-no-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 omit final V"
+        },
+        {
+          "q": "shouldn't've",
+          "c": "love",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 retain final V"
+        },
+        {
+          "q": "the player",
+          "c": "my prayer",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 103.3,
+            "query": "DH AH0 P L EY1 ER0",
+            "result": "M AY1 P R EY1 ER0",
+            "adjustedQuery": "DH AH0 P L EY1 ER0",
+            "adjustedResult": "M AY1 P R EY1 ER0",
+            "queryStress": "010",
+            "resultStress": "110",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "DH AH0 P L EY1 ER0"
+          ],
+          "performance": null
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "rows": [
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 85,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "book",
+          "c": "potluck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": null,
+          "variant": [
+            "B UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "potluck",
+          "c": "book",
+          "opts": {
+            "accent": "North"
+          },
+          "base": null,
+          "variant": [
+            "P AA1 T L AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "good",
+          "c": "lifeblood",
+          "opts": {
+            "accent": "North"
+          },
+          "base": null,
+          "variant": [
+            "G UH1 D",
+            "G IH0 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "lifeblood",
+          "c": "good",
+          "opts": {
+            "accent": "North"
+          },
+          "base": null,
+          "variant": [
+            "L AY1 F B L AH2 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "look",
+          "c": "starstruck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": null,
+          "variant": [
+            "L UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "starstruck",
+          "c": "look",
+          "opts": {
+            "accent": "North"
+          },
+          "base": null,
+          "variant": [
+            "S T AA1 R S T R AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "can",
+          "c": "fun",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "K AH0 N",
+            "result": "F AH1 N",
+            "adjustedQuery": "K AH0 N",
+            "adjustedResult": "F AH1 N",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "K AE1 N",
+            "K AH0 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fun",
+          "c": "can",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N",
+            "result": "K AH0 N",
+            "adjustedQuery": "F AH1 N",
+            "adjustedResult": "K AH0 N",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "F AH1 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "and",
+          "c": "fund",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "AH0 N D",
+            "result": "F AH1 N D",
+            "adjustedQuery": "AH0 N D",
+            "adjustedResult": "F AH1 N D",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "AH0 N D",
+            "AE1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fund",
+          "c": "and",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N D",
+            "result": "AH0 N D",
+            "adjustedQuery": "F AH1 N D",
+            "adjustedResult": "AH0 N D",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "F AH1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "amateur",
+          "c": "leer",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "AE1 M AH0 T ER2",
+            "result": "L AH0 ER0",
+            "adjustedQuery": "AE1 M AH0 T ER2",
+            "adjustedResult": "L AH0 ER0",
+            "queryStress": "102",
+            "resultStress": "00",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "AE1 M AH0 T ER2",
+            "AE1 M AH0 CH ER2"
+          ],
+          "performance": null
+        },
+        {
+          "q": "leer",
+          "c": "amateur",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "L AH0 ER0",
+            "result": "AE1 M AH0 T ER2",
+            "adjustedQuery": "L AH0 ER0",
+            "adjustedResult": "AE1 M AH0 T ER2",
+            "queryStress": "00",
+            "resultStress": "102",
+            "reduced": true,
+            "emphasized": false
+          },
+          "variant": [
+            "L AH0 ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "some time",
+          "c": "sometime",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 88.3,
+            "query": "S AH1 M T AY1 M",
+            "result": "S AH1 M T AY2 M",
+            "adjustedQuery": "S AH1 M T AY1 M",
+            "adjustedResult": "S AH1 M T AY2 M",
+            "queryStress": "11",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "S AH1 M T AY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "sometime",
+          "c": "some time",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 90,
+            "query": "S AH1 M T AY2 M",
+            "result": "S AH1 M T AY1 M",
+            "adjustedQuery": "S AH1 M T AY2 M",
+            "adjustedResult": "S AH1 M T AY1 M",
+            "queryStress": "12",
+            "resultStress": "11",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "S AH1 M T AY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "daydream",
+          "c": "dream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "D EY1 D R IY2 M",
+            "result": "D R IY1 M",
+            "adjustedQuery": "D EY1 D R IY2 M",
+            "adjustedResult": "D R IY1 M",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "D EY1 D R IY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "dream",
+          "c": "daydream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "D R IY1 M",
+            "result": "D EY1 D R IY2 M",
+            "adjustedQuery": "D R IY1 M",
+            "adjustedResult": "D EY1 D R IY2 M",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "D R IY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "night",
+          "c": "knight",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Identical",
+            "score": 104,
+            "query": "N AY1 T",
+            "result": "N AY1 T",
+            "adjustedQuery": "N AY1 T",
+            "adjustedResult": "N AY1 T",
+            "queryStress": "1",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "N AY1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "river",
+          "c": "liver",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R IH1 V ER0",
+            "result": "L IH1 V ER0",
+            "adjustedQuery": "R IH1 V ER0",
+            "adjustedResult": "L IH1 V ER0",
+            "queryStress": "10",
+            "resultStress": "10",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "R IH1 V ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "the",
+          "c": "be",
+          "opts": {},
+          "base": {
+            "strength": 84,
+            "type": "Unstressed ending",
+            "score": 82,
+            "query": "DH IY0",
+            "result": "B IY0",
+            "adjustedQuery": "DH IY0",
+            "adjustedResult": "B IY0",
+            "queryStress": "0",
+            "resultStress": "0",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "DH AH0",
+            "DH AH1",
+            "DH IY0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 85,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "0"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R AH0 K AO1 R D",
+            "result": "AH0 K AO1 R D",
+            "adjustedQuery": "R AH0 K AO1 R D",
+            "adjustedResult": "AH0 K AO1 R D",
+            "queryStress": "01",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 101,
+            "query": "R IY2 M IH1 K S",
+            "result": "M IH1 K S",
+            "adjustedQuery": "R IY2 M IH1 K S",
+            "adjustedResult": "M IH1 K S",
+            "queryStress": "21",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "shouldn't've",
+          "c": "of",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-no-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 omit final V"
+        },
+        {
+          "q": "shouldn't've",
+          "c": "love",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 retain final V"
+        },
+        {
+          "q": "the player",
+          "c": "my prayer",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 103.3,
+            "query": "DH AH0 P L EY1 ER0",
+            "result": "M AY1 P R EY1 ER0",
+            "adjustedQuery": "DH AH0 P L EY1 ER0",
+            "adjustedResult": "M AY1 P R EY1 ER0",
+            "queryStress": "010",
+            "resultStress": "110",
+            "reduced": false,
+            "emphasized": false
+          },
+          "variant": [
+            "DH AH0 P L EY1 ER0"
+          ],
+          "performance": null
+        }
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "scope": "primary",
+      "rows": [
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 EH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 85,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 EH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "book",
+          "c": "potluck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "B UH1 K",
+            "result": "P AA1 T L AH2 K",
+            "adjustedQuery": "B UH1 K",
+            "adjustedResult": "P AA1 T L UH2 K",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "B UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "potluck",
+          "c": "book",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "P AA1 T L AH2 K",
+            "result": "B UH1 K",
+            "adjustedQuery": "P AA1 T L UH2 K",
+            "adjustedResult": "B UH1 K",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "P AA1 T L AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "good",
+          "c": "lifeblood",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "G UH1 D",
+            "result": "L AY1 F B L AH2 D",
+            "adjustedQuery": "G UH1 D",
+            "adjustedResult": "L AY1 F B L UH2 D",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "G UH1 D",
+            "G IH0 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "lifeblood",
+          "c": "good",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "L AY1 F B L AH2 D",
+            "result": "G UH1 D",
+            "adjustedQuery": "L AY1 F B L UH2 D",
+            "adjustedResult": "G UH1 D",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "L AY1 F B L AH2 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "look",
+          "c": "starstruck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "L UH1 K",
+            "result": "S T AA1 R S T R AH2 K",
+            "adjustedQuery": "L UH1 K",
+            "adjustedResult": "S T AA1 R S T R UH2 K",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "L UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "starstruck",
+          "c": "look",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "S T AA1 R S T R AH2 K",
+            "result": "L UH1 K",
+            "adjustedQuery": "S T AA1 R S T R UH2 K",
+            "adjustedResult": "L UH1 K",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "S T AA1 R S T R AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "can",
+          "c": "fun",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "K AH0 N",
+            "result": "F AH1 N",
+            "adjustedQuery": "K AH0 N",
+            "adjustedResult": "F AH1 N",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search weak, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "K AE1 N",
+            "K AH0 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fun",
+          "c": "can",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N",
+            "result": "K AH0 N",
+            "adjustedQuery": "F AH1 N",
+            "adjustedResult": "K AH0 N",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search primary, result weak. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "F AH1 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "and",
+          "c": "fund",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "AH0 N D",
+            "result": "F AH1 N D",
+            "adjustedQuery": "AH0 N D",
+            "adjustedResult": "F AH1 N D",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search weak, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "AH0 N D",
+            "AE1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fund",
+          "c": "and",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N D",
+            "result": "AH0 N D",
+            "adjustedQuery": "F AH1 N D",
+            "adjustedResult": "AH0 N D",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search primary, result weak. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "F AH1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "amateur",
+          "c": "leer",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "AE1 M AH0 T ER2",
+            "result": "L AH0 ER0",
+            "adjustedQuery": "AE1 M AH0 T ER2",
+            "adjustedResult": "L AH0 ER0",
+            "queryStress": "102",
+            "resultStress": "00",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 ER: search secondary, result weak. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "AE1 M AH0 T ER2",
+            "AE1 M AH0 CH ER2"
+          ],
+          "performance": null
+        },
+        {
+          "q": "leer",
+          "c": "amateur",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "L AH0 ER0",
+            "result": "AE1 M AH0 T ER2",
+            "adjustedQuery": "L AH0 ER0",
+            "adjustedResult": "AE1 M AH0 T ER2",
+            "queryStress": "00",
+            "resultStress": "102",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 ER: search weak, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "L AH0 ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "some time",
+          "c": "sometime",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 88.3,
+            "query": "S AH1 M T AY1 M",
+            "result": "S AH1 M T AY2 M",
+            "adjustedQuery": "S AH1 M T AY1 M",
+            "adjustedResult": "S AH1 M T AY2 M",
+            "queryStress": "11",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AY: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "S AH1 M T AY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "sometime",
+          "c": "some time",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 90,
+            "query": "S AH1 M T AY2 M",
+            "result": "S AH1 M T AY1 M",
+            "adjustedQuery": "S AH1 M T AY2 M",
+            "adjustedResult": "S AH1 M T AY1 M",
+            "queryStress": "12",
+            "resultStress": "11",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AY: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "S AH1 M T AY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "daydream",
+          "c": "dream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "D EY1 D R IY2 M",
+            "result": "D R IY1 M",
+            "adjustedQuery": "D EY1 D R IY2 M",
+            "adjustedResult": "D R IY1 M",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 IY: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "D EY1 D R IY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "dream",
+          "c": "daydream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "D R IY1 M",
+            "result": "D EY1 D R IY2 M",
+            "adjustedQuery": "D R IY1 M",
+            "adjustedResult": "D EY1 D R IY2 M",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 IY: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "D R IY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "night",
+          "c": "knight",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Identical",
+            "score": 104,
+            "query": "N AY1 T",
+            "result": "N AY1 T",
+            "adjustedQuery": "N AY1 T",
+            "adjustedResult": "N AY1 T",
+            "queryStress": "1",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "N AY1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "river",
+          "c": "liver",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R IH1 V ER0",
+            "result": "L IH1 V ER0",
+            "adjustedQuery": "R IH1 V ER0",
+            "adjustedResult": "L IH1 V ER0",
+            "queryStress": "10",
+            "resultStress": "10",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "R IH1 V ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "the",
+          "c": "be",
+          "opts": {},
+          "base": {
+            "strength": 84,
+            "type": "Unstressed ending",
+            "score": 82,
+            "query": "DH IY0",
+            "result": "B IY0",
+            "adjustedQuery": "DH IY0",
+            "adjustedResult": "B IY0",
+            "queryStress": "0",
+            "resultStress": "0",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "DH AH0",
+            "DH AH1",
+            "DH IY0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 94,
+            "type": "Stress shift",
+            "score": 95.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": true,
+            "detail": "Matched vowel stress \u00b7 EH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": "Stress the last syllable of this result. With that emphasis, sound strength rises from 82 to 94."
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 94,
+            "type": "Secondary stress",
+            "score": 97,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": true,
+            "detail": "Matched vowel stress \u00b7 EH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": "Stress the last syllable of your search. With that emphasis, sound strength rises from 82 to 94."
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "0"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R AH0 K AO1 R D",
+            "result": "AH0 K AO1 R D",
+            "adjustedQuery": "R AH0 K AO1 R D",
+            "adjustedResult": "AH0 K AO1 R D",
+            "queryStress": "01",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 101,
+            "query": "R IY2 M IH1 K S",
+            "result": "M IH1 K S",
+            "adjustedQuery": "R IY2 M IH1 K S",
+            "adjustedResult": "M IH1 K S",
+            "queryStress": "21",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "shouldn't've",
+          "c": "of",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-no-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 omit final V"
+        },
+        {
+          "q": "shouldn't've",
+          "c": "love",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 retain final V"
+        },
+        {
+          "q": "the player",
+          "c": "my prayer",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 103.3,
+            "query": "DH AH0 P L EY1 ER0",
+            "result": "M AY1 P R EY1 ER0",
+            "adjustedQuery": "DH AH0 P L EY1 ER0",
+            "adjustedResult": "M AY1 P R EY1 ER0",
+            "queryStress": "010",
+            "resultStress": "110",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "DH AH0 P L EY1 ER0"
+          ],
+          "performance": null
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "rows": [
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 EH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 85,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 EH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "book",
+          "c": "potluck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "B UH1 K",
+            "result": "P AA1 T L AH2 K",
+            "adjustedQuery": "B UH1 K",
+            "adjustedResult": "P AA1 T L UH2 K",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "B UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "potluck",
+          "c": "book",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "P AA1 T L AH2 K",
+            "result": "B UH1 K",
+            "adjustedQuery": "P AA1 T L UH2 K",
+            "adjustedResult": "B UH1 K",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "P AA1 T L AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "good",
+          "c": "lifeblood",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "G UH1 D",
+            "result": "L AY1 F B L AH2 D",
+            "adjustedQuery": "G UH1 D",
+            "adjustedResult": "L AY1 F B L UH2 D",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "G UH1 D",
+            "G IH0 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "lifeblood",
+          "c": "good",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "L AY1 F B L AH2 D",
+            "result": "G UH1 D",
+            "adjustedQuery": "L AY1 F B L UH2 D",
+            "adjustedResult": "G UH1 D",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "L AY1 F B L AH2 D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "look",
+          "c": "starstruck",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "L UH1 K",
+            "result": "S T AA1 R S T R AH2 K",
+            "adjustedQuery": "L UH1 K",
+            "adjustedResult": "S T AA1 R S T R UH2 K",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "L UH1 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "starstruck",
+          "c": "look",
+          "opts": {
+            "accent": "North"
+          },
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "S T AA1 R S T R AH2 K",
+            "result": "L UH1 K",
+            "adjustedQuery": "S T AA1 R S T R UH2 K",
+            "adjustedResult": "L UH1 K",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 UH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "S T AA1 R S T R AH2 K"
+          ],
+          "performance": null
+        },
+        {
+          "q": "can",
+          "c": "fun",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "K AH0 N",
+            "result": "F AH1 N",
+            "adjustedQuery": "K AH0 N",
+            "adjustedResult": "F AH1 N",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search weak, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "K AE1 N",
+            "K AH0 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fun",
+          "c": "can",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N",
+            "result": "K AH0 N",
+            "adjustedQuery": "F AH1 N",
+            "adjustedResult": "K AH0 N",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search primary, result weak. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "F AH1 N"
+          ],
+          "performance": null
+        },
+        {
+          "q": "and",
+          "c": "fund",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56,
+            "query": "AH0 N D",
+            "result": "F AH1 N D",
+            "adjustedQuery": "AH0 N D",
+            "adjustedResult": "F AH1 N D",
+            "queryStress": "0",
+            "resultStress": "1",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search weak, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "AH0 N D",
+            "AE1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "fund",
+          "c": "and",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 50,
+            "query": "F AH1 N D",
+            "result": "AH0 N D",
+            "adjustedQuery": "F AH1 N D",
+            "adjustedResult": "AH0 N D",
+            "queryStress": "1",
+            "resultStress": "0",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AH: search primary, result weak. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "F AH1 N D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "amateur",
+          "c": "leer",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "AE1 M AH0 T ER2",
+            "result": "L AH0 ER0",
+            "adjustedQuery": "AE1 M AH0 T ER2",
+            "adjustedResult": "L AH0 ER0",
+            "queryStress": "102",
+            "resultStress": "00",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 ER: search secondary, result weak. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "AE1 M AH0 T ER2",
+            "AE1 M AH0 CH ER2"
+          ],
+          "performance": null
+        },
+        {
+          "q": "leer",
+          "c": "amateur",
+          "opts": {},
+          "base": {
+            "strength": 55,
+            "type": "Stress shift",
+            "score": 56.3,
+            "query": "L AH0 ER0",
+            "result": "AE1 M AH0 T ER2",
+            "adjustedQuery": "L AH0 ER0",
+            "adjustedResult": "AE1 M AH0 T ER2",
+            "queryStress": "00",
+            "resultStress": "102",
+            "reduced": true,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 ER: search weak, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "L AH0 ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "some time",
+          "c": "sometime",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 88.3,
+            "query": "S AH1 M T AY1 M",
+            "result": "S AH1 M T AY2 M",
+            "adjustedQuery": "S AH1 M T AY1 M",
+            "adjustedResult": "S AH1 M T AY2 M",
+            "queryStress": "11",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AY: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "S AH1 M T AY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "sometime",
+          "c": "some time",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 90,
+            "query": "S AH1 M T AY2 M",
+            "result": "S AH1 M T AY1 M",
+            "adjustedQuery": "S AH1 M T AY2 M",
+            "adjustedResult": "S AH1 M T AY1 M",
+            "queryStress": "12",
+            "resultStress": "11",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 AY: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "S AH1 M T AY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "daydream",
+          "c": "dream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Secondary stress",
+            "score": 83,
+            "query": "D EY1 D R IY2 M",
+            "result": "D R IY1 M",
+            "adjustedQuery": "D EY1 D R IY2 M",
+            "adjustedResult": "D R IY1 M",
+            "queryStress": "12",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 IY: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "D EY1 D R IY2 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "dream",
+          "c": "daydream",
+          "opts": {},
+          "base": {
+            "strength": 82,
+            "type": "Stress shift",
+            "score": 83,
+            "query": "D R IY1 M",
+            "result": "D EY1 D R IY2 M",
+            "adjustedQuery": "D R IY1 M",
+            "adjustedResult": "D EY1 D R IY2 M",
+            "queryStress": "1",
+            "resultStress": "12",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "Matched vowel stress \u00b7 IY: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": ""
+          },
+          "variant": [
+            "D R IY1 M"
+          ],
+          "performance": null
+        },
+        {
+          "q": "night",
+          "c": "knight",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Identical",
+            "score": 104,
+            "query": "N AY1 T",
+            "result": "N AY1 T",
+            "adjustedQuery": "N AY1 T",
+            "adjustedResult": "N AY1 T",
+            "queryStress": "1",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "N AY1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "river",
+          "c": "liver",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R IH1 V ER0",
+            "result": "L IH1 V ER0",
+            "adjustedQuery": "R IH1 V ER0",
+            "adjustedResult": "L IH1 V ER0",
+            "queryStress": "10",
+            "resultStress": "10",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "R IH1 V ER0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "the",
+          "c": "be",
+          "opts": {},
+          "base": {
+            "strength": 84,
+            "type": "Unstressed ending",
+            "score": 82,
+            "query": "DH IY0",
+            "result": "B IY0",
+            "adjustedQuery": "DH IY0",
+            "adjustedResult": "B IY0",
+            "queryStress": "0",
+            "resultStress": "0",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "DH AH0",
+            "DH AH1",
+            "DH IY0"
+          ],
+          "performance": null
+        },
+        {
+          "q": "forget",
+          "c": "internet",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 94,
+            "type": "Stress shift",
+            "score": 95.3,
+            "query": "F ER0 G EH1 T",
+            "result": "IH1 N T ER0 N EH2 T",
+            "adjustedQuery": "F ER0 G EH1 T",
+            "adjustedResult": "IH1 N T ER0 N EH2 T",
+            "queryStress": "01",
+            "resultStress": "102",
+            "reduced": false,
+            "emphasized": true,
+            "detail": "Matched vowel stress \u00b7 EH: search primary, result secondary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": "Stress the last syllable of this result. With that emphasis, sound strength rises from 82 to 94."
+          },
+          "variant": [
+            "F ER0 G EH1 T",
+            "F AO0 R G EH1 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "internet",
+          "c": "forget",
+          "opts": {
+            "emphasize": true
+          },
+          "base": {
+            "strength": 94,
+            "type": "Secondary stress",
+            "score": 97,
+            "query": "IH1 N T ER0 N EH2 T",
+            "result": "F ER0 G EH1 T",
+            "adjustedQuery": "IH1 N T ER0 N EH2 T",
+            "adjustedResult": "F ER0 G EH1 T",
+            "queryStress": "102",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": true,
+            "detail": "Matched vowel stress \u00b7 EH: search secondary, result primary. A delivery suggestion, not a confirmed performed rhyme.",
+            "emphasis": "Stress the last syllable of your search. With that emphasis, sound strength rises from 82 to 94."
+          },
+          "variant": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "record",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "0"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 106.3,
+            "query": "R AH0 K AO1 R D",
+            "result": "AH0 K AO1 R D",
+            "adjustedQuery": "R AH0 K AO1 R D",
+            "adjustedResult": "AH0 K AO1 R D",
+            "queryStress": "01",
+            "resultStress": "01",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "record",
+          "c": "accord",
+          "opts": {
+            "pron": "1"
+          },
+          "base": null,
+          "variant": [
+            "R AH0 K AO1 R D",
+            "R EH1 K ER0 D",
+            "R IH0 K AO1 R D"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "0"
+          },
+          "base": null,
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "remix",
+          "c": "mix",
+          "opts": {
+            "pron": "1"
+          },
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 101,
+            "query": "R IY2 M IH1 K S",
+            "result": "M IH1 K S",
+            "adjustedQuery": "R IY2 M IH1 K S",
+            "adjustedResult": "M IH1 K S",
+            "queryStress": "21",
+            "resultStress": "1",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "R IY1 M IH0 K S",
+            "R IY2 M IH1 K S"
+          ],
+          "performance": null
+        },
+        {
+          "q": "shouldn't've",
+          "c": "of",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-no-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 omit final V"
+        },
+        {
+          "q": "shouldn't've",
+          "c": "love",
+          "opts": {
+            "pron": "performance:shouldn't've:compress-v"
+          },
+          "base": null,
+          "variant": [
+            "SH UH1 D AH0 N T AH0 V",
+            "SH UH1 D AH0 N AH0 V"
+          ],
+          "performance": "2 counted vowels \u00b7 compress medial schwa/T \u00b7 retain final V"
+        },
+        {
+          "q": "the player",
+          "c": "my prayer",
+          "opts": {},
+          "base": {
+            "strength": 100,
+            "type": "Perfect",
+            "score": 103.3,
+            "query": "DH AH0 P L EY1 ER0",
+            "result": "M AY1 P R EY1 ER0",
+            "adjustedQuery": "DH AH0 P L EY1 ER0",
+            "adjustedResult": "M AY1 P R EY1 ER0",
+            "queryStress": "010",
+            "resultStress": "110",
+            "reduced": false,
+            "emphasized": false,
+            "detail": "",
+            "emphasis": ""
+          },
+          "variant": [
+            "DH AH0 P L EY1 ER0"
+          ],
+          "performance": null
+        }
+      ]
+    }
+  ]
+}

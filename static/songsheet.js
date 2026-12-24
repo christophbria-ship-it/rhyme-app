@@ -1126,17 +1126,9 @@ window.songSheet = (() => {
       (meter || "No vowel in this reading") +
       endingLabel.map(label => " · " + label).join("") +
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
-      (x.emphasized
-        ? "<br>Stress the last syllable of " +
-          esc([SoundSearch.stress(x.adjustedQuery).endsWith("2") ? "your search" : "",
-            SoundSearch.stress(x.adjustedWord).endsWith("2") ? "this result" : ""]
-            .filter(Boolean).join(" and ")) +
-          ". With that emphasis, sound strength rises from 82 to 94."
-        : x.reducedShift
-        ? "<br>One reading needs extra stress on a weak vowel to fit."
-        : x.type === "Secondary stress" || x.type === "Stress shift"
-          ? "<br>Try leaning on the secondary beat to bring out the rhyme."
-          : "") +
+      (x.emphasized ? "<br>" + esc(StressReview.emphasis(x))
+        : x.reducedShift ? "<br>One reading needs extra stress on a weak vowel to fit." : "") +
+      (StressReview.detail(x,strip) ? "<br>" + esc(StressReview.detail(x,strip)) : "") +
       (x.mosaic || x.crossWord
         ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +
           (x.mosaic && x.crossWord ? "both readings" : x.mosaic ? "the result" : "your search")
