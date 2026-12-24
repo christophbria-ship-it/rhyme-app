@@ -75,7 +75,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.7 Explicit language
 - [ ] 2.8 Regional expressions
 - [x] 2.9 Contractions · **P133**
-- [ ] 2.10 Informal pronunciations
+- [x] 2.10 Informal pronunciations · **P134**
 - [ ] 2.11 Historical words
 - [ ] 2.12 Archaic words
 - [ ] 2.13 Scientific terminology
@@ -942,3 +942,7 @@ Three local passes each verified the four original cases and two delayed-definit
 ### P102 · December 23, 2026
 
 Ten optional genre vocabulary preferences work in both development formats. Three local passes verified unchanged strict rhyme inventories and strengths, ranking bonuses, offline reload and reset. The cue lists are editorial writing aids with no claim of exhaustive genre vocabulary.
+
+### P134 · Informal pronunciations
+
+Both offline formats expose the 14 reviewed source entries, 22 derived informal verb endings and three derived double contractions. Three repetitions of eleven focused cases passed, 33/33. See [acceptance evidence](acceptance.md). Broader slang coverage and device speech remain open.

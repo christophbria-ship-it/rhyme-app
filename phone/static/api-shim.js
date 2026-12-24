@@ -143,7 +143,7 @@ let W=null;const ready=(async()=>{
   const themes=await themeData;
   const tsets={};for(const k in themes)tsets[k]=new Set(themes[k].words);
   const lx=await lexData;
-  const lex={contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
+  const lex={contractions:lx.contractions||{forms:{},readings:{},form_sources:{}},informalWords:new Map(Object.entries(lx.informal_words||{})),lyricSpellings:new Set(lx.lyric_spellings||[]),aliases:new Map(Object.entries(lx.lyric_aliases||{})),stop:new Set(lx.stop),relStop:new Set(lx.rel_stop),func:new Set(lx.func),particles:new Set(lx.particles),filler:new Set(lx.filler),cliches:lx.cliches,params:lx.params,caseOnly:new Set(lx.case_only||[])};
   W={words,info,idx,get suffix(){return suffixIndex()},sorted,assonsig:{get:getSegments},alternate,themes,tsets,lex};})();
 const segsOf=c=>{const i=W.info.get(c);return i.segs||(i.segs=i.prons.map(segments))};
 function prons(w){if(W.info.has(w))return[W.info.get(w).prons,false,w];
@@ -167,7 +167,7 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllables-a.matched_syllables||b.score-a.score||b.freq-a.freq||cmp(a.word,b.word),
   freq:(a,b)=>b.freq-a.freq||cmp(a.word,b.word),alpha:(a,b)=>cmp(a.word,b.word),length:(a,b)=>a.len-b.len||cmp(a.word,b.word),
   syllables:(a,b)=>a.syllables-b.syllables||b.freq-a.freq};
-const verifiedResultWord=w=>{const inf=W.info.get(w);const eligible=(inf.pos.length>0&&["dict","derived"].includes(inf.conf))||(inf.conf==="dict"&&Object.hasOwn(W.lex.contractions.forms,w));return eligible&&!W.lex.caseOnly.has(w)};
+const verifiedResultWord=w=>{const inf=W.info.get(w);const eligible=(inf.pos.length>0&&["dict","derived"].includes(inf.conf))||(inf.conf==="dict"&&(Object.hasOwn(W.lex.contractions.forms,w)||W.lex.lyricSpellings.has(w)));return eligible&&!W.lex.caseOnly.has(w)};
 function verifiedCloseCandidates(cd,w){
   const seen=new Set([w,...cd.perfect.map(c=>c[0])]),scores=new Map();
   for(const phones of cd.prons){
@@ -188,7 +188,7 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
   const num=k=>{const v=q.get(k);if(!v)return null;const n=Number(v);if(isNaN(n))throw 0;return n};
   let syl,minl,maxl,minf;try{syl=q.get("syllables")?q.get("syllables").split(",").filter(x=>x.trim()).map(x=>{const n=parseInt(x,10);if(isNaN(n)||!/^\s*-?\d+\s*$/.test(x))throw 0;return n}):null;
     minl=num("min_len");maxl=num("max_len");minf=num("min_freq")}catch(e){return[400,{error:"invalid number"}]}
-  const w=raw.toLowerCase();if(!WORD_RE.test(w))return[400,{error:"invalid word"}];
+  const original=lookupText(raw).toLowerCase(),w=W.lex.aliases.get(original)||original;if(!WORD_RE.test(w))return[400,{error:"invalid word"}];
   const mm=q.get("min_match");let minM=0;if(mm){if(!/^\d+$/.test(mm))return[400,{error:"invalid min_match"}];minM=parseInt(mm,10);if(minM<1||minM>8)return[400,{error:"invalid min_match"}]}
   const theme=q.get("theme")||null,themeOnly=["1","true"].includes(q.get("theme_only"));if(theme&&theme!=="related"&&!W.tsets[theme])return[400,{error:"unknown theme"}];
   const tset=theme?(theme==="related"?relatedSet(w):W.tsets[theme]):null;
@@ -207,7 +207,7 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
     res[tier+"_total"]=its.length;res[tier]=its.slice(0,limit)}
   res.theme=theme;res.themed_total=tset?["perfect","near","slant"].reduce((a,t)=>a+res[t].filter(x=>x.themed).length,0):0;
   res.elapsed_ms=Math.round((performance.now()-t0)*100)/100;return[200,res]}
-function suggest(q){const v=(q.get("q")||"").trim().toLowerCase(),lim=parseInt(q.get("limit")||"8",10);if(!v)return[200,{suggestions:[]}];
+function suggest(q){const v=lookupText((q.get("q")||"").trim()).toLowerCase(),lim=parseInt(q.get("limit")||"8",10);if(!v)return[200,{suggestions:[]}];
   let lo=0,hi=W.sorted.length;while(lo<hi){const m=(lo+hi)>>1;if(W.sorted[m]<v)lo=m+1;else hi=m}
   const out=[],verified=["1","true"].includes(q.get("verified_words"));for(let i=lo;i<W.sorted.length&&W.sorted[i].startsWith(v)&&out.length<400;i++)if(!verified||verifiedResultWord(W.sorted[i]))out.push(W.sorted[i]);
   out.sort((a,b)=>W.info.get(b).freq-W.info.get(a).freq||a.length-b.length);return[200,{suggestions:out.slice(0,lim)}]}
@@ -233,7 +233,8 @@ function lyricKey(raw){
   if(token==="'n'")return "'n";
   if(token.startsWith("'")&&W.info.get(token)?.conf==="dict")return token;
   if(token.endsWith("in'")&&["dict","derived"].includes(W.info.get(token)?.conf))return token;
-  return token.replace(/^'+|'+$/g,"");
+  const word=token.replace(/^'+|'+$/g,"");
+  return W.lex.aliases.get(word)||word;
 }
 
 function wordInfo(raw){const w=lyricKey(raw);const[pl,guessed]=w?prons(w):[[],true];const ph=pl[0]||[];
@@ -314,7 +315,7 @@ function themesList(){return[200,{themes:Object.entries(W.themes).map(([id,t])=>
 const REDUCED=new Set(["AH","IH","UH"]),eqA=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 const nv=p=>{const s=strip(p);return REDUCED.has(s)&&p.endsWith("0")?"@":s==="AO"?"AA":s};
 const LX=()=>W.lex;
-function phrasePhones(toks,guess){const out=[];for(let k=0;k<toks.length;k++){const t=toks[k].toLowerCase().replace(/^'+|'+$/g,"");if(!t)continue;
+function phrasePhones(toks,guess){const out=[];for(let k=0;k<toks.length;k++){const t=lyricKey(toks[k]);if(!t)continue;
   let ph=W.info.has(t)?W.info.get(t).prons[0]:guess?guess(t):null;if(!ph||!ph.length)return null;
   if(LX().func.has(t)&&!(k===toks.length-1&&LX().particles.has(t)))ph=ph.map(p=>/[12]$/.test(p)?p.slice(0,-1)+"0":p);out.push(...ph)}return out}
 const guessPron=t=>{const pl=prons(t)[0];return pl.length?pl[0]:null};
@@ -470,7 +471,7 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none";delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
 // ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text){const seq=[],ends=[];for(const raw of(text||"").match(TOKEN)||[]){const w=raw.toLowerCase().replace(/^'+|'+$/g,"");const pl=prons(w)[0];
+function rhymeDensity(text){const seq=[],ends=[];for(const raw of(text||"").match(TOKEN)||[]){const w=lyricKey(raw);const pl=prons(w)[0];
     const vs=pl.length?pl[0].filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
   if(ends.length<2)return 0;let tot=0;
   for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;

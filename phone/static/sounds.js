@@ -97,15 +97,21 @@ window.SoundSearch = (() => {
       )
         tokens[i] = t.replace(/(.)\1/g, "$1");
     }
+    let restored = false;
+    for (let i = 0; i < tokens.length; i++) {
+      const alias = W.lex.aliases.get(tokens[i]);
+      if (alias && alias !== tokens[i]) { tokens[i] = alias; restored = true; }
+    }
     const last = tokens.at(-1) || "";
     if (!last) return { tokens, last, variants: [], missing: [text] };
-    let informal = reading!==text || /([a-z])\1{2,}/i.test(text),
+    let informal = restored || reading!==text || /([a-z])\1{2,}/i.test(text),
       missing = [],
       variants = [[]],
       estimated = false;
     for (const [i, t] of tokens.entries()) {
       let record = W.info.get(t),
         drop = false;
+      informal ||= W.lex.informalWords.has(t);
       if (!record && /in'$/.test(t)) {
         record = W.info.get(t.slice(0, -1) + "g");
         drop = !!record;
@@ -116,6 +122,7 @@ window.SoundSearch = (() => {
         if (i === tokens.length - 1) variants = [];
         continue;
       }
+      if (record.conf === "derived" && (t.endsWith("in'") || t.endsWith("n't've"))) informal = true;
       estimated ||= record.conf === "g2p";
       const prefix = variants[0];
       variants = record.prons.map((raw) =>
@@ -124,7 +131,7 @@ window.SoundSearch = (() => {
         ),
       );
     }
-    return { tokens, last, variants, missing, informal, estimated };
+    return { tokens, last, variants, missing, informal, estimated, ...(restored ? {reading:tokens.join(" ")} : {}) };
   }
   const stress = (p) =>
     p

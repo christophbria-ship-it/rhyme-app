@@ -658,6 +658,8 @@ window.songSheet = (() => {
           const label = [
             x.regional ? "Adjusted · " + adjustmentName(filter.accent) : "",
             Object.hasOwn(soundData().W.lex.contractions.forms,x.word) ? "Contraction" : "",
+            soundData().W.lex.informalWords.get(x.word)?.register ||
+              (x.record.conf==="derived" && (x.word.endsWith("in'") || x.word.endsWith("n't've")) ? "Informal" : ""),
             x.variant ? "Similar spelling" : x.type === "Perfect" ? "" : x.type,
           ].filter(Boolean).join(" · ");
           li.innerHTML =
@@ -804,6 +806,7 @@ window.songSheet = (() => {
     li.append(info);
     const { tail, strip, W } = soundData(),
       ending = (ph) => tail(ph).map(strip).join(" ");
+    const informal = W.lex.informalWords.get(x.word);
     const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
     const classification =
       { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
@@ -857,7 +860,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source || "CMUdict"
+              ? W.lex.contractions.readings[x.word]?.source || informal?.source || "CMUdict"
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
@@ -911,6 +914,17 @@ window.songSheet = (() => {
     const box = info.lastChild;
     if (x.record.conf === "line") {
       box.textContent = "From your lyrics";
+      return;
+    }
+    if (informal) {
+      const explanation=document.createElement("p");
+      explanation.textContent=informal.meaning;
+      const credit=document.createElement("a");
+      credit.href=informal.url;
+      credit.target="_blank";
+      credit.rel="noopener noreferrer";
+      credit.textContent=informal.source;
+      box.append(explanation,credit);
       return;
     }
     try {

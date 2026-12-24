@@ -4899,12 +4899,13 @@ def test_phone_layout_and_numbered_reference_words(browser, site_url):
     context.close()
 
 
-def test_documented_slang_works_in_search_analysis_and_reference_offline(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_documented_slang_works_in_search_analysis_and_reference_offline(browser, site_url, engine, scope):
     from build_index import INFORMAL_WORDS
 
     context = browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True)
     page = context.new_page()
-    page.goto(site_url + "?w=fresh")
+    page.goto(site_url + scope + "?w=fresh")
     page.wait_for_function("!!navigator.serviceWorker.controller")
     context.set_offline(True)
     row = page.locator('#results [data-w="sesh"]')
@@ -6711,3 +6712,55 @@ def test_reviewed_contractions_are_verified_without_rewriting_ambiguous_spelling
         expect(info.get_by_role("link",name="Cambridge Dictionary")).to_have_attribute("href",CONTRACTION_DATA["readings"]["shan't"]["url"])
         expect(info).not_to_contain_text("CMUdict")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_derived_performance_readings_across_formats(browser, site_url, engine, scope):
+    from build_index import INFORMAL_BASES, DOUBLE_CONTRACTIONS
+    expected={}
+    assert len(INFORMAL_BASES)==22 and len(DOUBLE_CONTRACTIONS)==3
+    for base in INFORMAL_BASES:
+        target=base[:-1]+"'"
+        entry=engine.info[target]
+        assert entry["conf"]=="derived" and engine.verified_result_word(target)
+        assert entry["prons"]==[p.removesuffix("NG")+"N" for p in engine.info[base]["prons"] if p.endswith("IH0 NG")]
+        expected[target]=[p.split() for p in entry["prons"]]
+    for target,root in DOUBLE_CONTRACTIONS.items():
+        entry=engine.info[target]
+        assert entry["conf"]=="derived" and engine.verified_result_word(target)
+        stem=engine.info[root+"n't"]["prons"][0].split()
+        suffix=engine.info[root+"'ve"]["prons"][0].split()[-2:]
+        assert entry["prons"]==[" ".join(stem+suffix)," ".join(stem[:-1]+suffix)]
+        expected[target]=[p.split() for p in entry["prons"]]
+    pairs=[["drivin","strivin"],["ridin","hidin"],["cryin","flyin"],
+           ["dreamin","screamin"],["missin","kissin"],["turnin","burnin"],
+           ["breakin","shakin"],["leavin","believin"],["prayin","stayin"],
+           ["chasin","racin"],["lovin","shovin"]]
+    aliases={k:v for k,v in engine.lookup_aliases.items() if v in expected}
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=night")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        context.set_offline(True)
+        page.evaluate("""async ({expected,pairs,aliases})=>{
+            const {W,verifiedResultWord}=soundData();
+            for(const [word,prons] of Object.entries(expected)){
+                const q=SoundSearch.resolve(word,W);
+                if(!verifiedResultWord(word)||!q.informal||q.estimated||q.missing.length||
+                   JSON.stringify(q.variants)!==JSON.stringify(prons))
+                    throw Error('Incorrect reviewed reading '+word+' '+JSON.stringify(q));
+            }
+            for(const [raw,target] of Object.entries(aliases)){
+                const q=SoundSearch.resolve(raw,W);
+                if(q.reading!==target||q.estimated)throw Error('Incorrect alias '+raw+' '+JSON.stringify(q));
+            }
+            for(const pair of pairs)for(const [a,b] of [pair,[pair[1],pair[0]]]){
+                const {rows}=await SoundSearch.run(a+"’",{kind:"Words",range:0});
+                if(!rows.some(x=>x.word===b+"'"&&x.strength===100)||rows.some(x=>x.word===b+"g"&&x.strength===100))
+                    throw Error('Incorrect informal rhyme '+a+'/'+b);
+            }
+        }""",{"expected":expected,"pairs":pairs,"aliases":aliases})
+        page.tap("#t-pad")
+        page.fill("#pad","ridin’\nhidin’")
+        expect(page.locator("#scheme")).to_have_text("Scheme AA")
+        expect(page.locator("#pad")).to_have_value("ridin’\nhidin’")

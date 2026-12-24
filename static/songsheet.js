@@ -858,7 +858,7 @@ window.songSheet = (() => {
               : x.variant
               ? "Similar spelling"
               : x.type === "Perfect"
-                ? (x.word.endsWith("in'") ? "Informal" : "")
+                ? ((x.word.endsWith("in'") || x.word.endsWith("n't've")) ? "Informal" : "")
                 : x.type,
           ].filter(Boolean).join(" · ");
           li.innerHTML =
