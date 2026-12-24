@@ -622,7 +622,7 @@ function makeAI(box,{getInput,onInsert}){
     list.insertAdjacentHTML('beforeend',fresh.map(row).join(''));return fresh.length}
   async function run(isMore){if(busy)return;const inp=getInput();if(!inp||!inp.line.trim()){box.hidden=false;box.dataset.state='error';st.innerHTML='<div class="err" role="alert">Write a lyric line first.</div>';return}
     busy=true;box.hidden=false;const line=inp.line.trim().slice(0,200);
-    if(!isMore||!cur||cur.line!==inp.line||cur.mood!==mood.value){pool=[];shownTexts=new Set();list.innerHTML='';seed=0;hintsCache=null;stats={cands:0,model:''}}cur={...inp,mood:mood.value};
+    if(!isMore||!cur||cur.line!==inp.line||cur.context!==inp.context||cur.snapshot!==inp.snapshot||cur.anchor!==inp.anchor||cur.mood!==mood.value){pool=[];shownTexts=new Set();list.innerHTML='';seed=0;hintsCache=null;senseOf.clear();stats={cands:0,model:''}}cur={...inp,mood:mood.value};
     box.querySelector('.aisrc').innerHTML=`Next lines for “${esc(line)}”`;box.dataset.state='loading';more.hidden=true;
     if(isMore&&showNext()>0){box.dataset.state='done';status();busy=false;return}
     st.innerHTML=`<span class="spinner"></span>Generating ${isMore?'more ':''}suggestions and scoring eligible lines…`;let h=hintsCache;
@@ -663,10 +663,20 @@ $('#aiGo').addEventListener('click',()=>aiLine.run(false));
 function padCurrent(){const lines=pad.value.split('\n');let idx=pad.value.slice(0,pad.selectionStart).split('\n').length-1;
   if(document.activeElement!==pad&&pad.selectionStart===0)idx=lines.length-1;
   while(idx>0&&!lines[idx].trim())idx--;return{lines,idx}}
-let padIdx=0;
-const aiPad=makeAI($('#aiPad'),{getInput:()=>{const{lines,idx}=padCurrent();padIdx=idx;
-    return{line:lines[idx]||'',context:lines.slice(Math.max(0,idx-4),idx).filter(l=>l.trim()).join('\n')}},
-  onInsert:t=>{const lines=pad.value.split('\n');lines.splice(padIdx+1,0,t);padIdx++;pad.value=lines.join('\n');pad.dispatchEvent(new Event('input'))}});
+let padIdx=0,padSnapshot=null;
+const aiPad=makeAI($('#aiPad'),{getInput:()=>{const{lines,idx}=padCurrent();padIdx=idx;padSnapshot=pad.value;
+    // Snapshot is local only; request bodies still send only the selected line
+    // and the existing bounded context. Never insert against a changed draft.
+    return{line:lines[idx]||'',context:lines.slice(Math.max(0,idx-4),idx).filter(l=>l.trim()).join('\n'),snapshot:padSnapshot,anchor:idx}},
+  onInsert:t=>{
+    if(pad.value!==padSnapshot){
+      const status=$('#aiPad .aistatus');
+      status.replaceChildren(Object.assign(document.createElement('span'),{className:'err',textContent:'Your draft changed. Choose AI next line again before inserting, or copy this suggestion.'}));
+      status.firstChild.setAttribute('role','alert');
+      return;
+    }
+    const lines=pad.value.split('\n');lines.splice(padIdx+1,0,t);padIdx++;
+    pad.value=lines.join('\n');padSnapshot=pad.value;pad.dispatchEvent(new Event('input'));}});
 $('#padAI').addEventListener('click',()=>aiPad.run(false));
 // The optional filter changes presentation only, including suggestions already
 // on-screen; it never submits a new AI request or rewrites saved lyrics.

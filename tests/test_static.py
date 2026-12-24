@@ -12387,3 +12387,57 @@ def test_reviewed_names_and_phrase_omissions_offline(browser,site_url,scope):
         page.select_option("#kind","Phrases")
         expect(page.locator('#results [data-w="bad debt"]')).to_be_visible(timeout=30000)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_ai_pad_stale_suggestion_cannot_insert_into_changed_vocabulary(browser,site_url,scope):
+    calls=[]
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        def mock_worker(route):
+            calls.append(json.loads(route.request.post_data))
+            route.fulfill(status=200,content_type="application/json",
+                headers={"Access-Control-Allow-Origin":"*"},
+                body=json.dumps({"lines":["Our footprints fading as we go"],"model":"synthetic-fixture",**({"sense":[9]} if len(calls)==1 else {})}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock_worker)
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.evaluate("""()=>{
+          window.rankRequests=[];
+          const original=window.fetch;
+          window.fetch=(url,init)=>{
+            if(String(url).includes("api/rank_lines"))window.rankRequests.push(JSON.parse(init.body));
+            return original(url,init);
+          };
+        }""")
+        page.tap("#t-pad")
+        pad=page.locator("#pad")
+        original="[Verse]\nI ain't ashamed of my vernacular\nwalking through the falling snow"
+        pad.fill(original)
+        pad.evaluate("el=>el.setSelectionRange(el.value.length,el.value.length)")
+        page.tap("#padAI")
+        ai=page.locator("#aiPad")
+        expect(ai).to_have_attribute("data-state","done",timeout=30000)
+        expect(pad).to_have_value(original)
+        assert len(calls)==1 and calls[0]["context"]=="[Verse]\nI ain't ashamed of my vernacular"
+        assert "snapshot" not in calls[0] and "anchor" not in calls[0]
+        assert page.evaluate("window.rankRequests.at(-1).sense")==[9]
+        button=ai.locator(".ins").first
+        inserted=button.get_attribute("data-t")
+        changed="[New verse]\nUnapologetically verbose\n"+original
+        pad.fill(changed)
+        button.tap()
+        expect(pad).to_have_value(changed,timeout=1200)
+        expect(ai.get_by_role("alert")).to_contain_text("Your draft changed")
+        assert len(calls)==1
+        pad.evaluate("el=>el.setSelectionRange(el.value.length,el.value.length)")
+        ai.locator(".aimore").tap()
+        expect(ai).to_have_attribute("data-state","done",timeout=30000)
+        assert len(calls)==2 and "Unapologetically verbose" in calls[1]["context"]
+        assert "snapshot" not in calls[1] and "anchor" not in calls[1]
+        assert "exclude" not in calls[1] and "seed" not in calls[1]
+        assert not page.evaluate("Object.hasOwn(window.rankRequests.at(-1), 'sense')")
+        expect(pad).to_have_value(changed)
+        ai.locator(".ins").first.tap()
+        expect(pad).to_have_value(changed+"\n"+inserted)
+        assert pad.input_value().splitlines()[:-1]==changed.splitlines()

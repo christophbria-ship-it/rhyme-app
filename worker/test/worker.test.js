@@ -189,3 +189,22 @@ test("obvious filler padding is rejected without blocking meaningful particles o
   assert.equal(keepText("I remember seeing you and","I came to see you and"), true);
   assert.deepEqual(filterLines([...padded,...useful],source),useful);
 });
+
+test("continuation and editor use the author's vocabulary and bounded context without stock imagery", async ()=>{
+  _resetRate();
+  const e=env(LINES);
+  const context="I ain't ashamed of my vernacular\nUnapologetically verbose";
+  const r=await worker.fetch(req({line:"walking through the falling snow",context,count:6}),e);
+  assert.equal(r.status,200);
+  assert.equal(e.calls,2);
+  const [writer,editor]=e.inputs.map(x=>x.input.messages);
+  assert.match(writer[0].content,/author's own vocabulary, register/);
+  assert.match(writer[0].content,/dialect, contractions, and deliberate nonstandard language/);
+  assert.match(writer[0].content,/not rewrite their existing lyrics/);
+  assert.ok(writer[1].content.includes(context));
+  assert.ok(editor[1].content.includes(context));
+  assert.match(writer[1].content,/Do not impose objects, settings, stock metaphors/);
+  assert.match(editor[1].content,/Reward continuity with the writer’s vocabulary/);
+  assert.doesNotMatch(writer[0].content,/broken door|kitchen floor|city lights/);
+  assert.match(writer[1].content,/same stressed vowel AND same ending sound/);
+});
