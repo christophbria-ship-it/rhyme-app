@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +30,14 @@ jobs:
           # No --with-deps. That flag runs apt-get, which hangs with no timeout when
           # azure.archive.ubuntu.com does not resolve. ubuntu-latest already has the libraries.
           python -m playwright install chromium
+      # Keep each acceptance stage independently bounded. P125 ran all 542
+      # tests and printed STRESS PASS, but the combined 15-minute step expired.
+      - name: Build dictionary
+        timeout-minutes: 5
+        run: python build_index.py
       - name: Test
-        timeout-minutes: 15
-        run: python build_index.py && python -m pytest -v tests && python tests/stress.py
+        timeout-minutes: 25
+        run: python -m pytest -v tests
+      - name: Stress
+        timeout-minutes: 8
+        run: python tests/stress.py
