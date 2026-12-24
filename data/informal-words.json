@@ -193,5 +193,88 @@
     "meaning": "An exceptionally chaotic situation caused by mistakes or poor organization.",
     "source": "Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/dictionary/english/clusterfuck"
+  },
+  "handjob": {
+    "phones": "HH AE1 N D JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive sexual slang",
+    "meaning": "A vulgar term for manual sexual stimulation.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/handjob"
+  },
+  "handjobs": {
+    "phones": "HH AE1 N D JH AA0 B Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive sexual slang",
+    "meaning": "Plural of handjob.",
+    "source": "Cambridge Dictionary and Dictionary.com (plural formation)",
+    "url": "https://www.dictionary.com/browse/hand-job",
+    "plural_of": "handjob"
+  },
+  "rimjob": {
+    "phones": "R IH1 M JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "A vulgar term for anilingus.",
+    "source": "Wiktionary and Dictionary.com",
+    "url": "https://en.wiktionary.org/wiki/rimjob"
+  },
+  "rim-job": {
+    "phones": "R IH1 M JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "Alternate spelling of rimjob.",
+    "source": "Wiktionary (alternate spelling)",
+    "url": "https://en.wiktionary.org/wiki/rim-job",
+    "spelling_of": "rimjob"
+  },
+  "titty": {
+    "phones": "T IH1 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "An informal and potentially offensive word for a breast.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/titty"
+  },
+  "titties": {
+    "phones": "T IH1 T IY0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "Plural of titty.",
+    "source": "Oxford Learner's Dictionaries (plural formation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/titty",
+    "plural_of": "titty"
+  },
+  "cumming": {
+    "phones": "K AH1 M IH0 NG",
+    "pos": [
+      "v"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "Present participle of the vulgar sexual verb cum.",
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/cumming"
+  },
+  "blowjob": {
+    "phones": "B L OW1 JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "A vulgar term for fellatio.",
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/blowjob"
   }
 }

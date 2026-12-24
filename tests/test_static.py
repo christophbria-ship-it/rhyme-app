@@ -274,6 +274,8 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
         expect(page).to_have_url(base + "data-sources.html")
         expect(page.get_by_role("heading", name="Data sources and licenses")).to_be_visible()
         expect(page.get_by_role("main")).to_contain_text("Luminoso Technologies, Inc.")
+        expect(page.get_by_role("main")).to_contain_text("Individually reviewed vocabulary")
+        expect(page.get_by_role("link",name="Oxford Learner’s Dictionaries")).to_have_attribute("href","https://www.oxfordlearnersdictionaries.com/")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.get_by_role("link", name="Back to rhymes").tap()
         expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
@@ -6906,3 +6908,97 @@ def test_reviewed_profanity_inventory_offline(browser, site_url, engine, scope):
         page.check("#clean")
         page.fill("#q","doucheba")
         expect(page.locator('#sug [data-w="douchebag"]')).to_have_count(0)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_explicit_vocabulary_and_neutral_terms_offline(browser, site_url, engine, scope):
+    from build_index import INFORMAL_WORDS, REVIEWED_WORDS
+    terms=("sex sexual sexuality erotic erotica nude nudity naked nakedness intercourse orgasm orgasms orgasmic "
+           "masturbation masturbate masturbating ejaculating ejaculation ejaculate penis penile vagina vaginal vulva "
+           "clitoris clitoral testicle testicles scrotum rectum anus anal breast breasts nipple nipples genital genitals "
+           "genitalia horny porn porno pornography pornographic blowjob blowjobs handjob handjobs rimjob rim-job fellatio "
+           "cunnilingus sodomy sodomize dildo dildos vibrator vibrators erection erections erect boner boners boob boobs "
+           "tits titties titty pussy pussies cock cocks dick dicks balls testicular semen sperm cum cumming condom condoms "
+           "fetish fetishes kink kinky arousal aroused arouse libido lubricate lubricant").split()
+    slang={w:INFORMAL_WORDS[w] for w in "handjob handjobs rimjob rim-job titty titties cumming blowjob".split()}
+    assert len(terms)==92 and len(REVIEWED_WORDS)==4
+    expected={}
+    for word in terms:
+        assert engine.verified_result_word(word),word
+        expected[word]=engine.info[word]["prons"]
+    for word,entry in (slang|REVIEWED_WORDS).items():
+        assert entry["phones"] in expected[word]
+        assert entry["url"].startswith("https://") and entry["source"]
+    for word,base in [("handjobs","handjob"),("titties","titty")]:
+        assert engine.info[word]["conf"]=="derived"
+        assert engine.info[word]["prons"]==[slang[base]["phones"]+" Z"]
+    assert engine.info["rim-job"]["conf"]=="derived"
+    assert engine.info["rim-job"]["prons"]==engine.info["rimjob"]["prons"]
+    pairs=[["next","sex"],["dude","nude"],["horn","porn"],["think","kink"],["kitty","titty"],["totem","scrotum"],["literal","clitoral"]]
+    for query,peer in pairs:
+        assert peer in {x["word"] for x in engine.rhymes(query,limit=5000,verified_words=True)["perfect"]},(query,peer)
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=think")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("think",timeout=30000)
+        context.set_offline(True)
+        page.evaluate("""async ({expected,pairs,slang,reviewed})=>{
+            const {W,verifiedResultWord}=soundData();
+            for(const [word,readings] of Object.entries(expected)){
+                const q=SoundSearch.resolve(word,W);
+                if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+                    !readings.every(p=>W.info.get(word).prons.some(x=>x.join(" ")===p)))
+                    throw Error("Missing verified vocabulary "+word);
+            }
+            for(const [word,entry] of Object.entries(reviewed)){
+                const q=SoundSearch.resolve(word,W);
+                if(q.informal||SoundSearch.hasProfanity(word)||W.lex.reviewedWords.get(word)?.source!==entry.source)
+                    throw Error("Neutral vocabulary mislabeled "+word);
+            }
+            for(const [word,entry] of Object.entries(slang)){
+                const q=SoundSearch.resolve(word,W);
+                if(!q.informal||!SoundSearch.hasProfanity(word)||W.lex.informalWords.get(word)?.source!==entry.source)
+                    throw Error("Missing explicit register "+word);
+            }
+            for(const [query,peer] of pairs){
+                const rows=(await SoundSearch.run(query,{kind:"Words",range:0})).rows;
+                if(!rows.some(x=>x.word===peer&&x.strength===100))throw Error("Missing verified rhyme "+query+"/"+peer);
+            }
+            for(const word of ["tittivate","blow","hand","rim","kink","scrotum","breast","condom","sexual"])
+                if(SoundSearch.hasProfanity(word))throw Error("Neutral word suppressed "+word);
+        }""",{"expected":expected,"pairs":pairs,"slang":slang,"reviewed":REVIEWED_WORDS})
+        page.tap("#filters summary")
+        page.locator("#range").fill("0")
+        row=page.locator('#results [data-w="kink"]')
+        expect(row).to_be_visible()
+        expect(row).to_contain_text("General English")
+        row.tap()
+        info=row.locator("..").locator(".info")
+        expect(info.get_by_role("link",name="Cambridge Dictionary")).to_have_attribute("href",REVIEWED_WORDS["kink"]["url"])
+        page.check("#clean")
+        expect(row).to_be_visible()
+        page.fill("#q","totem")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("totem")
+        row=page.locator('#results [data-w="scrotum"]')
+        expect(row).to_be_visible()
+        expect(row).to_contain_text("Anatomical term")
+        page.uncheck("#clean")
+        page.fill("#q","pretty")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("pretty")
+        row=page.locator('#results [data-w="titty"]')
+        expect(row).to_be_visible()
+        expect(row).to_contain_text("Offensive slang")
+        page.check("#clean")
+        expect(row).to_have_count(0)
+        expect(page.locator('#results [data-w="kitty"]')).to_be_visible()
+        page.uncheck("#clean")
+        expect(row).to_be_visible()
+        page.tap("#t-pad")
+        original="Neutral anatomical terms: scrotum and clitoral.\nExplicit original text: titty."
+        page.fill("#pad",original)
+        page.tap("#t-rhymes")
+        page.check("#clean")
+        page.tap("#t-pad")
+        expect(page.locator("#pad")).to_have_value(original)

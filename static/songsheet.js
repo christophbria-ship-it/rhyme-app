@@ -848,7 +848,7 @@ window.songSheet = (() => {
           li.value = ++index;
           const rare = x.record.conf === "dict" && lex.rare.has(x.word);
           const contraction = Object.hasOwn(lex.contractions.forms,x.word);
-          const register = lex.informalWords.get(x.word)?.register;
+          const register = (lex.informalWords.get(x.word) || lex.reviewedWords.get(x.word))?.register;
           const labels = [
             rare ? "Rare" : filter.rare && x.record.freq < 3 && x.record.conf !== "phrase" && x.record.conf !== "line" ? "Low frequency" : "",
             register || (!contraction && (x.word.endsWith("in'") || x.word.endsWith("n't've") ||
@@ -1057,7 +1057,7 @@ window.songSheet = (() => {
     trigger.setAttribute("aria-controls", info.id);
     li.append(info);
     const { W, tail, strip, isV } = soundData();
-    const informal = W.lex.informalWords.get(x.word);
+    const documented = W.lex.informalWords.get(x.word) || W.lex.reviewedWords.get(x.word);
     const endingStress = SoundSearch.stress(tail(x.adjustedWord));
     const lengthLabel = { 2: "double", 3: "triple" }[endingStress.length];
     const endingLabel = [];
@@ -1070,9 +1070,9 @@ window.songSheet = (() => {
     const example = ph => readingExample(x.word, ph);
     function describe(ph) {
       const hint = example(ph);
-      const source = informal && informal.phones === ph.join(" ")
-        ? " · " + informal.source
-        : x.record.conf === "dict" && (informal || W.lex.supplements[x.word])
+      const source = documented && documented.phones === ph.join(" ")
+        ? " · " + documented.source
+        : x.record.conf === "dict" && (documented || W.lex.supplements[x.word])
           ? " · " + readingSource(x.word, ph) : "";
       return (hint ? esc(hint) + " · " : "") + phones(ph) + esc(source);
     }
@@ -1139,7 +1139,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source ?? (informal?.phones === x.raw.join(" ") ? informal.source : null) ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? W.lex.contractions.readings[x.word]?.source ?? (documented?.phones === x.raw.join(" ") ? documented.source : null) ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
@@ -1219,14 +1219,14 @@ window.songSheet = (() => {
       box.textContent = "From your lyrics · line " + x.record.lineNumber;
       return;
     }
-    if (informal) {
+    if (documented) {
       const credit = document.createElement("a");
-      credit.href = informal.url;
+      credit.href = documented.url;
       credit.target = "_blank";
       credit.rel = "noopener noreferrer";
-      credit.textContent = informal.source;
+      credit.textContent = documented.source;
       const definition = document.createElement("p");
-      definition.textContent = informal.meaning;
+      definition.textContent = documented.meaning;
       box.append(definition, credit);
       return;
     }

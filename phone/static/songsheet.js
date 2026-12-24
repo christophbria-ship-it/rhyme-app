@@ -658,7 +658,7 @@ window.songSheet = (() => {
           li.value = ++index;
           const rare = x.record.conf === "dict" && lex.rare.has(x.word);
           const contraction = Object.hasOwn(lex.contractions.forms,x.word);
-          const register = lex.informalWords.get(x.word)?.register;
+          const register = (lex.informalWords.get(x.word) || lex.reviewedWords.get(x.word))?.register;
           const labels = [
             rare ? "Rare" : filter.rare && x.record.freq < 3 && x.record.conf !== "phrase" && x.record.conf !== "line" ? "Low frequency" : "",
             register || (!contraction && (x.word.endsWith("in'") || x.word.endsWith("n't've") ||
@@ -818,7 +818,7 @@ window.songSheet = (() => {
     li.append(info);
     const { tail, strip, W } = soundData(),
       ending = (ph) => tail(ph).map(strip).join(" ");
-    const informal = W.lex.informalWords.get(x.word);
+    const documented = W.lex.informalWords.get(x.word) || W.lex.reviewedWords.get(x.word);
     const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
     const classification =
       { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
@@ -872,7 +872,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source || (informal?.phones === x.raw.join(" ") ? informal.source : null) || W.lex.rare.get(x.word)?.source || (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? W.lex.contractions.readings[x.word]?.source || (documented?.phones === x.raw.join(" ") ? documented.source : null) || W.lex.rare.get(x.word)?.source || (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
@@ -928,15 +928,15 @@ window.songSheet = (() => {
       box.textContent = "From your lyrics";
       return;
     }
-    if (informal) {
+    if (documented) {
       box.replaceChildren();
       const explanation=document.createElement("p");
-      explanation.textContent=informal.meaning;
+      explanation.textContent=documented.meaning;
       const credit=document.createElement("a");
-      credit.href=informal.url;
+      credit.href=documented.url;
       credit.target="_blank";
       credit.rel="noopener noreferrer";
-      credit.textContent=informal.source;
+      credit.textContent=documented.source;
       box.append(explanation,credit);
       return;
     }

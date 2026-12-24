@@ -74,6 +74,11 @@ EXTERNAL_COMPOUND_SENSES = {
 
 with open(os.path.join(D, "informal-words.json"), encoding="utf-8") as source:
     INFORMAL_WORDS = json.load(source)
+with open(os.path.join(D, "reviewed-words.json"), encoding="utf-8") as source:
+    REVIEWED_WORDS = json.load(source)
+if INFORMAL_WORDS.keys() & REVIEWED_WORDS.keys():
+    raise ValueError("Overlapping documented vocabulary")
+DOCUMENTED_WORDS = INFORMAL_WORDS | REVIEWED_WORDS
 
 # Explicitly reviewed grammatical short forms: dictionary readings where
 # available, and a small number of source-transcribed US readings otherwise.
@@ -226,7 +231,9 @@ def build():
             continue
         prons[word] = [reading.split()]
         conf[word] = "dict"
-    for word, entry in INFORMAL_WORDS.items():
+    for word, entry in DOCUMENTED_WORDS.items():
+        if "plural_of" in entry or "spelling_of" in entry:
+            continue
         phones = entry["phones"].split()
         if conf.get(word) == "dict":
             if phones not in prons[word]:
@@ -234,6 +241,26 @@ def build():
         else:
             prons[word] = [phones]
             conf[word] = "dict"
+    for word, entry in DOCUMENTED_WORDS.items():
+        base = entry.get("plural_of") or entry.get("spelling_of")
+        if not base:
+            continue
+        if conf.get(base) != "dict" or base not in DOCUMENTED_WORDS:
+            raise ValueError(f"Unverified base {base} for {word}")
+        reading = DOCUMENTED_WORDS[base]["phones"].split()
+        if "plural_of" in entry:
+            # This reviewed list contains only regular plurals ending in /z/.
+            if reading[-1] not in {"B", "IY0"}:
+                raise ValueError(f"Review plural ending for {word}")
+            reading = reading + ["Z"]
+        if reading != entry["phones"].split():
+            raise ValueError(f"Review sourced derived reading for {word}")
+        if conf.get(word) == "dict":
+            if reading not in prons[word]:
+                prons[word].append(reading)
+        else:
+            prons[word] = [reading]
+            conf[word] = "derived"
     words, info = [], {}
     idx = {k: collections.defaultdict(list) for k in ("perfect","family","asson","conson")}
     assonsig = collections.defaultdict(dict)
@@ -246,12 +273,12 @@ def build():
         wp = {RARE_ENTRIES[w][1]} if w in RARE_ENTRIES else pos.get(w) or infer_pos(w, pos)
         if w in CLOSED_COMPOUNDS:
             wp = wp | {WORDNET_POS[CLOSED_COMPOUNDS[w][1]]}
-        if w in INFORMAL_WORDS:
-            wp = wp | set(INFORMAL_WORDS[w]["pos"])
+        if w in DOCUMENTED_WORDS:
+            wp = wp | set(DOCUMENTED_WORDS[w]["pos"])
         informal = w.endswith("in'") and w[:-1] + "g" in INFORMAL_BASES
         if (informal or w in DOUBLE_CONTRACTIONS) and conf[w] == "derived":
             wp = {"v"}
-        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and w not in RARE_ENTRIES and w not in INFORMAL_WORDS and w not in CLOSED_COMPOUNDS and bool(wp),
+        info[w] = dict(syl=syl, freq=round(freq.get(w, 0.0), 2), conf=conf[w], pos=sorted(wp), pos_inferred=w not in pos and w not in RARE_ENTRIES and w not in DOCUMENTED_WORDS and w not in CLOSED_COMPOUNDS and bool(wp),
                        segs=[segments(ph) for ph in pl],
                        len=len(w), prons=[" ".join(ph) for ph in pl])
         seen = set()

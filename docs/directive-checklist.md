@@ -72,7 +72,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.4 Slang
 - [ ] 2.5 Street terminology
 - [x] 2.6 Profanity · **P136**
-- [ ] 2.7 Explicit language
+- [x] 2.7 Explicit language · **P137**
 - [ ] 2.8 Regional expressions
 - [x] 2.9 Contractions · **P133**
 - [x] 2.10 Informal pronunciations · **P134**
@@ -954,3 +954,7 @@ Both offline formats label reviewed rare entries, informal and derived readings,
 ### P136 · Reviewed profanity vocabulary
 
 Verified 73 common profane words and variants, 12 individually sourced entries, eight corrections to previously estimated readings and two derived performance forms. Three repetitions of ten browser cases passed; 169 Python and eight navigation regressions also passed. Broader explicit terminology and vocabulary expansion remain separate. See [acceptance evidence](acceptance.md).
+
+### P137 · Explicit and neutral vocabulary
+
+Verified the 92-word explicit/general/anatomical review set, 12 sourced vocabulary records, correct derived forms and optional filtering distinct from neutral terms. Three repetitions of ten browser cases passed 30/30; 228 Python/API cases passed. See [acceptance evidence](acceptance.md).

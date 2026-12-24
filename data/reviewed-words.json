@@ -1,0 +1,42 @@
+{
+  "orgasmic": {
+    "phones": "AO0 R G AE1 Z M IH0 K",
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Relating to orgasm; also used figuratively for intense enjoyment.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/orgasmic"
+  },
+  "clitoral": {
+    "phones": "K L IH1 T ER0 AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "Anatomical term",
+    "meaning": "Relating to the clitoris.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/clitoral"
+  },
+  "scrotum": {
+    "phones": "S K R OW1 T AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Anatomical term",
+    "meaning": "The pouch of skin that holds the testes.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/scrotum"
+  },
+  "kink": {
+    "phones": "K IH1 NG K",
+    "pos": [
+      "n"
+    ],
+    "register": "General English · also sexual sense",
+    "meaning": "A sharp bend or twist; also an unusual interest or preference.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/kink"
+  }
+}
