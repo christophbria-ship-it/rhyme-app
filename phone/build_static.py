@@ -91,7 +91,7 @@ if code.count("__PHONE_DICTIONARY_MANIFEST__") != 1:
 with open(shim, "w", encoding="utf-8") as source:
     source.write(code.replace("__PHONE_DICTIONARY_MANIFEST__", manifest))
 with open(os.path.join(OUT, "sounds.js"), "wb") as sounds:
-    for asset in ("genre-words.js", "compound-boundaries.js", "stress-review.js", "sounds.js"):
+    for asset in ("genre-words.js", "compound-boundaries.js", "stress-review.js", "suggestion-language.js", "sounds.js"):
         with open(os.path.join(ROOT, "static", asset), "rb") as source:
             shutil.copyfileobj(source, sounds)
 for asset in ("songsheet.css", "device.js", "drafts.js"):

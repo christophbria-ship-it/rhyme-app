@@ -133,7 +133,8 @@ window.songSheet = (() => {
       check("cadence", "Same stress pattern") +
       check("emphasize", "Emphasize final secondary stress in end rhymes") +
       check("names", "Include names") +
-      check("clean", "Hide common profanity in search results and suggestions") +
+      check("clean", "Hide common profanity and recognized masked words in results and suggestions") +
+      '<p class="hint">Word-based preference: may hide innocent uses of ambiguous words. Does not edit your lyrics.</p>' +
       check("rare", "Rare words only"),
   );
   $("#sort").insertAdjacentHTML(

@@ -106,7 +106,7 @@ html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 with open(os.path.join(OUT, "sounds.js"), "wb") as sounds:
-    for asset in ("genre-words.js", "compound-boundaries.js", "stress-review.js", "sounds.js"):
+    for asset in ("genre-words.js", "compound-boundaries.js", "stress-review.js", "suggestion-language.js", "sounds.js"):
         with open(os.path.join(ROOT, "static", asset), "rb") as source:
             shutil.copyfileobj(source, sounds)
 for asset in ("songsheet.css", "device.js", "drafts.js"):

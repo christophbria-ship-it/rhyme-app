@@ -506,7 +506,7 @@ Three offline Chromium passes on the changes based on `7ac2ab4` verified the str
 Three local Chromium passes of `test_compound_rhyme_boundaries_offline` checked the development filters with 14 paired lyric cases, a built-in expression, performed overrides and 360 × 800 touch controls. These checks cover strict compound endings and both directions of word-boundary matching. Three broader regression passes and three deterministic default audits are recorded in [acceptance evidence](acceptance.md). They do not validate every possible sung or near-rhyme interpretation.
 
 - [x] 17.11 Verify the common profanity option on rhymes, hyphenated phrases, autocomplete and spelling corrections with innocent substring controls and opt-out recovery. · **P31**
-- [ ] 17.12 Review contextual meanings, regional terms, deliberate obfuscations and suggestions outside search. Keep original lyrics intact.
+- [x] 17.12 Review contextual meanings, regional terms, deliberate obfuscations and suggestions outside search. Keep original lyrics intact. · **P205**
 - [x] 17.13 Provide a clearly labeled opt-in route to shorter vowel echoes for the eight unresolved queries in P31. Verify the distinction from stressed-tail rhymes and avoid irrelevant padding. · **P32**
 
 ### P31 · December 15, 2026

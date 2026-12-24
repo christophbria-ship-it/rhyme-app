@@ -10499,3 +10499,126 @@ def test_review_selected_stress_labels_offline(browser, site_url, scope):
     expect(page.locator('#results .w[data-w="internet"]')).to_have_count(0)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_contextual_and_masked_suggestion_filter_offline(browser, site_url, scope):
+    from pathlib import Path
+    import json
+    ledger=json.loads((Path(__file__).resolve().parents[1]/"docs/suggestion-language-review-p205.json").read_text())
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=luck")
+        expect(page.locator("#status strong")).to_have_text("luck",timeout=30000)
+        context.set_offline(True)
+        page.evaluate("""expected=>{
+            for(const [group,items] of Object.entries(expected))
+              for(const {text,hidden} of items)
+                if(SoundSearch.hasProfanity(text)!==hidden)throw Error(group+"/"+text);
+        }""",ledger["expected"])
+        page.tap("#filters summary")
+        clean=page.locator("#clean")
+        expect(clean).not_to_be_checked()
+        query=page.locator("#q")
+        query.fill("dic")
+        expect(page.locator('#sug [data-w="dictionary"]')).to_be_visible()
+        expect(page.locator('#sug [data-w="dick"]')).to_be_visible()
+        query.press("Escape")
+        clean.check()
+        expect(page.get_by_text("Word-based preference:",exact=False)).to_be_visible()
+        query.fill("dic")
+        expect(page.locator('#sug [data-w="dictionary"]')).to_be_visible()
+        expect(page.locator('#sug [data-w="dick"]')).to_have_count(0)
+        query.press("Escape")
+        page.tap("#t-pad")
+        draft="[Verse]\nI say f*ck when out of luck\nA shitake mushroom\nA bloody wound"
+        page.locator("#pad").fill(draft)
+        page.tap("#t-line")
+        page.fill("#prevLine","luck")
+        page.fill("#curLine","")
+        page.tap("#lineGo")
+        expect(page.locator('#lineOut [data-w="duck"]')).to_be_visible()
+        expect(page.locator('#lineOut [data-w="fuck"]')).to_have_count(0)
+        page.tap("#t-rhymes")
+        if not page.locator("#filters").evaluate("el=>el.open"):
+            page.tap("#filters summary")
+        clean.uncheck()
+        page.tap("#t-line")
+        expect(page.locator('#lineOut [data-w="fuck"]')).to_be_visible()
+        expect(page.locator("#pad")).to_have_value(draft)
+        expect(page.locator("#prevLine")).to_have_value("luck")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_masked_ai_candidates_restore_without_request(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        calls=[]
+        masked="I said f*ck and now I'm stuck"
+        regional="Bloody hell I had no luck"
+        neutral="I watch a little duck"
+        neutral_context="The bloody wound left me stuck"
+        replies=[[masked,regional.replace("luck","duck"),neutral,neutral_context],
+                 [masked, "I saw sh!t and now I'm stuck"]]
+        def mock_worker(route):
+            if route.request.method=="OPTIONS":
+                return route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*",
+                    "Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Content-Type"})
+            assert route.request.method=="POST"
+            calls.append(json.loads(route.request.post_data))
+            return route.fulfill(status=200,content_type="application/json",
+                headers={"Access-Control-Allow-Origin":"*"},
+                body=json.dumps({"lines":replies[min(len(calls)-1,1)],"model":"synthetic-fixture"}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock_worker)
+        page.goto(site_url+scope+"?w=luck")
+        expect(page.locator("#status strong")).to_have_text("luck",timeout=30000)
+        assert page.evaluate("window.RHYMER_AI_BASE")== "https://rhymer-ai.mock.invalid/"
+        page.tap("#filters summary")
+        clean=page.locator("#clean")
+        clean.check()
+        page.tap("#t-pad")
+        draft="[Verse]\nI wrote f*ck and sh!t\nI was completely out of luck"
+        pad=page.locator("#pad")
+        pad.fill(draft)
+        page.tap("#t-line")
+        prev="I was completely out of luck"
+        page.fill("#prevLine",prev)
+        page.tap("#aiGo")
+        ai=page.locator("#aiLine")
+        expect(ai).to_have_attribute("data-state","done",timeout=30000)
+        expect(ai.locator(".ail").filter(has_text=neutral)).to_be_visible()
+        expect(ai.locator(".ail").filter(has_text=neutral_context)).to_be_visible()
+        expect(ai.locator(".ail").filter(has_text=masked)).not_to_be_visible()
+        expect(ai.locator(".ail").filter(has_text="Bloody hell")).not_to_be_visible()
+        expect(ai).to_contain_text("hidden by word filter")
+        assert len(calls)==1
+        page.tap("#t-rhymes")
+        if not page.locator("#filters").evaluate("el=>el.open"):page.tap("#filters summary")
+        clean.uncheck()
+        page.tap("#t-line")
+        expect(ai.locator(".ail").filter(has_text=masked)).to_be_visible()
+        expect(ai.locator(".ail").filter(has_text="Bloody hell")).to_be_visible()
+        assert len(calls)==1
+        expect(page.locator("#prevLine")).to_have_value(prev)
+        page.tap("#t-rhymes")
+        if not page.locator("#filters").evaluate("el=>el.open"):page.tap("#filters summary")
+        clean.check()
+        page.tap("#t-pad")
+        pad.evaluate("el=>el.setSelectionRange(el.value.length,el.value.length)")
+        page.tap("#padAI")
+        pad_ai=page.locator("#aiPad")
+        expect(pad_ai).to_have_attribute("data-state","done",timeout=30000)
+        expect(pad_ai).to_contain_text("hidden by word filter")
+        expect(pad_ai.locator(".ail:not([hidden])")).to_have_count(0)
+        assert len(calls)==2
+        expect(pad).to_have_value(draft)
+        page.tap("#t-rhymes")
+        if not page.locator("#filters").evaluate("el=>el.open"):page.tap("#filters summary")
+        clean.uncheck()
+        page.tap("#t-pad")
+        expect(pad_ai.locator(".ail").filter(has_text=masked)).to_be_visible()
+        expect(pad_ai.locator(".ail").filter(has_text="sh!t")).to_be_visible()
+        assert len(calls)==2
+        expect(pad).to_have_value(draft)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

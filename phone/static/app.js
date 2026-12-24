@@ -433,13 +433,14 @@ function makeAI(box,{getInput,onInsert}){
     if(lines.some(t=>senseOf.has(t)))body.sense=lines.map(t=>senseOf.has(t)?senseOf.get(t):6);
     const rr=await fetch('api/rank_lines',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(!rr.ok)return lines.map(t=>({text:t,tier:'none',syllables:0,score:0,multi:0,internal:0}));return(await rr.json()).lines}
-  function showNext(){const fresh=pool.filter(x=>!shownTexts.has(x.text)&&x.tier!=='none'&&x.score>=40&&!x.forced&&x.keep!==false&&allowSuggestion(x.text)).slice(0,8);fresh.forEach(x=>shownTexts.add(x.text));
+  const eligible=x=>x.tier!=='none'&&x.score>=40&&!x.forced&&x.keep!==false;
+  function showNext(limit=8){const fresh=pool.filter(x=>!shownTexts.has(x.text)&&eligible(x)&&allowSuggestion(x.text)).slice(0,limit);fresh.forEach(x=>shownTexts.add(x.text));
     list.insertAdjacentHTML('beforeend',fresh.map(row).join(''));return fresh.length}
   async function run(isMore){if(busy)return;const inp=getInput();if(!inp||!inp.line.trim()){box.hidden=false;box.dataset.state='error';st.innerHTML='<div class="err" role="alert">Write a lyric line first.</div>';return}
     busy=true;box.hidden=false;const line=inp.line.trim().slice(0,200);
     if(!isMore||!cur||cur.line!==inp.line||cur.mood!==mood.value){pool=[];shownTexts=new Set();list.innerHTML='';seed=0;hintsCache=null;stats={cands:0,model:''}}cur={...inp,mood:mood.value};
     box.querySelector('.aisrc').innerHTML=`Next lines for “${esc(line)}”`;box.dataset.state='loading';more.hidden=true;
-    if(isMore&&showNext()>=8){box.dataset.state='done';status();busy=false;return}
+    if(isMore&&showNext()>0){box.dataset.state='done';status();busy=false;return}
     st.innerHTML=`<span class="spinner"></span>Writing ${isMore?'more ':''}lines and checking every rhyme…`;let h=hintsCache;
     try{if(!h)h=hintsCache=await hints(line,mood.value)}catch(e){window.deviceHealth?.log("AI rhyme hints",e)}
     if(!h?.prev?.words?.at(-1)?.known){fallback(h?"Ending pronunciation is not verified":"Rhyme verification unavailable",h);busy=false;return}
@@ -455,17 +456,22 @@ function makeAI(box,{getInput,onInsert}){
       const known=new Set(pool.map(x=>x.text.toLowerCase()));const add=d.lines.filter(t=>!known.has(String(t).toLowerCase()));
       const ranked=await rank(line,[...pool.filter(x=>!shownTexts.has(x.text)).map(x=>x.text),...add].slice(0,40));
       pool=[...pool.filter(x=>shownTexts.has(x.text)),...ranked];
-      const n=showNext();if(!n&&!list.children.length)throw new Error('no strong rhymes this time — try again');
+      const n=showNext();if(!n&&!list.children.length&&!pool.some(eligible))throw new Error('no strong rhymes this time — try again');
       box.dataset.state='done';status()}
     catch(e){if(list.children.length){box.dataset.state='done';status(' · couldn’t get more: '+e.message)}else fallback(e.message,h)}finally{busy=false}}
   function status(extra=''){const s=[...list.querySelectorAll('.ail:not([hidden]) .sc')].map(x=>+x.textContent),avg=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0;
-    st.innerHTML=`<span class="meta">Best ${s.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${esc(extra)}</span>`;more.hidden=false}
+    const hidden=pool.filter(x=>eligible(x)&&!allowSuggestion(x.text)).length;
+    st.innerHTML=`<span class="meta">Best ${s.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${hidden?' · '+hidden+' hidden by word filter':''}${esc(extra)}</span>`;more.hidden=false}
   more.addEventListener('click',()=>run(true));mood.addEventListener('change',()=>{if(cur)run(false)});
   box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
   function refreshClean(){
     for(const row of list.querySelectorAll('.ail'))row.hidden=!allowSuggestion(row.querySelector('.txt').textContent);
     for(const button of st.querySelectorAll('.fbw'))button.hidden=!allowSuggestion(button.dataset.copy);
-    if(box.dataset.state==='done')status();
+    if(box.dataset.state==='done'){
+      // Restore previously ranked candidates locally when the filter changes,
+      // including a request made while every eligible candidate was hidden.
+      showNext(Math.max(0,8-list.querySelectorAll('.ail:not([hidden])').length));status();
+    }
   }
   return{run,refreshClean}}
 const aiLine=makeAI($('#aiLine'),{getInput:()=>({line:$('#prevLine').value})});

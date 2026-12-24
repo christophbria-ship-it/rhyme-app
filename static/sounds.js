@@ -116,8 +116,7 @@ window.SoundSearch = (() => {
   }
   // Match complete tokens, including hyphenated or quoted components.
   // Avoid substring bans on class, assume, cocktail, Dickens and swank.
-  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|gobshites?|nigg(?:a|er)s?|shat|(?:blow|hand|rim)[ -]?jobs?|titt(?:y|ies)|cumming|douche(?:[ -]?bag)s?|pricks?|cunts?|(?:bad|dead|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?|(?:god)?damn(?:s|ed|ing)?|bollock(?:s|ed|ing)?)\b/i;
-  const hasProfanity = text => coarse.test(text);
+  const hasProfanity = SuggestionLanguage.hasProfanity;
   function resolveLine(text, W, readings, compress) {
     const data = window.soundData();
     const expanded = readings && data.expandNumbers(text);
