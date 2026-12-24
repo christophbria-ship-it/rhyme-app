@@ -8579,3 +8579,52 @@ def test_verified_yorkshire_english_readings_offline(browser, site_url, engine, 
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_other_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="prepone lakh crore tiffin dhaba braai bakkie biltong lekker boerewors kiasu shiok duppy lime liming".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=puppy")
+        expect(page.locator("#status strong")).to_have_text("puppy",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||!r.suggestions.includes(word))
+              throw Error("Unverified regional reading "+word);
+          }
+          for(const [a,b] of [["prepone","alone"],["lakh","lock"],["lakh","back"],["crore","more"],["braai","try"],["bakkie","lucky"],["duppy","puppy"],["lime","time"],["liming","timing"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+          const readings=W.info.get("lakh").prons.map(p=>p.join(" "));
+          for(const [reading,yes,no] of [["L AA1 K","lock","back"],["L AE1 K","back","lock"]]){
+            const q=await SoundSearch.run("lakh",{kind:"Words",range:0,pron:String(readings.indexOf(reading))});
+            if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))throw Error("Lakh variant "+reading);
+          }
+          if(W.info.get("braai").prons.map(p=>p.join(" ")).join("|")!=="B R AY1")throw Error("Braai guess retained");
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        row=page.locator('#results [data-w="duppy"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Caribbean English")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("ghost or spirit")
+        expect(box.get_by_role("link",name=re.compile("Collins English Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["duppy"]["url"])
+        page.locator("#q").fill("lakh")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("lakh",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text="Documented long A reading")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Documented short A reading")).to_have_count(1)
+        original="A lakh at the dhaba\nTiffin and a braai\nDuppy and a kiasu"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

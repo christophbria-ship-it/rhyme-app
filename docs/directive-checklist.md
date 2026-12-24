@@ -98,7 +98,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.30 Canadian English coverage · **P166**
 - [x] 2.31 New Zealand English coverage · **P167**
 - [x] 2.32 Yorkshire English coverage · **P168**
-- [ ] 2.33 Other English pronunciation variations
+- [x] 2.33 Other English pronunciation variations · **P169**
 - [x] 2.34 Clearly identify regional matches · **P131**
 - [x] 2.35 Clearly identify unconventional matches · **P135**
 - [x] 2.36 Exclude meaningless padding · **P142**

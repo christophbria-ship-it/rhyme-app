@@ -4322,5 +4322,203 @@
     "meaning": "A clearing or enclosed piece of land; found in Northern place names.",
     "source": "Collins English Dictionary",
     "url": "https://www.collinsdictionary.com/dictionary/english/thwaite"
+  },
+  "prepone": {
+    "phones": "P R IY0 P OW1 N",
+    "pos": [
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Indian English",
+    "meaning": "Move a planned event to an earlier time.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/prepone"
+  },
+  "lakh": {
+    "phones": "L AA1 K",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Indian English",
+    "meaning": "One hundred thousand.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/lakh",
+    "alternate_phones": [
+      "L AE1 K"
+    ],
+    "expanded_readings": {
+      "L AA1 K": "Documented long A reading",
+      "L AE1 K": "Documented short A reading"
+    }
+  },
+  "crore": {
+    "phones": "K R AO1 R",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Indian English",
+    "meaning": "Ten million.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/crore",
+    "alternate_phones": [
+      "K R AO1"
+    ],
+    "expanded_readings": {
+      "K R AO1 R": "Documented rhotic reading",
+      "K R AO1": "Documented nonrhotic reading"
+    }
+  },
+  "tiffin": {
+    "phones": "T IH1 F IH0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Indian English",
+    "meaning": "A light meal or snack.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/tiffin"
+  },
+  "dhaba": {
+    "phones": "D AA1 B AH0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Indian English",
+    "meaning": "A roadside restaurant or food stall.",
+    "source": "Oxford Advanced Learner’s Dictionary",
+    "url": "https://www.oxfordlearnersdictionaries.com/definition/english/dhaba"
+  },
+  "braai": {
+    "phones": "B R AY1",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "South African English",
+    "meaning": "An outdoor barbecue; cook food on a barbecue.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/braai"
+  },
+  "bakkie": {
+    "phones": "B AH1 K IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "South African English",
+    "meaning": "A small pickup truck.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/bakkie"
+  },
+  "biltong": {
+    "phones": "B IH1 L T AO2 NG",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "South African English",
+    "meaning": "Seasoned strips of dried meat.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/biltong",
+    "alternate_phones": [
+      "B IH1 L T AA2 NG"
+    ],
+    "expanded_readings": {
+      "B IH1 L T AO2 NG": "Documented rounded vowel reading (English sound approximation)",
+      "B IH1 L T AA2 NG": "Documented alternate vowel reading"
+    }
+  },
+  "lekker": {
+    "phones": "L EH1 K AH0",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "South African English slang",
+    "meaning": "Pleasant, enjoyable or good.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/lekker"
+  },
+  "boerewors": {
+    "phones": "B UH1 R AH0 V AO2 S",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "South African English; approximate English sound representation",
+    "meaning": "A traditional seasoned meat sausage.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/boerewors"
+  },
+  "kiasu": {
+    "phones": "K IY0 AA1 S UW0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Singapore English",
+    "meaning": "Very competitive or concerned about losing out; such an attitude or person.",
+    "source": "Dictionary.com (Random House)",
+    "url": "https://www.dictionary.com/browse/kiasu",
+    "alternate_phones": [
+      "K IY1 AH0 S UW2"
+    ],
+    "expanded_readings": {
+      "K IY0 AA1 S UW0": "Documented middle-stressed reading",
+      "K IY1 AH0 S UW2": "Documented first-stressed reading"
+    }
+  },
+  "shiok": {
+    "phones": "SH OW1 K",
+    "pos": [
+      "adj",
+      "interj"
+    ],
+    "override_pos": true,
+    "register": "Singapore English; approximate English sound representation",
+    "meaning": "Expresses enjoyment or describes something highly enjoyable.",
+    "source": "Oxford Advanced Learner’s Dictionary",
+    "url": "https://www.oxfordlearnersdictionaries.com/definition/english/shiok_1"
+  },
+  "duppy": {
+    "phones": "D AH1 P IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Caribbean English",
+    "meaning": "A ghost or spirit.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/duppy"
+  },
+  "lime": {
+    "phones": "L AY1 M",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Caribbean English slang and general English",
+    "meaning": "In Caribbean slang, spend time socializing; in general English, a citrus fruit, or a calcium compound used in building.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/lime"
+  },
+  "liming": {
+    "phones": "L AY1 M IH0 NG",
+    "pos": [
+      "v",
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Caribbean English slang and general English",
+    "meaning": "Spending leisure time socializing; also applying lime in general English.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/lime"
   }
 }

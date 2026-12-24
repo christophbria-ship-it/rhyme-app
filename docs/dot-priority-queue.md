@@ -93,4 +93,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 63 | 2.30 | ✅ P166 — 18 Canadian English/cultural entries and documented variants, four new spellings |
 | 64 | 2.31 | ✅ P167 — 19 New Zealand English and Māori-loan vocabulary entries, five new spellings |
 | 65 | 2.32 | ✅ P168 — 16 Yorkshire/Northern English entries, five new spellings, tested opt-in northern vowel rule |
-| 66 | 2.33 | Other English pronunciation variations: source-backed regional English forms and transparent pronunciation limits |
+| 66 | 2.33 | ✅ P169 — 15 reviewed Indian, South African, Singapore and Caribbean English terms with labeled readings and coverage limits |
+| 67 | 2.38 | Exclude irrelevant results through measurable sound and association relevance safeguards |

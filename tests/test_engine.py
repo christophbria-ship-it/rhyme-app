@@ -729,3 +729,23 @@ def test_verified_yorkshire_english_readings(engine):
     for a,b in [("mardy","body"),("snicket","ticket"),("laik","lake"),("nesh","fresh"),("fettle","kettle"),("claggy","shaggy"),("midden","hidden"),("thwaite","wait")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_other_english_readings(engine):
+    from build_index import REVIEWED_WORDS
+    terms="prepone lakh crore tiffin dhaba braai bakkie biltong lekker boerewors kiasu shiok duppy lime liming".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert any(label in entry["register"] for label in ("Indian", "South African", "Singapore", "Caribbean"))
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])==set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    assert engine.info["braai"]["prons"]==["B R AY1"]
+    assert engine.info["bakkie"]["prons"]==["B AH1 K IY0"]
+    assert engine.info["duppy"]["prons"]==["D AH1 P IY0"]
+    assert engine.info["lakh"]["prons"]==["L AA1 K","L AE1 K"]
+    assert engine.info["kiasu"]["prons"]==["K IY0 AA1 S UW0","K IY1 AH0 S UW2"]
+    for a,b in [("prepone","alone"),("lakh","lock"),("lakh","back"),("crore","more"),("braai","try"),("bakkie","lucky"),("duppy","puppy"),("lime","time"),("liming","timing")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
