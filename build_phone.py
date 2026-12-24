@@ -11,7 +11,7 @@ def build(root, out):
         shutil.copytree(root / "phone", work, dirs_exist_ok=True)
         # Use the same reviewed source definitions and inflection references
         # in both formats; do not rebuild with the older preview-only lexicon.
-        for name in ("engine.py", "build_index.py", "build_lexicon.py"):
+        for name in ("engine.py", "build_index.py", "build_lexicon.py", "dictionary_codec.py"):
             shutil.copy(root / name, work)
         for name in ("data", "worker"):
             (work / name).symlink_to(root / name, target_is_directory=True)

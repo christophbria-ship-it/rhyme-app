@@ -51,7 +51,8 @@ def test_parity_with_python_engine(browser, site_url, engine):
     pg.close()
 
 
-def test_dictionary_phone_codebook_round_trips(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_dictionary_phone_codebook_round_trips(browser, site_url, engine, scope):
     import hashlib
 
     # Hash a canonical inventory in each engine to check every reading in order
@@ -63,7 +64,7 @@ def test_dictionary_phone_codebook_round_trips(browser, site_url, engine):
         expected.update(("\t".join(fields) + "\n").encode("utf-8"))
 
     page = browser.new_page(viewport={"width": 360, "height": 800})
-    page.goto(site_url)
+    page.goto(site_url+scope)
     actual = page.evaluate("""async () => {
         await window.RHYME_READY;
         const { W } = soundData();
@@ -10772,11 +10773,43 @@ def test_pwa_local_manifest_and_offline_start_urls(browser,site_url,width):
             page.close()
 
 
+@pytest.fixture
+def isolated_core_site(site_url, tmp_path, scope):
+    """Serve independent mutable upgrade fixtures; shared build stays immutable."""
+    from pathlib import Path
+    import shutil
+    source=Path(ROOT)/"site"/scope
+    directory=tmp_path/"rhyme-app"/scope
+    directory.mkdir(parents=True)
+    for path in source.iterdir():
+        if path.name in ("sw.js","app.css"):
+            shutil.copy2(path,directory/path.name)
+        else:
+            (directory/path.name).symlink_to(path.resolve(),target_is_directory=path.is_dir())
+    class NoConditional(SimpleHTTPRequestHandler):
+        def log_message(self,*_): pass
+        def send_head(self):
+            # Same-second fixture edits must not produce a stale 304.
+            for header in ("If-Modified-Since","If-None-Match"):
+                if header in self.headers: del self.headers[header]
+            return super().send_head()
+        def end_headers(self):
+            self.send_header("Cache-Control","no-store")
+            super().end_headers()
+    server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(NoConditional,directory=str(tmp_path)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}/rhyme-app/"+scope,directory
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
 @pytest.mark.parametrize("scope", ["", "phone/"])
-def test_verified_core_upgrade_repairs_corrupted_shards(browser, site_url, scope):
+def test_verified_core_upgrade_repairs_corrupted_shards(browser, isolated_core_site, scope):
     import hashlib
     from pathlib import Path
-    directory=Path(ROOT)/"site"/scope
+    base,directory=isolated_core_site
     sw=directory/"sw.js"
     original=sw.read_text()
     version=original.split('const VERSION = "')[1].split('"')[0]
@@ -10785,7 +10818,7 @@ def test_verified_core_upgrade_repairs_corrupted_shards(browser, site_url, scope
     expected={path:hashlib.sha256((directory/path).read_bytes()).hexdigest() for path in core}
     with browser.new_context(viewport={"width":360,"height":800}) as context:
         page=context.new_page()
-        page.goto(site_url+scope+"?w=forget")
+        page.goto(base+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
         page.evaluate("navigator.serviceWorker.ready")
         page.reload()
@@ -10840,7 +10873,7 @@ def test_verified_core_upgrade_repairs_corrupted_shards(browser, site_url, scope
             }""",{"name":prefix+next_version,"paths":list(expected)})
             assert report["hashes"]==expected and report["unrelated"]
             context.set_offline(True)
-            page.goto(site_url+scope+"?w=forget")
+            page.goto(base+"?w=forget")
             expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
             expect(page.locator('#results [data-w="regret"]')).to_be_visible()
         finally:
@@ -10848,10 +10881,10 @@ def test_verified_core_upgrade_repairs_corrupted_shards(browser, site_url, scope
 
 
 @pytest.mark.parametrize("scope", ["", "phone/"])
-def test_core_upgrade_downloads_new_digest(browser,site_url,scope):
+def test_core_upgrade_downloads_new_digest(browser,isolated_core_site,scope):
     import hashlib,base64
     from pathlib import Path
-    directory=Path(ROOT)/"site"/scope
+    base,directory=isolated_core_site
     sw=directory/"sw.js"; original=sw.read_text()
     css=directory/"app.css"; before=css.read_bytes()
     after=before+b"\n/* isolated changed asset acceptance fixture */\n"
@@ -10862,7 +10895,7 @@ def test_core_upgrade_downloads_new_digest(browser,site_url,scope):
     next_version="p207-changed-core"
     with browser.new_context(viewport={"width":360,"height":800}) as context:
         page=context.new_page()
-        page.goto(site_url+scope+"?w=forget")
+        page.goto(base+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
         page.evaluate("navigator.serviceWorker.ready")
         page.reload()
@@ -10888,7 +10921,7 @@ def test_core_upgrade_downloads_new_digest(browser,site_url,scope):
             }""",[prefix+version,prefix+next_version])
             assert digest==hashlib.sha256(after).hexdigest()
             context.set_offline(True)
-            page.goto(site_url+scope+"?w=forget")
+            page.goto(base+"?w=forget")
             expect(page.locator('#results [data-w="regret"]')).to_be_visible(timeout=30000)
         finally:
             css.write_bytes(before);sw.write_text(original)
@@ -12201,3 +12234,21 @@ def test_homograph_sense_choice_directly_reachable_offline(browser,site_url,scop
         page.select_option("#readingLine","1")
         expect(page.locator("#readingSound")).to_contain_text("argument")
         expect(page.locator("#pad")).to_have_value("does\nrow")
+
+
+def test_compact_primary_and_phone_dictionary_bytes_match(site_url):
+    import base64,hashlib
+    from pathlib import Path
+    root=Path(ROOT)/"site"
+    primary=json.loads((root/"data/manifest.json").read_text())
+    phone=json.loads((root/"phone/data/manifest.json").read_text())
+    assert primary["phones"]==phone["phones"] and primary["words"]==phone["words"]
+    assert primary["shards"]==phone["shards"]
+    assert "|" not in primary["phones"] and " " not in primary["phones"]
+    for index in range(primary["shards"]):
+        name=f"data/words-{index}.json"
+        data=(root/name).read_bytes()
+        assert (root/"phone"/name).read_bytes()==data
+        digest="sha256-"+base64.b64encode(hashlib.sha256(data).digest()).decode("ascii")
+        assert primary["integrity"][name]==phone["integrity"][name]==digest
+        assert primary["bytes"][name]==phone["bytes"][name]==len(data)

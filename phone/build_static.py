@@ -5,6 +5,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "sit
 d = pickle.load(open(os.path.join(ROOT, "data", "index.pkl"), "rb"))
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(os.path.join(OUT, "data"))
 rows = [[w, d["info"][w]["syl"], d["info"][w]["freq"], ",".join(d["info"][w]["pos"]), "|".join(d["info"][w]["prons"]), {"dict": 0, "derived": 1, "g2p": 2}[d["info"][w]["conf"]]] for w in d["words"]]
+from dictionary_codec import encode_dictionary_phones
+phone_codebook = encode_dictionary_phones(rows)
 n = (len(rows) + SHARDS - 1) // SHARDS
 for i in range(SHARDS):
     json.dump(rows[i*n:(i+1)*n], open(os.path.join(OUT, "data", f"words-{i}.json"), "w"), separators=(",", ":"))
@@ -80,7 +82,7 @@ for dp, _, fs in os.walk(os.path.join(OUT, "data")):
         path = os.path.relpath(asset, OUT).replace(os.sep, "/")
         with open(asset, "rb") as source:
             integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(source.read()).digest()).decode("ascii")
-manifest = json.dumps({"shards": SHARDS, "words": len(rows), "integrity": integrity, "bytes": {path: os.path.getsize(os.path.join(OUT,path)) for path in integrity}}, sort_keys=True)
+manifest = json.dumps({"shards": SHARDS, "words": len(rows), "phones": phone_codebook, "integrity": integrity, "bytes": {path: os.path.getsize(os.path.join(OUT,path)) for path in integrity}}, sort_keys=True)
 with open(os.path.join(OUT, "data", "manifest.json"), "w") as metadata:
     metadata.write(manifest)
 shim = os.path.join(OUT, "api-shim.js")
