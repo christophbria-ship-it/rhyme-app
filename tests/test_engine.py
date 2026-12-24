@@ -540,3 +540,26 @@ def test_verified_proper_names(engine):
     for a,b in [("Plato","nato"),("Galileo","mayo"),("Galileo","cacao")]:
         assert b in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]}
         assert a.lower() in {r["word"] for r in engine.rhymes(b,limit=5000,verified_words=True)["perfect"]}
+
+def test_verified_geographical_names(engine):
+    from build_index import REVIEWED_WORDS
+    names="Oregon Willamette Yosemite Nevada Tucson Boise Spokane Seattle Albuquerque Arkansas Connecticut Massachusetts Tennessee Edinburgh Leicester Worcester Quebec".split()
+    for name in names:
+        word=name.lower()
+        entry=REVIEWED_WORDS[word]
+        assert entry["register"]=="Geographical name" and entry["display"]==name
+        assert engine.verified_result_word(word)
+        assert engine.info[word]["pos"]==["n"] and engine.info[word]["conf"]=="dict"
+        assert engine.info[word]["prons"][0]==entry["phones"]
+        assert set(entry.get("alternate_phones",[]))<=set(engine.info[word]["prons"])
+        assert word in engine.suggest(name,limit=100,verified_words=True)
+        assert engine.word_info(name)["word"]==name and engine.word_info(name)["known"]
+        if entry.get("expanded_readings"):
+            assert set(entry["expanded_readings"])==set(engine.info[word]["prons"])
+    assert engine.info["nevada"]["prons"]==["N AH0 V AE1 D AH0","N AH0 V AA1 D AH0"]
+    assert engine.info["boise"]["prons"][0]=="B OY1 S IY0"
+    assert engine.info["willamette"]["prons"]==["W IH0 L AE1 M IH0 T","W AH0 L AE1 M AH0 T"]
+    assert "get" not in {r["word"] for r in engine.rhymes("Willamette",limit=5000,verified_words=True)["perfect"]}
+    for a,b in [("Seattle","battle"),("Quebec","check"),("Tennessee","see"),("Spokane","can")]:
+        assert b in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]}
+        assert a.lower() in {r["word"] for r in engine.rhymes(b,limit=5000,verified_words=True)["perfect"]}

@@ -64,7 +64,7 @@ viewButtons.forEach(b=>b.addEventListener('click',()=>{
 }));
 try{if(deviceStore.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function reviewedNameDisplay(word){const entry=window.soundData?.().W?.lex?.reviewedWords?.get(word);return entry?.register==='Proper name'?entry.display:word}
+function reviewedNameDisplay(word){const entry=window.soundData?.().W?.lex?.reviewedWords?.get(word);return ['Proper name','Geographical name'].includes(entry?.register)?entry.display:word}
 function allowSuggestion(text){return !($('#clean')?.checked && window.SoundSearch?.hasProfanity(text))}
 function closeSug(){sugSeq++;clearTimeout(sugTimer);sug.hidden=true;sug.replaceChildren();sugIdx=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 q.addEventListener('input',()=>{closeSug();const v=q.value.trim();if(v)sugTimer=setTimeout(()=>loadSug(v,sugSeq),120)});

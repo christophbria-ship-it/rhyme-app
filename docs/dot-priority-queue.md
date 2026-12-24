@@ -84,4 +84,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 54 | 2.14 | ✅ P157 — 17 medically defined and phonetically reviewed words, reliable source links |
 | 55 | 2.15 | ✅ P158 — 17 technical forms with verified readings, definitions, and corrected accented suffix parity |
 | 56 | 2.16 | ✅ P159 — 17 reviewed proper names, capitalized suggestions/results, no automatic admission of unreviewed names |
-| 57 | 2.17 | Geographical names: source-backed place names and regional pronunciation distinctions |
+| 57 | 2.17 | ✅ P160 — 17 reviewed geographical names, local pronunciation defaults and regional variant labels |
+| 58 | 2.25 | American English coverage: audit the verified phoneme inventory and representative US rhyme/region contrasts |

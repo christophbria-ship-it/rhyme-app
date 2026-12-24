@@ -242,6 +242,18 @@ def build():
             phones = reading.split()
             if phones not in prons[word]:
                 prons[word].append(phones)
+        excluded = [p.split() for p in entry.get("excluded_phones", ())]
+        if excluded:
+            # Explicit source-reviewed corrections only, never a blanket
+            # pronunciation filter. Keep the replacement reading available.
+            if any(p not in prons[word] for p in excluded) or any(p.split() in excluded for p in readings):
+                raise ValueError(f"Review excluded reading for {word}")
+            prons[word] = [p for p in prons[word] if p not in excluded]
+        if entry.get("prefer_reviewed"):
+            # A source-backed local place-name reading takes priority without
+            # discarding other documented pronunciations.
+            preferred = [reading.split() for reading in readings]
+            prons[word] = preferred + [p for p in prons[word] if p not in preferred]
     # Separate a documented letter-name reading from its lowercase homograph.
     for word, entry in DOCUMENTED_WORDS.items():
         base = entry.get("separate_from")

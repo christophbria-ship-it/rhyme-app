@@ -8107,3 +8107,58 @@ def test_verified_proper_names_offline(browser, site_url, engine, scope):
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_geographical_names_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    names="Oregon Willamette Yosemite Nevada Tucson Boise Spokane Seattle Albuquerque Arkansas Connecticut Massachusetts Tennessee Edinburgh Leicester Worcester Quebec".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=battle")
+        expect(page.locator("#status strong")).to_have_text("battle",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(entry.display,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(entry.display))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               q.variants[0].join(" ")!==entry.phones||
+               W.lex.reviewedWords.get(word).register!=="Geographical name"||
+               !r.suggestions.includes(word))throw Error("Unverified place "+word);
+          }
+          const willamette=await SoundSearch.run("Willamette",{kind:"Words",range:0});
+          if(willamette.rows.some(r=>r.word==="get"&&r.strength===100))throw Error("Wrong local stress retained");
+          for(const [pron,yes,no] of [["0","can","main"],["1","main","can"]]){
+            const q=await SoundSearch.run("Spokane",{kind:"Words",range:0,pron});
+            if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))
+              throw Error("Spokane variant not isolated "+pron);
+          }
+          for(const [a,b] of [["battle","seattle"],["check","quebec"],["see","tennessee"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{n.lower():REVIEWED_WORDS[n.lower()] for n in names})
+        row=page.locator('#results [data-w="seattle"]')
+        expect(row).to_contain_text("Seattle")
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Geographical name")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Puget Sound")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["seattle"]["url"])
+        page.locator("#q").fill("nevad")
+        option=page.locator('[role="option"][data-w="nevada"]')
+        expect(option).to_have_text("Nevada",timeout=30000)
+        option.tap()
+        expect(page.locator("#q")).to_have_value("Nevada")
+        expect(page.locator("#status strong")).to_have_text("Nevada",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text="local short A")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="documented nonlocal vowel")).to_have_count(1)
+        original="Oregon and Nevada\nWillamette and Boise\nQuebec and Edinburgh"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

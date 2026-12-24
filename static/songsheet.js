@@ -486,7 +486,8 @@ window.songSheet = (() => {
     }).join("");
   }
   function readingExample(word, ph) {
-    return soundData().W.lex.examples[word]?.[ph.join(" ")] || "";
+    const lex = soundData().W.lex, key=ph.join(" ");
+    return lex.examples[word]?.[key] || lex.reviewedWords.get(word)?.expanded_readings?.[key] || "";
   }
   function readingSource(word, ph) {
     return soundData().W.lex.supplements[word] === ph.join(" ") ? "Supplemental reading" : "CMUdict";

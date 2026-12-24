@@ -2435,5 +2435,245 @@
     "alternate_phones": [
       "AE2 R IH0 S T AA1 F AH0 N IY2 Z"
     ]
+  },
+  "oregon": {
+    "phones": "AO1 R IH0 G AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Oregon",
+    "meaning": "Pacific Northwest state in the United States. The locally usual ending is unstressed; Collins distinguishes the nonlocal stressed final vowel.",
+    "source": "Collins English Dictionary; US pronunciation",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/oregon",
+    "alternate_phones": [
+      "AA1 R IH0 G AH0 N",
+      "AO1 R IH0 G AA2 N"
+    ],
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "AO1 R IH0 G AH0 N": "Oregon · unstressed ending",
+      "AA1 R IH0 G AH0 N": "Oregon · unstressed ending",
+      "AO1 R IH0 G AA2 N": "Oregon · documented nonlocal stressing",
+      "AO1 R AH0 G AH0 N": "Oregon · unstressed ending",
+      "AO1 R AH0 G AA2 N": "Oregon · CMUdict stressed ending"
+    }
+  },
+  "willamette": {
+    "phones": "W IH0 L AE1 M IH0 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Willamette",
+    "meaning": "River and valley in western Oregon. The local visitor guide specifies middle stress and compares the ending with dammit.",
+    "source": "Collins English Dictionary; Willamette Valley Visitors Association local pronunciation",
+    "url": "https://www.willamettevalley.org/faq",
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "W IH0 L AE1 M IH0 T": "Willamette · middle stress",
+      "W AH0 L AE1 M AH0 T": "Willamette · middle stress"
+    },
+    "excluded_phones": [
+      "W IH2 L AH0 M EH1 T"
+    ]
+  },
+  "yosemite": {
+    "phones": "Y OW0 S EH1 M AH0 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Yosemite",
+    "meaning": "Name of the valley and national park in California.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/yosemite",
+    "prefer_reviewed": true
+  },
+  "nevada": {
+    "phones": "N AH0 V AE1 D AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Nevada",
+    "meaning": "Western US state. Travel Nevada recommends the short A as in glad; the broad AH vowel is also documented outside local usage.",
+    "source": "Collins English Dictionary; Travel Nevada local pronunciation",
+    "url": "https://travelnevada.com/discover-your-nevada/myth-vs-fact/",
+    "alternate_phones": [
+      "N AH0 V AA1 D AH0"
+    ],
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "N AH0 V AE1 D AH0": "Nevada · local short A",
+      "N AH0 V AA1 D AH0": "Nevada · documented nonlocal vowel"
+    }
+  },
+  "tucson": {
+    "phones": "T UW1 S AA0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Tucson",
+    "meaning": "City in southern Arizona; the written C is silent in the English reading.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/tucson",
+    "prefer_reviewed": true
+  },
+  "boise": {
+    "phones": "B OY1 S IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Boise",
+    "meaning": "Capital of Idaho; the city's survey pronunciation guide uses BOY-SEE.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/boise",
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "B OY1 S IY0": "Boise · local BOY-SEE",
+      "B OY1 Z IY0": "Boise · CMUdict alternate"
+    }
+  },
+  "spokane": {
+    "phones": "S P OW0 K AE1 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Spokane",
+    "meaning": "City in eastern Washington; Cambridge records the final vowel as the short A in can.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/spokane",
+    "prefer_reviewed": true,
+    "expanded_readings": {
+      "S P OW0 K AE1 N": "Spokane · short A as in can",
+      "S P OW0 K EY1 N": "Spokane · Collins US alternate"
+    }
+  },
+  "seattle": {
+    "phones": "S IY0 AE1 T AH0 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Seattle",
+    "meaning": "City on Puget Sound in Washington state.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/seattle",
+    "prefer_reviewed": true
+  },
+  "albuquerque": {
+    "phones": "AE1 L B AH0 K ER2 K IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Albuquerque",
+    "meaning": "City in central New Mexico.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/albuquerque",
+    "prefer_reviewed": true
+  },
+  "arkansas": {
+    "phones": "AA1 R K AH0 N S AA0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Arkansas",
+    "meaning": "US state in the south-central region; the final written S is not pronounced in the state's name.",
+    "source": "Cambridge Dictionary; Collins English Dictionary US alternate",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/arkansas",
+    "alternate_phones": [
+      "AA1 R K AH0 N S AO2"
+    ],
+    "prefer_reviewed": true
+  },
+  "connecticut": {
+    "phones": "K AH0 N EH1 T IH0 K AH0 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Connecticut",
+    "meaning": "New England state in the United States.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/connecticut",
+    "prefer_reviewed": true
+  },
+  "massachusetts": {
+    "phones": "M AE2 S AH0 CH UW1 S IH0 T S",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Massachusetts",
+    "meaning": "New England state whose capital is Boston.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/massachusetts",
+    "prefer_reviewed": true
+  },
+  "tennessee": {
+    "phones": "T EH0 N AH0 S IY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Tennessee",
+    "meaning": "US state whose capital is Nashville.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/tennessee",
+    "prefer_reviewed": true
+  },
+  "edinburgh": {
+    "phones": "EH1 D IH0 N B ER0 AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Edinburgh",
+    "meaning": "Capital of Scotland; Cambridge's US English reading has four syllables.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/edinburgh",
+    "prefer_reviewed": true
+  },
+  "leicester": {
+    "phones": "L EH1 S T ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Leicester",
+    "meaning": "City in the East Midlands of England.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/leicester",
+    "prefer_reviewed": true
+  },
+  "worcester": {
+    "phones": "W UH1 S T ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Worcester",
+    "meaning": "Name of cities in England and Massachusetts.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/worcester",
+    "prefer_reviewed": true
+  },
+  "quebec": {
+    "phones": "K W IY0 B EH1 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Geographical name",
+    "display": "Quebec",
+    "meaning": "Province in eastern Canada, also the name of its capital city.",
+    "source": "Cambridge Dictionary; US pronunciation",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/quebec",
+    "prefer_reviewed": true
   }
 }
