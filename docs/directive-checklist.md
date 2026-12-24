@@ -332,7 +332,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 11.9 Document each competitor’s weaknesses · **P74**
 - [x] 11.10 Document missing features per competitor · **P114**
 - [x] 11.11 Document recurring user complaints with evidence · **P74**
-- [ ] 11.12 Independently develop and evaluate better solutions · Reopened after P127 hosted private-workflow draft-history failure
+- [x] 11.12 Independently develop and evaluate better solutions · **P114/P132**, hosted private workflow passed again and history interaction hardened
 - [x] 11.13 Continue investigating overlooked needs of experienced songwriters · **P114**
 
 ## 12. Testing and quality assurance

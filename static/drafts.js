@@ -9,6 +9,7 @@
   const status = panel.querySelector("p[role]");
   const list = panel.querySelector("div");
   const key = "rhymer-snapshots-v1";
+  const openKey = "rhymer-snapshots-open";
   let versions = [];
   let timer;
   function readHistory() {
@@ -69,31 +70,70 @@
     area.focus();
     status.textContent = "Loaded into the lyrics pad.";
   }
+  let renderedVersions = new Map();
   function render() {
-    list.replaceChildren();
-    for (const v of versions) {
-      const detail = document.createElement("details"),
-        label = document.createElement("summary"),
-        sample = document.createElement("pre"),
-        restore = document.createElement("button");
-      label.textContent =
+    // Autosave can occur while a writer is viewing a version or reaching for
+    // Restore. Keep unchanged DOM nodes, expanded state and keyboard focus.
+    // Text is used only in this in-memory key, never in the document or URL.
+    const next = new Map(), occurrences = new Map();
+    const active = document.activeElement;
+    const focusWasInList = list.contains(active);
+    versions.forEach((v, index) => {
+      const identity = JSON.stringify([v.at, v.text]);
+      const ordinal = occurrences.get(identity) || 0;
+      occurrences.set(identity, ordinal + 1);
+      const id = identity + ":" + ordinal;
+      let detail = renderedVersions.get(id);
+      if (!detail) {
+        detail = document.createElement("details");
+        const label = document.createElement("summary");
+        const sample = document.createElement("pre");
+        const restore = document.createElement("button");
+        sample.textContent = v.text;
+        restore.className = "ghost";
+        restore.type = "button";
+        restore.textContent = "Restore version";
+        restore.onclick = () => replace(v.text);
+        detail.append(label, sample, restore);
+      }
+      const description =
         new Date(v.at).toLocaleString() +
         " · " +
         (v.manual ? "Saved" : "Auto") +
         " · " +
         v.text.trim().slice(0, 38);
-      sample.textContent = v.text;
-      restore.className = "ghost";
-      restore.type = "button";
-      restore.textContent = "Restore version";
-      restore.onclick = () => replace(v.text);
-      detail.append(label, sample, restore);
-      list.append(detail);
+      if (detail.firstChild.textContent !== description)
+        detail.firstChild.textContent = description;
+      if (list.children[index] !== detail)
+        list.insertBefore(detail, list.children[index] || null);
+      next.set(id, detail);
+    });
+    for (const [id, detail] of renderedVersions)
+      if (!next.has(id)) detail.remove();
+    renderedVersions = next;
+    if (focusWasInList && active.isConnected && document.activeElement !== active)
+      active.focus({ preventScroll: true });
+  }
+  // Keep the user's disclosure preference through reload. This avoids
+  // requiring another tap while the pad and its analysis are still relaying
+  // out after a cold/offline restore. No lyric text is stored in this key.
+  function rememberDisclosure() {
+    try {
+      localStorage.setItem(openKey, panel.open ? "1" : "0");
+    } catch (error) {
+      window.deviceHealth?.log("Draft history disclosure save", error);
     }
   }
   panel.ontoggle = () => {
+    rememberDisclosure();
     if (panel.open && refresh()) render();
   };
+  try {
+    panel.open = localStorage.getItem(openKey) === "1";
+    if (panel.open && refresh()) render();
+  } catch (error) {
+    window.deviceHealth?.log("Draft history disclosure restore", error);
+  }
   panel.querySelector("#snapshot").onclick = () => save(area.value, true);
   panel.querySelector("#importLyrics").onchange = async (e) => {
     const file = e.target.files[0];
@@ -133,7 +173,7 @@
     if (!save(area.value)) event.preventDefault();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) save(area.value);
+    if (document.hidden) { rememberDisclosure(); save(area.value); }
   });
-  addEventListener("pagehide", () => save(area.value));
+  addEventListener("pagehide", () => { rememberDisclosure(); save(area.value); });
 })();

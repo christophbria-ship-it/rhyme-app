@@ -4992,7 +4992,7 @@ def test_isolated_phone_preview(browser, site_url):
     expect(pg.locator("#pad")).to_have_value("A song of my own\nI walked home alone",timeout=30000)
     pg.goto(site_url+"#pad")
     expect(pg.locator("#pad")).to_have_value("Original song",timeout=30000)
-    pg.tap("#versions summary")
+    expect(pg.locator("#versions")).to_have_attribute("open","")
     expect(pg.locator("#versions details summary")).to_contain_text("Saved · Original song")
     pg.goto(site_url+"phone/#pad")
     pg.evaluate("""() => {
@@ -5001,7 +5001,7 @@ def test_isolated_phone_preview(browser, site_url):
         window.dispatchEvent(new Event('pagehide'));
       }
     }""")
-    pg.tap("#versions summary")
+    expect(pg.locator("#versions")).to_have_attribute("open","")
     expect(pg.locator("#versions")).to_contain_text("A song of my own")
     expect(pg.locator("#versions details summary").filter(has_text="Auto ·")).to_have_count(20)
     assert not errors,errors
@@ -5157,7 +5157,7 @@ def test_an_older_tab_cannot_overwrite_or_clear_a_newer_draft(browser, site_url)
         expect(stale.locator("#versions [role=status]")).to_have_text("Version saved.")
         stale.reload()
         expect(stale.locator("#pad")).to_have_value("New chorus in the first tab")
-        stale.tap("#versions summary")
+        expect(stale.locator("#versions")).to_have_attribute("open","")
         expect(stale.locator("#versions details summary").first).to_contain_text("Saved · Different edit")
         stale.fill("#pad", "Edit after reviewing the saved draft")
         expect(stale.locator("#padSaved")).to_have_text("Saved")
@@ -6573,3 +6573,71 @@ def test_adjusted_matches_name_the_specific_sound_rule_offline(browser, site_url
         page.select_option("#accent","")
         expect(page.locator("#status")).not_to_contain_text("Adjusted sounds")
         expect(row).not_to_contain_text("Adjusted")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,360])
+def test_draft_history_disclosure_survives_cold_offline_reload(browser, site_url, scope, width):
+    original="[Verse]\nA synthetic private line"
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"#pad")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.evaluate("window.RHYME_READY")
+        page.fill("#pad",original)
+        panel=page.locator("#versions")
+        summary=panel.locator("summary").first
+        summary.tap()
+        expect(panel).to_have_attribute("open","")
+        page.tap("#snapshot")
+        expect(panel.locator("[role=status]")).to_have_text("Version saved.")
+        saved=panel.locator("details").filter(has_text="Saved · [Verse]").first
+        expect(saved).to_be_visible()
+        context.set_offline(True)
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(original,timeout=30000)
+        expect(panel).to_have_attribute("open","")
+        expect(saved).to_be_visible()
+        page.evaluate("""()=>{
+            window.historyInteractionTrace=[];
+            for(const kind of ['pointerdown','click','toggle','focusin'])document.addEventListener(kind,e=>{
+                const target=e.target;
+                window.historyInteractionTrace.push([kind,target.tagName,target.id,target.textContent?.slice(0,70),
+                    document.querySelector('#versions').open, target.open ?? null,scrollY]);
+            },true);
+        }""")
+        page.fill("#pad",original+" changed")
+        if not saved.evaluate("el=>el.open"):
+            saved.locator("summary").tap()
+        # A background autosave must not replace an expanded version row or
+        # discard keyboard focus just before the writer taps Restore.
+        expect(saved).to_have_attribute("open","")
+        restore_button=saved.get_by_role("button",name="Restore version")
+        restore_button.focus()
+        expect(restore_button).to_be_focused()
+        assert saved.evaluate("""el=>{
+            const active=document.activeElement;
+            window.dispatchEvent(new Event('pagehide'));
+            return el.isConnected && el.open && el.contains(active) && document.activeElement===active;
+        }"""), "Autosave replaced the selected version or lost focus"
+        dialogs=[]
+        def accept_restore(dialog):
+            dialogs.append(dialog.message)
+            dialog.accept()
+        page.once("dialog",accept_restore)
+        saved.get_by_role("button",name="Restore version").tap()
+        try:
+            expect(page.locator("#pad")).to_have_value(original)
+        except AssertionError:
+            print("Draft disclosure trace",dialogs,page.evaluate("window.historyInteractionTrace"),panel.inner_text(),
+                  page.evaluate("JSON.parse(localStorage.getItem(location.pathname.includes('/phone/')?'phone-rhymer-snapshots-v1':'rhymer-snapshots-v1'))"))
+            raise
+        summary.tap()
+        expect(panel).not_to_have_attribute("open","")
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(original,timeout=30000)
+        expect(panel).not_to_have_attribute("open","")
+        summary.tap()
+        expect(panel).to_have_attribute("open","")
+        expect(saved).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
