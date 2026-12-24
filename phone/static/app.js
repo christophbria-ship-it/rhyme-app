@@ -31,12 +31,11 @@ async function loadSug(v,seq){
 function chooseSug(li){q.value=li.dataset.w;closeSug();search()}
 sug.addEventListener('mousedown',e=>{const li=e.target.closest('[role=option]');if(li){e.preventDefault();chooseSug(li)}});
 sug.addEventListener('click',e=>{const li=e.target.closest('[role=option]');if(li&&!sug.hidden)chooseSug(li)});
-q.addEventListener('keydown',e=>{const items=[...sug.querySelectorAll('[role=option]')];if(sug.hidden||!items.length)return;
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSug();return}const items=[...sug.querySelectorAll('[role=option]')];if(sug.hidden||!items.length)return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
     sugIdx=sugIdx<0?(e.key==='ArrowDown'?0:items.length-1):(sugIdx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
     items.forEach((li,i)=>li.setAttribute('aria-selected',i===sugIdx));q.setAttribute('aria-activedescendant',items[sugIdx].id);items[sugIdx].scrollIntoView({block:'nearest'})}
-  else if(e.key==='Enter'&&sugIdx>=0){e.preventDefault();chooseSug(items[sugIdx])}
-  else if(e.key==='Escape'){e.preventDefault();closeSug()}});
+  else if(e.key==='Enter'&&sugIdx>=0){e.preventDefault();chooseSug(items[sugIdx])}});
 q.addEventListener('blur',()=>{sugSeq++;clearTimeout(sugTimer);const marker=sugSeq;setTimeout(()=>{if(marker===sugSeq)closeSug()},150)});
 $('#f').addEventListener('submit',e=>{e.preventDefault();search()});
 ['#syl','#pos','#freq','#minl','#maxl','#sort','#match'].forEach(s=>$(s).addEventListener('change',()=>q.value.trim()&&search()));
@@ -60,12 +59,20 @@ function rememberSearch(w){
 $('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;q.focus();search()}});
 $('#historyClear').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
 displayRecent();
-async function search({lookupMeaning=true}={}){closeSug();ctrl?.abort();lastRhymes=undefined;
-  const request=new AbortController();ctrl=request;
+async function search({lookupMeaning=true}={}){closeSug();
   const w=q.value.trim();
+  if(!w){
+    // An empty submission is a validation error, not a destructive search.
+    if(window.songSheet && status.dataset.state==='done'){
+      status.querySelector('.empty-search-warning')?.remove();
+      status.insertAdjacentHTML('beforeend','<div class="err empty-search-warning" role="alert">Please enter a word.</div>');
+    }else if(status.dataset.state!=='loading')showErr('Please enter a word.');
+    return;
+  }
+  ctrl?.abort();lastRhymes=undefined;
+  const request=new AbortController();ctrl=request;
   const dictionary=window.RhymerMeanings;
   if(lookupMeaning)dictionary?.lookup(w);
-  if(!w){showErr('Please enter a word.');return}
   if(window.songSheet)return window.songSheet.find(w,request.signal);
   const p=themeParams(new URLSearchParams({word:w,sort:$('#sort').value,limit:'1000',verified_words:'1'}));
   [['syllables','#syl'],['pos','#pos'],['min_freq','#freq'],['min_len','#minl'],['max_len','#maxl'],['min_match','#match']].forEach(([k,s])=>{if($(s).value)p.set(k,$(s).value)});

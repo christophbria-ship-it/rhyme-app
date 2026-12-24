@@ -6292,3 +6292,67 @@ def test_zoom_filter_range_intrinsic_font_variation(browser, site_url, scope):
         page.locator("#range").press("End")
         expect(page.locator("#range")).to_have_value("100")
         expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_submitted_and_unsent_searches_survive_offline_browser_restart(playwright_driver, site_url, tmp_path, scope):
+    url=site_url+scope
+    profile=str(tmp_path/"search-continuity")
+    device=dict(viewport={"width":360,"height":800},has_touch=True,is_mobile=True)
+    saved_phrase="all night"
+    unsent="this unfinished phrase stays private"
+    line_draft="A separate line helper draft"
+    with playwright_driver.chromium.launch_persistent_context(profile, **device) as first:
+        page=first.pages[0]
+        page.goto(url+"?w=forget")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible(timeout=30000)
+        page.fill("#q",saved_phrase)
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text(saved_phrase)
+        expect(page.locator('#results [data-w="light"]')).to_be_visible()
+        assert not page.evaluate("location.search")
+        page.fill("#q","")
+        expect(page.locator("#status strong")).to_have_text(saved_phrase)
+        expect(page.locator('#results [data-w="light"]')).to_be_visible()
+        page.tap("#go")
+        expect(page.locator(".empty-search-warning")).to_be_visible()
+        expect(page.locator('#results [data-w="light"]')).to_be_visible()
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text(saved_phrase,timeout=30000)
+        expect(page.locator("#q")).to_have_value("")
+        page.fill("#q",unsent)
+        page.press("#q","Escape")
+        expect(page.locator("#status strong")).to_have_text(saved_phrase)
+        page.tap("#t-line")
+        page.fill("#prevLine",line_draft)
+        page.goto("about:blank")
+    with playwright_driver.chromium.launch_persistent_context(profile,offline=True,**device) as reopened:
+        page=reopened.pages[0]
+        page.goto(url)
+        expect(page.locator("#prevLine")).to_have_value(line_draft,timeout=30000)
+        page.tap("#t-rhymes")
+        expect(page.locator("#status strong")).to_have_text(saved_phrase,timeout=30000)
+        expect(page.locator("#q")).to_have_value(unsent)
+        expect(page.locator('#results [data-w="light"]')).to_be_visible()
+        assert not page.evaluate("location.search")
+        history=page.locator("#historyBox")
+        if not history.evaluate("el=>el.open"):
+            history.locator("summary").tap()
+        expect(history.locator("[data-history]")).to_have_text([saved_phrase,"forget"])
+        # An intentionally unsupported search must not erase the real ones.
+        page.fill("#q","zzqzzxq")
+        page.press("#q","Enter")
+        expect(page.locator("#status")).to_have_attribute("data-state","empty")
+        expect(history.locator("[data-history]")).to_have_text([saved_phrase,"forget"])
+        history.get_by_role("button",name=saved_phrase,exact=True).tap()
+        expect(page.locator("#status strong")).to_have_text(saved_phrase)
+        expect(page.locator('#results [data-w="light"]')).to_be_visible()
+        assert not page.evaluate("location.search")
+        if not history.evaluate("el=>el.open"):
+            history.locator("summary").tap()
+        history.get_by_role("button",name="forget",exact=True).tap()
+        expect(page.locator("#status strong")).to_have_text("forget")
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+        expect(page.locator("#prevLine")).to_have_value(line_draft)
+        assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")

@@ -310,7 +310,7 @@ window.songSheet = (() => {
         const el = document.getElementById(id);
         if (el?.tagName === "DETAILS") el.open = true;
       }
-    if ((!startingQuery || saved.query === startingQuery) && saved.draft) {
+    if ((!startingQuery || saved.query === startingQuery) && typeof saved.draft === "string") {
       draft = saved.draft;
       if (!startingQuery && !saved.query) {
         q.value = draft;
@@ -322,25 +322,13 @@ window.songSheet = (() => {
   }
   q.addEventListener("input", () => {
     draft = null;
-    const clearing = prior && !q.value;
-    if (clearing) {
-      rememberVisit();
-      cancelPosition();
-      visit = nextVisit();
-      prior = "";
-      resultScroll = 0;
-      index = 0;
-      expanded.clear();
-      $("#readAs").value = "";
-      $("#pron").value = "";
-    }
+    // Mobile replacement typing and the native clear affordance can send an
+    // empty input event before the new text. The field is a draft until Find
+    // is pressed. Keep the last submitted results, visit and filters intact.
+    const correctionPanel = results.querySelector(".spelling-options");
+    if (correctionPanel) correctionPanel.hidden = q.value.trim() !== prior;
+    if (q.value.trim()) status.querySelector(".empty-search-warning")?.remove();
     persist();
-    if (!q.value) {
-      ctrl?.abort();
-      results.replaceChildren();
-      status.replaceChildren();
-      if (clearing) history.pushState({ visit }, "", location.pathname + location.hash);
-    }
   });
   // A reload can dispatch a clamped scroll while the old page still reports
   // visible, between beforeunload and pagehide. Capture the exact departure

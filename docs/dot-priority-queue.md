@@ -49,4 +49,10 @@ Queue 4 (17.74) may be necessary for performance pronunciations. Do not claim ac
 | 24 | 4.21 | ✅ P124 — first-time blank search and default rhyme-only mode |
 | 25 | 4.22 | ✅ P124 — advanced controls hidden until opened, settings retained at three phone widths |
 
-Next: confirm queue 8 on hosted CI; P126 corrected reopened 7.33/7.37 locally; await hosted CI; then queue 26 (7.16, prevent accidental search loss), 27 (7.30, offline tools coverage), 28 (7.6, minimal typing).
+Next: confirm queue 8 on hosted CI; P126 corrected reopened 7.33/7.37 locally; await hosted CI; then queue 26–28.
+
+| Queue number | Master ID | Scope |
+|---:|---|---|
+| 26 | 7.16 | ✅ P127 — typing and Escape do not discard submitted results; real offline restart and invalid-query recovery |
+| 27 | 7.30 | Offline tools coverage |
+| 28 | 7.6 | Minimal typing |

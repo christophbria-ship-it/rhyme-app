@@ -226,7 +226,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.13 No excessive animations · **P78**
 - [x] 7.14 No intrusive pop-ups · **P116**
 - [ ] 7.15 No frustrating double taps
-- [ ] 7.16 No accidental loss of searches
+- [x] 7.16 No accidental loss of searches · **P127**
 - [ ] 7.17 No keyboard obstruction
 - [x] 7.18 Easily accessible search bar · **P97**
 - [ ] 7.19 Smooth continuous scrolling
