@@ -1,0 +1,4852 @@
+[
+  {
+    "previous": "I remember feet",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "angelique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember feet",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 17,
+    "proper_names": [
+      "mozambique",
+      "dominique",
+      "martinique"
+    ],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "mozambique",
+        "dominique",
+        "angelique",
+        "martinique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember feet",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "angelique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember feet",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 17,
+    "proper_names": [
+      "mozambique",
+      "dominique",
+      "martinique"
+    ],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "mozambique",
+        "dominique",
+        "angelique",
+        "martinique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember night",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember night",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember night",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember night",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember light",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember light",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember light",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember light",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 16,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overnight",
+        "reunite",
+        "impolite",
+        "overwrite",
+        "reignite",
+        "terabyte",
+        "semi-height",
+        "de-excite"
+      ],
+      "near": [
+        "overripe"
+      ],
+      "slant": [
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied",
+        "side-by-side",
+        "unsubscribe"
+      ]
+    }
+  },
+  {
+    "previous": "I remember forget",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 4,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "cabriolet"
+      ],
+      "near": [],
+      "slant": [
+        "interconnect",
+        "misrepresent",
+        "alcohol-drenched"
+      ]
+    }
+  },
+  {
+    "previous": "I remember forget",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "cabriolet"
+      ],
+      "near": [],
+      "slant": [
+        "interconnect",
+        "misrepresent",
+        "alcohol-drenched"
+      ]
+    }
+  },
+  {
+    "previous": "I remember forget",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 4,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "cabriolet"
+      ],
+      "near": [],
+      "slant": [
+        "interconnect",
+        "misrepresent",
+        "alcohol-drenched"
+      ]
+    }
+  },
+  {
+    "previous": "I remember forget",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "cabriolet"
+      ],
+      "near": [],
+      "slant": [
+        "interconnect",
+        "misrepresent",
+        "alcohol-drenched"
+      ]
+    }
+  },
+  {
+    "previous": "I remember love",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": false,
+    "needed": 3,
+    "count": 64,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "above",
+        "thereof",
+        "glove",
+        "dove",
+        "shove",
+        "of",
+        "gov",
+        "deneuve"
+      ],
+      "near": [
+        "was",
+        "has",
+        "does",
+        "buzz",
+        "fuzz",
+        "koreas",
+        "abuzz",
+        "because"
+      ],
+      "slant": [
+        "comes",
+        "ones",
+        "runs",
+        "becomes",
+        "drugs",
+        "funds",
+        "guns",
+        "loves"
+      ]
+    }
+  },
+  {
+    "previous": "I remember love",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": false,
+    "needed": 3,
+    "count": 64,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "above",
+        "thereof",
+        "glove",
+        "dove",
+        "shove",
+        "of",
+        "gov",
+        "deneuve"
+      ],
+      "near": [
+        "was",
+        "has",
+        "does",
+        "buzz",
+        "fuzz",
+        "koreas",
+        "abuzz",
+        "because"
+      ],
+      "slant": [
+        "comes",
+        "ones",
+        "runs",
+        "becomes",
+        "drugs",
+        "funds",
+        "guns",
+        "loves"
+      ]
+    }
+  },
+  {
+    "previous": "I remember love",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": false,
+    "needed": 3,
+    "count": 64,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "above",
+        "thereof",
+        "glove",
+        "dove",
+        "shove",
+        "of",
+        "gov",
+        "deneuve"
+      ],
+      "near": [
+        "was",
+        "has",
+        "does",
+        "buzz",
+        "fuzz",
+        "koreas",
+        "abuzz",
+        "because"
+      ],
+      "slant": [
+        "loves",
+        "hugs",
+        "thumbs",
+        "stuns",
+        "stubs",
+        "brush",
+        "crush",
+        "flush"
+      ]
+    }
+  },
+  {
+    "previous": "I remember love",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": false,
+    "needed": 3,
+    "count": 64,
+    "proper_names": [
+      "stubbs"
+    ],
+    "top": {
+      "perfect": [
+        "above",
+        "thereof",
+        "glove",
+        "dove",
+        "shove",
+        "of",
+        "gov",
+        "deneuve"
+      ],
+      "near": [
+        "was",
+        "has",
+        "does",
+        "buzz",
+        "fuzz",
+        "koreas",
+        "abuzz",
+        "because"
+      ],
+      "slant": [
+        "loves",
+        "hugs",
+        "thumbs",
+        "stubbs",
+        "stuns",
+        "stubs",
+        "brush",
+        "crush"
+      ]
+    }
+  },
+  {
+    "previous": "I remember rain",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember rain",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 7,
+    "proper_names": [
+      "aquitaine"
+    ],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "aquitaine",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember rain",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember rain",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 7,
+    "proper_names": [
+      "aquitaine"
+    ],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "aquitaine",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember time",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "redesign",
+        "redefine",
+        "realign",
+        "reassign",
+        "intertwine",
+        "recombine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember time",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "redesign",
+        "redefine",
+        "realign",
+        "reassign",
+        "intertwine",
+        "recombine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember time",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "redesign",
+        "redefine",
+        "realign",
+        "reassign",
+        "intertwine",
+        "recombine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember time",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "redesign",
+        "redefine",
+        "realign",
+        "reassign",
+        "intertwine",
+        "recombine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember heart",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 17,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "disembark",
+        "disembarked",
+        "question-mark"
+      ],
+      "slant": [
+        "commandant",
+        "nonchalant",
+        "debutante",
+        "interlocked",
+        "interlock",
+        "overstock",
+        "disregard",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember heart",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [
+      "montserrat"
+    ],
+    "top": {
+      "perfect": [],
+      "near": [
+        "disembark",
+        "disembarked",
+        "question-mark"
+      ],
+      "slant": [
+        "commandant",
+        "nonchalant",
+        "debutante",
+        "interlocked",
+        "montserrat",
+        "interlock",
+        "overstock",
+        "disregard"
+      ]
+    }
+  },
+  {
+    "previous": "I remember heart",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 17,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "disembark",
+        "disembarked",
+        "question-mark"
+      ],
+      "slant": [
+        "commandant",
+        "nonchalant",
+        "debutante",
+        "interlocked",
+        "interlock",
+        "overstock",
+        "disregard",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember heart",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [
+      "montserrat"
+    ],
+    "top": {
+      "perfect": [],
+      "near": [
+        "disembark",
+        "disembarked",
+        "question-mark"
+      ],
+      "slant": [
+        "commandant",
+        "nonchalant",
+        "debutante",
+        "interlocked",
+        "montserrat",
+        "interlock",
+        "overstock",
+        "disregard"
+      ]
+    }
+  },
+  {
+    "previous": "I remember soul",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "self-control",
+        "rock-and-roll",
+        "rock'n'roll",
+        "espanol"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember soul",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "self-control",
+        "rock-and-roll",
+        "rock'n'roll",
+        "espanol"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember soul",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "self-control",
+        "rock-and-roll",
+        "rock'n'roll",
+        "espanol"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember soul",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 4,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "self-control",
+        "rock-and-roll",
+        "rock'n'roll",
+        "espanol"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember day",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 29,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "dna",
+        "everyday",
+        "anime",
+        "underway",
+        "fiance",
+        "aba",
+        "cabaret",
+        "faraway"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember day",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "usa",
+      "cia",
+      "epa",
+      "fda",
+      "aaa",
+      "rna",
+      "mba",
+      "monterey",
+      "cabernet",
+      "monterrey",
+      "sba",
+      "piaget",
+      "lyonnais"
+    ],
+    "top": {
+      "perfect": [
+        "usa",
+        "dna",
+        "everyday",
+        "anime",
+        "cia",
+        "epa",
+        "fda",
+        "underway"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember day",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 29,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fiance",
+        "dna",
+        "everyday",
+        "anime",
+        "underway",
+        "aba",
+        "cabaret",
+        "faraway"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember day",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "usa",
+      "cia",
+      "epa",
+      "fda",
+      "aaa",
+      "rna",
+      "mba",
+      "monterey",
+      "cabernet",
+      "monterrey",
+      "sba",
+      "piaget",
+      "lyonnais"
+    ],
+    "top": {
+      "perfect": [
+        "fiance",
+        "usa",
+        "dna",
+        "everyday",
+        "anime",
+        "cia",
+        "epa",
+        "fda"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember dream",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "seraphim"
+      ],
+      "near": [
+        "seventeen",
+        "submarine",
+        "intervene",
+        "wolverine",
+        "unforeseen",
+        "trampoline",
+        "tangerine",
+        "figurine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember dream",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 21,
+    "proper_names": [
+      "ibrahim",
+      "halloween",
+      "hallowe'en"
+    ],
+    "top": {
+      "perfect": [
+        "ibrahim",
+        "seraphim"
+      ],
+      "near": [
+        "halloween",
+        "seventeen",
+        "submarine",
+        "intervene",
+        "wolverine",
+        "unforeseen",
+        "trampoline",
+        "tangerine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember dream",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "seraphim"
+      ],
+      "near": [
+        "seventeen",
+        "submarine",
+        "intervene",
+        "wolverine",
+        "unforeseen",
+        "trampoline",
+        "tangerine",
+        "figurine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember dream",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 21,
+    "proper_names": [
+      "ibrahim",
+      "halloween",
+      "hallowe'en"
+    ],
+    "top": {
+      "perfect": [
+        "ibrahim",
+        "seraphim"
+      ],
+      "near": [
+        "halloween",
+        "seventeen",
+        "submarine",
+        "intervene",
+        "wolverine",
+        "unforeseen",
+        "trampoline",
+        "tangerine"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember grief",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "disbelief",
+        "bas-relief"
+      ],
+      "near": [
+        "underneath"
+      ],
+      "slant": [
+        "seventeenth",
+        "overseas",
+        "expertise",
+        "guarantees",
+        "nominees",
+        "attendees",
+        "referees",
+        "detainees"
+      ]
+    }
+  },
+  {
+    "previous": "I remember grief",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [
+      "japanese",
+      "taiwanese",
+      "sudanese",
+      "cantonese",
+      "congolese",
+      "nepalese",
+      "balinese",
+      "javanese",
+      "sinhalese",
+      "timorese"
+    ],
+    "top": {
+      "perfect": [
+        "disbelief",
+        "bas-relief"
+      ],
+      "near": [
+        "underneath"
+      ],
+      "slant": [
+        "seventeenth",
+        "japanese",
+        "overseas",
+        "expertise",
+        "guarantees",
+        "nominees",
+        "attendees",
+        "referees"
+      ]
+    }
+  },
+  {
+    "previous": "I remember grief",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "disbelief",
+        "bas-relief"
+      ],
+      "near": [
+        "underneath"
+      ],
+      "slant": [
+        "devotees",
+        "seventeenth",
+        "overseas",
+        "expertise",
+        "guarantees",
+        "nominees",
+        "attendees",
+        "referees"
+      ]
+    }
+  },
+  {
+    "previous": "I remember grief",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [
+      "japanese",
+      "taiwanese",
+      "sudanese",
+      "cantonese",
+      "congolese",
+      "nepalese",
+      "balinese",
+      "javanese",
+      "sinhalese",
+      "timorese"
+    ],
+    "top": {
+      "perfect": [
+        "disbelief",
+        "bas-relief"
+      ],
+      "near": [
+        "underneath"
+      ],
+      "slant": [
+        "devotees",
+        "seventeenth",
+        "japanese",
+        "overseas",
+        "expertise",
+        "guarantees",
+        "nominees",
+        "attendees"
+      ]
+    }
+  },
+  {
+    "previous": "I remember pain",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember pain",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 7,
+    "proper_names": [
+      "aquitaine"
+    ],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "aquitaine",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember pain",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 6,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember pain",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 7,
+    "proper_names": [
+      "aquitaine"
+    ],
+    "top": {
+      "perfect": [
+        "entertain",
+        "ascertain",
+        "inhumane",
+        "aquitaine",
+        "st-germain",
+        "st-germaine"
+      ],
+      "near": [
+        "overcame"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember sorrow",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 4,
+    "count": 32,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "garofalo"
+      ],
+      "slant": [
+        "avocado",
+        "eldorado",
+        "desperado",
+        "alejandro",
+        "alessandro",
+        "d'alessandro",
+        "giancarlo",
+        "cristiano"
+      ]
+    }
+  },
+  {
+    "previous": "I remember sorrow",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 37,
+    "proper_names": [
+      "colorado",
+      "santiago",
+      "marciano",
+      "galliano",
+      "mexicano"
+    ],
+    "top": {
+      "perfect": [],
+      "near": [
+        "garofalo"
+      ],
+      "slant": [
+        "colorado",
+        "santiago",
+        "avocado",
+        "eldorado",
+        "marciano",
+        "desperado",
+        "galliano",
+        "mexicano"
+      ]
+    }
+  },
+  {
+    "previous": "I remember sorrow",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 4,
+    "count": 32,
+    "proper_names": [],
+    "top": {
+      "perfect": [],
+      "near": [
+        "garofalo"
+      ],
+      "slant": [
+        "avocado",
+        "eldorado",
+        "desperado",
+        "alejandro",
+        "alessandro",
+        "d'alessandro",
+        "giancarlo",
+        "cristiano"
+      ]
+    }
+  },
+  {
+    "previous": "I remember sorrow",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 37,
+    "proper_names": [
+      "colorado",
+      "santiago",
+      "marciano",
+      "galliano",
+      "mexicano"
+    ],
+    "top": {
+      "perfect": [],
+      "near": [
+        "garofalo"
+      ],
+      "slant": [
+        "colorado",
+        "santiago",
+        "avocado",
+        "eldorado",
+        "marciano",
+        "desperado",
+        "galliano",
+        "mexicano"
+      ]
+    }
+  },
+  {
+    "previous": "I remember sound",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 33,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "comprehend",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember sound",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 34,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "comprehend",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember sound",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 33,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember sound",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 34,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember ground",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 33,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "comprehend",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember ground",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 34,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "comprehend",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember ground",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 33,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember ground",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 34,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "ultrasound",
+        "workaround"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "disallowed",
+        "disavowed",
+        "understand",
+        "recommend",
+        "self-contained",
+        "entertained",
+        "correspond"
+      ]
+    }
+  },
+  {
+    "previous": "I remember cold",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "uncontrolled",
+        "oversold"
+      ],
+      "near": [],
+      "slant": [
+        "undisclosed",
+        "decomposed",
+        "unopposed",
+        "predisposed",
+        "juxtaposed",
+        "overflowed",
+        "overrode",
+        "diagnosed"
+      ]
+    }
+  },
+  {
+    "previous": "I remember cold",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "uncontrolled",
+        "oversold"
+      ],
+      "near": [],
+      "slant": [
+        "undisclosed",
+        "decomposed",
+        "unopposed",
+        "predisposed",
+        "juxtaposed",
+        "overflowed",
+        "overrode",
+        "diagnosed"
+      ]
+    }
+  },
+  {
+    "previous": "I remember cold",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "uncontrolled",
+        "oversold"
+      ],
+      "near": [],
+      "slant": [
+        "undisclosed",
+        "decomposed",
+        "unopposed",
+        "predisposed",
+        "juxtaposed",
+        "overflowed",
+        "overrode",
+        "diagnosed"
+      ]
+    }
+  },
+  {
+    "previous": "I remember cold",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 18,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "uncontrolled",
+        "oversold"
+      ],
+      "near": [],
+      "slant": [
+        "undisclosed",
+        "decomposed",
+        "unopposed",
+        "predisposed",
+        "juxtaposed",
+        "overflowed",
+        "overrode",
+        "diagnosed"
+      ]
+    }
+  },
+  {
+    "previous": "I remember fall",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 15,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "reinstall",
+        "uninstall"
+      ],
+      "near": [
+        "anymore",
+        "superstar",
+        "underscore",
+        "guarantor",
+        "heretofore",
+        "abattoir",
+        "anti-war",
+        "antiwar"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fall",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 19,
+    "proper_names": [
+      "montreal",
+      "senegal",
+      "wiesenthal",
+      "livermore"
+    ],
+    "top": {
+      "perfect": [
+        "montreal",
+        "senegal",
+        "reinstall",
+        "wiesenthal",
+        "uninstall"
+      ],
+      "near": [
+        "anymore",
+        "superstar",
+        "underscore",
+        "livermore",
+        "guarantor",
+        "heretofore",
+        "abattoir",
+        "anti-war"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fall",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 15,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "reinstall",
+        "uninstall"
+      ],
+      "near": [
+        "anymore",
+        "superstar",
+        "underscore",
+        "guarantor",
+        "heretofore",
+        "abattoir",
+        "anti-war",
+        "antiwar"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fall",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 19,
+    "proper_names": [
+      "montreal",
+      "senegal",
+      "wiesenthal",
+      "livermore"
+    ],
+    "top": {
+      "perfect": [
+        "montreal",
+        "senegal",
+        "reinstall",
+        "wiesenthal",
+        "uninstall"
+      ],
+      "near": [
+        "anymore",
+        "superstar",
+        "underscore",
+        "livermore",
+        "guarantor",
+        "heretofore",
+        "abattoir",
+        "anti-war"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember down",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": false,
+    "needed": 3,
+    "count": 20,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "around",
+        "top-down",
+        "run-down",
+        "town",
+        "brown",
+        "crown",
+        "downtown",
+        "clown"
+      ],
+      "near": [
+        "guillaume"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember down",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": false,
+    "needed": 3,
+    "count": 22,
+    "proper_names": [
+      "browne",
+      "baum"
+    ],
+    "top": {
+      "perfect": [
+        "around",
+        "top-down",
+        "run-down",
+        "town",
+        "brown",
+        "crown",
+        "downtown",
+        "clown"
+      ],
+      "near": [
+        "baum",
+        "guillaume"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember down",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": false,
+    "needed": 3,
+    "count": 20,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "around",
+        "top-down",
+        "run-down",
+        "town",
+        "brown",
+        "crown",
+        "downtown",
+        "clown"
+      ],
+      "near": [
+        "guillaume"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember down",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": false,
+    "needed": 3,
+    "count": 22,
+    "proper_names": [
+      "browne",
+      "baum"
+    ],
+    "top": {
+      "perfect": [
+        "around",
+        "top-down",
+        "run-down",
+        "town",
+        "brown",
+        "crown",
+        "downtown",
+        "clown"
+      ],
+      "near": [
+        "baum",
+        "guillaume"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember back",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 19,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "post-attack"
+      ],
+      "near": [
+        "overlap",
+        "rat-a-tat",
+        "tit-for-tat",
+        "inmarsat"
+      ],
+      "slant": [
+        "antitank",
+        "interact",
+        "unsurpassed",
+        "unattached",
+        "unabashed",
+        "reenact",
+        "refinanced",
+        "inexact"
+      ]
+    }
+  },
+  {
+    "previous": "I remember back",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 20,
+    "proper_names": [
+      "gujarat"
+    ],
+    "top": {
+      "perfect": [
+        "post-attack"
+      ],
+      "near": [
+        "overlap",
+        "gujarat",
+        "rat-a-tat",
+        "tit-for-tat",
+        "inmarsat"
+      ],
+      "slant": [
+        "antitank",
+        "interact",
+        "unsurpassed",
+        "unattached",
+        "unabashed",
+        "reenact",
+        "refinanced",
+        "inexact"
+      ]
+    }
+  },
+  {
+    "previous": "I remember back",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 19,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "post-attack"
+      ],
+      "near": [
+        "overlap",
+        "rat-a-tat",
+        "tit-for-tat",
+        "inmarsat"
+      ],
+      "slant": [
+        "antitank",
+        "interact",
+        "unsurpassed",
+        "unattached",
+        "unabashed",
+        "reenact",
+        "refinanced",
+        "inexact"
+      ]
+    }
+  },
+  {
+    "previous": "I remember back",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 20,
+    "proper_names": [
+      "gujarat"
+    ],
+    "top": {
+      "perfect": [
+        "post-attack"
+      ],
+      "near": [
+        "overlap",
+        "gujarat",
+        "rat-a-tat",
+        "tit-for-tat",
+        "inmarsat"
+      ],
+      "slant": [
+        "antitank",
+        "interact",
+        "unsurpassed",
+        "unattached",
+        "unabashed",
+        "reenact",
+        "refinanced",
+        "inexact"
+      ]
+    }
+  },
+  {
+    "previous": "I remember free",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "guarantee",
+        "tennessee",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "jubilee",
+        "absentee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember free",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "hiv",
+      "vip",
+      "acc",
+      "suv",
+      "amd",
+      "atp",
+      "apc",
+      "waikiki"
+    ],
+    "top": {
+      "perfect": [
+        "guarantee",
+        "tennessee",
+        "hiv",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "vip"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember free",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "devotee",
+        "guarantee",
+        "tennessee",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "jubilee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember free",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "hiv",
+      "vip",
+      "acc",
+      "suv",
+      "amd",
+      "atp",
+      "apc",
+      "waikiki"
+    ],
+    "top": {
+      "perfect": [
+        "devotee",
+        "guarantee",
+        "tennessee",
+        "hiv",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember sky",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fbi",
+        "dui",
+        "underlie",
+        "private-eye",
+        "api",
+        "cgi",
+        "csi",
+        "ati"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember sky",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 11,
+    "proper_names": [
+      "mri"
+    ],
+    "top": {
+      "perfect": [
+        "fbi",
+        "mri",
+        "dui",
+        "underlie",
+        "private-eye",
+        "api",
+        "cgi",
+        "csi"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember sky",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fbi",
+        "dui",
+        "underlie",
+        "private-eye",
+        "api",
+        "cgi",
+        "csi",
+        "ati"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember sky",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 11,
+    "proper_names": [
+      "mri"
+    ],
+    "top": {
+      "perfect": [
+        "fbi",
+        "mri",
+        "dui",
+        "underlie",
+        "private-eye",
+        "api",
+        "cgi",
+        "csi"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember clear",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier",
+        "chandelier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember clear",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier",
+        "chandelier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember clear",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "persevere",
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember clear",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "persevere",
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fear",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier",
+        "chandelier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fear",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier",
+        "chandelier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fear",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "persevere",
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fear",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 25,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "persevere",
+        "engineer",
+        "volunteer",
+        "disappear",
+        "pioneer",
+        "interfere",
+        "souvenir",
+        "brigadier"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember mind",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied"
+      ]
+    }
+  },
+  {
+    "previous": "I remember mind",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 44,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied"
+      ]
+    }
+  },
+  {
+    "previous": "I remember mind",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember mind",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 44,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember kind",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied"
+      ]
+    }
+  },
+  {
+    "previous": "I remember kind",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 44,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide",
+        "misapplied"
+      ]
+    }
+  },
+  {
+    "previous": "I remember kind",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 43,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember kind",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 44,
+    "proper_names": [
+      "superfund"
+    ],
+    "top": {
+      "perfect": [
+        "undermined",
+        "redesigned",
+        "intertwined",
+        "undefined",
+        "redefined",
+        "reassigned",
+        "unrefined",
+        "disinclined"
+      ],
+      "near": [],
+      "slant": [
+        "comprehend",
+        "advertised",
+        "circumscribed",
+        "undisguised",
+        "alongside",
+        "nationwide",
+        "coincide",
+        "subdivide"
+      ]
+    }
+  },
+  {
+    "previous": "I remember world",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": false,
+    "needed": 3,
+    "count": 47,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "curled",
+        "hurled",
+        "swirled",
+        "unfurled",
+        "whirled",
+        "twirled",
+        "transworld"
+      ],
+      "near": [],
+      "slant": [
+        "turned",
+        "learned",
+        "returned",
+        "served",
+        "concerned",
+        "confirmed",
+        "earned",
+        "observed"
+      ]
+    }
+  },
+  {
+    "previous": "I remember world",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": false,
+    "needed": 3,
+    "count": 47,
+    "proper_names": [
+      "affirmed"
+    ],
+    "top": {
+      "perfect": [
+        "curled",
+        "hurled",
+        "swirled",
+        "unfurled",
+        "whirled",
+        "twirled",
+        "transworld"
+      ],
+      "near": [],
+      "slant": [
+        "turned",
+        "learned",
+        "returned",
+        "served",
+        "concerned",
+        "confirmed",
+        "earned",
+        "observed"
+      ]
+    }
+  },
+  {
+    "previous": "I remember world",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": false,
+    "needed": 3,
+    "count": 47,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "curled",
+        "hurled",
+        "swirled",
+        "unfurled",
+        "whirled",
+        "twirled",
+        "transworld"
+      ],
+      "near": [],
+      "slant": [
+        "preserved",
+        "urged",
+        "conserved",
+        "surged",
+        "yearned",
+        "spurred",
+        "field",
+        "hold"
+      ]
+    }
+  },
+  {
+    "previous": "I remember world",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": false,
+    "needed": 3,
+    "count": 47,
+    "proper_names": [
+      "affirmed"
+    ],
+    "top": {
+      "perfect": [
+        "curled",
+        "hurled",
+        "swirled",
+        "unfurled",
+        "whirled",
+        "twirled",
+        "transworld"
+      ],
+      "near": [],
+      "slant": [
+        "preserved",
+        "urged",
+        "conserved",
+        "surged",
+        "yearned",
+        "spurred",
+        "field",
+        "hold"
+      ]
+    }
+  },
+  {
+    "previous": "I remember word",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 13,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overheard",
+        "undeterred"
+      ],
+      "near": [],
+      "slant": [
+        "reaffirmed",
+        "unconfirmed",
+        "undisturbed",
+        "unconcerned",
+        "undeserved",
+        "unperturbed",
+        "reconfirmed",
+        "overwork"
+      ]
+    }
+  },
+  {
+    "previous": "I remember word",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "luxembourg"
+    ],
+    "top": {
+      "perfect": [
+        "overheard",
+        "undeterred"
+      ],
+      "near": [
+        "luxembourg"
+      ],
+      "slant": [
+        "reaffirmed",
+        "unconfirmed",
+        "undisturbed",
+        "unconcerned",
+        "undeserved",
+        "unperturbed",
+        "reconfirmed",
+        "overwork"
+      ]
+    }
+  },
+  {
+    "previous": "I remember word",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 13,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "overheard",
+        "undeterred"
+      ],
+      "near": [],
+      "slant": [
+        "reaffirmed",
+        "unconfirmed",
+        "undisturbed",
+        "unconcerned",
+        "undeserved",
+        "unperturbed",
+        "reconfirmed",
+        "overwork"
+      ]
+    }
+  },
+  {
+    "previous": "I remember word",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "luxembourg"
+    ],
+    "top": {
+      "perfect": [
+        "overheard",
+        "undeterred"
+      ],
+      "near": [
+        "luxembourg"
+      ],
+      "slant": [
+        "reaffirmed",
+        "unconfirmed",
+        "undisturbed",
+        "unconcerned",
+        "undeserved",
+        "unperturbed",
+        "reconfirmed",
+        "overwork"
+      ]
+    }
+  },
+  {
+    "previous": "I remember go",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 9,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undergo",
+        "overflow",
+        "taekwondo",
+        "apropos",
+        "hbo",
+        "apo",
+        "clo",
+        "eeo"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember go",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 13,
+    "proper_names": [
+      "ceo",
+      "ufo",
+      "cio",
+      "cfo"
+    ],
+    "top": {
+      "perfect": [
+        "ceo",
+        "undergo",
+        "ufo",
+        "overflow",
+        "cio",
+        "cfo",
+        "taekwondo",
+        "apropos"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember go",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 9,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undergo",
+        "overflow",
+        "taekwondo",
+        "apropos",
+        "hbo",
+        "apo",
+        "clo",
+        "eeo"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember go",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 13,
+    "proper_names": [
+      "ceo",
+      "ufo",
+      "cio",
+      "cfo"
+    ],
+    "top": {
+      "perfect": [
+        "ceo",
+        "undergo",
+        "ufo",
+        "overflow",
+        "cio",
+        "cfo",
+        "taekwondo",
+        "apropos"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember flow",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 9,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undergo",
+        "overflow",
+        "taekwondo",
+        "apropos",
+        "hbo",
+        "apo",
+        "clo",
+        "eeo"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember flow",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 13,
+    "proper_names": [
+      "ceo",
+      "ufo",
+      "cio",
+      "cfo"
+    ],
+    "top": {
+      "perfect": [
+        "ceo",
+        "undergo",
+        "ufo",
+        "overflow",
+        "cio",
+        "cfo",
+        "taekwondo",
+        "apropos"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember flow",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 9,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "undergo",
+        "overflow",
+        "taekwondo",
+        "apropos",
+        "hbo",
+        "apo",
+        "clo",
+        "eeo"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember flow",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 13,
+    "proper_names": [
+      "ceo",
+      "ufo",
+      "cio",
+      "cfo"
+    ],
+    "top": {
+      "perfect": [
+        "ceo",
+        "undergo",
+        "ufo",
+        "overflow",
+        "cio",
+        "cfo",
+        "taekwondo",
+        "apropos"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fire",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": false,
+    "needed": 4,
+    "count": 78,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "higher",
+        "entire",
+        "prior",
+        "require",
+        "desire",
+        "wire",
+        "hire",
+        "acquire"
+      ],
+      "near": [
+        "while",
+        "i'll",
+        "style",
+        "trial",
+        "file",
+        "smile",
+        "mile",
+        "pile"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fire",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": false,
+    "needed": 4,
+    "count": 80,
+    "proper_names": [
+      "nile",
+      "weil",
+      "castile",
+      "pyle",
+      "weill"
+    ],
+    "top": {
+      "perfect": [
+        "higher",
+        "entire",
+        "prior",
+        "require",
+        "desire",
+        "wire",
+        "hire",
+        "acquire"
+      ],
+      "near": [
+        "while",
+        "i'll",
+        "style",
+        "trial",
+        "file",
+        "smile",
+        "mile",
+        "pile"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fire",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": false,
+    "needed": 4,
+    "count": 78,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "desire",
+        "briar",
+        "brier",
+        "squire",
+        "higher",
+        "entire",
+        "prior",
+        "require"
+      ],
+      "near": [
+        "smile",
+        "beguile",
+        "while",
+        "i'll",
+        "style",
+        "trial",
+        "file",
+        "mile"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember fire",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": false,
+    "needed": 4,
+    "count": 80,
+    "proper_names": [
+      "nile",
+      "weil",
+      "castile",
+      "pyle",
+      "weill"
+    ],
+    "top": {
+      "perfect": [
+        "desire",
+        "briar",
+        "brier",
+        "squire",
+        "higher",
+        "entire",
+        "prior",
+        "require"
+      ],
+      "near": [
+        "smile",
+        "beguile",
+        "while",
+        "i'll",
+        "style",
+        "trial",
+        "file",
+        "mile"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember desire",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": false,
+    "needed": 5,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fire",
+        "higher",
+        "entire",
+        "prior",
+        "require",
+        "wire",
+        "hire",
+        "acquire"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember desire",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": false,
+    "needed": 5,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fire",
+        "higher",
+        "entire",
+        "prior",
+        "require",
+        "wire",
+        "hire",
+        "acquire"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember desire",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": false,
+    "needed": 5,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fire",
+        "briar",
+        "brier",
+        "higher",
+        "entire",
+        "prior",
+        "require",
+        "wire"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember desire",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": false,
+    "needed": 5,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fire",
+        "briar",
+        "brier",
+        "higher",
+        "entire",
+        "prior",
+        "require",
+        "wire"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember true",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "misconstrue",
+        "byu",
+        "pas-de-deux"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember true",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "cpu",
+      "timbuktu",
+      "iou",
+      "depardieu"
+    ],
+    "top": {
+      "perfect": [
+        "cpu",
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "timbuktu",
+        "iou"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember true",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "misconstrue",
+        "byu",
+        "pas-de-deux"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember true",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "cpu",
+      "timbuktu",
+      "iou",
+      "depardieu"
+    ],
+    "top": {
+      "perfect": [
+        "cpu",
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "timbuktu",
+        "iou"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember blue",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "misconstrue",
+        "byu",
+        "pas-de-deux"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember blue",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "cpu",
+      "timbuktu",
+      "iou",
+      "depardieu"
+    ],
+    "top": {
+      "perfect": [
+        "cpu",
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "timbuktu",
+        "iou"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember blue",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "misconstrue",
+        "byu",
+        "pas-de-deux"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember blue",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "cpu",
+      "timbuktu",
+      "iou",
+      "depardieu"
+    ],
+    "top": {
+      "perfect": [
+        "cpu",
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "timbuktu",
+        "iou"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember see",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "guarantee",
+        "tennessee",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "jubilee",
+        "absentee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember see",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "hiv",
+      "vip",
+      "acc",
+      "suv",
+      "amd",
+      "atp",
+      "apc",
+      "waikiki"
+    ],
+    "top": {
+      "perfect": [
+        "guarantee",
+        "tennessee",
+        "hiv",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "vip"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember see",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "devotee",
+        "guarantee",
+        "tennessee",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "jubilee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember see",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "hiv",
+      "vip",
+      "acc",
+      "suv",
+      "amd",
+      "atp",
+      "apc",
+      "waikiki"
+    ],
+    "top": {
+      "perfect": [
+        "devotee",
+        "guarantee",
+        "tennessee",
+        "hiv",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember me",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "guarantee",
+        "tennessee",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "jubilee",
+        "absentee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember me",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "hiv",
+      "vip",
+      "acc",
+      "suv",
+      "amd",
+      "atp",
+      "apc",
+      "waikiki"
+    ],
+    "top": {
+      "perfect": [
+        "guarantee",
+        "tennessee",
+        "hiv",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "vip"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember me",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "devotee",
+        "guarantee",
+        "tennessee",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee",
+        "jubilee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember me",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "hiv",
+      "vip",
+      "acc",
+      "suv",
+      "amd",
+      "atp",
+      "apc",
+      "waikiki"
+    ],
+    "top": {
+      "perfect": [
+        "devotee",
+        "guarantee",
+        "tennessee",
+        "hiv",
+        "disagree",
+        "usb",
+        "nominee",
+        "referee"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember you",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "misconstrue",
+        "byu",
+        "pas-de-deux"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember you",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "cpu",
+      "timbuktu",
+      "iou",
+      "depardieu"
+    ],
+    "top": {
+      "perfect": [
+        "cpu",
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "timbuktu",
+        "iou"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember you",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "misconstrue",
+        "byu",
+        "pas-de-deux"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember you",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [
+      "cpu",
+      "timbuktu",
+      "iou",
+      "depardieu"
+    ],
+    "top": {
+      "perfect": [
+        "cpu",
+        "kangaroo",
+        "overdue",
+        "hitherto",
+        "overthrew",
+        "overdo",
+        "timbuktu",
+        "iou"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember stay",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 29,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "dna",
+        "everyday",
+        "anime",
+        "underway",
+        "fiance",
+        "aba",
+        "cabaret",
+        "faraway"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember stay",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "usa",
+      "cia",
+      "epa",
+      "fda",
+      "aaa",
+      "rna",
+      "mba",
+      "monterey",
+      "cabernet",
+      "monterrey",
+      "sba",
+      "piaget",
+      "lyonnais"
+    ],
+    "top": {
+      "perfect": [
+        "usa",
+        "dna",
+        "everyday",
+        "anime",
+        "cia",
+        "epa",
+        "fda",
+        "underway"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember stay",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 29,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "fiance",
+        "dna",
+        "everyday",
+        "anime",
+        "underway",
+        "aba",
+        "cabaret",
+        "faraway"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember stay",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 40,
+    "proper_names": [
+      "usa",
+      "cia",
+      "epa",
+      "fda",
+      "aaa",
+      "rna",
+      "mba",
+      "monterey",
+      "cabernet",
+      "monterrey",
+      "sba",
+      "piaget",
+      "lyonnais"
+    ],
+    "top": {
+      "perfect": [
+        "fiance",
+        "usa",
+        "dna",
+        "everyday",
+        "anime",
+        "cia",
+        "epa",
+        "fda"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember away",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 4,
+    "count": 7,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "ncaa",
+        "ucla",
+        "communique",
+        "cabriolet",
+        "naivete",
+        "papier-mache",
+        "societe"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember away",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 8,
+    "proper_names": [
+      "usda"
+    ],
+    "top": {
+      "perfect": [
+        "ncaa",
+        "ucla",
+        "usda",
+        "communique",
+        "cabriolet",
+        "naivete",
+        "papier-mache",
+        "societe"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember away",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 4,
+    "count": 7,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "ncaa",
+        "ucla",
+        "communique",
+        "cabriolet",
+        "naivete",
+        "papier-mache",
+        "societe"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember away",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 8,
+    "proper_names": [
+      "usda"
+    ],
+    "top": {
+      "perfect": [
+        "ncaa",
+        "ucla",
+        "usda",
+        "communique",
+        "cabriolet",
+        "naivete",
+        "papier-mache",
+        "societe"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember home",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "velodrome",
+        "proteome",
+        "superdome"
+      ],
+      "near": [
+        "overgrown",
+        "overthrown",
+        "overblown",
+        "unbeknown",
+        "bourguignon",
+        "reggaeton",
+        "morricone"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember home",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 11,
+    "proper_names": [
+      "calderon"
+    ],
+    "top": {
+      "perfect": [
+        "velodrome",
+        "proteome",
+        "superdome"
+      ],
+      "near": [
+        "overgrown",
+        "overthrown",
+        "overblown",
+        "calderon",
+        "unbeknown",
+        "bourguignon",
+        "reggaeton",
+        "morricone"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember home",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 10,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "velodrome",
+        "proteome",
+        "superdome"
+      ],
+      "near": [
+        "overgrown",
+        "overthrown",
+        "overblown",
+        "unbeknown",
+        "bourguignon",
+        "reggaeton",
+        "morricone"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember home",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 11,
+    "proper_names": [
+      "calderon"
+    ],
+    "top": {
+      "perfect": [
+        "velodrome",
+        "proteome",
+        "superdome"
+      ],
+      "near": [
+        "overgrown",
+        "overthrown",
+        "overblown",
+        "calderon",
+        "unbeknown",
+        "bourguignon",
+        "reggaeton",
+        "morricone"
+      ],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember alone",
+    "current": "I still",
+    "theme": null,
+    "include_names": false,
+    "fit": false,
+    "needed": 4,
+    "count": 68,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "cologne",
+        "don't",
+        "own",
+        "known",
+        "phone",
+        "well-known",
+        "shown",
+        "stone"
+      ],
+      "near": [
+        "home",
+        "chrome",
+        "dome",
+        "foam",
+        "comb",
+        "roam",
+        "tome",
+        "gnome"
+      ],
+      "slant": [
+        "colm",
+        "holme"
+      ]
+    }
+  },
+  {
+    "previous": "I remember alone",
+    "current": "I still",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 1,
+    "proper_names": [
+      "concepcion"
+    ],
+    "top": {
+      "perfect": [
+        "concepcion"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "I remember alone",
+    "current": "I still",
+    "theme": "love",
+    "include_names": false,
+    "fit": false,
+    "needed": 4,
+    "count": 68,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "cologne",
+        "don't",
+        "own",
+        "known",
+        "phone",
+        "well-known",
+        "shown",
+        "stone"
+      ],
+      "near": [
+        "home",
+        "chrome",
+        "dome",
+        "foam",
+        "comb",
+        "roam",
+        "tome",
+        "gnome"
+      ],
+      "slant": [
+        "colm",
+        "holme"
+      ]
+    }
+  },
+  {
+    "previous": "I remember alone",
+    "current": "I still",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 4,
+    "count": 1,
+    "proper_names": [
+      "concepcion"
+    ],
+    "top": {
+      "perfect": [
+        "concepcion"
+      ],
+      "near": [],
+      "slant": []
+    }
+  },
+  {
+    "previous": "The waves were crashing at my feet",
+    "current": "My heart was skipping",
+    "theme": null,
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "angelique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  },
+  {
+    "previous": "The waves were crashing at my feet",
+    "current": "My heart was skipping",
+    "theme": null,
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 17,
+    "proper_names": [
+      "mozambique",
+      "dominique",
+      "martinique"
+    ],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "mozambique",
+        "dominique",
+        "angelique",
+        "martinique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  },
+  {
+    "previous": "The waves were crashing at my feet",
+    "current": "My heart was skipping",
+    "theme": "love",
+    "include_names": false,
+    "fit": true,
+    "needed": 3,
+    "count": 14,
+    "proper_names": [],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "angelique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  },
+  {
+    "previous": "The waves were crashing at my feet",
+    "current": "My heart was skipping",
+    "theme": "love",
+    "include_names": true,
+    "fit": true,
+    "needed": 3,
+    "count": 17,
+    "proper_names": [
+      "mozambique",
+      "dominique",
+      "martinique"
+    ],
+    "top": {
+      "perfect": [
+        "incomplete",
+        "obsolete",
+        "marguerite",
+        "indiscreet",
+        "non-compete"
+      ],
+      "near": [
+        "mozambique",
+        "dominique",
+        "angelique",
+        "martinique",
+        "veronique"
+      ],
+      "slant": [
+        "unreleased",
+        "guaranteed",
+        "disagreed",
+        "supersede",
+        "intercede",
+        "refereed",
+        "aristide"
+      ]
+    }
+  }
+]

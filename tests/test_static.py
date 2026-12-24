@@ -11666,3 +11666,42 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         expect(page.locator("#padSaved")).to_have_text("Saved")
         expect(page.locator("#pad")).to_have_value(original)
         print("reviewed expression repairs",scope or "primary",result["count"],case)
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_line_helper_proper_names_opt_in_and_lexical_priority_offline(browser,site_url,scope,engine):
+    prev,cur="The waves were crashing at my feet","My heart was skipping"
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=feet")
+        expect(page.locator("#status strong")).to_have_text("feet",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#t-line")
+        page.fill("#prevLine",prev)
+        page.fill("#curLine",cur)
+        names=page.locator("#lineNames")
+        expect(names).not_to_be_checked()
+        page.tap("#lineGo")
+        expect(page.locator("#lineStatus")).to_contain_text("needs 3 more syllables",timeout=30000)
+        words=lambda:page.locator("#lineOut .sugw").evaluate_all("els=>els.map(e=>e.dataset.w)")
+        assert words()[:2]==["incomplete","obsolete"]
+        assert {"non-compete","marguerite"}<=set(words())
+        assert not ({"mozambique","dominique","martinique"} & set(words()))
+        assert names.locator("xpath=..").bounding_box()["height"]>=44
+        names.check()
+        expect(page.locator('#lineOut [data-w="mozambique"]')).to_be_visible(timeout=30000)
+        assert {"mozambique","dominique","martinique"}<=set(words())
+        names.uncheck()
+        expect(page.locator('#lineOut [data-w="mozambique"]')).to_have_count(0,timeout=30000)
+        assert not ({"mozambique","dominique","martinique"} & set(words()))
+        expect(page.locator("#prevLine")).to_have_value(prev)
+        expect(page.locator("#curLine")).to_have_value(cur)
+        for enabled in (False,True):
+            actual=page.evaluate("""async ({prev,cur,enabled})=>{
+              const response=await fetch('api/line?'+new URLSearchParams({prev,line:cur,names:enabled?'1':'0'}));
+              if(!response.ok)throw Error('HTTP '+response.status);
+              return response.json();
+            }""",{"prev":prev,"cur":cur,"enabled":enabled})
+            expected=engine.line_help(prev,cur,include_names=enabled)
+            assert actual==expected
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

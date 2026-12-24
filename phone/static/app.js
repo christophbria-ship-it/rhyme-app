@@ -207,7 +207,7 @@ function offerLineRetry(query,message){
 function lineHelp(){
   const prev=$('#prevLine').value.trim();
   if(!prev){lineSeq++;lastLineResult=null;lastLineQuery=null;lineStatus.dataset.state='error';lineStatus.innerHTML='<div class="err" role="alert">Write the line you want to rhyme with first.</div>';lineOut.innerHTML='';return}
-  return runLine(themeParams(new URLSearchParams({prev,line:$('#curLine').value,limit:'60'})));
+  return runLine(themeParams(new URLSearchParams({prev,line:$('#curLine').value,limit:'60',names:$('#lineNames').checked?'1':'0'})));
 }
 async function runLine(p,retry=false){
   const seq=++lineSeq;
@@ -243,6 +243,7 @@ function renderLine(result){lastLineResult=result;
     :`<div class="empty" id="lineEmpty">No endings found for “${esc(d.end_word)}”. Try a different word at the end of the first line.</div>`)}
 lineOut.addEventListener('click',e=>{const b=e.target.closest('.sugw');if(!b)return;const c=$('#curLine');c.value=(c.value.trim()+' '+b.dataset.w).trim();c.focus();lineHelp()});
 $('#lineGo').addEventListener('click',lineHelp);
+$('#lineNames').addEventListener('change',()=>{if(lastLineQuery&&$('#prevLine').value.trim())lineHelp()});
 ['#prevLine','#curLine'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lineHelp()}}));
 $('#lineSample').addEventListener('click',()=>{$('#prevLine').value='The waves were crashing at my feet';$('#curLine').value='My heart was skipping';lineHelp()});
 // ---------------- lyrics pad ----------------

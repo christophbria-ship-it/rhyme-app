@@ -269,3 +269,6 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
   .pad-editor-tools{grid-column:1;grid-row:2;padding:10px}
   .padgrid>#padLines{grid-column:1;grid-row:3}
 }
+
+/* Optional line-ending vocabulary uses a full-sized touch label. */
+#tab-line .chk:has(#lineNames){display:flex;min-height:44px;align-items:center;width:100%}

@@ -293,7 +293,7 @@ function verifiedCloseCandidates(cd,w){
   }
   return [...scores].map(([c,score])=>[c,0,score]);
 }
-function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];
+function rhymes(q,lineNames=null){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];
   const sort=q.get("sort")||"score";if(!SORTS[sort])return[400,{error:"invalid sort"}];
   const pos=q.get("pos")?q.get("pos").split(","):null;if(pos&&!pos.every(p=>["n","v","adj","adv","interj"].includes(p)))return[400,{error:"invalid pos"}];
   const num=k=>{const v=q.get(k);if(!v)return null;const n=Number(v);if(isNaN(n))throw 0;return n};
@@ -311,10 +311,11 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
     const pool=verified&&tier==="near"?verifiedCloseCandidates(cd,w):cd[tier];
     for(const[c,m,sc]of pool){const inf=W.info.get(c);
       if(verified&&!verifiedResultWord(c))continue;
+      if(lineNames!==null&&(!["dict","derived"].includes(inf.conf)||!/[aeiouy]/.test(c)||(!lineNames&&W.lex.caseOnly.has(c))))continue;
       if(syl&&syl.length&&!syl.includes(inf.syl))continue;if(pos&&!inf.pos.some(p=>pos.includes(p)))continue;
       if(minl&&inf.len<minl)continue;if(maxl&&inf.len>maxl)continue;if(minf!=null&&inf.freq<minf)continue;if(minM&&m<minM)continue;
       items.push({word:c,syllables:inf.syl,freq:inf.freq,pos:inf.pos,len:inf.len,matched_syllables:m,score:sc,conf:inf.conf,themed:!!tset&&tset.has(c)})}
-    let its=tset&&themeOnly?items.filter(x=>x.themed):items;its.sort(SORTS[sort]);if(tset)its.sort((a,b)=>(!a.themed)-(!b.themed));
+    let its=tset&&themeOnly?items.filter(x=>x.themed):items;its.sort(SORTS[sort]);if(lineNames!==null)its.sort((a,b)=>Number(!a.pos.length&&!verifiedResultWord(a.word))-Number(!b.pos.length&&!verifiedResultWord(b.word)));if(tset)its.sort((a,b)=>(!a.themed)-(!b.themed));
     res[tier+"_total"]=its.length;res[tier]=its.slice(0,limit)}
   res.theme=theme;res.themed_total=tset?["perfect","near","slant"].reduce((a,t)=>a+res[t].filter(x=>x.themed).length,0):0;
   res.elapsed_ms=Math.round((performance.now()-t0)*100)/100;return[200,res]}
@@ -571,7 +572,7 @@ function lineHelp(q){const prev=q.get("prev")||"";if(!prev.trim())return[400,{er
   if(!p.words.length)return[400,{error:"previous line has no words"}];
   if(theme&&theme!=="related"&&!W.tsets[theme])return[400,{error:"unknown theme"}];
   const needed=p.syllables-l.syllables,known=p.words.at(-1).known,tiers=["perfect","near","slant"];
-  const call=syl=>{const u=new URLSearchParams({word:p.end,min_freq:"2",limit:String(limit),sort:"score"});if(theme)u.set("theme",theme);if(themeOnly)u.set("theme_only","1");if(syl)u.set("syllables",String(syl));return rhymes(u)};
+  const call=syl=>{const u=new URLSearchParams({word:p.end,min_freq:"2",limit:String(limit),sort:"score"});if(theme)u.set("theme",theme);if(themeOnly)u.set("theme_only","1");if(syl)u.set("syllables",String(syl));return rhymes(u,["1","true"].includes(q.get("names")))};
   const verified=r=>Object.fromEntries(tiers.map(t=>[t,r[t].filter(x=>["dict","derived"].includes(x.conf)&&/[aeiouy]/.test(x.word))]));
   let fit=needed>=1&&known,sug=Object.fromEntries(tiers.map(t=>[t,[]]));
   if(known){let[st,r]=call(fit?needed:null);if(st!==200)return[st,r];sug=verified(r);

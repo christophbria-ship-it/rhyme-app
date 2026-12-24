@@ -191,3 +191,10 @@ def test_line_helper_honors_required_theme(base_url,engine,theme):
     assert actual==engine.line_help(query["prev"],query["line"],theme=theme,theme_only=True)
     rows=[row for tier in actual["suggestions"].values() for row in tier]
     assert rows and all(row["themed"] for row in rows)
+
+@pytest.mark.parametrize("names",["0","1"])
+def test_line_helper_proper_name_api_parity(base_url,engine,names):
+    prev,cur="The waves were crashing at my feet","My heart was skipping"
+    status,body,_=get(base_url,"/api/line?"+urllib.parse.urlencode({"prev":prev,"line":cur,"names":names}))
+    assert status==200
+    assert json.loads(body)==engine.line_help(prev,cur,include_names=names=="1")

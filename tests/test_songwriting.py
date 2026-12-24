@@ -323,3 +323,19 @@ def test_possible_rhyme_combinations_are_optional_and_sound_specific(engine):
     reduced=engine.analyze("to\nwho\nduh\n\na\nsay",combinations=True)["rhyme_combinations"]
     assert [(g["sound"],[m["word"] for m in g["lines"]]) for g in reduced]==[
         ("UW",["to","who"]),("EY",["a","say"])]
+
+def test_line_helper_proper_names_opt_in_and_lexical_priority(engine):
+    prev,cur="The waves were crashing at my feet","My heart was skipping"
+    default=engine.line_help(prev,cur)
+    opted=engine.line_help(prev,cur,include_names=True)
+    by=lambda result:{x["word"] for rows in result["suggestions"].values() for x in rows}
+    assert all(w not in engine.case_only for w in by(default))
+    assert {"mozambique","dominique","martinique"} <= by(opted)-by(default)
+    assert by(default) <= by(opted)
+    assert {"non-compete","incomplete","obsolete","marguerite"} <= by(default)
+    assert [x["word"] for x in default["suggestions"]["perfect"]][:2]==["incomplete","obsolete"]
+    for result in (default,opted):
+        assert result["needed"]==3 and result["fits_count"]
+        assert all(row["syllables"]==3 for rows in result["suggestions"].values() for row in rows)
+    # Normal searches must not inherit this separate helper preference.
+    assert "mozambique" in {x["word"] for x in engine.rhymes("feet",syllables=[3],limit=500)["near"]}
