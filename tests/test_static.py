@@ -4312,6 +4312,14 @@ def test_definition_integrity_retry(browser, site_url, scope):
     expect(retry).to_be_visible()
     expect(page.locator(".senses")).not_to_contain_text("WRONG!!")
     assert retry.bounding_box()["height"] >= 48
+    options=page.get_by_role("button",name="Offline data options",exact=True)
+    expect(options).to_be_visible()
+    assert options.bounding_box()["height"]>=48
+    page.evaluate("""()=>{window.packClicks=0;document.querySelector('#pack').addEventListener('click',()=>window.packClicks++,{capture:true})}""")
+    options.tap()
+    assert page.locator("#devicePanel").evaluate("el=>el.open")
+    expect(page.locator("#devicePanel summary")).to_be_focused()
+    assert page.evaluate("window.packClicks===0")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.context.set_offline(False)
     retry.press("Enter")

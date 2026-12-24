@@ -986,7 +986,21 @@ window.songSheet = (() => {
       box.focus({ preventScroll: true });
       lookup();
     };
-    box.replaceChildren("WordNet unavailable. Check your connection. ", retry);
+    box.replaceChildren("WordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. ", retry);
+    const panel = $("#devicePanel");
+    if (panel) {
+      const options = document.createElement("button");
+      options.type = "button";
+      options.className = "ghost";
+      options.style.minHeight = "48px";
+      options.textContent = "Offline data options";
+      options.onclick = () => {
+        panel.open = true;
+        panel.querySelector("summary")?.focus();
+        panel.scrollIntoView({block:"start"});
+      };
+      box.append(" ", options);
+    }
   }
   function addContractionDetails(box, word) {
     const data = soundData().W.lex.contractions;

@@ -404,7 +404,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 - [x] 14.1 Review from a professional songwriter’s perspective · **P228**
 - [x] 14.2 Review from a professional rapper’s perspective · **P230**
-- [ ] 14.3 Review from a beginner’s perspective
+- [x] 14.3 Review from a beginner’s perspective · **P231**
 - [ ] 14.4 Review from a recording artist’s perspective
 - [ ] 14.5 Review from a mobile accessibility specialist’s perspective
 - [ ] 14.6 Review from a senior software engineer’s perspective
