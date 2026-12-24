@@ -48,6 +48,9 @@ with open(os.path.join(D, "contextual-readings.json"), encoding="utf-8") as sour
     CONTEXTUAL_READINGS = json.load(source)
 with open(os.path.join(D, "performance-readings.json"), encoding="utf-8") as source:
     PERFORMANCE_READINGS = json.load(source)
+with open(os.path.join(D, "informal-spelling-choices.json"), encoding="utf-8") as source:
+    INFORMAL_SPELLING_CHOICES = json.load(source)
+
 
 
 
@@ -103,6 +106,10 @@ INFORMAL_BASES = frozenset("""
     driving striving riding hiding crying flying dreaming screaming missing kissing
     turning burning breaking shaking leaving believing praying staying chasing racing
     loving shoving fucking shitting
+    winning losing planning putting cutting carrying creating lying hoping dying
+    dropping stopping hitting swimming throwing letting adding lifting stating
+    hurting helping holding climbing falling calling pulling washing breathing
+    bleeding biting writing
 """.split())
 
 

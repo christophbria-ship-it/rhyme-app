@@ -648,6 +648,22 @@ window.songSheet = (() => {
         (notes.length ? "<br>" + esc(notes.join(" · ")) : "") +
         (data.activePerformance ? '<br><a target="_blank" rel="noopener noreferrer" href="'+esc(data.activePerformance.url)+'">Pronunciation evidence</a>' : "");
       if (offline || phraseError) offerRetry(word);
+      for(const {label,value:choice,reset,hint,source} of data.spellingChoices||[]){
+        if(filter.clean&&SoundSearch.hasProfanity(label))continue;
+        const button=document.createElement("button");
+        button.className="ghost";button.textContent=reset?"Use original reading":"Read as "+label;
+        button.style.minHeight="48px";button.style.maxWidth="100%";button.style.overflowWrap="anywhere";
+        button.onclick=()=>{$("#readAs").value=choice;$("#readAs").dispatchEvent(new Event("input"));search({lookupMeaning:false})};
+        if(hint){
+          const note=document.createElement("div"); note.textContent=hint;
+          note.id="reading-hint-"+status.querySelectorAll("button").length;
+          button.setAttribute("aria-describedby",note.id);status.append(note);
+          if(source){
+            const link=document.createElement("a");link.href=source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Spelling reference";note.append(" ",link);
+          }
+        }
+        status.append(" ",button);
+      }
       if (!rows.length)
         results.innerHTML =
           '<p id="empty">' +

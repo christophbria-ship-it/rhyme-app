@@ -710,7 +710,7 @@ window.songSheet = (() => {
         .filter(choice => choice !== (filter.readAs || data.reading))
         .map(choice => ({label:choice, value:choice}));
       choices.push(...(data.spellingChoices || []));
-      for (const {label, value:choice, reset, hint} of choices) {
+      for (const {label, value:choice, reset, hint, source} of choices) {
         if (filter.clean && SoundSearch.hasProfanity(label)) continue;
         const button = document.createElement("button");
         button.className = "ghost";
@@ -729,6 +729,9 @@ window.songSheet = (() => {
           note.id = "reading-hint-" + status.querySelectorAll("button").length;
           button.setAttribute("aria-describedby", note.id);
           status.append(note);
+          if(source){
+            const link=document.createElement("a");link.href=source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Spelling reference";note.append(" ",link);
+          }
         }
         status.append(" ", button);
       }

@@ -167,6 +167,7 @@ def test_informal_verb_readings(engine, a, b):
 def test_reviewed_bare_performances(engine):
     forms = """drivin strivin ridin hidin cryin flyin dreamin screamin missin kissin
                turnin burnin breakin shakin leavin believin prayin stayin racin shovin shittin""".split()
+    forms += "winnin losin plannin puttin cuttin carryin creatin lyin hopin dyin droppin stoppin hittin swimmin throwin lettin addin hurtin helpin holdin climbin callin washin breathin bleedin bitin writin".split()
     double = {root + ending for root in ("could", "should", "would") for ending in ("ntve", "n'tve", "nt've")}
     compounds = {"rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"}
     assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms) | double | compounds

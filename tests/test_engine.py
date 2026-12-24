@@ -852,3 +852,29 @@ def test_double_contraction_performance_readings_are_not_dictionary_variants(eng
         assert [c["phones"].endswith(" V") for c in choices]==[False,False,True,False]
         assert reference["url"].startswith("https://") and "syllabic" in reference["note"]
         assert engine.word_info(word)["syllables"]==3
+
+
+def test_bare_informal_verb_and_name_collisions(engine):
+    from build_index import INFORMAL_SPELLING_CHOICES, INFORMAL_BASES, REVIEWED_WORDS
+    assert len(INFORMAL_SPELLING_CHOICES)==9
+    collision={"chasin":["CH AE1 S IH0 N"],"lovin":["L OW1 V IH0 N"],
+               "talkin":["T AA1 K AH0 N"],"fallin":["F AE1 L IH0 N"],
+               "pullin":["P UH1 L IH0 N"],"rollin":["R AA1 L IH0 N"],
+               "liftin":["L IH1 F T IH0 N"],"statin":["S T AE1 T IH0 N","S T AE1 T AH0 N"],
+               "fuckin":["F AH1 K IH0 N"]}
+    for word,ref in INFORMAL_SPELLING_CHOICES.items():
+        assert word not in engine.lookup_aliases
+        assert engine.info[word]["prons"]==collision[word]
+        assert engine.word_info(word)["norm"]==word
+        assert ref["target"] in engine.info and engine.verified_result_word(ref["target"])
+        assert ref["url"].startswith("https://")
+    assert engine.info["statins"]["prons"]==["S T AE1 T IH0 N Z","S T AE1 T AH0 N Z"]
+    assert engine.verified_result_word("statin") and engine.verified_result_word("fuckin")
+    assert REVIEWED_WORDS["statin"]["excluded_phones"]==["S T EY1 T IH0 N"]
+    for bare in ("singin","payin","shootin"):
+        assert engine.lookup_aliases[bare]==bare+"'"
+    for word in ("ceilin'","sprin'","zzqxwinnin"):
+        assert not engine.word_info(word)["known"]
+    # Preserve both independently attested readings of ambiguous base verbs.
+    assert engine.info["puttin'"]["prons"]==["P AH1 T IH0 N","P UH1 T IH0 N"]
+    assert engine.info["carryin'"]["prons"]==["K AE1 R IY0 IH0 N","K EH1 R IY0 IH0 N"]

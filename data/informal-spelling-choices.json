@@ -1,0 +1,56 @@
+{
+  "chasin": {
+    "target": "chasin'",
+    "base": "chasing",
+    "url": "https://humanrights.columbia.edu/directory/noah-b-chasin",
+    "hint": "Existing dictionary/name spelling retained; choose the informal verb only if intended."
+  },
+  "lovin": {
+    "target": "lovin'",
+    "base": "loving",
+    "url": "https://www.jmu.edu/mathstat/people/faculty-emeritus/lovin-louann.shtml",
+    "hint": "Existing dictionary/name spelling retained; choose the informal verb only if intended."
+  },
+  "talkin": {
+    "target": "talkin'",
+    "base": "talking",
+    "url": "https://www.govinfo.gov/content/pkg/CRI-1991/html/CRI-1991-TALKIN-PAMELA.htm",
+    "hint": "Existing dictionary/name spelling retained; choose the informal verb only if intended."
+  },
+  "fallin": {
+    "target": "fallin'",
+    "base": "falling",
+    "url": "https://history.house.gov/People/Detail/13553",
+    "hint": "Existing dictionary/name spelling retained; choose the informal verb only if intended."
+  },
+  "pullin": {
+    "target": "pullin'",
+    "base": "pulling",
+    "url": "https://apa.lsu.edu/physics/people/faculty/pullin.php",
+    "hint": "Existing dictionary/name spelling retained; choose the informal verb only if intended."
+  },
+  "rollin": {
+    "target": "rollin'",
+    "base": "rolling",
+    "url": "https://www.bethel.edu/academics/faculty/king-rollin",
+    "hint": "Existing dictionary/name spelling retained; choose the informal verb only if intended."
+  },
+  "liftin": {
+    "target": "liftin'",
+    "base": "lifting",
+    "url": "https://www2.hunter.cuny.edu/pending-migration/communications/at-hunter-spring-2013.pdf#page=10",
+    "hint": "Existing dictionary/name spelling retained; choose the informal verb only if intended."
+  },
+  "statin": {
+    "target": "statin'",
+    "base": "stating",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/statin",
+    "hint": "Statin is a medication; choose the informal verb only if intended. Different vowel."
+  },
+  "fuckin": {
+    "target": "fuckin'",
+    "base": "fucking",
+    "url": "https://en.wiktionary.org/wiki/fuckin",
+    "hint": "Vulgar informal spelling already has the same documented sounds. Apostrophe choice is optional."
+  }
+}

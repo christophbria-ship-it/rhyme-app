@@ -4826,5 +4826,48 @@
     "meaning": "A brand name used for table tennis; as a verb, to move or transfer repeatedly back and forth.",
     "source": "Cambridge Dictionary; CMUdict",
     "url": "https://dictionary.cambridge.org/dictionary/english/ping-pong"
+  },
+  "statin": {
+    "phones": "S T AE1 T IH0 N",
+    "alternate_phones": [
+      "S T AE1 T AH0 N"
+    ],
+    "excluded_phones": [
+      "S T EY1 T IH0 N"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Medical vocabulary",
+    "meaning": "A member of a class of medicines used to lower cholesterol.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/statin"
+  },
+  "statins": {
+    "phones": "S T AE1 T IH0 N Z",
+    "alternate_phones": [
+      "S T AE1 T AH0 N Z"
+    ],
+    "excluded_phones": [
+      "S T EY1 T IH0 N Z"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Medical vocabulary · plural",
+    "meaning": "Plural of statin.",
+    "source": "Cambridge Dictionary; Collins English Dictionary · regular voiced plural",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/statin"
+  },
+  "fuckin": {
+    "phones": "F AH1 K IH0 N",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Vulgar colloquial spelling",
+    "meaning": "Informal spelling of fucking, used as a verb form or emphatic modifier.",
+    "source": "Wiktionary (English); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/fuckin"
   }
 }

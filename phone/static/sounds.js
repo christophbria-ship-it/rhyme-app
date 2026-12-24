@@ -108,6 +108,23 @@ window.SoundSearch = (() => {
     }
     return { tokens, last, variants, missing, informal, estimated, finalStart, ...(restored ? {reading:tokens.join(" ")} : {}) };
   }
+  const alternateFor=(word,W)=>W.lex.informalChoices[word]?.target;
+  function readingChoices(query, selected, W) {
+    const base=query.tokens,current=selected?.tokens||base;
+    if(!base.length||query.missing.length||query.estimated||current.length!==base.length||
+      current.some((w,i)=>w!==base[i]&&alternateFor(base[i],W)!==w))return;
+    const choices=[];
+    for(let i=0;i<base.length;i++){
+      const ref=W.lex.informalChoices[base[i]],other=ref?.target;
+      if(!other||!["dict","derived"].includes(W.info.get(other)?.conf)||(base.length>8&&i!==base.length-1))continue;
+      const next=current.slice();next[i]=current[i]===other?base[i]:other;
+      const reset=next.every((w,j)=>w===base[j]);
+      choices.push({hint:ref.hint,source:ref.url,label:base.length>8?next[i]:next.join(" "),value:reset?"":next.join(" "),reset});
+    }
+    if(!choices.length)return;
+    query.spellingChoices=choices;
+    if(selected){query.tokens=current;query.last=selected.last;query.reading=current.join(" ")}
+  }
   const stress = (p) =>
     p
       .filter((x) => /\d/.test(x))
@@ -213,17 +230,21 @@ window.SoundSearch = (() => {
       query.informal = true;
       query.reading = reading;
     }
+    const writtenEnd=query.last;
     let alt = null;
     if (o.readAs?.trim()) {
       alt = resolve(o.readAs, W);
       if (alt.missing.length || alt.estimated || !alt.variants.length)
         throw Error("Use known words in the Read as field or clear it.");
+      readingChoices(query,alt,W);
       query.variants = alt.variants;
       query.finalStart = alt.finalStart;
       query.estimated = false;
       query.informal = true;
       query.missing = [];
     }
+    if(!alt) readingChoices(query,null,W);
+    const selfEnding=w=>w===query.last||w===writtenEnd||w===alt?.last;
     const { variants, last } = query,
       rows = new Map(),
       mode = o.mode || "Rhymes only",
@@ -330,7 +351,7 @@ window.SoundSearch = (() => {
               !chunk.variants.length ||
               chunk.estimated ||
               chunk.missing.length ||
-              chunk.last === last
+              selfEnding(chunk.last)
             )
               continue;
             pool.set(word, {
@@ -443,7 +464,7 @@ window.SoundSearch = (() => {
             !["a", "i"].includes(word)) ||
           (word.startsWith("'") && !o.names) ||
           word === query.tokens.join(" ") ||
-          parts.at(-1) === last ||
+          selfEnding(parts.at(-1)) ||
           (o.clean && hasProfanity(word))
         )
           continue;
@@ -766,5 +787,5 @@ window.SoundSearch = (() => {
       Number(writtenWords.has(b)) - Number(writtenWords.has(a)) ||
       W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
-  return { run, stress, resolve, hasProfanity };
+  return { run, stress, resolve, hasProfanity, alternateSpelling:word=>alternateFor(word,window.soundData().W) };
 })();

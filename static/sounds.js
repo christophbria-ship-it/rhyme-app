@@ -574,15 +574,16 @@ window.SoundSearch = (() => {
     ["talkin", "talkin'"], ["whats", "what's"],
   ]);
 
+  const alternateFor=(word,W)=>W.lex.informalChoices[word]?.target||ambiguous.get(word);
   function readingChoices(query, selected, W) {
     const base = query.tokens;
     if (!base.length || query.missing.length || query.estimated) return;
     const current = selected?.tokens || base;
     if (current.length !== base.length || current.some((word, i) =>
-        word !== base[i] && ambiguous.get(base[i]) !== word)) return;
+        word !== base[i] && alternateFor(base[i],W) !== word)) return;
     const choices = [];
     for (let i = 0; i < base.length; i++) {
-      const other = ambiguous.get(base[i]);
+      const other = alternateFor(base[i],W);
       if (!other || !["dict", "derived"].includes(W.info.get(other)?.conf)) continue;
       // Keep long verses out of button labels. The ending still has a choice.
       if (base.length > 8 && i !== base.length - 1) continue;
@@ -593,9 +594,10 @@ window.SoundSearch = (() => {
       const from = example(current[i]), to = example(next[i]);
       const same = from && to && W.info.get(current[i]).prons[0].join(" ") ===
         W.info.get(next[i]).prons[0].join(" ");
-      const hint = from && to ? "Word " + (i + 1) + " · “" + from + "” → “" + to + "”" +
-        (same ? " · same recorded sounds" : " · different recorded sounds") : "";
-      choices.push({ hint, label: base.length > 8 ? next[i] : next.join(" "),
+      const review=W.lex.informalChoices[base[i]];
+      const hint = review?.hint || (from && to ? "Word " + (i + 1) + " · “" + from + "” → “" + to + "”" +
+        (same ? " · same recorded sounds" : " · different recorded sounds") : "");
+      choices.push({ hint, source:review?.url, label: base.length > 8 ? next[i] : next.join(" "),
         value: reset ? "" : next.join(" "), reset });
     }
     if (!choices.length) return;
@@ -1359,5 +1361,5 @@ window.SoundSearch = (() => {
       Number(writtenWords.has(b)) - Number(writtenWords.has(a)) ||
       W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
-  return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => word === "'n" ? "n" : ambiguous.get(word) };
+  return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => word === "'n" ? "n" : alternateFor(word,window.soundData().W) };
 })();

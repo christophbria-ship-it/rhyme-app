@@ -658,7 +658,7 @@ Based on 86ef42b. Three local passes of 19 browser cases plus six widths each. S
 Based on fd27dd5. Three local passes of 20 browser cases each, including overlapping searches, plus three runs of 100 edits on a 2,000-line draft. See [acceptance evidence](acceptance.md). This covers static personal search and its persisted selection list.
 
 - [x] 17.62 Recognize 22 reviewed informal verb endings with explicit apostrophes in search, pad schemes and internal rhyme detection. · **P50**
-- [ ] 17.63 Review bare informal verb spellings, ambiguous names and further performed variants without overwriting reliable readings.
+- [x] 17.63 Review bare informal verb spellings, ambiguous names and further performed variants without overwriting reliable readings. · **P195**
 - [x] 17.64 Prevent the single-worker server from scanning the startup index during the first request batch in the 220-request replay. · **P50**
 - [x] 17.65 Investigate collection pauses for standalone Engine users without changing garbage collection globally in an embedding application. · **P82**
 

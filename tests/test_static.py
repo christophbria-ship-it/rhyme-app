@@ -6810,7 +6810,7 @@ def test_reviewed_contractions_are_verified_without_rewriting_ambiguous_spelling
 def test_reviewed_derived_performance_readings_across_formats(browser, site_url, engine, scope):
     from build_index import INFORMAL_BASES, DOUBLE_CONTRACTIONS
     expected={}
-    assert len(INFORMAL_BASES)==24 and len(DOUBLE_CONTRACTIONS)==3
+    assert len(INFORMAL_BASES)==55 and len(DOUBLE_CONTRACTIONS)==3
     for base in INFORMAL_BASES:
         target=base[:-1]+"'"
         entry=engine.info[target]
@@ -9672,4 +9672,67 @@ def test_explicit_double_contraction_performance_offline(browser,site_url,engine
             page.locator("#padReadings summary").tap()
             page.select_option("#readingLine","0")
             expect(page.locator("#readingSound")).to_have_value(json.dumps({"norm":"shouldn't've","phones":"SH UH1 D N AH0"},separators=(",",":")))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_bare_informal_choices_preserve_names_and_words(browser,site_url,engine,scope):
+    from build_index import INFORMAL_SPELLING_CHOICES
+    with browser.new_context(viewport={"width":320,"height":790},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=statin")
+        expect(page.locator("#status strong")).to_have_text("statin",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for word,ref in INFORMAL_SPELLING_CHOICES.items():
+            got=page.evaluate("""async ([word,ref])=>{
+                const base=await SoundSearch.run(word,{kind:"Words",range:0});
+                const alt=await SoundSearch.run(word,{kind:"Words",range:0,readAs:ref.target});
+                const phrase=await SoundSearch.run("keep "+word,{kind:"Words",range:0});
+                const api=async choice=>(await (await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:word,readings:choice?{0:{0:{norm:ref.target,phones:choice}}}:undefined})})).json());
+                return {base:base.variants.map(p=>p.join(" ")),alt:alt.variants.map(p=>p.join(" ")),
+                    choice:base.spellingChoices,reset:alt.spellingChoices,phrase:phrase.spellingChoices,
+                    self:alt.rows.some(x=>[word,ref.target].includes(x.word)),
+                    raw:(await api(null)).lines[0].words[0].norm,selected:(await api(alt.variants[0].join(" "))).lines[0].words[0].norm};
+            }""",[word,ref])
+            assert got["base"]==engine.info[word]["prons"],word
+            assert got["alt"]==engine.info[ref["target"]]["prons"],word
+            assert got["choice"][0]["value"]==ref["target"] and got["choice"][0]["source"]==ref["url"],word
+            assert got["reset"][0]["reset"] and got["phrase"][0]["value"]=="keep "+ref["target"],word
+            assert not got["self"] and got["raw"]==word and got["selected"]==ref["target"],word
+        button=page.get_by_role("button",name="Read as statin'")
+        expect(button).to_be_visible()
+        expect(page.get_by_role("link",name="Spelling reference")).to_have_attribute("href",INFORMAL_SPELLING_CHOICES["statin"]["url"])
+        expect(page.locator("#status")).to_contain_text("medication")
+        button.tap()
+        expect(page.locator("#status")).to_contain_text("Read as statin'")
+        expect(page.locator("#q")).to_have_value("statin")
+        expect(page.locator('#results [data-w="waitin\'"]')).to_be_visible(timeout=30000)
+        page.reload()
+        expect(page.get_by_role("button",name="Use original reading")).to_be_visible(timeout=30000)
+        page.get_by_role("button",name="Use original reading").tap()
+        expect(page.get_by_role("button",name="Read as statin'")).to_be_visible(timeout=30000)
+        page.evaluate("""async ()=>{
+            for(const word of ["singin","payin","shootin","losin","dyin","breathin","writin"]){
+                const a=await SoundSearch.run(word,{kind:"Words",range:0}),b=await SoundSearch.run(word+"'",{kind:"Words",range:0});
+                if(JSON.stringify(a.variants)!==JSON.stringify(b.variants)||a.last!==b.last)throw Error(word);
+            }
+            const a=await SoundSearch.run("fuckin",{kind:"Words",range:100,clean:true});
+            if(a.rows.some(r=>SoundSearch.hasProfanity(r.word)))throw Error("Clean filter");
+        }""")
+        if not scope:
+            page.tap("#t-pad")
+            original="statin\nwaitin'"
+            page.fill("#pad",original)
+            expect(page.locator("#scheme")).not_to_have_text("Scheme AA")
+            page.locator("#padReadings summary").tap()
+            page.select_option("#readingLine","0")
+            target=page.locator("#readingSound option").last
+            expect(target).to_contain_text("statin'")
+            page.select_option("#readingSound",index=page.locator("#readingSound option").count()-1)
+            expect(page.locator("#scheme")).to_have_text("Scheme AA",timeout=30000)
+            page.reload()
+            page.tap("#t-pad")
+            expect(page.locator("#pad")).to_have_value(original)
+            expect(page.locator("#scheme")).to_have_text("Scheme AA",timeout=30000)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
