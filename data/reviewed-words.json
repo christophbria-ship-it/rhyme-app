@@ -4520,5 +4520,311 @@
     "meaning": "Spending leisure time socializing; also applying lime in general English.",
     "source": "Collins English Dictionary",
     "url": "https://www.collinsdictionary.com/dictionary/english/lime"
+  },
+  "alltime": {
+    "phones": "AO1 L T AY2 M",
+    "pos": [
+      "adj"
+    ],
+    "register": "Rare closed spelling",
+    "meaning": "Across the whole recorded history.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/alltime"
+  },
+  "brandnew": {
+    "phones": "B R AE1 N D N UW2",
+    "pos": [
+      "adj"
+    ],
+    "register": "Rare literary closed spelling",
+    "meaning": "Completely new or unused.",
+    "source": "Wiktionary brand new (1948 Capote citation); Cambridge; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/brand_new"
+  },
+  "builtin": {
+    "phones": "B IH1 L T IH2 N",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Integrated into something from the start; a function already provided by a system.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/builtin"
+  },
+  "clearcut": {
+    "phones": "K L IH1 R K AH2 T",
+    "pos": [
+      "adj",
+      "n",
+      "v"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Unambiguous; a tract harvested of its trees; to remove the trees across a tract.",
+    "source": "Wiktionary; Collins; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/clearcut"
+  },
+  "dropoff": {
+    "phones": "D R AA1 P AO2 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "A decrease, steep descent, or delivery to a destination.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/dropoff"
+  },
+  "exboyfriend": {
+    "phones": "EH2 K S B OY1 F R EH2 N D",
+    "pos": [
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "A former boyfriend.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/exboyfriend"
+  },
+  "failsafe": {
+    "phones": "F EY1 L S EY2 F",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Designed to limit harm if a fault occurs; a protective mechanism for such faults.",
+    "source": "American Heritage Dictionary; CMUdict",
+    "url": "https://www.ahdictionary.com/word/search.html?q=failsafe"
+  },
+  "fulltime": {
+    "phones": "F UH1 L T AY2 M",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Occupying the normal complete working schedule, or working that schedule.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/fulltime"
+  },
+  "highspeed": {
+    "phones": "HH AY1 S P IY2 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Operating or traveling at great speed.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/highspeed"
+  },
+  "inlaw": {
+    "phones": "IH2 N L AO1",
+    "pos": [
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "A relative through marriage.",
+    "source": "Wiktionary; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/inlaw",
+    "alternate_phones": [
+      "IH1 N L AO2"
+    ]
+  },
+  "lefthand": {
+    "phones": "L EH2 F T HH AE1 N D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "On the left or intended for use with the left hand.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/lefthand"
+  },
+  "lefthanded": {
+    "phones": "L EH2 F T HH AE1 N D IH0 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Favoring the left hand, or designed for its use.",
+    "source": "Wiktionary; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/lefthanded"
+  },
+  "leftwinger": {
+    "phones": "L EH1 F T W IH2 NG ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "A person on the political left; a player on the left flank.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/leftwinger"
+  },
+  "longrange": {
+    "phones": "L AO1 NG R EY2 N JH",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Extending far in distance or time.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/longrange"
+  },
+  "longterm": {
+    "phones": "L AO1 NG T ER2 M",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Extending over a substantial period.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/longterm"
+  },
+  "manmade": {
+    "phones": "M AE1 N M EY1 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Produced by people rather than occurring naturally.",
+    "source": "Collins; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/man-made"
+  },
+  "mixup": {
+    "phones": "M IH1 K S AH2 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "A misunderstanding or mistaken interchange.",
+    "source": "Wiktionary; Merriam-Webster Scrabble dictionary; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/mixup",
+    "excluded_phones": [
+      "M IH1 K S AH0 P"
+    ]
+  },
+  "oldfashioned": {
+    "phones": "OW2 L D F AE1 SH AH0 N D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Rare closed spelling",
+    "meaning": "Following earlier tastes or customs.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/oldfashioned"
+  },
+  "pingpong": {
+    "phones": "P IH1 NG P AO2 NG",
+    "alternate_phones": [
+      "P IH1 NG P AA2 NG"
+    ],
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Trademark noun · ordinary verb",
+    "meaning": "A brand name used for table tennis; as a verb, to move or transfer repeatedly back and forth.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ping-pong"
+  },
+  "realtime": {
+    "phones": "R IY1 AH0 L T AY2 M",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Keeping pace with events as they happen.",
+    "source": "Wiktionary; Cambridge; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/realtime",
+    "alternate_phones": [
+      "R IY1 L T AY2 M"
+    ]
+  },
+  "redhanded": {
+    "phones": "R EH1 D HH AE2 N D IH0 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Guilty in the immediate act, as indicated by visible evidence.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/redhanded"
+  },
+  "righthand": {
+    "phones": "R AY0 T HH AE1 N D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "On the right or intended for use with the right hand.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/righthand"
+  },
+  "righthanded": {
+    "phones": "R AY0 T HH AE1 N D IH0 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Attested closed spelling",
+    "meaning": "Favoring the right hand, or designed for its use.",
+    "source": "Wordnik; Cambridge corpus; CMUdict",
+    "url": "https://www.wordnik.com/words/righthanded"
+  },
+  "shortlived": {
+    "phones": "SH AO1 R T L IH1 V D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "Lasting for only a brief period.",
+    "source": "Wiktionary; American Heritage Dictionary; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/shortlived",
+    "alternate_phones": [
+      "SH AO1 R T L AY1 V D"
+    ]
+  },
+  "shortterm": {
+    "phones": "SH AO1 R T T ER2 M",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Uncommon closed spelling",
+    "meaning": "Covering a limited period rather than an extended one.",
+    "source": "Wiktionary (closed spelling); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/shortterm"
+  },
+  "standup": {
+    "phones": "S T AE1 N D AH2 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "A form of solo comedy, or a brief meeting conventionally held standing.",
+    "source": "Wiktionary; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/standup"
+  },
+  "todo": {
+    "phones": "T UW2 D UW1",
+    "pos": [
+      "n"
+    ],
+    "register": "Closed compound variant",
+    "meaning": "An action still to be completed, especially on a task list.",
+    "source": "Wiktionary English; CMUdict",
+    "url": "https://en.wiktionary.org/wiki/todo"
+  },
+  "ping-pong": {
+    "phones": "P IH1 NG P AO2 NG",
+    "alternate_phones": [
+      "P IH1 NG P AA2 NG"
+    ],
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Trademark noun · ordinary verb",
+    "meaning": "A brand name used for table tennis; as a verb, to move or transfer repeatedly back and forth.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ping-pong"
   }
 }

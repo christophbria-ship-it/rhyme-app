@@ -118,4 +118,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 85 | 17.108 | ✅ P189 — six paired eager/lazy embedded profiles, 36 broad UI probes with contention, expanded-list regression |
 | 86 | 17.6 | P190 partial: 2,000 exact-response matches, reduced redundant CPU, context-switch evidence; full stress still fails unchanged gate. Leave open and revisit. |
 | 87 | 17.80 | ✅ P191 — historical 55-count reconstruction covered in 101-pair review; exact correction parity, preview source-span repair, 500-token paste speed |
-| 88 | 17.106 | Review 43 closed/hyphenated reference spellings and remaining contextual pronunciation cases |
+| 88 | 17.106 | ✅ P192 — exactly reconstructed 43 original candidates, 27 newly admitted, 10 retained, six withheld; 28 records changed, context and duplicate parity |
+| 89 | 17.48 | Audit missing noun and verb readings, beginning with refuse and house; source and selected-reading parity |

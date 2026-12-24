@@ -771,3 +771,36 @@ def test_matched_syllables_lazy_suffix_matches_reference(engine):
                     expected+=x in VOWELS
                 assert Engine.matched_syllables(a,b)==expected
                 assert Engine._matched_stripped(tuple(map(strip,a)),b)==expected
+
+
+def test_closed_compound_reference_audit(engine):
+    import json
+    from pathlib import Path
+    from build_index import REVIEWED_WORDS
+    rows = json.loads((Path(__file__).resolve().parents[1] / "docs/closed-compound-review-p192.json").read_text())
+    assert len(rows) == len({r["closed"] for r in rows}) == 43
+    assert {rule: sum(r["decision"] == rule for r in rows) for rule in ("admit", "retain", "withhold")} == {
+        "admit": 27, "retain": 10, "withhold": 6
+    }
+    for row in rows:
+        word, reference = row["closed"], row["hyphen"]
+        assert engine.words.count(word) == engine.words.count(reference) == 1
+        info = engine.info[word]
+        assert info["prons"] == row["expected_readings"], word
+        assert set(info["pos"]) == set(row["expected_pos"]), word
+        assert engine.info[reference]["prons"] == row["reference_readings"], reference
+        eligible = row["decision"] != "withhold"
+        assert engine.verified_result_word(word) == eligible, word
+        assert (word in engine.suggest(word, limit=100, verified_words=True)) == eligible, word
+        if row["decision"] == "admit":
+            entry = REVIEWED_WORDS[word]
+            assert entry["meaning"] and entry["url"] == row["source"]
+        # Same spelling-pair readings are checked in exact search without
+        # merging their spelling or adding a duplicate candidate.
+        if eligible and info["prons"] == engine.info[reference]["prons"]:
+            for a, b in [(word, reference), (reference, word)]:
+                res = engine.rhymes(a, limit=5000, verified_words=True)
+                assert [x["word"] for x in res["perfect"]].count(b) == 1, (a, b)
+    assert engine.info["mixup"]["prons"] == ["M IH1 K S AH2 P"]
+    assert engine.info["failsafe"]["prons"] == ["F EY1 L S EY2 F"]
+    assert len(engine.info["shortlived"]["prons"]) == len(engine.info["realtime"]["prons"]) == 2

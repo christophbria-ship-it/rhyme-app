@@ -786,7 +786,7 @@ Based on 54cbed9. Three passes of 227 cases and 27 Chromium functions, three fur
 Based on 0b6001d. Three runs each of 227 cases and 25 browser functions, three paired full-scan comparisons, inventory checks and offline timing at three widths. See [acceptance evidence](acceptance.md). The median improved but eight of 21 timed candidate searches still took at least 100 ms.
 
 - [x] 17.105 Index embedded vowel positions, verify every bucket and compare ordered results with full scans across adjustments and vowelless readings. · **P67**
-- [ ] 17.106 Verify closed compound spellings against the 43 hyphenated definition candidates, including pronunciation, context and duplicate handling.
+- [x] 17.106 Verify closed compound spellings against the 43 hyphenated definition candidates, including pronunciation, context and duplicate handling. · **P192**
 - [x] 17.107 Evaluate explicit onset-through-vowel and first-syllable searches with ambiguous syllable boundaries and mixed readings. · **P73**
 - [x] 17.108 Measure embedded index startup cost, single-vowel rendering and contention on representative mobile hardware. · **P189**
 

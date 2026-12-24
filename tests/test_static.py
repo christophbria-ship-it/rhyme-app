@@ -9452,3 +9452,73 @@ def test_single_vowel_embedded_results_render_and_expand(browser,site_url,width)
         assert len(expanded)>len(initial) and expanded[:len(initial)]==initial
         assert len(expanded)==len(set(expanded))
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_full_closed_compound_audit_offline(browser, site_url, engine, scope):
+    import json
+    from pathlib import Path
+    from build_index import REVIEWED_WORDS
+    rows = json.loads((Path(__file__).resolve().parents[1] / "docs/closed-compound-review-p192.json").read_text())
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + scope + "?w=club")
+        expect(page.locator("#status strong")).to_have_text("club", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        actual = page.evaluate("""async rows => {
+            const W = soundData().W;
+            return Promise.all(rows.map(async r => {
+                const word=r.closed, info=W.info.get(word), ref=W.info.get(r.hyphen);
+                const s=await (await fetch("api/suggest?verified_words=1&limit=100&q="+word)).json();
+                const entry=W.lex.reviewedWords.get(word);
+                return {word, prons: info.prons, reference: ref.prons, pos: info.pos,
+                    eligible:s.suggestions.includes(word), source:entry?.url, meaning:entry?.meaning};
+            }));
+        }""", rows)
+        for row, out in zip(rows, actual):
+            word = row["closed"]
+            assert out["word"] == word
+            # Browser index stores the same CMU readings as arrays of phones.
+            normalize = lambda p: [" ".join(x) if isinstance(x,list) else x for x in p]
+            assert normalize(out["prons"]) == row["expected_readings"], word
+            assert normalize(out["reference"]) == row["reference_readings"], word
+            assert set(out["pos"]) == set(row["expected_pos"]), word
+            assert out["eligible"] == (row["decision"] != "withhold"), word
+            if row["decision"] == "admit":
+                assert out["source"] == REVIEWED_WORDS[word]["url"] and out["meaning"]
+        for row in rows:
+            if row["decision"] == "withhold" or row["expected_readings"] != row["reference_readings"]:
+                continue
+            pair = [row["closed"], row["hyphen"]]
+            found = page.evaluate("""async ([a,b]) => {
+                const r=await SoundSearch.run(a,{kind:"Words",range:0});
+                return r.rows.filter(x=>x.word===b && x.strength===100).length;
+            }""",pair[::-1])
+            assert found==1, pair
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_closed_compound_source_details_offline(browser, site_url, scope):
+    with browser.new_context(viewport={"width": 320, "height": 780}, has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=ping-pong")
+        expect(page.locator("#status strong")).to_have_text("ping-pong", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for query, word, phrase in [
+            ("ping-pong", "pingpong", "Trademark noun"),
+            ("mix-up", "mixup", "Closed compound variant"),
+        ]:
+            page.fill("#q", query)
+            page.press("#q", "Enter")
+            expect(page.locator("#status strong")).to_have_text(query, timeout=30000)
+            row=page.locator(f'#results [data-w="{word}"]')
+            expect(row).to_have_count(1, timeout=20000)
+            row.tap()
+            box=row.locator("..").locator(".senses")
+            expect(row).to_contain_text(phrase)
+            expect(box).to_contain_text("back and forth" if word=="pingpong" else "misunderstanding")
+            expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary|Wiktionary"))).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
