@@ -532,7 +532,7 @@ window.songSheet = (() => {
         variants
           .map(
             (p, i) =>
-              '<option value="' + i + '">' + esc(p.join(" ")) + "</option>",
+              '<option value="' + i + '">' + esc([soundData().W.lex.reviewedWords.get(data.last)?.expanded_readings?.[p.join(" ")],p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
           )
           .join("");
       $("#pron").value = filter.pron || "";
@@ -894,8 +894,9 @@ window.songSheet = (() => {
         : "") +
       '<span class="pronunciation" title="Estimated syllable breaks">' +
       phones(x.raw) + "</span><br>" +
+      (documented?.expanded_readings?.[x.raw.join(" ")] ? esc(documented.expanded_readings[x.raw.join(" ")]) + "<br>" : "") +
       (x.record.prons.some(p => p !== x.raw)
-        ? "Other readings · " + x.record.prons.filter(p => p !== x.raw).map(phones).join("<br>") + "<br>"
+        ? "Other readings · " + x.record.prons.filter(p => p !== x.raw).map(p=>phones(p)+(documented?.expanded_readings?.[p.join(" ")]?" · "+esc(documented.expanded_readings[p.join(" ")]):"")).join("<br>") + "<br>"
         : "") +
       meter +
       (x.strength === 100 ? " · " + classification : "") +
@@ -909,7 +910,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source || (documented?.phones === x.raw.join(" ") ? documented.source : null) || W.lex.rare.get(x.word)?.source || (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? W.lex.contractions.readings[x.word]?.source || (documented && [documented.phones,...(documented.alternate_phones||[])].includes(x.raw.join(" ")) ? documented.source : null) || W.lex.rare.get(x.word)?.source || (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +

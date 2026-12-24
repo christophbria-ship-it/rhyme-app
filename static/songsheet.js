@@ -1076,7 +1076,7 @@ window.songSheet = (() => {
     const example = ph => readingExample(x.word, ph);
     function describe(ph) {
       const hint = example(ph);
-      const source = documented && documented.phones === ph.join(" ")
+      const source = documented && [documented.phones,...(documented.alternate_phones||[])].includes(ph.join(" "))
         ? " · " + documented.source
         : x.record.conf === "dict" && (documented || W.lex.supplements[x.word])
           ? " · " + readingSource(x.word, ph) : "";

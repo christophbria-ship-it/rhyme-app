@@ -206,7 +206,7 @@ function rhymes(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{erro
   const num=k=>{const v=q.get(k);if(!v)return null;const n=Number(v);if(isNaN(n))throw 0;return n};
   let syl,minl,maxl,minf;try{syl=q.get("syllables")?q.get("syllables").split(",").filter(x=>x.trim()).map(x=>{const n=parseInt(x,10);if(isNaN(n)||!/^\s*-?\d+\s*$/.test(x))throw 0;return n}):null;
     minl=num("min_len");maxl=num("max_len");minf=num("min_freq")}catch(e){return[400,{error:"invalid number"}]}
-  const original=lookupText(raw).toLowerCase(),w=W.lex.aliases.get(original)||original;if(!WORD_RE.test(w))return[400,{error:"invalid word"}];
+  const original=abbreviationKey(lookupText(raw).toLowerCase()),w=W.lex.aliases.get(original)||original;if(!WORD_RE.test(w))return[400,{error:"invalid word"}];
   const mm=q.get("min_match");let minM=0;if(mm){if(!/^\d+$/.test(mm))return[400,{error:"invalid min_match"}];minM=parseInt(mm,10);if(minM<1||minM>8)return[400,{error:"invalid min_match"}]}
   const theme=q.get("theme")||null,themeOnly=["1","true"].includes(q.get("theme_only"));if(theme&&theme!=="related"&&!W.tsets[theme])return[400,{error:"unknown theme"}];
   const tset=theme?(theme==="related"?relatedSet(w):W.tsets[theme]):null;
@@ -246,8 +246,9 @@ function performedText(text){
     (match,rock,rhythm,drum)=>match.endsWith("n")?(rock||rhythm||drum)+"'n'":match);
 }
 const lookupText=text=>text.replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-");
+function abbreviationKey(raw){const bare=raw.endsWith(".")?raw.slice(0,-1):raw;return W.lex.reviewedWords.get(bare)?.register==="Written abbreviation"?bare:raw}
 function lyricKey(raw){
-  const token=lookupText(raw).toLowerCase();
+  const token=abbreviationKey(lookupText(raw).toLowerCase());
   if(token==="'n'")return "'n";
   if(token.startsWith("'")&&W.info.get(token)?.conf==="dict")return token;
   if(token.endsWith("in'")&&["dict","derived"].includes(W.info.get(token)?.conf))return token;
@@ -456,11 +457,11 @@ function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_voca
   for(const x of items)res.groups[x.group]++;return res}
 function relatedSet(w){const r=relatedCore(w,1e9,null,0),s=new Set(r.related.map(x=>x.word));const q=r.in_vocab?aquery(w):null;
   if(q)for(const c of q[2])if(!stemClash(w,c))s.add(c);return s}
-function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];const w=raw.toLowerCase();
+function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];const w=abbreviationKey(raw.toLowerCase());
   if(!WORD_RE.test(w))return[400,{error:"invalid word"}];const mf=q.get("min_freq");
   return[200,relatedCore(w,Math.min(parseInt(q.get("limit")||"300",10),1000),mf?Number(mf):null,Math.min(parseInt(q.get("phrases")||"80",10),300))]}
 // ---- verify AI brainstorm items (port of Engine.verify) ----
-function verify(word,items){const w=String(word||"").trim().toLowerCase();if(!WORD_RE.test(w))throw new RangeError("invalid word");
+function verify(word,items){const w=abbreviationKey(String(word||"").trim().toLowerCase());if(!WORD_RE.test(w))throw new RangeError("invalid word");
   if(!Array.isArray(items)||items.length>200||!items.every(x=>typeof x==="string"&&x.length>0&&x.length<=60))throw new RangeError("invalid items");
   const reading=wordInfo(w);if(!reading.known)return{word:w,items:[]};
   const cd=candidates(reading.norm),qph=cd.prons.length?cd.prons[0]:[],tierOf=new Map();for(const t of["slant","near","perfect"])for(const[c]of cd[t])tierOf.set(c,t);

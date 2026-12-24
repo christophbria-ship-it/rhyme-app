@@ -3187,7 +3187,9 @@ def test_reading_examples_offline(browser, site_url):
         const data = await SoundSearch.run("we " + word, {kind:"My lyric lines", lyrics:""});
         for (const variant of data.variants) {
           const phones = variant.slice(data.finalStart).join(" ");
-          if (!examples[phones]?.split(" ").includes(word)) throw Error(word + " " + phones);
+          const label=examples[phones];
+          const writtenAbbreviation=W.lex.reviewedWords.get(word)?.register==="Written abbreviation";
+          if (!label || !(writtenAbbreviation ? label.toLowerCase().replaceAll(".","").split(/\\s+/).includes(word) : label.split(" ").includes(word))) throw Error(word + " " + phones);
         }
       }
       const changed = await SoundSearch.run("live", {readAs:"we read",kind:"My lyric lines"});
@@ -7317,3 +7319,55 @@ def test_related_quality_and_ai_pronunciation_gate(browser, site_url, engine, sc
         assert len(requested)==1
         assert "rhythm" not in requested[0] and requested[0]["end_word"]=="go"
         expect(page.locator("#curLine")).to_have_value("Keep my unfinished line")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_written_abbreviations_and_reading_labels(browser, site_url, engine, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=rd.")
+        expect(page.locator("#status strong")).to_have_text(re.compile(r"rd\.",re.I),timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        original="Dr. Lee saw Mr. Smith\nI left the dept.\nMain Rd."
+        for short,full in [("rd","road"),("dept","department"),("blvd","boulevard"),
+                           ("approx","approximately"),("prof","professor"),("ave","avenue"),
+                           ("dr","doctor"),("st","saint"),("vs","versus"),("etc","etc"),("mr","mister"),("mrs","missus")]:
+            result=page.evaluate("""async ({short,full})=>{
+              const p=await SoundSearch.run(short+".",{kind:"Words",range:24});
+              const d=await (await fetch("api/rhymes?verified_words=1&word="+short+".")).json();
+              const {W}=soundData(), entry=W.lex.reviewedWords.get(short);
+              return {missing:p.missing,estimated:p.estimated,pron:p.variants.map(p=>p.join(" ")),
+                 api:d.pronunciations,source:entry?.source,register:entry?.register};
+            }""",{"short":short,"full":full})
+            assert not result["missing"] and not result["estimated"],(short,result)
+            assert set(result["pron"])==set(result["api"])==set(engine.info[short]["prons"]),short
+            assert result["register"]=="Written abbreviation" and "Cambridge Dictionary" in result["source"]
+        for word,labels in [("Dr.",["doctor","drive"]),("St.",["saint","street"]),("Prof.",["professor","shortened"]),("Ave.",["avenue","Ave Maria"])]:
+            page.fill("#q",word)
+            page.press("#q","Enter")
+            expect(page.locator("#status strong")).to_have_text(re.compile(re.escape(word),re.I),timeout=30000)
+            for label in labels:
+                expect(page.locator("#pron option").filter(has_text=label)).to_have_count(1)
+        page.evaluate("""async ()=>{
+          for(const [word,first,second] of [["Dr.","five","proctor"],["St.","meet","paint"]]){
+            for(const [pron,yes,no] of [["0",first,second],["1",second,first]]){
+              const r=await SoundSearch.run(word,{kind:"Words",range:0,pron});
+              const exact=new Set(r.rows.filter(x=>x.strength===100).map(x=>x.word));
+              if(!exact.has(yes)||exact.has(no))throw Error(word+" "+pron+" "+yes+" "+no);
+            }
+          }
+        }""")
+        page.fill("#q","road")
+        page.press("#q","Enter")
+        row=page.locator('#results [data-w="rd"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Written abbreviation")
+        details=row.locator("..").locator(".senses")
+        expect(details).to_contain_text("Written abbreviation for a road name")
+        expect(details.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href","https://dictionary.cambridge.org/us/dictionary/english/rd")
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        expect(page.locator("#pad")).to_have_value(original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(row["text"] for row in data["lines"])==original
+        assert data["lines"][1]["words"][-1]["known"] and data["lines"][2]["words"][-1]["known"]

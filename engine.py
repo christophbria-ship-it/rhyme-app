@@ -174,7 +174,15 @@ class Engine:
 
     @classmethod
     def normalize(cls, w):
-        return (w or "").strip().translate(cls._PUNCT).lower()
+        raw = (w or "").strip().translate(cls._PUNCT).lower()
+        return cls.abbreviation_key(raw)
+
+    @staticmethod
+    def abbreviation_key(raw):
+        candidate = raw[:-1] if raw.endswith(".") else raw
+        if DOCUMENTED_WORDS.get(candidate, {}).get("register") == "Written abbreviation":
+            return candidate
+        return raw
 
     def pronunciations(self, w):
         """returns (list of phone lists, guessed: bool, source word)"""
@@ -390,7 +398,7 @@ class Engine:
         return [self._lyric_reading(token) for token in tokens]
 
     def lyric_key(self, raw):
-        token = raw.lower()
+        token = self.abbreviation_key(raw.lower())
         if token == "'n'":
             return "'n"
         if token.startswith("'") and self.info.get(token, {}).get("conf") == "dict":

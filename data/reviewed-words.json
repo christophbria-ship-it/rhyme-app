@@ -38,5 +38,190 @@
     "meaning": "A sharp bend or twist; also an unusual interest or preference.",
     "source": "Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/dictionary/english/kink"
+  },
+  "rd": {
+    "phones": "R OW1 D",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for a road name.",
+    "source": "Cambridge Dictionary; CMUdict expansions; USPS Publication 28",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/rd",
+    "expanded_readings": {
+      "R OW1 D": "Applegate Rd. (road)"
+    }
+  },
+  "blvd": {
+    "phones": "B UH1 L AH0 V AA2 R D",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for boulevard.",
+    "source": "Cambridge Dictionary; CMUdict expansions; USPS Publication 28",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/blvd",
+    "expanded_readings": {
+      "B UH1 L AH0 V AA2 R D": "Sunset Blvd. (boulevard)"
+    }
+  },
+  "dept": {
+    "phones": "D IH0 P AA1 R T M AH0 N T",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for a department.",
+    "source": "Cambridge Dictionary; CMUdict expansions",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dept",
+    "expanded_readings": {
+      "D IH0 P AA1 R T M AH0 N T": "shipping dept. (department)"
+    }
+  },
+  "approx": {
+    "phones": "AH0 P R AA1 K S AH0 M AH0 T L IY0",
+    "alternate_phones": [
+      "AH0 P R AA1 K S AH0 M AH0 T"
+    ],
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for approximate or approximately.",
+    "source": "Cambridge Dictionary; CMUdict expansions",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/approx",
+    "expanded_readings": {
+      "AH0 P R AA1 K S AH0 M AH0 T L IY0": "approx. ten (approximately)",
+      "AH0 P R AA1 K S AH0 M AH0 T": "approx. value (approximate)"
+    }
+  },
+  "prof": {
+    "phones": "P R AH0 F EH1 S ER0",
+    "alternate_phones": [
+      "P R AA1 F"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for professor; prof is also a spoken informal shortening.",
+    "source": "Cambridge Dictionary; CMUdict expansions",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/prof",
+    "expanded_readings": {
+      "P R AH0 F EH1 S ER0": "Prof. Lee (professor)",
+      "P R AA1 F": "informal prof (shortened)"
+    }
+  },
+  "ave": {
+    "phones": "AA1 V EY2",
+    "alternate_phones": [
+      "AE1 V AH0 N UW2"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for avenue; the distinct Ave reading also occurs in Ave Maria.",
+    "source": "Cambridge Dictionary; CMUdict expansions; USPS Publication 28",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/ave",
+    "expanded_readings": {
+      "AE1 V AH0 N UW2": "Main Ave. (avenue)",
+      "AA1 V EY2": "Ave Maria (distinct Latin reading)"
+    }
+  },
+  "dr": {
+    "phones": "D R AY1 V",
+    "alternate_phones": [
+      "D AA1 K T ER0"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for doctor as a title or drive in a street name.",
+    "source": "Cambridge Dictionary; CMUdict expansions; USPS Publication 28",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dr",
+    "expanded_readings": {
+      "D AA1 K T ER0": "Dr. Lee (doctor)",
+      "D R AY1 V": "Lake Dr. (drive)"
+    }
+  },
+  "st": {
+    "phones": "S T R IY1 T",
+    "alternate_phones": [
+      "S EY1 N T"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for street or saint.",
+    "source": "Cambridge Dictionary; CMUdict expansions; USPS Publication 28",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/st",
+    "expanded_readings": {
+      "S T R IY1 T": "Main St. (street)",
+      "S EY1 N T": "St. Paul (saint)"
+    }
+  },
+  "vs": {
+    "phones": "V IY1 EH1 S",
+    "alternate_phones": [
+      "V ER1 S AH0 S"
+    ],
+    "pos": [],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for versus; can also be said as the letters V S.",
+    "source": "Cambridge Dictionary; CMUdict expansions",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/vs",
+    "expanded_readings": {
+      "V ER1 S AH0 S": "A vs. B (versus)",
+      "V IY1 EH1 S": "vs. (spoken V S)"
+    }
+  },
+  "etc": {
+    "phones": "EH2 T S EH1 T ER0 AH0",
+    "alternate_phones": [],
+    "pos": [
+      "adv"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Written abbreviation for et cetera, indicating further similar things.",
+    "source": "Cambridge Dictionary; CMUdict expansions",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/etc",
+    "expanded_readings": {
+      "EH2 T S EH1 T ER0 AH0": "etc. (et cetera)"
+    }
+  },
+  "mr": {
+    "phones": "M IH1 S T ER0",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Conventional title for a man, spoken as mister.",
+    "source": "Cambridge Dictionary; CMUdict expansions",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/mr",
+    "expanded_readings": {
+      "M IH1 S T ER0": "Mr. Lee (mister)"
+    }
+  },
+  "mrs": {
+    "phones": "M IH1 S IH0 Z",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Written abbreviation",
+    "meaning": "Conventional title for a married woman.",
+    "source": "Cambridge Dictionary; CMUdict expansions",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/mrs",
+    "expanded_readings": {
+      "M IH1 S IH0 Z": "Mrs. Lee (missus)"
+    }
   }
 }

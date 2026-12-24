@@ -191,3 +191,26 @@ def test_additional_readings_indexed_once(engine, word, original, alternative):
 def test_alternate_ending_reciprocal(engine, word, match):
     for query, target in [(word, match), (match, word)]:
         assert target in words(engine.rhymes(query, limit=5000), "perfect"), query
+
+def test_reviewed_written_abbreviations(engine):
+    from build_index import REVIEWED_WORDS
+    expected={"rd":"road","blvd":"boulevard","dept":"department","approx":"approximately",
+              "prof":"professor","ave":"avenue","dr":"doctor","st":"saint","vs":"versus",
+              "mr":"mister","mrs":"missus"}
+    for short,expanded in expected.items():
+        row=REVIEWED_WORDS[short]
+        assert row["register"]=="Written abbreviation" and row["url"].startswith("https://dictionary.cambridge.org/")
+        assert engine.verified_result_word(short)
+        assert set(engine.info[short]["prons"]) & set(engine.info[expanded]["prons"])
+        assert set(row["expanded_readings"])==set(engine.info[short]["prons"])
+        plain=engine.rhymes(short,verified_words=True)
+        dotted=engine.rhymes(short+".",verified_words=True)
+        assert plain==dotted and engine.word_info(short+".")["known"]
+    assert engine.info["dr"]["prons"]==["D R AY1 V","D AA1 K T ER0"]
+    assert engine.info["st"]["prons"]==["S T R IY1 T","S EY1 N T"]
+    assert "AA1 V EY2" in engine.info["ave"]["prons"]
+    assert "P R AA1 F" in engine.info["prof"]["prons"]
+    assert engine.word_info("etc.")["known"]
+    assert not engine.word_info("zzqx.")["known"]
+    original="Dr. Lee saw Mr. Smith\nI left the dept.\nMain Rd."
+    assert "\n".join(x["text"] for x in engine.analyze(original)["lines"])==original

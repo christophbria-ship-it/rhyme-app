@@ -83,7 +83,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.15 Technical terminology
 - [ ] 2.16 Proper names
 - [ ] 2.17 Geographical names
-- [ ] 2.18 Abbreviations
+- [x] 2.18 Abbreviations · **P144**
 - [ ] 2.19 Acronyms
 - [ ] 2.20 Compound words
 - [ ] 2.21 Hyphenated words

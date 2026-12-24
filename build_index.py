@@ -234,13 +234,14 @@ def build():
     for word, entry in DOCUMENTED_WORDS.items():
         if "plural_of" in entry or "spelling_of" in entry:
             continue
-        phones = entry["phones"].split()
-        if conf.get(word) == "dict":
+        readings = [entry["phones"], *entry.get("alternate_phones", ())]
+        if conf.get(word) != "dict":
+            prons[word] = []
+            conf[word] = "dict"
+        for reading in readings:
+            phones = reading.split()
             if phones not in prons[word]:
                 prons[word].append(phones)
-        else:
-            prons[word] = [phones]
-            conf[word] = "dict"
     for word, entry in DOCUMENTED_WORDS.items():
         base = entry.get("plural_of") or entry.get("spelling_of")
         if not base:

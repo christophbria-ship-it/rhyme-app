@@ -160,5 +160,47 @@
   "subject": {
     "S AH0 B JH EH1 K T": "subject it to a test",
     "S AH1 B JH IH0 K T": "the subject of the song"
+  },
+  "rd": {
+    "R OW1 D": "Applegate Rd. (road)"
+  },
+  "blvd": {
+    "B UH1 L AH0 V AA2 R D": "Sunset Blvd. (boulevard)"
+  },
+  "dept": {
+    "D IH0 P AA1 R T M AH0 N T": "shipping dept. (department)"
+  },
+  "approx": {
+    "AH0 P R AA1 K S AH0 M AH0 T L IY0": "approx. ten (approximately)",
+    "AH0 P R AA1 K S AH0 M AH0 T": "approx. value (approximate)"
+  },
+  "prof": {
+    "P R AH0 F EH1 S ER0": "Prof. Lee (professor)",
+    "P R AA1 F": "informal prof (shortened)"
+  },
+  "ave": {
+    "AE1 V AH0 N UW2": "Main Ave. (avenue)",
+    "AA1 V EY2": "Ave Maria (distinct Latin reading)"
+  },
+  "dr": {
+    "D AA1 K T ER0": "Dr. Lee (doctor)",
+    "D R AY1 V": "Lake Dr. (drive)"
+  },
+  "st": {
+    "S T R IY1 T": "Main St. (street)",
+    "S EY1 N T": "St. Paul (saint)"
+  },
+  "vs": {
+    "V ER1 S AH0 S": "A vs. B (versus)",
+    "V IY1 EH1 S": "vs. (spoken V S)"
+  },
+  "etc": {
+    "EH2 T S EH1 T ER0 AH0": "etc. (et cetera)"
+  },
+  "mr": {
+    "M IH1 S T ER0": "Mr. Lee (mister)"
+  },
+  "mrs": {
+    "M IH1 S IH0 Z": "Mrs. Lee (missus)"
   }
 }
