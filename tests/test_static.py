@@ -10088,6 +10088,19 @@ def test_offline_pack_manifest_repair_without_reload(browser, site_url, scope):
     }""",prefix)
     page.locator("#q").fill("unsent draft")
     page.context.set_offline(True)
+    page.wait_for_function("navigator.onLine === false")
+    session=page.context.new_cdp_session(page)
+    session.send("Network.enable")
+    session.send("Network.clearBrowserCache")
+    # Offline emulation must actually block a new, explicitly uncached
+    # request. A cached HTTP connection is not proof of pack recovery.
+    assert page.evaluate("""async () => {
+      try {
+        await fetch("offline-files.json?offline-probe="+Date.now(),{cache:"no-store"});
+        return false;
+      } catch { return true; }
+    }""")
+    session.detach()
     pack.tap()
     expect(state).to_contain_text("Offline data incomplete",timeout=15000)
     expect(pack).to_be_enabled()
@@ -10792,3 +10805,58 @@ def test_core_upgrade_downloads_new_digest(browser,site_url,scope):
             expect(page.locator('#results [data-w="regret"]')).to_be_visible(timeout=30000)
         finally:
             css.write_bytes(before);sw.write_text(original)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_slow_link_transfer_deadlines_are_adaptive_and_bounded(browser, site_url, scope):
+    page = browser.new_page(service_workers="block")
+    page.goto(site_url + scope + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    values = page.evaluate("""() => {
+      const test = (type,downlink) => {
+        Object.defineProperty(navigator,"connection",{configurable:true,value:{effectiveType:type,downlink}});
+        return [deviceHealth.transferTimeout(5000,2000000),deviceHealth.transferTimeout(30000,10000000)];
+      };
+      return {
+        fast:test("4g",10), unknown:test(undefined,undefined),
+        slow:test("4g",.5), threeG:test("3g",undefined),
+        capped:test("slow-2g",.01)
+      };
+    }""")
+    assert values["fast"] == values["unknown"] == [5000, 30000]
+    assert values["slow"] == [58000, 250000]
+    assert values["threeG"] == [44286, 181429]
+    assert values["capped"] == [300000, 300000]
+    page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_slow_association_deadline_includes_concurrent_batch_and_install(browser, site_url, scope):
+    page = browser.new_page(service_workers="block")
+    page.goto(site_url + scope + "?w=forget")
+    expect(page.locator("#status strong")).to_have_text("forget", timeout=30000)
+    evidence = page.evaluate("""async () => {
+      const manifest=await (await fetch("data/manifest.json")).json();
+      const core=Object.entries(manifest.bytes).reduce((sum,[path,size])=>
+        sum+(/^data\\/(words-\\d+|lex|themes|expressions)\\.json$/.test(path)?size:0),0);
+      Object.defineProperty(navigator,"connection",{configurable:true,value:{effectiveType:"4g",downlink:.5}});
+      window.SW_REG={installing:{}};
+      const calls=[],original=deviceHealth.transferTimeout;
+      deviceHealth.transferTimeout=(normal,bytes)=>{
+        calls.push({normal,bytes,deadline:original(normal,bytes)});
+        return original(normal,bytes);
+      };
+      const result=await SoundSearch.run("forget",{mode:"Related words only",kind:"Words"});
+      const assets=performance.getEntriesByType("resource").map(r=>new URL(r.name).pathname)
+        .filter(path=>/data\\/assoc\\/[qgp]-/.test(path));
+      const paths=[...new Set(assets.map(path=>path.slice(path.indexOf("data/assoc/"))))];
+      const batch=paths.reduce((total,path)=>total+manifest.bytes[path],0);
+      return {core,batch,paths,calls,rows:result.rows.length};
+    }""")
+    assert evidence["rows"] > 0
+    assert len(evidence["paths"]) >= 3 and evidence["batch"] > 0
+    calls = evidence["calls"]
+    assert len(calls) >= 4
+    assert all(call["bytes"] >= evidence["core"] + evidence["batch"] for call in calls[1:])
+    assert all(5000 < call["deadline"] <= 300000 for call in calls)
+    page.close()

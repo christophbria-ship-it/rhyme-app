@@ -27,7 +27,23 @@
   window.addEventListener("unhandledrejection", (event) =>
     log("Async operation", event.reason),
   );
+  // SRI verifies the complete response before exposing its body. On known
+  // slow links, budget the whole concurrent batch, not a single stalled-looking
+  // request. Raw byte sizes conservatively cover servers without compression.
+  // Keep normal/unknown-link deadlines and a finite cap for genuine stalls.
+  function transferTimeout(normal, bytes) {
+    const connection = navigator.connection;
+    const rate = connection?.downlink;
+    const type = connection?.effectiveType;
+    const slow = ["slow-2g", "2g", "3g"].includes(type);
+    if (!slow && !(Number.isFinite(rate) && rate > 0 && rate <= 1.5)) return normal;
+    const fallback = type === "slow-2g" ? .05 : type === "2g" ? .15 : .7;
+    const mbps = Number.isFinite(rate) && rate > 0 ? rate : fallback;
+    const estimate = Math.ceil(bytes * 8 / (mbps * 1000) * 1.5 + 10000);
+    return Math.min(300000, Math.max(normal, estimate));
+  }
   window.deviceHealth = {
+    transferTimeout,
     log,
     measure(ms) {
       report.searches.push(Math.round(ms));
@@ -139,7 +155,7 @@
             const cached = await cache.match(path);
             if (!(await matches(cached, bytes, hash))) {
               const controller = new AbortController();
-              const timer = setTimeout(() => controller.abort(), 30000);
+              const timer = setTimeout(() => controller.abort(), transferTimeout(30000, bytes * 3));
               try {
                 const response = await fetch(path, { cache: "no-store", signal: controller.signal });
                 if (!(await matches(response.clone(), bytes, hash)))

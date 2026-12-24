@@ -5,7 +5,7 @@ window.SoundSearch = (() => {
   let phraseRequest;
   function requestPhrases(cache = "default") {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
+    const timeout = setTimeout(() => controller.abort(), window.soundData().phraseTimeout(30000));
     const data = fetch("data/expressions.json", {
       signal: controller.signal, cache, integrity: window.soundData().phraseIntegrity,
     })
@@ -29,7 +29,7 @@ window.SoundSearch = (() => {
   async function phraseIndex(W, keys) {
     if (extras) return extras;
     const request = (phraseRequest ??= requestPhrases("reload"));
-    const timer = setTimeout(() => request.controller.abort(), 4000);
+    const timer = setTimeout(() => request.controller.abort(), window.soundData().phraseTimeout(4000));
     try {
       const data = await request.data;
       if (extras) return extras;

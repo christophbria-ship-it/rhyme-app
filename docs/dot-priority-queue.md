@@ -135,4 +135,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 102 | 10.13 | ✅ P206 — distinct phone identity; 18 local browser checks, hosted actual full Chrome install, standalone launch, offline search and uninstall both formats (51614512534) |
 | 103 | 10.8 | ✅ P207 — cold cacheable transfer −45.45%/−45.81%, shell-only update −99.56%/−99.59%; verified digest reuse and repair, 54 repeated checks |
 | 104 | 17.6 / stress prerequisite | P208 partial — two deterministic concurrency races repaired, 876 related HTTP requests completed across three full stress runs; cold p99 gate still fails. No checkbox. |
-| 105 | 10.9 | Test slow successful connection and recovery in both formats, identify remaining transfer deadline failures and fix without relaxing correctness |
+| 105 | 10.9 | ✅ P209 — real 64 KiB/s cold transfers in both formats, three paired final cohorts including paced PWA installation, verified origin outage and retry, preserved SRI and normal stall limits |
+| 106 | 7.8 | Audit primary writer navigation routes for unnecessary intermediate screens against common mobile workflows; correct reproducible friction and retain protected deployments |

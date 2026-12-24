@@ -65,7 +65,7 @@ for path in ["data/lex.json", "data/themes.json", "data/expressions.json", "data
     with open(os.path.join(OUT, path), "rb") as asset:
         integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(asset.read()).digest()).decode("ascii")
 manifest = json.dumps({"shards": SHARDS, "words": len(rows), "phones": {code: phone for phone, code in codes.items()},
-                       "integrity": integrity})
+                       "integrity": integrity, "bytes": {path: os.path.getsize(os.path.join(OUT,path)) for path in integrity}})
 with open(os.path.join(OUT, "data", "manifest.json"), "w") as metadata:
     metadata.write(manifest)
 for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest", "data-sources.html"):

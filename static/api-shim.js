@@ -69,6 +69,10 @@ function matched(a,b){
 let W=null,ready,failed=false;
 const manifest=__DICTIONARY_MANIFEST__;
 const pendingFiles=new Map();
+const coreBytes=Object.entries(manifest.bytes).reduce((total,[path,bytes])=>
+  total+(/^data\/(words-\d+|lex|themes|expressions)\.json$/.test(path)?bytes:0),0);
+const transferTimeout=(normal,bytes)=>window.deviceHealth?.transferTimeout?.(normal,bytes)??normal;
+
 // Keep intact files across interrupted attempts. Concurrent retries share
 // the same downloads until the complete dataset can be consumed.
 function dictionaryFile(name,expected){
@@ -79,7 +83,7 @@ function dictionaryFile(name,expected){
     // Bound both the headers and body. A stalled connection should expose
     // the manual retry without waiting through a second identical timeout.
     const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),name==="themes.json"?4000:30000);
+    const timer=setTimeout(()=>controller.abort(),transferTimeout(name==="themes.json"?4000:30000,coreBytes));
     try{
       for(const cache of ["default","reload"]){
         try{
@@ -772,12 +776,12 @@ const stemClash=(w,c)=>(w.length>=4&&c.startsWith(w.slice(0,4)))||w.startsWith(c
 const failedAssets=new Set();
 // Keep the deadline active until the body has been read. A shared
 // association request belongs to every waiting search, not just the first.
-async function optionalData(path,format,label){
+async function optionalData(path,format,label,batchBytes=0){
   const controller=new AbortController();
   // Give slow transfers more time after the first failure, while keeping
   // the initial wait bounded for writers without a working connection.
   const retry=failedAssets.has(path);
-  const timer=setTimeout(()=>controller.abort(),retry?30000:5000);
+  const timer=setTimeout(()=>controller.abort(),transferTimeout(retry?30000:5000,Math.max(batchBytes,(manifest.bytes[path]||0)*3)+(window.SW_REG?.installing?coreBytes:0)));
   try{
     const integrity=manifest.integrity[path];
     if(!integrity)throw Error("No verified asset digest for "+path);
@@ -797,18 +801,25 @@ async function optionalData(path,format,label){
     clearTimeout(timer);
   }
 }
-const getBin=f=>optionalData("data/assoc/"+f,"arrayBuffer","Association data");
-const getJson=f=>optionalData("data/assoc/"+f,"json","Association data");
+const getBin=(f,budget)=>optionalData("data/assoc/"+f,"arrayBuffer","Association data",budget);
+const getJson=(f,budget)=>optionalData("data/assoc/"+f,"json","Association data",budget);
 const norm8=v=>{let s=0;for(let i=0;i<v.length;i++)s+=v[i]*v[i];return Math.sqrt(s)};
 function load(cache,key,fn){if(!cache[key])cache[key]=fn().then(x=>cache[key]=x,e=>{delete cache[key];throw e});return cache[key]}
 async function assocEnsure(w){
   if(!AV){AVp=AVp||getJson('vocab.json').then(v=>{v.index=new Map(v.words.map((x,i)=>[x,i]));v.lyricSet=new Set((v.lyric||[]).map(i=>v.words[i]));AV=v},e=>{AVp=null;throw e});await AVp}
   const i=AV.index.get(w);if(i===undefined)return false;const sh=Math.floor(i/AV.q_per_shard),jobs=[];
-  jobs.push(load(AQ,sh,()=>getBin(`q-${String(sh).padStart(2,'0')}.bin`).then(b=>new DataView(b))));
-  for(const v of svowelsPh(prons(w)[0])){
-    if(AV.groups[v])jobs.push(load(AG,v,()=>getBin(`g-${v}.bin`).then(b=>{const n=AV.groups[v],dv=new DataView(b),out=[];
+  const queryFile=`q-${String(sh).padStart(2,'0')}.bin`,anchors=svowelsPh(prons(w)[0]),files=[queryFile];
+  for(const v of anchors){
+    if(AV.groups[v])files.push(`g-${v}.bin`);
+    if(AV.phrase_groups[v])files.push(`p-${v}.json`,`p-${v}.bin`);
+  }
+  // Even a tiny response may wait behind the other files in its batch.
+  const batchBytes=files.reduce((total,f)=>total+(manifest.bytes["data/assoc/"+f]||0),0);
+  jobs.push(load(AQ,sh,()=>getBin(queryFile,batchBytes).then(b=>new DataView(b))));
+  for(const v of anchors){
+    if(AV.groups[v])jobs.push(load(AG,v,()=>getBin(`g-${v}.bin`,batchBytes).then(b=>{const n=AV.groups[v],dv=new DataView(b),out=[];
       for(let k=0;k<n;k++){const vec=new Int8Array(b,2*n+k*AV.dim,AV.dim);out.push([AV.words[dv.getUint16(2*k,true)],vec,norm8(vec)])}return out})));
-    if(AV.phrase_groups[v])jobs.push(load(AP,v,()=>Promise.all([getJson(`p-${v}.json`),getBin(`p-${v}.bin`)]).then(([meta,b])=>
+    if(AV.phrase_groups[v])jobs.push(load(AP,v,()=>Promise.all([getJson(`p-${v}.json`,batchBytes),getBin(`p-${v}.bin`,batchBytes)]).then(([meta,b])=>
       meta.map(([t,ph,src],k)=>{const vec=new Int8Array(b,k*AV.dim,AV.dim);return[t,ph.split(" "),src,vec,norm8(vec)]}))))}
   await Promise.all(jobs);return true}
 function aquery(w){if(!AV)return null;const i=AV.index.get(w);if(i===undefined)return null;const sh=Math.floor(i/AV.q_per_shard),dv=AQ[sh];
@@ -1027,5 +1038,5 @@ function chosenSpans(text, readings) {
   }
   return spans;
 }
-window.soundData=()=>({W,selectableReadings,caseKey,optionalData,phraseIntegrity:manifest.integrity["data/expressions.json"],chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,phraseTimeout:normal=>transferTimeout(normal,W?manifest.bytes["data/expressions.json"]*3:coreBytes),selectableReadings,caseKey,optionalData,phraseIntegrity:manifest.integrity["data/expressions.json"],chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
 })();
