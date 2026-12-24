@@ -260,7 +260,7 @@ def build():
         reading = DOCUMENTED_WORDS[base]["phones"].split()
         if "plural_of" in entry:
             # This reviewed list contains only regular plurals ending in /z/.
-            if reading[-1] not in {"B", "IY0"}:
+            if reading[-1] not in {"B", "IY0", "L"}:
                 raise ValueError(f"Review plural ending for {word}")
             reading = reading + ["Z"]
         if reading != entry["phones"].split():

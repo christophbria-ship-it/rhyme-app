@@ -427,5 +427,179 @@
     "meaning": "Third-person singular pronoun for a thing, animal, situation or unspecified subject.",
     "source": "Cambridge Dictionary; CMUdict",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/it"
+  },
+  "soundscape": {
+    "phones": "S AW1 N D S K EY0 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "An environment or composition understood through its sounds.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/soundscape"
+  },
+  "wordplay": {
+    "phones": "W ER1 D P L EY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Writing compound",
+    "meaning": "Creative or humorous manipulation of words and meanings.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/wordplay"
+  },
+  "heartstrings": {
+    "phones": "HH AA1 R T S T R IH0 NG Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Compound word",
+    "meaning": "The deepest emotional feelings; plural form.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/heartstrings"
+  },
+  "songwriting": {
+    "phones": "S AO1 NG R AY2 T IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "The craft or activity of writing songs.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/songwriting"
+  },
+  "beatboxing": {
+    "phones": "B IY1 T B AA0 K S IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "Producing rhythmic percussion-like sounds with the voice.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/beatboxing"
+  },
+  "beatboxer": {
+    "phones": "B IY1 T B AA0 K S ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "A performer who makes rhythmic percussion sounds using the voice.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/beatboxer"
+  },
+  "backbeat": {
+    "phones": "B AE1 K B IY0 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "A rhythmic accent on the weaker beats, common in popular music.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/backbeat"
+  },
+  "soundboard": {
+    "phones": "S AW1 N D B AO0 R D",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "A resonant surface of a musical instrument or equipment used to control audio.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/soundboard"
+  },
+  "windblown": {
+    "phones": "W IH1 N D B L OW0 N",
+    "pos": [
+      "adj"
+    ],
+    "register": "Compound word",
+    "meaning": "Moved, arranged or affected by the wind.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/windblown"
+  },
+  "sandcastle": {
+    "phones": "S AE1 N D K AE2 S AH0 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Compound word",
+    "meaning": "A structure resembling a castle made of sand.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sandcastle"
+  },
+  "foghorn": {
+    "phones": "F AA1 G HH AO0 R N",
+    "pos": [
+      "n"
+    ],
+    "register": "Compound word",
+    "meaning": "A loud maritime sound signal used in fog.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/foghorn"
+  },
+  "babysit": {
+    "phones": "B EY1 B IY0 S IH0 T",
+    "pos": [
+      "v"
+    ],
+    "register": "Compound word",
+    "meaning": "Temporarily care for a child or supervise someone.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/babysit"
+  },
+  "nonwhite": {
+    "phones": "N AA1 N W AY1 T",
+    "pos": [
+      "adj"
+    ],
+    "register": "Compound word",
+    "meaning": "Relating to a person or group not classified as white.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/nonwhite",
+    "alternate_phones": [
+      "N AA1 N HH W AY1 T"
+    ]
+  },
+  "sandcastles": {
+    "plural_of": "sandcastle",
+    "pos": [
+      "n"
+    ],
+    "register": "Compound word",
+    "meaning": "Plural of sandcastle.",
+    "source": "Cambridge Dictionary; regular plural pronunciation",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sandcastle",
+    "phones": "S AE1 N D K AE2 S AH0 L Z"
+  },
+  "nonpaying": {
+    "phones": "N AA0 N P EY1 IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Compound word",
+    "meaning": "Not paying, or not yielding payment.",
+    "source": "Collins English Dictionary; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/nonpaying"
+  },
+  "soundcheck": {
+    "phones": "S AW1 N D CH EH2 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Musical compound",
+    "meaning": "A rehearsal of audio levels and equipment before a performance or recording.",
+    "source": "Oxford Learner’s Dictionaries; Cambridge Dictionary (sound check US pronunciation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/definition/english/soundcheck"
+  },
+  "overdub": {
+    "phones": "OW2 V ER0 D AH1 B",
+    "pos": [
+      "v"
+    ],
+    "register": "Musical compound",
+    "meaning": "Record additional sound over an existing recording.",
+    "source": "Oxford Advanced American Dictionary (US pronunciation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/definition/american_english/overdub"
   }
 }

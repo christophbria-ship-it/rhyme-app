@@ -85,7 +85,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.17 Geographical names
 - [x] 2.18 Abbreviations · **P144**
 - [x] 2.19 Acronyms · **P145**
-- [ ] 2.20 Compound words
+- [x] 2.20 Compound words · **P146**
 - [ ] 2.21 Hyphenated words
 - [x] 2.22 Numbers pronounced aloud across formats · **P70**
 - [ ] 2.23 Recognizable non-dictionary expressions

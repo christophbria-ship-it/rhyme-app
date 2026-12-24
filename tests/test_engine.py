@@ -243,3 +243,21 @@ def test_acronyms_and_initialisms_preserve_case_and_spoken_words(engine):
     found=engine.verify("yes",["US","us","less"])["items"]
     assert any(x["text"]=="US" and x["tier"]=="perfect" for x in found)
     assert not any(x["text"]=="US" and x["tier"]=="perfect" for x in engine.verify("fuss",["US","bus"])["items"])
+
+def test_reviewed_compound_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    entries="soundscape wordplay heartstrings songwriting beatboxing beatboxer backbeat soundboard windblown sandcastle sandcastles foghorn babysit nonwhite nonpaying soundcheck overdub".split()
+    for word in entries:
+        row=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word)
+        assert row["phones"] in engine.info[word]["prons"]
+        assert set(row["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word[:-1],limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["heartstrings"]["prons"]==["HH AA1 R T S T R IH0 NG Z"]
+    assert engine.info["overdub"]["prons"]==["OW2 V ER0 D AH1 B"]
+    assert engine.info["sandcastles"]["conf"]=="derived"
+    assert engine.info["sandcastles"]["prons"][0]==engine.info["sandcastle"]["prons"][0]+" Z"
+    for pair in [("babysit","baby-sit"),("nonwhite","non-white"),("nonpaying","non-paying"),("overdub","club")]:
+        for a,b in [pair,pair[::-1]]:
+            assert b in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]},(a,b)

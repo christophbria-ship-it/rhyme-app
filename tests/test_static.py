@@ -7423,3 +7423,54 @@ def test_case_sensitive_initialisms_offline(browser, site_url, engine, scope):
             actual=page.evaluate("""async ({word,items})=>(await fetch('api/verify',{method:'POST',body:JSON.stringify({word,items})})).json()""",{"word":word,"items":items})
             assert actual==engine.verify(word,items)
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_compound_vocabulary_source_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="soundscape wordplay heartstrings songwriting beatboxing beatboxer backbeat soundboard windblown sandcastle sandcastles foghorn babysit nonwhite nonpaying soundcheck overdub".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=club")
+        expect(page.locator("#status strong")).to_have_text("club",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for word in words:
+            actual=page.evaluate("""async word=>{
+              const result=await SoundSearch.run(word,{kind:"Words",range:24});
+              const r=await (await fetch("api/suggest?verified_words=1&limit=100&q="+word.slice(0,-1))).json();
+              const w=soundData().W.info.get(word), entry=soundData().W.lex.reviewedWords.get(word);
+              return {missing:result.missing,estimated:result.estimated,prons:result.variants.map(p=>p.join(" ")),
+                conf:w.conf,suggestions:r.suggestions,source:entry.source};
+            }""",word)
+            assert not actual["missing"] and not actual["estimated"],word
+            assert actual["conf"]==engine.info[word]["conf"]
+            assert set(actual["prons"])==set(engine.info[word]["prons"])
+            assert word in actual["suggestions"],word
+            assert actual["source"]==REVIEWED_WORDS[word]["source"]
+        page.evaluate("""async ()=>{
+            for(const pair of [["nonwhite","non-white"],["nonpaying","non-paying"],["overdub","club"]])
+              for(const [a,b] of [pair,[pair[1],pair[0]]]){
+                const r=await SoundSearch.run(a,{kind:"Words",range:0});
+                if(!r.rows.some(row=>row.word===b&&row.strength===100))throw Error(a+" / "+b);
+              }
+            // CMUdict gives babysit versus baby-sit different final stress.
+            for(const [a,b] of [["babysit","baby-sit"],["baby-sit","babysit"]]){
+              const strict=await SoundSearch.run(a,{kind:"Words",range:0});
+              const creative=await SoundSearch.run(a,{kind:"Words",range:100});
+              if(strict.rows.some(row=>row.word===b)||!creative.rows.some(row=>row.word===b&&row.strength===73&&row.type==="Family"))
+                throw Error("Stress distinction lost: "+a+" / "+b);
+            }
+        }""")
+        row=page.locator('#results [data-w="overdub"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Musical compound")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Record additional sound")
+        expect(box.get_by_role("link",name=re.compile("Oxford Advanced American"))).to_have_attribute("href",REVIEWED_WORDS["overdub"]["url"])
+        raw="Your heartstrings\nAn empty soundscape\nI build sandcastles\nI overdub"
+        page.tap("#t-pad")
+        page.fill("#pad",raw)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",raw)
+        assert "\n".join(row["text"] for row in data["lines"])==raw
+        assert all(row["words"][-1]["known"] for row in data["lines"])
+        expect(page.locator("#pad")).to_have_value(raw)
