@@ -1,4 +1,52 @@
 const $=s=>document.querySelector(s),q=$('#q'),sug=$('#sug'),status=$('#status'),results=$('#results');
+// Keep edits usable in this tab even when browser storage is denied or full.
+// Never replace a previously unreadable draft with a new, apparently blank one.
+const deviceStore = (() => {
+  const pending = new Map(), unreadable = new Set(), failed = new Set();
+  const warning = document.createElement('p');
+  warning.id = 'saveWarning';
+  warning.hidden = true;
+  warning.setAttribute('role', 'alert');
+  warning.textContent = 'Device storage unavailable. Some changes are only in this tab. Download your lyrics before leaving.';
+  $('#main').prepend(warning);
+  function report(key, error) {
+    if (!failed.has(key)) window.deviceHealth?.log('Device storage', error);
+    failed.add(key);
+    warning.hidden = false;
+  }
+  function write(key, value, expected) {
+    try {
+      if (expected !== undefined) {
+        const current = localStorage.getItem(key);
+        if (current !== expected && current !== value) return 'conflict';
+        unreadable.delete(key);
+      }
+      if (!unreadable.has(key)) {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+        pending.delete(key);
+        failed.delete(key);
+        warning.hidden = failed.size === 0;
+        return true;
+      }
+    } catch (error) { report(key, error); }
+    pending.set(key, value);
+    return false;
+  }
+  return {
+    getItem(key) {
+      if (pending.has(key)) return pending.get(key);
+      try { return localStorage.getItem(key); }
+      catch (error) {
+        unreadable.add(key);
+        report(key, error);
+        return null;
+      }
+    },
+    setItem: write,
+    removeItem: (key, expected) => write(key, null, expected)
+  };
+})();
 let sugIdx=-1,sugTimer,sugSeq=0,ctrl,lastRhymes;
 const VIEW_KEY='rhymer-result-view';
 let rhymeView='all';
@@ -10,11 +58,11 @@ function setRhymeView(view){
 viewButtons.forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.rhymeView===rhymeView)return;
   setRhymeView(b.dataset.rhymeView);
-  try{localStorage.setItem(VIEW_KEY,rhymeView)}catch(e){}
+  try{deviceStore.setItem(VIEW_KEY,rhymeView)}catch(e){}
   if(lastRhymes&&lastRhymes.word.toLowerCase()===q.value.trim().toLowerCase())render(lastRhymes);
   else if(q.value.trim()&&status.dataset.state!=='loading')search();
 }));
-try{if(localStorage.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
+try{if(deviceStore.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function reviewedNameDisplay(word){const entry=window.soundData?.().W?.lex?.reviewedWords?.get(word);return ['Proper name','Geographical name'].includes(entry?.register)?entry.display:word}
 function allowSuggestion(text){return !($('#clean')?.checked && window.SoundSearch?.hasProfanity(text))}
@@ -45,20 +93,28 @@ results.addEventListener('click',e=>{
 });
 const HISTORY_KEY='rhymer-recent-searches';
 function recentSearches(){
-  try{const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x.length>0&&x.length<=80).slice(0,12):[]}
+  try{const saved=JSON.parse(deviceStore.getItem(HISTORY_KEY)||'[]');return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x.length>0&&x.length<=80).slice(0,12):[]}
   catch(e){return[]}
 }
 function displayRecent(){
   const prior=recentSearches(), box=$('#historyList');
+  const focused=box.contains(document.activeElement) && document.activeElement.dataset.history;
   box.innerHTML=prior.length?prior.map(w=>`<button type="button" class="ghost recent-word" data-history="${esc(w)}">${esc(w)}</button>`).join(''):'<p class="hint">Search for a word to start a list.</p>';
   $('#historyCount').textContent=String(prior.length);$('#historyClear').hidden=!prior.length;
+  if(focused){
+    const restored=[...box.querySelectorAll('[data-history]')].find(button=>button.dataset.history===focused);
+    (restored||$('#historyBox summary')).focus({preventScroll:true});
+  }
 }
 function rememberSearch(w){
   if(!w||w.length>80)return;
-  try{localStorage.setItem(HISTORY_KEY,JSON.stringify([w,...recentSearches().filter(x=>x.toLowerCase()!==w.toLowerCase())].slice(0,12)));displayRecent()}catch(e){}
+  try{deviceStore.setItem(HISTORY_KEY,JSON.stringify([w,...recentSearches().filter(x=>x.toLowerCase()!==w.toLowerCase())].slice(0,12)));displayRecent()}catch(e){}
 }
 $('#historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-history]');if(b){q.value=b.dataset.history;search({targetTab:"rhymes"});$('#historyBox').open=false}});
-$('#historyClear').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
+$('#historyClear').addEventListener('click',()=>{try{deviceStore.removeItem(HISTORY_KEY);displayRecent();$('#historyBox summary').focus()}catch(e){}});
+addEventListener('storage', event => {
+  if((event.key===HISTORY_KEY || event.key===null) && event.storageArea===localStorage) displayRecent();
+});
 displayRecent();
 async function search({lookupMeaning=true,initial=false,targetTab=null}={}){closeSug();
   const w=q.value.trim();
@@ -167,7 +223,7 @@ async function fetchThemes(retry){
     group.label="Mood themes";
     for(const theme of THEMES)group.append(new Option(theme.label,theme.id));
     tSel.append(group);
-    const saved=localStorage.getItem("rhymer-theme");
+    const saved=deviceStore.getItem("rhymer-theme");
     if(!retry && saved && THEMES.some(t=>t.id===saved))tSel.value=saved;
     themesLoaded=true;
     fillMoods();
@@ -185,8 +241,8 @@ retryThemesButton.onclick=async()=>{
 };
 function themeParams(p){if(tToggle.checked&&tSel.value){p.set('theme',tSel.value);if(tOnly.checked)p.set('theme_only','1')}return p}
 function themeChanged(){retryThemesButton.hidden=themesLoaded||!tToggle.checked;tToggle.setAttribute('aria-checked',tToggle.checked);tSel.disabled=tOnly.disabled=!tToggle.checked;
-  document.body.classList.toggle('themed',tToggle.checked&&!!tSel.value);localStorage.setItem('rhymer-theme-on',tToggle.checked?'1':'');
-  if(themesLoaded&&tSel.value)localStorage.setItem('rhymer-theme',tSel.value);rerun()}
+  document.body.classList.toggle('themed',tToggle.checked&&!!tSel.value);deviceStore.setItem('rhymer-theme-on',tToggle.checked?'1':'');
+  if(themesLoaded&&tSel.value)deviceStore.setItem('rhymer-theme',tSel.value);rerun()}
 function rerun(){const t=document.body.dataset.tab;if(t==='line'){if($('#prevLine').value.trim())lineHelp()}else if(q.value.trim())search()}
 tToggle.addEventListener('change',async()=>{if(tToggle.checked){await loadThemes(true);if(!tSel.value)tSel.value='related'}themeChanged()});
 tSel.addEventListener('change',themeChanged);tOnly.addEventListener('change',themeChanged);
@@ -247,9 +303,25 @@ $('#lineNames').addEventListener('change',()=>{if(lastLineQuery&&$('#prevLine').
 ['#prevLine','#curLine'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lineHelp()}}));
 $('#lineSample').addEventListener('click',()=>{$('#prevLine').value='The waves were crashing at my feet';$('#curLine').value='My heart was skipping';lineHelp()});
 // ---------------- lyrics pad ----------------
-const pad=$('#pad'),padLines=$('#padLines');let padTimer,padSeq=0;
-pad.value=localStorage.getItem('rhymer-pad')||'';
-pad.addEventListener('input',()=>{try{localStorage.setItem('rhymer-pad',pad.value);$('#padSaved').textContent='Saved'}catch(e){window.deviceHealth?.log('Lyrics storage',e);$('#padSaved').textContent='Not saved. Download your lyrics.'}scheduleAnalysis()});
+const pad=$('#pad'),padLines=$('#padLines'),padKey='rhymer-pad';let padTimer,padSeq=0;
+let persistedPad=deviceStore.getItem(padKey);
+pad.value=persistedPad||'';
+function persistPadDraft(value) {
+  const status = $('#padSaved');
+  const clearing = value === null;
+  const saved = clearing
+    ? deviceStore.removeItem(padKey, persistedPad)
+    : deviceStore.setItem(padKey, value, persistedPad);
+  if (saved === 'conflict') {
+    status.textContent = 'Not saved. A different draft is saved on this device. Download these lyrics before reopening.';
+    return false;
+  }
+  if (saved) persistedPad = value;
+  if (clearing) status.textContent = saved ? '' : 'Earlier draft may still be saved.';
+  else status.textContent = saved ? 'Saved' : 'Not saved. Download your lyrics.';
+  return true;
+}
+pad.addEventListener('input',()=>{persistPadDraft(pad.value);scheduleAnalysis()});
 const LCOL=['#7A3E1D','#2F6B5E','#6B4C9A','#9A3B52','#3E6A9A','#8A6A1F','#4F7A2E','#A0522D'];
 function padPlanValue(){const raw=($('#padPlan').value||'').trim();if(!raw||raw.toLowerCase()==='free')return{plan:'',note:''};
   const plan=raw.toUpperCase();if(!/^[A-H]{2,8}$/.test(plan))return{plan:'',note:'Target scheme should be 2–8 letters, A through H.'};return{plan,note:''}}
@@ -322,9 +394,35 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
   }
 }
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;search({targetTab:"rhymes"});scrollTo(0,0)});
-$('#padClear').addEventListener('click',()=>{if(!pad.value||confirm('Clear the lyrics pad?')){pad.value='';localStorage.removeItem('rhymer-pad');padAnalyze()}});
-function copyPad(label){const text=pad.value;const done=()=>{$('#padSaved').textContent=label};
-  navigator.clipboard.writeText(text).then(done).catch(()=>{pad.select();document.execCommand('copy');done()})}
+$('#padClear').addEventListener('click', () => {
+  if (pad.value) {
+    if (!confirm('Clear the lyrics pad?')) return;
+    if (!pad.dispatchEvent(new Event('beforelyricsclear', {cancelable: true}))) {
+      $('#padSaved').textContent = 'Lyrics kept. Draft history could not save a version.';
+      return;
+    }
+  }
+  if (!persistPadDraft(null)) return;
+  pad.value = '';
+  padAnalyze();
+});
+async function copyPad(label){
+  const text=pad.value;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (error) {
+    if (pad.value!==text) return;
+    pad.select();
+    try {
+      if (!document.execCommand('copy')) throw error;
+    } catch (failure) {
+      window.deviceHealth?.log('Copy lyrics',failure);
+      $('#padSaved').textContent='Copy failed. Use Copy on the selected lyrics.';
+      return;
+    }
+  }
+  if (pad.value===text) $('#padSaved').textContent=label;
+}
 function downloadText(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#padCopy').addEventListener('click',()=>copyPad('Copied'));
 $('#padDownload').addEventListener('click',()=>downloadText('lyrics.txt',pad.value));
@@ -336,8 +434,8 @@ $('#tagRow').addEventListener('click',e=>{const b=e.target.closest('[data-tag]')
 function insertTag(name){const el=pad,i=el.selectionStart??el.value.length,j=el.selectionEnd??i;const before=el.value.slice(0,i),after=el.value.slice(j);
   const lead=before&&!before.endsWith('\n')?'\n':'';const chunk=lead+'['+name+']\n';el.value=before+chunk+after;const pos=(before+chunk).length;
   el.focus();el.setSelectionRange(pos,pos);el.dispatchEvent(new Event('input'))}
-const savedPlan=localStorage.getItem('rhymer-plan');if(savedPlan)$('#padPlan').value=savedPlan;
-$('#padPlan').addEventListener('input',()=>{try{localStorage.setItem('rhymer-plan',$('#padPlan').value)}catch(e){window.deviceHealth?.log('Target plan storage',e)}scheduleAnalysis()});
+const savedPlan=deviceStore.getItem('rhymer-plan');if(savedPlan)$('#padPlan').value=savedPlan;
+$('#padPlan').addEventListener('input',()=>{deviceStore.setItem('rhymer-plan',$('#padPlan').value);scheduleAnalysis()});
 // ---------------- word bank (separate from rhymer-pad) ----------------
 const BANK_KEY='rhymer-bank';
 let bankSet=new Set(), bankMessage="";
@@ -391,7 +489,7 @@ renderBank();
 // restore theme toggle + initial tab
 addEventListener('DOMContentLoaded',async()=>{
   showTab(location.hash.slice(1));
-  const on=localStorage.getItem('rhymer-theme-on');
+  const on=deviceStore.getItem('rhymer-theme-on');
   const optionsReady=loadThemes();
   if(on==='1'){
     await optionsReady;

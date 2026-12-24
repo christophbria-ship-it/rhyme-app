@@ -953,24 +953,26 @@ def test_sparse_result_widens_in_steps(browser, site_url):
 
 
 @pytest.mark.parametrize("fault", ["blocked", "blocked-empty", "full"])
-def test_storage_failure_preserves_editor(browser, site_url, fault):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_storage_failure_preserves_editor(browser, site_url, fault, scope):
+    prefix = "phone-" if scope else ""
     page = browser.new_page(viewport={"width": 360, "height": 800})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.add_init_script("""
-        if (FAULT !== 'blocked-empty') localStorage.setItem('rhymer-pad', 'Original');
+        if (FAULT !== 'blocked-empty') localStorage.setItem(PREFIX+'rhymer-pad', 'Original');
         window.realStore = localStorage;
         window.restoreWrites = Storage.prototype.setItem;
         Object.defineProperty(navigator, 'clipboard', {value: undefined});
         document.execCommand = () => false;
-    """.replace("FAULT", json.dumps(fault)) + ("""
+    """.replace("FAULT", json.dumps(fault)).replace("PREFIX",json.dumps(prefix)) + ("""
         Object.defineProperty(window, 'localStorage', {configurable:true, get(){
           throw new DOMException('Denied','SecurityError')
         }});
     """ if fault.startswith("blocked") else """
         Storage.prototype.setItem = () => {throw new DOMException('Full','QuotaExceededError')};
     """))
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("[data-w=regret]")).to_be_visible(timeout=30000)
     expect(page.locator("#saveWarning")).to_be_visible()
     page.click('#results .star[data-save=regret]')
@@ -994,7 +996,7 @@ def test_storage_failure_preserves_editor(browser, site_url, fault):
         page.evaluate("Object.defineProperty(window,'localStorage',{value:window.realStore})")
     page.fill("#pad", "new line")
     expected = "Original" if fault == "blocked" else "new line"
-    assert page.evaluate("realStore.getItem('rhymer-pad')") == expected
+    assert page.evaluate("key=>realStore.getItem(key)",prefix+"rhymer-pad") == expected
     expect(page.locator("#padSaved")).to_contain_text("Not saved" if fault == "blocked" else "Saved")
     assert not errors
     page.close()
@@ -5146,38 +5148,41 @@ def test_isolated_phone_preview(browser, site_url):
 
 
 @pytest.mark.parametrize("fault", ["corrupt", "quota"])
-def test_draft_import_requires_a_saved_backup(browser, site_url, fault):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_draft_import_requires_a_saved_backup(browser, site_url, fault, scope):
     context = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True)
     page = context.new_page()
-    page.goto(site_url + "#pad")
+    page.goto(site_url + scope + "#pad")
     page.fill("#pad", "Original lyrics\nKeep these exact words")
     page.tap("#versions summary")
-    page.evaluate("""fault => {
-        const key = 'rhymer-snapshots-v1';
+    prefix = "phone-" if scope else ""
+    page.evaluate("""({fault,prefix}) => {
+        const key = prefix+'rhymer-snapshots-v1';
         const setItem = Storage.prototype.setItem;
         if (fault === 'corrupt') localStorage.setItem(key, '{unreadable');
         else Storage.prototype.setItem = function(name, value) {
             if (name === key) throw new DOMException('Full', 'QuotaExceededError');
             return setItem.call(this, name, value);
         };
-    }""", fault)
+    }""", {"fault":fault,"prefix":prefix})
     incoming = {"name": "song.txt", "mimeType": "text/plain", "buffer": b"Verse\nNew line"}
     page.on("dialog", lambda dialog: dialog.accept())
     page.set_input_files("#importLyrics", incoming)
     warning = "Cannot read draft history" if fault == "corrupt" else "Version not saved"
     expect(page.locator("#versions [role=status]")).to_contain_text(warning)
     expect(page.locator("#pad")).to_have_value("Original lyrics\nKeep these exact words")
-    stored = page.evaluate("localStorage.getItem('rhymer-snapshots-v1')")
+    stored = page.evaluate("key=>localStorage.getItem(key)",prefix+"rhymer-snapshots-v1")
     assert stored == ("{unreadable" if fault == "corrupt" else None)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     context.close()
 
 
 @pytest.mark.parametrize("fault", ["corrupt", "quota"])
-def test_clear_preserves_draft_when_history_cannot_be_saved(browser, site_url, fault):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_clear_preserves_draft_when_history_cannot_be_saved(browser, site_url, fault, scope):
     context = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True)
     page = context.new_page()
-    page.goto(site_url + "#pad")
+    page.goto(site_url + scope + "#pad")
     page.wait_for_function("navigator.serviceWorker.controller !== null")
     context.set_offline(True)
     original = "Keep the exact first line\nKeep the whole song"
@@ -5189,8 +5194,9 @@ def test_clear_preserves_draft_when_history_cannot_be_saved(browser, site_url, f
     clear.tap()
     expect(pad).to_have_value(original)
 
-    page.evaluate("""fault => {
-        const key = 'rhymer-snapshots-v1';
+    prefix = "phone-" if scope else ""
+    page.evaluate("""({fault,prefix}) => {
+        const key = prefix + 'rhymer-snapshots-v1';
         const setItem = Storage.prototype.setItem;
         if (fault === 'corrupt') localStorage.setItem(key, '{unreadable');
         else Storage.prototype.setItem = function(name, value) {
@@ -5202,19 +5208,19 @@ def test_clear_preserves_draft_when_history_cannot_be_saved(browser, site_url, f
             Storage.prototype.setItem = setItem;
             localStorage.removeItem(key);
         };
-    }""", fault)
+    }""", {"fault":fault,"prefix":prefix})
     page.on("dialog", lambda dialog: dialog.accept())
     clear.tap()
     expect(page.locator("#padSaved")).to_contain_text("Lyrics kept")
     expect(pad).to_have_value(original)
-    assert page.evaluate("localStorage.getItem('rhymer-pad')") == original
-    assert page.evaluate("localStorage.getItem('rhymer-snapshots-v1')") == (
+    assert page.evaluate("key=>localStorage.getItem(key)",prefix+"rhymer-pad") == original
+    assert page.evaluate("key=>localStorage.getItem(key)",prefix+"rhymer-snapshots-v1") == (
         "{unreadable" if fault == "corrupt" else None)
 
     page.evaluate("repairTestStorage()")
     clear.tap()
     expect(pad).to_have_value("")
-    assert page.evaluate("localStorage.getItem('rhymer-pad')") is None
+    assert page.evaluate("key=>localStorage.getItem(key)",prefix+"rhymer-pad") is None
     page.reload()
     expect(pad).to_have_value("")
     page.tap("#versions summary")
@@ -5226,10 +5232,11 @@ def test_clear_preserves_draft_when_history_cannot_be_saved(browser, site_url, f
     context.close()
 
 
-def test_recent_search_history_stays_current_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_recent_search_history_stays_current_offline(browser, site_url, scope):
     with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
         writer = context.new_page()
-        writer.goto(site_url + "?w=forget")
+        writer.goto(site_url + scope + "?w=forget")
         writer.wait_for_function("navigator.serviceWorker.controller !== null")
         expect(writer.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
         writer.tap('#results .star[data-save="regret"]')
@@ -5239,7 +5246,7 @@ def test_recent_search_history_stays_current_offline(browser, site_url):
         context.set_offline(True)
 
         recent = context.new_page()
-        recent.goto(site_url)
+        recent.goto(site_url+scope)
         expect(recent.locator("#status strong")).to_have_text("forget", timeout=30000)
         box = recent.locator("#historyBox")
         box.locator("summary").tap()
@@ -5265,17 +5272,19 @@ def test_recent_search_history_stays_current_offline(browser, site_url):
         expect(recent.locator("#padBankCount")).to_have_text("1")
 
 
-def test_an_older_tab_cannot_overwrite_or_clear_a_newer_draft(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_an_older_tab_cannot_overwrite_or_clear_a_newer_draft(browser, site_url, scope):
     with browser.new_context(viewport={"width": 360, "height": 800}, has_touch=True) as context:
+        prefix="phone-" if scope else ""
         writer = context.new_page()
-        writer.goto(site_url + "#pad")
+        writer.goto(site_url + scope + "#pad")
         writer.wait_for_function("navigator.serviceWorker.controller !== null")
         writer.fill("#pad", "Shared chorus")
         expect(writer.locator("#padSaved")).to_have_text("Saved")
         context.set_offline(True)
 
         stale = context.new_page()
-        stale.goto(site_url + "#pad")
+        stale.goto(site_url + scope + "#pad")
         expect(stale.locator("#pad")).to_have_value("Shared chorus")
         writer.fill("#pad", "New chorus in the first tab")
         expect(writer.locator("#padSaved")).to_have_text("Saved")
@@ -5283,7 +5292,7 @@ def test_an_older_tab_cannot_overwrite_or_clear_a_newer_draft(browser, site_url)
         private_edit = "Different edit in the other tab"
         stale.fill("#pad", private_edit)
         expect(stale.locator("#padSaved")).to_contain_text("different draft is saved")
-        assert stale.evaluate("localStorage.getItem('rhymer-pad')") == "New chorus in the first tab"
+        assert stale.evaluate("key=>localStorage.getItem(key)",prefix+"rhymer-pad") == "New chorus in the first tab"
         stale.once("dialog", lambda dialog: dialog.accept())
         stale.tap("#padClear")
         expect(stale.locator("#pad")).to_have_value(private_edit)
@@ -5298,7 +5307,7 @@ def test_an_older_tab_cannot_overwrite_or_clear_a_newer_draft(browser, site_url)
         expect(stale.locator("#versions details summary").first).to_contain_text("Saved · Different edit")
         stale.fill("#pad", "Edit after reviewing the saved draft")
         expect(stale.locator("#padSaved")).to_have_text("Saved")
-        assert stale.evaluate("localStorage.getItem('rhymer-pad')") == "Edit after reviewing the saved draft"
+        assert stale.evaluate("key=>localStorage.getItem(key)",prefix+"rhymer-pad") == "Edit after reviewing the saved draft"
 
 
 @pytest.mark.parametrize("width", [320, 360, 412])

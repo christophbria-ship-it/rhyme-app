@@ -166,4 +166,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 127 | 14.5 | ✅ P233 — 144 actual axe states, 4,118 manual contrast appearances resolved, mobile popup/sticky form obstruction repaired, 78 final static +312 nonbrowser; physical accessibility acceptance still open. |
 | 128 | 14.6 | ✅ P234 — restored three missing phone sound modes; 80/80 shared controls, 60/60 API parity comparisons; 67 final static +312 nonbrowser. |
 | 129 | 14.7 | ✅ P235 — writing actions, checkbox parity, section grouping and enlarged-text word wrapping repaired; 54 final screenshots, 36 axe states, 34 final static +312 nonbrowser. |
-| 130 | 14.8 | Demanding smartphone-user review: task completion under real browser interruptions, recovery and repeated writing/search transitions. |
+| 130 | 14.8 | ✅ P236 — seven actual phone failures reproduced and repaired: stale tab drafts, history-save fault, blocked/full storage, clipboard failure and synchronized recent searches; 70 final static +312 nonbrowser. |
+| 131 | 14.9 | Correction review: identify still-open significant weaknesses from all role reviews and test same-origin old-to-new migration without modifying the pinned preview. Leave the gate open if any remain. |
