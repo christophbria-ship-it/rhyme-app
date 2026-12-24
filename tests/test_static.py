@@ -12344,3 +12344,46 @@ def test_reviewed_forget_loanwords_offline(browser,site_url,scope):
         row.tap()
         expect(row.locator("..").locator(".info")).to_contain_text("Merriam-Webster")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_names_and_phrase_omissions_offline(browser,site_url,scope):
+    phrases={"bad debt","cold sweat","chess set","not yet"}
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async phrases=>{
+          const words=await SoundSearch.run("forget",{kind:"Words",range:0,mode:"Rhymes only"});
+          const names=await SoundSearch.run("forget",{kind:"Words",range:0,mode:"Rhymes only",names:true});
+          for(const w of ["annette","babette"]){
+            if(words.rows.some(r=>r.word===w)||!names.rows.some(r=>r.word===w&&r.strength===100))
+              throw Error("Name opt-in "+w);
+            const {W}=soundData();
+            if(!W.lex.caseOnly.has(w)||!W.lex.reviewedWords.get(w).names_only)throw Error("Name classification "+w);
+          }
+          const exact=await SoundSearch.run("forget",{kind:"Phrases",range:0,mode:"Rhymes only"});
+          for(const w of phrases){
+            if(!exact.rows.some(r=>r.word===w&&r.strength===100))throw Error("Phrase "+w);
+            const reverse=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            if(!reverse.rows.some(r=>r.word==="forget"&&r.strength===100))throw Error("Reverse "+w);
+          }
+        }""",sorted(phrases))
+        page.locator("#filters summary").tap()
+        page.select_option("#kind","Words")
+        page.select_option("#sort","alpha")
+        page.locator("#range").press("Home")
+        page.check("#names")
+        row=page.locator('#results [data-w="annette"]')
+        expect(row).to_be_visible(timeout=30000)
+        expect(row).to_contain_text("Annette")
+        expect(row).to_contain_text("Proper name")
+        row.tap()
+        expect(row.locator("..").locator(".info")).to_contain_text("Oxford Learner’s Dictionaries")
+        page.uncheck("#names")
+        expect(row).to_have_count(0)
+        page.select_option("#kind","Phrases")
+        expect(page.locator('#results [data-w="bad debt"]')).to_be_visible(timeout=30000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

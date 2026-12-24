@@ -117,7 +117,7 @@ def build(out, info):
                 reviewed = reviewed_expression(text, phones, info)
                 if reviewed is not None:
                     phrases[text] = reviewed
-    for text in ("better yet|never met|place your bet|heavy debt|breaking a sweat|something i said|"
+    for text in ("better yet|never met|place your bet|heavy debt|breaking a sweat|something i said|bad debt|cold sweat|chess set|not yet|"
                  "hard to forget|no regret|not quite yet|out of breath|ready set|door hinge|"
                  "four inch|spilled ink|still hurt|in the middle|out of time|on the run|"
                  "turn out the light|in the dead of night|falling apart|off the ground|"

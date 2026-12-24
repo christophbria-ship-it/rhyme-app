@@ -963,3 +963,16 @@ def test_common_generated_reading_cohort_p202(engine):
     assert audit["summary"]["guess_only_peers"]==69
     assert audit["summary"]["source_only_peers"]==461
     assert audit["summary"]["verified_reference_peers"]==515
+
+
+def test_reviewed_given_names_preserve_explicit_opt_in(engine):
+    expected={"annette":"AH0 N EH1 T","babette":"B AE0 B EH1 T"}
+    for word,phones in expected.items():
+        assert engine.info[word]["conf"]=="dict" and phones in engine.info[word]["prons"]
+        assert word in engine.case_only and not engine.verified_result_word(word)
+        assert any(r["word"]=="forget" for r in engine.rhymes(word,verified_words=True,limit=5000)["perfect"])
+    def words(**kwargs):
+        return {r["word"] for r in engine.rhymes("forget",limit=5000,**kwargs)["perfect"]}
+    assert not expected.keys() & words(verified_words=True)
+    assert not expected.keys() & words(line_names=False)
+    assert expected.keys() <= words(line_names=True)

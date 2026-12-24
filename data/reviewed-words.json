@@ -5741,5 +5741,32 @@
     "alternate_phones": [
       "B EY2 N Y EY1"
     ]
+  },
+  "annette": {
+    "phones": "AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Annette",
+    "names_only": true,
+    "meaning": "A feminine given name related to Anne.",
+    "source": "CMUdict; Oxford Learner’s Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/annette"
+  },
+  "babette": {
+    "phones": "B AH0 B EH1 T",
+    "alternate_phones": [
+      "B AE0 B EH1 T"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Babette",
+    "names_only": true,
+    "meaning": "A feminine given name, commonly associated with Barbara.",
+    "source": "CMUdict; Dictionary.com",
+    "url": "https://www.dictionary.com/browse/babette"
   }
 }

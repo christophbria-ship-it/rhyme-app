@@ -19,7 +19,11 @@ PAD_ALTERNATES = {"cant":"can't", "wont":"won't", "ill":"i'll", "im":"i'm",
 def case_only_words():
     path = os.path.join(D, "wordnet", "case_only.txt")
     with open(path, encoding="ascii") as source:
-        return {line.strip() for line in source if line.strip() and not line.startswith("#")} - DOCUMENTED_WORDS.keys() - CONTRACTION_FORMS
+        upstream = {line.strip() for line in source if line.strip() and not line.startswith("#")}
+    # Do not infer new proper names from spelling alone. Individually documented
+    # name-only additions remain explicit opt-ins without changing older names.
+    reviewed_names = {word for word, entry in DOCUMENTED_WORDS.items() if entry.get("names_only")}
+    return (upstream - DOCUMENTED_WORDS.keys() - CONTRACTION_FORMS) | reviewed_names
 
 
 _SMALL = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "

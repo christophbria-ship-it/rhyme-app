@@ -1,0 +1,1602 @@
+{
+  "before_counts": {
+    "primary": {
+      "strict": 105,
+      "names": 116
+    },
+    "phone/": {
+      "strict": 105,
+      "names": 116
+    }
+  },
+  "after": {
+    "primary": {
+      "strict_count": 109,
+      "names_count": 122,
+      "rows": [
+        {
+          "word": "briquette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "B R IH0 K EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "B R IH0 K EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "coquette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "K OW0 K EH1 T"
+            ],
+            "pos": [
+              "n",
+              "v"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "K OW0 K EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "cuvette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "K Y UW0 V EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "K Y UW0 V EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "galette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "G AH0 L EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "G AH0 L EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "raclette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "R AE0 K L EH1 T",
+              "R AA0 K L EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "R AE0 K L EH1 T",
+            "R AA0 K L EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "soubrette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "S UW0 B R EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "S UW0 B R EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "noisette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "N W AH0 Z EH1 T",
+              "N W AA0 Z EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "N W AH0 Z EH1 T",
+            "N W AA0 Z EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "beignet",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "B EH2 N Y EY1",
+              "B EY2 N Y EY1"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "B EH2 N Y EY1",
+            "B EY2 N Y EY1"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": null,
+          "reverse_exact": null
+        },
+        {
+          "word": "annette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "AH0 N EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": true,
+          "query_readings": [
+            "AH0 N EH1 T"
+          ],
+          "default_exact": null,
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": null,
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "babette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "B AH0 B EH1 T",
+              "B AE0 B EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": true,
+          "query_readings": [
+            "B AH0 B EH1 T",
+            "B AE0 B EH1 T"
+          ],
+          "default_exact": null,
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": null,
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "bad debt",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "B AE1 D D EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "cold sweat",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "K OW1 L D S W EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "chess set",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "CH EH1 S S EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "not yet",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "N AA1 T Y EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "internet",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "IH1 N T ER0 N EH2 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": [
+            82,
+            "Stress shift",
+            1
+          ],
+          "reverse_exact": null
+        },
+        {
+          "word": "asset",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "AE1 S EH2 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "AE1 S EH2 T"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": [
+            82,
+            "Stress shift",
+            1
+          ],
+          "reverse_exact": null
+        },
+        {
+          "word": "sunset",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "S AH1 N S EH2 T"
+            ],
+            "pos": [
+              "adj",
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "S AH1 N S EH2 T"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": [
+            82,
+            "Stress shift",
+            1
+          ],
+          "reverse_exact": null
+        }
+      ]
+    },
+    "phone/": {
+      "strict_count": 109,
+      "names_count": 122,
+      "rows": [
+        {
+          "word": "briquette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "B R IH0 K EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "B R IH0 K EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "coquette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "K OW0 K EH1 T"
+            ],
+            "pos": [
+              "n",
+              "v"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "K OW0 K EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "cuvette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "K Y UW0 V EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "K Y UW0 V EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "galette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "G AH0 L EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "G AH0 L EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "raclette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "R AE0 K L EH1 T",
+              "R AA0 K L EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "R AE0 K L EH1 T",
+            "R AA0 K L EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "soubrette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "S UW0 B R EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "S UW0 B R EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "noisette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "N W AH0 Z EH1 T",
+              "N W AA0 Z EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "N W AH0 Z EH1 T",
+            "N W AA0 Z EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "beignet",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "B EH2 N Y EY1",
+              "B EY2 N Y EY1"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "B EH2 N Y EY1",
+            "B EY2 N Y EY1"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": null,
+          "reverse_exact": null
+        },
+        {
+          "word": "annette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "AH0 N EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": true,
+          "query_readings": [
+            "AH0 N EH1 T"
+          ],
+          "default_exact": null,
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": null,
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "babette",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "B AH0 B EH1 T",
+              "B AE0 B EH1 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": true,
+          "query_readings": [
+            "B AH0 B EH1 T",
+            "B AE0 B EH1 T"
+          ],
+          "default_exact": null,
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": null,
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "bad debt",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "B AE1 D D EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "cold sweat",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "K OW1 L D S W EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "chess set",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "CH EH1 S S EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "not yet",
+          "record": null,
+          "case_only": false,
+          "query_readings": [
+            "N AA1 T Y EH1 T"
+          ],
+          "default_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "names_exact": [
+            100,
+            "Perfect",
+            1
+          ],
+          "broad": [
+            100,
+            "Perfect",
+            1
+          ],
+          "reverse_exact": [
+            100,
+            "Perfect",
+            1
+          ]
+        },
+        {
+          "word": "internet",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "IH1 N T ER0 N EH2 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "IH1 N T ER0 N EH2 T"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": [
+            82,
+            "Stress shift",
+            1
+          ],
+          "reverse_exact": null
+        },
+        {
+          "word": "asset",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "AE1 S EH2 T"
+            ],
+            "pos": [
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "AE1 S EH2 T"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": [
+            82,
+            "Stress shift",
+            1
+          ],
+          "reverse_exact": null
+        },
+        {
+          "word": "sunset",
+          "record": {
+            "conf": "dict",
+            "prons": [
+              "S AH1 N S EH2 T"
+            ],
+            "pos": [
+              "adj",
+              "n"
+            ]
+          },
+          "case_only": false,
+          "query_readings": [
+            "S AH1 N S EH2 T"
+          ],
+          "default_exact": null,
+          "names_exact": null,
+          "broad": [
+            82,
+            "Stress shift",
+            1
+          ],
+          "reverse_exact": null
+        }
+      ]
+    }
+  },
+  "phrases_added": {
+    "bad debt": "B AE1 D D EH1 T",
+    "chess set": "CH EH1 S S EH1 T",
+    "cold sweat": "K OW1 L D S W EH1 T",
+    "not yet": "N AA1 T Y EH1 T"
+  },
+  "phrases_removed": [],
+  "phrases_changed": [],
+  "comparison": [
+    {
+      "format": "static",
+      "query": "orange:0",
+      "before": 1,
+      "after": 1,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "orange:24",
+      "before": 6,
+      "after": 6,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "orange:100",
+      "before": 1635,
+      "after": 1635,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "purple:0",
+      "before": 5,
+      "after": 5,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "purple:24",
+      "before": 27,
+      "after": 27,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "purple:100",
+      "before": 412,
+      "after": 412,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "silver:0",
+      "before": 2,
+      "after": 2,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "silver:24",
+      "before": 22,
+      "after": 22,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "silver:100",
+      "before": 657,
+      "after": 657,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "month:0",
+      "before": 0,
+      "after": 0,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "month:24",
+      "before": 10,
+      "after": 10,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "month:100",
+      "before": 2326,
+      "after": 2326,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "forget:0",
+      "before": 105,
+      "after": 109,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 29
+    },
+    {
+      "format": "static",
+      "query": "forget:24",
+      "before": 284,
+      "after": 288,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 159
+    },
+    {
+      "format": "static",
+      "query": "forget:100",
+      "before": 3947,
+      "after": 3951,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 1970
+    },
+    {
+      "format": "static",
+      "query": "door hinge:0",
+      "before": 11,
+      "after": 11,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "door hinge:24",
+      "before": 25,
+      "after": 25,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "door hinge:100",
+      "before": 1891,
+      "after": 1891,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "static",
+      "query": "never met:0",
+      "before": 107,
+      "after": 111,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 11
+    },
+    {
+      "format": "static",
+      "query": "never met:24",
+      "before": 286,
+      "after": 290,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 128
+    },
+    {
+      "format": "static",
+      "query": "never met:100",
+      "before": 3949,
+      "after": 3953,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 2152
+    },
+    {
+      "format": "phone/",
+      "query": "orange:0",
+      "before": 1,
+      "after": 1,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "orange:24",
+      "before": 6,
+      "after": 6,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "orange:100",
+      "before": 1635,
+      "after": 1635,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "purple:0",
+      "before": 5,
+      "after": 5,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "purple:24",
+      "before": 27,
+      "after": 27,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "purple:100",
+      "before": 412,
+      "after": 412,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "silver:0",
+      "before": 2,
+      "after": 2,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "silver:24",
+      "before": 22,
+      "after": 22,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "silver:100",
+      "before": 657,
+      "after": 657,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "month:0",
+      "before": 0,
+      "after": 0,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "month:24",
+      "before": 10,
+      "after": 10,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "month:100",
+      "before": 2326,
+      "after": 2326,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "forget:0",
+      "before": 105,
+      "after": 109,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 31
+    },
+    {
+      "format": "phone/",
+      "query": "forget:24",
+      "before": 284,
+      "after": 288,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 164
+    },
+    {
+      "format": "phone/",
+      "query": "forget:100",
+      "before": 3947,
+      "after": 3951,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 1999
+    },
+    {
+      "format": "phone/",
+      "query": "door hinge:0",
+      "before": 11,
+      "after": 11,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "door hinge:24",
+      "before": 25,
+      "after": 25,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "door hinge:100",
+      "before": 1891,
+      "after": 1891,
+      "new": [],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": true,
+      "retained_reordered_count": 0
+    },
+    {
+      "format": "phone/",
+      "query": "never met:0",
+      "before": 107,
+      "after": 111,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 19
+    },
+    {
+      "format": "phone/",
+      "query": "never met:24",
+      "before": 286,
+      "after": 290,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 138
+    },
+    {
+      "format": "phone/",
+      "query": "never met:100",
+      "before": 3949,
+      "after": 3953,
+      "new": [
+        "bad debt",
+        "chess set",
+        "cold sweat",
+        "not yet"
+      ],
+      "removed": [],
+      "changed": [],
+      "retained_order_equal": false,
+      "retained_reordered_count": 2053
+    }
+  ]
+}
