@@ -263,7 +263,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 8.9 Optional dark mode control · **H**
 - [x] 8.10 Adjustable text size control · **H**
 - [x] 8.11 Avoid bright yellow · **P90**
-- [ ] 8.12 Avoid excessive decoration
+- [x] 8.12 Avoid excessive decoration · **P219**
 - [x] 8.13 Avoid cheap-looking gradients · **P90**
 - [ ] 8.14 Avoid generic AI-generated aesthetics
 - [x] 8.15 Clean vertical numbering from 1 through 30 in the common view · **O**

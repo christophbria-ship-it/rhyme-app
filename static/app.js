@@ -579,7 +579,7 @@ function fillMoods(){document.querySelectorAll('.aimood').forEach(s=>{const v=s.
   (THEMES.length?'<optgroup label="Themes">'+THEMES.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')+'</optgroup>':'');if(v)s.value=v})}
 const scoreCls=s=>s>=80?'hi':s>=60?'mid':'lo';
 function makeAI(box,{getInput,onInsert}){
-  box.innerHTML=`<div class="card"><div class="aihead"><h2 class="ptitle">✨ AI lines</h2><label class="chk">Mood <select class="aimood" aria-label="Mood"></select></label></div>
+  box.innerHTML=`<div class="card"><div class="aihead"><h2 class="ptitle">AI lines</h2><label class="chk">Mood <select class="aimood" aria-label="Mood"></select></label></div>
     <p class="hint aisrc"></p><div class="aistatus" aria-live="polite"></div><ol class="ailist"></ol>
     <div class="row"><button type="button" class="ghost aimore" hidden>More lines</button></div></div>`;
   fillMoods();const st=box.querySelector('.aistatus'),list=box.querySelector('.ailist'),more=box.querySelector('.aimore'),mood=box.querySelector('.aimood');

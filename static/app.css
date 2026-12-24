@@ -26,8 +26,7 @@ summary{cursor:pointer;color:var(--copper);font-weight:600;list-style-position:i
 #status{min-height:26px;margin:12px 2px;color:var(--muted)}
 .err{color:#641C0A;background:#FFDFC7;border:1px solid var(--line);padding:12px 16px;border-radius:12px;animation:fade .2s ease}
 .err::before{content:"⚠ ";font-weight:700}
-.empty{padding:36px 20px;text-align:center;background:var(--card);border:1px dashed var(--copper2);border-radius:var(--r);color:var(--muted);font-family:Fraunces,Georgia,serif;font-size:1.15rem;animation:fade .25s ease}
-.empty::before{content:"❦";display:block;font-size:2rem;color:var(--copper2);margin-bottom:6px}
+.empty{padding:24px 16px;text-align:center;background:var(--card);border:1px dashed var(--copper2);border-radius:var(--r);color:var(--muted);font:inherit;animation:fade .25s ease}
 .spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--copper2);border-right-color:transparent;border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes s{to{transform:rotate(360deg)}}
 .skel{height:16px;background:var(--chip-hover);border-radius:8px;margin:12px 0}
 /* Reveal text at full contrast immediately; only position animates. */

@@ -11418,3 +11418,65 @@ def test_scaled_typography_keeps_four_digit_ranks_aligned(browser, site_url, sco
         page.get_by_role("button",name="30 common rhymes").tap()
         expect(page.locator("#results .rhyme-row")).to_have_count(30)
         assert page.evaluate("getComputedStyle(document.querySelector('#results')).getPropertyValue('--rank-digits').trim()")=="3"
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_unadorned_empty_and_ai_surfaces_keep_functional_controls(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        calls=[]
+        def mock(route):
+            if route.request.method=="OPTIONS":
+                return route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Content-Type"})
+            assert route.request.method=="POST"
+            calls.append(route.request.post_data)
+            route.fulfill(status=200,content_type="application/json",
+                headers={"Access-Control-Allow-Origin":"*"},
+                body='{"lines":["Our footprints fading as we go","The night is cold","The city sleeps in frozen light"],"model":"m"}')
+        page.route("https://rhymer-ai.mock.invalid/**",mock)
+        page.goto(site_url+scope+"?w=wonderful")
+        expect(page.locator("#exploreSounds")).to_be_visible(timeout=60000)
+        empty=page.locator("#results #empty")
+        expect(empty).to_be_visible()
+        original=empty.inner_text()
+        assert "No matches" in original or "No end rhymes" in original
+        for dark in (False,True):
+            page.evaluate("""v=>{const e=document.getElementById('night');if(e.checked!==v)e.click()}""",dark)
+            for width in (320,360,412):
+                page.set_viewport_size({"width":width,"height":780})
+                assert empty.evaluate("e=>getComputedStyle(e,'::before').content") in ("none","normal")
+                assert empty.evaluate("e=>getComputedStyle(e).fontFamily===getComputedStyle(document.body).fontFamily")
+                expect(empty).to_have_text(original)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.locator("#exploreSounds").tap()
+        expect(page.locator("#range")).to_have_value("100")
+        expect(page.locator("#results .rhyme-row").first).to_be_visible()
+        # Keep the app brand and the functional copy/save symbols.
+        expect(page.locator(".brand .logo")).to_be_visible()
+        row=page.locator("#results .rhyme-row").first
+        expect(row.locator(".duplicate")).to_be_visible()
+        star=row.locator(".star")
+        expect(star).to_be_visible()
+        was=star.get_attribute("aria-pressed")
+        star.tap()
+        assert star.get_attribute("aria-pressed")!=was
+        page.locator("#t-line").tap()
+        expect(page.locator("#aiGo")).to_have_text("AI write lines")
+        expect(page.locator("#lineAIPrivacy")).to_be_visible()
+        assert not calls
+        page.fill("#prevLine","walking through the falling snow")
+        page.locator("#aiGo").tap()
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","done",timeout=30000)
+        expect(page.locator("#aiLine .aihead h2")).to_have_text("AI lines")
+        expect(page.locator("#aiLine .ail").first).to_be_visible()
+        assert len(calls)==1
+        page.locator("#t-pad").tap()
+        expect(page.locator("#padAI")).to_have_text("AI next line")
+        expect(page.locator("#padAIPrivacy")).to_be_visible()
+        page.fill("#pad","walking through the falling snow")
+        page.locator("#padAI").tap()
+        expect(page.locator("#aiPad")).to_have_attribute("data-state","done",timeout=30000)
+        expect(page.locator("#aiPad .aihead h2")).to_have_text("AI lines")
+        expect(page.locator("#aiPad .ail").first).to_be_visible()
+        assert len(calls)==2
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

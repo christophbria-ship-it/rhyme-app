@@ -74,7 +74,10 @@ def test_reduced_motion_in_search_and_suggestions(page, base_url):
 
 def test_empty_state(page, base_url):
     page.goto(base_url); page.locator("#filters summary").click(); page.fill("#maxl", "2"); page.fill("#q", "orange"); page.click("#go")
-    expect(page.locator("#empty")).to_be_visible(); shot(page, "empty")
+    expect(page.locator("#empty")).to_be_visible()
+    assert page.locator("#empty").evaluate("el=>getComputedStyle(el,'::before').content") in ("none","normal")
+    assert page.locator("#empty").evaluate("el=>getComputedStyle(el).fontFamily===getComputedStyle(document.body).fontFamily")
+    shot(page, "empty")
 
 def test_error_states(page, base_url):
     page.goto(base_url); page.click("#go")
@@ -316,6 +319,8 @@ def test_ai_line_writer(page, base_url):
     page.goto(base_url + "/#line"); page.click("#aiGo"); expect(page.locator("#aiLine .err")).to_contain_text("Write a lyric line")
     page.fill("#prevLine", "walking through the falling snow"); page.select_option("#aiLine .aimood", "love"); page.click("#aiGo")
     expect(page.locator("#aiLine")).to_have_attribute("data-state", "done")
+    expect(page.locator("#aiGo")).to_have_text("AI write lines")
+    expect(page.locator("#aiLine .aihead h2")).to_have_text("AI lines")
     tiers = [t.lower() for t in page.locator("#aiLine .ail .tb:not(.tx)").all_inner_texts()]
     assert tiers[:3] == ["perfect"] * 3 and "repeat" not in tiers and "none" not in tiers, tiers
     scores = [int(t) for t in page.locator("#aiLine .ail .sc").all_inner_texts()]; assert scores == sorted(scores, reverse=True) and scores[0] >= 60
@@ -342,6 +347,8 @@ def test_ai_lyrics_pad(page, base_url):
     seen = []; mock_ai(page, seen=seen)
     page.goto(base_url + "/#pad"); page.fill("#pad", "Cold wind across the frozen lake\nwalking through the falling snow"); page.click("#padAI")
     expect(page.locator("#aiPad")).to_have_attribute("data-state", "done")
+    expect(page.locator("#padAI")).to_have_text("AI next line")
+    expect(page.locator("#aiPad .aihead h2")).to_have_text("AI lines")
     assert seen[0]["line"] == "walking through the falling snow" and seen[0]["context"] == "Cold wind across the frozen lake"
     page.locator("#aiPad .ins").first.click()
     expect(page.locator("#pad")).to_have_value("Cold wind across the frozen lake\nwalking through the falling snow\nThe world is hushed and white below")
