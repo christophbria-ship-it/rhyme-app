@@ -2675,5 +2675,301 @@
     "source": "Cambridge Dictionary; US pronunciation",
     "url": "https://dictionary.cambridge.org/us/pronunciation/english/quebec",
     "prefer_reviewed": true
+  },
+  "courgette": {
+    "phones": "K AO0 ZH EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "British English vocabulary",
+    "meaning": "A young summer squash, usually called zucchini in American English.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/courgette",
+    "alternate_phones": [
+      "K UH0 R ZH EH1 T"
+    ],
+    "override_pos": true,
+    "expanded_readings": {
+      "K AO0 ZH EH1 T": "Documented UK reading",
+      "K UH0 R ZH EH1 T": "Documented US reading"
+    }
+  },
+  "aluminium": {
+    "phones": "AE2 L Y AH0 M IH1 N IY0 AH0 M",
+    "pos": [
+      "n"
+    ],
+    "register": "British English spelling",
+    "meaning": "A lightweight metallic element, ordinarily spelled aluminum in American English.",
+    "source": "Cambridge Dictionary; Collins English Dictionary UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/aluminium",
+    "alternate_phones": [
+      "AE2 L Y UH0 M IH1 N IY0 AH0 M"
+    ],
+    "override_pos": true,
+    "expanded_readings": {
+      "AE2 L Y AH0 M IH1 N IY0 AH0 M": "Documented UK reading",
+      "AE2 L Y UH0 M IH1 N IY0 AH0 M": "Collins UK alternate"
+    },
+    "excluded_phones": [
+      "AH0 L UW1 M IH0 N AH0 M",
+      "AE2 L Y UW1 M IH0 N AH0 M"
+    ],
+    "prefer_reviewed": true
+  },
+  "sarnie": {
+    "phones": "S AA1 N IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "British English informal",
+    "meaning": "An informal name for a sandwich.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/sarnie",
+    "alternate_phones": [
+      "S AA1 R N IY0"
+    ],
+    "override_pos": true,
+    "expanded_readings": {
+      "S AA1 N IY0": "Documented UK reading",
+      "S AA1 R N IY0": "Documented US reading"
+    }
+  },
+  "nappy": {
+    "phones": "N AE1 P IY0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "British English noun",
+    "meaning": "A baby's absorbent garment, called a diaper in American English; the spelling can also have unrelated adjectival senses.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/nappy",
+    "override_pos": true
+  },
+  "brolly": {
+    "phones": "B R AA1 L IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "British English informal",
+    "meaning": "An informal name for an umbrella.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/brolly",
+    "override_pos": true
+  },
+  "telly": {
+    "phones": "T EH1 L IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "British English informal",
+    "meaning": "A television or television programming.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/telly",
+    "override_pos": true
+  },
+  "lorry": {
+    "phones": "L AA1 R IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "British English vocabulary",
+    "meaning": "A larger road vehicle for carrying goods, commonly called a truck in American English.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/lorry",
+    "alternate_phones": [
+      "L AO1 R IY0"
+    ],
+    "override_pos": true,
+    "expanded_readings": {
+      "L AA1 R IY0": "Documented UK reading",
+      "L AO1 R IY0": "Documented US reading"
+    }
+  },
+  "bollocks": {
+    "phones": "B AA1 L AH0 K S",
+    "pos": [
+      "n"
+    ],
+    "register": "British English vulgar",
+    "meaning": "A vulgar British term for testicles or nonsense.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/bollocks",
+    "override_pos": true
+  },
+  "scone": {
+    "phones": "S K AA1 N",
+    "pos": [
+      "n"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "A lightly sweet or savory baked item. Both short and long vowel readings occur in British English.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/scone",
+    "alternate_phones": [
+      "S K OW1 N"
+    ],
+    "expanded_readings": {
+      "S K AA1 N": "Documented UK reading",
+      "S K OW1 N": "Documented UK alternate; US reading"
+    }
+  },
+  "schedule": {
+    "phones": "SH EH1 JH UW0 L",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "A plan or timetable; to arrange something for a particular time.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/schedule",
+    "alternate_phones": [
+      "S K EH1 JH UW0 L"
+    ],
+    "expanded_readings": {
+      "SH EH1 JH UW0 L": "Documented UK reading",
+      "S K EH1 JH UW0 L": "Documented US reading"
+    }
+  },
+  "advertisement": {
+    "phones": "AH0 D V ER1 T IH0 S M AH0 N T",
+    "pos": [
+      "n"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "A message intended to promote a product, service or idea.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/advertisement",
+    "alternate_phones": [
+      "AE2 D V ER0 T AY1 Z M AH0 N T"
+    ],
+    "expanded_readings": {
+      "AH0 D V ER1 T IH0 S M AH0 N T": "Documented UK reading",
+      "AE2 D V ER0 T AY1 Z M AH0 N T": "Documented US reading"
+    }
+  },
+  "lieutenant": {
+    "phones": "L EH0 F T EH1 N AH0 N T",
+    "pos": [
+      "n"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "An officer's rank; British and American English commonly use different initial consonants.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/lieutenant",
+    "alternate_phones": [
+      "L UW0 T EH1 N AH0 N T"
+    ],
+    "expanded_readings": {
+      "L EH0 F T EH1 N AH0 N T": "Documented UK reading",
+      "L UW0 T EH1 N AH0 N T": "Documented US reading"
+    }
+  },
+  "garage": {
+    "phones": "G AE1 R AA0 ZH",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "A place for keeping or repairing vehicles.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/garage",
+    "alternate_phones": [
+      "G AH0 R AA1 ZH"
+    ],
+    "expanded_readings": {
+      "G AE1 R AA0 ZH": "Documented UK reading",
+      "G AH0 R AA1 ZH": "Documented US reading"
+    }
+  },
+  "laboratory": {
+    "phones": "L AH0 B AA1 R AH0 T ER0 IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "A place equipped for scientific examination or research.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/laboratory",
+    "alternate_phones": [
+      "L AE1 B R AH0 T AO2 R IY0"
+    ],
+    "expanded_readings": {
+      "L AH0 B AA1 R AH0 T ER0 IY0": "Documented UK reading",
+      "L AE1 B R AH0 T AO2 R IY0": "Documented US reading"
+    }
+  },
+  "privacy": {
+    "phones": "P R IH1 V AH0 S IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "The state or right of being protected from unwanted attention or intrusion.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/privacy",
+    "alternate_phones": [
+      "P R AY1 V AH0 S IY0"
+    ],
+    "expanded_readings": {
+      "P R IH1 V AH0 S IY0": "Documented UK reading",
+      "P R AY1 V AH0 S IY0": "Documented US reading"
+    }
+  },
+  "zebra": {
+    "phones": "Z EH1 B R AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "A striped African equine.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/zebra",
+    "alternate_phones": [
+      "Z IY1 B R AH0"
+    ],
+    "expanded_readings": {
+      "Z EH1 B R AH0": "Documented UK reading",
+      "Z IY1 B R AH0": "Documented US reading"
+    }
+  },
+  "mobile": {
+    "phones": "M OW1 B AY0 L",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "UK/US pronunciation variants",
+    "meaning": "Able to move; in British usage, also a mobile telephone.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/mobile",
+    "alternate_phones": [
+      "M OW1 B AH0 L"
+    ],
+    "expanded_readings": {
+      "M OW1 B AY0 L": "Documented UK reading",
+      "M OW1 B AH0 L": "Documented US reading"
+    }
+  },
+  "aubergine": {
+    "phones": "OW1 B AH0 ZH IY0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "British English vocabulary",
+    "meaning": "A dark-skinned vegetable also called eggplant in American English.",
+    "source": "Cambridge Dictionary; UK/US pronunciation",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/aubergine",
+    "alternate_phones": [
+      "OW1 B ER0 ZH IY0 N"
+    ],
+    "override_pos": true,
+    "expanded_readings": {
+      "OW1 B AH0 ZH IY0 N": "Documented UK reading",
+      "OW1 B ER0 ZH IY0 N": "Documented US reading"
+    }
   }
 }

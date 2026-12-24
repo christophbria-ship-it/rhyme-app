@@ -8209,3 +8209,58 @@ def test_american_english_sound_inventory_offline(browser, site_url, engine, sco
         }""",{"verified":sum(engine.verified_result_word(w) for w in engine.words),
                 "alternate":sum(engine.verified_result_word(w) and len(engine.info[w]["prons"])>1 for w in engine.words),
                 "phones":"AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH"})
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_british_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="courgette aluminium sarnie nappy brolly telly lorry bollocks scone schedule advertisement lieutenant garage laboratory privacy zebra mobile aubergine".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=con")
+        expect(page.locator("#status strong")).to_have_text("con",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !r.suggestions.includes(word))throw Error("Unverified British reading "+word);
+          }
+          for(const [word,a,b] of [["scone","con","cone"]]){
+            const readings=W.info.get(word).prons.map(p=>p.join(" "));
+            for(const [reading,yes,no] of [["S K AA1 N",a,b],["S K OW1 N",b,a]]){
+              const q=await SoundSearch.run(word,{kind:"Words",range:0,pron:String(readings.indexOf(reading))});
+              if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))
+                throw Error("British reading selection "+reading);
+            }
+          }
+          const native=await SoundSearch.run("lieutenant",{kind:"Words",range:0});
+          if(!native.variants.some(p=>p.join(" ")==="L EH0 F T EH1 N AH0 N T"))throw Error("British lieutenant missing");
+          const ali=await SoundSearch.run("aluminium",{kind:"Words",range:0});
+          if(ali.variants.some(p=>p.join(" ")==="AH0 L UW1 M IH0 N AH0 M"))throw Error("Aluminum reading conflated");
+          const bath=await SoundSearch.run("luck",{kind:"Words",range:0,accent:"North"});
+          if(!bath.rows.some(r=>r.word==="look"&&r.regional&&r.strength===100))throw Error("North adjustment lost");
+          const rhotic=await SoundSearch.run("car",{kind:"Words",range:0,accent:"Nonrhotic"});
+          if(!rhotic.rows.some(r=>r.word==="la"&&r.regional&&r.strength===100))throw Error("Nonrhotic adjustment lost");
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        row=page.locator('#results [data-w="scone"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("UK/US pronunciation variants")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Both short and long vowel readings")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["scone"]["url"])
+        page.locator("#q").fill("scone")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("scone",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text="Documented UK reading")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Documented UK alternate; US reading")).to_have_count(1)
+        original="Courgette and aubergine\nAluminium and sarnie\nLieutenant with a scone"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

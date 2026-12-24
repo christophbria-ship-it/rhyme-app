@@ -91,7 +91,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.23 Recognizable non-dictionary expressions · **P148**
 - [x] 2.24 Commonly spoken phonetic variations · **P149**
 - [x] 2.25 American English coverage · **P161**
-- [ ] 2.26 British English coverage
+- [x] 2.26 British English coverage · **P162**
 - [ ] 2.27 Scottish English coverage
 - [ ] 2.28 Irish English coverage
 - [ ] 2.29 Australian English coverage

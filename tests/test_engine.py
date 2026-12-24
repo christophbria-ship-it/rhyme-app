@@ -590,3 +590,22 @@ def test_american_english_sound_inventory(engine):
     assert "caught" in {r["word"] for r in engine.rhymes("thought",limit=5000,verified_words=True)["perfect"]}
     for a,b in [("cot","thought"),("pin","pen"),("pet","pit"),("write","ride"),("writer","rider"),("luck","look")]:
         assert b not in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]},(a,b)
+
+def test_verified_british_english_readings(engine):
+    from build_index import REVIEWED_WORDS
+    terms="courgette aluminium sarnie nappy brolly telly lorry bollocks scone schedule advertisement lieutenant garage laboratory privacy zebra mobile aubergine".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert "British English" in entry["register"] or "UK/US" in entry["register"]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    assert engine.info["aluminium"]["prons"]==["AE2 L Y AH0 M IH1 N IY0 AH0 M","AE2 L Y UH0 M IH1 N IY0 AH0 M"]
+    assert engine.info["aluminum"]["prons"]!=engine.info["aluminium"]["prons"]
+    assert "L EH0 F T EH1 N AH0 N T" in engine.info["lieutenant"]["prons"]
+    assert "SH EH1 JH UW0 L" in engine.info["schedule"]["prons"]
+    for a,b in [("courgette","get"),("nappy","happy"),("brolly","folly"),("telly","belly"),("scone","cone"),("scone","con"),("aluminium","condominium")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
