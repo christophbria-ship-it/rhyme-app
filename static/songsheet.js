@@ -839,6 +839,9 @@ window.songSheet = (() => {
         }
         expanded = retained;
       }
+      // Reserve enough width for the final rank at the chosen text size
+      // before lazy batches arrive; all ranks keep one stable alignment.
+      results.style.setProperty("--rank-digits", String(Math.max(3, String(rows.length).length)));
       index = 0;
       const more = document.createElement("button");
       more.className = "ghost next";

@@ -257,8 +257,15 @@ summary {
   gap: 8px;
   min-height: 48px;
 }
-/* Checkbox captions are sentences, unlike the short uppercase
-   select-field headings. Keep each caption next to its checkbox. */
+/* Readable field captions use sentence case and the same system font
+   as the surrounding writing surface, including at increased text size. */
+.fgrid label, .fl {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
+}
+/* Longer checkbox captions remain next to their checkbox. */
 .fgrid .tick {
   flex-direction: row;
   text-transform: none;
@@ -323,7 +330,7 @@ summary {
   gap: 6px;
 }
 #results .rhyme-row {
-  grid-template-columns: 3.5ch minmax(0, 1fr) 44px 44px;
+  grid-template-columns: max(3.5ch, calc(var(--rank-digits, 3) * 0.58rem + 4px)) minmax(0, 1fr) 44px 44px;
   background: var(--card);
   box-shadow: none;
   min-height: 54px;
@@ -336,7 +343,7 @@ summary {
 #results .rhyme-rank {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
 }
 #results .w {
   display: flex;
@@ -377,8 +384,14 @@ summary {
 #results small {
   display: block;
   color: var(--muted);
-  font: 400 0.8rem/1.4 system-ui;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.45;
   white-space: nowrap;
+}
+#results .w > small {
+  font-variant-numeric: tabular-nums;
 }
 #results span small,
 #results .info small {
@@ -525,7 +538,7 @@ summary {
     font-size: 0.84rem;
   }
   .tabs a {
-    font-size: 0.78rem;
+    font-size: 0.82rem;
   }
 }
 body.night #tab-rhymes :is(.themebar, .drawer details, .rhyme-row .w, .sbox) {

@@ -11363,3 +11363,58 @@ def test_primary_local_action_visual_hierarchy_both_palettes(browser, site_url, 
         page.fill("#pad","I remember the night")
         expect(page.locator("#padSaved")).to_have_text("Saved")
         expect(page.locator("#pad")).to_have_value("I remember the night")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_scaled_typography_keeps_four_digit_ranks_aligned(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        page.locator("#filters summary").tap()
+        page.select_option("#kind","Words")
+        page.locator("#range").press("End")
+        expected=page.evaluate("""async ()=>(await SoundSearch.run('night',{kind:'Words',range:100})).rows.map(r=>r.word)""")
+        assert len(expected)>1000
+        expect(page.locator("#status")).to_contain_text(f"{len(expected)} results",timeout=60000)
+        page.locator("#filters summary").tap()
+        page.evaluate("""()=>{while(document.querySelector('#results .next'))document.querySelector('#results .next').click()}""")
+        for large in (False,True):
+            page.evaluate("""v=>{const e=document.getElementById('large');if(e.checked!==v)e.click()}""",large)
+            for width in (320,360,412,800):
+                page.set_viewport_size({"width":width,"height":780})
+                metrics=page.evaluate("""()=>{
+                  const rows=[...document.querySelectorAll('#results .rhyme-row')],issues=[];
+                  const root=parseFloat(getComputedStyle(document.documentElement).fontSize);
+                  const font=id=>getComputedStyle(document.querySelector(id));
+                  const variants=[font('#results .rhyme-rank').fontVariantNumeric,font('#results .w > small').fontVariantNumeric];
+                  const sizes=['#results .rhyme-rank','#results .w > small','#filters .fgrid label','#tab-line .fl','#t-line']
+                    .map(id=>[id,parseFloat(font(id).fontSize)/root,font(id).textTransform]);
+                  for(const row of rows){
+                    const rank=row.querySelector('.rhyme-rank'), w=row.querySelector('.w'),
+                      range=document.createRange();range.selectNodeContents(rank);
+                    const t=range.getBoundingClientRect(), b=rank.getBoundingClientRect(), wb=w.getBoundingClientRect();
+                    if(t.left<b.left-.5||t.right>b.right+.5||t.right>wb.left+.5)
+                      issues.push([row.value,t.left,t.right,b.left,b.right,wb.left]);
+                  }
+                  return {rows:rows.map(row=>[row.value,row.querySelector('.w').dataset.w]),
+                    issues,sizes,variants,rankDigits:getComputedStyle(document.querySelector('#results')).getPropertyValue('--rank-digits').trim(),
+                    overflow:document.documentElement.scrollWidth>innerWidth};
+                }""")
+                assert metrics["rows"]==[[i,w] for i,w in enumerate(expected,1)]
+                assert not metrics["issues"] and not metrics["overflow"],(scope,width,large,metrics["issues"][:5])
+                assert metrics["rankDigits"]==str(len(str(len(expected))))
+                assert all("tabular-nums" in v for v in metrics["variants"])
+                for sel,relative,transform in metrics["sizes"]:
+                    assert relative>=.81, (sel,relative)
+                    if sel in ('#filters .fgrid label','#tab-line .fl'):
+                        assert transform=="none"
+        page.locator("#filters summary").tap()
+        page.locator("#range").press("Home")
+        expect(page.locator("#range")).to_have_value("0")
+        page.locator("#filters summary").tap()
+        page.get_by_role("button",name="30 common rhymes").tap()
+        expect(page.locator("#results .rhyme-row")).to_have_count(30)
+        assert page.evaluate("getComputedStyle(document.querySelector('#results')).getPropertyValue('--rank-digits').trim()")=="3"
