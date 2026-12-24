@@ -83,4 +83,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 53 | 2.13 | ✅ P156 — 16 verified scientific terms and 2 documented matching variants |
 | 54 | 2.14 | ✅ P157 — 17 medically defined and phonetically reviewed words, reliable source links |
 | 55 | 2.15 | ✅ P158 — 17 technical forms with verified readings, definitions, and corrected accented suffix parity |
-| 56 | 2.16 | Proper names: source-backed readings and capitalized display without conflating ordinary words |
+| 56 | 2.16 | ✅ P159 — 17 reviewed proper names, capitalized suggestions/results, no automatic admission of unreviewed names |
+| 57 | 2.17 | Geographical names: source-backed place names and regional pronunciation distinctions |

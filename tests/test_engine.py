@@ -518,3 +518,25 @@ def test_verified_technical_vocabulary(engine):
     for a,b in [("preamp","pre-amp"),("resample","sample"),("cryptography","photography"),("quantization","virtualization")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_proper_names(engine):
+    from build_index import REVIEWED_WORDS
+    names="Shakespeare Beethoven Mozart Galileo Socrates Aristotle Plato Picasso Michelangelo Rembrandt Tchaikovsky Vivaldi Euripides Aeschylus Herodotus Sophocles Aristophanes".split()
+    for name in names:
+        word=name.lower()
+        entry=REVIEWED_WORDS[word]
+        assert entry["register"]=="Proper name" and entry["display"]==name
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict" and engine.info[word]["pos"]==["n"]
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert word in engine.suggest(name,limit=100,verified_words=True)
+        assert engine.word_info(name)["known"]
+        assert engine.word_info(name)["word"]==name
+    assert engine.info["euripides"]["prons"]==["Y UH0 R IH1 P IH0 D IY0 Z","Y UH0 R IH1 P AH0 D IY2 Z"]
+    assert engine.info["aeschylus"]["prons"]==["EH1 S K AH0 L AH0 S","EH1 S K IH0 L AH0 S"]
+    assert engine.info["herodotus"]["prons"]==["HH AH0 R AA1 D AH0 T AH0 S"]
+    assert not engine.verified_result_word("o'brien")
+    assert engine.word_info("potato")["known"]
+    for a,b in [("Plato","nato"),("Galileo","mayo"),("Galileo","cacao")]:
+        assert b in {r["word"] for r in engine.rhymes(a,limit=5000,verified_words=True)["perfect"]}
+        assert a.lower() in {r["word"] for r in engine.rhymes(b,limit=5000,verified_words=True)["perfect"]}

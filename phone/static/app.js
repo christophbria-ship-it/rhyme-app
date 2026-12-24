@@ -16,6 +16,7 @@ viewButtons.forEach(b=>b.addEventListener('click',()=>{
 }));
 try{if(localStorage.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function reviewedNameDisplay(word){const entry=window.soundData?.().W?.lex?.reviewedWords?.get(word);return entry?.register==='Proper name'?entry.display:word}
 function allowSuggestion(text){return !($('#clean')?.checked && window.SoundSearch?.hasProfanity(text))}
 function closeSug(){sugSeq++;clearTimeout(sugTimer);sug.hidden=true;sug.replaceChildren();sugIdx=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 q.addEventListener('input',()=>{closeSug();const v=q.value.trim();if(v)sugTimer=setTimeout(()=>loadSug(v,sugSeq),120)});
@@ -25,10 +26,10 @@ async function loadSug(v,seq){
     if(seq!==sugSeq||document.activeElement!==q||v!==q.value.trim())return;
     if(Array.isArray(d.suggestions))d.suggestions=d.suggestions.filter(allowSuggestion);
     if(!r.ok||!Array.isArray(d.suggestions)||!d.suggestions.length){closeSug();return}
-    sugIdx=-1;sug.innerHTML=d.suggestions.map((w,i)=>`<li id="word-suggestion-${i}" role="option" aria-selected="false" data-w="${esc(w)}">${esc(w)}</li>`).join('');
+    sugIdx=-1;sug.innerHTML=d.suggestions.map((w,i)=>`<li id="word-suggestion-${i}" role="option" aria-selected="false" data-w="${esc(w)}">${esc(reviewedNameDisplay(w))}</li>`).join('');
     sug.hidden=false;q.setAttribute('aria-expanded','true');
   }catch(e){if(seq===sugSeq)closeSug()}}
-function chooseSug(li){q.value=li.dataset.w;closeSug();search()}
+function chooseSug(li){q.value=reviewedNameDisplay(li.dataset.w);closeSug();search()}
 sug.addEventListener('mousedown',e=>{const li=e.target.closest('[role=option]');if(li){e.preventDefault();chooseSug(li)}});
 sug.addEventListener('click',e=>{const li=e.target.closest('[role=option]');if(li&&!sug.hidden)chooseSug(li)});
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSug();return}const items=[...sug.querySelectorAll('[role=option]')];if(sug.hidden||!items.length)return;

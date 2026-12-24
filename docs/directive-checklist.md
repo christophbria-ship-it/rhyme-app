@@ -81,7 +81,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.13 Scientific terminology · **P156**
 - [x] 2.14 Medical terminology · **P157**
 - [x] 2.15 Technical terminology · **P158**
-- [ ] 2.16 Proper names
+- [x] 2.16 Proper names · **P159**
 - [ ] 2.17 Geographical names
 - [x] 2.18 Abbreviations · **P144**
 - [x] 2.19 Acronyms · **P145**

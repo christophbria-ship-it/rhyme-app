@@ -8062,3 +8062,48 @@ def test_accented_latin_suffix_index_parity(browser, site_url, engine, scope):
           const unknown=await SoundSearch.run("zzqxée",{kind:"Words",range:100});
           if(!(unknown.estimated||unknown.missing.includes("zzqxée"))||unknown.rows.some(r=>r.strength===100))throw Error("Invented accented word admitted");
         }""",{"accented":accented,"ascii":{k:engine.suffix[k] for k in ["ee","ve","ation","ay","th"]}})
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_proper_names_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    names="Shakespeare Beethoven Mozart Galileo Socrates Aristotle Plato Picasso Michelangelo Rembrandt Tchaikovsky Vivaldi Euripides Aeschylus Herodotus Sophocles Aristophanes".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=nato")
+        expect(page.locator("#status strong")).to_have_text("nato",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(entry.display,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(entry.display))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               W.lex.reviewedWords.get(word).display!==entry.display||
+               !r.suggestions.includes(word))throw Error("Unverified name "+word);
+          }
+          if(verifiedResultWord("o'brien"))throw Error("Unreviewed proper name admitted");
+          const q=await SoundSearch.run("nato",{kind:"Words",range:0});
+          if(!q.rows.some(r=>r.word==="plato"&&r.strength===100))throw Error("Plato missing "+JSON.stringify({variants:q.variants,rows:q.rows.slice(0,12).map(r=>[r.word,r.strength]),p:W.info.get("plato")}));
+        }""",{n.lower():REVIEWED_WORDS[n.lower()] for n in names})
+        row=page.locator('#results [data-w="plato"]')
+        expect(row).to_contain_text("Plato")
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Proper name")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Ancient Greek philosopher")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["plato"]["url"])
+        page.locator("#q").fill("aristophan")
+        option=page.locator('[role="option"][data-w="aristophanes"]')
+        expect(option).to_have_text("Aristophanes",timeout=30000)
+        option.tap()
+        expect(page.locator("#q")).to_have_value("Aristophanes")
+        expect(page.locator("#status strong")).to_have_text("Aristophanes",timeout=30000)
+        original="Galileo and Plato\nShakespeare read Euripides\nRembrandt and Vivaldi"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)
