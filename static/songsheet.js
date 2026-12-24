@@ -850,6 +850,7 @@ window.songSheet = (() => {
           const register = informalWords.get(x.word)?.register;
           const label = [
             x.regional ? "Adjusted · " + adjustmentName(filter.accent) : "",
+            Object.hasOwn(soundData().W.lex.contractions.forms,x.word) ? "Contraction" : "",
             x.dropped && x.type === "Perfect"
               ? "Drop final " + x.dropped
               : x.emphasized
@@ -1028,6 +1029,21 @@ window.songSheet = (() => {
       return queryEnd.map(strip).join(" ") + " within " + x.adjustedWord.map(strip).join(" ");
     return queryEnd.map(strip).join(" ") + " → " + wordEnd.map(strip).join(" ");
   }
+  function addContractionDetails(box, word) {
+    const data = soundData().W.lex.contractions;
+    if (!Object.hasOwn(data.forms, word)) return;
+    const reference = data.form_sources[word] || data.readings[word] ||
+      {source:data.grammar_source,url:data.grammar_url};
+    const explanation = document.createElement("p");
+    explanation.textContent = (reference.register ? reference.register + " · " : "") +
+      "Contraction · " + data.forms[word];
+    const credit = document.createElement("a");
+    credit.href = reference.url;
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.textContent = reference.source;
+    box.prepend(explanation, credit);
+  }
   async function open(li, x, queryHint) {
     expanded.add(x.word);
     const trigger = li.querySelector(".w");
@@ -1120,7 +1136,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? informal?.register ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? W.lex.contractions.readings[x.word]?.source ?? informal?.register ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
@@ -1217,6 +1233,7 @@ window.songSheet = (() => {
       return;
     }
     await showSenses(box, x.word);
+    addContractionDetails(box, x.word);
   }
   async function showSenses(box, word) {
     box.textContent = "Looking up senses…";

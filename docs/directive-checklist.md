@@ -74,7 +74,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 2.6 Profanity
 - [ ] 2.7 Explicit language
 - [ ] 2.8 Regional expressions
-- [ ] 2.9 Contractions
+- [x] 2.9 Contractions · **P133**
 - [ ] 2.10 Informal pronunciations
 - [ ] 2.11 Historical words
 - [ ] 2.12 Archaic words

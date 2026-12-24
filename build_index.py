@@ -75,6 +75,13 @@ EXTERNAL_COMPOUND_SENSES = {
 with open(os.path.join(D, "informal-words.json"), encoding="utf-8") as source:
     INFORMAL_WORDS = json.load(source)
 
+# Explicitly reviewed grammatical short forms: dictionary readings where
+# available, and a small number of source-transcribed US readings otherwise.
+# Eligibility does not imply a WordNet part-of-speech tag or a missing-apostrophe alias.
+with open(os.path.join(D, "contractions.json"), encoding="utf-8") as source:
+    CONTRACTION_DATA = json.load(source)
+CONTRACTION_FORMS = frozenset(CONTRACTION_DATA["forms"])
+
 
 # Restrict the informal -ing variant to reviewed verb forms. Spelling
 # alone would also generate false variants for nouns like "ceiling".
@@ -196,6 +203,16 @@ def zipf(count, total):  # zipf-like scale 0..~8
 
 def build():
     prons, freq, pos, conf = load()
+    for word, entry in CONTRACTION_DATA["readings"].items():
+        reviewed = [reading.split() for reading in entry["phones"]]
+        if conf.get(word) == "dict":
+            if any(reading not in prons[word] for reading in reviewed):
+                raise ValueError(f"Review overlapping contraction reading for {word}")
+        else:
+            prons[word] = reviewed
+            conf[word] = "dict"
+    if any(conf.get(word) != "dict" for word in CONTRACTION_FORMS):
+        raise ValueError("Unverified contraction in reviewed list")
     for closed, (hyphenated, part, _) in CLOSED_COMPOUNDS.items():
         if (conf.get(closed) != "dict" or conf.get(hyphenated) != "dict"
                 or prons[closed] != prons[hyphenated] or WORDNET_POS[part] not in pos.get(hyphenated, ())):

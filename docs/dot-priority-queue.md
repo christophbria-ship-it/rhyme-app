@@ -57,5 +57,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 27 | 7.30 | ✅ P128 — full asset integrity audit and offline local tools |
 | 28 | 7.6 | ✅ P130 — short-prefix autocomplete, existing word navigation, recent search, one-tap insert and sample |
 | 29 | 2.34 | ✅ P131 — explicit rule labels and approximate adjusted reading details |
-| 30 | 2.9 | Conventional contractions and verified readings |
+| 30 | 2.9 | ✅ P133 — 87 reviewed forms, three independently sourced pronunciation corrections, expanded result eligibility |
 | 31 | 2.10 | Informal pronunciation coverage |

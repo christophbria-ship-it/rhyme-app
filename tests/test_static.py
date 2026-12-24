@@ -6641,3 +6641,73 @@ def test_draft_history_disclosure_survives_cold_offline_reload(browser, site_url
         expect(panel).to_have_attribute("open","")
         expect(saved).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_contractions_are_verified_without_rewriting_ambiguous_spellings(browser, site_url, engine, scope):
+    from build_index import CONTRACTION_DATA, CONTRACTION_FORMS
+    assert len(CONTRACTION_FORMS)==87
+    expected={}
+    for word in CONTRACTION_FORMS:
+        entry=engine.info[word]
+        assert entry["conf"]=="dict" and entry["prons"],word
+        assert engine.verified_result_word(word),word
+        expected[word]=entry["prons"]
+    for word,reference in CONTRACTION_DATA["readings"].items():
+        assert expected[word]==reference["phones"],word
+    pairs=[("rant","can't"),("don't","won't"),("time","i'm"),("need","she'd"),
+           ("feel","he'll"),("stairs","there's"),("chant","shan't"),("paint","mayn't"),
+           ("all","y'all"),("faint","ain't")]
+    for left,right in pairs:
+        for query,peer in [(left,right),(right,left)]:
+            assert peer in {row["word"] for row in engine.rhymes(query,limit=5000,verified_words=True)["perfect"]},(query,peer)
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=rant")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("rant",timeout=30000)
+        context.set_offline(True)
+        page.evaluate("""async ({expected, pairs})=>{
+            const {W,verifiedResultWord}=soundData();
+            for(const [word,readings] of Object.entries(expected)){
+                const entry=W.info.get(word);
+                if(!entry||entry.conf!=='dict'||!verifiedResultWord(word)||
+                    JSON.stringify(entry.prons.map(p=>p.join(' ')))!==JSON.stringify(readings))
+                    throw Error('Missing or altered contraction '+word);
+                const resolved=SoundSearch.resolve(word,W);
+                if(resolved.estimated||resolved.missing.length||!resolved.variants.length)
+                    throw Error('Not a known short form '+word);
+            }
+            for(const [a,b] of pairs)for(const [query,peer] of [[a,b],[b,a]]){
+                const rows=(await SoundSearch.run(query,{kind:'Words',range:0})).rows;
+                if(!rows.some(row=>row.word===peer&&row.strength===100))
+                    throw Error('Missing exact reciprocal contraction '+query+'/'+peer);
+            }
+            if(verifiedResultWord("o'brien"))throw Error('A proper name admitted as contraction');
+            for(const word of ['cant','wont','hell','well']){
+                const resolved=SoundSearch.resolve(word,W);
+                if(resolved.reading && resolved.reading!==word)throw Error('Existing word rewritten '+word);
+                if(!W.info.has(word))throw Error('Existing lexical entry removed '+word);
+            }
+        }""",{"expected":expected,"pairs":pairs})
+        page.tap("#filters summary")
+        page.locator("#range").fill("0")
+        row=page.locator('#results [data-w="can\'t"]')
+        expect(row).to_be_visible()
+        expect(row).to_contain_text("Contraction")
+        row.tap()
+        expect(row.locator("..").locator(".info")).to_contain_text("Contraction · cannot")
+        page.fill("#q","chant")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("chant")
+        page.fill("#start","SH")
+        page.press("#start","Tab")
+        expect(page.locator("#status strong")).to_have_text("chant")
+        row=page.locator('#results [data-w="shan\'t"]')
+        expect(row).to_be_visible()
+        row.tap()
+        info=row.locator("..").locator(".info")
+        expect(info).to_contain_text("Contraction · shall not")
+        expect(info.get_by_role("link",name="Cambridge Dictionary")).to_have_attribute("href",CONTRACTION_DATA["readings"]["shan't"]["url"])
+        expect(info).not_to_contain_text("CMUdict")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

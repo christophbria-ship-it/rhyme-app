@@ -1,0 +1,129 @@
+{
+  "grammar_source": "Cambridge English Grammar Today",
+  "grammar_url": "https://dictionary.cambridge.org/us/grammar/british-grammar/contractions/",
+  "forms": {
+    "ain't": "am / is / are not; has / have not",
+    "aren't": "are not",
+    "can't": "cannot",
+    "could've": "could have",
+    "couldn't": "could not",
+    "daren't": "dare / dares not",
+    "didn't": "did not",
+    "doesn't": "does not",
+    "don't": "do not",
+    "hadn't": "had not",
+    "hasn't": "has not",
+    "haven't": "have not",
+    "he'd": "he had / would",
+    "he'll": "he will",
+    "he's": "he is / has",
+    "here's": "here is",
+    "how'd": "how had / would / did",
+    "how're": "how are",
+    "how's": "how is / has",
+    "i'd": "I had / would",
+    "i'll": "I will",
+    "i'm": "I am",
+    "i've": "I have",
+    "isn't": "is not",
+    "it'd": "it had / would",
+    "it'll": "it will",
+    "it's": "it is / has",
+    "let's": "let us",
+    "mayn't": "may not",
+    "might've": "might have",
+    "mightn't": "might not",
+    "must've": "must have",
+    "mustn't": "must not",
+    "needn't": "need not",
+    "oughtn't": "ought not",
+    "shan't": "shall not",
+    "she'd": "she had / would",
+    "she'll": "she will",
+    "she's": "she is / has",
+    "should've": "should have",
+    "shouldn't": "should not",
+    "that'd": "that had / would",
+    "that'll": "that will",
+    "that's": "that is / has",
+    "that've": "that have",
+    "there'd": "there had / would",
+    "there'll": "there will",
+    "there're": "there are",
+    "there's": "there is / has",
+    "there've": "there have",
+    "they'd": "they had / would",
+    "they'll": "they will",
+    "they're": "they are",
+    "they've": "they have",
+    "wasn't": "was not",
+    "we'd": "we had / would",
+    "we'll": "we will",
+    "we're": "we are",
+    "we've": "we have",
+    "weren't": "were not",
+    "what'd": "what had / would / did",
+    "what'll": "what will",
+    "what're": "what are",
+    "what's": "what is / has",
+    "what've": "what have",
+    "when'll": "when will",
+    "when's": "when is / has",
+    "where'd": "where had / would / did",
+    "where're": "where are",
+    "where's": "where is / has",
+    "where've": "where have",
+    "who'd": "who had / would / did",
+    "who'll": "who will",
+    "who're": "who are",
+    "who's": "who is / has",
+    "who've": "who have",
+    "why'd": "why did / would",
+    "why're": "why are",
+    "why's": "why is / has",
+    "won't": "will not",
+    "would've": "would have",
+    "wouldn't": "would not",
+    "y'all": "you all",
+    "you'd": "you had / would",
+    "you'll": "you will",
+    "you're": "you are",
+    "you've": "you have"
+  },
+  "readings": {
+    "shan't": {
+      "phones": [
+        "SH AE1 N T"
+      ],
+      "source": "Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/us/pronunciation/english/shan-t"
+    },
+    "daren't": {
+      "phones": [
+        "D EH1 R N T"
+      ],
+      "source": "Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/pronunciation/english/daren-t"
+    },
+    "mayn't": {
+      "phones": [
+        "M EY1 AH0 N T",
+        "M EY1 N T"
+      ],
+      "source": "Collins English Dictionary",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/maynt"
+    }
+  },
+  "form_sources": {
+    "ain't": {
+      "source": "Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/dictionary/english/ain-t",
+      "register": "Informal"
+    },
+    "y'all": {
+      "source": "Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/dictionary/english/y-all",
+      "register": "Informal"
+    }
+  }
+}

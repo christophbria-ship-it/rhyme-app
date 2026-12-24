@@ -1,6 +1,6 @@
 """Rhyme engine: loads precomputed indices, answers queries."""
 import os, pickle, re, bisect, json, struct, math, operator
-from build_index import DOUBLE_CONTRACTIONS, INFORMAL_BASES, INFORMAL_WORDS, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
+from build_index import CONTRACTION_FORMS, DOUBLE_CONTRACTIONS, INFORMAL_BASES, INFORMAL_WORDS, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
 import functools, copy
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
@@ -8,7 +8,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 def case_only_words():
     path = os.path.join(D, "wordnet", "case_only.txt")
     with open(path, encoding="ascii") as source:
-        return {line.strip() for line in source if line.strip() and not line.startswith("#")} - INFORMAL_WORDS.keys()
+        return {line.strip() for line in source if line.strip() and not line.startswith("#")} - INFORMAL_WORDS.keys() - CONTRACTION_FORMS
 
 
 _SMALL = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -197,7 +197,7 @@ class Engine:
     def verified_result_word(self, word):
         info = self.info[word]
         eligible = (info["pos"] and info["conf"] in ("dict", "derived") or
-                    info["conf"] == "dict" and word in LYRIC_SPELLINGS)
+                    info["conf"] == "dict" and (word in LYRIC_SPELLINGS or word in CONTRACTION_FORMS))
         return bool(eligible and word not in self.case_only)
 
     def common_contraction(self, word):

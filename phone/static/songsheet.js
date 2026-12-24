@@ -657,6 +657,7 @@ window.songSheet = (() => {
           li.value = ++index;
           const label = [
             x.regional ? "Adjusted · " + adjustmentName(filter.accent) : "",
+            Object.hasOwn(soundData().W.lex.contractions.forms,x.word) ? "Contraction" : "",
             x.variant ? "Similar spelling" : x.type === "Perfect" ? "" : x.type,
           ].filter(Boolean).join(" · ");
           li.innerHTML =
@@ -780,13 +781,28 @@ window.songSheet = (() => {
       throw e;
     }
   }
+  function addContractionDetails(box, word) {
+    const data = soundData().W.lex.contractions;
+    if (!Object.hasOwn(data.forms, word)) return;
+    const reference = data.form_sources[word] || data.readings[word] ||
+      {source:data.grammar_source,url:data.grammar_url};
+    const explanation = document.createElement("p");
+    explanation.textContent = (reference.register ? reference.register + " · " : "") +
+      "Contraction · " + data.forms[word];
+    const credit = document.createElement("a");
+    credit.href = reference.url;
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.textContent = reference.source;
+    box.prepend(explanation, credit);
+  }
   async function open(li, x) {
     expanded.add(x.word);
     li.querySelector(".w").setAttribute("aria-expanded", "true");
     const info = document.createElement("div");
     info.className = "info";
     li.append(info);
-    const { tail, strip } = soundData(),
+    const { tail, strip, W } = soundData(),
       ending = (ph) => tail(ph).map(strip).join(" ");
     const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
     const classification =
@@ -841,7 +857,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? "CMUdict"
+              ? W.lex.contractions.readings[x.word]?.source || "CMUdict"
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
@@ -931,6 +947,7 @@ window.songSheet = (() => {
       console.warn("Definition", err);
       box.textContent = "Definition unavailable. Reconnect and reopen.";
     }
+    addContractionDetails(box, x.word);
   }
   document.addEventListener("click", (e) => {
     const button = e.target.closest("[data-search]");
