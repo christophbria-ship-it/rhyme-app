@@ -10430,16 +10430,19 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
     cohort=json.loads((Path(ROOT)/"docs/generated-reading-cohort-p202.json").read_text())["cohort"]
     audit=json.loads((Path(ROOT)/"docs/generated-reading-audit-p202.json").read_text())["records"]
     deltas=json.loads((Path(ROOT)/"docs/generated-reading-p252-delta.json").read_text())
+    compound_deltas=json.loads((Path(ROOT)/"docs/generated-reading-p262-delta.json").read_text())
+    assert [r["word"] for r in compound_deltas]==["quran"]
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=mix")
         expect(page.locator("#status strong")).to_have_text("mix",timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
-        outcome=page.evaluate("""async ([cohort,audit,deltas])=>{
+        outcome=page.evaluate("""async ([cohort,audit,deltas,compoundDeltas])=>{
           const {W,verifiedResultWord}=soundData();
           const byWord=new Map(audit.map(row=>[row.word,row]));
           const byDelta=new Map(deltas.map(row=>[row.word,row]));
+          const byCompoundDelta=new Map(compoundDeltas.map(row=>[row.word,row]));
           let admitted=0,alias=0,withheld=0,receiver=0;
           for(const row of cohort){
             const w=row.word,record=byWord.get(w),info=W.info.get(w);
@@ -10455,6 +10458,13 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
               expected=delta.after;
               const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
               if(!all.perfect.some(row=>row.word==="beignet"))throw Error("Missing reviewed addition "+w);
+            }
+            const cd=byCompoundDelta.get(w);
+            if(cd){
+              if(cd.before!==expected||cd.added.join()!=="head-on"||cd.removed.length)throw Error("Unexpected compound delta "+w);
+              expected=cd.after;
+              const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
+              if(!all.perfect.some(row=>row.word==="head-on"))throw Error("Missing reviewed compound "+w);
             }
             if(exact.perfect_total!==expected)throw Error("Verified query differs "+w);
             if(row.decision==="admit_source_reviewed"){
@@ -10490,7 +10500,7 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
           const analysis=await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json();
           if(analysis.lines.map(line=>line.text).join("\\n")!==text)throw Error("Changed original lyrics");
           return {admitted,alias,withheld,receiver};
-        }""",[cohort,audit,deltas])
+        }""",[cohort,audit,deltas,compound_deltas])
         assert outcome=={"admitted":36,"alias":13,"withheld":8,"receiver":25}
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -12291,6 +12301,8 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
     fmt="phone" if scope else "primary"
     reference=next(r for r in ledger["skip_keys"] if r["format"]==fmt and r["variant"]=="baseline" and r["width"]==320)
     pages=[(r["query"],r["options"]) for r in reference["rows"]]
+    deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p262-delta.json").read_text()) if r["format"]==fmt}
+    assert set(deltas)=={4,5}
     with browser.new_context(viewport={"width":320,"height":780},service_workers="block") as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
@@ -12303,7 +12315,17 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
             }
             return out;
         }""",pages)
-        for observed,expected in zip(result,reference["rows"],strict=True):
+        for index,(observed,expected) in enumerate(zip(result,reference["rows"],strict=True)):
+            delta=deltas.get(index)
+            if delta:
+                assert delta["query"]==expected["query"] and delta["options"]==expected["options"]
+                assert delta["before"]==expected["count"] and delta["original_digest"]==expected["sha256"]
+                assert not delta["removed"] and len(delta["added"])==1
+                added=delta["added"][0]
+                assert added["row"][0]==({4:"good-for-nothing",5:"drive-in"}[index])
+                assert len(observed)==delta["after"] and observed[added["index"]]==added["row"]
+                assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==delta["current_digest"]
+                observed=observed[:added["index"]]+observed[added["index"]+1:]
             digest=hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()
             assert len(observed)==expected["count"] and digest==expected["sha256"],(scope,expected["query"],expected["options"])
 
@@ -12596,3 +12618,44 @@ def test_writer_retains_authored_punctuation_and_internal_vocabulary_p261(browse
         assert insert.get_attribute("data-t")==candidate
         insert.tap()
         expect(pad).to_have_value(original+"\n"+candidate)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_source_reviewed_wordnet_hyphen_omissions_p262(browser,site_url,scope):
+    from pathlib import Path
+    source=json.loads((Path(ROOT)/"data/reviewed-words.json").read_text())
+    words=["hard-on","good-for-nothing","walkie-talkie","small-time","open-minded","head-on",
+             "modern-day","single-handedly","yo-yo","hide-and-seek","sit-down","warm-up","fifty-fifty",
+             "run-in","drive-in","half-brother","all-powerful","would-be","high-class","award-winning",
+             "know-it-all","boo-boo","in-between","show-off","off-key","top-notch","two-faced","self-pity","ice-cold"]
+    records={w:[source[w]["phones"],*source[w].get("alternate_phones",[])] for w in words}
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=open-minded")
+        expect(page.locator("#status strong")).to_have_text("open-minded",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async records=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [w,p] of Object.entries(records)){
+            const item=W.info.get(w);
+            if(!item||item.conf!=="dict"||JSON.stringify(item.prons.map(x=>x.join(" ")))!==JSON.stringify(p)||!verifiedResultWord(w))
+              throw Error("Missing verified compound "+w);
+            if(!W.lex.reviewedWords.get(w)?.url)throw Error("No source "+w);
+          }
+          async function exact(w,extra={}){
+            const answer=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only",...extra});
+            return new Set(answer.rows.map(r=>r.word));
+          }
+          for(const [a,b] of [["open-minded","blinded"],["hide-and-seek","unique"],["in-between","green"],
+            ["off-key","free"],["top-notch","watch"],["two-faced","waste"],["ice-cold","old"],["head-on","con"],["high-class","pass"]]){
+            if(!(await exact(a)).has(b)||!(await exact(b)).has(a))throw Error("Missing reciprocal "+a+" "+b);
+          }
+          for(const w of ["hard-on","hardon","hard‑on","hard‐on"]){
+            if(!SoundSearch.hasProfanity(w))throw Error("Missing clean filter "+w);
+          }
+          for(const w of ["hard on","hard one","hardness","cordon","chardonnay"]){
+            if(SoundSearch.hasProfanity(w))throw Error("False clean filter "+w);
+          }
+        }""",records)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

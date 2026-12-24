@@ -224,6 +224,11 @@ def test_association_candidates_require_current_pronunciation(engine):
     assert association_phrase_reading("hanging offence","HH AE1 NG IH0 NG AH0 F EH1 N S".split(),engine.info,engine.lookup_aliases)
     # Restored documented Northern idiom following the reviewed nowt reading.
     assert association_phrase_reading("there's nowt so queer as folk","DH EH1 R Z N AW1 T S OW0 K W IH1 R AE0 Z F OW1 K".split(),engine.info,engine.lookup_aliases)
+    # P262: source-backed lexical reading replaces the formerly component-built
+    # pronunciation while preserving the vector and exact written expression.
+    assert "good-for-nothing" not in rejected
+    assert association_phrase_reading("good-for-nothing","G UH2 D F ER0 N AH1 TH IH0 NG".split(),engine.info,engine.lookup_aliases)
+    assert not association_phrase_reading("good-for-nothing","G UH1 D F AO0 R N AH1 TH IH0 NG".split(),engine.info,engine.lookup_aliases)
     assert "off-the-cuff" in rejected  # older AO1 compound sequence superseded by the reviewed AA2 reading
     assert {"we'll get throught it","ala pend that note"}<=rejected
     # New reviewed informal hitting → hittin' restores exactly this previous

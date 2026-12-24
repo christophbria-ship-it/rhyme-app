@@ -5963,5 +5963,302 @@
     "meaning": "West African goblet-shaped hand drum.",
     "source": "Cambridge Dictionary (US pronunciation)",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/djembe"
+  },
+  "hard-on": {
+    "phones": "HH AA1 R D AA0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal · hyphenated compound",
+    "meaning": "Slang term for an erection.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/hard-on"
+  },
+  "good-for-nothing": {
+    "phones": "G UH2 D F ER0 N AH1 TH IH0 NG",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Someone regarded as useless or unwilling to contribute.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/good-for-nothing"
+  },
+  "walkie-talkie": {
+    "phones": "W AA2 K IY0 T AA1 K IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Portable two-way radio.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/walkie-talkie"
+  },
+  "small-time": {
+    "phones": "S M AA1 L T AY0 M",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Operating on a modest scale or of little importance.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/small-time"
+  },
+  "open-minded": {
+    "phones": "OW2 P AH0 N M AY1 N D IH0 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Willing to consider unfamiliar ideas.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/open-minded"
+  },
+  "head-on": {
+    "phones": "HH EH2 D AA1 N",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Directly in front or in direct confrontation.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/head-on"
+  },
+  "modern-day": {
+    "phones": "M AA1 D ER0 N D EY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Belonging to the present period.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/modern-day"
+  },
+  "single-handedly": {
+    "phones": "S IH2 NG G AH0 L HH AE1 N D IH0 D L IY0",
+    "pos": [
+      "adv"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Without assistance from other people.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/single-handedly"
+  },
+  "yo-yo": {
+    "phones": "Y OW1 Y OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Toy that spins on a string, moving up and down.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/yo-yo"
+  },
+  "hide-and-seek": {
+    "phones": "HH AY2 D AH0 N S IY1 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Game in which one participant searches for the others who hide.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/hide-and-seek"
+  },
+  "sit-down": {
+    "phones": "S IH1 T D AW0 N",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "An occasion or arrangement in which people sit rather than stand.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/sit-down",
+    "alternate_phones": [
+      "S IH1 T D AW2 N"
+    ]
+  },
+  "warm-up": {
+    "phones": "W AO1 R M AH0 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Preparatory activity before the main event.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/warm-up"
+  },
+  "fifty-fifty": {
+    "phones": "F IH2 F T IY0 F IH1 F T IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Divided in equal shares or with equal chances.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/fifty-fifty"
+  },
+  "run-in": {
+    "phones": "R AH1 N IH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "An unpleasant encounter or quarrel.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/run-in"
+  },
+  "drive-in": {
+    "phones": "D R AY1 V IH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Business or entertainment venue accessible from a vehicle.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/drive-in"
+  },
+  "half-brother": {
+    "phones": "HH AE1 F B R AH2 DH ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "A brother with one parent in common.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/half-brother"
+  },
+  "all-powerful": {
+    "phones": "AO2 L P AW1 ER0 F AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Having complete power.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/all-powerful"
+  },
+  "would-be": {
+    "phones": "W UH1 D B IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Aspiring to a particular role or status.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/would-be"
+  },
+  "high-class": {
+    "phones": "HH AY2 K L AE1 S",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Of superior quality or social standing.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/high-class"
+  },
+  "award-winning": {
+    "phones": "AH0 W AO1 R D W IH2 N IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Having received an award.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/award-winning"
+  },
+  "know-it-all": {
+    "phones": "N OW1 IH0 T AA0 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Someone who acts as though they know everything.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/know-it-all"
+  },
+  "boo-boo": {
+    "phones": "B UW1 B UW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal · hyphenated compound",
+    "meaning": "Informal term for a minor mistake or injury.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/boo-boo"
+  },
+  "in-between": {
+    "phones": "IH2 N B IH0 T W IY1 N",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Intermediate between two states or categories.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/in-between"
+  },
+  "show-off": {
+    "phones": "SH OW1 AA0 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "A person who tries to attract attention by displaying abilities or possessions.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/show-off"
+  },
+  "off-key": {
+    "phones": "AA2 F K IY1",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Not at the intended musical pitch.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/off-key"
+  },
+  "top-notch": {
+    "phones": "T AA2 P N AA1 CH",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Excellent in quality.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/top-notch"
+  },
+  "two-faced": {
+    "phones": "T UW2 F EY1 S T",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Dishonest in presenting contradictory attitudes to different people.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/two-faced"
+  },
+  "self-pity": {
+    "phones": "S EH2 L F P IH1 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Dwelling on one's own misfortunes with sorrow.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/self-pity"
+  },
+  "ice-cold": {
+    "phones": "AY2 S K OW1 L D",
+    "pos": [
+      "adj"
+    ],
+    "register": "Hyphenated compound",
+    "meaning": "Extremely cold.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/ice-cold"
   }
 }

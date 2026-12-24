@@ -1,0 +1,170 @@
+[
+  {
+    "format": "primary",
+    "index": 4,
+    "query": "running",
+    "options": {
+      "kind": "Words",
+      "accent": "North"
+    },
+    "before": 346,
+    "after": 347,
+    "original_digest": "761d1708732ee29a5868b3fbc56127059a3f86765d65d9f08a16fe8d73e4233c",
+    "current_digest": "a96fd474f55dd60fbbbec9b74851e8a854d1ad62dc352abdb51af4278a5ae617",
+    "added": [
+      {
+        "index": 344,
+        "row": [
+          "good-for-nothing",
+          53,
+          55.3,
+          [
+            "G",
+            "UH2",
+            "D",
+            "F",
+            "ER0",
+            "N",
+            "AH1",
+            "TH",
+            "IH0",
+            "NG"
+          ],
+          [
+            "R",
+            "UH1",
+            "N",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ],
+    "removed": []
+  },
+  {
+    "format": "primary",
+    "index": 5,
+    "query": "timing",
+    "options": {
+      "kind": "Words",
+      "accent": "Sung"
+    },
+    "before": 596,
+    "after": 597,
+    "original_digest": "1ffdf2e35b312d822b9b27b9425caf190e4639710271ea0e03eff90a0ed9e3d9",
+    "current_digest": "61473aead646eb8430c618f76b814c6938008759757609c4e041e6e1838250d5",
+    "added": [
+      {
+        "index": 369,
+        "row": [
+          "drive-in",
+          53,
+          58.3,
+          [
+            "D",
+            "R",
+            "AY1",
+            "V",
+            "IH0",
+            "N"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ],
+    "removed": []
+  },
+  {
+    "format": "phone",
+    "index": 4,
+    "query": "running",
+    "options": {
+      "kind": "Words",
+      "accent": "North"
+    },
+    "before": 346,
+    "after": 347,
+    "original_digest": "b033ae079c3990781cfe52b0ee9ce7c7888e79ece2b8f195008bc932e1a21b9b",
+    "current_digest": "6aba82660ee273b935395374d240dac91eb52c8192159a20973562426c2e6dbe",
+    "added": [
+      {
+        "index": 344,
+        "row": [
+          "good-for-nothing",
+          53,
+          55.3,
+          [
+            "G",
+            "UH2",
+            "D",
+            "F",
+            "ER0",
+            "N",
+            "AH1",
+            "TH",
+            "IH0",
+            "NG"
+          ],
+          [
+            "R",
+            "UH1",
+            "N",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ],
+    "removed": []
+  },
+  {
+    "format": "phone",
+    "index": 5,
+    "query": "timing",
+    "options": {
+      "kind": "Words",
+      "accent": "Sung"
+    },
+    "before": 596,
+    "after": 597,
+    "original_digest": "1ffdf2e35b312d822b9b27b9425caf190e4639710271ea0e03eff90a0ed9e3d9",
+    "current_digest": "61473aead646eb8430c618f76b814c6938008759757609c4e041e6e1838250d5",
+    "added": [
+      {
+        "index": 369,
+        "row": [
+          "drive-in",
+          53,
+          58.3,
+          [
+            "D",
+            "R",
+            "AY1",
+            "V",
+            "IH0",
+            "N"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ],
+    "removed": []
+  }
+]

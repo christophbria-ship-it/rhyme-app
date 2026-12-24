@@ -932,6 +932,8 @@ def test_common_generated_reading_cohort_p202(engine):
     assert sum(row["decision"]=="withhold_estimate" for row in cohort)==8
     by_word={r["word"]:r for r in audit["records"]}
     deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p252-delta.json").read_text())}
+    compound_deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p262-delta.json").read_text())}
+    assert set(compound_deltas)=={"quran"}
     for row in cohort:
         w=row["word"];i=engine.info[w];a=by_word[w]
         assert i["prons"]==a["after_phones"] and i["conf"]==a["after_confidence"]
@@ -944,6 +946,11 @@ def test_common_generated_reading_cohort_p202(engine):
             expected=delta["after"]
             actual={x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]}
             assert "beignet" in actual
+        compound_delta=compound_deltas.get(w)
+        if compound_delta:
+            assert compound_delta["before"]==expected and compound_delta["added"]==["head-on"] and not compound_delta["removed"]
+            expected=compound_delta["after"]
+            assert "head-on" in {x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]}
         assert query["perfect_total"]==expected
         if row["decision"]=="admit_source_reviewed":
             assert w in REVIEWED_WORDS and REVIEWED_WORDS[w]["url"]==row["source"]
@@ -1009,3 +1016,24 @@ def test_reviewed_music_terms_and_alternate_spellings_p259(engine):
         assert b in exact(a) and a in exact(b), (a,b)
     assert "Alternate spelling" in REVIEWED_WORDS["cymbalom"]["register"]
     assert "Alternate spelling" in REVIEWED_WORDS["didjeridoo"]["register"]
+
+
+def test_source_reviewed_wordnet_hyphen_omissions_p262(engine):
+    from build_index import REVIEWED_WORDS
+    words = ["hard-on","good-for-nothing","walkie-talkie","small-time","open-minded","head-on",
+             "modern-day","single-handedly","yo-yo","hide-and-seek","sit-down","warm-up","fifty-fifty",
+             "run-in","drive-in","half-brother","all-powerful","would-be","high-class","award-winning",
+             "know-it-all","boo-boo","in-between","show-off","off-key","top-notch","two-faced","self-pity","ice-cold"]
+    for w in words:
+        record=REVIEWED_WORDS[w]
+        assert engine.verified_result_word(w)
+        assert engine.info[w]["conf"]=="dict"
+        assert engine.info[w]["prons"]==[record["phones"],*record.get("alternate_phones",[])]
+        assert record["url"].startswith("https://dictionary.cambridge.org/")
+        assert record["meaning"]
+    def exact(w):
+        return {x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]}
+    for a,b in [("open-minded","blinded"),("hide-and-seek","unique"),("in-between","green"),
+                ("off-key","free"),("top-notch","watch"),("two-faced","waste"),("ice-cold","old"),
+                ("head-on","con"),("high-class","pass")]:
+        assert b in exact(a) and a in exact(b),(a,b)

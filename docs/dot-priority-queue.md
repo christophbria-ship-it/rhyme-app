@@ -192,4 +192,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 153 | 9.9 | Partial P259 — 14 reviewed musical words, 11 corrected/expanded readings, 2 new spellings, 57 exact historic query sets unchanged; legitimate alternate spellings retained/ labeled, 24 static +327 core. |
 | 154 | 7.19 / 10.5 | Partial P260 — all 1,620 ranks in exact order in six 4× offline runs; both CSS variants fail original frame gate, rejected; unchanged source and thresholds. |
 | 155 | 5.16 / 5.17 / 5.19 | Partial P261 — repaired erased apostrophes, curly contractions and copied author vocabulary; unverified endings still rejected; 45 worker +16 static +327 core. Meaning/emotion/personality judgement remains open. |
-| 156 | 9.9 / 2.1 | Identify higher-frequency legitimate words missing from the current index, cross-check source/phonetics, and expand only verified terms. |
+| 156 | 9.9 / 2.1 | Partial P262 — 29 source-reviewed hyphenated WordNet omissions, one exact association reading correction and explicit historic reference deltas; 25 static +328 core. |
+| 157 | 9.3 / 9.9 | Review erroneous closed-form estimates corresponding to newly verified compounds; preserve only documented lexical spelling/reading variants as verified. |
