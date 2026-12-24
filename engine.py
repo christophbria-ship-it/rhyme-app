@@ -1,7 +1,7 @@
 """Rhyme engine: loads precomputed indices, answers queries."""
 import os, pickle, re, bisect, json, struct, math, operator
 from build_index import PERFORMANCE_READINGS, INFORMAL_SPELLING_CHOICES, CONTRACTION_FORMS, DOUBLE_CONTRACTIONS, INFORMAL_BASES, DOCUMENTED_WORDS, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
-import functools, copy
+import functools, copy, threading
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -175,6 +175,11 @@ class Engine:
         self.case_only = case_only_words()
         self.sorted_words = sorted(self.words)
         self._cache = {}
+        self._cache_lock = threading.Lock()
+        self._related_cache = {}
+        self._related_lock = threading.Lock()
+        # Construct the reader once; its potentially expensive files remain lazy.
+        self.assoc = Assoc()
         tp = os.path.join(D, "themes.json")
         t = json.load(open(tp)) if os.path.exists(tp) else {}
         self.themes = {k: set(v["words"]) for k, v in t.items()}
@@ -280,8 +285,11 @@ class Engine:
                     c = self.words[i]
                     if c not in seen and c not in slant: slant[c] = SLANT_MIN
         out["slant"] = [(c, 0, round(sc, 3)) for c, sc in slant.items()]
-        if len(self._cache) > 4000: self._cache.clear()
-        self._cache[w] = out
+        with self._cache_lock:
+            hit = self._cache.get(w)
+            if hit is not None: return hit
+            if len(self._cache) > 4000: self._cache.clear()
+            self._cache[w] = out
         return out
 
     def verified_close_candidates(self, cd, word):
@@ -884,56 +892,103 @@ def tail_tier(qph, cph):
 
 # ---------------- related rhymes (association vectors, see build_assoc.py) ----------------
 class Assoc:
-    """Lazy reader for data/assoc v2 (vocab.json, g-<V>.bin vowel groups, q-XX.bin query shards, p-<V> phrase groups)."""
+    """Lazy, thread-safe reader for the immutable association shards."""
     def __init__(self, path=os.path.join(D, "assoc")):
-        self.path = path; self._v = None; self._g = {}; self._q = {}; self._p = {}
+        self.path = path
+        self._v = None
+        self._g, self._q, self._p, self._gm = {}, {}, {}, {}
+        self._lock = threading.RLock()
+
     def available(self):
         return os.path.exists(os.path.join(self.path, "vocab.json"))
+
     def vocab(self):
         if self._v is None:
-            v = json.load(open(os.path.join(self.path, "vocab.json")))
-            self.words = v["words"]; self.index = {w: i for i, w in enumerate(self.words)}
-            self.dim, self.k_gen, self.per = v["dim"], v["k_gen"], v["q_per_shard"]; self._v = v
-            self.lyric = {self.words[i] for i in v.get("lyric", [])}
+            with self._lock:
+                if self._v is None:
+                    with open(os.path.join(self.path, "vocab.json"), encoding="utf-8") as source:
+                        v = json.load(source)
+                    words = v["words"]
+                    index = {w: i for i, w in enumerate(words)}
+                    lyric = {words[i] for i in v.get("lyric", [])}
+                    self.words, self.index, self.lyric = words, index, lyric
+                    self.dim, self.k_gen, self.per = v["dim"], v["k_gen"], v["q_per_shard"]
+                    # Publish the readiness sentinel last, after all dependent
+                    # fields have been built. Concurrent warm readers are safe.
+                    self._v = v
         return self._v
+
     def query(self, w):
-        """(vector, norm, [general neighbour words]) or None"""
-        self.vocab(); i = self.index.get(w)
+        """(vector, norm, [general neighbour words]) or None."""
+        self.vocab()
+        i = self.index.get(w)
         if i is None: return None
         sh, off = divmod(i, self.per)
-        if sh not in self._q: self._q[sh] = open(os.path.join(self.path, f"q-{sh:02d}.bin"), "rb").read()
-        rec = self.dim + 2 * self.k_gen; o = off * rec; b = self._q[sh]
-        vec = struct.unpack_from(f"<{self.dim}b", b, o); gen = struct.unpack_from(f"<{self.k_gen}H", b, o + self.dim)
+        b = self._q.get(sh)
+        if b is None:
+            with self._lock:
+                b = self._q.get(sh)
+                if b is None:
+                    with open(os.path.join(self.path, f"q-{sh:02d}.bin"), "rb") as source:
+                        b = source.read()
+                    self._q[sh] = b
+        rec = self.dim + 2 * self.k_gen
+        o = off * rec
+        vec = struct.unpack_from(f"<{self.dim}b", b, o)
+        gen = struct.unpack_from(f"<{self.k_gen}H", b, o + self.dim)
         return vec, math.sqrt(sum(x * x for x in vec)), [self.words[g] for g in gen if g != 65535]
+
     def group(self, v):
-        """[(word, vector, norm)] for vowel group v"""
-        if v not in self._g:
-            self.vocab(); n = self._v["groups"].get(v, 0); out = []
-            if n:
-                b = open(os.path.join(self.path, f"g-{v}.bin"), "rb").read()
-                ids = struct.unpack_from(f"<{n}H", b, 0)
-                for k, i in enumerate(ids):
-                    vec = struct.unpack_from(f"<{self.dim}b", b, 2 * n + k * self.dim)
-                    out.append((self.words[i], vec, math.sqrt(sum(x * x for x in vec))))
-            self._g[v] = out
-        return self._g[v]
+        """[(word, vector, norm)] for vowel group v."""
+        out = self._g.get(v)
+        if out is None:
+            with self._lock:
+                out = self._g.get(v)
+                if out is None:
+                    self.vocab()
+                    n = self._v["groups"].get(v, 0)
+                    out = []
+                    if n:
+                        with open(os.path.join(self.path, f"g-{v}.bin"), "rb") as source:
+                            b = source.read()
+                        ids = struct.unpack_from(f"<{n}H", b, 0)
+                        for k, i in enumerate(ids):
+                            vec = struct.unpack_from(f"<{self.dim}b", b, 2 * n + k * self.dim)
+                            out.append((self.words[i], vec, math.sqrt(sum(x * x for x in vec))))
+                    self._g[v] = out
+        return out
+
     def lookup(self, v, w):
-        """(vector, norm) of word w inside vowel group v, or None"""
-        if not hasattr(self, "_gm"): self._gm = {}
-        if v not in self._gm: self._gm[v] = {c: (vec, n) for c, vec, n in self.group(v)}
-        return self._gm[v].get(w)
+        """(vector, norm) of word w inside vowel group v, or None."""
+        lookup = self._gm.get(v)
+        if lookup is None:
+            with self._lock:
+                lookup = self._gm.get(v)
+                if lookup is None:
+                    lookup = {c: (vec, n) for c, vec, n in self.group(v)}
+                    self._gm[v] = lookup
+        return lookup.get(w)
+
     def phrases(self, v):
-        """[(text, phones, source, vector, norm)] for vowel group v"""
-        if v not in self._p:
-            self.vocab(); n = self._v["phrase_groups"].get(v, 0); out = []
-            if n:
-                meta = json.load(open(os.path.join(self.path, f"p-{v}.json")))
-                b = open(os.path.join(self.path, f"p-{v}.bin"), "rb").read()
-                for k, (t, ph, src) in enumerate(meta):
-                    vec = struct.unpack_from(f"<{self.dim}b", b, k * self.dim)
-                    out.append((t, ph.split(), src, vec, math.sqrt(sum(x * x for x in vec))))
-            self._p[v] = out
-        return self._p[v]
+        """[(text, phones, source, vector, norm)] for vowel group v."""
+        out = self._p.get(v)
+        if out is None:
+            with self._lock:
+                out = self._p.get(v)
+                if out is None:
+                    self.vocab()
+                    n = self._v["phrase_groups"].get(v, 0)
+                    out = []
+                    if n:
+                        with open(os.path.join(self.path, f"p-{v}.json"), encoding="utf-8") as source:
+                            meta = json.load(source)
+                        with open(os.path.join(self.path, f"p-{v}.bin"), "rb") as source:
+                            b = source.read()
+                        for k, (t, ph, src) in enumerate(meta):
+                            vec = struct.unpack_from(f"<{self.dim}b", b, k * self.dim)
+                            out.append((t, ph.split(), src, vec, math.sqrt(sum(x * x for x in vec))))
+                    self._p[v] = out
+        return out
 
 def coda_sim(a, b):
     """0..1 similarity of two consonant codas (lists of phones): greedy best matches, identical 1 / family .6 / manner .4"""
@@ -1008,7 +1063,6 @@ def association_phrase_reading(text, phones, info, aliases=None):
 def _related(self, word, limit=300, min_freq=None, phrases=80):
     w = self.normalize(word)
     if not WORD_RE.match(w): raise ValueError("invalid word")
-    if not hasattr(self, "assoc"): self.assoc = Assoc()
     A = self.assoc
     q = A.query(w) if A.available() else None
     res = {"word": w, "in_vocab": q is not None, "associations": [], "related": [], "phrases": [], "related_total": 0, "phrase_total": 0,
@@ -1104,14 +1158,20 @@ def _related_set(self, w):
     s.update(r["associations"])
     return s
 
-_REL_CACHE = {}
 def _related_cached(self, word, *a, **kw):
     key = (word, a, tuple(sorted(kw.items())))
-    hit = _REL_CACHE.get(key)
+    with self._related_lock:
+        hit = self._related_cache.get(key)
     if hit is None:
-        hit = _related(self, word, *a, **kw)
-        if len(_REL_CACHE) >= 256: _REL_CACHE.pop(next(iter(_REL_CACHE)))
-        _REL_CACHE[key] = hit
+        computed = _related(self, word, *a, **kw)
+        # Expensive ranking stays outside the lock; check/eviction/insertion
+        # is atomic, and separate engine instances cannot share stale results.
+        with self._related_lock:
+            hit = self._related_cache.get(key)
+            if hit is None:
+                if len(self._related_cache) >= 256:
+                    self._related_cache.pop(next(iter(self._related_cache)))
+                self._related_cache[key] = hit = computed
     return copy.deepcopy(hit)
 Engine.related = _related_cached
 Engine.related_set = _related_set
@@ -1222,7 +1282,6 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
             for c, _, _ in cd[t]: tiers[c] = t
     sv = _stressed_vowels(self, end)
     stoks = self.lookup_tokens(line); sph = _line_phones(self, stoks)
-    if not hasattr(self, "assoc"): self.assoc = Assoc()
     qa = self.assoc.query(end) if ew["known"] and self.assoc.available() and WORD_RE.match(end) else None
     evs = _svowels_ph(self.pronunciations(end)[0]) if qa else []
     tail_v = sum(1 for p in rhyme_tail(self.pronunciations(end)[0][0]) if strip(p) in VOWELS) if ew["known"] else 1

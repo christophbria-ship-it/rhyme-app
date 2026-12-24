@@ -37,12 +37,12 @@ def pss(pid):
     try:return sum(int(x.split()[1]) for x in open(f"/proc/{pid}/smaps_rollup") if x.startswith("Pss:"))/1024
     except OSError:return None
 
-def one(words,workers):
+def one(words,workers,threads=0,engine_slots=0):
     with socket.socket() as s:
         s.bind(("127.0.0.1",0));port=s.getsockname()[1]
     base=f"http://127.0.0.1:{port}"
     proc=subprocess.Popen([sys.executable,str(ROOT/"server.py"),str(port)],stdout=subprocess.PIPE,
-        text=True,env={**os.environ,"WORKERS":str(workers),"RHYME_DIAG_SWITCHES":"1"})
+        text=True,env={**os.environ,"WORKERS":str(workers),"RHYME_DIAG_SWITCHES":"1","RHYME_MAX_THREADS":str(threads),"RHYME_ENGINE_SLOTS":str(engine_slots)})
     try:
         if f"listening on :{port} " not in proc.stdout.readline():raise RuntimeError("Server startup failed")
         with urllib.request.urlopen(base+"/api/health",timeout=30) as r:assert r.status==200
@@ -64,20 +64,21 @@ def one(words,workers):
         elapsed=time.perf_counter()-t
         kids=subprocess.run(["pgrep","-P",str(proc.pid)],capture_output=True,text=True).stdout.split()
         memory=[pss(pid) for pid in [str(proc.pid),*kids]]
-        return {"workers":workers,"total_pss_mib":sum(memory) if all(m is not None for m in memory) else None,
+        return {"workers":workers,"threads_per_worker":threads,"engine_slots_per_worker":engine_slots,"total_pss_mib":sum(memory) if all(m is not None for m in memory) else None,
             "throughput":len(words)/elapsed,"p99_ms":pct([r["total_ms"] for r in rows],99),
             "engine_p99_ms":pct([r["engine_ms"] for r in rows],99),
             "cpu_p99_ms":pct([r["cpu_ms"] for r in rows],99),"samples":rows}
     finally:
         proc.terminate();proc.wait(timeout=30)
 
-def run(repeats,worker_counts):
+def run(repeats,worker_counts,thread_counts=(0,),engine_counts=(0,)):
     words=corpus(); rows=[]
     for trial in range(repeats):
-        order=worker_counts if trial%2==0 else worker_counts[::-1]
-        for workers in order:
-            row=one(words,workers);row["trial"]=trial+1;rows.append(row)
-            print(f"trial {trial+1} workers {workers}: p99 {row['p99_ms']} ms",file=sys.stderr,flush=True)
+        order=[(w,t,e) for w in worker_counts for t in thread_counts for e in engine_counts]
+        if trial%2:order.reverse()
+        for workers,threads,engine_slots in order:
+            row=one(words,workers,threads,engine_slots);row["trial"]=trial+1;rows.append(row)
+            print(f"trial {trial+1} workers {workers} threads {threads} engine_slots {engine_slots}: p99 {row['p99_ms']} ms",file=sys.stderr,flush=True)
     return {"cpu_count":os.cpu_count(),"affinity_count":len(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else None,
         "corpus_sha256":hashlib.sha256("\n".join(words).encode()).hexdigest(),"words":len(words),
         "clients":16,"gate_ms":200,"rows":rows}
@@ -85,5 +86,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repeats",type=int,default=3)
     p.add_argument("--workers",type=int,nargs="+",default=[4,8])
+    p.add_argument("--threads",type=int,nargs="+",default=[0])
+    p.add_argument("--engine-slots",type=int,nargs="+",default=[0])
     a=p.parse_args()
-    print(json.dumps(run(a.repeats,a.workers),separators=(",",":")))
+    print(json.dumps(run(a.repeats,a.workers,a.threads,a.engine_slots),separators=(",",":")))

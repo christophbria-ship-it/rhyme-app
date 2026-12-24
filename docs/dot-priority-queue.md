@@ -134,4 +134,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 101 | 17.12 | ✅ P205 — 94 fixtures, 38 masked forms, 26 neutral controls, clear contextual limits, hidden AI candidates recovered without additional requests |
 | 102 | 10.13 | ✅ P206 — distinct phone identity; 18 local browser checks, hosted actual full Chrome install, standalone launch, offline search and uninstall both formats (51614512534) |
 | 103 | 10.8 | ✅ P207 — cold cacheable transfer −45.45%/−45.81%, shell-only update −99.56%/−99.59%; verified digest reuse and repair, 54 repeated checks |
-| 104 | 17.6 / stress prerequisite | Investigate intermittent concurrent related-word HTTP 500 from P203 hosted stress, preserve 200 ms cold p99 gate; only check a requirement if the full criterion is verified |
+| 104 | 17.6 / stress prerequisite | P208 partial — two deterministic concurrency races repaired, 876 related HTTP requests completed across three full stress runs; cold p99 gate still fails. No checkbox. |
+| 105 | 10.9 | Test slow successful connection and recovery in both formats, identify remaining transfer deadline failures and fix without relaxing correctness |

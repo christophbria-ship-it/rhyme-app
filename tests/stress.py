@@ -64,8 +64,12 @@ def report_http(cache, samples):
 
 def hit_rel(word):
     start = time.perf_counter()
-    with urllib.request.urlopen(f"{base}/api/related?word={word}&limit=300&phrases=120", timeout=30) as response:
-        response.read()
+    try:
+        with urllib.request.urlopen(f"{base}/api/related?word={word}&limit=300&phrases=120", timeout=30) as response:
+            response.read()
+    except urllib.error.HTTPError as exc:
+        # Words here are the fixed synthetic stress cohort, never user lyrics.
+        raise RuntimeError(f"Related stress request failed for {word!r}: HTTP {exc.code}") from exc
     return (time.perf_counter() - start) * 1000
 
 port = 18000 + random.randint(0, 999)
