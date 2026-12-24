@@ -1,0 +1,4626 @@
+{
+  "warm_baseline": {
+    "browser": "158.0.8127.0",
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "protocol": "Actual submit-to-result-status/DOM while offline after ready dictionary; two animation frames are a paint-opportunity proxy, not hardware display latency. No network throttling or actual device equivalence.",
+    "profiles": [
+      {
+        "id": "desktop-baseline",
+        "width": 1366,
+        "height": 900,
+        "dpr": 1,
+        "touch": false,
+        "cpu": 1
+      },
+      {
+        "id": "midrange-mobile-proxy",
+        "width": 412,
+        "height": 892,
+        "dpr": 2,
+        "touch": true,
+        "cpu": 2
+      },
+      {
+        "id": "budget-mobile-proxy",
+        "width": 360,
+        "height": 800,
+        "dpr": 2,
+        "touch": true,
+        "cpu": 4
+      }
+    ],
+    "queries": [
+      {
+        "word": "night",
+        "kind": "typical"
+      },
+      {
+        "word": "forget",
+        "kind": "typical"
+      },
+      {
+        "word": "love",
+        "kind": "typical"
+      },
+      {
+        "word": "heart",
+        "kind": "typical"
+      },
+      {
+        "word": "time",
+        "kind": "typical"
+      },
+      {
+        "word": "running",
+        "kind": "typical"
+      },
+      {
+        "word": "rain",
+        "kind": "typical"
+      },
+      {
+        "word": "motion",
+        "kind": "typical"
+      },
+      {
+        "word": "light",
+        "kind": "typical"
+      },
+      {
+        "word": "break",
+        "kind": "typical"
+      },
+      {
+        "word": "fields",
+        "kind": "typical"
+      },
+      {
+        "word": "tickets",
+        "kind": "typical"
+      },
+      {
+        "word": "orange",
+        "kind": "edge"
+      },
+      {
+        "word": "banjo",
+        "kind": "edge"
+      },
+      {
+        "word": "better yet",
+        "kind": "edge"
+      },
+      {
+        "word": "fogret",
+        "kind": "edge"
+      }
+    ],
+    "trials": [
+      {
+        "trial": 1,
+        "profile": "desktop-baseline",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 23,
+            "visible_rows": 32,
+            "frame_ms": 26.4
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 32.2,
+            "visible_rows": 32,
+            "frame_ms": 35.9
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 30.4,
+            "visible_rows": 32,
+            "frame_ms": 37
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 38.6,
+            "visible_rows": 32,
+            "frame_ms": 43.2
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 31,
+            "visible_rows": 32,
+            "frame_ms": 35.7
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 28.1,
+            "visible_rows": 32,
+            "frame_ms": 32.4
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 19.5,
+            "visible_rows": 32,
+            "frame_ms": 31.8
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 24.2,
+            "visible_rows": 18,
+            "frame_ms": 29.7
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 38,
+            "visible_rows": 32,
+            "frame_ms": 43.4
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 22.6,
+            "visible_rows": 32,
+            "frame_ms": 32.1
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 27.8,
+            "visible_rows": 32,
+            "frame_ms": 32.7
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 41.4,
+            "visible_rows": 17,
+            "frame_ms": 51.2
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 18.3,
+            "visible_rows": 6,
+            "frame_ms": 19.9
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 43.3,
+            "visible_rows": 32,
+            "frame_ms": 46.4
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 14,
+            "visible_rows": 32,
+            "frame_ms": 19.9
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 3.1,
+            "visible_rows": 0,
+            "frame_ms": 29.7
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 29.25,
+            "p95_ms": 41.4,
+            "max_ms": 41.4,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 51.2
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 27.95,
+            "p95_ms": 43.3,
+            "max_ms": 43.3,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 51.2
+          }
+        }
+      },
+      {
+        "trial": 1,
+        "profile": "desktop-baseline",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 25.4,
+            "visible_rows": 32,
+            "frame_ms": 29.2
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 35.6,
+            "visible_rows": 32,
+            "frame_ms": 38.8
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 48,
+            "visible_rows": 32,
+            "frame_ms": 52.4
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 20.1,
+            "visible_rows": 32,
+            "frame_ms": 22.4
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 25.9,
+            "visible_rows": 32,
+            "frame_ms": 29
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 26.1,
+            "visible_rows": 32,
+            "frame_ms": 28.8
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 21.9,
+            "visible_rows": 32,
+            "frame_ms": 30.2
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 32.3,
+            "visible_rows": 18,
+            "frame_ms": 34.1
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 27.1,
+            "visible_rows": 32,
+            "frame_ms": 30
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 16.2,
+            "visible_rows": 32,
+            "frame_ms": 19
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 15.2,
+            "visible_rows": 32,
+            "frame_ms": 30.5
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 37.8,
+            "visible_rows": 17,
+            "frame_ms": 39.6
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 44.4,
+            "visible_rows": 6,
+            "frame_ms": 46.2
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 29.2,
+            "visible_rows": 32,
+            "frame_ms": 32.6
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 16.5,
+            "visible_rows": 32,
+            "frame_ms": 18.8
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 3.6,
+            "visible_rows": 0,
+            "frame_ms": 31.8
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 26.0,
+            "p95_ms": 48,
+            "max_ms": 48,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 52.4
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 26.0,
+            "p95_ms": 48,
+            "max_ms": 48,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 52.4
+          }
+        }
+      },
+      {
+        "trial": 1,
+        "profile": "midrange-mobile-proxy",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 47.1,
+            "visible_rows": 32,
+            "frame_ms": 54.3
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 43.6,
+            "visible_rows": 32,
+            "frame_ms": 49.3
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 72.4,
+            "visible_rows": 32,
+            "frame_ms": 89.6
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 128.5,
+            "visible_rows": 32,
+            "frame_ms": 146.8
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 98.1,
+            "visible_rows": 32,
+            "frame_ms": 116
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 121.4,
+            "visible_rows": 32,
+            "frame_ms": 142.5
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 90.1,
+            "visible_rows": 32,
+            "frame_ms": 107
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 132.5,
+            "visible_rows": 18,
+            "frame_ms": 165
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 114.2,
+            "visible_rows": 32,
+            "frame_ms": 131.2
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 82.8,
+            "visible_rows": 32,
+            "frame_ms": 100.3
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 541,
+            "visible_rows": 32,
+            "frame_ms": 571.4
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 112.5,
+            "visible_rows": 17,
+            "frame_ms": 136.6
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 66.5,
+            "visible_rows": 6,
+            "frame_ms": 83.8
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 108.7,
+            "visible_rows": 32,
+            "frame_ms": 123.8
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 109,
+            "visible_rows": 32,
+            "frame_ms": 133.8
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 28.8,
+            "visible_rows": 0,
+            "frame_ms": 46.5
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 105.3,
+            "p95_ms": 541,
+            "max_ms": 541,
+            "over_100_ms": 6,
+            "frame_proxy_p95_ms": 571.4
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 103.4,
+            "p95_ms": 541,
+            "max_ms": 541,
+            "over_100_ms": 8,
+            "frame_proxy_p95_ms": 571.4
+          }
+        }
+      },
+      {
+        "trial": 1,
+        "profile": "midrange-mobile-proxy",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 53.2,
+            "visible_rows": 32,
+            "frame_ms": 59.9
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 87.1,
+            "visible_rows": 32,
+            "frame_ms": 93.1
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 72.6,
+            "visible_rows": 32,
+            "frame_ms": 83.4
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 65,
+            "visible_rows": 32,
+            "frame_ms": 74.2
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 46.3,
+            "visible_rows": 32,
+            "frame_ms": 53.9
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 57.5,
+            "visible_rows": 32,
+            "frame_ms": 67.2
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 46.9,
+            "visible_rows": 32,
+            "frame_ms": 52.5
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 78.6,
+            "visible_rows": 18,
+            "frame_ms": 83.8
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 59.4,
+            "visible_rows": 32,
+            "frame_ms": 66
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 39.1,
+            "visible_rows": 32,
+            "frame_ms": 46
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 40.2,
+            "visible_rows": 32,
+            "frame_ms": 46.4
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 104.4,
+            "visible_rows": 17,
+            "frame_ms": 108.8
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 136.6,
+            "visible_rows": 6,
+            "frame_ms": 141.5
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 79.4,
+            "visible_rows": 32,
+            "frame_ms": 95.9
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 75.5,
+            "visible_rows": 32,
+            "frame_ms": 83.9
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 27.6,
+            "visible_rows": 0,
+            "frame_ms": 32.8
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 58.45,
+            "p95_ms": 104.4,
+            "max_ms": 104.4,
+            "over_100_ms": 1,
+            "frame_proxy_p95_ms": 108.8
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 62.2,
+            "p95_ms": 136.6,
+            "max_ms": 136.6,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 141.5
+          }
+        }
+      },
+      {
+        "trial": 1,
+        "profile": "budget-mobile-proxy",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 124.3,
+            "visible_rows": 32,
+            "frame_ms": 146
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 188,
+            "visible_rows": 32,
+            "frame_ms": 216.6
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 103.5,
+            "visible_rows": 32,
+            "frame_ms": 123.1
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 93.1,
+            "visible_rows": 32,
+            "frame_ms": 113
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 67.6,
+            "visible_rows": 32,
+            "frame_ms": 83.4
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 104.9,
+            "visible_rows": 32,
+            "frame_ms": 121.6
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 74.6,
+            "visible_rows": 32,
+            "frame_ms": 91.1
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 113.9,
+            "visible_rows": 18,
+            "frame_ms": 132.1
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 99.9,
+            "visible_rows": 32,
+            "frame_ms": 127
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 73.9,
+            "visible_rows": 32,
+            "frame_ms": 91.3
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 81.9,
+            "visible_rows": 32,
+            "frame_ms": 98.7
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 408.2,
+            "visible_rows": 17,
+            "frame_ms": 422.7
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 57.1,
+            "visible_rows": 6,
+            "frame_ms": 72.5
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 105.7,
+            "visible_rows": 32,
+            "frame_ms": 131.5
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 103.4,
+            "visible_rows": 32,
+            "frame_ms": 123.6
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 19.4,
+            "visible_rows": 0,
+            "frame_ms": 29.4
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 101.7,
+            "p95_ms": 408.2,
+            "max_ms": 408.2,
+            "over_100_ms": 6,
+            "frame_proxy_p95_ms": 422.7
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 101.65,
+            "p95_ms": 408.2,
+            "max_ms": 408.2,
+            "over_100_ms": 8,
+            "frame_proxy_p95_ms": 422.7
+          }
+        }
+      },
+      {
+        "trial": 1,
+        "profile": "budget-mobile-proxy",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 149.6,
+            "visible_rows": 32,
+            "frame_ms": 179.7
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 214,
+            "visible_rows": 32,
+            "frame_ms": 235
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 224.3,
+            "visible_rows": 32,
+            "frame_ms": 253.8
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 222.9,
+            "visible_rows": 32,
+            "frame_ms": 243.8
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 179,
+            "visible_rows": 32,
+            "frame_ms": 202.4
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 191.4,
+            "visible_rows": 32,
+            "frame_ms": 212.5
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 121.9,
+            "visible_rows": 32,
+            "frame_ms": 149.1
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 331.3,
+            "visible_rows": 18,
+            "frame_ms": 350.4
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 96,
+            "visible_rows": 32,
+            "frame_ms": 167.6
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 103.2,
+            "visible_rows": 32,
+            "frame_ms": 123.5
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 95.3,
+            "visible_rows": 32,
+            "frame_ms": 117.8
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 211.7,
+            "visible_rows": 17,
+            "frame_ms": 233.3
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 200.7,
+            "visible_rows": 6,
+            "frame_ms": 210.6
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 130.5,
+            "visible_rows": 32,
+            "frame_ms": 145.6
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 135.1,
+            "visible_rows": 32,
+            "frame_ms": 151.6
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 23,
+            "visible_rows": 0,
+            "frame_ms": 35.3
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 185.2,
+            "p95_ms": 331.3,
+            "max_ms": 331.3,
+            "over_100_ms": 10,
+            "frame_proxy_p95_ms": 350.4
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 164.3,
+            "p95_ms": 331.3,
+            "max_ms": 331.3,
+            "over_100_ms": 13,
+            "frame_proxy_p95_ms": 350.4
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "profile": "desktop-baseline",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 53.4,
+            "visible_rows": 32,
+            "frame_ms": 63.4
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 90.6,
+            "visible_rows": 32,
+            "frame_ms": 105
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 53.9,
+            "visible_rows": 32,
+            "frame_ms": 68.6
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 49.3,
+            "visible_rows": 32,
+            "frame_ms": 55.9
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 58.4,
+            "visible_rows": 32,
+            "frame_ms": 64.7
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 51.6,
+            "visible_rows": 32,
+            "frame_ms": 57.6
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 38.3,
+            "visible_rows": 32,
+            "frame_ms": 47
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 61.3,
+            "visible_rows": 18,
+            "frame_ms": 73.4
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 67.5,
+            "visible_rows": 32,
+            "frame_ms": 76.5
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 43.7,
+            "visible_rows": 32,
+            "frame_ms": 48.1
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 61.3,
+            "visible_rows": 32,
+            "frame_ms": 72.1
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 39.2,
+            "visible_rows": 17,
+            "frame_ms": 49.5
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 27.8,
+            "visible_rows": 6,
+            "frame_ms": 31.5
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 49.3,
+            "visible_rows": 32,
+            "frame_ms": 59.8
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 57.4,
+            "visible_rows": 32,
+            "frame_ms": 78.1
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 8.6,
+            "visible_rows": 0,
+            "frame_ms": 32.3
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 53.65,
+            "p95_ms": 90.6,
+            "max_ms": 90.6,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 105
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 52.5,
+            "p95_ms": 90.6,
+            "max_ms": 90.6,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 105
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "profile": "desktop-baseline",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 52,
+            "visible_rows": 32,
+            "frame_ms": 70
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 38.2,
+            "visible_rows": 32,
+            "frame_ms": 43.2
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 37.9,
+            "visible_rows": 32,
+            "frame_ms": 42.4
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 28.9,
+            "visible_rows": 32,
+            "frame_ms": 36.4
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 22.8,
+            "visible_rows": 32,
+            "frame_ms": 26.6
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 25,
+            "visible_rows": 32,
+            "frame_ms": 34.5
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 25.5,
+            "visible_rows": 32,
+            "frame_ms": 36
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 29.2,
+            "visible_rows": 18,
+            "frame_ms": 31.8
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 22.9,
+            "visible_rows": 32,
+            "frame_ms": 27.6
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 23.9,
+            "visible_rows": 32,
+            "frame_ms": 28.2
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 19.4,
+            "visible_rows": 32,
+            "frame_ms": 28.1
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 35.9,
+            "visible_rows": 17,
+            "frame_ms": 42.5
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 29.1,
+            "visible_rows": 6,
+            "frame_ms": 37.1
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 16.3,
+            "visible_rows": 32,
+            "frame_ms": 23.5
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 22.3,
+            "visible_rows": 32,
+            "frame_ms": 31.1
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 3.7,
+            "visible_rows": 0,
+            "frame_ms": 27.2
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 27.2,
+            "p95_ms": 52,
+            "max_ms": 52,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 70
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 25.25,
+            "p95_ms": 52,
+            "max_ms": 52,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 70
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "profile": "midrange-mobile-proxy",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 52.3,
+            "visible_rows": 32,
+            "frame_ms": 62.4
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 92.1,
+            "visible_rows": 32,
+            "frame_ms": 136.8
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 34.4,
+            "visible_rows": 32,
+            "frame_ms": 87.5
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 31.1,
+            "visible_rows": 32,
+            "frame_ms": 37.2
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 27.2,
+            "visible_rows": 32,
+            "frame_ms": 33.8
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 39.1,
+            "visible_rows": 32,
+            "frame_ms": 91.3
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 40.7,
+            "visible_rows": 32,
+            "frame_ms": 48.1
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 53.4,
+            "visible_rows": 18,
+            "frame_ms": 62.3
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 124.6,
+            "visible_rows": 32,
+            "frame_ms": 154
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 34.3,
+            "visible_rows": 32,
+            "frame_ms": 49.6
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 61.9,
+            "visible_rows": 32,
+            "frame_ms": 70.2
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 113.1,
+            "visible_rows": 17,
+            "frame_ms": 124.7
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 21.2,
+            "visible_rows": 6,
+            "frame_ms": 29.5
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 43.2,
+            "visible_rows": 32,
+            "frame_ms": 51.7
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 71,
+            "visible_rows": 32,
+            "frame_ms": 86.8
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 17.9,
+            "visible_rows": 0,
+            "frame_ms": 23
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 46.5,
+            "p95_ms": 124.6,
+            "max_ms": 124.6,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 154
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 41.95,
+            "p95_ms": 124.6,
+            "max_ms": 124.6,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 154
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "profile": "midrange-mobile-proxy",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 47,
+            "visible_rows": 32,
+            "frame_ms": 56.5
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 95.2,
+            "visible_rows": 32,
+            "frame_ms": 108.9
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 139.8,
+            "visible_rows": 32,
+            "frame_ms": 153.9
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 89.6,
+            "visible_rows": 32,
+            "frame_ms": 102.1
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 66.5,
+            "visible_rows": 32,
+            "frame_ms": 76.2
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 75.2,
+            "visible_rows": 32,
+            "frame_ms": 84.5
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 82.6,
+            "visible_rows": 32,
+            "frame_ms": 89.6
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 87.8,
+            "visible_rows": 18,
+            "frame_ms": 92.3
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 39.6,
+            "visible_rows": 32,
+            "frame_ms": 46
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 40.6,
+            "visible_rows": 32,
+            "frame_ms": 53.1
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 37.1,
+            "visible_rows": 32,
+            "frame_ms": 43.2
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 69.4,
+            "visible_rows": 17,
+            "frame_ms": 72.8
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 86.6,
+            "visible_rows": 6,
+            "frame_ms": 89.9
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 127,
+            "visible_rows": 32,
+            "frame_ms": 144.3
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 72.8,
+            "visible_rows": 32,
+            "frame_ms": 85.2
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 12.3,
+            "visible_rows": 0,
+            "frame_ms": 17.6
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 72.3,
+            "p95_ms": 139.8,
+            "max_ms": 139.8,
+            "over_100_ms": 1,
+            "frame_proxy_p95_ms": 153.9
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 74.0,
+            "p95_ms": 139.8,
+            "max_ms": 139.8,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 153.9
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "profile": "budget-mobile-proxy",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 97.6,
+            "visible_rows": 32,
+            "frame_ms": 114.5
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 84.7,
+            "visible_rows": 32,
+            "frame_ms": 107.2
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 75.8,
+            "visible_rows": 32,
+            "frame_ms": 100
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 84.7,
+            "visible_rows": 32,
+            "frame_ms": 101.1
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 44.8,
+            "visible_rows": 32,
+            "frame_ms": 58
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 58.8,
+            "visible_rows": 32,
+            "frame_ms": 70.1
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 55.5,
+            "visible_rows": 32,
+            "frame_ms": 58.3
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 79.1,
+            "visible_rows": 18,
+            "frame_ms": 96.2
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 69.3,
+            "visible_rows": 32,
+            "frame_ms": 83.7
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 78.2,
+            "visible_rows": 32,
+            "frame_ms": 245.8
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 283.8,
+            "visible_rows": 32,
+            "frame_ms": 307
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 120.9,
+            "visible_rows": 17,
+            "frame_ms": 141.1
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 78.5,
+            "visible_rows": 6,
+            "frame_ms": 84.7
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 74.6,
+            "visible_rows": 32,
+            "frame_ms": 87.6
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 36.4,
+            "visible_rows": 32,
+            "frame_ms": 47.4
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 27.2,
+            "visible_rows": 0,
+            "frame_ms": 39.2
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 78.65,
+            "p95_ms": 283.8,
+            "max_ms": 283.8,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 307
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 77.0,
+            "p95_ms": 283.8,
+            "max_ms": 283.8,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 307
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "profile": "budget-mobile-proxy",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 113.2,
+            "visible_rows": 32,
+            "frame_ms": 136
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 191.8,
+            "visible_rows": 32,
+            "frame_ms": 212.4
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 190.3,
+            "visible_rows": 32,
+            "frame_ms": 250.2
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 136.3,
+            "visible_rows": 32,
+            "frame_ms": 154.8
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 99.6,
+            "visible_rows": 32,
+            "frame_ms": 121.4
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 142.6,
+            "visible_rows": 32,
+            "frame_ms": 183.3
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 125.7,
+            "visible_rows": 32,
+            "frame_ms": 161.3
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 281.9,
+            "visible_rows": 18,
+            "frame_ms": 297.6
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 77.3,
+            "visible_rows": 32,
+            "frame_ms": 105.5
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 70.8,
+            "visible_rows": 32,
+            "frame_ms": 86.4
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 73.3,
+            "visible_rows": 32,
+            "frame_ms": 96.6
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 159.6,
+            "visible_rows": 17,
+            "frame_ms": 172
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 171.7,
+            "visible_rows": 6,
+            "frame_ms": 183.1
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 91.5,
+            "visible_rows": 32,
+            "frame_ms": 104.8
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 106.8,
+            "visible_rows": 32,
+            "frame_ms": 123
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 18.4,
+            "visible_rows": 0,
+            "frame_ms": 27.8
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 131.0,
+            "p95_ms": 281.9,
+            "max_ms": 281.9,
+            "over_100_ms": 8,
+            "frame_proxy_p95_ms": 297.6
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 119.45,
+            "p95_ms": 281.9,
+            "max_ms": 281.9,
+            "over_100_ms": 10,
+            "frame_proxy_p95_ms": 297.6
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "profile": "desktop-baseline",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 16.8,
+            "visible_rows": 32,
+            "frame_ms": 27.9
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 27.9,
+            "visible_rows": 32,
+            "frame_ms": 32.2
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 30.1,
+            "visible_rows": 32,
+            "frame_ms": 43.7
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 37.1,
+            "visible_rows": 32,
+            "frame_ms": 42.1
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 30.4,
+            "visible_rows": 32,
+            "frame_ms": 38.8
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 16.8,
+            "visible_rows": 32,
+            "frame_ms": 22.5
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 13.3,
+            "visible_rows": 32,
+            "frame_ms": 32.8
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 18.8,
+            "visible_rows": 18,
+            "frame_ms": 30.2
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 30.5,
+            "visible_rows": 32,
+            "frame_ms": 34
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 14.6,
+            "visible_rows": 32,
+            "frame_ms": 24.1
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 22.3,
+            "visible_rows": 32,
+            "frame_ms": 30.3
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 15.7,
+            "visible_rows": 17,
+            "frame_ms": 32.6
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 10.6,
+            "visible_rows": 6,
+            "frame_ms": 28.8
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 28.3,
+            "visible_rows": 32,
+            "frame_ms": 32.7
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 25.6,
+            "visible_rows": 32,
+            "frame_ms": 29.3
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 6.5,
+            "visible_rows": 0,
+            "frame_ms": 28.7
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 20.55,
+            "p95_ms": 37.1,
+            "max_ms": 37.1,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 43.7
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 20.55,
+            "p95_ms": 37.1,
+            "max_ms": 37.1,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 43.7
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "profile": "desktop-baseline",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 29.3,
+            "visible_rows": 32,
+            "frame_ms": 32.7
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 49.3,
+            "visible_rows": 32,
+            "frame_ms": 58.8
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 38.5,
+            "visible_rows": 32,
+            "frame_ms": 41.1
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 30.9,
+            "visible_rows": 32,
+            "frame_ms": 39.1
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 26.9,
+            "visible_rows": 32,
+            "frame_ms": 31.8
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 34.5,
+            "visible_rows": 32,
+            "frame_ms": 38.3
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 32.5,
+            "visible_rows": 32,
+            "frame_ms": 36.9
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 49.3,
+            "visible_rows": 18,
+            "frame_ms": 52.5
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 26.7,
+            "visible_rows": 32,
+            "frame_ms": 29.2
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 18.5,
+            "visible_rows": 32,
+            "frame_ms": 24.8
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 19.2,
+            "visible_rows": 32,
+            "frame_ms": 30.9
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 56.4,
+            "visible_rows": 17,
+            "frame_ms": 60.1
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 49.4,
+            "visible_rows": 6,
+            "frame_ms": 51.3
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 27.4,
+            "visible_rows": 32,
+            "frame_ms": 31.7
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 17.8,
+            "visible_rows": 32,
+            "frame_ms": 25.3
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 4.2,
+            "visible_rows": 0,
+            "frame_ms": 27.3
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 31.7,
+            "p95_ms": 56.4,
+            "max_ms": 56.4,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 60.1
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 30.1,
+            "p95_ms": 56.4,
+            "max_ms": 56.4,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 60.1
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "profile": "midrange-mobile-proxy",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 52.4,
+            "visible_rows": 32,
+            "frame_ms": 58.7
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 56.5,
+            "visible_rows": 32,
+            "frame_ms": 72.2
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 62.2,
+            "visible_rows": 32,
+            "frame_ms": 84
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 53.2,
+            "visible_rows": 32,
+            "frame_ms": 61.9
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 50.2,
+            "visible_rows": 32,
+            "frame_ms": 66
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 59.8,
+            "visible_rows": 32,
+            "frame_ms": 76.4
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 47.2,
+            "visible_rows": 32,
+            "frame_ms": 62
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 165.7,
+            "visible_rows": 18,
+            "frame_ms": 176.5
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 233.3,
+            "visible_rows": 32,
+            "frame_ms": 239.8
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 80.9,
+            "visible_rows": 32,
+            "frame_ms": 86.4
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 24.9,
+            "visible_rows": 32,
+            "frame_ms": 30.3
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 94.2,
+            "visible_rows": 17,
+            "frame_ms": 106.8
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 42,
+            "visible_rows": 6,
+            "frame_ms": 47.6
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 54.1,
+            "visible_rows": 32,
+            "frame_ms": 59.2
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 92.2,
+            "visible_rows": 32,
+            "frame_ms": 108.7
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 7.6,
+            "visible_rows": 0,
+            "frame_ms": 21.6
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 58.15,
+            "p95_ms": 233.3,
+            "max_ms": 233.3,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 239.8
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 55.3,
+            "p95_ms": 233.3,
+            "max_ms": 233.3,
+            "over_100_ms": 2,
+            "frame_proxy_p95_ms": 239.8
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "profile": "midrange-mobile-proxy",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 146.6,
+            "visible_rows": 32,
+            "frame_ms": 166.5
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 541.7,
+            "visible_rows": 32,
+            "frame_ms": 564.3
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 117.3,
+            "visible_rows": 32,
+            "frame_ms": 133.4
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 313.1,
+            "visible_rows": 32,
+            "frame_ms": 326.7
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 102.9,
+            "visible_rows": 32,
+            "frame_ms": 148.7
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 330,
+            "visible_rows": 32,
+            "frame_ms": 377.1
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 402.8,
+            "visible_rows": 32,
+            "frame_ms": 419.7
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 219.2,
+            "visible_rows": 18,
+            "frame_ms": 382.5
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 171.9,
+            "visible_rows": 32,
+            "frame_ms": 194.4
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 153.3,
+            "visible_rows": 32,
+            "frame_ms": 169.5
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 153.6,
+            "visible_rows": 32,
+            "frame_ms": 209.1
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 299.9,
+            "visible_rows": 17,
+            "frame_ms": 315.9
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 302.2,
+            "visible_rows": 6,
+            "frame_ms": 314.4
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 203.9,
+            "visible_rows": 32,
+            "frame_ms": 275.7
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 189.5,
+            "visible_rows": 32,
+            "frame_ms": 233
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 45.1,
+            "visible_rows": 0,
+            "frame_ms": 74.2
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 195.55,
+            "p95_ms": 541.7,
+            "max_ms": 541.7,
+            "over_100_ms": 12,
+            "frame_proxy_p95_ms": 564.3
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 196.7,
+            "p95_ms": 541.7,
+            "max_ms": 541.7,
+            "over_100_ms": 15,
+            "frame_proxy_p95_ms": 564.3
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "profile": "budget-mobile-proxy",
+        "format": "static",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 121.9,
+            "visible_rows": 32,
+            "frame_ms": 147.5
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 158.3,
+            "visible_rows": 32,
+            "frame_ms": 183.2
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 119.3,
+            "visible_rows": 32,
+            "frame_ms": 142.5
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 211.7,
+            "visible_rows": 32,
+            "frame_ms": 245.6
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 134.9,
+            "visible_rows": 32,
+            "frame_ms": 157.5
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 141.6,
+            "visible_rows": 32,
+            "frame_ms": 163.6
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 117.3,
+            "visible_rows": 32,
+            "frame_ms": 139.8
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 180.9,
+            "visible_rows": 18,
+            "frame_ms": 197.2
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 157.3,
+            "visible_rows": 32,
+            "frame_ms": 180.3
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 104.4,
+            "visible_rows": 32,
+            "frame_ms": 121.9
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 304.8,
+            "visible_rows": 32,
+            "frame_ms": 315
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 210.6,
+            "visible_rows": 17,
+            "frame_ms": 222.1
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 35.5,
+            "visible_rows": 6,
+            "frame_ms": 42.7
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 90,
+            "visible_rows": 32,
+            "frame_ms": 102.1
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 106.1,
+            "visible_rows": 32,
+            "frame_ms": 139.6
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 26,
+            "visible_rows": 0,
+            "frame_ms": 41
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 149.45,
+            "p95_ms": 304.8,
+            "max_ms": 304.8,
+            "over_100_ms": 12,
+            "frame_proxy_p95_ms": 315
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 128.4,
+            "p95_ms": 304.8,
+            "max_ms": 304.8,
+            "over_100_ms": 13,
+            "frame_proxy_p95_ms": 315
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "profile": "budget-mobile-proxy",
+        "format": "phone/",
+        "samples": [
+          {
+            "word": "night",
+            "kind": "typical",
+            "state": "done",
+            "ms": 141.7,
+            "visible_rows": 32,
+            "frame_ms": 170.4
+          },
+          {
+            "word": "forget",
+            "kind": "typical",
+            "state": "done",
+            "ms": 213.1,
+            "visible_rows": 32,
+            "frame_ms": 234.3
+          },
+          {
+            "word": "love",
+            "kind": "typical",
+            "state": "done",
+            "ms": 223.3,
+            "visible_rows": 32,
+            "frame_ms": 256.5
+          },
+          {
+            "word": "heart",
+            "kind": "typical",
+            "state": "done",
+            "ms": 170.9,
+            "visible_rows": 32,
+            "frame_ms": 196.7
+          },
+          {
+            "word": "time",
+            "kind": "typical",
+            "state": "done",
+            "ms": 121.6,
+            "visible_rows": 32,
+            "frame_ms": 144.6
+          },
+          {
+            "word": "running",
+            "kind": "typical",
+            "state": "done",
+            "ms": 190.7,
+            "visible_rows": 32,
+            "frame_ms": 217.4
+          },
+          {
+            "word": "rain",
+            "kind": "typical",
+            "state": "done",
+            "ms": 245.9,
+            "visible_rows": 32,
+            "frame_ms": 293.1
+          },
+          {
+            "word": "motion",
+            "kind": "typical",
+            "state": "done",
+            "ms": 262.2,
+            "visible_rows": 18,
+            "frame_ms": 281.2
+          },
+          {
+            "word": "light",
+            "kind": "typical",
+            "state": "done",
+            "ms": 290.2,
+            "visible_rows": 32,
+            "frame_ms": 306.2
+          },
+          {
+            "word": "break",
+            "kind": "typical",
+            "state": "done",
+            "ms": 82.2,
+            "visible_rows": 32,
+            "frame_ms": 97.8
+          },
+          {
+            "word": "fields",
+            "kind": "typical",
+            "state": "done",
+            "ms": 82.8,
+            "visible_rows": 32,
+            "frame_ms": 101.3
+          },
+          {
+            "word": "tickets",
+            "kind": "typical",
+            "state": "done",
+            "ms": 206.2,
+            "visible_rows": 17,
+            "frame_ms": 219.7
+          },
+          {
+            "word": "orange",
+            "kind": "edge",
+            "state": "done",
+            "ms": 190.8,
+            "visible_rows": 6,
+            "frame_ms": 202.5
+          },
+          {
+            "word": "banjo",
+            "kind": "edge",
+            "state": "done",
+            "ms": 91.3,
+            "visible_rows": 32,
+            "frame_ms": 115.9
+          },
+          {
+            "word": "better yet",
+            "kind": "edge",
+            "state": "done",
+            "ms": 116.4,
+            "visible_rows": 32,
+            "frame_ms": 128.9
+          },
+          {
+            "word": "fogret",
+            "kind": "edge",
+            "state": "empty",
+            "ms": 24.5,
+            "visible_rows": 0,
+            "frame_ms": 35.8
+          }
+        ],
+        "summary": {
+          "total": 16,
+          "completed": 16,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 12,
+            "median_ms": 198.45,
+            "p95_ms": 290.2,
+            "max_ms": 290.2,
+            "over_100_ms": 10,
+            "frame_proxy_p95_ms": 306.2
+          },
+          "all_completed": {
+            "count": 16,
+            "median_ms": 180.8,
+            "p95_ms": 290.2,
+            "max_ms": 290.2,
+            "over_100_ms": 12,
+            "frame_proxy_p95_ms": 306.2
+          }
+        }
+      }
+    ],
+    "combined": [
+      {
+        "profile": "desktop-baseline",
+        "format": "static",
+        "summary": {
+          "total": 48,
+          "completed": 48,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret",
+            "fogret",
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 36,
+            "median_ms": 30.75,
+            "p95_ms": 67.5,
+            "max_ms": 90.6,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 76.5
+          },
+          "all_completed": {
+            "count": 48,
+            "median_ms": 30.25,
+            "p95_ms": 61.3,
+            "max_ms": 90.6,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 76.5
+          }
+        }
+      },
+      {
+        "profile": "desktop-baseline",
+        "format": "phone/",
+        "summary": {
+          "total": 48,
+          "completed": 48,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret",
+            "fogret",
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 36,
+            "median_ms": 28.0,
+            "p95_ms": 52,
+            "max_ms": 56.4,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 60.1
+          },
+          "all_completed": {
+            "count": 48,
+            "median_ms": 27.0,
+            "p95_ms": 49.4,
+            "max_ms": 56.4,
+            "over_100_ms": 0,
+            "frame_proxy_p95_ms": 58.8
+          }
+        }
+      },
+      {
+        "profile": "midrange-mobile-proxy",
+        "format": "static",
+        "summary": {
+          "total": 48,
+          "completed": 48,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret",
+            "fogret",
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 36,
+            "median_ms": 62.05,
+            "p95_ms": 233.3,
+            "max_ms": 541,
+            "over_100_ms": 10,
+            "frame_proxy_p95_ms": 239.8
+          },
+          "all_completed": {
+            "count": 48,
+            "median_ms": 60.85,
+            "p95_ms": 165.7,
+            "max_ms": 541,
+            "over_100_ms": 12,
+            "frame_proxy_p95_ms": 176.5
+          }
+        }
+      },
+      {
+        "profile": "midrange-mobile-proxy",
+        "format": "phone/",
+        "summary": {
+          "total": 48,
+          "completed": 48,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret",
+            "fogret",
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 36,
+            "median_ms": 84.85,
+            "p95_ms": 402.8,
+            "max_ms": 541.7,
+            "over_100_ms": 14,
+            "frame_proxy_p95_ms": 419.7
+          },
+          "all_completed": {
+            "count": 48,
+            "median_ms": 84.6,
+            "p95_ms": 330,
+            "max_ms": 541.7,
+            "over_100_ms": 19,
+            "frame_proxy_p95_ms": 382.5
+          }
+        }
+      },
+      {
+        "profile": "budget-mobile-proxy",
+        "format": "static",
+        "summary": {
+          "total": 48,
+          "completed": 48,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret",
+            "fogret",
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 36,
+            "median_ms": 104.65,
+            "p95_ms": 304.8,
+            "max_ms": 408.2,
+            "over_100_ms": 20,
+            "frame_proxy_p95_ms": 315
+          },
+          "all_completed": {
+            "count": 48,
+            "median_ms": 98.75,
+            "p95_ms": 283.8,
+            "max_ms": 408.2,
+            "over_100_ms": 23,
+            "frame_proxy_p95_ms": 307
+          }
+        }
+      },
+      {
+        "profile": "budget-mobile-proxy",
+        "format": "phone/",
+        "summary": {
+          "total": 48,
+          "completed": 48,
+          "errors_or_timeouts": [],
+          "empty": [
+            "fogret",
+            "fogret",
+            "fogret"
+          ],
+          "typical_nonempty": {
+            "count": 36,
+            "median_ms": 165.25,
+            "p95_ms": 290.2,
+            "max_ms": 331.3,
+            "over_100_ms": 28,
+            "frame_proxy_p95_ms": 306.2
+          },
+          "all_completed": {
+            "count": 48,
+            "median_ms": 142.15,
+            "p95_ms": 281.9,
+            "max_ms": 331.3,
+            "over_100_ms": 35,
+            "frame_proxy_p95_ms": 297.6
+          }
+        }
+      }
+    ]
+  },
+  "mode_baseline": [
+    {
+      "scope": "root",
+      "width": 320,
+      "input_observed_ms": 4516.69999999553,
+      "first_result_frame_observed_ms": 16761.19999999553,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 420.8999999985099,
+          "count": 558,
+          "hash": "3a8845f75a92db8c4af6e8ab9ea32f2066af53a90b395ef6cef1d76b8f7a5135"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 180.80000000447035,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 100.5,
+          "count": 336,
+          "hash": "7868036e983b7fd2a112b05c39e2b212bc81ff23ec1e424d6d39b60acddf861e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 137.20000000298023,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 339.90000000596046,
+          "count": 4036,
+          "hash": "77bb0a11fc71b8f1d1ef6c893f7a487990a85e3f98c3180faf7df130fc147341"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 110.30000000447035,
+          "count": 1285,
+          "hash": "fa39826c7089645fa28283f4bc9c1c8bfa27aafa3eebd9e99dd0ddd1e5e804d9"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 214.5,
+          "count": 1407,
+          "hash": "cff0980aa3c75855ba4be5f35beaae6ec2257fd8f1e8e2c35ce5aaac458b0e27"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 61,
+          "count": 525,
+          "hash": "1b712ed1d11ff1054bb113962b35d393f18ad19566ff10787620925da2509a26"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 67.5,
+          "count": 346,
+          "hash": "9a821ee6176f2226b6d96907645e992ae1e3c08d01441f166f593bb0759f4d1f"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 64,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 102,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 768.3999999985099,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 4.200000002980232,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 169.39999999850988,
+          "count": 336,
+          "hash": "7868036e983b7fd2a112b05c39e2b212bc81ff23ec1e424d6d39b60acddf861e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 140.79999999701977,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "input_observed_ms": 2006.1000000014901,
+      "first_result_frame_observed_ms": 13165.10000000149,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 649.1999999955297,
+          "count": 558,
+          "hash": "336a7ed0c60402ddbc4cde56dfa237e9a496ea2addde7f307a02943e1514876e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 641.6000000014901,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 762.2999999970198,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 944.8999999985099,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 823.3999999985099,
+          "count": 4036,
+          "hash": "f37f41c6e3d2d5ed4f17a186c248c9a85061a34190877a7dcc690d03d1e6cf11"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 861.7000000029802,
+          "count": 1285,
+          "hash": "2a270416a3e9ada774d4f00750273c3198e9425ad3c85bc59051bb275e07de98"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 1380.3999999985099,
+          "count": 1407,
+          "hash": "06ae96eb9c37de7ee4aed8c9543ee1c37d1083142590b5d80a0ce99260bf6b8e"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 91.40000000596046,
+          "count": 525,
+          "hash": "96a3b4a9c23b6e02d1d8a46805b670b4b140bc60193d6327ca71775f781fc278"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 175.5,
+          "count": 346,
+          "hash": "868d4b15f844ff07e39a49b6c196cbcef32f607eb157ea1ff4eff803d7803fa5"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 179.5,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 684,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 773.8000000044703,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 6.5,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 763.6000000014901,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 568.5,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    },
+    {
+      "scope": "root",
+      "width": 360,
+      "input_observed_ms": 3075.2999999970198,
+      "first_result_frame_observed_ms": 12512.60000000149,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 511.79999999701977,
+          "count": 558,
+          "hash": "3a8845f75a92db8c4af6e8ab9ea32f2066af53a90b395ef6cef1d76b8f7a5135"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 272.19999999552965,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 86.69999999552965,
+          "count": 336,
+          "hash": "7868036e983b7fd2a112b05c39e2b212bc81ff23ec1e424d6d39b60acddf861e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 120.29999999701977,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 299.1000000014901,
+          "count": 4036,
+          "hash": "77bb0a11fc71b8f1d1ef6c893f7a487990a85e3f98c3180faf7df130fc147341"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 93.80000000447035,
+          "count": 1285,
+          "hash": "fa39826c7089645fa28283f4bc9c1c8bfa27aafa3eebd9e99dd0ddd1e5e804d9"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 183.79999999701977,
+          "count": 1407,
+          "hash": "cff0980aa3c75855ba4be5f35beaae6ec2257fd8f1e8e2c35ce5aaac458b0e27"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 74.89999999850988,
+          "count": 525,
+          "hash": "1b712ed1d11ff1054bb113962b35d393f18ad19566ff10787620925da2509a26"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 163.60000000149012,
+          "count": 346,
+          "hash": "9a821ee6176f2226b6d96907645e992ae1e3c08d01441f166f593bb0759f4d1f"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 43.600000001490116,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 104.89999999850988,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 646.3999999985099,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 4.300000004470348,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 115.30000000447035,
+          "count": 336,
+          "hash": "7868036e983b7fd2a112b05c39e2b212bc81ff23ec1e424d6d39b60acddf861e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 117.40000000596046,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "input_observed_ms": 2369.89999999851,
+      "first_result_frame_observed_ms": 12265.29999999702,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 704.3000000044703,
+          "count": 558,
+          "hash": "336a7ed0c60402ddbc4cde56dfa237e9a496ea2addde7f307a02943e1514876e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 631,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 876.5,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 971.3000000044703,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 599.5,
+          "count": 4036,
+          "hash": "f37f41c6e3d2d5ed4f17a186c248c9a85061a34190877a7dcc690d03d1e6cf11"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 760.1999999955297,
+          "count": 1285,
+          "hash": "2a270416a3e9ada774d4f00750273c3198e9425ad3c85bc59051bb275e07de98"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 1504.8999999985099,
+          "count": 1407,
+          "hash": "06ae96eb9c37de7ee4aed8c9543ee1c37d1083142590b5d80a0ce99260bf6b8e"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 85.5,
+          "count": 525,
+          "hash": "96a3b4a9c23b6e02d1d8a46805b670b4b140bc60193d6327ca71775f781fc278"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 130.39999999850988,
+          "count": 346,
+          "hash": "868d4b15f844ff07e39a49b6c196cbcef32f607eb157ea1ff4eff803d7803fa5"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 122,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 633.3000000044703,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 701.1000000014901,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 1.5,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 696.5,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 728.2000000029802,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    },
+    {
+      "scope": "root",
+      "width": 412,
+      "input_observed_ms": 4496.19999999553,
+      "first_result_frame_observed_ms": 17205.19999999553,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 395.8999999985099,
+          "count": 558,
+          "hash": "3a8845f75a92db8c4af6e8ab9ea32f2066af53a90b395ef6cef1d76b8f7a5135"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 225.39999999850988,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 181.39999999850988,
+          "count": 336,
+          "hash": "7868036e983b7fd2a112b05c39e2b212bc81ff23ec1e424d6d39b60acddf861e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 147.60000000149012,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 274.80000000447035,
+          "count": 4036,
+          "hash": "77bb0a11fc71b8f1d1ef6c893f7a487990a85e3f98c3180faf7df130fc147341"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 90.90000000596046,
+          "count": 1285,
+          "hash": "fa39826c7089645fa28283f4bc9c1c8bfa27aafa3eebd9e99dd0ddd1e5e804d9"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 166.30000000447035,
+          "count": 1407,
+          "hash": "cff0980aa3c75855ba4be5f35beaae6ec2257fd8f1e8e2c35ce5aaac458b0e27"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 57,
+          "count": 525,
+          "hash": "1b712ed1d11ff1054bb113962b35d393f18ad19566ff10787620925da2509a26"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 80.20000000298023,
+          "count": 346,
+          "hash": "9a821ee6176f2226b6d96907645e992ae1e3c08d01441f166f593bb0759f4d1f"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 26,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 113.30000000447035,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 578.6000000014901,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 4.5,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 90.19999999552965,
+          "count": 336,
+          "hash": "7868036e983b7fd2a112b05c39e2b212bc81ff23ec1e424d6d39b60acddf861e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 210.29999999701977,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 412,
+      "input_observed_ms": 3273.2999999970198,
+      "first_result_frame_observed_ms": 13660.19999999553,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 617.5,
+          "count": 558,
+          "hash": "336a7ed0c60402ddbc4cde56dfa237e9a496ea2addde7f307a02943e1514876e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 782,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 945.7999999970198,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 1125.7000000029802,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 809.8999999985099,
+          "count": 4036,
+          "hash": "f37f41c6e3d2d5ed4f17a186c248c9a85061a34190877a7dcc690d03d1e6cf11"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 967.5999999940395,
+          "count": 1285,
+          "hash": "2a270416a3e9ada774d4f00750273c3198e9425ad3c85bc59051bb275e07de98"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 1247.8999999985099,
+          "count": 1407,
+          "hash": "06ae96eb9c37de7ee4aed8c9543ee1c37d1083142590b5d80a0ce99260bf6b8e"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 70.70000000298023,
+          "count": 525,
+          "hash": "96a3b4a9c23b6e02d1d8a46805b670b4b140bc60193d6327ca71775f781fc278"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 118.70000000298023,
+          "count": 346,
+          "hash": "868d4b15f844ff07e39a49b6c196cbcef32f607eb157ea1ff4eff803d7803fa5"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 85.89999999850988,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 670.8999999985099,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 1221.9000000059605,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 5.799999997019768,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 772,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 487.20000000298023,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    }
+  ],
+  "mode_optimized": [
+    {
+      "scope": "phone/",
+      "width": 320,
+      "input_observed_ms": 1976.4000000059605,
+      "first_result_frame_observed_ms": 11802.5,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 646.3999999985099,
+          "count": 558,
+          "hash": "336a7ed0c60402ddbc4cde56dfa237e9a496ea2addde7f307a02943e1514876e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 259,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 113,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 203.60000000149012,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 336.79999999701977,
+          "count": 4036,
+          "hash": "f37f41c6e3d2d5ed4f17a186c248c9a85061a34190877a7dcc690d03d1e6cf11"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 156.19999999552965,
+          "count": 1285,
+          "hash": "2a270416a3e9ada774d4f00750273c3198e9425ad3c85bc59051bb275e07de98"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 190,
+          "count": 1407,
+          "hash": "06ae96eb9c37de7ee4aed8c9543ee1c37d1083142590b5d80a0ce99260bf6b8e"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 78.5,
+          "count": 525,
+          "hash": "96a3b4a9c23b6e02d1d8a46805b670b4b140bc60193d6327ca71775f781fc278"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 100.39999999850988,
+          "count": 346,
+          "hash": "868d4b15f844ff07e39a49b6c196cbcef32f607eb157ea1ff4eff803d7803fa5"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 27.5,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 119,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 1407.3000000044703,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 4.600000001490116,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 96,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 98.70000000298023,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "input_observed_ms": 903.1000000014901,
+      "first_result_frame_observed_ms": 12725.89999999851,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 639.6999999955297,
+          "count": 558,
+          "hash": "336a7ed0c60402ddbc4cde56dfa237e9a496ea2addde7f307a02943e1514876e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 325.5,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 156.89999999850988,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 171.10000000149012,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 423.3999999985099,
+          "count": 4036,
+          "hash": "f37f41c6e3d2d5ed4f17a186c248c9a85061a34190877a7dcc690d03d1e6cf11"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 86.79999999701977,
+          "count": 1285,
+          "hash": "2a270416a3e9ada774d4f00750273c3198e9425ad3c85bc59051bb275e07de98"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 214.59999999403954,
+          "count": 1407,
+          "hash": "06ae96eb9c37de7ee4aed8c9543ee1c37d1083142590b5d80a0ce99260bf6b8e"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 66.10000000149012,
+          "count": 525,
+          "hash": "96a3b4a9c23b6e02d1d8a46805b670b4b140bc60193d6327ca71775f781fc278"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 107.70000000298023,
+          "count": 346,
+          "hash": "868d4b15f844ff07e39a49b6c196cbcef32f607eb157ea1ff4eff803d7803fa5"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 53.5,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 157,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 924.5,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 4.200000002980232,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 97.59999999403954,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 95.10000000149012,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 412,
+      "input_observed_ms": 3091.2999999970198,
+      "first_result_frame_observed_ms": 13407.10000000149,
+      "rows": [
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words"
+          },
+          "ms": 696.2999999970198,
+          "count": 558,
+          "hash": "336a7ed0c60402ddbc4cde56dfa237e9a496ea2addde7f307a02943e1514876e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 233.70000000298023,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 110.30000000447035,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "read",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 130.79999999701977,
+          "count": 45,
+          "hash": "a8f9125bcc6b9a0571f4776a416b3e80d073a826835f7c2f0c3e7b2761f703c4"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Alliteration",
+            "kind": "Words"
+          },
+          "ms": 287.20000000298023,
+          "count": 4036,
+          "hash": "f37f41c6e3d2d5ed4f17a186c248c9a85061a34190877a7dcc690d03d1e6cf11"
+        },
+        {
+          "query": "north",
+          "options": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "accent": "Nonrhotic"
+          },
+          "ms": 83.70000000298023,
+          "count": 1285,
+          "hash": "2a270416a3e9ada774d4f00750273c3198e9425ad3c85bc59051bb275e07de98"
+        },
+        {
+          "query": "amateur",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 159,
+          "count": 1407,
+          "hash": "06ae96eb9c37de7ee4aed8c9543ee1c37d1083142590b5d80a0ce99260bf6b8e"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 53.79999999701977,
+          "count": 525,
+          "hash": "96a3b4a9c23b6e02d1d8a46805b670b4b140bc60193d6327ca71775f781fc278"
+        },
+        {
+          "query": "running",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 83.20000000298023,
+          "count": 346,
+          "hash": "868d4b15f844ff07e39a49b6c196cbcef32f607eb157ea1ff4eff803d7803fa5"
+        },
+        {
+          "query": "warmongering",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases",
+            "accent": "Nonrhotic"
+          },
+          "ms": 37.900000005960464,
+          "count": 52,
+          "hash": "8d86f8f910f033491aee36cc35ad0d3dc68431aa85ae5e9a7b696531ede49bc3"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Phrases"
+          },
+          "ms": 87.19999999552965,
+          "count": 115,
+          "hash": "c492dd342c3d1f90b10c27e93d6594b968b7b450e0b6f0f50f59ed860951d195"
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "kind": "Phrases"
+          },
+          "ms": 685.5,
+          "count": 1958,
+          "hash": "e0b2e93ac9d951ae7621968b25ad4af114b9de680988137cc9d680383b03cfd4"
+        },
+        {
+          "query": "never met",
+          "options": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 4.800000004470348,
+          "count": 6,
+          "hash": "9465c231e6cc8c1bcbaa4b6f3b9ab71bbee2d71f50b03220b312e4a6b3fad898"
+        },
+        {
+          "query": "pin",
+          "options": {
+            "focus": "Opening vowel",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 117.70000000298023,
+          "count": 336,
+          "hash": "237894ed291b6e5ddd30d6d97f72c52af4f0e684bba3fbaa104138025189e99e"
+        },
+        {
+          "query": "cat",
+          "options": {
+            "focus": "First syllable",
+            "kind": "Words"
+          },
+          "ms": 116,
+          "count": 75,
+          "hash": "c79706d49c13b2d0b33d5c30119f6564b408a93898bce406c3791e677219bd8d"
+        }
+      ]
+    }
+  ]
+}

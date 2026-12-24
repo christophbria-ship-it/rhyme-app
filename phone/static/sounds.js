@@ -95,6 +95,31 @@ window.SoundSearch = (() => {
       return W.info.has(word)?[word]:word.split("-");
     });
   }
+  // Build only for onset searches. Index alternate readings too. Keep
+  // stress and nasal context so vowel mergers can select the right buckets.
+  const firstPhones = new WeakMap();
+  function initialBuckets(W) {
+    if (firstPhones.has(W)) return firstPhones.get(W);
+    const buckets = new Map();
+    for (let id = 0; id < W.words.length; id++) {
+      const record = W.info.get(W.words[id]);
+      if (record.conf === "g2p") continue;
+      for (const ph of record.prons) {
+        const nasal = ph[1] === "N" || ph[1] === "M" || ph[1] === "NG";
+        const key = nasal ? ph[0] + " N" : ph[0];
+        let bucket = buckets.get(key);
+        if (!bucket) {
+          bucket = { prefix: key.split(" "), ids: [] };
+          buckets.set(key, bucket);
+        }
+        if (bucket.ids.at(-1) !== id) bucket.ids.push(id);
+      }
+    }
+    for (const bucket of buckets.values()) bucket.ids = Uint32Array.from(bucket.ids);
+    firstPhones.set(W, buckets);
+    return buckets;
+  }
+
   // English onsets are limited to clusters attested at the start of common
   // dictionary words. The boundary remains an estimate for compounds and
   // other words whose morphological boundary differs from the sound pattern.
@@ -592,6 +617,9 @@ window.SoundSearch = (() => {
               finalStart: chunk.finalStart,
             }]);
           }
+        } else if (o.kind === "Phrases") {
+          // Expressions have their own candidate index below. Do not scan
+          // the entire word dictionary only to discard every word.
         } else if (focus === "Pararhyme") {
           // An unchanged stress contour and full frame necessarily share
           // the indexed post-stress consonance key. Adapted sounds require
@@ -611,8 +639,10 @@ window.SoundSearch = (() => {
             if (sustainedBucket(key, anchor, o.accent)) collect(ids);
         } else if (echo) {
           if (echoTarget) collectEchoes(W, pool, backing, o.accent);
+        } else if (beginning) {
+          if (initial) for (const {prefix,ids} of initialBuckets(W).values())
+            if (strip(adapt(prefix)[0]) === initial) collect(ids);
         } else if (
-          beginning ||
           focus === "Embedded" ||
           o.accent
         ) {
@@ -621,11 +651,9 @@ window.SoundSearch = (() => {
             if (
               record.conf !== "g2p" &&
               record.prons.some((p) =>
-                beginning
-                  ? !!initial && strip(adapt(p)[0]) === initial
-                  : focus === "Embedded"
-                    ? p.some((x) => strip(x) === strip(end[0]))
-                    : wide >= 60 ||
+                focus === "Embedded"
+                  ? p.some((x) => strip(x) === strip(end[0]))
+                  : wide >= 60 ||
                       focus === "Consonance" ||
                       adapt(p).some(
                         (x) =>
@@ -720,9 +748,15 @@ window.SoundSearch = (() => {
         const on = !!themed && parts.some((t) => themed.has(t));
         if (o.only && o.theme && !on) continue;
         for (const raw of record.prons) {
-          const ph = adapt(raw),
-            meter = pattern(ph),
-            syl = meter.length;
+          const ph = adapt(raw);
+          const initialMatch = beginning && !!initial && strip(ph[0]) === initial &&
+            (!detailedOpening || (!!targetOpening &&
+              (!(phrase && parts.length > 1) || record.firstEnd) &&
+              opening(raw, ph, record.firstEnd) === targetOpening));
+          const echoMatch = echoTarget && echoKey(ph) === echoTarget;
+          if (beginning && !initialMatch && !related.has(word)) continue;
+          if (echo && !echoMatch && !related.has(word)) continue;
+          const meter = pattern(ph), syl = meter.length;
           if (
             (o.syl && !o.syl.split(",").includes(String(syl))) ||
             (o.stress && !meter.endsWith(o.stress)) ||
@@ -758,7 +792,7 @@ window.SoundSearch = (() => {
               strength = sustainedMatch(target, ph);
               if (strength) type = strength === 86 ? "Sustained vowel" : "Approximate vowel glide";
             } else if (echo) {
-              if (echoTarget && echoKey(ph) === echoTarget) {
+              if (echoMatch) {
                 type = "Vowel echo";
                 let run = 0;
                 while (run < Math.min(target.length, ph.length, 7) &&
@@ -766,14 +800,12 @@ window.SoundSearch = (() => {
                 strength = 35 + 5 * run + (beat.slice(-2) === meter.slice(-2) ? 8 : 0);
               }
             } else if (detailedOpening) {
-              if (targetOpening && strip(ph[0]) === initial &&
-                  (!(phrase && parts.length > 1) || record.firstEnd) &&
-                  opening(raw, ph, record.firstEnd) === targetOpening) {
+              if (initialMatch) {
                 strength = 86;
                 type = focus;
               }
             } else if (focus === "Beginning") {
-              if (initial && strip(ph[0]) === initial) {
+              if (initialMatch) {
                 type = "Beginning";
                 strength =
                   strip(target[1] || "") === strip(ph[1] || "") ? 86 : 66;

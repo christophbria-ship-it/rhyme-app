@@ -1861,9 +1861,10 @@ def test_offline_pad_edit_history(browser, site_url):
     page.close()
 
 
-def test_indexed_initial_sounds_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_indexed_initial_sounds_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800})
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.evaluate("""async () => {
@@ -2639,7 +2640,14 @@ def test_song_boundaries_and_recovery_offline(browser, site_url, scope):
     expect(page.locator("#beats")).to_contain_text("night ×1999")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for oversized in [song + "x", "a\n" * 2000]:
-        pad.fill(oversized)
+        if oversized == song + "x":
+            # A writer exceeding the boundary by one character types that
+            # character. Do not repeatedly replace sixty thousand identical
+            # characters via Playwright's native insertion implementation.
+            pad.press("Control+End")
+            pad.press("x")
+        else:
+            pad.fill(oversized)
         expect(stats.get_by_role("alert")).to_contain_text("60,000 characters and 2,000 lines")
         expect(pad).to_have_value(oversized)
         assert page.evaluate("key=>localStorage.getItem(key)",key) == oversized
@@ -8886,7 +8894,25 @@ def test_near_rhyme_marker_contrast_and_combination_keyboard_access(browser, sit
                 // Exercise the real asynchronous analysis redraw. A handle
                 // captured before painting can become detached and CSSOM then
                 // returns an empty color (P220 hosted failure).
-                await padAnalyze();
+                // The requested analysis can itself be superseded by the
+                // tab/hash/details events. Observe the real redraw rather
+                // than assuming completion of that one promise implies it.
+                await new Promise((resolve,reject)=>{
+                  const parent=document.querySelector('#padLines');
+                  let timer;
+                  const observer=new MutationObserver(done);
+                  function finish(error){
+                    clearTimeout(timer);observer.disconnect();
+                    error ? reject(error) : resolve();
+                  }
+                  function done(){if(!old.isConnected)finish();}
+                  observer.observe(parent,{childList:true,subtree:true});
+                  timer=setTimeout(()=>finish(Error('No real analysis redraw after 5 seconds')),5000);
+                  // Two overlapping requests intentionally exercise the
+                  // stale-request guard without relying on host timing.
+                  Promise.all([padAnalyze(),padAnalyze()]).then(done,finish);
+                  done();
+                });
                 const detached=!old.isConnected, oldColor=getComputedStyle(old).color;
                 await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
                 const matches=document.querySelectorAll('#padLines .let.m-near');
@@ -11849,16 +11875,30 @@ def test_mobile_writing_action_hierarchy_and_label_hit_area(browser, site_url, s
             actions=page.locator(".pad-editor-tools .padtools button")
             visible=[el.bounding_box() for el in actions.all() if el.is_visible()]
             assert len(visible)>=6
+            columns=page.locator(".pad-editor-tools .padtools").evaluate(
+                "e=>getComputedStyle(e).gridTemplateColumns.split(/ +/).filter(x=>parseFloat(x)>0).length")
+            assert columns in (1,2)
+            if not large:
+                assert columns==2
+            if large and width==320:
+                assert columns==1
             for i,rect in enumerate(visible):
                 assert rect["height"]>=48 and rect["width"]>=44
-                if i%2==1:
+                if columns==2 and i%2==1:
                     left=visible[i-1]
                     assert abs(rect["y"]-left["y"])<1 and abs(rect["width"]-left["width"])<1
                     assert rect["x"]>=left["x"]+left["width"]
-            assert page.locator("#padDownload").evaluate("""e=>{
-                const r=document.createRange();r.selectNodeContents(e);
-                return r.getClientRects().length===1;
-            }"""),"Download must not split across lines"
+                elif columns==1 and i:
+                    assert rect["y"]>=visible[i-1]["y"]+visible[i-1]["height"]
+            # Wider platform/font fallback metrics must not make a basic
+            # action label break mid-word at enlarged text.
+            for family in ("","DejaVu Sans","Arial"):
+                page.locator("#padDownload").evaluate("(e,f)=>e.style.fontFamily=f",family)
+                assert page.locator("#padDownload").evaluate("""e=>{
+                    const r=document.createRange();r.selectNodeContents(e);
+                    return r.getClientRects().length===1;
+                }"""),"Download must not split across lines: "+family
+            page.locator("#padDownload").evaluate("e=>e.style.fontFamily=''")
             tags=page.locator(".pad-editor-tools .tagrow").bounding_box()
             tools=page.locator(".pad-editor-tools .padtools").bounding_box()
             assert tags["y"]>=tools["y"]+tools["height"]+11
@@ -11904,3 +11944,38 @@ def test_rank_breakdown_matches_actual_points_and_is_visible_offline(browser,sit
           return checked;
         }""")
         assert result>100
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_phrase_only_search_does_not_enumerate_word_dictionary(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async()=>{
+          const W=soundData().W;
+          const original=W.words;
+          const fixtures=[
+            ["forget",{range:100},"never met"],
+            ["never met",{focus:"Vowel echoes"},"better yet"],
+            ["cat",{focus:"Opening vowel"},null],
+          ];
+          // Warm the downloaded expression index, not the word candidate path.
+          await SoundSearch.run("forget",{kind:"Phrases"});
+          const scans=[];
+          try{
+            W.words=new Proxy(original,{get(target,property,receiver){
+              if(property===Symbol.iterator||property==="forEach"||property==="map")
+                scans.push(String(property));
+              return Reflect.get(target,property,receiver);
+            }});
+            for(const [q,opts,expected] of fixtures){
+              const {rows}=await SoundSearch.run(q,{...opts,kind:"Phrases"});
+              if(rows.some(r=>r.record.conf!=="phrase")||
+                 (expected&&!rows.some(r=>r.word===expected)))throw Error("Lost phrase "+q);
+            }
+            if(scans.length)throw Error("Phrase-only search enumerated dictionary: "+scans);
+          } finally {W.words=original;}
+        }""")
