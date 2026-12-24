@@ -272,3 +272,19 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
 
 /* Optional line-ending vocabulary uses a full-sized touch label. */
 #tab-line .chk:has(#lineNames){display:flex;min-height:44px;align-items:center;width:100%}
+
+/* At phone widths keep suggestions in the document flow instead of
+   covering the next search-mode/filter touch target or pinning a tall form. */
+@media (max-width:600px){
+  #tab-rhymes #f:has(#sug:not([hidden])){position:relative;top:auto;align-items:flex-start}
+  #tab-rhymes #sug:not([hidden]){position:static;margin-top:6px;left:auto;right:auto;top:auto;max-height:min(35vh,16rem)}
+}
+@media (max-width:600px){
+  #tab-rhymes:has(#status :focus,#mode:focus) #f{position:relative;top:auto}
+}
+@media (max-width:600px){
+  main:has(#devicePanel[open]) #tab-rhymes #f{position:relative;top:auto}
+}
+@media (pointer:coarse){
+  #sug [role="option"]{min-height:48px;display:flex;align-items:center}
+}

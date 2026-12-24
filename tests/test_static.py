@@ -11739,3 +11739,54 @@ def test_held_recording_related_ranking_parity(browser,site_url,scope):
     assert actual["rankHeld"]==actual["rankPlain"]
     assert actual["rankHeld"] and any(row["assoc"] is not None for row in actual["rankHeld"])
     page.close()
+
+@pytest.mark.parametrize("scope",["","phone/"])
+@pytest.mark.parametrize("width",[320,360,412])
+def test_mobile_autocomplete_and_recovery_do_not_obscure_controls(browser,site_url,scope,width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        for dark in (False,True):
+            if not page.locator("#filters").evaluate("el=>el.open"):page.tap("#filters summary")
+            page.locator("#large").check()
+            page.locator("#night").set_checked(dark)
+            page.tap("#filters summary")
+            page.fill("#q","oran")
+            suggestion=page.locator('#sug [data-w="orange"]')
+            expect(suggestion).to_be_visible(timeout=30000)
+            page.wait_for_function("document.querySelector('#sug').getAnimations({subtree:true}).every(a=>a.playState!=='running')")
+            geometry=page.evaluate("""()=>{const b=id=>document.getElementById(id).getBoundingClientRect();
+                return {form:getComputedStyle(document.querySelector('#f')).position,
+                    suggestion:getComputedStyle(document.querySelector('#sug')).position,
+                    bottom:b('sug').bottom,mode:b('mode').top,go:b('go').height,
+                    min:Math.min(...[...document.querySelectorAll('#sug [role=option]')].map(e=>e.getBoundingClientRect().height)),
+                    overflow:document.documentElement.scrollWidth>innerWidth}
+            }""")
+            assert geometry["form"]=="relative" and geometry["suggestion"]=="static",geometry
+            assert geometry["bottom"]<=geometry["mode"] and geometry["min"]>=48 and not geometry["overflow"],geometry
+            # Selecting an accessible suggestion still works via keyboard.
+            page.locator("#q").press("ArrowDown")
+            page.locator("#q").press("Enter")
+            expect(page.locator("#status strong")).to_be_visible(timeout=30000)
+            expect(page.locator("#sug")).to_be_hidden()
+            page.locator("#q").fill("goooo");page.locator("#q").press("Enter")
+            held=page.get_by_role("button",name="Read as goo",exact=True)
+            expect(held).to_be_visible(timeout=30000)
+            held.focus()
+            assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="relative"
+            held.blur()
+            page.locator("#q").fill("forget");page.locator("#q").press("Enter")
+            expect(page.locator("#status strong")).to_have_text("forget")
+            word=page.locator('#results .w[data-w="regret"]')
+            if word.get_attribute("aria-expanded")!="true":word.tap()
+            options=page.get_by_role("button",name="Offline data options",exact=True)
+            expect(options).to_be_visible(timeout=30000)
+            options.tap()
+            expect(page.locator("#devicePanel summary")).to_be_focused()
+            assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="relative"
+            page.tap("#devicePanel summary")
+            assert not page.locator("#devicePanel").evaluate("e=>e.open")
+            assert page.locator("#f").evaluate("e=>getComputedStyle(e).position")=="sticky"
