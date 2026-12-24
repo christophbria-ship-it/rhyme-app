@@ -179,7 +179,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 5.11 Identify lyric cadence · **P68**
 - [x] 5.12 Identify repeated vocabulary · **P68**
 - [x] 5.13 Offer compatible replacement words by dictionary sense · **D**
-- [ ] 5.14 Identify possible rhyme combinations
+- [x] 5.14 Identify possible rhyme combinations · **P171**
 - [x] 5.15 Keep intelligent suggestions optional · **P122**
 - [ ] 5.16 Preserve intended meaning
 - [ ] 5.17 Preserve intended emotion

@@ -83,6 +83,12 @@
       <p class="hint">Perfect and near rhymes within a line. Matches across words share two or three syllables. Repeats and uncertain readings are skipped.</p>
       <ul id="internalList" aria-label="Internal rhymes"></ul>
     </details>
+    <details id="combinationBox"><summary>Possible rhyme combinations</summary>
+      <p class="hint">Groups of different line-ending words that can share the same verified sound in each verse. Separate options may require different readings of the same word. Family groups can use near rhymes. Nothing in your lyrics changes.</p>
+      <p id="combinationStatus" class="hint" aria-live="polite"></p>
+      <ul id="combinationList" aria-label="Possible rhyme combinations"></ul>
+      <button type="button" class="ghost" id="combinationMore" hidden>Show more combinations</button>
+    </details>
     <details id="padBankBox"><summary>Word bank <span id="padBankCount">0</span></summary><div id="padBank" class="bank"></div></details>
   </div>
   <div class="aibox" id="aiPad" hidden></div>

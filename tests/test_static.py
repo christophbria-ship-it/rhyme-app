@@ -8676,3 +8676,57 @@ def test_association_relevance_filters_stale_sounds_and_grammar(browser, site_ur
           if(!sounds.rows.some(r=>r.word==="thus"&&r.strength===100))throw Error("Unrelated usage filter removed an ordinary exact rhyme");
           if(!await assocEnsure("fields")||!relatedCore("fields",0,null,0).associations.includes("farmland"))throw Error("Valid semantic association lost");
         }""")
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_possible_rhyme_combinations_offline_and_optional(browser, site_url, engine, scope):
+    text="[Verse]\nseed\nread\nred\nbed\nneed\nzzqxnight\n\ncat\ncap\nmat\n\nnight\nnight"
+    expected=engine.analyze(text,combinations=True)["rhyme_combinations"]
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        data=page.evaluate("""async text=>{
+            const analyze=async body=>(await(await fetch("api/analyze",{method:"POST",body:JSON.stringify(body)})).json());
+            return {ordinary:await analyze({text}), opt:await analyze({text,combinations:true}),
+              get:await(await fetch("api/analyze?"+new URLSearchParams({text,combinations:"1"}))).json(),
+              chosen:await analyze({text:"seed\\nread\\nred\\nneed",combinations:true,readings:{1:{0:{norm:"read",phones:"R EH1 D"}}}}),
+              reduced:await analyze({text:"to\\nwho\\nduh\\n\\na\\nsay",combinations:true}),
+              long:await analyze({text:Array.from({length:405},(_,i)=>i%2?"night":"light").join("\\n"),combinations:true})}
+        }""",text)
+        assert "rhyme_combinations" not in data["ordinary"]
+        assert data["opt"]["rhyme_combinations"]==data["get"]["rhyme_combinations"]==expected
+        assert data["opt"]["scheme"]==engine.analyze(text)["scheme"]
+        assert "\n".join(l["text"] for l in data["opt"]["lines"])==text
+        groups=data["chosen"]["rhyme_combinations"]
+        assert [g["lines"] for g in groups]==[
+            [{"line":1,"word":"seed"},{"line":4,"word":"need"}],
+            [{"line":2,"word":"read"},{"line":3,"word":"red"}]]
+        assert len(data["long"]["rhyme_combinations"])==1
+        assert len(data["long"]["rhyme_combinations"][0]["lines"])==405
+        assert data["reduced"]["rhyme_combinations"]==engine.analyze("to\nwho\nduh\n\na\nsay",combinations=True)["rhyme_combinations"]
+        page.tap("#t-pad")
+        expect(page.locator("#combinationBox")).not_to_have_attribute("open","")
+        page.fill("#pad",text)
+        expect(page.locator("#scheme")).to_contain_text(engine.analyze(text)["scheme"],timeout=30000)
+        page.tap("#combinationBox summary")
+        expect(page.locator("#combinationStatus")).to_have_text("4 possible sound groups",timeout=30000)
+        expect(page.locator("#combinationList li")).to_have_count(4)
+        expect(page.locator("#combinationList li").nth(0)).to_contain_text("Line 3: read")
+        expect(page.locator("#combinationList")).not_to_contain_text("zzqxnight")
+        expect(page.locator("#pad")).to_have_value(text)
+        many="\n\n".join(["cat\ncap\nmat"]*15)
+        page.fill("#pad",many)
+        expect(page.locator("#combinationStatus")).to_have_text("30 possible sound groups",timeout=30000)
+        expect(page.locator("#combinationList li")).to_have_count(12)
+        page.tap("#combinationMore")
+        expect(page.locator("#combinationList li")).to_have_count(24)
+        page.tap("#combinationMore")
+        expect(page.locator("#combinationList li")).to_have_count(30)
+        expect(page.locator("#combinationMore")).to_be_hidden()
+        expect(page.locator("#pad")).to_have_value(many)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.fill("#pad","night\n\nlight")
+        expect(page.locator("#combinationStatus")).to_have_text("No verified combinations yet.",timeout=30000)
+        expect(page.locator("#combinationList li")).to_have_count(0)

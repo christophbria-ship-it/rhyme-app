@@ -298,3 +298,27 @@ def test_generated_padding_is_rejected_without_censoring_meaningful_endings(engi
     assert ranked["I saw the gentle glow"]["keep"]
     verified=engine.verify("go",["so so","oh oh oh","river glow"])
     assert not any(x["text"] in ("so so","oh oh oh") for x in verified["items"])
+
+
+def test_possible_rhyme_combinations_are_optional_and_sound_specific(engine):
+    text="[Verse]\nseed\nread\nred\nbed\nneed\nzzqxnight\n\ncat\ncap\nmat\n\nnight\nnight"
+    assert "rhyme_combinations" not in engine.analyze(text)
+    result=engine.analyze(text,combinations=True)
+    assert "\n".join(line["text"] for line in result["lines"])==text
+    assert result["scheme"]==engine.analyze(text)["scheme"]
+    groups=result["rhyme_combinations"]
+    assert [(g["tier"],g["sound"],[m["line"] for m in g["lines"]]) for g in groups]==[
+        ("perfect","IY D",[2,3,6]),("perfect","EH D",[3,4,5]),
+        ("perfect","AE T",[9,11]),("family","AE STOP_U",[9,10,11])]
+    assert all(len({m["word"] for m in g["lines"]})>=2 for g in groups)
+    assert not any(m["word"]=="zzqxnight" for g in groups for m in g["lines"])
+    long="\n".join("night" if i%2 else "light" for i in range(405))
+    group=engine.analyze(long,combinations=True)["rhyme_combinations"]
+    assert len(group)==1 and len(group[0]["lines"])==405
+    assert group[0]["lines"][-1]["line"]==405
+    assert not engine.analyze("night\n\nlight\n\nzzqxnight",combinations=True)["rhyme_combinations"]
+    # Unstressed variants do not create false groups; a documented stressed
+    # alternative is still available when the default reading is reduced.
+    reduced=engine.analyze("to\nwho\nduh\n\na\nsay",combinations=True)["rhyme_combinations"]
+    assert [(g["sound"],[m["word"] for m in g["lines"]]) for g in reduced]==[
+        ("UW",["to","who"]),("EY",["a","say"])]

@@ -298,13 +298,27 @@ function scheduleAnalysis(){
   clearTimeout(padTimer);
   padTimer=setTimeout(padAnalyze,180);
 }
+let combinationRows=[], combinationVisible=12;
+function renderCombinations(rows, reset=true){
+  if(reset){combinationRows=rows;combinationVisible=12}
+  $('#combinationStatus').textContent=combinationRows.length
+    ? combinationRows.length+' possible sound group'+(combinationRows.length===1?'':'s')
+    : 'No verified combinations yet.';
+  $('#combinationList').innerHTML=combinationRows.slice(0,combinationVisible).map(group=>
+    '<li><strong>'+ (group.tier==='perfect'?'Perfect':'Rhyme family') +'</strong> <span>'+
+    group.lines.map(item=>'Line '+item.line+': '+esc(item.word)).join(' · ')+'</span></li>').join('');
+  $('#combinationMore').hidden=combinationRows.length<=combinationVisible;
+}
+$('#combinationMore').addEventListener('click',()=>{combinationVisible+=12;renderCombinations([],false)});
+$('#combinationBox').addEventListener('toggle',()=>{if($('#combinationBox').open)padAnalyze()});
 async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
   try{
     if(retry===true)await window.ensureDictionary?.();
     if(seq!==padSeq)return;
-    const body={text,readings:window.songSheet?.padReadings(text)};if(plan)body.plan=plan;
+    const body={text,readings:window.songSheet?.padReadings(text),combinations:$("#combinationBox").open};if(plan)body.plan=plan;
     const r=await fetch('api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
     if(seq!==padSeq)return;if(!r.ok)throw new Error(d.error);
+    if(body.combinations)renderCombinations(d.rhyme_combinations||[]);
     padLines.innerHTML=d.lines.map((l,i)=>{
       if(l.section)return `<li class="sec" data-n="${i+1}"><span class="stag">[${esc(l.section)}]</span></li>`;
       if(!l.words.length)return '<li class="blank"></li>';
@@ -331,6 +345,7 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Unknown readings count as zero and break vowel runs.">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
   }catch(e){
     if(seq!==padSeq)return;
+    renderCombinations([]);
     padLines.replaceChildren();
     $('#internalCount').textContent='0';
     $('#internalList').replaceChildren();

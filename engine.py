@@ -504,7 +504,7 @@ class Engine:
                 unique.append(pair)
         return unique
 
-    def analyze(self, text, plan=None):
+    def analyze(self, text, plan=None, combinations=False):
         """Per-line syllable counts, stress patterns and a rhyme scheme (letters restart at each blank-line stanza).
 
         A line that is only a section tag such as ``[Chorus]`` is kept verbatim and is not a lyric line.
@@ -520,6 +520,7 @@ class Engine:
             if not isinstance(plan, str) or not PLAN_RE.fullmatch(plan.upper()): raise ValueError("invalid plan")
             plan = plan.upper()
         lines, scheme_parts, stanza = [], [], []
+        endings, ending_stanzas = [], []
         groups = []  # (letter, perfect keys, family keys, end word) for the current stanza
         def letter(i):
             label = ""
@@ -546,6 +547,7 @@ class Engine:
             if not toks:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None})
                 if stanza: scheme_parts.append(format_scheme(stanza)); stanza = []; groups = []
+                if endings: ending_stanzas.append(endings); endings = []
                 continue
             performed = self.performed_text(expanded)
             spoken = toks if performed == expanded else self.TOKEN.findall(performed)
@@ -554,6 +556,14 @@ class Engine:
                 for word, original in zip(ws, toks):
                     word["word"] = original
             end = ws[-1]; pk, fk = set(end["keys"]), set(end["fkeys"])
+            if combinations and end["known"]:
+                # Filter each alternative, not just the first reading's stress.
+                # A reduced function-word reading cannot supply a rhyme anchor.
+                anchored = [keys(p.split()) for p in self.info[end["norm"]]["prons"]
+                            if any(phone.endswith(("1", "2")) for phone in p.split())]
+                if anchored:
+                    endings.append((len(lines)+1, end["norm"],
+                                    {k[0] for k in anchored}, {k[1] for k in anchored}))
             let = match = None
             for g in groups:
                 if end["norm"] == g[3]: let, match = g[0], "repeat"; break
@@ -574,8 +584,11 @@ class Engine:
                           "syllables": sum(x["syllables"] for x in ws), "stress": " ".join(x["stress"] for x in ws),
                           "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
         if stanza: scheme_parts.append(format_scheme(stanza))
+        if endings: ending_stanzas.append(endings)
         out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)),
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}
+        if combinations:
+            out["rhyme_combinations"] = rhyme_combinations(ending_stanzas)
         if plan:
             notes, marks = plan_marks(lines, plan)
             out["plan"] = plan
@@ -706,6 +719,32 @@ def suno_export(text):
     if not isinstance(text, str): raise ValueError("missing text")
     if len(text) > 10000: raise ValueError("text too long")
     return text
+
+def rhyme_combinations(stanzas):
+    """Group distinct, known line endings by actual shared sound, not spelling.
+
+    Alternatives are separate possible groups. A shared exact sound is shown
+    once; broader family groups are useful only when not entirely exact.
+    Grouped membership avoids quadratic pair lists for long songs.
+    """
+    output = []
+    for stanza in stanzas:
+        for tier, column in (("perfect", 2), ("family", 3)):
+            by_key = {}
+            for member in stanza:
+                for key in sorted(member[column]):
+                    by_key.setdefault(key, []).append(member)
+            groups = []
+            for key, members in by_key.items():
+                if len({m[1] for m in members}) < 2:
+                    continue
+                if tier == "family" and set.intersection(*(m[2] for m in members)):
+                    continue  # already represented by an exact group
+                groups.append({"tier": tier, "sound": key,
+                               "lines": [{"line": m[0], "word": m[1]} for m in members]})
+            output.extend(sorted(groups, key=lambda g: (g["lines"][0]["line"], g["sound"])))
+    return output
+
 
 def plan_marks(lines, plan):
     """Compare sounded scheme letters with a target pattern. Returns (notes, {line_index: hit|miss|need})."""

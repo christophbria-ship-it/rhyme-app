@@ -43,7 +43,7 @@ class H(BaseHTTPRequestHandler):
             if not isinstance(body.get("text"), str): return self.send(400, {"error": "missing 'text'"})
             plan = body.get("plan")
             if plan is not None and not isinstance(plan, str): return self.send(400, {"error": "invalid plan"})
-            return self.send(200, ENGINE.analyze(body["text"], plan=plan))
+            return self.send(200, ENGINE.analyze(body["text"], plan=plan, combinations=body.get("combinations") is True))
         except ValueError as e:
             self.send(400, {"error": str(e)})
         except Exception:
@@ -98,7 +98,7 @@ class H(BaseHTTPRequestHandler):
                                                      phrases=min(int(q.get("phrases", 80)), 300)))
             if u.path == "/api/analyze":
                 if "text" not in q: return self.send(400, {"error": "missing 'text' parameter"})
-                return self.send(200, ENGINE.analyze(q["text"], plan=q.get("plan") or None))
+                return self.send(200, ENGINE.analyze(q["text"], plan=q.get("plan") or None, combinations=q.get("combinations") == "1"))
             if u.path == "/api/line":
                 if not q.get("prev", "").strip(): return self.send(400, {"error": "missing 'prev' parameter"})
                 return self.send(200, ENGINE.line_help(q["prev"], q.get("line", ""), theme=q.get("theme") or None,

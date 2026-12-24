@@ -181,10 +181,24 @@ pad.addEventListener('input',()=>{try{localStorage.setItem('rhymer-pad',pad.valu
 const LCOL=['#7A3E1D','#2F6B5E','#6B4C9A','#9A3B52','#3E6A9A','#8A6A1F','#4F7A2E','#A0522D'];
 function padPlanValue(){const raw=($('#padPlan').value||'').trim();if(!raw||raw.toLowerCase()==='free')return{plan:'',note:''};
   const plan=raw.toUpperCase();if(!/^[A-H]{2,8}$/.test(plan))return{plan:'',note:'Target scheme should be 2–8 letters, A through H.'};return{plan,note:''}}
+let combinationRows=[], combinationVisible=12;
+function renderCombinations(rows, reset=true){
+  if(reset){combinationRows=rows;combinationVisible=12}
+  $('#combinationStatus').textContent=combinationRows.length
+    ? combinationRows.length+' possible sound group'+(combinationRows.length===1?'':'s')
+    : 'No verified combinations yet.';
+  $('#combinationList').innerHTML=combinationRows.slice(0,combinationVisible).map(group=>
+    '<li><strong>'+ (group.tier==='perfect'?'Perfect':'Rhyme family') +'</strong> <span>'+
+    group.lines.map(item=>'Line '+item.line+': '+esc(item.word)).join(' · ')+'</span></li>').join('');
+  $('#combinationMore').hidden=combinationRows.length<=combinationVisible;
+}
+$('#combinationMore').addEventListener('click',()=>{combinationVisible+=12;renderCombinations([],false)});
+$('#combinationBox').addEventListener('toggle',()=>{if($('#combinationBox').open)padAnalyze()});
 async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=padPlanValue();
-  try{const body={text};if(plan)body.plan=plan;
+  try{const body={text,combinations:$("#combinationBox").open};if(plan)body.plan=plan;
     const r=await fetch('api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
     if(seq!==padSeq)return;if(!r.ok)throw new Error(d.error);
+    if(body.combinations)renderCombinations(d.rhyme_combinations||[]);
     padLines.innerHTML=d.lines.map((l,i)=>{
       if(l.section)return `<li class="sec" data-n="${i+1}"><span class="stag">[${esc(l.section)}]</span></li>`;
       if(!l.words.length)return '<li class="blank"></li>';
@@ -206,7 +220,7 @@ async function padAnalyze(){const seq=++padSeq,text=pad.value;const{plan,note}=p
     const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
     const notes=[estimateNote,readingNote,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
-  }catch(e){if(seq===padSeq){$('#internalCount').textContent='0';$('#internalList').replaceChildren();$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}}
+  }catch(e){if(seq===padSeq){renderCombinations([]);$('#internalCount').textContent='0';$('#internalList').replaceChildren();$('#padStats').innerHTML=`<div class="err" role="alert">Couldn't analyse lyrics: ${esc(e.message)}</div>`}}}
 padLines.addEventListener('click',e=>{const b=e.target.closest('.endw');if(!b)return;q.value=b.dataset.w;location.hash='#rhymes';search()});
 $('#padClear').addEventListener('click',()=>{if(!pad.value||confirm('Clear the lyrics pad?')){pad.value='';localStorage.removeItem('rhymer-pad');padAnalyze()}});
 function copyPad(label){const text=pad.value;const done=()=>{$('#padSaved').textContent=label};

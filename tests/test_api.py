@@ -150,3 +150,14 @@ def test_single_worker_excludes_startup_index_from_request_gc(monkeypatch):
     monkeypatch.setattr(gc, "freeze", lambda: events.append("freeze"))
     server.serve(0, workers=1)
     assert events == ["bound", "freeze", "serve"]
+
+
+def test_optional_rhyme_combinations_api(base_url, engine):
+    from urllib.parse import urlencode
+    text="seed\nread\nred\n\ncat\ncap\nmat"
+    c, default=post(base_url,"/api/analyze",json.dumps({"text":text}).encode())
+    assert c==200 and "rhyme_combinations" not in default
+    c, enabled=post(base_url,"/api/analyze",json.dumps({"text":text,"combinations":True}).encode())
+    assert c==200 and enabled==engine.analyze(text,combinations=True)
+    c,b,_=get(base_url,"/api/analyze?"+urlencode({"text":text,"combinations":"1"}))
+    assert c==200 and json.loads(b)==enabled

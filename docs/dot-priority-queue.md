@@ -95,4 +95,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 65 | 2.32 | ✅ P168 — 16 Yorkshire/Northern English entries, five new spellings, tested opt-in northern vowel rule |
 | 66 | 2.33 | ✅ P169 — 15 reviewed Indian, South African, Singapore and Caribbean English terms with labeled readings and coverage limits |
 | 67 | 2.38 | ✅ P170 — reject stale association-vowel matches and topical grammar padding; preserve normal rhymes |
-| 68 | 5.14 | Identify possible rhyme combinations among verified lyric ending readings |
+| 68 | 5.14 | ✅ P171 — optional verified line-ending sound groups, alternate readings and 405-line coverage |
+| 69 | 13.15 | Audit and document preserved version history for the development branch |
