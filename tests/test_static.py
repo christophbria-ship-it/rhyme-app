@@ -2306,9 +2306,11 @@ def test_echo_accent_switching_offline(browser, site_url):
     page.close()
 
 
-def test_collection_recovery_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_collection_recovery_offline(browser, site_url, scope):
+    key = "phone-song-collections" if scope else "song-collections"
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.locator("#results .star").first.tap()
@@ -2343,27 +2345,27 @@ def test_collection_recovery_offline(browser, site_url):
     expect(page.locator("#bankCount")).to_have_text("0")
     page.locator("#undoSave").tap()
     expect(page.locator("#bankCount")).to_have_text("1")
-    page.evaluate("""() => {
-      const lists = JSON.parse(localStorage.getItem('song-collections'));
+    page.evaluate("""key => {
+      const lists = JSON.parse(localStorage.getItem(key));
       lists.push(['Other', []]);
-      localStorage.setItem('song-collections', JSON.stringify(lists));
-    }""")
+      localStorage.setItem(key, JSON.stringify(lists));
+    }""", key)
     undo.tap()
     expect(saved).to_have_count(2)
     expect(saved.last).to_contain_text("Other")
-    page.evaluate("""() => {
-      const lists = JSON.parse(localStorage.getItem('song-collections'));
+    page.evaluate("""key => {
+      const lists = JSON.parse(localStorage.getItem(key));
       lists[0][1] = [{text:'updated'}];
-      localStorage.setItem('song-collections', JSON.stringify(lists));
-    }""")
+      localStorage.setItem(key, JSON.stringify(lists));
+    }""", key)
     undo.tap()
     expect(page.locator("#collectionStatus")).to_contain_text("changed elsewhere")
     saved.first.tap()
     expect(page.locator("#bankList .banktxt")).to_have_text("updated")
-    page.evaluate("localStorage.setItem('song-collections', '[null]')")
+    page.evaluate("key=>localStorage.setItem(key, '[null]')",key)
     store.tap()
     expect(page.locator("#collectionStatus")).to_contain_text("left untouched")
-    assert page.evaluate("localStorage.getItem('song-collections')") == "[null]"
+    assert page.evaluate("key=>localStorage.getItem(key)",key) == "[null]"
     page.close()
 
 
@@ -8858,3 +8860,203 @@ def test_numeric_search_and_rank_ui_offline(browser, site_url, scope):
                 JSON.stringify(a.lines.map(summary).sort((x,y)=>x.end.localeCompare(y.end))) ===
                 JSON.stringify(b.lines.map(summary).sort((x,y)=>x.end.localeCompare(y.end)));
         }""")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_collection_recovery_preserves_other_tabs_after_failed_write(browser, site_url, scope):
+    key = "phone-song-collections" if scope else "song-collections"
+    with browser.new_context(viewport={"width":360,"height":800}, has_touch=True) as ctx:
+        a,b=ctx.new_page(),ctx.new_page()
+        for p in (a,b):
+            p.goto(site_url+scope+"?w=forget")
+            expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+            p.wait_for_function("!!navigator.serviceWorker.controller")
+            p.locator("#bankBox summary").tap()
+        ctx.set_offline(True)
+        a.fill("#collection","Original")
+        a.tap("#store")
+        expect(a.get_by_role("button",name="Load Original (0)")).to_be_visible()
+        # A's collection storage write fails, but other storage and B remain usable.
+        a.evaluate("""key=>{
+          window.collectionWrite=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(k,v){
+            if(k===key)throw new DOMException("Full","QuotaExceededError");
+            return window.collectionWrite.call(this,k,v);
+          }
+        }""",key)
+        a.fill("#collection","Pending A")
+        a.tap("#store")
+        expect(a.get_by_role("button",name="Load Pending A (0)")).to_be_visible()
+        b.fill("#collection","Saved B")
+        b.tap("#store")
+        expect(b.get_by_role("button",name="Load Saved B (0)")).to_be_visible()
+        a.evaluate("()=>{Storage.prototype.setItem=window.collectionWrite}")
+        # Retrying should merge only the pending edit, not a stale whole array.
+        a.fill("#collection","Pending A")
+        a.once("dialog", lambda dialog: dialog.accept())
+        a.tap("#store")
+        a.wait_for_function("""key=>{
+          const data=new Map(JSON.parse(localStorage.getItem(key)||"[]"));
+          return ["Original","Pending A","Saved B"].every(k=>data.has(k));
+        }""",arg=key,timeout=5000)
+        assert a.evaluate("key=>new Map(JSON.parse(localStorage.getItem(key))).size",key)==3
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_collection_simultaneous_tabs_conflict_preserves_both(browser, site_url, scope):
+    key = "phone-song-collections" if scope else "song-collections"
+    bank = "phone-rhymer-bank" if scope else "rhymer-bank"
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,accept_downloads=True) as ctx:
+        a,b=ctx.new_page(),ctx.new_page()
+        for p in (a,b):
+            p.goto(site_url+scope+"?w=forget")
+            expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+            p.wait_for_function("!!navigator.serviceWorker.controller")
+            p.locator("#bankBox summary").tap()
+        ctx.set_offline(True)
+
+        def hold():
+            a.evaluate("""key=>{
+              window.collectionHeld=false;
+              navigator.locks.request("collection-edit:"+key,()=>new Promise(resolve=>{
+                window.collectionRelease=resolve;window.collectionHeld=true;
+              }));
+            }""",key)
+            a.wait_for_function("window.collectionHeld")
+        def queue(page,name,text):
+            page.fill("#collection",name)
+            page.evaluate("""([key,text])=>{
+              localStorage.setItem(key,JSON.stringify([{text,kind:"word"}]));
+              document.querySelector("#store").click();
+            }""",[bank,text])
+            expect(page.locator("#store")).to_be_disabled()
+        def read():
+            return a.evaluate("key=>Object.fromEntries(JSON.parse(localStorage.getItem(key)||'[]'))",key)
+        hold()
+        queue(a,"A","regret")
+        queue(b,"B","debt")
+        assert read()=={}
+        a.evaluate("window.collectionRelease()")
+        expect(a.get_by_role("button",name="Load A (1)")).to_be_visible()
+        expect(b.get_by_role("button",name="Load B (1)")).to_be_visible()
+        a.wait_for_function("key=>new Map(JSON.parse(localStorage.getItem(key))).size===2",arg=key)
+        assert read()=={"A":[{"text":"regret","kind":"word"}],"B":[{"text":"debt","kind":"word"}]}
+
+        hold()
+        queue(a,"Shared","light")
+        queue(b,"Shared","night")
+        a.evaluate("window.collectionRelease()")
+        expect(a.locator("#collectionStatus")).to_contain_text("Saved")
+        expect(b.locator("#collectionStatus")).to_contain_text("changed elsewhere")
+        assert read()["Shared"]==[{"text":"light","kind":"word"}]
+        expect(b.locator("#collectionPending")).to_be_visible()
+        b.tap("#retryCollections")
+        expect(b.locator("#collectionStatus")).to_contain_text("changed elsewhere")
+        assert read()["Shared"]==[{"text":"light","kind":"word"}]
+        with b.expect_download() as dl:
+            b.tap("#downloadCollections")
+        assert json.loads(dl.value.path().read_text())==[{"name":"Shared","items":[{"text":"night","kind":"word"}],"delete":False}]
+        b.get_by_role("button",name="Load Shared (1)").tap()
+        expect(b.locator("#bankList .banktxt")).to_have_text("night")
+        b.tap("#undoCollection")
+        expect(b.locator("#collectionPending")).to_be_hidden()
+        expect(b.locator("#collectionStatus")).to_contain_text("Undid unsaved edit")
+        assert read()["Shared"]==[{"text":"light","kind":"word"}]
+        b.fill("#collection","Shared B")
+        b.tap("#store")
+        expect(b.get_by_role("button",name="Load Shared B (1)")).to_be_visible()
+        assert read()["Shared B"]==[{"text":"night","kind":"word"}]
+        expect(b.locator("#collectionPending")).to_be_hidden()
+        assert read()["Shared"]==[{"text":"light","kind":"word"}]
+        assert set(read())=={"A","B","Shared","Shared B"}
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_collection_denied_read_recovers_without_overwriting_existing_name(browser, site_url, scope):
+    key = "phone-song-collections" if scope else "song-collections"
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        p=ctx.new_page()
+        p.goto(site_url+scope+"?w=forget")
+        expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+        p.wait_for_function("!!navigator.serviceWorker.controller")
+        p.locator("#bankBox summary").tap()
+        ctx.set_offline(True)
+        p.evaluate("""key=>{
+            localStorage.setItem(key,JSON.stringify([["Existing",[{text:"old"}]]]));
+            window.savedGet=Storage.prototype.getItem;
+            Storage.prototype.getItem=function(k){
+              if(k===key) throw new DOMException("Denied","SecurityError");
+              return window.savedGet.call(this,k);
+            };
+        }""",key)
+        p.fill("#collection","Existing")
+        p.tap("#store")
+        expect(p.locator("#collectionPending")).to_be_visible()
+        p.evaluate("()=>{Storage.prototype.getItem=window.savedGet}")
+        p.tap("#retryCollections")
+        expect(p.locator("#collectionStatus")).to_contain_text("changed elsewhere")
+        assert p.evaluate("key=>Object.fromEntries(JSON.parse(localStorage.getItem(key)))",key)=={"Existing":[{"text":"old"}]}
+        p.fill("#collection","New")
+        p.tap("#store")
+        expect(p.get_by_role("button",name="Load New (0)")).to_be_visible()
+        assert p.evaluate("key=>Object.fromEntries(JSON.parse(localStorage.getItem(key)))",key)=={"Existing":[{"text":"old"}],"New":[]}
+        p.once("dialog",lambda d:d.accept())
+        p.tap("#discardCollections")
+        expect(p.get_by_role("button",name="Load Existing (1)")).to_be_visible()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_collection_without_lock_keeps_pending_and_recovers(browser, site_url, scope):
+    key = "phone-song-collections" if scope else "song-collections"
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        p=ctx.new_page()
+        p.goto(site_url+scope+"?w=forget")
+        expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+        p.wait_for_function("!!navigator.serviceWorker.controller")
+        p.locator("#bankBox summary").tap()
+        ctx.set_offline(True)
+        p.evaluate("""()=>{
+          window.originalCollectionLocks=navigator.locks;
+          Object.defineProperty(navigator,"locks",{configurable:true,value:undefined});
+        }""")
+        p.fill("#collection","Fallback")
+        p.tap("#store")
+        expect(p.locator("#collectionStatus")).to_contain_text("Safe cross-tab saving is unavailable")
+        expect(p.get_by_role("button",name="Load Fallback (0)")).to_be_visible()
+        assert p.evaluate("key=>localStorage.getItem(key)",key) is None
+        p.evaluate("""()=>{Object.defineProperty(navigator,"locks",{configurable:true,value:window.originalCollectionLocks})}""")
+        p.tap("#retryCollections")
+        expect(p.locator("#collectionPending")).to_be_hidden()
+        assert p.evaluate("key=>Object.fromEntries(JSON.parse(localStorage.getItem(key)))",key)=={"Fallback":[]}
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_collection_waiting_lock_times_out_without_losing_edit(browser, site_url, scope):
+    key = "phone-song-collections" if scope else "song-collections"
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as ctx:
+        a,b=ctx.new_page(),ctx.new_page()
+        for p in (a,b):
+            p.goto(site_url+scope+"?w=forget")
+            expect(p.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+            p.wait_for_function("!!navigator.serviceWorker.controller")
+            p.locator("#bankBox summary").tap()
+        ctx.set_offline(True)
+        a.evaluate("""key=>{
+          window.lockHeld=false;
+          navigator.locks.request("collection-edit:"+key,()=>new Promise(resolve=>{
+            window.releaseCollection=resolve;window.lockHeld=true;
+          }));
+        }""",key)
+        a.wait_for_function("window.lockHeld")
+        b.fill("#collection","Waiting")
+        b.tap("#store")
+        expect(b.locator("#store")).to_be_disabled()
+        expect(b.locator("#collectionPending")).to_be_visible(timeout=9000)
+        expect(b.locator("#store")).to_be_enabled()
+        expect(b.locator("#collectionStatus")).to_contain_text("this tab only")
+        assert b.evaluate("key=>localStorage.getItem(key)",key) is None
+        assert b.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        a.evaluate("window.releaseCollection()")
+        b.tap("#retryCollections")
+        expect(b.locator("#collectionPending")).to_be_hidden()
+        assert b.evaluate("key=>Object.fromEntries(JSON.parse(localStorage.getItem(key)))",key)=={"Waiting":[]}

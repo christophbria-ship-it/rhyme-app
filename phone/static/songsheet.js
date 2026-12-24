@@ -1029,45 +1029,14 @@ window.songSheet = (() => {
     const button = e.target.closest("[data-search]");
     if (button) go(button.dataset.search);
   });
-  $("#bankBox").insertAdjacentHTML(
-    "beforeend",
-    '<button class="ghost" id="undoSave" disabled>Undo</button> <label>Collection <input id="collection" maxlength="64" placeholder="Song name"></label><button class="ghost" id="store">Save collection</button><div id="collections"></div>',
-  );
+  $("#bankBox").insertAdjacentHTML("beforeend", '<button class="ghost" id="undoSave" disabled>Undo</button>');
   let undo;
   function beforeBank() {
     undo = bankRead();
     $("#undoSave").disabled = false;
   }
-  $("#undoSave").onclick = () => {
-    if (undo) bankWrite(undo);
-  };
-  const lists = new Map(read("song-collections", []));
-  function display() {
-    const box = $("#collections");
-    box.replaceChildren();
-    lists.forEach((items, name) => {
-      const btn = document.createElement("button");
-      btn.className = "ghost";
-      btn.textContent = "Load " + name + " (" + items.length + ")";
-      btn.onclick = () => {
-        bankWrite(items);
-        $("#collection").value = name;
-      };
-      box.append(btn);
-    });
-  }
-  $("#store").onclick = () => {
-    const name = value("collection").trim();
-    if (!name) {
-      $("#collection").focus();
-      return;
-    }
-    if (lists.has(name) && !confirm("Replace this saved collection?")) return;
-    lists.set(name, bankRead());
-    save("song-collections", [...lists]);
-    display();
-  };
-  display();
+  $("#undoSave").onclick = () => { if (undo) bankWrite(undo); };
+  setupCollections({bankRead, bankWrite});
   $("#padStats").insertAdjacentHTML(
     "afterend",
     '<details id="beats"><summary>Cadence & repeated words</summary><div></div></details>',

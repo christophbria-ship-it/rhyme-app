@@ -96,7 +96,7 @@ with open(os.path.join(OUT, "sounds.js"), "wb") as sounds:
 for asset in ("songsheet.css", "device.js", "drafts.js"):
     shutil.copy(os.path.join(ROOT, "static", asset), OUT)
 with open(os.path.join(OUT, "songsheet.js"), "wb") as sheet:
-    for asset in ("search-history.js", "songsheet.js"):
+    for asset in ("search-history.js", "collections.js", "songsheet.js"):
         with open(os.path.join(ROOT, "static", asset), "rb") as source:
             shutil.copyfileobj(source, sheet)
 # service worker: precache list + content-hash version

@@ -1289,18 +1289,9 @@ window.songSheet = (() => {
     const button = e.target.closest("[data-search]");
     if (button) go(button.dataset.search);
   });
-  $("#bankBox").insertAdjacentHTML(
-    "beforeend",
-    '<button class="ghost" id="undoSave" disabled>Undo word change</button>' +
-      '<label>Collection <input id="collection" maxlength="64" placeholder="Song name"></label>' +
-      '<button class="ghost" id="store">Save collection</button> ' +
-      '<button class="ghost" id="undoCollection" hidden>Undo collection save</button>' +
-      '<div id="collectionStatus" style="overflow-wrap:anywhere" role="status"></div><div id="collections"></div>',
-  );
-  const collectionKey = "song-collections";
-  const announce = message => { $("#collectionStatus").textContent = message; };
+  $("#bankBox").insertAdjacentHTML("beforeend", '<button class="ghost" id="undoSave" disabled>Undo word change</button>');
   const sameItems = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  let undo, collectionEdit;
+  let undo;
   function beforeBank(next) {
     const previous = bankRead();
     if (sameItems(previous, next)) return;
@@ -1313,7 +1304,7 @@ window.songSheet = (() => {
     if (!sameItems(bankRead(), undo.next)) {
       renderBank();
       $("#undoSave").disabled = true;
-      announce("Saved words changed elsewhere. Kept the latest words.");
+      collections.report("Saved words changed elsewhere. Kept the latest words.");
       return;
     }
     const redo = undo.redo;
@@ -1321,91 +1312,7 @@ window.songSheet = (() => {
     undo.redo = !redo;
     $("#undoSave").textContent = redo ? "Undo word change" : "Redo word change";
   };
-  // Re-read before each edit so another tab's collections survive. Refuse
-  // malformed snapshots instead of replacing them with an empty list.
-  function readCollections() {
-    try {
-      const entries = JSON.parse(deviceStore.getItem(collectionKey) ?? "[]");
-      if (!Array.isArray(entries) || entries.some(pair =>
-          !Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== "string" ||
-          !Array.isArray(pair[1]) || pair[1].some(item => typeof item?.text !== "string")) ||
-          new Map(entries).size !== entries.length)
-        throw new TypeError("Invalid saved collections");
-      return new Map(entries);
-    } catch (error) {
-      window.deviceHealth?.log("Saved collections", error);
-      announce("Could not read collections. Existing data was left untouched.");
-      return null;
-    }
-  }
-  function display(lists) {
-    const box = $("#collections");
-    box.replaceChildren();
-    lists?.forEach((items, name) => {
-      const btn = document.createElement("button");
-      btn.className = "ghost";
-      btn.style.overflowWrap = "anywhere";
-      btn.style.maxWidth = "100%";
-      btn.textContent = "Load " + name + " (" + items.length + ")";
-      btn.onclick = () => {
-        const latest = readCollections();
-        if (!latest) return;
-        if (!sameItems(items, latest.get(name))) {
-          display(latest);
-          announce("Collections changed elsewhere. Choose again.");
-          return;
-        }
-        bankWrite(items);
-        $("#collection").value = name;
-        announce("Loaded " + name);
-      };
-      box.append(btn);
-    });
-  }
-  function applyCollection(name, expected, next, redo, message) {
-    const lists = readCollections();
-    if (!lists) return;
-    if (!sameItems(lists.get(name), expected)) {
-      display(lists);
-      announce("Collection changed elsewhere. Kept the latest version.");
-      return;
-    }
-    if (next === undefined) lists.delete(name);
-    else lists.set(name, next);
-    const stored = deviceStore.setItem(collectionKey, JSON.stringify([...lists]));
-    collectionEdit = {name, expected: next, next: expected, redo: !redo};
-    $("#undoCollection").hidden = false;
-    $("#undoCollection").textContent = redo ? "Undo collection save" : "Redo collection save";
-    display(lists);
-    announce(message + name + (stored ? "" : " (this tab only)"));
-  }
-  $("#undoCollection").onclick = () => {
-    if (!collectionEdit) return;
-    const {name, expected, next, redo} = collectionEdit;
-    applyCollection(name, expected, next, redo, redo ? "Saved again · " : "Undid save · ");
-  };
-  $("#store").onclick = () => {
-    const name = value("collection").trim();
-    if (!name) {
-      $("#collection").focus();
-      announce("Enter a collection name.");
-      return;
-    }
-    const lists = readCollections();
-    if (!lists) return;
-    const previous = lists.get(name), next = bankRead();
-    if (sameItems(previous, next)) {
-      announce("Already saved · " + name);
-      return;
-    }
-    if (previous && !confirm("Replace this saved collection?")) return;
-    applyCollection(name, previous, next, true, "Saved · ");
-  };
-  addEventListener("storage", event => {
-    if (event.key === collectionKey || event.key === null) display(readCollections());
-    if (event.key === BANK_KEY || event.key === null) renderBank();
-  });
-  display(readCollections());
+  const collections = setupCollections({bankRead, bankWrite});
   $("#padStats").insertAdjacentHTML(
     "afterend",
     '<details id="beats"><summary>Cadence & repeated words</summary><div></div></details>',

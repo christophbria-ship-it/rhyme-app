@@ -526,7 +526,7 @@ Based on d55f474. Three offline checks of all eight P31 searches found 5,984 par
 Based on 11e90cd. Three passes each compared 180 echo searches (85,869 rows) and 5,000 default searches (443,653 rows) with unchanged ranking and scores. Each of three local Chromium runs passed 23 focused cases. First echo lookup for warmongering took 76, 55 and 59 ms after loading the app. See [acceptance evidence](acceptance.md) for comparison details. 17.14 stays open for representative hardware and perceived relevance.
 
 - [x] 17.16 Preserve other collections on undo, reject stale undo and keep malformed collection data untouched. · **P34**
-- [ ] 17.17 Investigate simultaneous edits across tabs and recovery after writes fail and browser storage becomes available again.
+- [x] 17.17 Investigate simultaneous edits across tabs and recovery after writes fail and browser storage becomes available again. · **P180**
 
 ### P34 · December 16, 2026
 
