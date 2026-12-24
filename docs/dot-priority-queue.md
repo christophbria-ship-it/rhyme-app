@@ -87,4 +87,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 57 | 2.17 | ✅ P160 — 17 reviewed geographical names, local pronunciation defaults and regional variant labels |
 | 58 | 2.25 | ✅ P161 — all 39 North American phoneme categories, 15 stressed-vowel pairs, bounded opt-in US pronunciation switches |
 | 59 | 2.26 | ✅ P162 — 18 documented British vocabulary/UK-US variants, selected readings and regional adjustments |
-| 60 | 2.27 | Scottish English coverage: source-backed Scottish English/Scots entries and explicit limits of approximate phonetics |
+| 60 | 2.27 | ✅ P163 — 16 reviewed Scottish English/Scots and cultural entries, seven new spellings, selectable regional readings |
+| 61 | 2.28 | Irish English coverage: independently source-reviewed Irish English and cultural vocabulary/readings |

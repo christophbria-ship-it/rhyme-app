@@ -2971,5 +2971,221 @@
       "OW1 B AH0 ZH IY0 N": "Documented UK reading",
       "OW1 B ER0 ZH IY0 N": "Documented US reading"
     }
+  },
+  "scunner": {
+    "phones": "S K AH1 N ER0",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Scots and Scottish English",
+    "meaning": "Strong aversion or disgust; to disgust or cause aversion.",
+    "source": "Dictionaries of the Scots Language; Scottish National Dictionary",
+    "url": "https://dsl.ac.uk/entry/snd/scunner",
+    "alternate_phones": [
+      "S K AH1 N D ER0"
+    ],
+    "expanded_readings": {
+      "S K AH1 N ER0": "Scots documented reading",
+      "S K AH1 N D ER0": "Ross-shire / Ulster variant"
+    }
+  },
+  "outwith": {
+    "phones": "AW2 T W IH1 TH",
+    "pos": [
+      "adv"
+    ],
+    "override_pos": true,
+    "register": "Scottish English preposition or adverb",
+    "meaning": "Outside or beyond a stated limit.",
+    "source": "Cambridge Dictionary; Scottish English",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/outwith",
+    "prefer_reviewed": true
+  },
+  "blether": {
+    "phones": "B L EH1 DH ER0",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Scottish English and Scots",
+    "meaning": "Idle or prolonged talk; to chatter without much substance.",
+    "source": "Cambridge Dictionary; Scottish English",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/blether"
+  },
+  "glaikit": {
+    "phones": "G L EY1 K IH0 T",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Scottish English and Scots",
+    "meaning": "Foolish, silly or lacking thought.",
+    "source": "Collins English Dictionary; Scottish usage",
+    "url": "https://www.collinsdictionary.com/dictionary/english/glaikit"
+  },
+  "gallus": {
+    "phones": "G AE1 L AH0 S",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Scottish English and Scots",
+    "meaning": "Bold or daring, sometimes recklessly confident.",
+    "source": "Collins English Dictionary; Scottish usage",
+    "url": "https://www.collinsdictionary.com/dictionary/english/gallus"
+  },
+  "crabbit": {
+    "phones": "K R AE1 B IH0 T",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Scottish English and Scots",
+    "meaning": "Irritable or bad-tempered.",
+    "source": "Collins English Dictionary; Scottish usage",
+    "url": "https://www.collinsdictionary.com/dictionary/english/crabbit"
+  },
+  "numpty": {
+    "phones": "N AH1 M P T IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Scottish informal",
+    "meaning": "A person regarded as foolish.",
+    "source": "Collins English Dictionary; Scottish usage",
+    "url": "https://www.collinsdictionary.com/dictionary/english/numpty"
+  },
+  "braw": {
+    "phones": "B R AO1",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Mainly Scottish English and Scots",
+    "meaning": "Fine, excellent or attractively dressed.",
+    "source": "Collins English Dictionary; Scottish usage",
+    "url": "https://www.collinsdictionary.com/dictionary/english/braw",
+    "alternate_phones": [
+      "B R AA1"
+    ],
+    "expanded_readings": {
+      "B R AO1": "Documented rounded vowel",
+      "B R AA1": "Documented unrounded vowel"
+    }
+  },
+  "guddle": {
+    "phones": "G AH1 D AH0 L",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Scottish English and Scots",
+    "meaning": "A muddle or confusion; also to feel for fish by hand.",
+    "source": "Collins English Dictionary; Scottish usage",
+    "url": "https://www.collinsdictionary.com/dictionary/english/guddle"
+  },
+  "clarty": {
+    "phones": "K L AE1 R T IY0",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Scottish and Northern English",
+    "meaning": "Dirty or mud-covered.",
+    "source": "Collins English Dictionary; Scottish and Northern readings",
+    "url": "https://www.collinsdictionary.com/dictionary/english/clarty",
+    "alternate_phones": [
+      "K L AA1 T IY0"
+    ],
+    "expanded_readings": {
+      "K L AE1 R T IY0": "Scottish rhotic reading",
+      "K L AA1 T IY0": "Northern English nonrhotic alternate"
+    }
+  },
+  "ceilidh": {
+    "phones": "K EY1 L IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Scottish and Irish cultural vocabulary",
+    "meaning": "A social gathering featuring traditional music, dancing or storytelling.",
+    "source": "Cambridge Dictionary; Dictionaries of the Scots Language",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/ceilidh",
+    "prefer_reviewed": true
+  },
+  "sporran": {
+    "phones": "S P AA1 R AH0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Scottish cultural vocabulary",
+    "meaning": "A small pouch worn at the front of a traditional kilt.",
+    "source": "Collins English Dictionary; UK/US pronunciation",
+    "url": "https://www.collinsdictionary.com/dictionary/english/sporran",
+    "alternate_phones": [
+      "S P AO1 R AH0 N"
+    ]
+  },
+  "stramash": {
+    "phones": "S T R AH0 M AE1 SH",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Scottish English and Scots",
+    "meaning": "An uproar or disturbance; as a verb, to smash or destroy.",
+    "source": "Collins English Dictionary; UK/US pronunciation",
+    "url": "https://www.collinsdictionary.com/dictionary/english/stramash",
+    "alternate_phones": [
+      "S T R AE1 M AH0 SH"
+    ]
+  },
+  "laddie": {
+    "phones": "L AE1 D IY0",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Mainly Scottish informal",
+    "meaning": "A boy or young man.",
+    "source": "Collins English Dictionary; Scottish usage",
+    "url": "https://www.collinsdictionary.com/dictionary/english/laddie"
+  },
+  "haar": {
+    "phones": "HH AA1 R",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Scottish and Northern English",
+    "meaning": "Cold coastal fog, especially along the North Sea.",
+    "source": "Collins English Dictionary; rhotic and nonrhotic readings",
+    "url": "https://www.collinsdictionary.com/dictionary/english/haar",
+    "alternate_phones": [
+      "HH AA1"
+    ],
+    "expanded_readings": {
+      "HH AA1 R": "Rhotic reading",
+      "HH AA1": "Nonrhotic reading"
+    }
+  },
+  "nae": {
+    "phones": "N EY1",
+    "pos": [
+      "adv"
+    ],
+    "override_pos": true,
+    "register": "Scottish and Northern English",
+    "meaning": "No or not, in Scottish or Northern English usage.",
+    "source": "Cambridge Dictionary; Scottish and Northern English",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/nae"
   }
 }

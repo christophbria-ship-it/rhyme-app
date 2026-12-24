@@ -8264,3 +8264,54 @@ def test_verified_british_english_readings_offline(browser, site_url, engine, sc
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_scottish_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="scunner outwith blether glaikit gallus crabbit numpty braw guddle clarty ceilidh sporran stramash laddie haar nae".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=runner")
+        expect(page.locator("#status strong")).to_have_text("runner",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !r.suggestions.includes(word))throw Error("Unverified Scottish reading "+word);
+          }
+          for(const [a,b] of [["scunner","runner"],["blether","weather"],["guddle","cuddle"],["stramash","crash"],["laddie","daddy"],["nae","day"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+          if(W.info.get("ceilidh").prons.map(p=>p.join(" ")).join("|")!=="K EY1 L IY0")throw Error("Ceilidh guess retained");
+          if(W.info.get("outwith").prons.map(p=>p.join(" ")).join("|")!=="AW2 T W IH1 TH")throw Error("Outwith guess retained");
+          const haar=W.info.get("haar").prons.map(p=>p.join(" "));
+          for(const [reading,yes,no] of [["HH AA1 R","far","spa"],["HH AA1","spa","far"]]){
+            const q=await SoundSearch.run("haar",{kind:"Words",range:0,pron:String(haar.indexOf(reading))});
+            if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))
+              throw Error("Haar variant not isolated "+reading);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        row=page.locator('#results [data-w="scunner"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Scots and Scottish English")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Strong aversion")
+        expect(box.get_by_role("link",name=re.compile("Dictionaries of the Scots Language"))).to_have_attribute("href",REVIEWED_WORDS["scunner"]["url"])
+        page.locator("#q").fill("haar")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("haar",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text=re.compile(r"^Rhotic reading"))).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Nonrhotic reading")).to_have_count(1)
+        original="A braw ceilidh\nA wee laddie and a sporran\nNae stramash"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

@@ -609,3 +609,22 @@ def test_verified_british_english_readings(engine):
     for a,b in [("courgette","get"),("nappy","happy"),("brolly","folly"),("telly","belly"),("scone","cone"),("scone","con"),("aluminium","condominium")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_scottish_english_readings(engine):
+    from build_index import REVIEWED_WORDS, INFORMAL_WORDS
+    terms="scunner outwith blether glaikit gallus crabbit numpty braw guddle clarty ceilidh sporran stramash laddie haar nae".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert "Scottish" in entry["register"] or "Scots" in entry["register"]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])==set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    assert INFORMAL_WORDS["bairn"]["phones"]=="B EH1 R N" and engine.verified_result_word("bairn")
+    assert engine.info["ceilidh"]["prons"]==["K EY1 L IY0"]
+    assert engine.info["outwith"]["prons"]==["AW2 T W IH1 TH"]
+    assert engine.info["gallus"]["pos"]==["adj"]
+    for a,b in [("scunner","runner"),("blether","weather"),("guddle","cuddle"),("stramash","crash"),("laddie","daddy"),("nae","day")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
