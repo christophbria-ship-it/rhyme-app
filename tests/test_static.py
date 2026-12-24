@@ -12659,3 +12659,38 @@ def test_source_reviewed_wordnet_hyphen_omissions_p262(browser,site_url,scope):
           }
         }""",records)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_closed_compounds_and_input_alias_p263(browser,site_url,scope,engine):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=inbetween")
+        expect(page.locator("#status strong")).to_have_text("inbetween",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async ()=>{
+          const {W,verifiedResultWord}=soundData();
+          const words={showoff:"derived",smalltime:"derived",booboo:"derived",singlehandedly:"dict",
+            awardwinning:"derived",topnotch:"dict","rip-off":"dict",ripoff:"dict",warmup:"dict"};
+          for(const [w,confidence] of Object.entries(words)){
+            const record=W.lex.reviewedWords.get(w);
+            if(!record?.url||W.info.get(w)?.conf!==confidence||!verifiedResultWord(w)||!W.info.get(w).prons.some(p=>p.join(" ")===record.phones))
+              throw Error("Unverified alternate "+w);
+          }
+          const query=await SoundSearch.run("inbetween",{kind:"Words",range:0});
+          if(query.estimated||query.informal||!query.spellingAssisted||!query.variants.some(p=>p.join(" ")==="IH2 N B IH0 T W IY1 N")||!query.rows.some(r=>r.word==="green"))
+            throw Error("Input alias failed");
+          if(W.lex.aliases.get("inbetween")!=="in-between"||verifiedResultWord("inbetween"))
+            throw Error("Misspelling was promoted");
+          for(const w of ["headon","wouldbe","highfive","highclass"]){
+            if(W.lex.aliases.has(w)||verifiedResultWord(w))throw Error("Unsupported promotion "+w);
+          }
+          const reverse=await SoundSearch.run("green",{kind:"Words",range:0});
+          if(reverse.rows.some(r=>r.word==="inbetween"))throw Error("Misspelling leaked");
+        }""")
+        assert page.evaluate("()=>Object.fromEntries(soundData().W.lex.aliases)")==engine.lookup_aliases
+        expect(page.locator("#status")).to_contain_text("Spelling assistance")
+        expect(page.locator("#status")).not_to_contain_text("Informal reading")
+        expect(page.locator("#q")).to_have_value("inbetween")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

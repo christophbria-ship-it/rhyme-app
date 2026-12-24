@@ -8,6 +8,8 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 with open(os.path.join(D, "expression-repairs.json"), encoding="utf-8") as _source:
     EXPRESSION_REPAIRS = json.load(_source)
 WITHHELD_EXPRESSIONS = frozenset(EXPRESSION_REPAIRS["withhold"])
+with open(os.path.join(D,"reviewed-query-aliases.json"),encoding="utf-8") as _source:
+    REVIEWED_QUERY_ALIASES = json.load(_source)
 CASE_FORMS = {form: word for word, entry in DOCUMENTED_WORDS.items() for form in entry.get("case_forms", ())}
 
 PAD_ALTERNATES = {"cant":"can't", "wont":"won't", "ill":"i'll", "im":"i'm",
@@ -172,12 +174,30 @@ def performed_aliases(info):
     return aliases
 
 
+def reviewed_query_aliases(info):
+    """Explicit spelling-error input assistance; never promote the spelling."""
+    aliases = {}
+    for source, entry in REVIEWED_QUERY_ALIASES.items():
+        target = entry["target"]
+        if info.get(target, {}).get("conf") not in ("dict", "derived"):
+            raise ValueError(f"Unverified target for reviewed query alias: {source}")
+        # A later dictionary reading can be a genuine homograph. Do not replace it.
+        if source not in info or info[source]["conf"] == "g2p":
+            aliases[source] = target
+    return aliases
+
+
+def all_query_aliases(info):
+    """One shared lookup inventory for Python and both browser formats."""
+    return performed_aliases(info) | lyric_aliases(info) | reviewed_query_aliases(info)
+
+
 class Engine:
     def __init__(self, path=os.path.join(D, "index.pkl")):
         d = pickle.load(open(path, "rb"))
         self.words, self.info, self.idx, self.suffix = d["words"], d["info"], d["idx"], d["suffix"]
         self.lyric_aliases = lyric_aliases(self.info)
-        self.lookup_aliases = performed_aliases(self.info) | self.lyric_aliases
+        self.lookup_aliases = all_query_aliases(self.info)
         self.assonsig = d["assonsig"]
         self.case_only = case_only_words()
         self.sorted_words = sorted(self.words)

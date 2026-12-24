@@ -695,6 +695,7 @@ window.songSheet = (() => {
           : "",
         estimated ? "Estimated pronunciation" : "",
         informal ? "Informal reading" : "",
+        data.spellingAssisted ? "Spelling assistance · original text unchanged" : "",
         missing.length ? "Unknown words: " + missing.join(", ") : "",
         filter.accent ? "Adjusted sounds · " + adjustmentName(filter.accent) + " (approximate rule)" : "",
         filter.genre && filter.genre !== "Any" ? filter.genre + " vocabulary favored" : "",

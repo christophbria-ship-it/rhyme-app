@@ -146,10 +146,12 @@ window.SoundSearch = (() => {
     const written = words || lyricTokens(readingText, W);
     const tokens = written.map(word => W.lex.aliases.get(word) || word);
     const restored = tokens.some((word, i) => word !== written[i]);
+    const spellingAssisted = tokens.some((word,i)=>word!==written[i]&&W.lex.querySpellingAliases?.get(written[i])?.target===word);
+    const restoredInformal = tokens.some((word,i)=>word!==written[i]&&W.lex.querySpellingAliases?.get(written[i])?.target!==word);
     const last = tokens.at(-1) || "";
     if (!last) return { tokens, last, variants: [], missing: [text] };
     const prefix = [];
-    let informal = stretched || restored,
+    let informal = stretched || restoredInformal,
       missing = [],
       variants = [],
       estimated = false, firstEnd;
@@ -183,6 +185,7 @@ window.SoundSearch = (() => {
     // All final-word alternatives share this prefix. Keep its boundary even
     // when the writer overrides the spelling with a different word count.
     result.finalStart = missing.length ? 0 : prefix.length;
+    if (spellingAssisted) result.spellingAssisted = true;
     if (restored) result.reading = tokens.join(" ");
     else if (stretched) result.reading = readingText;
     if (choices.length > 1) result.heldChoices = choices;

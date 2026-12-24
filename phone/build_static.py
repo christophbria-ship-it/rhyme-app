@@ -18,7 +18,7 @@ with open(os.path.join(ROOT, "data", "reading-examples.json"), encoding="utf-8")
     reading_examples = json.load(f)
 for word, entry in INFORMAL_SPELLING_CHOICES.items():
     if (d["info"][word]["conf"] != "dict" or d["info"][entry["target"]]["conf"] not in ("dict", "derived")
-            or word in E.performed_aliases(d["info"]) or word in E.lyric_aliases(d["info"])):
+            or word in E.all_query_aliases(d["info"])):
         raise ValueError(f"Ambiguous spelling must preserve the original: {word}")
 for word, entry in PERFORMANCE_READINGS.items():
     choices = entry["choices"]
@@ -36,7 +36,7 @@ rare = {word: {"meaning": gloss, "source": source}
         for word, (_, _, gloss, source) in RARE_ENTRIES.items()}
 json.dump({"rare": rare, "supplements": ADDITIONAL_READINGS, "reading_examples": reading_examples, "contextual_readings": CONTEXTUAL_READINGS, "performance_readings": PERFORMANCE_READINGS, "informal_spelling_choices": INFORMAL_SPELLING_CHOICES, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS,
            "withheld_expressions": sorted(E.WITHHELD_EXPRESSIONS), "lyric_spellings": sorted(E.LYRIC_SPELLINGS),
-           "lyric_aliases": E.performed_aliases(d["info"]) | E.lyric_aliases(d["info"]), "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
+           "lyric_aliases": E.all_query_aliases(d["info"]), "query_spelling_aliases": E.REVIEWED_QUERY_ALIASES, "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))

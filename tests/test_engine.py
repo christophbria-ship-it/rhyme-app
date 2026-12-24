@@ -1037,3 +1037,32 @@ def test_source_reviewed_wordnet_hyphen_omissions_p262(engine):
                 ("off-key","free"),("top-notch","watch"),("two-faced","waste"),("ice-cold","old"),
                 ("head-on","con"),("high-class","pass")]:
         assert b in exact(a) and a in exact(b),(a,b)
+
+
+def test_reviewed_closed_compounds_and_nonpromoting_input_alias_p263(engine):
+    from engine import reviewed_query_aliases,REVIEWED_QUERY_ALIASES
+    from build_index import REVIEWED_WORDS
+    words={"showoff":"derived","smalltime":"derived","booboo":"derived","singlehandedly":"dict",
+           "awardwinning":"derived","topnotch":"dict","rip-off":"dict","ripoff":"dict","warmup":"dict"}
+    for w,confidence in words.items():
+        record=REVIEWED_WORDS[w]
+        assert engine.info[w]["conf"]==confidence and engine.verified_result_word(w)
+        assert record["phones"] in engine.info[w]["prons"]
+        assert record["url"].startswith("https://")
+    assert engine.lookup_aliases["inbetween"]=="in-between"
+    assert engine.info["inbetween"]["conf"]=="g2p" and not engine.verified_result_word("inbetween")
+    assert "inbetween" not in engine.suggest("inbetween",verified_words=True)
+    result=engine.rhymes("inbetween",verified_words=True,limit=5000)
+    assert result["word"]=="inbetween" and result["reading"]=="in-between"
+    assert result["confidence"]=="dict"
+    assert any(r["word"]=="green" for r in result["perfect"])
+    assert not any(r["word"]=="inbetween" for r in engine.rhymes("green",verified_words=True,limit=5000)["perfect"])
+    assert REVIEWED_QUERY_ALIASES["inbetween"]["url"].startswith("https://")
+    # An independently added real homograph must never be overwritten by a correction.
+    assert reviewed_query_aliases({"inbetween":{"conf":"dict"},"in-between":{"conf":"dict"}})=={}
+    for w in ("headon","wouldbe","highfive","highclass"):
+        assert w not in engine.lookup_aliases and not engine.verified_result_word(w)
+    for a,b in [("showoff","show-off"),("smalltime","small-time"),("booboo","boo-boo"),
+                ("singlehandedly","single-handedly"),("awardwinning","award-winning"),
+                ("topnotch","top-notch"),("ripoff","rip-off"),("warmup","warm-up")]:
+        assert any(x["word"]==b for x in engine.rhymes(a,verified_words=True,limit=5000)["perfect"]),(a,b)

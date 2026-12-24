@@ -6260,5 +6260,109 @@
     "meaning": "Extremely cold.",
     "source": "Cambridge Dictionary (US pronunciation)",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/ice-cold"
+  },
+  "showoff": {
+    "phones": "SH OW1 AA0 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal · alternate spelling",
+    "meaning": "Alternate spelling of show-off.",
+    "source": "Collins COBUILD; Cambridge Dictionary US base reading",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/show-off",
+    "spelling_of": "show-off"
+  },
+  "smalltime": {
+    "phones": "S M AA1 L T AY0 M",
+    "pos": [
+      "adj"
+    ],
+    "register": "Less-common alternate spelling",
+    "meaning": "Alternate spelling of small-time.",
+    "source": "Wiktionary, attested alternative spelling; Cambridge Dictionary US base reading",
+    "url": "https://en.wiktionary.org/wiki/smalltime",
+    "spelling_of": "small-time"
+  },
+  "booboo": {
+    "phones": "B UW1 B UW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal · alternate spelling",
+    "meaning": "Alternate spelling of boo-boo.",
+    "source": "Wiktionary, documented alternative spelling; Cambridge Dictionary US base reading",
+    "url": "https://en.wiktionary.org/wiki/boo-boo",
+    "spelling_of": "boo-boo"
+  },
+  "singlehandedly": {
+    "phones": "S IH2 NG G AH0 L HH AE1 N D IH0 D L IY0",
+    "pos": [
+      "adv"
+    ],
+    "register": "Alternate spelling · hyphenated compound",
+    "meaning": "Alternate spelling of single-handedly.",
+    "source": "Wiktionary, documented alternative spelling; Cambridge Dictionary US base reading",
+    "url": "https://en.wiktionary.org/wiki/single-handedly",
+    "spelling_of": "single-handedly"
+  },
+  "awardwinning": {
+    "phones": "AH0 W AO1 R D W IH2 N IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Less-common alternate spelling",
+    "meaning": "Alternate spelling of award-winning.",
+    "source": "Wiktionary, documented alternative spelling; Cambridge Dictionary US base reading",
+    "url": "https://en.wiktionary.org/wiki/award-winning",
+    "spelling_of": "award-winning"
+  },
+  "topnotch": {
+    "phones": "T AA1 P N AA1 CH",
+    "alternate_phones": [
+      "T AA2 P N AA1 CH"
+    ],
+    "pos": [
+      "adj"
+    ],
+    "register": "Alternate spelling · hyphenated compound",
+    "meaning": "Excellent in quality; alternate spelling of top-notch.",
+    "source": "Dictionary.com; Cambridge Dictionary US base reading",
+    "url": "https://www.dictionary.com/browse/topnotch"
+  },
+  "rip-off": {
+    "phones": "R IH1 P AO2 F",
+    "alternate_phones": [
+      "R IH1 P AA2 F"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Informal · hyphenated compound",
+    "meaning": "A dishonest bargain or an imitation sold as something else.",
+    "source": "Dictionary.com",
+    "url": "https://www.dictionary.com/browse/ripoff"
+  },
+  "ripoff": {
+    "phones": "R IH1 P AO2 F",
+    "alternate_phones": [
+      "R IH1 P AA2 F"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Informal · alternate spelling",
+    "meaning": "Alternate spelling of rip-off.",
+    "source": "Dictionary.com",
+    "url": "https://www.dictionary.com/browse/ripoff"
+  },
+  "warmup": {
+    "phones": "W AO1 R M AH2 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Alternate spelling · hyphenated compound",
+    "meaning": "Preparation before the main activity; alternate spelling of warm-up.",
+    "source": "Dictionary.com",
+    "url": "https://www.dictionary.com/browse/warmup"
   }
 }

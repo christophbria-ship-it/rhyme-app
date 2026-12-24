@@ -170,7 +170,10 @@ def test_reviewed_bare_performances(engine):
     forms += "winnin losin plannin puttin cuttin carryin creatin lyin hopin dyin droppin stoppin hittin swimmin throwin lettin addin hurtin helpin holdin climbin callin washin breathin bleedin bitin writin".split()
     double = {root + ending for root in ("could", "should", "would") for ending in ("ntve", "n'tve", "nt've")}
     compounds = {"rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"}
-    assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() == set(forms) | double | compounds
+    from engine import reviewed_query_aliases
+    spelling_aliases=reviewed_query_aliases(engine.info)
+    assert spelling_aliases=={"inbetween":"in-between"}
+    assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() - spelling_aliases.keys() == set(forms) | double | compounds
     for raw in forms:
         target = raw + "'"
         assert engine.info.get(raw, {}).get("conf") in (None, "g2p")
