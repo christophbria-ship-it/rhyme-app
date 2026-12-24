@@ -310,7 +310,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 10.5 Smooth scrolling through thousands of results
 - [ ] 10.6 Measure and minimize battery consumption
 - [ ] 10.7 Measure and minimize memory consumption
-- [ ] 10.8 Measure and minimize mobile data consumption
+- [x] 10.8 Measure and minimize mobile data consumption · **P207**
 - [ ] 10.9 Reliable slow-connection operation
 - [x] 10.10 Graceful recovery from interrupted connections · **P83**
 - [x] 10.11 Review and eliminate unnecessary external dependencies · **P80**

@@ -109,7 +109,14 @@ with open(os.path.join(OUT,"offline-files.json"),"w") as f:
     json.dump(optional,f)
 integrity["offline-files.json"] = "sha256-" + base64.b64encode(hashlib.sha256(open(os.path.join(OUT,"offline-files.json"),"rb").read()).digest()).decode("ascii")
 assets.append("offline-files.json")
-h = hashlib.sha256(b"rhymer-v7")
+# Every immutable precache resource gets a build-pinned digest. The shell
+# navigation and index are always freshly fetched; index embeds the version.
+for asset in assets:
+    if asset not in ("./", "index.html") and asset not in integrity:
+        with open(os.path.join(OUT, asset), "rb") as source:
+            integrity[asset] = "sha256-" + base64.b64encode(hashlib.sha256(source.read()).digest()).decode("ascii")
+h = hashlib.sha256(b"rhymer-v8")
+h.update(json.dumps(integrity, sort_keys=True).encode())
 h.update(open(os.path.join(ROOT,"static","sw.js"),"rb").read())
 h.update(open(os.path.join(OUT,"offline-files.json"),"rb").read())
 for a in allfiles: h.update(a.encode()); h.update(open(os.path.join(OUT, a), "rb").read())

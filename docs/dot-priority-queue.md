@@ -133,4 +133,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 100 | 17.8 | ✅ P204 — 32 paired cases across formats; six North secondary matches restored, optional emphasis/phrase parity, explicit matched-vowel stress explanations |
 | 101 | 17.12 | ✅ P205 — 94 fixtures, 38 masked forms, 26 neutral controls, clear contextual limits, hidden AI candidates recovered without additional requests |
 | 102 | 10.13 | ✅ P206 — distinct phone identity; 18 local browser checks, hosted actual full Chrome install, standalone launch, offline search and uninstall both formats (51614512534) |
-| 103 | 10.8 | Measure real local transfer and cache behavior for cold, repeated and optional offline-pack workflows; improve avoidable data use |
+| 103 | 10.8 | ✅ P207 — cold cacheable transfer −45.45%/−45.81%, shell-only update −99.56%/−99.59%; verified digest reuse and repair, 54 repeated checks |
+| 104 | 17.6 / stress prerequisite | Investigate intermittent concurrent related-word HTTP 500 from P203 hosted stress, preserve 200 ms cold p99 gate; only check a requirement if the full criterion is verified |

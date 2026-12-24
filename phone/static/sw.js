@@ -15,8 +15,7 @@ async function previousCaches() {
   return names;
 }
 
-async function reuseOfflineData(cache) {
-  const previous = await previousCaches();
+async function reuseOfflineData(cache, previous) {
   if (!previous.length) return;
   const files = await (await cache.match(manifestURL)).json();
   // Process one file at a time. A URL alone cannot establish that a shard is current.
@@ -36,11 +35,51 @@ async function reuseOfflineData(cache) {
   }
 }
 
+// A previous cache belongs to this scope and is never trusted by URL alone.
+async function reuseVerifiedCore(cache, asset, previous) {
+  const expected = WORD_INTEGRITY[asset];
+  if (!expected) return false;
+  const url = new URL(asset, self.registration.scope);
+  for (const name of previous) {
+    const response = await caches.match(url, {cacheName: name});
+    if (!response?.ok) continue;
+    const digest = await crypto.subtle.digest("SHA-256", await response.clone().arrayBuffer());
+    const actual = "sha256-" + btoa(String.fromCharCode(...new Uint8Array(digest)));
+    if (actual !== expected) continue;
+    await cache.put(url, response);
+    return true;
+  }
+  return false;
+}
+
+async function fillCore(cache, previous) {
+  const remaining = [];
+  // Verify cached data serially so upgraded mobile clients don't allocate all
+  // decompressed dictionary shards simultaneously.
+  for (const asset of ASSETS) {
+    if (!await reuseVerifiedCore(cache, asset, previous)) remaining.push(asset);
+  }
+  // Integrity-bound responses may use the browser HTTP cache: the page may
+  // already have downloaded the exact shard during its first visit. If a
+  // stale or invalid cache is returned, revalidate once with reload + SRI.
+  // Shell files without a pinned digest always use reload.
+  const results = await Promise.allSettled(remaining.map(async asset => {
+    const integrity = WORD_INTEGRITY[asset] || "";
+    const request = mode => new Request(asset, {cache:mode,integrity});
+    if (!integrity) return cache.add(request("reload"));
+    try { await cache.add(request("default")); }
+    catch (error) { await cache.add(request("reload")); }
+  }));
+  const failed = results.find(r => r.status === "rejected");
+  if (failed) throw failed.reason;
+}
+
 async function install() {
   const cache = await caches.open(CACHE);
   try {
-    await cache.addAll(ASSETS.map(a => new Request(a, {cache: "reload", integrity: WORD_INTEGRITY[a] || ""})));
-    await reuseOfflineData(cache);
+    const previous = await previousCaches();
+    await fillCore(cache, previous);
+    await reuseOfflineData(cache, previous);
   } catch (error) {
     // A failed upgrade (e.g. insufficient storage) must leave the active pack intact.
     await caches.delete(CACHE);

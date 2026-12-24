@@ -10670,3 +10670,125 @@ def test_pwa_local_manifest_and_offline_start_urls(browser,site_url,width):
             expect(page.locator('#results [data-w="regret"]')).to_be_visible()
             assert page.evaluate("!!navigator.serviceWorker.controller")
             page.close()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_core_upgrade_repairs_corrupted_shards(browser, site_url, scope):
+    import hashlib
+    from pathlib import Path
+    directory=Path(ROOT)/"site"/scope
+    sw=directory/"sw.js"
+    original=sw.read_text()
+    version=original.split('const VERSION = "')[1].split('"')[0]
+    prefix="phone-rhymer-" if scope else "rhymer-"
+    core=[*(f"data/words-{i}.json" for i in range(8)), "app.js", "app.css", "manifest.webmanifest"]
+    expected={path:hashlib.sha256((directory/path).read_bytes()).hexdigest() for path in core}
+    with browser.new_context(viewport={"width":360,"height":800}) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.evaluate("navigator.serviceWorker.ready")
+        page.reload()
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.evaluate("""async name=>{
+            const c=await caches.open(name);
+            const bad="data/words-0.json",old=await c.match(bad);
+            const bytes=new Uint8Array(await old.arrayBuffer());
+            bytes[0]^=1;
+            await c.put(bad,new Response(bytes,{headers:{"Content-Type":"application/json"}}));
+            await c.delete("data/words-1.json");
+            const script=new Uint8Array(await (await c.match("app.js")).arrayBuffer());
+            script[0]^=1;await c.put("app.js",new Response(script,{headers:{"Content-Type":"text/javascript"}}));
+            await c.delete("app.css");
+            // A same-named cache in a different scope must not qualify.
+            const other=await caches.open("rhymer-unrelated-core-fixture");
+            await other.put("/other/offline-files.json",new Response("[]"));
+            await other.put("/other/data/words-2.json",new Response("wrong"));
+        }""",prefix+version)
+        next_version="p207-core-test"
+        try:
+            sw.write_text(original.replace('const VERSION = "'+version+'"','const VERSION = "'+next_version+'"'))
+            page.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update())")
+            page.evaluate("""async ([old,next,ver])=>{
+                const deadline=Date.now()+60000;
+                while(Date.now()<deadline){
+                    const keys=await caches.keys();
+                    if(keys.includes(next)&&!keys.includes(old)){
+                        const current=await new Promise(resolve=>{
+                            const messenger=navigator.serviceWorker;
+                            const timer=setTimeout(()=>{messenger.removeEventListener("message",done);resolve(null)},500);
+                            function done(e){if(e.data?.version){clearTimeout(timer);messenger.removeEventListener("message",done);resolve(e.data.version)}}
+                            messenger.addEventListener("message",done);
+                            messenger.controller?.postMessage("version");
+                        });
+                        if(current===ver&&(await (await caches.open(next)).keys()).length>=36)return true;
+                    }
+                    await new Promise(r=>setTimeout(r,200));
+                }
+                throw Error("Worker/cache did not activate: "+JSON.stringify(await caches.keys()));
+            }""",[prefix+version,prefix+next_version,next_version])
+            report=page.evaluate("""async ({name,paths})=>{
+                const c=await caches.open(name), hashes={};
+                for(const path of paths){
+                  const r=await c.match(path);
+                  if(!r?.ok)throw Error("missing "+path+" keys="+JSON.stringify((await c.keys()).map(r=>r.url))+" status="+r?.status);
+                  const sha=await crypto.subtle.digest("SHA-256",await r.arrayBuffer());
+                  hashes[path]=Array.from(new Uint8Array(sha),i=>i.toString(16).padStart(2,"0")).join("");
+                }
+                return {hashes,unrelated:await caches.has("rhymer-unrelated-core-fixture")};
+            }""",{"name":prefix+next_version,"paths":list(expected)})
+            assert report["hashes"]==expected and report["unrelated"]
+            context.set_offline(True)
+            page.goto(site_url+scope+"?w=forget")
+            expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+            expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+        finally:
+            sw.write_text(original)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_core_upgrade_downloads_new_digest(browser,site_url,scope):
+    import hashlib,base64
+    from pathlib import Path
+    directory=Path(ROOT)/"site"/scope
+    sw=directory/"sw.js"; original=sw.read_text()
+    css=directory/"app.css"; before=css.read_bytes()
+    after=before+b"\n/* isolated changed asset acceptance fixture */\n"
+    sri=lambda x:"sha256-"+base64.b64encode(hashlib.sha256(x).digest()).decode("ascii")
+    assert sri(before) in original
+    version=original.split('const VERSION = "')[1].split('"')[0]
+    prefix="phone-rhymer-" if scope else "rhymer-"
+    next_version="p207-changed-core"
+    with browser.new_context(viewport={"width":360,"height":800}) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.evaluate("navigator.serviceWorker.ready")
+        page.reload()
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        try:
+            css.write_bytes(after)
+            sw.write_text(original.replace('const VERSION = "'+version+'"','const VERSION = "'+next_version+'"').replace(sri(before),sri(after)))
+            page.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update())")
+            digest=page.evaluate("""async ([old,next])=>{
+                const deadline=Date.now()+60000;
+                while(Date.now()<deadline){
+                    const keys=await caches.keys();
+                    if(keys.includes(next)&&!keys.includes(old)){
+                        const c=await caches.open(next),r=await c.match("app.css");
+                        if(r?.ok){
+                            const d=await crypto.subtle.digest("SHA-256",await r.arrayBuffer());
+                            return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,"0")).join("");
+                        }
+                    }
+                    await new Promise(r=>setTimeout(r,200));
+                }
+                throw Error("Changed core cache did not activate");
+            }""",[prefix+version,prefix+next_version])
+            assert digest==hashlib.sha256(after).hexdigest()
+            context.set_offline(True)
+            page.goto(site_url+scope+"?w=forget")
+            expect(page.locator('#results [data-w="regret"]')).to_be_visible(timeout=30000)
+        finally:
+            css.write_bytes(before);sw.write_text(original)
