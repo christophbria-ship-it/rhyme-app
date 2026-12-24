@@ -6108,3 +6108,133 @@ def test_pararhyme_and_four_plus_ending_filter(browser, site_url, scope):
         page.select_option("#endingSize","4+")
         expect(page.locator('#results [data-w="furiously"]')).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_optional_explicit_vocabulary_across_suggestion_tools(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        calls=[]
+        def mock_worker(route):
+            if route.request.method=="OPTIONS":
+                return route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*",
+                    "Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Content-Type"})
+            calls.append(json.loads(route.request.post_data))
+            return route.fulfill(status=200,content_type="application/json",
+                headers={"Access-Control-Allow-Origin":"*"},
+                body=json.dumps({"lines":["I will not say fuck","I stare at a duck","I got a little stuck"],"model":"fixture"}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock_worker)
+        page.goto(site_url+scope+"?w=grass")
+        expect(page.locator("#status strong")).to_have_text("grass",timeout=30000)
+        page.tap("#filters summary")
+        clean=page.locator("#clean")
+        expect(clean).not_to_be_checked()
+        page.evaluate("""async ()=>{
+          const {W}=soundData();
+          const words=["fuck","shit","damn","goddamn","bitch","ass","crap","piss","dick","cock","cunt","twat",
+                       "wank","bollocks","fucker","motherfucker","horseshit","hard-ass","pussy","wanker"];
+          for(const word of words){
+            if(W.info.get(word)?.conf!=="dict"||!W.info.get(word)?.prons.length||!SoundSearch.hasProfanity(word))
+              throw Error("Missing verified reading or filter: "+word);
+          }
+          for(const text of ["class","glass","assume","Dickens","cocktail","pussycat","swank","damnation"])
+            if(SoundSearch.hasProfanity(text))throw Error("Overfiltered "+text);
+          for(const [q,adult,neutral] of [["luck","fuck","duck"],["hit","shit","fit"],
+            ["ham","damn","jam"],["itch","bitch","pitch"],["grass","ass","class"],
+            ["kiss","piss","miss"],["lick","dick","pick"],["hunt","cunt","punt"],["bonk","wank","honk"]]){
+            const base={kind:"Words",range:0};
+            const all=(await SoundSearch.run(q,{...base,clean:false})).rows.map(x=>x.word);
+            const clean=(await SoundSearch.run(q,{...base,clean:true})).rows.map(x=>x.word);
+            if(!all.includes(adult)||clean.includes(adult)||!clean.includes(neutral))
+              throw Error("Missing result or control "+q+"/"+adult+"/"+neutral);
+          }
+        }""")
+        for hide in (False,True,False):
+            clean.set_checked(hide)
+            page.fill("#q","dic")
+            expect(page.locator('#sug [data-w="dictionary"]')).to_be_visible()
+            expect(page.locator('#sug [data-w="dick"]')).to_have_count(int(not hide))
+            page.press("#q","Escape")
+        page.tap("#t-line")
+        page.fill("#prevLine","luck")
+        page.fill("#curLine","")
+        page.tap("#lineGo")
+        expect(page.locator('#lineOut [data-w="duck"]')).to_be_visible()
+        expect(page.locator('#lineOut [data-w="fuck"]')).to_be_visible()
+        page.fill("#prevLine","I am out of luck")
+        page.tap("#aiGo")
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","done",timeout=30000)
+        explicit=page.locator("#aiLine .ail").filter(has_text="I will not say fuck")
+        innocent=page.locator("#aiLine .ail").filter(has_text="I stare at a duck")
+        expect(explicit).to_be_visible()
+        expect(innocent).to_be_visible()
+        assert len(calls)==1
+        page.fill("#prevLine","luck")
+        page.tap("#lineGo")
+        expect(page.locator('#lineOut [data-w="fuck"]')).to_be_visible()
+        page.tap("#t-pad")
+        draft="I do not say fuck"
+        page.fill("#pad",draft)
+        page.tap("#t-rhymes")
+        if not page.locator("#filters").evaluate("el=>el.open"):
+            page.tap("#filters summary")
+        clean.check()
+        page.tap("#t-line")
+        expect(page.locator('#lineOut [data-w="duck"]')).to_be_visible()
+        expect(page.locator('#lineOut [data-w="fuck"]')).to_have_count(0)
+        expect(explicit).to_be_hidden()
+        expect(innocent).to_be_visible()
+        assert len(calls)==1
+        expect(page.locator("#pad")).to_have_value(draft)
+        page.tap("#t-rhymes")
+        if not page.locator("#filters").evaluate("el=>el.open"):
+            page.tap("#filters summary")
+        clean.uncheck()
+        page.tap("#t-line")
+        expect(explicit).to_be_visible()
+        expect(page.locator('#lineOut [data-w="fuck"]')).to_be_visible()
+        assert len(calls)==1
+        expect(page.locator("#pad")).to_have_value(draft)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width",[320,360,412])
+def test_first_time_search_and_on_demand_advanced_filters(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope)
+        page.evaluate("window.RHYME_READY")
+        search=page.locator("#q")
+        expect(search).to_be_visible()
+        expect(search).to_have_value("")
+        expect(page.locator("#go")).to_be_visible()
+        expect(page.locator("#mode")).to_have_value("Rhymes only")
+        expect(page.locator("#themeToggle")).not_to_be_checked()
+        expect(page.locator("#meaningMode")).not_to_be_checked()
+        advanced=["#focusSound","#kind","#accent","#readAs","#endingSize","#pos",
+                  "#genre","#emotion","#clean","#stress","#match","#sort"]
+        filters=page.locator("#filters")
+        assert not filters.evaluate("el=>el.open")
+        for selector in advanced:
+            expect(page.locator(selector)).to_be_hidden()
+        expect(filters.locator("summary")).to_be_visible()
+        search.fill("forget")
+        search.press("Enter")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        filters.locator("summary").tap()
+        for selector in advanced:
+            expect(page.locator(selector)).to_be_visible()
+        page.select_option("#kind","Words")
+        page.select_option("#syl","2")
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+        filters.locator("summary").tap()
+        for selector in advanced:
+            expect(page.locator(selector)).to_be_hidden()
+        expect(page.locator('#results [data-w="regret"]')).to_be_visible()
+        filters.locator("summary").tap()
+        expect(page.locator("#kind")).to_have_value("Words")
+        expect(page.locator("#syl")).to_have_value("2")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator("#mode").is_visible()

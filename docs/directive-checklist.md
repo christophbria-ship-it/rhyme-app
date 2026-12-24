@@ -151,7 +151,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 4.8 Syllable stress · **F**
 - [x] 4.9 Common vocabulary · **F**
 - [x] 4.10 Uncommon vocabulary · **F**
-- [ ] 4.11 Explicit language control and coverage
+- [x] 4.11 Explicit language control and coverage · **P124**
 - [x] 4.12 Single words only · **F**
 - [x] 4.13 Phrases only · **S**
 - [x] 4.14 Part of speech · **F**
@@ -161,8 +161,8 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 4.18 Rhythmic compatibility · **F**
 - [x] 4.19 Exact to creative slider with tested thresholds · **B**
 - [ ] 4.20 Validate continuous perceived strength across the full slider
-- [ ] 4.21 Simple default experience for first-time users
-- [ ] 4.22 Advanced features available on demand without clutter
+- [x] 4.21 Simple default experience for first-time users · **P124**
+- [x] 4.22 Advanced features available on demand without clutter · **P124**
 
 ## 5. Songwriter intelligence
 
@@ -221,7 +221,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 7.8 No unnecessary screens
 - [x] 7.9 No horizontal scrolling across six tested result widths · **H**
 - [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
-- [x] 7.11 No horizontal scrolling in remaining states including zoom · **P120**
+- [ ] 7.11 No horizontal scrolling in remaining states including zoom · Reopened after P120 hosted 1px overflow; correction pending
 - [ ] 7.12 No clutter
 - [x] 7.13 No excessive animations · **P78**
 - [x] 7.14 No intrusive pop-ups · **P116**

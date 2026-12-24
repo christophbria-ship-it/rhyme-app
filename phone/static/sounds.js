@@ -81,8 +81,8 @@ window.SoundSearch = (() => {
       return W.info.has(word)?[word]:word.split("-");
     });
   }
-  const coarse =
-    /\b(?:fuck\w*|motherfuck\w*|shit\w*|cunts?|assholes?|bitch\w*|dicks?|piss\w*|bullshit|cock|pussy|bastard\w*)\b/;
+  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|cunts?|(?:bad|dead|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?|(?:god)?damn(?:s|ed|ing)?|bollock(?:s|ed|ing)?)\b/i;
+  const hasProfanity = text => coarse.test(text);
   function resolve(text, W) {
     const reading=window.soundData().performedText(text);
     const tokens = lyricTokens(
@@ -277,6 +277,7 @@ window.SoundSearch = (() => {
               Math.abs(w.length - last.length) <= 1 &&
               w[0] === last[0] &&
               verifiedResultWord(w) &&
+              (!o.clean || !hasProfanity(w)) &&
               typo(w, last),
           )
           .sort((a, b) => W.info.get(b).freq - W.info.get(a).freq)
@@ -447,7 +448,7 @@ window.SoundSearch = (() => {
           (word.startsWith("'") && !o.names) ||
           word === query.tokens.join(" ") ||
           parts.at(-1) === last ||
-          (o.clean && coarse.test(word.toLowerCase()))
+          (o.clean && hasProfanity(word))
         )
           continue;
         if (
@@ -722,5 +723,5 @@ window.SoundSearch = (() => {
         a.slice(i + 2) === b.slice(i + 2))
     );
   }
-  return { run, stress, resolve };
+  return { run, stress, resolve, hasProfanity };
 })();

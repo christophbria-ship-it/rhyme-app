@@ -16,12 +16,14 @@ viewButtons.forEach(b=>b.addEventListener('click',()=>{
 }));
 try{if(localStorage.getItem(VIEW_KEY)==='common')setRhymeView('common')}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function allowSuggestion(text){return !($('#clean')?.checked && window.SoundSearch?.hasProfanity(text))}
 function closeSug(){sugSeq++;clearTimeout(sugTimer);sug.hidden=true;sugIdx=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 q.addEventListener('input',()=>{closeSug();const v=q.value.trim();if(v)sugTimer=setTimeout(()=>loadSug(v,sugSeq),120)});
 async function loadSug(v,seq){
   if(document.activeElement!==q)return;
   try{const r=await fetch('api/suggest?verified_words=1&q='+encodeURIComponent(v));const d=await r.json();
     if(seq!==sugSeq||document.activeElement!==q||v!==q.value.trim())return;
+    if(Array.isArray(d.suggestions))d.suggestions=d.suggestions.filter(allowSuggestion);
     if(!r.ok||!Array.isArray(d.suggestions)||!d.suggestions.length){closeSug();return}
     sugIdx=-1;sug.innerHTML=d.suggestions.map((w,i)=>`<li id="word-suggestion-${i}" role="option" aria-selected="false" data-w="${esc(w)}">${esc(w)}</li>`).join('');
     sug.hidden=false;q.setAttribute('aria-expanded','true');
@@ -141,12 +143,16 @@ tSel.addEventListener('change',themeChanged);tOnly.addEventListener('change',the
 // ---------------- line helper ----------------
 const lineStatus=$('#lineStatus'),lineOut=$('#lineOut');
 const meter=l=>!l||!l.words.length?'<span class="meta">—</span>':l.words.map(w=>`<span class="mw${w.known?'':' unk'}" title="${esc(w.stress.replace(/\//g,'DUM ').replace(/u/g,'da ').trim())}"><b>${esc(w.word)}</b><i>${esc(w.stress.replace(/\//g,'●').replace(/u/g,'○'))}</i></span>`).join('');
-async function lineHelp(){const prev=$('#prevLine').value.trim();if(!prev){lineStatus.dataset.state='error';lineStatus.innerHTML='<div class="err" role="alert">Write the line you want to rhyme with first.</div>';lineOut.innerHTML='';return}
+let lastLineResult=null;
+async function lineHelp(){lastLineResult=null;const prev=$('#prevLine').value.trim();if(!prev){lineStatus.dataset.state='error';lineStatus.innerHTML='<div class="err" role="alert">Write the line you want to rhyme with first.</div>';lineOut.innerHTML='';return}
   lineStatus.dataset.state='loading';lineStatus.innerHTML='<span class="spinner"></span>Counting syllables…';
   const p=themeParams(new URLSearchParams({prev,line:$('#curLine').value,limit:'60'}));
   try{const r=await fetch('api/line?'+p);const d=await r.json();if(!r.ok)throw new Error(d.error||('HTTP '+r.status));renderLine(d)}
   catch(e){lineStatus.dataset.state='error';lineStatus.innerHTML=`<div class="err" role="alert">Something went wrong: ${esc(e.message)}</div>`;lineOut.innerHTML=''}}
-function renderLine(d){const all=['perfect','near','slant'].flatMap(t=>d.suggestions[t].map(x=>({...x,tier:t})));
+function renderLine(result){lastLineResult=result;
+  const d={...result,suggestions:Object.fromEntries(Object.entries(result.suggestions)
+    .map(([tier,rows])=>[tier,rows.filter(row=>allowSuggestion(row.word))]))};
+  const all=['perfect','near','slant'].flatMap(t=>d.suggestions[t].map(x=>({...x,tier:t})));
   const need=d.needed?`needs <strong>${d.needed}</strong> more syllable${d.needed==1?'':'s'}`:'is already as long as the first line';
   lineStatus.dataset.state=all.length?'done':'empty';
   lineStatus.innerHTML=`<span class="meta">Rhyming with “${esc(d.end_word)}” · ${d.target_syllables} syllables · your line ${need}${d.needed&&!d.fits_count?' — no rhymes fit exactly, showing any length':''}</span>`;
@@ -262,7 +268,7 @@ function makeAI(box,{getInput,onInsert}){
     // hints: perfect rhymes first (related to the line's meaning, then the most common), near rhymes only to fill up
     let rel=[];try{const rr=await fetch('api/related?'+new URLSearchParams({word:d.end_word,limit:'120',phrases:'0'}));if(rr.ok){const j=await rr.json();
       rel=j.related.filter(x=>x.group!=='slant'&&x.freq>=3.8&&x.pos.length&&RHYME_HINT(x.word))}}catch(e){}
-    const H=[],addH=w=>{if(H.length<10&&!H.includes(w)&&w!==d.end_word)H.push(w)};
+    const H=[],addH=w=>{if(H.length<10&&!H.includes(w)&&w!==d.end_word&&allowSuggestion(w))H.push(w)};
     rel.filter(x=>x.tier==='perfect').slice(0,7).forEach(x=>addH(x.word));
     d.suggestions.perfect.filter(x=>x.freq>=4.2&&x.pos.length&&RHYME_HINT(x.word)).sort((a,b)=>b.freq-a.freq).slice(0,12).forEach(x=>{if(H.length<8)addH(x.word)});
     rel.forEach(x=>addH(x.word));d.hintWords=H;
@@ -270,7 +276,7 @@ function makeAI(box,{getInput,onInsert}){
   function fallback(msg,h){box.dataset.state='fallback';more.hidden=true;
     const ends=h?['perfect','near'].flatMap(t=>h.suggestions[t]).slice(0,24):[];
     st.innerHTML=`<div class="note">AI unavailable (${esc(msg)}) — showing offline rhyme suggestions instead.</div>`+
-      (ends.length?`<div class="words fb">${ends.map(x=>`<button type="button" class="w fbw" data-copy="${esc(x.word)}">${esc(x.word)}<sup>${x.syllables}</sup></button>`).join('')}</div>`:'')}
+      (ends.length?`<div class="words fb">${ends.map(x=>`<button type="button" class="w fbw" data-copy="${esc(x.word)}">${esc(x.word)}<sup>${x.syllables}</sup></button>`).join('')}</div>`:'');refreshClean()}
   function row(x){const det=[x.multi?`×${x.multi+1} multi`:'',x.internal?`${x.internal} internal`:''].filter(Boolean);
     return `<li class="ail t-${x.tier}"><span class="sc s-${scoreCls(x.score)}" title="Line score: end-rhyme strength, multi-syllable match, internal rhymes, syllable fit, freshness${x.sense!=null?', editor sense '+x.sense+'/10':''}">${x.score}</span><span class="tb t-${x.tier}">${x.tier==='assonant'?'vowel':x.tier}</span>${det.map(t=>`<span class="tb tx">${t}</span>`).join('')}<span class="txt">${esc(x.text)}</span><span class="syl" title="syllables">${x.syllables} syl</span>
       <button type="button" class="ghost cp" data-copy="${esc(x.text)}" aria-label="Copy line">Copy</button>${starBtn(x.text,'line')}${onInsert?`<button type="button" class="ghost ins" data-t="${esc(x.text)}">Insert</button>`:''}</li>`}
@@ -279,7 +285,7 @@ function makeAI(box,{getInput,onInsert}){
     if(lines.some(t=>senseOf.has(t)))body.sense=lines.map(t=>senseOf.has(t)?senseOf.get(t):6);
     const rr=await fetch('api/rank_lines',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(!rr.ok)return lines.map(t=>({text:t,tier:'none',syllables:0,score:0,multi:0,internal:0}));return(await rr.json()).lines}
-  function showNext(){const fresh=pool.filter(x=>!shownTexts.has(x.text)&&x.tier!=='none'&&x.score>=40).slice(0,8);fresh.forEach(x=>shownTexts.add(x.text));
+  function showNext(){const fresh=pool.filter(x=>!shownTexts.has(x.text)&&x.tier!=='none'&&x.score>=40&&allowSuggestion(x.text)).slice(0,8);fresh.forEach(x=>shownTexts.add(x.text));
     list.insertAdjacentHTML('beforeend',fresh.map(row).join(''));return fresh.length}
   async function run(isMore){if(busy)return;const inp=getInput();if(!inp||!inp.line.trim()){box.hidden=false;box.dataset.state='error';st.innerHTML='<div class="err" role="alert">Write a lyric line first.</div>';return}
     busy=true;box.hidden=false;const line=inp.line.trim().slice(0,200);
@@ -290,8 +296,8 @@ function makeAI(box,{getInput,onInsert}){
     try{if(!h)h=hintsCache=await hints(line,mood.value)}catch(e){}
     try{const body={line,mood:mood.value,count:24};if(seed)body.seed=seed;if(pool.length)body.exclude=pool.map(x=>x.text).slice(-60);
       if(h){body.syllables=Math.max(1,Math.min(40,h.target_syllables||1));if(/^[a-z][a-z'\-]{0,23}$/.test(h.end_word))body.end_word=h.end_word;
-        if(h.hintWords.length)body.rhymes=h.hintWords;if(h.rhythm&&/^[A-Za-z \-]{1,160}$/.test(h.rhythm))body.rhythm=h.rhythm;
-        if(h.echo&&h.echo.words&&h.echo.words.length)body.echo={word:h.echo.word,words:h.echo.words.slice(0,12)}}
+        if(h.hintWords.length)body.rhymes=h.hintWords.filter(allowSuggestion);if(h.rhythm&&/^[A-Za-z \-]{1,160}$/.test(h.rhythm))body.rhythm=h.rhythm;
+        if(h.echo&&h.echo.words&&h.echo.words.length)body.echo={word:h.echo.word,words:h.echo.words.filter(allowSuggestion).slice(0,12)}}
       if(inp.context)body.context=inp.context.slice(-600);
       const d=await aiGet('lines',body,45000);seed++;
       if(!Array.isArray(d.lines)||!d.lines.length)throw new Error('no lines returned');
@@ -303,11 +309,16 @@ function makeAI(box,{getInput,onInsert}){
       const n=showNext();if(!n&&!list.children.length)throw new Error('no strong rhymes this time — try again');
       box.dataset.state='done';status()}
     catch(e){if(list.children.length){box.dataset.state='done';status(' · couldn’t get more: '+e.message)}else fallback(e.message,h)}finally{busy=false}}
-  function status(extra=''){const s=[...list.querySelectorAll('.sc')].map(x=>+x.textContent),avg=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0;
-    st.innerHTML=`<span class="meta">Best ${list.children.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${esc(extra)}</span>`;more.hidden=false}
+  function status(extra=''){const s=[...list.querySelectorAll('.ail:not([hidden]) .sc')].map(x=>+x.textContent),avg=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0;
+    st.innerHTML=`<span class="meta">Best ${s.length} of ${stats.cands} AI candidates · scored by the rhyme engine (avg ${avg}/100)${stats.model?' · '+esc(stats.model.split('/').pop()):''}${esc(extra)}</span>`;more.hidden=false}
   more.addEventListener('click',()=>run(true));mood.addEventListener('change',()=>{if(cur)run(false)});
   box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
-  return{run}}
+  function refreshClean(){
+    for(const row of list.querySelectorAll('.ail'))row.hidden=!allowSuggestion(row.querySelector('.txt').textContent);
+    for(const button of st.querySelectorAll('.fbw'))button.hidden=!allowSuggestion(button.dataset.copy);
+    if(box.dataset.state==='done')status();
+  }
+  return{run,refreshClean}}
 const aiLine=makeAI($('#aiLine'),{getInput:()=>({line:$('#prevLine').value})});
 $('#aiGo').addEventListener('click',()=>aiLine.run(false));
 function padCurrent(){const lines=pad.value.split('\n');let idx=pad.value.slice(0,pad.selectionStart).split('\n').length-1;
@@ -318,3 +329,12 @@ const aiPad=makeAI($('#aiPad'),{getInput:()=>{const{lines,idx}=padCurrent();padI
     return{line:lines[idx]||'',context:lines.slice(Math.max(0,idx-4),idx).filter(l=>l.trim()).join('\n')}},
   onInsert:t=>{const lines=pad.value.split('\n');lines.splice(padIdx+1,0,t);padIdx++;pad.value=lines.join('\n');pad.dispatchEvent(new Event('input'))}});
 $('#padAI').addEventListener('click',()=>aiPad.run(false));
+// The optional filter changes presentation only, including suggestions already
+// on-screen; it never submits a new AI request or rewrites saved lyrics.
+document.addEventListener('change',event=>{
+  if(event.target.id!=='clean')return;
+  closeSug();
+  if(lastLineResult)renderLine(lastLineResult);
+  aiLine.refreshClean();
+  aiPad.refreshClean();
+});
