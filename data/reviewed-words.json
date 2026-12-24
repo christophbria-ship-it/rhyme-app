@@ -1185,5 +1185,159 @@
     "meaning": "A written imitation of a sudden strike or explosive sound.",
     "source": "Collins English Dictionary; CMUdict",
     "url": "https://www.collinsdictionary.com/dictionary/english/pow"
+  },
+  "susurrus": {
+    "phones": "S AH0 S ER1 AH0 S",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Literary",
+    "meaning": "A quiet whispering or rustling sound.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/susurrus"
+  },
+  "susurration": {
+    "phones": "S AH2 S ER0 EY1 SH AH0 N",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Literary",
+    "meaning": "The sound or act of soft rustling or whispering.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/susurration"
+  },
+  "petrichor": {
+    "phones": "P EH1 T R IH0 K AO0 R",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Uncommon English",
+    "meaning": "The earthy scent arising when rain wets dry ground.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/petrichor"
+  },
+  "sibilance": {
+    "phones": "S IH1 B IH0 L AH0 N T S",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Literary · phonetics",
+    "meaning": "The hissing quality of speech sounds such as s and sh.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/sibilance"
+  },
+  "solipsism": {
+    "phones": "S AA1 L IH0 P S IH0 Z AH0 M",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Philosophy",
+    "meaning": "The view that the existence of anything beyond one’s own mind cannot be known.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/solipsism"
+  },
+  "desideratum": {
+    "phones": "D IH0 S IH0 D AH0 R AA1 T AH0 M",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Formal",
+    "meaning": "Something needed or wanted.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/desideratum"
+  },
+  "threnody": {
+    "phones": "TH R EH1 N AH0 D IY0",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Literary",
+    "meaning": "A lament in verse or song for someone who has died.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/threnody"
+  },
+  "lacuna": {
+    "phones": "L AH0 K Y UW1 N AH0",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Formal",
+    "meaning": "A missing part or gap in something.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/lacuna"
+  },
+  "aphelion": {
+    "phones": "AE0 F IY1 L IY0 AH0 N",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Astronomy",
+    "meaning": "The point in an orbit most distant from the Sun.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/aphelion"
+  },
+  "elegiac": {
+    "phones": "EH2 L AH0 JH EY1 AH0 K",
+    "alternate_phones": [],
+    "pos": [
+      "adj"
+    ],
+    "register": "Literary",
+    "meaning": "Expressing a mournful remembrance or resembling an elegy.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/elegiac"
+  },
+  "dolorous": {
+    "phones": "D OW1 L ER0 AH0 S",
+    "alternate_phones": [],
+    "pos": [
+      "adj"
+    ],
+    "register": "Literary",
+    "meaning": "Filled with sorrow or conveying grief.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dolorous"
+  },
+  "numinous": {
+    "phones": "N UW1 M IH0 N AH0 S",
+    "alternate_phones": [],
+    "pos": [
+      "adj"
+    ],
+    "register": "Literary",
+    "meaning": "Suggesting a profound spiritual presence.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/numinous"
+  },
+  "crepuscular": {
+    "phones": "K R IH0 P AH1 S K Y AH0 L ER0",
+    "alternate_phones": [],
+    "pos": [
+      "adj"
+    ],
+    "register": "Uncommon English",
+    "meaning": "Connected with twilight; active around dawn or dusk.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/crepuscular"
+  },
+  "desuetude": {
+    "phones": "D EH1 S W AH0 T UW0 D",
+    "alternate_phones": [],
+    "pos": [
+      "n"
+    ],
+    "register": "Formal · legal",
+    "meaning": "A state of disuse, especially when a long-unused law loses force.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/desuetude"
   }
 }

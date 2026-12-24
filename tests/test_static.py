@@ -7358,8 +7358,13 @@ def test_written_abbreviations_and_reading_labels(browser, site_url, engine, sco
             }
           }
         }""")
+        # The abbreviation ranks below ordinary words. Use the existing
+        # letter-length filter rather than assuming it is on the first page.
+        page.tap("#filters summary")
+        page.fill("#maxl","2")
         page.fill("#q","road")
         page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("road",timeout=30000)
         row=page.locator('#results [data-w="rd"]')
         row.tap(timeout=30000)
         expect(row).to_contain_text("Written abbreviation")
@@ -7627,4 +7632,42 @@ def test_attested_spoken_reductions_offline(browser, site_url, engine, scope):
         data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
         assert "\n".join(row["text"] for row in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_uncommon_lyric_vocabulary_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    words="susurrus susurration petrichor sibilance solipsism desideratum threnody lacuna aphelion elegiac dolorous numinous crepuscular desuetude".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=tuna")
+        expect(page.locator("#status strong")).to_have_text("tuna",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               q.variants.length!==1||q.variants[0].join(" ")!==entry.phones||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word))
+              throw Error("Unverified "+word);
+          }
+          for(const [a,b] of [["lacuna","tuna"],["susurration","station"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in words})
+        row=page.locator('#results [data-w="lacuna"]')
+        row.tap(timeout=30000)
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("missing part or gap")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["lacuna"]["url"])
+        original="Susurrus and sibilance\nDolorous threnody\nPetrichor in the lacuna"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for r in data["lines"] for w in r["words"])
         expect(page.locator("#pad")).to_have_value(original)

@@ -326,3 +326,27 @@ def test_attested_spoken_reductions_preserve_real_readings(engine):
     data=engine.analyze(original)
     assert "\n".join(row["text"] for row in data["lines"])==original
     assert all(w["known"] for row in data["lines"] for w in row["words"])
+
+def test_verified_uncommon_lyric_vocabulary(engine):
+    from build_index import REVIEWED_WORDS
+    words="susurrus susurration petrichor sibilance solipsism desideratum threnody lacuna aphelion elegiac dolorous numinous crepuscular desuetude".split()
+    for word in words:
+        entry=REVIEWED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"]=="dict"
+        assert engine.info[word]["prons"]==[entry["phones"]]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert not engine.info[word]["pos_inferred"]
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    for a,b in [("lacuna","tuna"),("susurration","station")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+    # These published US readings must replace estimates, not supplement them.
+    assert engine.info["sibilance"]["prons"]==["S IH1 B IH0 L AH0 N T S"]
+    assert engine.info["elegiac"]["prons"]==["EH2 L AH0 JH EY1 AH0 K"]
+    assert engine.info["desideratum"]["prons"]==["D IH0 S IH0 D AH0 R AA1 T AH0 M"]
+    original="Susurrus and sibilance\nDolorous threnody\nPetrichor in the lacuna"
+    lines=engine.analyze(original)["lines"]
+    assert "\n".join(r["text"] for r in lines)==original
+    assert all(w["known"] for r in lines for w in r["words"])
