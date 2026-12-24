@@ -70,7 +70,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.2 Common English · **P98**
 - [x] 2.3 Uncommon English · **P150**
 - [x] 2.4 Slang · **P151**
-- [ ] 2.5 Street terminology
+- [x] 2.5 Street terminology · **P152**
 - [x] 2.6 Profanity · **P136**
 - [x] 2.7 Explicit language · **P137**
 - [ ] 2.8 Regional expressions

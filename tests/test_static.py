@@ -7719,3 +7719,47 @@ def test_documented_contemporary_slang_offline(browser, site_url, engine, scope)
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_documented_street_and_hiphop_vocabulary_offline(browser, site_url, engine, scope):
+    from build_index import DOCUMENTED_WORDS
+    words="homie homey homeboy dawg shawty shorty bling swag banger diss gangsta opp opps street-smart beatbox emcee".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=sing")
+        expect(page.locator("#status strong")).to_have_text("sing",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||
+               !entry.pos.every(p=>W.info.get(word).pos.includes(p))||!r.suggestions.includes(word))
+              throw Error("Unverified "+word);
+          }
+          for(const [a,b] of [["homie","homey"],["bling","sing"],["swag","bag"],["opp","top"],["opps","tops"],["diss","kiss"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+        }""",{w:DOCUMENTED_WORDS[w] for w in words})
+        page.tap("#filters summary")
+        page.fill("#maxl","5")
+        page.fill("#q","sing")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("sing",timeout=30000)
+        row=page.locator('#results [data-w="bling"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Informal hip-hop vocabulary")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("Flashy jewelry")
+        expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary"))).to_have_attribute("href",DOCUMENTED_WORDS["bling"]["url"])
+        original="Homie, dawg, shawty\nBling and swag\nAn emcee facing opps"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

@@ -1339,5 +1339,37 @@
     "meaning": "A state of disuse, especially when a long-unused law loses force.",
     "source": "Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/desuetude"
+  },
+  "street-smart": {
+    "phones": "S T R IY1 T S M AA0 R T",
+    "pos": [
+      "adj"
+    ],
+    "register": "US English",
+    "meaning": "Practical and alert to risks and social situations in everyday life.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/street-smart"
+  },
+  "beatbox": {
+    "phones": "B IY1 T B AA0 K S",
+    "pos": [
+      "v",
+      "n"
+    ],
+    "register": "Hip-hop music vocabulary",
+    "meaning": "To imitate rhythmic percussion with the voice; also that musical practice.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/beatbox"
+  },
+  "emcee": {
+    "phones": "EH1 M S IY1",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Hip-hop and performance vocabulary",
+    "meaning": "A host or rapper; also to host a performance or rap.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/emcee"
   }
 }

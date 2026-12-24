@@ -780,5 +780,143 @@
     "meaning": "Alternative spelling of low-key; quietly or without much emphasis.",
     "source": "Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/low-key"
+  },
+  "homie": {
+    "phones": "HH OW1 M IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "US slang",
+    "meaning": "A close friend or someone from the same neighborhood.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/homey"
+  },
+  "homey": {
+    "phones": "HH OW1 M IY0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · also general English",
+    "meaning": "A close friend; as an adjective, pleasantly familiar or cozy.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/homey"
+  },
+  "homeboy": {
+    "phones": "HH OW1 M B OY0",
+    "pos": [
+      "n"
+    ],
+    "register": "US slang",
+    "meaning": "A male friend or someone from the same neighborhood.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/homeboy"
+  },
+  "dawg": {
+    "phones": "D AO1 G",
+    "pos": [
+      "n"
+    ],
+    "register": "US informal slang",
+    "meaning": "A familiar form of address for a friend, or an informal spelling of dog.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dawg"
+  },
+  "shawty": {
+    "phones": "SH AO1 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "US slang",
+    "meaning": "An informal term for a young woman or romantic interest; a variant of shorty.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/shawty"
+  },
+  "shorty": {
+    "phones": "SH AO1 R T IY0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · also general English",
+    "meaning": "A short person, or informally a young woman; shorter than usual as an adjective.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/shorty"
+  },
+  "bling": {
+    "phones": "B L IH1 NG",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Informal hip-hop vocabulary",
+    "meaning": "Flashy jewelry or other ostentatious decoration; also describes such a style.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bling"
+  },
+  "swag": {
+    "phones": "S W AE1 G",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal slang · other senses also exist",
+    "meaning": "Personal style or confident bearing; also promotional gifts or loot.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/swag"
+  },
+  "banger": {
+    "phones": "B AE1 NG ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal music slang · other senses also exist",
+    "meaning": "An energetic, popular song; the word also has other established senses.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/banger"
+  },
+  "diss": {
+    "phones": "D IH1 S",
+    "pos": [
+      "v"
+    ],
+    "register": "US slang",
+    "meaning": "To insult or deliberately disrespect someone.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/diss"
+  },
+  "gangsta": {
+    "phones": "G AE1 NG S T AH0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · hip-hop vocabulary",
+    "meaning": "A gang member, or a term associated with gangsta rap or gang culture.",
+    "source": "Collins English Dictionary; Cambridge pronunciation; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/gangsta",
+    "alternate_phones": [
+      "G AE1 NG K S T AH0"
+    ]
+  },
+  "opp": {
+    "phones": "AA1 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Street slang",
+    "meaning": "An adversary or rival; shortened from opponent or opposition.",
+    "source": "Dictionary.com slang guide; CMUdict",
+    "url": "https://www.dictionary.com/culture/acronyms/opp"
+  },
+  "opps": {
+    "phones": "AA1 P S",
+    "pos": [
+      "n"
+    ],
+    "register": "Street slang",
+    "meaning": "Plural of opp: adversaries or rivals.",
+    "source": "Dictionary.com slang guide; CMUdict regular plural",
+    "url": "https://www.dictionary.com/culture/acronyms/opp",
+    "plural_of": "opp"
   }
 }

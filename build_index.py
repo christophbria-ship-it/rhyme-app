@@ -259,10 +259,15 @@ def build():
             raise ValueError(f"Unverified base {base} for {word}")
         reading = DOCUMENTED_WORDS[base]["phones"].split()
         if "plural_of" in entry:
-            # This reviewed list contains only regular plurals ending in /z/.
-            if reading[-1] not in {"B", "IY0", "L"}:
+            # Validate the documented plural's allomorph rather than
+            # promoting a spelling-model guess. Current reviewed bases end
+            # in either a voiced sound or voiceless /p/.
+            if reading[-1] in {"B", "IY0", "L"}:
+                reading = reading + ["Z"]
+            elif reading[-1] == "P":
+                reading = reading + ["S"]
+            else:
                 raise ValueError(f"Review plural ending for {word}")
-            reading = reading + ["Z"]
         if reading != entry["phones"].split():
             raise ValueError(f"Review sourced derived reading for {word}")
         if conf.get(word) == "dict":

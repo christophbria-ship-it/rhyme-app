@@ -368,3 +368,22 @@ def test_documented_contemporary_slang(engine):
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
     assert "B UW1 ZH IY2" in engine.info["bougie"]["prons"]
+
+def test_documented_street_and_hiphop_vocabulary(engine):
+    from build_index import DOCUMENTED_WORDS
+    words="homie homey homeboy dawg shawty shorty bling swag banger diss gangsta opp opps street-smart beatbox emcee".split()
+    for word in words:
+        entry=DOCUMENTED_WORDS[word]
+        assert engine.verified_result_word(word),word
+        assert entry["phones"] in engine.info[word]["prons"]
+        assert set(entry["pos"])<=set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+        assert engine.word_info(word)["known"]
+    assert engine.info["bling"]["prons"]==["B L IH1 NG"]
+    assert engine.info["shawty"]["prons"]==["SH AO1 T IY0"]
+    assert engine.info["opps"]["prons"]==["AA1 P S"]
+    assert engine.info["opps"]["conf"]=="derived"
+    assert set(engine.info["gangsta"]["prons"])=={"G AE1 NG S T AH0","G AE1 NG K S T AH0"}
+    for a,b in [("homie","homey"),("bling","sing"),("swag","bag"),("opp","top"),("opps","tops"),("diss","kiss")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
