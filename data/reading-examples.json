@@ -33,9 +33,9 @@
   },
   "refuse": {
     "R AH0 F Y UW1 Z": "I refuse",
-    "R EH1 F Y UW2 Z": "collect the refuse",
+    "R EH1 F Y UW2 Z": "collect the refuse (voiced noun variant)",
     "R IH0 F Y UW1 Z": "I refuse",
-    "R EH1 F Y UW2 S": "collect the refuse"
+    "R EH1 F Y UW2 S": "collect the refuse (usual noun)"
   },
   "entrance": {
     "EH1 N T R AH0 N S": "the front entrance",
@@ -202,5 +202,60 @@
   },
   "mrs": {
     "M IH1 S IH0 Z": "Mrs. Lee (missus)"
+  },
+  "affect": {
+    "AH0 F EH1 K T": "affect the outcome",
+    "AE1 F EH2 K T": "a flat affect"
+  },
+  "consort": {
+    "K AH0 N S AO1 R T": "consort with rivals",
+    "K AA1 N S AO2 R T": "a royal consort"
+  },
+  "export": {
+    "EH1 K S P AO0 R T": "an export shipment",
+    "IH0 K S P AO1 R T": "export the file"
+  },
+  "overlap": {
+    "OW1 V ER0 L AE2 P": "an overlap in duties",
+    "OW2 V ER0 L AE1 P": "overlap the borders"
+  },
+  "replay": {
+    "R IY0 P L EY1": "replay the recording",
+    "R IY1 P L EY2": "watch the replay"
+  },
+  "reprint": {
+    "R IY0 P R IH1 N T": "reprint the article",
+    "R IY1 P R IH2 N T": "a signed reprint"
+  },
+  "rerun": {
+    "R IY1 R AH1 N": "a rerun (bundled stress)",
+    "R IY1 R AH2 N": "a television rerun",
+    "R IY0 R AH1 N": "rerun the test"
+  },
+  "grease": {
+    "G R IY1 S": "some grease (also verb)",
+    "G R IY1 Z": "grease the pan (voiced regional verb)"
+  },
+  "discourse": {
+    "D IH1 S K AO0 R S": "a political discourse",
+    "D IH0 S K AO1 R S": "discourse on history"
+  },
+  "interchange": {
+    "IH2 N T ER0 CH EY1 N JH": "interchange the parts",
+    "IH2 N ER0 CH EY1 N JH": "interchange the parts (reduced t)",
+    "IH1 N T ER0 CH EY2 N JH": "a freeway interchange"
+  },
+  "mouse": {
+    "M AW1 S": "a little mouse (also verb)",
+    "M AW1 Z": "mouse for rodents (voiced verb)"
+  },
+  "contact": {
+    "K AA1 N T AE2 K T": "make contact or contact someone"
+  },
+  "dispute": {
+    "D IH0 S P Y UW1 T": "a dispute or dispute a claim"
+  },
+  "interview": {
+    "IH1 N T ER0 V Y UW2": "an interview or interview a guest"
   }
 }

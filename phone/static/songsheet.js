@@ -582,7 +582,7 @@ window.songSheet = (() => {
         variants
           .map(
             (p, i) =>
-              '<option value="' + i + '">' + esc([soundData().W.lex.reviewedWords.get(data.last)?.expanded_readings?.[p.join(" ")],p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
+              '<option value="' + i + '">' + esc([readingExample(data.last,p.slice(data.finalStart||0)),p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
           )
           .join("");
       $("#pron").value = filter.pron || "";
@@ -925,6 +925,15 @@ window.songSheet = (() => {
     credit.textContent = reference.source;
     box.prepend(explanation, credit);
   }
+  function readingExample(word, ph) {
+    const lex=soundData().W.lex,key=ph.join(" ");
+    return lex.examples[word]?.[key] || lex.reviewedWords.get(word)?.expanded_readings?.[key] || "";
+  }
+  function readingSource(word, ph) {
+    const lex=soundData().W.lex,key=ph.join(" ");
+    return lex.supplements[word]===key || lex.contextual[word]?.added.includes(key)
+      ? "Supplemental reading" : "CMUdict";
+  }
   async function open(li, x, queryCaveats = []) {
     expanded.add(x.word);
     li.querySelector(".w").setAttribute("aria-expanded", "true");
@@ -934,6 +943,12 @@ window.songSheet = (() => {
     const { tail, strip, W } = soundData(),
       ending = (ph) => tail(ph).map(strip).join(" ");
     const documented = W.lex.informalWords.get(x.word) || W.lex.reviewedWords.get(x.word);
+    function describe(ph) {
+      const hint=readingExample(x.word,ph);
+      const source=documented&&[documented.phones,...(documented.alternate_phones||[])].includes(ph.join(" "))
+        ? documented.source : x.record.conf==="dict"&&(documented||W.lex.contextual[x.word]||W.lex.supplements[x.word]) ? readingSource(x.word,ph) : "";
+      return (hint?esc(hint)+" · ":"")+phones(ph)+(source?" · "+esc(source):"");
+    }
     const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
     const classification =
       { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
@@ -972,10 +987,9 @@ window.songSheet = (() => {
         ? "Adjusted result · " + phones(x.adjustedWord) + "<br>Dictionary · "
         : "") +
       '<span class="pronunciation" title="Estimated syllable breaks">' +
-      phones(x.raw) + "</span><br>" +
-      (documented?.expanded_readings?.[x.raw.join(" ")] ? esc(documented.expanded_readings[x.raw.join(" ")]) + "<br>" : "") +
+      describe(x.raw) + "</span><br>" +
       (x.record.prons.some(p => p !== x.raw)
-        ? "Other readings · " + x.record.prons.filter(p => p !== x.raw).map(p=>phones(p)+(documented?.expanded_readings?.[p.join(" ")]?" · "+esc(documented.expanded_readings[p.join(" ")]):"")).join("<br>") + "<br>"
+        ? "Other readings · " + x.record.prons.filter(p => p !== x.raw).map(describe).join("<br>") + "<br>"
         : "") +
       meter +
       (x.strength === 100 ? " · " + classification : "") +
@@ -989,7 +1003,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source || (documented && [documented.phones,...(documented.alternate_phones||[])].includes(x.raw.join(" ")) ? documented.source : null) || W.lex.rare.get(x.word)?.source || (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? W.lex.contractions.readings[x.word]?.source || (documented && [documented.phones,...(documented.alternate_phones||[])].includes(x.raw.join(" ")) ? documented.source : null) || W.lex.rare.get(x.word)?.source || readingSource(x.word,x.raw)
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
@@ -1089,6 +1103,13 @@ window.songSheet = (() => {
       offerLookupRetry(box, "Retry definition", () => showSenses(box, word));
     }
     addContractionDetails(box, word);
+    const contextRef = soundData().W.lex.contextual[word];
+    if (contextRef) {
+      const link=document.createElement("a");
+      link.href=contextRef.url; link.target="_blank"; link.rel="noopener noreferrer";
+      link.textContent="Pronunciation reference · "+contextRef.source;
+      const p=document.createElement("p"); p.append(link); box.prepend(p);
+    }
   }
   function formatSenses(senses) {
     return senses.map(([pos, gloss, synonyms, antonyms, examples = []], i) => {

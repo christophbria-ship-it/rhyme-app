@@ -804,3 +804,35 @@ def test_closed_compound_reference_audit(engine):
     assert engine.info["mixup"]["prons"] == ["M IH1 K S AH2 P"]
     assert engine.info["failsafe"]["prons"] == ["F EY1 L S EY2 F"]
     assert len(engine.info["shortlived"]["prons"]) == len(engine.info["realtime"]["prons"]) == 2
+
+
+def test_contextual_noun_verb_readings(engine):
+    import json
+    from pathlib import Path
+    from build_index import CONTEXTUAL_READINGS, ADDITIONAL_READINGS, keys
+    examples=json.loads((Path(__file__).resolve().parents[1]/"data/reading-examples.json").read_text())
+    assert len(CONTEXTUAL_READINGS)==20
+    assert sum(len(x["added"]) for x in CONTEXTUAL_READINGS.values())==12
+    for word, metadata in CONTEXTUAL_READINGS.items():
+        rec=engine.info[word]
+        assert set(rec["prons"])==set(examples[word])
+        assert metadata["url"].startswith("https://") and metadata["source"]
+        assert set(metadata["added"])<=set(rec["prons"])
+        assert len(rec["prons"])==len(set(rec["prons"]))
+        for raw in metadata["added"]:
+            i=engine.words.index(word)
+            for name,k in zip(("perfect","family","asson","conson"),keys(raw.split())):
+                assert engine.idx[name][k].count(i)==1
+        result=engine.rhymes(word,limit=5000,verified_words=True)
+        ranked=[r["word"] for tier in ("perfect","near","slant") for r in result[tier]]
+        assert word not in ranked and len(ranked)==len(set(ranked))
+    assert set(ADDITIONAL_READINGS) <= set(CONTEXTUAL_READINGS)
+    for q, hits in [("port",["export"]),("sort",["consort"]),("lap",["overlap"]),("freeze",["grease"]),("browse",["mouse"])]:
+        result=engine.rhymes(q,limit=5000,verified_words=True)
+        for hit in hits:
+            assert [r["word"] for r in result["perfect"]].count(hit)==1, (q,hit)
+    assert engine.info["refuse"]["prons"]==["R AH0 F Y UW1 Z","R EH1 F Y UW2 Z","R IH0 F Y UW1 Z","R EH1 F Y UW2 S"]
+    assert engine.info["house"]["prons"]==["HH AW1 S","HH AW1 Z"]
+    # No invented stress shift for ordinary noun/verb conversions.
+    for word in ("contact","dispute","interview"):
+        assert len(engine.info[word]["prons"])==1

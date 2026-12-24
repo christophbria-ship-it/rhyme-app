@@ -3157,7 +3157,9 @@ def test_alternate_endings_offline(browser, site_url, engine):
     page.locator("#range").press("Home")
     page.select_option("#pron", "1")
     expect(page.locator("#results")).to_contain_text("browse", ignore_case=True)
-    expect(page.locator("#results")).not_to_contain_text("mouse", ignore_case=True)
+    # Mouse now has an independently documented voiced verb reading.
+    expect(page.locator('#results [data-w="mouse"]')).to_be_visible()
+    expect(page.locator("#results")).not_to_contain_text("grouse", ignore_case=True)
     page.select_option("#pron", "0")
     expect(page.locator("#results")).to_contain_text("mouse", ignore_case=True)
     expect(page.locator("#results")).not_to_contain_text("browse", ignore_case=True)
@@ -9521,4 +9523,70 @@ def test_closed_compound_source_details_offline(browser, site_url, scope):
             expect(row).to_contain_text(phrase)
             expect(box).to_contain_text("back and forth" if word=="pingpong" else "misunderstanding")
             expect(box.get_by_role("link",name=re.compile("Cambridge Dictionary|Wiktionary"))).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_contextual_noun_verb_readings_offline(browser, site_url, engine, scope):
+    from build_index import CONTEXTUAL_READINGS
+    from pathlib import Path
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=browse")
+        expect(page.locator("#status strong")).to_have_text("browse",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        license_link=page.locator("footer a[href='data/CMUdict-LICENSE.txt']")
+        expect(license_link).to_be_visible()
+        expected_license=(Path(__file__).resolve().parents[1]/"data/CMUdict-LICENSE.txt").read_text()
+        assert page.evaluate("async ()=>(await fetch('data/CMUdict-LICENSE.txt')).text()")==expected_license
+        assert page.evaluate("soundData().W.lex.contextual.constructor === undefined")
+        for word, entry in CONTEXTUAL_READINGS.items():
+            result=page.evaluate("""async word => {
+                const W=soundData().W, data=await SoundSearch.run(word,{kind:"Words",range:0});
+                const api=await (await fetch("api/rhymes?limit=5000&word="+word)).json();
+                return {prons:data.variants.map(p=>p.join(" ")), sources:W.lex.contextual[word],
+                    examples:W.lex.examples[word], api:api.pronunciations, perfect:api.perfect.map(x=>x.word)};
+            }""",word)
+            assert result["prons"] == result["api"] == engine.info[word]["prons"], word
+            assert set(result["examples"])==set(result["prons"])
+            assert result["sources"]==entry
+            assert result["perfect"]==[x["word"] for x in engine.rhymes(word,limit=5000)["perfect"]]
+        for word, positive, negative, phone in [
+            ("grease","freeze","peace","G R IY1 Z"),("grease","peace","freeze","G R IY1 S"),
+            ("mouse","browse","louse","M AW1 Z"),("mouse","louse","browse","M AW1 S"),
+            ("house","browse","grouse","HH AW1 Z"),("house","grouse","browse","HH AW1 S"),
+            ("export","port",None,"IH0 K S P AO1 R T"),("consort","sort",None,"K AH0 N S AO1 R T"),
+            ("overlap","lap",None,"OW2 V ER0 L AE1 P"),
+        ]:
+            index=engine.info[word]["prons"].index(phone)
+            rows=page.evaluate("""async ([word,i]) => {
+                const r=await SoundSearch.run(word,{kind:"Words",range:0,pron:String(i)});
+                return r.rows.filter(x=>x.strength===100).map(x=>x.word);
+            }""",[word,index])
+            assert positive in rows and (negative is None or negative not in rows),(word,phone,positive,negative)
+            assert len(rows)==len(set(rows))
+        row=page.locator('#results [data-w="mouse"]')
+        row.tap(timeout=30000)
+        info=row.locator("..").locator(".info")
+        expect(info).to_contain_text("mouse for rodents")
+        expect(info).to_contain_text("Supplemental reading")
+        expect(info.get_by_role("link",name="Pronunciation reference · American Heritage Dictionary")).to_be_visible()
+        page.tap("#filters summary")
+        page.select_option("#kind","Words")
+        page.fill("#q","a mouse")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("a mouse",timeout=30000)
+        expect(page.locator("#pron option").nth(1)).to_contain_text("a little mouse")
+        expect(page.locator("#pron option").nth(2)).to_contain_text("mouse for rodents")
+        page.select_option("#pron","1")
+        expect(page.locator('#results [data-w="browse"]')).to_be_visible(timeout=30000)
+        page.fill("#q","instructor")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("instructor",timeout=30000)
+        constructor=page.locator('#results [data-w="constructor"]')
+        constructor.tap(timeout=30000)
+        detail=constructor.locator("..").locator(".info")
+        expect(detail).to_contain_text("CMUdict")
+        expect(detail.get_by_role("link",name=re.compile("Pronunciation reference"))).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

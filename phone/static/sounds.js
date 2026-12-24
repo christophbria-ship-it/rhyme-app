@@ -81,7 +81,7 @@ window.SoundSearch = (() => {
     let informal = restored || reading!==text || /([a-z])\1{2,}/i.test(text),
       missing = [],
       variants = [[]],
-      estimated = false;
+      estimated = false, finalStart = 0;
     for (const [i, t] of tokens.entries()) {
       let record = W.info.get(t),
         drop = false;
@@ -99,13 +99,14 @@ window.SoundSearch = (() => {
       if (record.conf === "derived" && (t.endsWith("in'") || t.endsWith("n't've"))) informal = true;
       estimated ||= record.conf === "g2p";
       const prefix = variants[0];
+      if (i === tokens.length - 1) finalStart = prefix.length;
       variants = record.prons.map((raw) =>
         prefix.concat(
           drop && raw.at(-1) === "NG" ? [...raw.slice(0, -1), "N"] : raw,
         ),
       );
     }
-    return { tokens, last, variants, missing, informal, estimated, ...(restored ? {reading:tokens.join(" ")} : {}) };
+    return { tokens, last, variants, missing, informal, estimated, finalStart, ...(restored ? {reading:tokens.join(" ")} : {}) };
   }
   const stress = (p) =>
     p

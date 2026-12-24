@@ -491,7 +491,9 @@ window.songSheet = (() => {
     return lex.examples[word]?.[key] || lex.reviewedWords.get(word)?.expanded_readings?.[key] || "";
   }
   function readingSource(word, ph) {
-    return soundData().W.lex.supplements[word] === ph.join(" ") ? "Supplemental reading" : "CMUdict";
+    const lex = soundData().W.lex, key = ph.join(" ");
+    return lex.supplements[word] === key || lex.contextual[word]?.added.includes(key)
+      ? "Supplemental reading" : "CMUdict";
   }
   // Personal results depend on both the draft and its performed readings.
   // Refresh only the submitted query. An unfinished search stays in the input.
@@ -1081,7 +1083,7 @@ window.songSheet = (() => {
       const hint = example(ph);
       const source = documented && [documented.phones,...(documented.alternate_phones||[])].includes(ph.join(" "))
         ? " · " + documented.source
-        : x.record.conf === "dict" && (documented || W.lex.supplements[x.word])
+        : x.record.conf === "dict" && (documented || W.lex.supplements[x.word] || W.lex.contextual[x.word])
           ? " · " + readingSource(x.word, ph) : "";
       return (hint ? esc(hint) + " · " : "") + phones(ph) + esc(source);
     }
@@ -1149,7 +1151,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source ?? (documented?.phones === x.raw.join(" ") ? documented.source : null) ?? W.lex.rare.get(x.word)?.source ?? (W.lex.supplements[x.word] ? "Dictionary word" : "CMUdict")
+              ? W.lex.contractions.readings[x.word]?.source ?? (documented && [documented.phones,...(documented.alternate_phones||[])].includes(x.raw.join(" ")) ? documented.source : null) ?? W.lex.rare.get(x.word)?.source ?? readingSource(x.word,x.raw)
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +
@@ -1272,6 +1274,13 @@ window.songSheet = (() => {
       offerLookupRetry(box, "Retry definition", () => showSenses(box, word));
     }
     addContractionDetails(box, word);
+    const contextRef = soundData().W.lex.contextual[word];
+    if (contextRef) {
+      const link=document.createElement("a");
+      link.href=contextRef.url; link.target="_blank"; link.rel="noopener noreferrer";
+      link.textContent="Pronunciation reference · "+contextRef.source;
+      const p=document.createElement("p"); p.append(link); box.prepend(p);
+    }
   }
   function formatSenses(senses) {
     return senses.map(([pos, gloss, synonyms, antonyms, examples = []], i) => {

@@ -11,12 +11,17 @@ for i in range(SHARDS):
 shutil.copy(os.path.join(ROOT, "data", "themes.json"), os.path.join(OUT, "data", "themes.json"))
 # association shards (lazy-loaded by the browser only in "Related to my word" mode)
 import engine as E
-from build_index import ADDITIONAL_READINGS, CONTRACTION_DATA, INFORMAL_WORDS, RARE_ENTRIES, REVIEWED_WORDS
+from build_index import ADDITIONAL_READINGS, CONTEXTUAL_READINGS, CONTRACTION_DATA, INFORMAL_WORDS, RARE_ENTRIES, REVIEWED_WORDS
+with open(os.path.join(ROOT, "data", "reading-examples.json"), encoding="utf-8") as f:
+    reading_examples = json.load(f)
+for word, examples in reading_examples.items():
+    if set(examples) != set(d["info"][word]["prons"]):
+        raise ValueError(f"Check pronunciation examples for {word} and rebuild the index")
 shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "assoc"))
 # word lists + tuning constants shared with engine.py, so the in-browser port can't drift from the Python engine
 rare = {word: {"meaning": gloss, "source": source}
         for word, (_, _, gloss, source) in RARE_ENTRIES.items()}
-json.dump({"rare": rare, "supplements": ADDITIONAL_READINGS, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS,
+json.dump({"rare": rare, "supplements": ADDITIONAL_READINGS, "reading_examples": reading_examples, "contextual_readings": CONTEXTUAL_READINGS, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS,
            "lyric_spellings": sorted(E.LYRIC_SPELLINGS),
            "lyric_aliases": E.performed_aliases(d["info"]) | E.lyric_aliases(d["info"]), "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
@@ -32,6 +37,8 @@ with open(os.path.join(OUT, "app.js"), "wb") as app:
 
 shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
 html = open(os.path.join(ROOT, "static", "index.html")).read()
+shutil.copy(os.path.join(ROOT, "data", "CMUdict-LICENSE.txt"), os.path.join(OUT, "data"))
+html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE.txt">CMU Pronouncing Dictionary license</a>')
 install_slot = "<!-- static-install-metadata -->"
 if html.count(install_slot) != 1:
     raise ValueError("Expected one static install metadata slot in index.html")
