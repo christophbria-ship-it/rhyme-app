@@ -710,3 +710,22 @@ def test_verified_new_zealand_english_readings(engine):
     for a,b in [("jandal","sandal"),("jandals","sandals"),("pavlova","nova"),("haka","waka"),("kai","high"),("marae","try"),("moa","boa")]:
         for x,y in [(a,b),(b,a)]:
             assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)
+
+def test_verified_yorkshire_english_readings(engine):
+    from build_index import REVIEWED_WORDS, DOCUMENTED_WORDS
+    terms="mardy ginnel snicket laik nesh maungy nither nithered fettle claggy beck garth mash midden brass thwaite".split()
+    for word in terms:
+        entry=REVIEWED_WORDS[word]
+        assert "Yorkshire" in entry["register"] or "Northern" in entry["register"]
+        assert engine.verified_result_word(word),word
+        assert engine.info[word]["conf"] in {"dict","derived"}
+        assert set([entry["phones"],*entry.get("alternate_phones",[])])<=set(engine.info[word]["prons"])
+        assert set(entry["pos"])==set(engine.info[word]["pos"])
+        assert word in engine.suggest(word,limit=100,verified_words=True)
+    for w in ("nowt","owt","summat"):
+        assert w in DOCUMENTED_WORDS and engine.verified_result_word(w)
+    assert engine.info["nithered"]["prons"]==["N IH1 DH AH0 D"] and engine.info["nithered"]["conf"]=="derived"
+    assert engine.info["ginnel"]["prons"]==["G IH1 N AH0 L","JH IH1 N AH0 L"]
+    for a,b in [("mardy","body"),("snicket","ticket"),("laik","lake"),("nesh","fresh"),("fettle","kettle"),("claggy","shaggy"),("midden","hidden"),("thwaite","wait")]:
+        for x,y in [(a,b),(b,a)]:
+            assert y in {r["word"] for r in engine.rhymes(x,limit=5000,verified_words=True)["perfect"]},(x,y)

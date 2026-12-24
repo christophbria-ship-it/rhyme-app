@@ -97,7 +97,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 2.29 Australian English coverage · **P165**
 - [x] 2.30 Canadian English coverage · **P166**
 - [x] 2.31 New Zealand English coverage · **P167**
-- [ ] 2.32 Yorkshire English coverage
+- [x] 2.32 Yorkshire English coverage · **P168**
 - [ ] 2.33 Other English pronunciation variations
 - [x] 2.34 Clearly identify regional matches · **P131**
 - [x] 2.35 Clearly identify unconventional matches · **P135**

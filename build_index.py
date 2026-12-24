@@ -232,7 +232,7 @@ def build():
         prons[word] = [reading.split()]
         conf[word] = "dict"
     for word, entry in DOCUMENTED_WORDS.items():
-        if "plural_of" in entry or "spelling_of" in entry:
+        if "plural_of" in entry or "spelling_of" in entry or "past_of" in entry:
             continue
         readings = [entry["phones"], *entry.get("alternate_phones", ())]
         if conf.get(word) != "dict":
@@ -264,7 +264,7 @@ def build():
             if not prons[base]:
                 raise ValueError(f"Missing lowercase reading for {base}")
     for word, entry in DOCUMENTED_WORDS.items():
-        base = entry.get("plural_of") or entry.get("spelling_of")
+        base = entry.get("plural_of") or entry.get("spelling_of") or entry.get("past_of")
         if not base:
             continue
         if conf.get(base) != "dict" or base not in DOCUMENTED_WORDS:
@@ -280,6 +280,12 @@ def build():
                 reading = reading + ["S"]
             else:
                 raise ValueError(f"Review plural ending for {word}")
+        elif "past_of" in entry:
+            # Only the attested vowel-final voiced past allomorph is supported
+            # here; other endings need explicit review, not a guessed suffix.
+            if not is_v(reading[-1]):
+                raise ValueError(f"Review past ending for {word}")
+            reading = reading + ["D"]
         if reading != entry["phones"].split():
             raise ValueError(f"Review sourced derived reading for {word}")
         if conf.get(word) == "dict":

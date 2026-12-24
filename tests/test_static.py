@@ -8523,3 +8523,59 @@ def test_verified_new_zealand_english_readings_offline(browser, site_url, engine
         assert "\n".join(r["text"] for r in data["lines"])==original
         assert all(w["known"] for row in data["lines"] for w in row["words"])
         expect(page.locator("#pad")).to_have_value(original)
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_verified_yorkshire_english_readings_offline(browser, site_url, engine, scope):
+    from build_index import REVIEWED_WORDS
+    terms="mardy ginnel snicket laik nesh maungy nither nithered fettle claggy beck garth mash midden brass thwaite".split()
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=kettle")
+        expect(page.locator("#status strong")).to_have_text("kettle",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const [word,entry] of Object.entries(entries)){
+            const q=await SoundSearch.run(word,{kind:"Words",range:0});
+            const r=await(await fetch("api/suggest?verified_words=1&limit=100&q="+encodeURIComponent(word))).json();
+            if(!verifiedResultWord(word)||q.estimated||q.missing.length||
+               !q.variants.some(p=>p.join(" ")===entry.phones)||!r.suggestions.includes(word))
+              throw Error("Unverified Yorkshire reading "+word);
+          }
+          for(const [a,b] of [["mardy","body"],["snicket","ticket"],["laik","lake"],["nesh","fresh"],["fettle","kettle"],["claggy","shaggy"],["midden","hidden"],["thwaite","wait"]]){
+            const q=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(!q.rows.some(r=>r.word===b&&r.strength===100))throw Error(a+" / "+b);
+          }
+          for(const [a,b] of [["put","but"],["foot","cut"],["stood","stud"],["luck","look"]]){
+            const neutral=await SoundSearch.run(a,{kind:"Words",range:0});
+            if(neutral.rows.some(r=>r.word===b&&r.strength===100))throw Error("Unrequested Northern vowel "+a);
+            const adjusted=await SoundSearch.run(a,{kind:"Words",range:0,accent:"North"});
+            if(!adjusted.rows.some(r=>r.word===b&&r.strength===100&&r.regional))throw Error("Northern adjustment "+a);
+          }
+          const control=await SoundSearch.run("cat",{kind:"Words",range:0,accent:"North"});
+          if(control.rows.some(r=>r.word==="cut"&&r.strength===100))throw Error("Northern rule overgeneralized");
+          const mardy=W.info.get("mardy").prons.map(p=>p.join(" "));
+          for(const [reading,yes,no] of [["M AA1 D IY0","body","hardy"],["M AA1 R D IY0","hardy","body"]]){
+            const q=await SoundSearch.run("mardy",{kind:"Words",range:0,pron:String(mardy.indexOf(reading))});
+            if(!q.rows.some(r=>r.word===yes&&r.strength===100)||q.rows.some(r=>r.word===no&&r.strength===100))throw Error("Mardy variant "+reading);
+          }
+        }""",{w:REVIEWED_WORDS[w] for w in terms})
+        row=page.locator('#results [data-w="fettle"]')
+        row.tap(timeout=30000)
+        expect(row).to_contain_text("Yorkshire and Northern English usage")
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("state of health")
+        expect(box.get_by_role("link",name=re.compile("Yorkshire Historical Dictionary"))).to_have_attribute("href",REVIEWED_WORDS["fettle"]["url"])
+        page.locator("#q").fill("ginnel")
+        page.locator("#q").press("Enter")
+        expect(page.locator("#status strong")).to_have_text("ginnel",timeout=30000)
+        expect(page.locator("#pron option").filter(has_text="Hard G variant")).to_have_count(1)
+        expect(page.locator("#pron option").filter(has_text="Soft G variant")).to_have_count(1)
+        original="Nowt but brass\nA mardy lad in a ginnel\nNithered and nesh"
+        page.tap("#t-pad")
+        page.fill("#pad",original)
+        data=page.evaluate("""async text=>(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()""",original)
+        assert "\n".join(r["text"] for r in data["lines"])==original
+        assert all(w["known"] for row in data["lines"] for w in row["words"])
+        expect(page.locator("#pad")).to_have_value(original)

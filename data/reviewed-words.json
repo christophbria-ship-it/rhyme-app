@@ -4114,5 +4114,213 @@
     "meaning": "Any of several large native insects with spiny legs; the Māori spelling is wētā.",
     "source": "Collins English Dictionary",
     "url": "https://www.collinsdictionary.com/dictionary/english/weta"
+  },
+  "mardy": {
+    "phones": "M AA1 D IY0",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Northern and Midlands English informal",
+    "meaning": "Sulky or irritable.",
+    "source": "Cambridge Dictionary; Yorkshire regional usage",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/mardy",
+    "alternate_phones": [
+      "M AA1 R D IY0"
+    ],
+    "expanded_readings": {
+      "M AA1 D IY0": "Documented nonrhotic reading",
+      "M AA1 R D IY0": "Documented US rhotic reading"
+    }
+  },
+  "ginnel": {
+    "phones": "G IH1 N AH0 L",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Yorkshire and Northern English dialect",
+    "meaning": "A narrow passage or alley between buildings.",
+    "source": "Collins English Dictionary; Yorkshire Historical Dictionary",
+    "url": "https://yorkshiredictionary.york.ac.uk/words/ginnel",
+    "alternate_phones": [
+      "JH IH1 N AH0 L"
+    ],
+    "expanded_readings": {
+      "G IH1 N AH0 L": "Hard G variant",
+      "JH IH1 N AH0 L": "Soft G variant"
+    }
+  },
+  "snicket": {
+    "phones": "S N IH1 K IH0 T",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Yorkshire and Northern English dialect",
+    "meaning": "A narrow passage or footpath.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/snicket"
+  },
+  "laik": {
+    "phones": "L EY1 K",
+    "pos": [
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Yorkshire and Northern English dialect",
+    "meaning": "To play or take time off work; to be idle.",
+    "source": "Collins English Dictionary; Yorkshire Dialect Society",
+    "url": "https://www.collinsdictionary.com/dictionary/english/laik"
+  },
+  "nesh": {
+    "phones": "N EH1 SH",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Yorkshire and Northern English dialect",
+    "meaning": "Especially sensitive to cold; sometimes timid or lacking resilience.",
+    "source": "Collins English Dictionary; Yorkshire Dialect Society",
+    "url": "https://www.collinsdictionary.com/dictionary/english/nesh"
+  },
+  "maungy": {
+    "phones": "M AO1 N JH IY0",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "West Yorkshire dialect",
+    "meaning": "Sulky, peevish or irritable.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/maungy"
+  },
+  "nither": {
+    "phones": "N IH1 DH AH0",
+    "pos": [
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Yorkshire and Northern English dialect",
+    "meaning": "To shiver or suffer from cold.",
+    "source": "Collins English Dictionary; Yorkshire Dialect Society",
+    "url": "https://www.collinsdictionary.com/dictionary/english/nither"
+  },
+  "nithered": {
+    "phones": "N IH1 DH AH0 D",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Yorkshire and Northern English dialect",
+    "meaning": "Shivering or suffering from cold; past or participial form of nither.",
+    "source": "Yorkshire Dialect Society; Collins base reading and regular past ending",
+    "url": "https://www.yorkshiredialectsociety.org.uk/yorkshire-dialect/word-recognition/",
+    "past_of": "nither"
+  },
+  "fettle": {
+    "phones": "F EH1 T AH0 L",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Yorkshire and Northern English usage",
+    "meaning": "A condition or state of health; to put something in order or repair it.",
+    "source": "Cambridge Dictionary; Yorkshire Historical Dictionary",
+    "url": "https://yorkshiredictionary.york.ac.uk/words/fettle"
+  },
+  "claggy": {
+    "phones": "K L AE1 G IY0",
+    "pos": [
+      "adj"
+    ],
+    "override_pos": true,
+    "register": "Northern British dialect",
+    "meaning": "Sticky or clinging, often damp or muddy.",
+    "source": "Cambridge Dictionary; Collins English Dictionary dialect usage",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/claggy"
+  },
+  "beck": {
+    "phones": "B EH1 K",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Northern English and Yorkshire usage",
+    "meaning": "In Northern dialect, a small stream; the word also occurs in other English expressions.",
+    "source": "Cambridge Dictionary; Collins English Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/beck"
+  },
+  "garth": {
+    "phones": "G AA1 TH",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Northern English and Yorkshire dialect",
+    "meaning": "An enclosed yard or fold, a word also found in Yorkshire place names.",
+    "source": "Cambridge Dictionary; Yorkshire Historical Dictionary",
+    "url": "https://yorkshiredictionary.york.ac.uk/words/garth",
+    "alternate_phones": [
+      "G AA1 R TH"
+    ],
+    "expanded_readings": {
+      "G AA1 TH": "Documented nonrhotic reading",
+      "G AA1 R TH": "Documented US rhotic reading"
+    }
+  },
+  "mash": {
+    "phones": "M AE1 SH",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "override_pos": true,
+    "register": "Northern English and Yorkshire usage",
+    "meaning": "In Yorkshire, to brew tea; in general English, to crush food or a crushed mixture.",
+    "source": "Collins English Dictionary; Yorkshire Dialect Society",
+    "url": "https://www.collinsdictionary.com/dictionary/english/mash"
+  },
+  "midden": {
+    "phones": "M IH1 D AH0 N",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Northern English dialect and general usage",
+    "meaning": "A refuse heap, or an ancient deposit of discarded material.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/midden"
+  },
+  "brass": {
+    "phones": "B R AE1 S",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Northern English and Yorkshire usage",
+    "meaning": "Money in Northern dialect; also the copper-zinc alloy in general English.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/brass",
+    "alternate_phones": [
+      "B R AA1 S"
+    ],
+    "expanded_readings": {
+      "B R AE1 S": "Short A reading",
+      "B R AA1 S": "Long A reading"
+    }
+  },
+  "thwaite": {
+    "phones": "TH W EY1 T",
+    "pos": [
+      "n"
+    ],
+    "override_pos": true,
+    "register": "Northern English place-name element",
+    "meaning": "A clearing or enclosed piece of land; found in Northern place names.",
+    "source": "Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/thwaite"
   }
 }
