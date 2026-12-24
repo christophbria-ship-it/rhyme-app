@@ -1,0 +1,225 @@
+{
+  "initial_harness": [
+    {
+      "scope": "root",
+      "trial": 1,
+      "old_version": "00d606ca110a",
+      "new_version": "63ffd0bc0a9c",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": false,
+          "error": "Page.evaluate: Error: Worker version not active: 63ffd0bc0a9c\n    at eval (eval at evaluate (:370:30), <anonymous>:13:11)\n    at async <anonymous>:381:23"
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "old_version": "3c6dcf4a3aa8",
+      "new_version": "19011054ff4a",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": false,
+          "error": "Page.evaluate: Error: Worker version not active: 19011054ff4a\n    at eval (eval at evaluate (:370:30), <anonymous>:13:11)\n    at async <anonymous>:381:23"
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    }
+  ],
+  "final_first_pair": [
+    {
+      "scope": "root",
+      "trial": 1,
+      "old_version": "00d606ca110a",
+      "new_version": "63ffd0bc0a9c",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "definition_after": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "expected_definition": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "old_version": "3c6dcf4a3aa8",
+      "new_version": "19011054ff4a",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "definition_after": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "expected_definition": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    }
+  ],
+  "final_two_pairs": [
+    {
+      "scope": "root",
+      "trial": 1,
+      "old_version": "00d606ca110a",
+      "new_version": "63ffd0bc0a9c",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "definition_after": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "expected_definition": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "old_version": "3c6dcf4a3aa8",
+      "new_version": "19011054ff4a",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "definition_after": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "expected_definition": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    },
+    {
+      "scope": "root",
+      "trial": 2,
+      "old_version": "00d606ca110a",
+      "new_version": "63ffd0bc0a9c",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "definition_after": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "expected_definition": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "old_version": "3c6dcf4a3aa8",
+      "new_version": "19011054ff4a",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "definition_after": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be",
+      "expected_definition": "cbded02f559427a8d020133d181d63dfdb00d3ccc6246519870576c1c9c1c0be"
+    }
+  ],
+  "old_source": "23d3c6f89ed4a6ef804c14033df16d912b19ae16",
+  "candidate_source": "e885298b0a73ec084569bced62ff8f9f97c6cab9",
+  "build_config": "local mock AI endpoint; not hosted bytes"
+}
