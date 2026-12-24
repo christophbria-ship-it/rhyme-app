@@ -47,7 +47,8 @@ def audit():
                         "--remote-debugging-port=0","--no-first-run","--no-default-browser-check",
                         "--no-sandbox","--disable-dev-shm-usage","--disable-background-networking",
                         "--disable-component-update","--disable-sync",
-                        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost",
+                        "--no-proxy-server",
+                        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
                         "about:blank"],env=env,stdout=output,stderr=output)
                     try:
                         port_file=profile/"DevToolsActivePort"
