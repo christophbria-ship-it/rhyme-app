@@ -57,7 +57,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 1.38 Phrases that rhyme with individual words · **S**
 - [x] 1.39 Individual words that rhyme with phrases · **S**
 - [x] 1.40 Match complete lines against the writer’s lyrics with known readings · **L**
-- [ ] 1.41 Research additional useful rhyme classifications
+- [x] 1.41 Research additional useful rhyme classifications · **P122**
 - [ ] 1.42 Implement and verify each additional useful variation
 - [x] 1.43 Avoid spelling-only matching in sound searches · **I**
 - [x] 1.44 Verify multiple independent dictionary sources · **P77**
@@ -180,12 +180,12 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 5.12 Identify repeated vocabulary · **P68**
 - [x] 5.13 Offer compatible replacement words by dictionary sense · **D**
 - [ ] 5.14 Identify possible rhyme combinations
-- [ ] 5.15 Keep intelligent suggestions optional
+- [x] 5.15 Keep intelligent suggestions optional · **P122**
 - [ ] 5.16 Preserve intended meaning
 - [ ] 5.17 Preserve intended emotion
 - [ ] 5.18 Preserve vocabulary
 - [ ] 5.19 Preserve individual personality
-- [ ] 5.20 Never rewrite original lyrics without permission across all tools
+- [x] 5.20 Never rewrite original lyrics without permission across all tools · **P122**
 
 ## 6. Dictionary, thesaurus and modes
 
@@ -606,7 +606,7 @@ Based on 671aa4e. Three passes each covered 38 focused browser checks and 16,110
 
 
 - [x] 17.45 Preserve a manual reading on a unique unchanged line reordered in one static pad edit, restore choices on undo and redo of text edits, and recover after clear and undo offline. · **P44**
-- [ ] 17.46 Review repeated chorus identity and cut followed by a separate paste, including changes made while a redo is available.
+- [x] 17.46 Review repeated chorus identity and cut followed by a separate paste, including changes made while a redo is available. · **P122**
 
 ### P44 · December 16, 2026
 

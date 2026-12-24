@@ -5872,3 +5872,183 @@ def test_back_forward_across_word_detail_and_line_helper(browser, site_url, scop
             check(tab,word)
         page.reload()
         check("rhymes","forget")
+
+
+def test_repeated_chorus_whole_line_cut_paste_and_redo_branch(browser, site_url):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True,
+                             permissions=["clipboard-read","clipboard-write"]) as context:
+        page=context.new_page()
+        page.goto(site_url+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#t-pad")
+        pad=page.locator("#pad")
+        original="[Chorus]\nI read\nI said\n[Chorus]\nI read\nI need\n"
+        pad.fill(original)
+        picker=page.locator("#padReadings")
+        expect(picker).to_be_visible()
+        picker.locator("summary").tap()
+        def choose(line,index):
+            page.select_option("#readingLine",str(line))
+            page.select_option("#readingSound",index=index)
+            value=page.locator("#readingSound").input_value()
+            return json.loads(value)
+        first=choose(1,1)
+        second=choose(4,2)
+        assert first!=second
+        def readings():
+            return page.evaluate("JSON.parse(localStorage.getItem('rhymer-pad-readings')||'{}')")
+        def check(expected):
+            expect(page.locator("#readingCount")).to_contain_text(f"{len(expected)} chosen")
+            assert readings()=={str(i):{"line":"I read","words":{"1":choice}} for i,choice in expected.items()}
+        check({1:first,4:second})
+        chunk="I read\n"
+        start=original.index(chunk)
+        pad.focus()
+        pad.evaluate("(el,span)=>el.setSelectionRange(...span)",[start,start+len(chunk)])
+        pad.press("Control+x")
+        cut=original[:start]+original[start+len(chunk):]
+        expect(pad).to_have_value(cut)
+        check({3:second})
+        target=cut.index(chunk)
+        pad.evaluate("(el,start)=>el.setSelectionRange(start,start)",target)
+        pad.press("Control+v")
+        moved=cut[:target]+chunk+cut[target:]
+        expect(pad).to_have_value(moved)
+        check({3:first,4:second})
+        undo=page.get_by_role("button",name="Undo edit",exact=True)
+        redo=page.get_by_role("button",name="Redo edit",exact=True)
+        undo.tap()
+        expect(pad).to_have_value(cut)
+        check({3:second})
+        undo.tap()
+        expect(pad).to_have_value(original)
+        check({1:first,4:second})
+        redo.tap()
+        expect(pad).to_have_value(cut)
+        check({3:second})
+        expect(redo).to_be_enabled()
+        # A new explicit pronunciation from the current snapshot cannot be
+        # overwritten by the old redo state.
+        if not picker.evaluate("el=>el.open"):
+            picker.locator("summary").tap()
+        selected=choose(3,1)
+        assert selected==first
+        expect(redo).to_be_disabled()
+        check({3:first})
+        page.reload()
+        expect(pad).to_have_value(cut,timeout=30000)
+        check({3:first})
+
+
+def test_whole_line_copy_and_stale_cut_never_steal_readings(browser, site_url):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True,
+                             permissions=["clipboard-read","clipboard-write"]) as context:
+        page=context.new_page()
+        page.goto(site_url+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#t-pad")
+        pad=page.locator("#pad")
+        original="I read\nI need\n"
+        pad.fill(original)
+        expect(page.locator("#padReadings")).to_be_visible()
+        page.tap("#padReadings summary")
+        page.select_option("#readingLine","0")
+        page.select_option("#readingSound",index=2)
+        choice=json.loads(page.locator("#readingSound").input_value())
+        def check(expected):
+            assert page.evaluate("JSON.parse(localStorage.getItem('rhymer-pad-readings')||'{}')")=={
+                str(i):{"line":"I read","words":{"1":choice}} for i in expected}
+        check([0])
+        chunk="I read\n"
+        pad.focus()
+        pad.evaluate("(el,n)=>el.setSelectionRange(0,n)",len(chunk))
+        pad.press("Control+c")
+        pad.evaluate("el=>el.setSelectionRange(0,0)")
+        pad.press("Control+v")
+        expect(pad).to_have_value(chunk+original)
+        check([1])
+        # Cut the original chosen line, then make another text edit. Pasting
+        # the old text later is an ordinary insertion, not the known move.
+        pad.evaluate("(el,n)=>el.setSelectionRange(n,2*n)",len(chunk))
+        pad.press("Control+x")
+        expect(pad).to_have_value(original)
+        check([])
+        pad.evaluate("el=>el.setSelectionRange(el.value.length,el.value.length)")
+        pad.press("x")
+        expect(pad).to_have_value(original+"x")
+        pad.evaluate("el=>el.setSelectionRange(0,0)")
+        pad.press("Control+v")
+        expect(pad).to_have_value(chunk+original+"x")
+        check([])
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_intelligent_suggestions_are_optional_and_preserve_source(browser, site_url, scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True,
+                             permissions=["clipboard-read","clipboard-write"]) as context:
+        page=context.new_page()
+        calls=[]
+        def mock_worker(route):
+            if route.request.method=="OPTIONS":
+                return route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*",
+                    "Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Content-Type"})
+            assert route.request.method=="POST"
+            calls.append(json.loads(route.request.post_data))
+            return route.fulfill(status=200,content_type="application/json",
+                headers={"Access-Control-Allow-Origin":"*"},
+                body=json.dumps({"lines":["Our footprints fading as we go","The night is cold",
+                    "The city sleeps in frozen light"],"model":"synthetic-fixture"}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock_worker)
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=30000)
+        page.tap("#t-pad")
+        pad=page.locator("#pad")
+        original="[Verse]\nI wait for the morning\nwalking through the falling snow"
+        pad.fill(original)
+        expect(pad).to_have_value(original)
+        assert calls==[]
+        expect(page.locator("#aiPad")).to_be_hidden()
+        page.tap("#t-rhymes")
+        page.locator('#results [data-w="regret"]').tap()
+        expect(page.locator("#results .info")).to_be_visible()
+        page.locator('#results [data-save="regret"]').tap()
+        expect(pad).to_have_value(original)
+        assert calls==[]
+        page.tap("#t-line")
+        prev="walking through the falling snow"
+        partial="I will"
+        page.fill("#prevLine",prev)
+        page.fill("#curLine",partial)
+        page.tap("#lineGo")
+        expect(page.locator("#lineStatus")).to_contain_text("needs")
+        assert calls==[]
+        expect(page.locator("#aiLine")).to_be_hidden()
+        page.tap("#aiGo")
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","done",timeout=30000)
+        expect(page.locator("#prevLine")).to_have_value(prev)
+        expect(page.locator("#curLine")).to_have_value(partial)
+        expect(pad).to_have_value(original)
+        assert len(calls)==1
+        page.tap("#t-pad")
+        pad.evaluate("el=>el.setSelectionRange(el.value.length,el.value.length)")
+        page.tap("#padAI")
+        expect(page.locator("#aiPad")).to_have_attribute("data-state","done",timeout=30000)
+        expect(pad).to_have_value(original)
+        assert len(calls)==2
+        candidate=page.locator("#aiPad .ins").first
+        text=candidate.get_attribute("data-t")
+        expect(candidate).to_be_visible()
+        candidate.tap()
+        expect(pad).to_have_value(original+"\n"+text)
+        assert pad.input_value().splitlines()[:len(original.splitlines())]==original.splitlines()
+        # An unavailable worker can offer a fallback but cannot alter the draft.
+        page.unroute("https://rhymer-ai.mock.invalid/**")
+        page.route("https://rhymer-ai.mock.invalid/**",lambda route:route.abort())
+        after=pad.input_value()
+        page.tap("#padAI")
+        expect(page.locator("#aiPad")).to_have_attribute("data-state","fallback",timeout=30000)
+        expect(pad).to_have_value(after)

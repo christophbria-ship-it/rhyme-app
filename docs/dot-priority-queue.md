@@ -16,8 +16,8 @@ Prerequisite: investigate P106 hosted failure in `test_offline_cache_loss_reconn
 | 8 | 7.11 | ✅ P120 — corrected preview toolbar reflow at 200% CSS zoom |
 | 9 | 7.17 | Deferred actual native keyboard obstruction to handset acceptance; simulated layout coverage remains evidence only |
 | 10 | 7.23 | ✅ P121 — verified word detail and line-helper Back/Forward, mixed visits and offline reload |
-| 11 | 17.49 | Open: verify automatic refresh; selected-reading speech needs a real supported voice on the handset |
-| 12 | 17.46 | Repeated chorus identity through cut/paste |
+| 11 | 17.49 | Deferred selected-reading real speech; automatic refresh passed three repeated primary tests (P122) |
+| 12 | 17.46 | ✅ P122 — verified original occurrence identity through whole-line cut/paste, duplicate copy and redo branching |
 
 After this queue, rank the remaining unchecked items from `directive-checklist.md` using independently verifiable vocabulary, pronunciation, spelling, editing, relatedness and accessibility test gaps first, then performance, coverage and broad release gates. Preserve all blocked items; the physical Galaxy A16 acceptance stays last. Never check off a requirement merely because a similar feature exists.
 
@@ -35,3 +35,16 @@ After queue 3, preserve the original queue numbers but prioritize closing intell
 | 18 | 6.3 | Deferred: real English voice unavailable in headless Chromium; both formats verified local-only personal speech behavior with simulated voices (P115). Requires supported handset audio. |
 
 Queue 4 (17.74) may be necessary for performance pronunciations. Do not claim actual voice playback on an environment without a real English voice. All earlier queue items remain required.
+
+
+## Next independent queue · December 24
+
+| Queue number | Master ID | Scope |
+|---:|---|---|
+| 19 | 5.15 | ✅ P122 — explicit opt-in for intelligent suggestions |
+| 20 | 5.20 | ✅ P122 — existing lyrics remain intact unless an authorized edit is selected |
+| 21 | 1.41 | ✅ P122 — researched additional distinct rhyme classifications |
+| 22 | 1.42 | Implement verified additional nonredundant sound variations: strict consonant-frame pararhyme and four-or-more syllable endings |
+| 23 | 4.11 | Explicit-language control and coverage |
+| 24 | 4.21 | First-time default experience |
+| 25 | 4.22 | Advanced features on demand without clutter |

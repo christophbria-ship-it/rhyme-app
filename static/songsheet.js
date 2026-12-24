@@ -1518,6 +1518,77 @@ window.songSheet = (() => {
     redoPad.disabled = !future.length;
   }
   let current = padSnapshot(), before = null, group = "", lastTime = 0;
+  // A separate cut and paste is an identity-preserving move only when the
+  // browser reports both real operations and the exact whole-line clipboard
+  // payload is inserted at another line boundary. Keep this evidence in the
+  // tab, never in persistent storage or a custom clipboard format.
+  let cutCandidate = null, pendingCut = null, pasteCandidate = null;
+  const lineOffset = (text, at) => text.slice(0, at).split("\n").length - 1;
+  const lineBoundary = (text, at) => at === 0 || text[at-1] === "\n";
+  function clearCutEvidence() {
+    cutCandidate = pendingCut = pasteCandidate = null;
+  }
+  document.addEventListener("copy", clearCutEvidence, true);
+  document.addEventListener("cut", clearCutEvidence, true);
+  pad.addEventListener("cut", () => {
+    clearCutEvidence();
+    const snap = padSnapshot(), chunk = snap.text.slice(snap.start, snap.end);
+    if (chunk.length <= 60000 && lineBoundary(snap.text, snap.start) && chunk.endsWith("\n")) {
+      cutCandidate = {
+        ...snap, chunk, first: lineOffset(snap.text, snap.start),
+        count: chunk.split("\n").length - 1,
+        expected: snap.text.slice(0,snap.start)+snap.text.slice(snap.end),
+      };
+    }
+  });
+  pad.addEventListener("paste", event => {
+    pasteCandidate = null;
+    const snap = padSnapshot();
+    const chunk = event.clipboardData?.getData("text/plain")?.replace(/\r\n?/g,"\n");
+    if (chunk?.endsWith("\n") && chunk.length <= 60000 &&
+        snap.start === snap.end && lineBoundary(snap.text,snap.start)) {
+      // Even an ordinary paste of duplicate lines must shift the original
+      // occurrences, not transfer their pronunciation to newly pasted text.
+      pasteCandidate = {
+        ...snap, cut: pendingCut?.chunk === chunk ? pendingCut : null,
+        count: chunk.split("\n").length - 1,
+        first: lineOffset(snap.text,snap.start),
+        expected: snap.text.slice(0,snap.start)+chunk+snap.text.slice(snap.start),
+      };
+    }
+    pendingCut = null;
+  });
+  function applyCutOrPaste(event) {
+    if (event.inputType === "deleteByCut" && cutCandidate &&
+        cutCandidate.text === current.text && pad.value === cutCandidate.expected) {
+      const cut = cutCandidate, next = {}, moved = {};
+      for (const [id,saved] of Object.entries(overrides)) {
+        const i = +id;
+        if (i >= cut.first && i < cut.first+cut.count)
+          moved[i-cut.first] = saved;
+        else next[i >= cut.first+cut.count ? i-cut.count : i] = saved;
+      }
+      pendingCut = { chunk:cut.chunk, count:cut.count, moved };
+      cutCandidate = pasteCandidate = null;
+      setReadings(next);
+      return true;
+    }
+    if (event.inputType === "insertFromPaste" && pasteCandidate &&
+        pasteCandidate.text === current.text && pad.value === pasteCandidate.expected) {
+      const move = pasteCandidate, next = {};
+      for (const [id,saved] of Object.entries(overrides)) {
+        const i = +id;
+        next[i >= move.first ? i+move.count : i] = saved;
+      }
+      for (const [id,saved] of Object.entries(move.cut?.moved || {}))
+        next[move.first + +id] = saved;
+      clearCutEvidence();
+      setReadings(next);
+      return true;
+    }
+    if (pad.value !== current.text) clearCutEvidence();
+    return false;
+  }
   pad.addEventListener("beforeinput", () => { before = padSnapshot(); });
   pad.addEventListener("blur", () => {
     current = padSnapshot();
@@ -1527,7 +1598,7 @@ window.songSheet = (() => {
   pad.addEventListener("compositionstart", () => { group = ""; });
   function rememberPad(event) {
     if (event.type === "input" || pad.value !== current.text) invalidatePersonalResults();
-    alignReadings(current.text, pad.value);
+    if (!applyCutOrPaste(event)) alignReadings(current.text, pad.value);
     const next = padSnapshot();
     const prior = before && before.text === current.text ? before : current;
     before = null;
@@ -1551,6 +1622,7 @@ window.songSheet = (() => {
   }
   function restoreEdit(from, to) {
     if (!from.length) return;
+    clearCutEvidence();
     pushEdit(to, padSnapshot());
     current = from.pop();
     group = "";
@@ -1573,7 +1645,7 @@ window.songSheet = (() => {
   picker.hidden = true;
   picker.innerHTML = `
     <summary>Choose pronunciations <span id="readingCount"></span></summary>
-    <p>Choose a reading for one word. Choices follow unique lines moved in one edit. Changing a line resets its choices. Undo edit restores them. Your lyrics stay unchanged.</p>
+    <p>Choose a reading for one word. Choices follow unique lines moved in one edit, or an exact whole-line cut and paste in this tab. Other ambiguous moves reset affected choices. Undo edit restores them. Your lyrics stay unchanged.</p>
     <label>Line<select id="readingLine"></select></label>
     <label>Word position<select id="readingWord"></select></label>
     <label>Read as<select id="readingSound"></select></label>
@@ -1653,6 +1725,11 @@ window.songSheet = (() => {
     if (Object.keys(words).length) next[i] = {line:analyzed[i].text, words};
     else delete next[i];
     setReadings(next);
+    // A new pronunciation choice after undo is a new editing branch.
+    // Do not let a stale redo silently overwrite that explicit choice.
+    clearCutEvidence();
+    future.length = 0;
+    updateHistoryButtons();
     current = padSnapshot();
     $("#readingFeedback").textContent = "Line " + (+i+1) + ", word " + (+j+1) + " · " + soundPick.selectedOptions[0].text;
     padAnalyze();

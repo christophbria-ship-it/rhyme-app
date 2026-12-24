@@ -101,6 +101,20 @@ Qualitative evidence from experienced writers and educators identifies needs tha
 
 These are researched workflow opportunities, not a representative survey or a completed implementation. A tag-aware five-line alternating-rhyme exercise can compare a fifth ending matching either preceding pair, an incorrect ending, and a one-line word-count mismatch. Use synthetic text for the fixture, preserve the actual source verbatim, and distinguish failures from writer-selected exceptions.
 
+## Additional rhyme-classification review · December 24, 2026
+
+A useful classification must add a selectable sound distinction rather than another name for an existing result. The [University of Toronto RPO rhyme glossary](https://rpo.library.utoronto.ca/glossary/rhyme), [Collins pararhyme definition](https://www.collinsdictionary.com/dictionary/english/pararhyme), [Cambridge University Press linguistics-of-verse chapter](https://doi.org/10.1017/9781108554152.003), [Cambridge English literary terms](https://www.english.cam.ac.uk/classroom/terms.htm), and [Komaniecki's peer-reviewed collaborative-flow analysis](https://www.mtosmt.org/issues/mto.17.23.4/mto.17.23.4.komaniecki.php) support these distinctions. Definitions differ across traditions; this application should explain its operational rule rather than promise a universally agreed label.
+
+| Distinction | App coverage and decision |
+| --- | --- |
+| Pararhyme / double consonance | Shared consonants surrounding differing vowels. Current half-rhyme and consonance search compare endings; neither guarantees that the opening consonants also match. Useful separate explicit focus; implement conservative equal consonant frame and different vowel sounds, without labeling it perfect. |
+| Four-or-more syllable endings | Long rhymes are attested in verse; engine already measures them but the explicit ending-length picker stops at triple. Add an explicit four-plus filter, preserving the existing exact and shorter selections. |
+| Rich/identical sound or whole-utterance homophony | Existing Identical classification compares full phonetic readings; compound, mosaic and cross-word classification expose matching across boundaries. The literary sense of rich rhyme can require distinct meanings and cannot be established by identical phones alone. Retain existing behavior; no misleading new semantic guarantee. Repeated identical words remain recognizable in lyric analysis. |
+| Eye rhyme | Spelling correspondence without phonetic correspondence does not meet the sound-only promise. Do not add as a rhyme result class. Spelling suggestions remain separate. |
+| Broken or wrenched rhyme, nested/internal groups and performed rhythmic linking | Broken, internal, compound and explicit performed readings already exist. Listener-perceived timing and emphasis can link or separate technically similar sounds; don't infer audio from printed text or add a redundant or fabricated exact category. These remain relevant to the open real-performance and lyric-structure checks. |
+
+The two distinct additions above are the bounded next implementation targets, not a claim that every poetic tradition or performance style has been exhaustively classified.
+
 ## Release and recovery
 
 The main-branch workflow verifies tests before rebuilding Pages. Confirm the release by comparing the deployed service worker version and scripts against a fresh production build. Revert the release commits in reverse order to restore the previous UI without changing the app ID or clearing user storage. The previous production revision is 90f601bf47d2b256411bccbc715fdf39a2b900bc.
