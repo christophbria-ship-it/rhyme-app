@@ -9354,3 +9354,35 @@ def test_long_plan_notes_and_density_through_2000_lines(browser, site_url, engin
             assert actual=={k:wanted[k] for k in ("scheme","plan_notes","rhyme_density","total_lines","total_syllables")}|{"marks":[r["plan"] for r in wanted["lines"]]}
         assert p.evaluate("""async text=>(await fetch("api/analyze",{
           method:"POST",body:JSON.stringify({text,plan:"A1"})})).status""",text)==400
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_pending_word_bank_survives_immediate_reload(browser, site_url, scope):
+    key="phone-rhymer-bank" if scope else "rhymer-bank"
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        owner,editor=ctx.new_page(),ctx.new_page()
+        for p in (owner,editor):
+            p.goto(site_url+scope+"?w=forget")
+            expect(p.locator("#status strong")).to_have_text("forget",timeout=30000)
+        for removing in (False,True):
+            owner.evaluate("""key=>{
+                window.bankHeld=false;
+                navigator.locks.request("word-bank-edit:"+key,()=>new Promise(resolve=>{
+                    window.bankUnlock=resolve;window.bankHeld=true;
+                }));
+            }""",key)
+            owner.wait_for_function("window.bankHeld")
+            star=editor.locator('#results .star[data-save="regret"]').first
+            expect(star).to_have_attribute("aria-pressed","true" if removing else "false")
+            star.tap()
+            expect(editor.locator("#bankCount")).to_have_text("0" if removing else "1")
+            editor.reload()
+            expect(editor.locator("#status strong")).to_have_text("forget",timeout=30000)
+            expect(editor.locator("#bankCount")).to_have_text("0" if removing else "1")
+            owner.evaluate("window.bankUnlock()")
+            editor.wait_for_function("""([key,removing])=>
+                JSON.parse(localStorage.getItem(key)||"[]").some(x=>x.text==="regret")!==removing
+            """,arg=[key,removing])
+            expect(editor.locator("#bankBox [data-bank-pending]")).to_be_hidden()
+            assert editor.evaluate("key=>sessionStorage.getItem(key+':pending-v1')",key) is None
+            expect(owner.locator("#bankCount")).to_have_text("0" if removing else "1")
