@@ -611,12 +611,13 @@ window.songSheet = (() => {
         offline,
         phraseError,
       } = data;
+      const queryExample = ph => readingExample(data.performedLast, ph.slice(data.finalStart||0));
       $("#pron").innerHTML =
         '<option value="">All readings</option>' +
         variants
           .map(
             (p, i) =>
-              '<option value="' + i + '">' + esc([readingExample(data.performedLast,p.slice(data.finalStart||0)),p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
+              '<option value="' + i + '">' + esc([queryExample(p),p.join(" ")].filter(Boolean).join(" · ")) + "</option>",
           )
           .join("") +
         (data.performanceChoices||[]).map(c=>'<option value="'+esc(c.value)+'">Performance only · '+esc(c.label+' · '+c.phones.join(" "))+'</option>').join("");
@@ -830,33 +831,25 @@ window.songSheet = (() => {
         if (spelling.length > shown) panel.append(more);
         results.append(panel);
       }
+      let explore;
       if (
-        !rows.length &&
+        !offline && !(phraseError && filter.kind === "Phrases") &&
+        rows.length < 5 &&
         variants.length &&
         filter.mode !== "Related words only" &&
         filter.focusSound === "End rhyme" &&
         +filter.range < 100 &&
         rhymeView === "all"
       ) {
-        const explore = document.createElement("button");
+        explore = document.createElement("button");
         explore.id = "exploreSounds";
         explore.className = "ghost";
         explore.textContent = "Explore looser matches";
         explore.onclick = () => {
-          $("#range").value = "100";
+          $("#range").value = rows.length && +filter.range < 46 ? "46" : "100";
           $("#range").dispatchEvent(new Event("change"));
         };
-        results.append(explore);
-      }
-      if (canEcho) {
-        const button = document.createElement("button");
-        button.className = "ghost";
-        button.textContent = "Try vowel echoes";
-        button.onclick = () => {
-          $("#focusSound").value = "Vowel echoes";
-          $("#focusSound").dispatchEvent(new Event("change"));
-        };
-        results.append(button);
+
       }
       expanded = new Set(restoring ? resume.expanded : []);
       if (expanded.size && filter.kind === "My lyric lines") {
@@ -904,7 +897,7 @@ window.songSheet = (() => {
                     : "Sound matches",
                 related: "Related words",
               }[tier] +
-              '</h2><ol class="rhyme-list" start="' +
+              '</h2><ol class="rhyme-list" role="list" start="' +
               (index + 1) +
               '"></ol>';
             results.append(section);
@@ -956,7 +949,7 @@ window.songSheet = (() => {
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
             starBtn(x.word, x.record.conf === "line" ? "line" : "word");
           list.append(li);
-          if (expanded.has(x.word)) restoredDetails.push(open(li, x, queryCaveats));
+          if (expanded.has(x.word)) restoredDetails.push(open(li, x, queryExample(x.original), queryCaveats));
         }
         if (index < rows.length) results.append(more);
         else {
@@ -973,7 +966,8 @@ window.songSheet = (() => {
             li.lastChild.remove();
             expanded.delete(x.word);
             li.querySelector(".w").setAttribute("aria-expanded", "false");
-          } else open(li, x, queryCaveats);
+            li.querySelector(".w").removeAttribute("aria-controls");
+          } else open(li, x, queryExample(x.original), queryCaveats);
           persist();
         }
         const copy = e.target.closest(".duplicate");
@@ -988,6 +982,17 @@ window.songSheet = (() => {
       );
       more.onclick = () => append();
       append(restoring ? Math.max(32, resume.index || 0) : 32);
+      if (explore) results.append(explore);
+      if (canEcho) {
+        const button = document.createElement("button");
+        button.className = "ghost";
+        button.textContent = "Try vowel echoes";
+        button.onclick = () => {
+          $("#focusSound").value = "Vowel echoes";
+          $("#focusSound").dispatchEvent(new Event("change"));
+        };
+        results.append(button);
+      }
       if (more.isConnected) listener.observe(more);
       window.deviceHealth?.measure(performance.now() - started);
       if (restoring) {
@@ -1132,24 +1137,36 @@ window.songSheet = (() => {
       return queryEnd.map(strip).join(" ") + " within " + x.adjustedWord.map(strip).join(" ");
     return queryEnd.map(strip).join(" ") + " → " + wordEnd.map(strip).join(" ");
   }
-  async function open(li, x, queryCaveats = []) {
+  async function open(li, x, queryHint, queryCaveats = []) {
     expanded.add(x.word);
-    li.querySelector(".w").setAttribute("aria-expanded", "true");
+    const trigger = li.querySelector(".w");
     const info = document.createElement("div");
     info.className = "info";
+    info.id = `rhyme-details-${li.value}`;
+    trigger.setAttribute("aria-expanded", "true");
+    trigger.setAttribute("aria-controls", info.id);
     li.append(info);
-    const { tail, strip, isV, W } = soundData();
+    const { W, tail, strip, isV } = soundData();
     const documented = W.lex.informalWords.get(x.word) || W.lex.reviewedWords.get(x.word);
-    function describe(ph) {
-      const hint=readingExample(x.word,ph);
-      const source=documented&&[documented.phones,...(documented.alternate_phones||[])].includes(ph.join(" "))
-        ? documented.source : x.record.conf==="dict"&&(documented||W.lex.contextual[x.word]||W.lex.supplements[x.word]) ? readingSource(x.word,ph) : "";
-      return (hint?esc(hint)+" · ":"")+phones(ph)+(source?" · "+esc(source):"");
+    const endingStress = SoundSearch.stress(tail(x.adjustedWord));
+    const lengthLabel = { 2: "double", 3: "triple" }[endingStress.length];
+    const endingLabel = [];
+    if (x.strength === 100 && endingStress) {
+      if (/^[12]$/.test(endingStress)) endingLabel.push("masculine");
+      else if (/^[12]0+$/.test(endingStress)) endingLabel.push("feminine");
+      else if (/^0+$/.test(endingStress)) endingLabel.push("unstressed");
+      if (lengthLabel) endingLabel.push(lengthLabel);
     }
-    const tailCount = soundData().tail(x.raw).filter(soundData().isV).length;
-    const classification =
-      { 1: "masculine", 2: "double", 3: "triple" }[tailCount] ||
-      "multisyllabic";
+    const example = ph => readingExample(x.word, ph);
+    function describe(ph) {
+      const hint = example(ph);
+      const source = documented && [documented.phones,...(documented.alternate_phones||[])].includes(ph.join(" "))
+        ? " · " + documented.source
+        : x.record.conf === "dict" && (documented || W.lex.supplements[x.word] || W.lex.contextual[x.word])
+          ? " · " + readingSource(x.word, ph) : "";
+      return (hint ? esc(hint) + " · " : "") + phones(ph) + esc(source);
+    }
+    const alternatives = x.record.prons.filter(p => p !== x.raw);
     const why = x.strength
       ? x.type + " · " + x.strength + "/100 · " + matchSounds(x, tail, strip, isV)
       : "Meaning association only";
@@ -1163,6 +1180,7 @@ window.songSheet = (() => {
       esc(why) +
       "</strong><br>" +
       (x.strength && queryCaveats.length ? esc(queryCaveats.join(" ")) + "<br>" : "") +
+      (x.dropped ? "Uses a reading of your search without the final " + esc(x.dropped) + " sound.<br>" : "") +
       (["Cluster", "Rap"].includes(value("accent")) && x.adjustedQuery.length < x.original.length
         ? "Search omits final " + esc(x.original.at(-1)) + " in this sound adjustment.<br>" : "") +
       (["Cluster", "Rap"].includes(value("accent")) && x.adjustedWord.length < x.raw.length
@@ -1172,19 +1190,18 @@ window.songSheet = (() => {
         ? "Adjusted search · " + phones(x.original) + " → " + phones(x.adjustedQuery) + "<br>"
         : "") +
       (x.regional && x.adjustedWord.join(" ") !== x.raw.join(" ")
-        ? "Adjusted result · " + phones(x.adjustedWord) + "<br>Dictionary · "
+        ? "Adjusted result · " + phones(x.adjustedWord) + "<br>Original · "
         : "") +
+      (x.strength && queryHint ? "Search as in “" + esc(queryHint) + "”<br>" : "") +
       '<span class="pronunciation" title="Estimated syllable breaks">' +
-      describe(x.raw) + "</span><br>" +
-      (x.record.prons.some(p => p !== x.raw)
-        ? "Other readings · " + x.record.prons.filter(p => p !== x.raw).map(describe).join("<br>") + "<br>"
-        : "") +
-      meter +
+      describe(x.raw) +
+      "</span><br>" +
+      (meter || "No vowel in this reading") +
+      endingLabel.map(label => " · " + label).join("") +
       (x.type === "Unstressed ending" ? " · No stressed vowel in either reading" : "") +
       (x.emphasized ? "<br>" + esc(StressReview.emphasis(x))
         : x.reducedShift ? "<br>One reading needs extra stress on a weak vowel to fit." : "") +
       (StressReview.detail(x,strip) ? "<br>" + esc(StressReview.detail(x,strip)) : "") +
-      (x.strength === 100 ? " · " + classification : "") +
       (x.mosaic || x.crossWord
         ? "<br>Compound rhyme · " + x.m + " syllables match across words in " +
           (x.mosaic && x.crossWord ? "both readings" : x.mosaic ? "the result" : "your search")
@@ -1197,10 +1214,14 @@ window.songSheet = (() => {
       (x.uncertainBoundary ? "<br>Recorded expression boundary is uncertain; no unsupported strict span is inferred." : "") +
       (x.shared > 1
         ? " · " + x.shared + " matching ending vowels (" +
-          esc(x.adjustedWord.filter(soundData().isV).slice(-x.shared).map(strip).join(" ")) + ")"
+          esc(x.adjustedWord.filter(soundData().isV).slice(-x.shared)
+            .map(strip).join(" ")) + ")"
         : "") +
       "<br>" +
-      esc(x.record.pos.map(p => ({n:"noun", v:"verb", adj:"adjective", adv:"adverb", interj:"interjection"})[p] || p).join(", ")) +
+      (alternatives.length
+        ? "Other readings · " + alternatives.map(describe).join("<br>") + "<br>"
+        : "") +
+      esc(x.record.pos.map(pos => partNames[pos] || pos).join(", ")) +
       " · " +
       esc(
         x.record.conf === "line"
@@ -1208,7 +1229,7 @@ window.songSheet = (() => {
           : x.record.conf === "phrase"
             ? "Phrase · combined reading"
             : x.record.conf === "dict"
-              ? W.lex.contractions.readings[x.word]?.source || (documented && [documented.phones,...(documented.alternate_phones||[])].includes(x.raw.join(" ")) ? documented.source : null) || W.lex.rare.get(x.word)?.source || readingSource(x.word,x.raw)
+              ? W.lex.contractions.readings[x.word]?.source ?? (documented && [documented.phones,...(documented.alternate_phones||[])].includes(x.raw.join(" ")) ? documented.source : null) ?? W.lex.rare.get(x.word)?.source ?? readingSource(x.word,x.raw)
               : "Derived reading",
       ) +
       (x.genreWord ? "<br>" + esc(value("genre")) + " vocabulary · " + esc(x.genreWord) + " (+3 points)" : "") +

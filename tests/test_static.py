@@ -943,9 +943,10 @@ def test_mood_and_unusual_phones(browser, site_url):
     pg.close()
 
 
-def test_empty_result_exploration_is_manual(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_empty_result_exploration_is_manual(browser, site_url, scope):
     pg=browser.new_page()
-    pg.goto(site_url+"?w=wonderful")
+    pg.goto(site_url+scope+"?w=wonderful")
     expect(pg.locator("#exploreSounds")).to_be_visible(timeout=30000)
     assert pg.locator("#range").input_value()=="24"
     pg.click("#exploreSounds")
@@ -975,9 +976,10 @@ def test_long_lyrics_and_leading_typo(browser, site_url):
     pg.close()
 
 
-def test_sparse_result_widens_in_steps(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_sparse_result_widens_in_steps(browser, site_url, scope):
     pg=browser.new_page()
-    pg.goto(site_url+"?w=wolf")
+    pg.goto(site_url+scope+"?w=wolf")
     expect(pg.locator("#exploreSounds")).to_be_visible(timeout=30000)
     expect(pg.locator("[data-w=wool]")).to_have_count(0)
     pg.click("#exploreSounds")
@@ -2111,9 +2113,10 @@ def test_multisyllable_personal_lines_offline(browser, site_url, scope):
     page.close()
 
 
-def test_stress_and_vowelless_details_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_stress_and_vowelless_details_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=the")
+    page.goto(site_url + scope + "?w=the")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
 
@@ -3304,10 +3307,11 @@ def test_reading_examples_offline(browser, site_url):
     page.close()
 
 
-def test_context_examples_for_stress_pairs_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_context_examples_for_stress_pairs_offline(browser, site_url, scope):
     with browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True) as context:
         page = context.new_page()
-        page.goto(site_url + "?w=project")
+        page.goto(site_url + scope + "?w=project")
         page.wait_for_function("navigator.serviceWorker.controller !== null")
         expect(page.locator("#status strong")).to_have_text("project", timeout=30000)
         context.set_offline(True)
@@ -13903,4 +13907,44 @@ def test_common_shortlist_membership_and_order_across_queries_p295(browser,site_
         expect(page.locator(".result-views")).to_be_hidden()
         assert page.locator("#results .w").count() > 0
         expect(page.locator('[data-rhyme-view="all"]')).to_have_attribute("aria-pressed","true")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_result_details_associated_with_each_trigger_and_list_p296(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        first=page.locator('#results .w[data-w="regret"]')
+        second=page.locator('#results .w[data-w="debt"]')
+        expect(first).to_have_attribute("aria-expanded","false")
+        first.tap();second.tap()
+        pairs=[]
+        for trigger in [first,second]:
+            expect(trigger).to_have_attribute("aria-expanded","true")
+            id_=trigger.get_attribute("aria-controls")
+            assert id_,trigger.get_attribute("data-w")
+            info=page.locator("#"+id_)
+            expect(info).to_be_visible()
+            assert info.locator("..").locator(".w").get_attribute("data-w")==trigger.get_attribute("data-w")
+            pairs.append(id_)
+        assert len(set(pairs))==2
+        assert page.locator("#results .rhyme-list[role=list]").count()==page.locator("#results .rhyme-list").count()>0
+        first.tap()
+        expect(first).to_have_attribute("aria-expanded","false")
+        assert first.get_attribute("aria-controls") is None
+        expect(page.locator("#"+pairs[0])).to_have_count(0)
+        expect(page.locator("#"+pairs[1])).to_be_visible()
+        first.tap()
+        id_=first.get_attribute("aria-controls")
+        assert id_ and page.locator("#"+id_).count()==1
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        for trigger in [first,second]:
+            expect(trigger).to_have_attribute("aria-expanded","true")
+            updated=trigger.get_attribute("aria-controls")
+            assert updated and page.locator("#"+updated).count()==1
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
