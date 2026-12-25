@@ -12315,6 +12315,8 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
     assert set(deltas)=={4,5}
     review_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p274-delta.json").read_text()) if r["format"]==fmt}
     assert set(review_deltas)=={6}
+    british_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p275-delta.json").read_text()) if r["format"]==fmt}
+    assert set(british_deltas)=={5}
     with browser.new_context(viewport={"width":320,"height":780},service_workers="block") as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
@@ -12328,6 +12330,17 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
             return out;
         }""",pages)
         for index,(observed,expected) in enumerate(zip(result,reference["rows"],strict=True)):
+            british=british_deltas.get(index)
+            if british:
+                assert british["query"]==expected["query"] and british["options"]==expected["options"]
+                assert british["before"]==deltas[index]["after"] and british["original_digest"]==deltas[index]["current_digest"]
+                assert not british["prior_rows"]
+                inserted=british["current_rows"]
+                assert [r["row"][0] for r in inserted]==["organising","analysing"]
+                assert len(observed)==british["after"] and all(observed[r["index"]]==r["row"] for r in inserted)
+                assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==british["current_digest"]
+                positions={r["index"] for r in inserted}
+                observed=[r for j,r in enumerate(observed) if j not in positions]
             review=review_deltas.get(index)
             if review:
                 assert review["query"]==expected["query"] and review["options"]==expected["options"]
@@ -13088,3 +13101,35 @@ def test_common_source_reviewed_readings_p274(browser,site_url,scope):
             if((await exact(a)).includes(b)||(await exact(b)).includes(a))throw Error("False strict rhyme "+a+"/"+b);
           if(verifiedResultWord("lmao"))throw Error("Unverified abbreviation admitted");
         }""")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_british_spellings_source_review_p275(browser,site_url,scope):
+    from pathlib import Path
+    rows=json.loads((Path(ROOT)/"docs/british-reading-p275.json").read_text())
+    assert len(rows)==18
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=tumour")
+        expect(page.locator("#status strong")).to_have_text("tumour",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async rows=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const row of rows){
+            const w=row.word,a=W.info.get(w),b=W.info.get(row.counterpart),source=W.lex.reviewedWords.get(w);
+            if(a.conf!=="dict"||b.conf!=="dict"||a.freq!==row.freq||!verifiedResultWord(w)||
+              JSON.stringify(a.prons.map(p=>p.join(" ")))!==JSON.stringify(row.phones)||
+              JSON.stringify(b.prons)!==JSON.stringify(a.prons)||
+              source?.url!==row.url||!source?.meaning||!source?.register.includes("British spelling"))
+              throw Error("British spelling not independently verified "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return result.rows.map(r=>r.word);
+          }
+          for(const [a,b] of [["tumour","rumor"],["flavours","favors"],["saviour","behavior"],
+              ["criticise","criticize"],["analysing","analyzing"],["specialised","specialized"],
+              ["calibre","caliber"],["litres","meters"],["labourers","laborers"]])
+            if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
+        }""",rows)

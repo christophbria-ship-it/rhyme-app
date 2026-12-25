@@ -1,0 +1,140 @@
+[
+  {
+    "format": "primary",
+    "index": 5,
+    "query": "timing",
+    "options": {
+      "kind": "Words",
+      "accent": "Sung"
+    },
+    "before": 597,
+    "after": 599,
+    "original_digest": "61473aead646eb8430c618f76b814c6938008759757609c4e041e6e1838250d5",
+    "current_digest": "5af048529601bd562cb52c021b058fcc71514eb0e402323e65cda9ff102ca6d8",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 169,
+        "row": [
+          "organising",
+          53,
+          60.0115,
+          [
+            "AO1",
+            "R",
+            "G",
+            "AH0",
+            "N",
+            "AY2",
+            "Z",
+            "IH0",
+            "NG"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      },
+      {
+        "index": 196,
+        "row": [
+          "analysing",
+          53,
+          59.647,
+          [
+            "AE1",
+            "N",
+            "AH0",
+            "L",
+            "AY2",
+            "Z",
+            "IH0",
+            "NG"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 5,
+    "query": "timing",
+    "options": {
+      "kind": "Words",
+      "accent": "Sung"
+    },
+    "before": 597,
+    "after": 599,
+    "original_digest": "61473aead646eb8430c618f76b814c6938008759757609c4e041e6e1838250d5",
+    "current_digest": "5af048529601bd562cb52c021b058fcc71514eb0e402323e65cda9ff102ca6d8",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 169,
+        "row": [
+          "organising",
+          53,
+          60.0115,
+          [
+            "AO1",
+            "R",
+            "G",
+            "AH0",
+            "N",
+            "AY2",
+            "Z",
+            "IH0",
+            "NG"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      },
+      {
+        "index": 196,
+        "row": [
+          "analysing",
+          53,
+          59.647,
+          [
+            "AE1",
+            "N",
+            "AH0",
+            "L",
+            "AY2",
+            "Z",
+            "IH0",
+            "NG"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  }
+]

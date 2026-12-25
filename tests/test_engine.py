@@ -1138,3 +1138,24 @@ def test_common_source_reviewed_readings_p274(engine):
     for a,b in [("hoodie","foodie"),("ramen","amen"),("mixtape","tape"),("fracking","faking")]:
         assert a not in exact(b) and b not in exact(a),(a,b)
     assert not engine.verified_result_word("lmao")
+
+
+def test_british_spellings_source_review_p275(engine):
+    import json
+    from pathlib import Path
+    from build_index import REVIEWED_WORDS
+    rows=json.loads((Path(__file__).resolve().parents[1]/"docs/british-reading-p275.json").read_text())
+    assert len(rows)==18 and sum(r["prior"]!=r["phones"] for r in rows)==13
+    for r in rows:
+        w,us=r["word"],r["counterpart"]
+        a,b=engine.info[w],engine.info[us]
+        assert a["prons"]==b["prons"]==r["phones"]
+        assert a["conf"]==b["conf"]=="dict" and engine.verified_result_word(w)
+        assert a["freq"]==r["freq"] and w not in engine.lookup_aliases
+        assert REVIEWED_WORDS[w]["url"]==r["url"] and "British spelling" in REVIEWED_WORDS[w]["register"]
+        assert REVIEWED_WORDS[w]["meaning"]
+    def exact(w):return words(engine.rhymes(w,verified_words=True,limit=5000),"perfect")
+    for a,b in [("tumour","rumor"),("flavours","favors"),("saviour","behavior"),
+                ("criticise","criticize"),("analysing","analyzing"),("specialised","specialized"),
+                ("calibre","caliber"),("litres","meters"),("labourers","laborers")]:
+        assert a in exact(b) and b in exact(a),(a,b)

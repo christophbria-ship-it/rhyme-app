@@ -6552,5 +6552,192 @@
     "meaning": "A tendency toward favorable or constructive attitudes.",
     "source": "Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/pronunciation/english/positivity"
+  },
+  "organising": {
+    "phones": "AO1 R G AH0 N AY2 Z IH0 NG",
+    "pos": [
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Arranging things, events or people systematically.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict organizing",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/organizing"
+  },
+  "analysed": {
+    "phones": "AE1 N AH0 L AY2 Z D",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Examined in detail.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict analyzed",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/analysed"
+  },
+  "analyse": {
+    "phones": "AE1 N AH0 L AY2 Z",
+    "pos": [
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Examine something systematically to understand it.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict analyze",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/analyse"
+  },
+  "specialised": {
+    "phones": "S P EH1 SH AH0 L AY2 Z D",
+    "pos": [
+      "adj",
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Focused on a specific field or function.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict specialized",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/specialized"
+  },
+  "characterised": {
+    "phones": "K EH1 R AH0 K T ER0 AY2 Z D",
+    "pos": [
+      "adj",
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Described or distinguished by particular features.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict characterized",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/characterized"
+  },
+  "tumour": {
+    "phones": "T UW1 M ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "An abnormal mass of tissue.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict tumor",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/tumour"
+  },
+  "flavours": {
+    "phones": "F L EY1 V ER0 Z",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Distinct tastes or varieties; also adds taste to something.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict flavors",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/flavour"
+  },
+  "civilisation": {
+    "phones": "S IH2 V AH0 L IH0 Z EY1 SH AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "An organized human society and its culture.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict civilization",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/civilization"
+  },
+  "saviour": {
+    "phones": "S EY1 V Y ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Someone who rescues another from danger or difficulty.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict savior",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/saviour"
+  },
+  "behavioural": {
+    "phones": "B IH0 HH EY1 V Y ER0 AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Relating to how someone or something acts.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict behavioral",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/behavioural",
+    "alternate_phones": [
+      "B IY0 HH EY1 V Y ER0 AH0 L"
+    ]
+  },
+  "chilli": {
+    "phones": "CH IH1 L IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "A pungent pepper.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict chili",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/chilli"
+  },
+  "analysing": {
+    "phones": "AE1 N AH0 L AY2 Z IH0 NG",
+    "pos": [
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Examining something in detail.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict analyzing",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/analysing"
+  },
+  "litres": {
+    "phones": "L IY1 T ER0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Metric units of volume, each equal to 1,000 millilitres.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict liters",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/litre"
+  },
+  "calibre": {
+    "phones": "K AE1 L AH0 B ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Quality or ability; also a measure of bore diameter.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict caliber",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/calibre"
+  },
+  "organisers": {
+    "phones": "AO1 R G AH0 N AY2 Z ER0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "People or tools that arrange things or events.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict organizers",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/organizer"
+  },
+  "criticise": {
+    "phones": "K R IH1 T IH0 S AY2 Z",
+    "pos": [
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Express disapproval or evaluate critically.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict criticize",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/criticize"
+  },
+  "organisational": {
+    "phones": "AO2 R G AH0 N AH0 Z EY1 SH AH0 N AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Relating to how a group or activity is organized.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict organizational",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/organizational"
+  },
+  "labourers": {
+    "phones": "L EY1 B ER0 ER0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Workers whose jobs mainly involve physical work.",
+    "source": "Cambridge Dictionary spelling equivalence; CMUdict laborers",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/labourer"
   }
 }
