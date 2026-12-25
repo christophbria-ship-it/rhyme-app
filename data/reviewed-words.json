@@ -11587,5 +11587,120 @@
     ],
     "previous_phones": "JH UW1 AH0 L D",
     "regular_spelling": "single-l"
+  },
+  "admin": {
+    "phones": "AE1 D M IH0 N",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Informal English",
+    "meaning": "Administration, an administrator, or relating to administrative work.",
+    "source": "Cambridge Dictionary; unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/admin"
+  },
+  "admins": {
+    "phones": "AH0 D M IH1 N Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal English",
+    "meaning": "Plural of admin in the sense of an administrator.",
+    "source": "Cambridge Dictionary (plural in usage example); unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/admin",
+    "alternate_phones": [
+      "AE1 D M IH0 N Z"
+    ]
+  },
+  "reperfusion": {
+    "phones": "R EH2 P ER0 F Y UW1 ZH AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Medical term",
+    "meaning": "Restoration of circulation to tissue after its blood supply was interrupted.",
+    "source": "Cambridge Dictionary; unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/reperfusion"
+  },
+  "reconnect": {
+    "phones": "R IY0 K AH0 N EH1 K T",
+    "pos": [
+      "v"
+    ],
+    "register": "General English",
+    "meaning": "To establish contact or a connection again.",
+    "source": "Cambridge Dictionary; unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/reconnect"
+  },
+  "reconnects": {
+    "phones": "R IY0 K AH0 N EH1 K T S",
+    "pos": [
+      "v"
+    ],
+    "register": "General English",
+    "meaning": "Third-person singular of reconnect.",
+    "source": "Cambridge Dictionary (regular verb inflection); unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/reconnect"
+  },
+  "whereby": {
+    "phones": "W EH0 R B AY1",
+    "pos": [
+      "adv",
+      "conj"
+    ],
+    "register": "General English",
+    "meaning": "By means of which something happens.",
+    "source": "Cambridge Dictionary; unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/whereby",
+    "alternate_phones": [
+      "HH W EH0 R B AY1"
+    ]
+  },
+  "drive-by": {
+    "phones": "D R AY1 V B AY1",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "An incident involving a passing vehicle; also describing a hurried or fleeting action.",
+    "source": "Cambridge Dictionary; unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/drive-by"
+  },
+  "criss-cross": {
+    "phones": "K R IH1 S K R AO1 S",
+    "pos": [
+      "adj",
+      "adv",
+      "n",
+      "v"
+    ],
+    "register": "General English",
+    "meaning": "Intersecting repeatedly, in intersecting directions, or an intersecting pattern.",
+    "source": "Collins (explicit variant of crisscross); WordNet closed spelling all four tags; unchanged CMUdict readings",
+    "url": "https://www.collinsdictionary.com/dictionary/english/criss-cross"
+  },
+  "bake-offs": {
+    "phones": "B EY1 K AO1 F S",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "Plural of bake-off, a competitive baking event.",
+    "source": "Cambridge Dictionary (generic bakeoff, hyphenated variant and regular plural); unchanged CMUdict readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/bakeoff"
+  },
+  "get-well": {
+    "phones": "G EH1 T W EH1 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Expressing hope for recovery from illness.",
+    "source": "Collins Dictionary; unchanged CMUdict readings",
+    "url": "https://www.collinsdictionary.com/dictionary/english/get-well",
+    "alternate_phones": [
+      "G EH1 T HH W EH1 L"
+    ]
   }
 }

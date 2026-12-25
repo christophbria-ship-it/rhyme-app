@@ -1,0 +1,471 @@
+{
+  "words": 251515,
+  "all_non_record_fields_exact": true,
+  "only_pos_changes": true,
+  "records": {
+    "admin": {
+      "before": {
+        "syl": 2,
+        "freq": 3.92,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "D",
+              "M"
+            ],
+            [
+              "N"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "AE1 D M IH0 N"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.92,
+        "conf": "dict",
+        "pos": [
+          "adj",
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "D",
+              "M"
+            ],
+            [
+              "N"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "AE1 D M IH0 N"
+        ]
+      }
+    },
+    "admins": {
+      "before": {
+        "syl": 2,
+        "freq": 3.04,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "N",
+              "Z"
+            ]
+          ],
+          [
+            [
+              "D",
+              "M"
+            ],
+            [
+              "N",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "AH0 D M IH1 N Z",
+          "AE1 D M IH0 N Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.04,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "N",
+              "Z"
+            ]
+          ],
+          [
+            [
+              "D",
+              "M"
+            ],
+            [
+              "N",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "AH0 D M IH1 N Z",
+          "AE1 D M IH0 N Z"
+        ]
+      }
+    },
+    "bake-offs": {
+      "before": {
+        "syl": 2,
+        "freq": 3.52,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "F",
+              "S"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "B EY1 K AO1 F S"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.52,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "F",
+              "S"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "B EY1 K AO1 F S"
+        ]
+      }
+    },
+    "criss-cross": {
+      "before": {
+        "syl": 2,
+        "freq": 2.98,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "S"
+            ]
+          ]
+        ],
+        "len": 11,
+        "prons": [
+          "K R IH1 S K R AO1 S"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.98,
+        "conf": "dict",
+        "pos": [
+          "adj",
+          "adv",
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "S"
+            ]
+          ]
+        ],
+        "len": 11,
+        "prons": [
+          "K R IH1 S K R AO1 S"
+        ]
+      }
+    },
+    "drive-by": {
+      "before": {
+        "syl": 2,
+        "freq": 5.12,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "D R AY1 V B AY1"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 5.12,
+        "conf": "dict",
+        "pos": [
+          "adj",
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "D R AY1 V B AY1"
+        ]
+      }
+    },
+    "get-well": {
+      "before": {
+        "syl": 2,
+        "freq": 5.84,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ]
+          ],
+          [
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "G EH1 T W EH1 L",
+          "G EH1 T HH W EH1 L"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 5.84,
+        "conf": "dict",
+        "pos": [
+          "adj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ]
+          ],
+          [
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "G EH1 T W EH1 L",
+          "G EH1 T HH W EH1 L"
+        ]
+      }
+    },
+    "reconnect": {
+      "before": {
+        "syl": 3,
+        "freq": 3.17,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "K",
+              "T"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "R IY0 K AH0 N EH1 K T"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 3.17,
+        "conf": "dict",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "K",
+              "T"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "R IY0 K AH0 N EH1 K T"
+        ]
+      }
+    },
+    "reconnects": {
+      "before": {
+        "syl": 3,
+        "freq": 2.04,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "K",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "R IY0 K AH0 N EH1 K T S"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 2.04,
+        "conf": "dict",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "K",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "R IY0 K AH0 N EH1 K T S"
+        ]
+      }
+    },
+    "reperfusion": {
+      "before": {
+        "syl": 4,
+        "freq": 2.2,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "ZH"
+            ],
+            [
+              "N"
+            ]
+          ]
+        ],
+        "len": 11,
+        "prons": [
+          "R EH2 P ER0 F Y UW1 ZH AH0 N"
+        ]
+      },
+      "after": {
+        "syl": 4,
+        "freq": 2.2,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "ZH"
+            ],
+            [
+              "N"
+            ]
+          ]
+        ],
+        "len": 11,
+        "prons": [
+          "R EH2 P ER0 F Y UW1 ZH AH0 N"
+        ]
+      }
+    },
+    "whereby": {
+      "before": {
+        "syl": 2,
+        "freq": 3.74,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "W EH0 R B AY1",
+          "HH W EH0 R B AY1"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.74,
+        "conf": "dict",
+        "pos": [
+          "adv",
+          "conj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "W EH0 R B AY1",
+          "HH W EH0 R B AY1"
+        ]
+      }
+    }
+  }
+}
