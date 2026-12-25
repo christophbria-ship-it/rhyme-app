@@ -1,0 +1,54 @@
+{
+  "browser": "158.0.8127.0",
+  "protocol": "Actual paired cold compact builds, alternating order, 360px 4x CPU proxy, loopback without network throttling; timing to confirmed input and two-frame opportunity after first result.",
+  "rows": [
+    {
+      "trial": 1,
+      "variant": "baseline",
+      "input_ms": 2089.6,
+      "result_frame_ms": 11159.4,
+      "rows": 32,
+      "page_errors": []
+    },
+    {
+      "trial": 1,
+      "variant": "candidate",
+      "input_ms": 2916,
+      "result_frame_ms": 11492,
+      "rows": 32,
+      "page_errors": []
+    },
+    {
+      "trial": 2,
+      "variant": "candidate",
+      "input_ms": 1869.7,
+      "result_frame_ms": 8712.3,
+      "rows": 32,
+      "page_errors": []
+    },
+    {
+      "trial": 2,
+      "variant": "baseline",
+      "input_ms": 2089,
+      "result_frame_ms": 10139.7,
+      "rows": 32,
+      "page_errors": []
+    },
+    {
+      "trial": 3,
+      "variant": "baseline",
+      "input_ms": 1883.4,
+      "result_frame_ms": 9552.1,
+      "rows": 32,
+      "page_errors": []
+    },
+    {
+      "trial": 3,
+      "variant": "candidate",
+      "input_ms": 2002.6,
+      "result_frame_ms": 9598,
+      "rows": 32,
+      "page_errors": []
+    }
+  ]
+}

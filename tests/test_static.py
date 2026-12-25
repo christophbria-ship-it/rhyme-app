@@ -14600,3 +14600,33 @@ def test_compact_keys_match_frozen_reference_p316(browser,site_url):
         }''')
         assert result["corpusCount"]>=260830
         assert result["count"]==result["corpusCount"]+20
+
+
+def test_fused_compact_decoder_reads_every_packed_record_p317(browser,site_url):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+"phone/?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate('''async()=>{
+          const {W}=soundData();
+          const manifest=await (await fetch("data/manifest.json")).json();
+          let count=0,readings=0;
+          for(let i=0;i<manifest.shards;i++){
+            const packed=await (await fetch("data/words-"+i+".json")).json();
+            for(const [w,syl,freq,pos,raw,cf] of packed){
+              const expected=raw.split("|").map(code=>[...code].map(c=>manifest.phones[c]));
+              const data=W.info.get(w);
+              if(!data||W.words[count]!==w||data.syl!==syl||data.freq!==freq||
+                 data.len!==w.length||data.conf!==["dict","derived","g2p"][cf||0]||
+                 JSON.stringify(data.pos)!==JSON.stringify(pos?pos.split(","):[])||
+                 JSON.stringify(data.prons)!==JSON.stringify(expected))
+                throw Error("Decoded record mismatch "+w);
+              count++;readings+=expected.length;
+            }
+          }
+          return {count,readings,words:manifest.words,infoSize:W.info.size};
+        }''')
+        assert result["count"]==result["words"]==result["infoSize"]
+        assert result["count"]>=251515 and result["readings"]>=260830

@@ -155,11 +155,6 @@ async function buildDictionary(){
   const idx={perfect:new Map(),family:new Map(),asson:new Map(),conson:new Map(),echo:new Map()};
   const groups=new Map(),positions=new Map(),suffixIndexes=new Map();
   const confidence=["dict","derived","g2p"];
-  function decode(reading){
-    const ph=new Array(reading.length);
-    for(let i=0;i<ph.length;i++)ph[i]=man.phones[reading[i]];
-    return ph;
-  }
   function bucket(map,key,id){
     let ids=map.get(key);
     if(!ids)map.set(key,ids=[id]);
@@ -225,13 +220,15 @@ async function buildDictionary(){
       }
       if(!positions.has(pos))positions.set(pos,pos?pos.split(","):[]);
       const encoded=raw.includes("|")?raw.split("|"):[raw];
-      const pl=encoded.map(decode);
+      const pl=new Array(encoded.length);
       info.set(w,{syl,freq,pos:positions.get(pos),len:w.length,prons:pl,segs:null,conf:confidence[cf||0]});
-      for(let reading=0;reading<pl.length;reading++){
-        const ph=pl[reading];
+      for(let reading=0;reading<encoded.length;reading++){
+        const code=encoded[reading],ph=pl[reading]=new Array(code.length);
         let primary=-1,secondary=-1,weak=-1,previous=-1,lastVowel=-1;
-        for(let i=0;i<ph.length;i++){
-          const phone=ph[i];
+        // Decode and locate the same stress/vowel boundaries in a single pass.
+        // No new cache or shared mutable pronunciation arrays.
+        for(let i=0;i<code.length;i++){
+          const phone=ph[i]=man.phones[code[i]];
           switch(phone[phone.length-1]){
             case "1":primary=i;break;
             case "2":secondary=i;break;
