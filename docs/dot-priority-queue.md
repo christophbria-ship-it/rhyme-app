@@ -370,4 +370,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 287 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P395 — three held forms resolved with direct dictionary and source-backed alternatives; five records, all historical cohorts exact. |
 | 288 | Owner-private preview update | Complete P396 — owner-private v5 exact fully green P388, 1369 hosted and 20 migration steps, same AI/origin; main untouched. |
 | 289 | 7.5 / 10.3 / 14.17 | Partial P397 — bounded four-entry ordinary repeat-query UI cache, 72 repeat hits, 150 paired exact rendered comparisons, six repeat medians better, independent miss/heap controls. |
-| 290 | 7.5 / 10.3 / 17.14 / 14.17 | Distinct candidate: hoist exact query-root/string work from every scored reading, defer parts allocation until lexical eligibility; verify exact ordered outputs and repeat timing before retention. |
+| 290 | 7.5 / 10.3 / 17.14 / 14.17 | Partial P398 — retain primary ranking-invariant reduction (all three total medians improve); compact rejected and restored exactly, 246 full response pairs identical. |
+| 291 | 2.1 | Audit the full P291 recorded public Wiktionary revision timestamps against the original phrase-bank commit date; distinguish historical-version candidates and current revisions, preserve attribution/history and raw inputs. |

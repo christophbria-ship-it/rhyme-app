@@ -681,6 +681,10 @@ window.SoundSearch = (() => {
       }
     }
     if (!last || !variants.length || (openingMissing && mode === "Rhymes only")) return result;
+    // The submitted root is invariant across all candidates and readings.
+    // Preserve the identical spelling rule without repeating it per match.
+    const wordRoot = w => w.replace(/(?:'s|s'|es|s)$/, "");
+    const queryRoot = last.length >= 4 ? wordRoot(last) : null;
     const active =
       result.activePerformance ? [result.activePerformance.phones] :
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
@@ -897,7 +901,7 @@ window.SoundSearch = (() => {
       for (const [word, record] of o.kind === "My lyric lines" ? personal : pool) {
         const phrase = record.conf === "phrase" || record.conf === "line";
         if (o.kind === "My lyric lines" && record.conf !== "line") continue;
-        const parts = record.tokens || word.split(" ");
+
         if (
           !phrase &&
           !verifiedResultWord(word) &&
@@ -912,6 +916,8 @@ window.SoundSearch = (() => {
               W.lex.reviewedWords.get(word)?.possessive_of)))
         )
           continue;
+        const parts = record.tokens || (word.includes(" ") ? word.split(" ") : [word]);
+        const lastPart = parts.at(-1);
         if (
           (!o.names &&
             !phrase &&
@@ -923,7 +929,7 @@ window.SoundSearch = (() => {
           // Only suppress the alternate spelling of the exact submitted or
           // performed expression, not independently authored lyric lines.
           (record.conf !== "line" && selfExpressionForms.has(word)) ||
-          selfEnding(parts.at(-1)) ||
+          selfEnding(lastPart) ||
           (o.clean && hasProfanity(word))
         )
           continue;
@@ -944,6 +950,7 @@ window.SoundSearch = (() => {
         if (mood && !parts.some((t) => mood.has(t))) continue;
         const on = !!themed && parts.some((t) => themed.has(t));
         if (o.only && o.theme && !on) continue;
+        let lexicalVariant;
         for (const raw of record.prons) {
           const ph = adapt(raw);
           let initialMatch = beginning && strip(ph[0]) === initial;
@@ -1151,8 +1158,7 @@ window.SoundSearch = (() => {
           )
             shared++;
           if (shared < vowelMinimum) continue;
-          const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
-          const variant = last.length >= 4 && root(last) === root(parts.at(-1));
+          const variant = lexicalVariant ??= queryRoot !== null && queryRoot === wordRoot(lastPart);
           // Frequency alone overvalues short fragments and abbreviations
           // whose dictionary entries lack a part of speech.
           const shortForm =

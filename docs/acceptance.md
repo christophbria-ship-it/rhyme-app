@@ -3213,3 +3213,18 @@ All six paired repeat medians improved; five of six repeat p95 improved. First-s
 Retain the measured repeated-search improvement without claiming a universal 100ms gate, real A16 performance, battery figures or a passed cold-start goal. Direct offline regression verifies filter-specific keys, current word-bank state, LRU eviction, large/unknown result bypass, fresh authored lyric-line results, free-text reading and mood-theme bypass. Original unchanged UI/scoring workflows are also tested. 445/509;64 open.
 
 Final 15 focused browser checks passed (including cache and eviction, current bank state, personal refresh races, filters/history/theme, initial startup and association separation); 480 core checks passed. All adverse timing observations retained.
+
+### P398 — Hoist exact ranking invariants in primary, reject compact change (7.5 / 10.3 / 17.14 / 14.17, partial)
+
+Distinct from prior echo-key and startup trials: hoist the unchanged submitted-word morphology root from every accepted candidate reading, reuse the final token once per eligible record, cache the lexical variant boolean for multiple readings, and defer plain-word parts allocation until verified lexical eligibility. No changed normalization, ranking arithmetic, thresholds or result membership. Three fresh alternating-order paired 360px/4× offline engine runs in each format, 41 diverse cases per context (246 exact full ordered response pairs including echo, accent, singing, phrases, personal lines, read selection, genre, clean control). Complete JSON response hashes and row counts all equal. [Raw paired evidence](ranking-invariant-p398.json).
+
+| 360px engine format | Baseline totals (ms) | Candidate totals (ms) | Combined median / p95 before→after (ms) |
+|---|---|---|---|
+| Primary | 9945.7 / 6905.6 / 8804.0 | 6398.2 / 6196.7 / 7370.8 | 64.4 / 701.7 → 50.9 / 531.8 |
+| Compact | 7423.8 / 7306.4 / 8602.3 | 7781.8 / 6875.5 / 10199.8 | 54.6 / 841.8 → 52.2 / 871.4 |
+
+Retain primary only: all three total and echo/control group medians improved, combined p95 improved, first echo improved in two of three but regressed in the third (46.4→59.8 ms). Compact total regressed two of three, all three non-echo control medians adverse, and combined p95 adverse. Restored compact exactly rather than retaining an inconsistent change. [Rejected compact patch](rejected-compact-ranking-p398.patch). Final product 286 files, every compact asset byte-identical, all primary data assets identical, only primary sounds.js, index integrity reference and service worker differ. [Exact final manifest evidence](ranking-invariant-assets-p398.json). No device timing or universal 100ms claim.
+
+P390 [hosted run 51831280374](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51831280374) fully green: 470 core,795 offline browser,94 server browser,16 Worker (1,375 total), stress passed (engine cold p95 6.41ms, HTTP cold p99 103.97ms, related p95 927.10ms). P388 preview intentionally remains at the last owner-tested same-origin update until a materially newer completely verified pin. 445/509;64 open.
+
+Final 11 focused browser checks passed, including both direct complete 41-case oracles, original historical accent/singing/echo/five-query and bounded memo tests; all 481 core tests passed. All adverse compact evidence retained. No checklist change.

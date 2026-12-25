@@ -16858,3 +16858,27 @@ def test_bounded_ordinary_search_memo_p397(browser,site_url,scope):
           select.value=select.querySelector('optgroup option').value;
           document.querySelector('#themeToggle').checked=true;}""")
         assert query("light")[0]==query("light")[0]==1
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_ranking_invariant_full_response_p398(browser,site_url,scope):
+    """Keep the complete original response, not just the result count."""
+    from pathlib import Path
+    proof=json.loads((Path(ROOT)/"docs/ranking-invariant-p398.json").read_text())
+    fmt=scope or "primary"
+    cases=next(r["data"] for r in proof if (r["pair"],r["format"],r["variant"])==(1,fmt,"baseline"))
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.evaluate("""async()=>{await SoundSearch.run('love',{focus:'End rhyme',mode:'Related words only'});}""")
+        ctx.set_offline(True)
+        page.evaluate("""async cases=>{
+          const digest=async obj=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode(JSON.stringify(obj)))),v=>v.toString(16).padStart(2,'0')).join('');
+          for(const c of cases){
+            const r=await SoundSearch.run(c.q,{focus:'Vowel echoes',...c.o});
+            if(r.rows.length!==c.count||r.phraseError!==c.phraseError||await digest(r)!==c.sha256)
+              throw Error("Exact ranking response changed "+c.q+" "+JSON.stringify(c.o));
+          }
+        }""",cases)
