@@ -1,0 +1,840 @@
+{
+  "scope": "actual Chromium with local expression-file HTTP 503; not native A16 or physical carrier acceptance",
+  "baseline_commit": "82237b3e7c2af55c228ab2014bccc368f4c30fae",
+  "candidate_source_sha256": {
+    "static/sounds.js": "54362e82028642d34b8f839051ccf0dd54e998286538e82eaeeabdbac2aa04f2",
+    "phone/static/sounds.js": "68eab85fcbf8dd92bc308387be80937fd0254ecfa1c5710af1bd9e4fc25750ba"
+  },
+  "data_assets_unchanged": {
+    "primary": 121,
+    "phone": 121
+  },
+  "baseline": [
+    {
+      "scope": "primary",
+      "initial_attempts": 1,
+      "after_direct": 5,
+      "after_combined": 6,
+      "cases": [
+        {
+          "q": "hm",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "HH",
+              "M"
+            ]
+          ]
+        },
+        {
+          "q": "shh",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "SH"
+            ]
+          ]
+        },
+        {
+          "q": "cat",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "K",
+              "AE1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "night",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "N",
+              "AY1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "fire",
+          "focus": "Vowel echoes",
+          "pron": "1",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "F",
+              "AY1",
+              "ER0"
+            ],
+            [
+              "F",
+              "AY1",
+              "R"
+            ]
+          ]
+        }
+      ],
+      "combined": {
+        "phraseError": true,
+        "offline": false,
+        "related": [
+          [
+            "rat",
+            10.6295
+          ],
+          [
+            "dog",
+            9.75
+          ],
+          [
+            "dogs",
+            9.439499999999999
+          ],
+          [
+            "cats",
+            9.021
+          ],
+          [
+            "pet",
+            9.0075
+          ],
+          [
+            "pets",
+            8.508000000000001
+          ],
+          [
+            "pup",
+            7.914000000000001
+          ],
+          [
+            "hound",
+            7.6305000000000005
+          ],
+          [
+            "paws",
+            7.6305000000000005
+          ],
+          [
+            "fleas",
+            7.1985
+          ],
+          [
+            "animal",
+            6.4935
+          ],
+          [
+            "pussycat",
+            5.7125
+          ],
+          [
+            "rabbit",
+            5.4675
+          ],
+          [
+            "puppy",
+            5.4
+          ],
+          [
+            "kitty",
+            5.373
+          ],
+          [
+            "rabbits",
+            4.968000000000001
+          ],
+          [
+            "puppies",
+            4.9545
+          ],
+          [
+            "kitten",
+            4.914000000000001
+          ],
+          [
+            "kittens",
+            4.684500000000001
+          ],
+          [
+            "canine",
+            4.495500000000001
+          ],
+          [
+            "raccoon",
+            4.4145
+          ],
+          [
+            "kennel",
+            4.266000000000001
+          ],
+          [
+            "feline",
+            4.212000000000001
+          ],
+          [
+            "poodle",
+            4.077
+          ]
+        ],
+        "sound": 0
+      },
+      "ui": {
+        "status": "hm \u00b7 0 results \u00b7 0 syll.\nNo vowel in this reading. Assonance needs a vowel. \u00b7 Phrases unavailable.Retry search",
+        "retry": 1,
+        "attempts": 7,
+        "overflow": false,
+        "sha256": "fc9de232d715897d65ef9b97f8ee0cd2de15e664710d1b0a3eb391ad1bdfca74"
+      },
+      "eligible": {
+        "phraseError": true,
+        "count": 255
+      },
+      "recovery": {
+        "phraseError": false,
+        "count": 284,
+        "digest": "79563afb10c0e87931367d47ef395e2292df109ba1b27b3c4459f90abfe86ed3"
+      }
+    },
+    {
+      "scope": "phone/",
+      "initial_attempts": 1,
+      "after_direct": 5,
+      "after_combined": 6,
+      "cases": [
+        {
+          "q": "hm",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "HH",
+              "M"
+            ]
+          ]
+        },
+        {
+          "q": "shh",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "SH"
+            ]
+          ]
+        },
+        {
+          "q": "cat",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "K",
+              "AE1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "night",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "N",
+              "AY1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "fire",
+          "focus": "Vowel echoes",
+          "pron": "1",
+          "phraseError": true,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "F",
+              "AY1",
+              "ER0"
+            ],
+            [
+              "F",
+              "AY1",
+              "R"
+            ]
+          ]
+        }
+      ],
+      "combined": {
+        "phraseError": true,
+        "offline": false,
+        "related": [
+          [
+            "rat",
+            10.6295
+          ],
+          [
+            "dog",
+            9.75
+          ],
+          [
+            "dogs",
+            9.439499999999999
+          ],
+          [
+            "cats",
+            9.021
+          ],
+          [
+            "pet",
+            9.0075
+          ],
+          [
+            "pets",
+            8.508000000000001
+          ],
+          [
+            "pup",
+            7.914000000000001
+          ],
+          [
+            "hound",
+            7.6305000000000005
+          ],
+          [
+            "paws",
+            7.6305000000000005
+          ],
+          [
+            "fleas",
+            7.1985
+          ],
+          [
+            "animal",
+            6.4935
+          ],
+          [
+            "pussycat",
+            5.7125
+          ],
+          [
+            "rabbit",
+            5.4675
+          ],
+          [
+            "puppy",
+            5.4
+          ],
+          [
+            "kitty",
+            5.373
+          ],
+          [
+            "rabbits",
+            4.968000000000001
+          ],
+          [
+            "puppies",
+            4.9545
+          ],
+          [
+            "kitten",
+            4.914000000000001
+          ],
+          [
+            "kittens",
+            4.684500000000001
+          ],
+          [
+            "canine",
+            4.495500000000001
+          ],
+          [
+            "raccoon",
+            4.4145
+          ],
+          [
+            "kennel",
+            4.266000000000001
+          ],
+          [
+            "feline",
+            4.212000000000001
+          ],
+          [
+            "poodle",
+            4.077
+          ]
+        ],
+        "sound": 0
+      },
+      "ui": {
+        "status": "hm \u00b7 0 results \u00b7 0 syll.\nNo vowel in this reading. Assonance needs a vowel. \u00b7 Phrases unavailable.Retry search",
+        "retry": 1,
+        "attempts": 7,
+        "overflow": false,
+        "sha256": "0c4db9a60a5fa17bf99c760ef6f740203ab6865fae1b2ef48442ba8972fda6d5"
+      },
+      "eligible": {
+        "phraseError": true,
+        "count": 255
+      },
+      "recovery": {
+        "phraseError": false,
+        "count": 284,
+        "digest": "79563afb10c0e87931367d47ef395e2292df109ba1b27b3c4459f90abfe86ed3"
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "scope": "primary",
+      "initial_attempts": 1,
+      "after_direct": 1,
+      "after_combined": 1,
+      "cases": [
+        {
+          "q": "hm",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "HH",
+              "M"
+            ]
+          ]
+        },
+        {
+          "q": "shh",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "SH"
+            ]
+          ]
+        },
+        {
+          "q": "cat",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "K",
+              "AE1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "night",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "N",
+              "AY1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "fire",
+          "focus": "Vowel echoes",
+          "pron": "1",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "F",
+              "AY1",
+              "ER0"
+            ],
+            [
+              "F",
+              "AY1",
+              "R"
+            ]
+          ]
+        }
+      ],
+      "combined": {
+        "phraseError": false,
+        "offline": false,
+        "related": [
+          [
+            "rat",
+            10.6295
+          ],
+          [
+            "dog",
+            9.75
+          ],
+          [
+            "dogs",
+            9.439499999999999
+          ],
+          [
+            "cats",
+            9.021
+          ],
+          [
+            "pet",
+            9.0075
+          ],
+          [
+            "pets",
+            8.508000000000001
+          ],
+          [
+            "pup",
+            7.914000000000001
+          ],
+          [
+            "hound",
+            7.6305000000000005
+          ],
+          [
+            "paws",
+            7.6305000000000005
+          ],
+          [
+            "fleas",
+            7.1985
+          ],
+          [
+            "animal",
+            6.4935
+          ],
+          [
+            "pussycat",
+            5.7125
+          ],
+          [
+            "rabbit",
+            5.4675
+          ],
+          [
+            "puppy",
+            5.4
+          ],
+          [
+            "kitty",
+            5.373
+          ],
+          [
+            "rabbits",
+            4.968000000000001
+          ],
+          [
+            "puppies",
+            4.9545
+          ],
+          [
+            "kitten",
+            4.914000000000001
+          ],
+          [
+            "kittens",
+            4.684500000000001
+          ],
+          [
+            "canine",
+            4.495500000000001
+          ],
+          [
+            "raccoon",
+            4.4145
+          ],
+          [
+            "kennel",
+            4.266000000000001
+          ],
+          [
+            "feline",
+            4.212000000000001
+          ],
+          [
+            "poodle",
+            4.077
+          ]
+        ],
+        "sound": 0
+      },
+      "ui": {
+        "status": "hm \u00b7 0 results \u00b7 0 syll.\nNo vowel in this reading. Assonance needs a vowel.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "01c45981fbb5fc6d1d27ec077854beb84d5cf2333ea97a53f2e72c3f9792e858"
+      },
+      "eligible": {
+        "phraseError": true,
+        "count": 255
+      },
+      "recovery": {
+        "phraseError": false,
+        "count": 284,
+        "digest": "79563afb10c0e87931367d47ef395e2292df109ba1b27b3c4459f90abfe86ed3"
+      }
+    },
+    {
+      "scope": "phone/",
+      "initial_attempts": 1,
+      "after_direct": 1,
+      "after_combined": 1,
+      "cases": [
+        {
+          "q": "hm",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "HH",
+              "M"
+            ]
+          ]
+        },
+        {
+          "q": "shh",
+          "focus": "Assonance",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "SH"
+            ]
+          ]
+        },
+        {
+          "q": "cat",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "K",
+              "AE1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "night",
+          "focus": "Vowel echoes",
+          "pron": "",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "N",
+              "AY1",
+              "T"
+            ]
+          ]
+        },
+        {
+          "q": "fire",
+          "focus": "Vowel echoes",
+          "pron": "1",
+          "phraseError": false,
+          "count": 0,
+          "missing": [],
+          "variants": [
+            [
+              "F",
+              "AY1",
+              "ER0"
+            ],
+            [
+              "F",
+              "AY1",
+              "R"
+            ]
+          ]
+        }
+      ],
+      "combined": {
+        "phraseError": false,
+        "offline": false,
+        "related": [
+          [
+            "rat",
+            10.6295
+          ],
+          [
+            "dog",
+            9.75
+          ],
+          [
+            "dogs",
+            9.439499999999999
+          ],
+          [
+            "cats",
+            9.021
+          ],
+          [
+            "pet",
+            9.0075
+          ],
+          [
+            "pets",
+            8.508000000000001
+          ],
+          [
+            "pup",
+            7.914000000000001
+          ],
+          [
+            "hound",
+            7.6305000000000005
+          ],
+          [
+            "paws",
+            7.6305000000000005
+          ],
+          [
+            "fleas",
+            7.1985
+          ],
+          [
+            "animal",
+            6.4935
+          ],
+          [
+            "pussycat",
+            5.7125
+          ],
+          [
+            "rabbit",
+            5.4675
+          ],
+          [
+            "puppy",
+            5.4
+          ],
+          [
+            "kitty",
+            5.373
+          ],
+          [
+            "rabbits",
+            4.968000000000001
+          ],
+          [
+            "puppies",
+            4.9545
+          ],
+          [
+            "kitten",
+            4.914000000000001
+          ],
+          [
+            "kittens",
+            4.684500000000001
+          ],
+          [
+            "canine",
+            4.495500000000001
+          ],
+          [
+            "raccoon",
+            4.4145
+          ],
+          [
+            "kennel",
+            4.266000000000001
+          ],
+          [
+            "feline",
+            4.212000000000001
+          ],
+          [
+            "poodle",
+            4.077
+          ]
+        ],
+        "sound": 0
+      },
+      "ui": {
+        "status": "hm \u00b7 0 results \u00b7 0 syll.\nNo vowel in this reading. Assonance needs a vowel.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "0973c95a293f856adccdb22b00708cc70971c45d3b32c46cab1a70453bedb96d"
+      },
+      "eligible": {
+        "phraseError": true,
+        "count": 255
+      },
+      "recovery": {
+        "phraseError": false,
+        "count": 284,
+        "digest": "79563afb10c0e87931367d47ef395e2292df109ba1b27b3c4459f90abfe86ed3"
+      }
+    }
+  ],
+  "observation": "Actual compact 320 no-vowel assonance screen loses false Phrases unavailable/retry and exposes the existing appropriate consonance/Beginning recovery and reset filters control. Combined mode retains exactly 24 ordered related rows; eligible fire query has 255 fallback and 284 exact recovered ordered rows.",
+  "unaffected_matrix": {
+    "cases": 152,
+    "exact": 152,
+    "rows_each": 208365,
+    "prior_sha256": "32130a8122455b1f68c37a7606a2b7735cb0725512236f5fde91f45a5e867893",
+    "current_sha256": "32130a8122455b1f68c37a7606a2b7735cb0725512236f5fde91f45a5e867893"
+  }
+}

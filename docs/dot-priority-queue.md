@@ -313,4 +313,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 253 | 7.5 / 14.9 / 17.96 | Partial P359 — actual compact unknown-first-word false phrase retry, nine requests reduced to one startup request; exact valid-reading recovery and related-only suggestions preserved. |
 
-| 254 | 7.5 / 14.9 / 17.96 | Investigate no-vowel assonance and single-vowel echo queries under unavailable phrase data; avoid false retry and dependency while preserving eligible multi-vowel and combined related results. |
+| 254 | 7.5 / 14.9 / 17.96 | Partial P360 — actual ineligible assonance/echo false retries in both formats, seven requests reduced to one startup; exact 24 related and 284 recovered eligible rows, 152-case matrix unchanged. |
+
+| 255 | 16.9 / 14.17 / 14.23 | Review all 64 still-open requirements against latest independent evidence, isolate remaining achievable technical work from genuine handset/human/final-release dependencies, and choose next measurable defect or optimization. |

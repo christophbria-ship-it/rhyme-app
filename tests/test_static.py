@@ -15579,3 +15579,45 @@ def test_unknown_opening_avoids_unneeded_phrase_failure_p359(browser, site_url, 
         }""")
         assert not result["phraseError"] and not result["openingMissing"] and "cattle" in result["rows"]
         assert page.locator("#q").input_value()=="qxzqzq cat"
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_vowelless_and_single_vowel_modes_avoid_phrase_retry_p360(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,service_workers="block") as ctx:
+        page=ctx.new_page();attempts=[]
+        def unavailable(route):
+            attempts.append(route.request.url);route.fulfill(status=503,body="Temporarily unavailable")
+        page.route("**/data/expressions.json",unavailable)
+        page.goto(site_url+scope);page.evaluate("RHYME_READY")
+        assert len(attempts)==1
+        cases=page.evaluate("""async()=>{
+          const out=[];
+          for(const [q,focus,pron] of [["hm","Assonance",""],["shh","Assonance",""],["cat","Vowel echoes",""],["night","Vowel echoes",""],["fire","Vowel echoes","1"]]){
+            const r=await SoundSearch.run(q,{focus,pron,kind:"All",range:46});
+            out.push({q,focus,pron,phraseError:r.phraseError,count:r.rows.length,missing:r.missing});
+          }return out;
+        }""")
+        assert all(not r["phraseError"] and not r["count"] and not r["missing"] for r in cases),cases
+        assert len(attempts)==1
+        combined=page.evaluate("""async()=>{
+          const r=await SoundSearch.run("cat",{focus:"Vowel echoes",kind:"All",range:46,mode:"Rhymes and related words"});
+          return {phraseError:r.phraseError,related:r.rows.filter(x=>!x.strength).length,sound:r.rows.filter(x=>x.strength).length,offline:!!r.offline};
+        }""")
+        assert not combined["phraseError"] and not combined["offline"] and combined["related"]>0 and not combined["sound"] and len(attempts)==1
+        page.locator("#filters summary").tap()
+        page.select_option("#focusSound","Assonance")
+        page.locator("#q").fill("hm");page.locator("#q").press("Enter")
+        expect(page.locator("#status")).to_contain_text("No vowel in this reading")
+        expect(page.locator("#status")).not_to_contain_text("Phrases unavailable")
+        expect(page.get_by_role("button",name="Retry search")).to_have_count(0)
+        assert len(attempts)==1
+        # An eligible alternate reading and two-vowel query still use the real phrase dependency.
+        eligible=page.evaluate("""async()=>{
+          const r=await SoundSearch.run("fire",{focus:"Vowel echoes",kind:"All",range:46});
+          const words=await SoundSearch.run("hmm",{focus:"Assonance",kind:"Words",range:46});
+          return {phraseError:r.phraseError,echo:r.rows.length,assonance:words.rows.length};
+        }""")
+        assert eligible["phraseError"] and eligible["echo"]>0 and eligible["assonance"]>0
+        page.unroute("**/data/expressions.json")
+        recovered=page.evaluate("""async()=>{const r=await SoundSearch.run("fire",{focus:"Vowel echoes",kind:"All",range:46});return {phraseError:r.phraseError,rows:r.rows.length}}""")
+        assert not recovered["phraseError"] and recovered["rows"]>=eligible["echo"]

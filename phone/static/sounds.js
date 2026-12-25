@@ -642,7 +642,16 @@ window.SoundSearch = (() => {
     // An unknown first word cannot supply an opening match. Do not wait
     // for unrelated phrases or advertise a false retry when no match is possible.
     if (!last || !variants.length || (openingMissing && mode === "Rhymes only")) return result;
-    const wantsPhrases=mode!=="Related words only"&&!openingMissing&&o.kind!=="Words"&&o.kind!=="My lyric lines";
+    const active =
+      result.activePerformance ? [result.activePerformance.phones] :
+      variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
+    // A mode with no eligible sound in any selected reading cannot match
+    // a phrase. Preserve related-only results in combined mode.
+    const soundUnavailable =
+      (focus === "Assonance" && active.every(p => !adapt(p).some(isV))) ||
+      (focus === "Vowel echoes" && active.every(p => !echoKey(adapt(p))));
+    if (soundUnavailable && mode === "Rhymes only") return result;
+    const wantsPhrases=mode!=="Related words only"&&!openingMissing&&!soundUnavailable&&o.kind!=="Words"&&o.kind!=="My lyric lines";
     const phrases=wantsPhrases?await phraseIndex(W,keys):null;
     result.phraseError=wantsPhrases&&!phrases;
     let themed = W.tsets[o.theme],
@@ -660,9 +669,6 @@ window.SoundSearch = (() => {
       }
     }
     const mood = await emotionalWords(o.emotion);
-    const active =
-      result.activePerformance ? [result.activePerformance.phones] :
-      variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
       // Match the primary search preference and explanation for optional
       // shortened dictionary readings; an explicitly chosen reading has no cost.
