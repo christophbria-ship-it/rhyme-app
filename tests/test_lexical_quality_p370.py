@@ -14,7 +14,10 @@ def test_lexical_quality_p370_evidence():
     assert all(local[w]==e and not e.get("names_only") for w,e in entries.items())
     assert entries["whom"]["pos"]==[] and entries["whom"]["register"]=="Pronoun"
     assert entries["'tis"]["pos"]==[] and entries["'tis"]["register"]=="Poetic contraction"
-    assert not (set(s["held"])&set(local))
+    new=json.loads((ROOT/"docs/lexical-quality-sources-p374.json").read_text())["entries"]
+    resolved=set(s["held"])&set(local)
+    assert resolved=={"overclocked","uninstalled"}
+    assert all(local[w]==new[w] and new[w]["past_of"] in new for w in resolved)
     assert d["source_inventory"]=={"words":251515,"changed_pos_only":5,"unchanged_records":251510,
         "pronunciations_frequencies_and_all_posting_maps_unchanged":True,"unchanged_generated_data_assets":{"primary":116,"phone":116}}
     assert d["server_default_line_parity"]=={"both_formats_exact_server_default_suggestions":True,"cases_each":64,

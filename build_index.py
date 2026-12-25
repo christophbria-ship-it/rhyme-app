@@ -305,11 +305,15 @@ def build():
             else:
                 raise ValueError(f"Review plural ending for {word}")
         elif "past_of" in entry:
-            # Only the attested vowel-final voiced past allomorph is supported
-            # here; other endings need explicit review, not a guessed suffix.
-            if not is_v(reading[-1]):
+            # Validate explicitly sourced allomorphs only. Preserve the
+            # derived confidence, not an invented dictionary-attested reading.
+            # Current reviewed bases end in a vowel or /l/, or voiceless /k,s/.
+            if is_v(reading[-1]) or reading[-1] == "L":
+                reading = reading + ["D"]
+            elif reading[-1] in {"K", "S"}:
+                reading = reading + ["T"]
+            else:
                 raise ValueError(f"Review past ending for {word}")
-            reading = reading + ["D"]
         if reading != entry["phones"].split():
             raise ValueError(f"Review sourced derived reading for {word}")
         if conf.get(word) == "dict":

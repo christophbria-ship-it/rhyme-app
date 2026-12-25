@@ -1,0 +1,631 @@
+{
+  "parent": "21c99d6597f520fd279f17a4edae38caf5ff27fd",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14115,
+      "candidate_rows": 14127,
+      "changed": [
+        {
+          "index": 2,
+          "before": 1082,
+          "after": 1084,
+          "added": [
+            {
+              "index": 616,
+              "row": [
+                "suss",
+                70,
+                76.2535,
+                [
+                  "S",
+                  "AH1",
+                  "S"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 802,
+              "row": [
+                "sussed",
+                70,
+                74.7,
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "new_js": "16c1e7fc676f242c749b913713fd77551d88028367888085b020ba43c9e78aae"
+        },
+        {
+          "index": 3,
+          "before": 1082,
+          "after": 1084,
+          "added": [
+            {
+              "index": 616,
+              "row": [
+                "suss",
+                70,
+                76.2535,
+                [
+                  "S",
+                  "AH1",
+                  "S"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 802,
+              "row": [
+                "sussed",
+                70,
+                74.7,
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "new_js": "16c1e7fc676f242c749b913713fd77551d88028367888085b020ba43c9e78aae"
+        },
+        {
+          "index": 4,
+          "before": 1968,
+          "after": 1972,
+          "added": [
+            {
+              "index": 1608,
+              "row": [
+                "uninstall",
+                70,
+                73.9825,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1830,
+              "row": [
+                "overclock",
+                70,
+                72.7,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1860,
+              "row": [
+                "uninstalled",
+                70,
+                72.267,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1891,
+              "row": [
+                "overclocked",
+                70,
+                71.7405,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "new_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4"
+        },
+        {
+          "index": 5,
+          "before": 1968,
+          "after": 1972,
+          "added": [
+            {
+              "index": 1608,
+              "row": [
+                "uninstall",
+                70,
+                73.9825,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1830,
+              "row": [
+                "overclock",
+                70,
+                72.7,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1860,
+              "row": [
+                "uninstalled",
+                70,
+                72.267,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1891,
+              "row": [
+                "overclocked",
+                70,
+                71.7405,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "new_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4"
+        }
+      ]
+    },
+    "phone/": {
+      "cases": 24,
+      "baseline_rows": 14115,
+      "candidate_rows": 14127,
+      "changed": [
+        {
+          "index": 2,
+          "before": 1082,
+          "after": 1084,
+          "added": [
+            {
+              "index": 616,
+              "row": [
+                "suss",
+                70,
+                76.2535,
+                [
+                  "S",
+                  "AH1",
+                  "S"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 802,
+              "row": [
+                "sussed",
+                70,
+                74.7,
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "new_js": "16c1e7fc676f242c749b913713fd77551d88028367888085b020ba43c9e78aae"
+        },
+        {
+          "index": 3,
+          "before": 1082,
+          "after": 1084,
+          "added": [
+            {
+              "index": 616,
+              "row": [
+                "suss",
+                70,
+                76.2535,
+                [
+                  "S",
+                  "AH1",
+                  "S"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 802,
+              "row": [
+                "sussed",
+                70,
+                74.7,
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "new_js": "16c1e7fc676f242c749b913713fd77551d88028367888085b020ba43c9e78aae"
+        },
+        {
+          "index": 4,
+          "before": 1968,
+          "after": 1972,
+          "added": [
+            {
+              "index": 1608,
+              "row": [
+                "uninstall",
+                70,
+                73.9825,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1830,
+              "row": [
+                "overclock",
+                70,
+                72.7,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1860,
+              "row": [
+                "uninstalled",
+                70,
+                72.267,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1891,
+              "row": [
+                "overclocked",
+                70,
+                71.7405,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "new_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4"
+        },
+        {
+          "index": 5,
+          "before": 1968,
+          "after": 1972,
+          "added": [
+            {
+              "index": 1608,
+              "row": [
+                "uninstall",
+                70,
+                73.9825,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1830,
+              "row": [
+                "overclock",
+                70,
+                72.7,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1860,
+              "row": [
+                "uninstalled",
+                70,
+                72.267,
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1891,
+              "row": [
+                "overclocked",
+                70,
+                71.7405,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "old_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "new_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4"
+        }
+      ]
+    }
+  }
+}

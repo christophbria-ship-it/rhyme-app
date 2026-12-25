@@ -8861,5 +8861,79 @@
     "meaning": "A colloquial written shortening of of course; the initial apostrophe represents the omitted word.",
     "source": "Wiktionary (exact form, historical attestation); CMUdict",
     "url": "https://en.wiktionary.org/w/index.php?title=%27course&oldid=85201372"
+  },
+  "overclock": {
+    "phones": "OW1 V ER0 K L AO1 K",
+    "pos": [
+      "v"
+    ],
+    "register": "Computing term",
+    "meaning": "Run a computer component at a speed above its normal specified rate.",
+    "source": "Merriam-Webster; existing CMUdict reading",
+    "url": "https://www.merriam-webster.com/dictionary/overclock"
+  },
+  "overclocked": {
+    "phones": "OW1 V ER0 K L AO1 K T",
+    "pos": [
+      "v"
+    ],
+    "register": "Computing past form",
+    "meaning": "Ran a computer component above its normal speed; past and participle of overclock.",
+    "source": "Merriam-Webster (attested inflection); BBC Learning English past -ed allomorph; existing derived reading",
+    "url": "https://www.merriam-webster.com/dictionary/overclock",
+    "past_of": "overclock"
+  },
+  "uninstall": {
+    "phones": "AH2 N IH0 N S T AO1 L",
+    "pos": [
+      "v"
+    ],
+    "register": "Computing term",
+    "meaning": "Remove installed software from a device.",
+    "source": "Cambridge Dictionary; existing CMUdict reading",
+    "url": "https://dictionary.cambridge.org/dictionary/english/uninstall"
+  },
+  "uninstalled": {
+    "phones": "AH2 N IH0 N S T AO1 L D",
+    "pos": [
+      "v"
+    ],
+    "register": "Computing past form",
+    "meaning": "Removed previously installed software; past and participle of uninstall.",
+    "source": "Cambridge Dictionary (attested inflection); BBC Learning English past -ed allomorph; existing derived reading",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/uninstalled",
+    "past_of": "uninstall"
+  },
+  "suss": {
+    "phones": "S AH1 S",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal verb",
+    "meaning": "Figure something out or understand someone's intentions.",
+    "source": "Cambridge Dictionary; existing CMUdict reading",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/suss"
+  },
+  "sussed": {
+    "phones": "S AH1 S T",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Informal past form and adjective",
+    "meaning": "Figured something out; also a British informal adjective for being knowledgeable or clued in.",
+    "source": "Cambridge Dictionary (past usage under suss and adjective under sussed); BBC Learning English past -ed allomorph; existing derived reading",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sussed",
+    "past_of": "suss"
+  },
+  "farro": {
+    "phones": "F AA1 R OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Culinary term",
+    "meaning": "An ancient wheat grain used in cooking, often in salads and soups.",
+    "source": "Dictionary.com (US /fɑr oʊ/); Cambridge Dictionary (noun and alternate vowel); existing CMUdict reading",
+    "url": "https://www.dictionary.com/browse/farro"
   }
 }

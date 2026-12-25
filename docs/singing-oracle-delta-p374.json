@@ -1,0 +1,753 @@
+{
+  "parent": "21c99d6597f520fd279f17a4edae38caf5ff27fd",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67931,
+      "candidate_rows": 67938,
+      "changed": [
+        {
+          "index": 85,
+          "before": 6514,
+          "after": 6516,
+          "added": [
+            {
+              "index": 736,
+              "row": [
+                "suss",
+                86,
+                92.2535,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AH1",
+                  "S"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "UH1",
+                  "S"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ]
+              ]
+            },
+            {
+              "index": 2436,
+              "row": [
+                "sussed",
+                86,
+                90.7,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "UH1",
+                  "S",
+                  "T"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "q": "book",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "North"
+          },
+          "old_digest": "ecb962a00845faac62c00f9754aaec277c4b4ef0ddd33148a4d07bdde5a5a4be",
+          "new_digest": "610599ddb78f8d97c5d30fa199a7423312622392c41e73cf9684050ea35d1430",
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 88,
+          "before": 11610,
+          "after": 11615,
+          "added": [
+            {
+              "index": 5941,
+              "row": [
+                "uninstall",
+                86,
+                89.9825,
+                "Sustained vowel",
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AA1",
+                  "L"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 9062,
+              "row": [
+                "farro",
+                86,
+                88.7405,
+                "Sustained vowel",
+                [
+                  "F",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                2,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 9132,
+              "row": [
+                "overclock",
+                86,
+                88.7,
+                "Sustained vowel",
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AA1",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 9772,
+              "row": [
+                "uninstalled",
+                86,
+                88.267,
+                "Sustained vowel",
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 10337,
+              "row": [
+                "overclocked",
+                86,
+                87.7405,
+                "Sustained vowel",
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AA1",
+                  "K",
+                  "T"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "b5f6f9c0c21b1747f26e0f306f2e2713290b0ab5030cf26c326165695da92560",
+          "new_digest": "71cdfbdc49870e4aef0469396b204e918047efc239163a016fe74330f8f8fa92",
+          "removed": [],
+          "modified": []
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67931,
+      "candidate_rows": 67938,
+      "changed": [
+        {
+          "index": 85,
+          "before": 6514,
+          "after": 6516,
+          "added": [
+            {
+              "index": 736,
+              "row": [
+                "suss",
+                86,
+                92.2535,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AH1",
+                  "S"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "UH1",
+                  "S"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ]
+              ]
+            },
+            {
+              "index": 2436,
+              "row": [
+                "sussed",
+                86,
+                90.7,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "UH1",
+                  "S",
+                  "T"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "q": "book",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "North"
+          },
+          "old_digest": "ecb962a00845faac62c00f9754aaec277c4b4ef0ddd33148a4d07bdde5a5a4be",
+          "new_digest": "610599ddb78f8d97c5d30fa199a7423312622392c41e73cf9684050ea35d1430",
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 88,
+          "before": 11610,
+          "after": 11615,
+          "added": [
+            {
+              "index": 5941,
+              "row": [
+                "uninstall",
+                86,
+                89.9825,
+                "Sustained vowel",
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AA1",
+                  "L"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 9062,
+              "row": [
+                "farro",
+                86,
+                88.7405,
+                "Sustained vowel",
+                [
+                  "F",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                2,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 9132,
+              "row": [
+                "overclock",
+                86,
+                88.7,
+                "Sustained vowel",
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AA1",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 9772,
+              "row": [
+                "uninstalled",
+                86,
+                88.267,
+                "Sustained vowel",
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "AH2",
+                  "N",
+                  "IH0",
+                  "N",
+                  "S",
+                  "T",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 10337,
+              "row": [
+                "overclocked",
+                86,
+                87.7405,
+                "Sustained vowel",
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AO1",
+                  "K",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "K",
+                  "L",
+                  "AA1",
+                  "K",
+                  "T"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "b5f6f9c0c21b1747f26e0f306f2e2713290b0ab5030cf26c326165695da92560",
+          "new_digest": "71cdfbdc49870e4aef0469396b204e918047efc239163a016fe74330f8f8fa92",
+          "removed": [],
+          "modified": []
+        }
+      ]
+    }
+  }
+}
