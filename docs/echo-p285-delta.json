@@ -1,0 +1,132 @@
+[
+  {
+    "format": "primary",
+    "index": 10,
+    "query": "water",
+    "options": {
+      "kind": "Words",
+      "accent": "Flap"
+    },
+    "before": 153,
+    "after": 153,
+    "original_digest": "4f81fd12c96a2fac62d5730c7ea2b7280031ae342549fff54358ac59da81bb63",
+    "current_digest": "57a87e5f19fde319e79bd61d941695a42b58a8a10f6420b8f80b6ecd38140fc1",
+    "prior_rows": [
+      {
+        "index": 127,
+        "row": [
+          "footballer",
+          48,
+          54.281499999999994,
+          [
+            "F",
+            "UH1",
+            "T",
+            "B",
+            "AO2",
+            "L",
+            "ER0"
+          ],
+          [
+            "W",
+            "AO1",
+            "D",
+            "ER0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ],
+    "current_rows": [
+      {
+        "index": 150,
+        "row": [
+          "footballer",
+          40,
+          47.281499999999994,
+          [
+            "F",
+            "UH1",
+            "T",
+            "B",
+            "AO0",
+            "L",
+            "ER0"
+          ],
+          [
+            "W",
+            "AO1",
+            "D",
+            "ER0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 10,
+    "query": "water",
+    "options": {
+      "kind": "Words",
+      "accent": "Flap"
+    },
+    "before": 153,
+    "after": 153,
+    "original_digest": "4f81fd12c96a2fac62d5730c7ea2b7280031ae342549fff54358ac59da81bb63",
+    "current_digest": "57a87e5f19fde319e79bd61d941695a42b58a8a10f6420b8f80b6ecd38140fc1",
+    "prior_rows": [
+      {
+        "index": 127,
+        "row": [
+          "footballer",
+          48,
+          54.281499999999994,
+          [
+            "F",
+            "UH1",
+            "T",
+            "B",
+            "AO2",
+            "L",
+            "ER0"
+          ],
+          [
+            "W",
+            "AO1",
+            "D",
+            "ER0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ],
+    "current_rows": [
+      {
+        "index": 150,
+        "row": [
+          "footballer",
+          40,
+          47.281499999999994,
+          [
+            "F",
+            "UH1",
+            "T",
+            "B",
+            "AO0",
+            "L",
+            "ER0"
+          ],
+          [
+            "W",
+            "AO1",
+            "D",
+            "ER0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  }
+]

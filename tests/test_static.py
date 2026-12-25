@@ -12345,6 +12345,8 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
     assert set(inflection_deltas)=={0,2,3,5,12}
     vocabulary_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p282-delta.json").read_text()) if r["format"]==fmt}
     assert set(vocabulary_deltas)=={6,11}
+    reviewed_p285={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p285-delta.json").read_text()) if r["format"]==fmt}
+    assert set(reviewed_p285)=={10}
     with browser.new_context(viewport={"width":320,"height":780},service_workers="block") as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
@@ -12358,6 +12360,18 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
             return out;
         }""",pages)
         for index,(observed,expected) in enumerate(zip(result,reference["rows"],strict=True)):
+            updated=reviewed_p285.get(index)
+            if updated:
+                assert updated["query"]==expected["query"]=="water" and updated["options"]==expected["options"]
+                assert updated["before"]==expected["count"]==updated["after"]==len(observed)
+                assert updated["original_digest"]==expected["sha256"]
+                assert [x["row"][0] for x in updated["prior_rows"]]==["footballer"]
+                assert [x["row"][0] for x in updated["current_rows"]]==["footballer"]
+                assert all(observed[r["index"]]==r["row"] for r in updated["current_rows"])
+                assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==updated["current_digest"]
+                positions={r["index"] for r in updated["current_rows"]}
+                observed=[r for j,r in enumerate(observed) if j not in positions]
+                for r in updated["prior_rows"]:observed.insert(r["index"],r["row"])
             vocabulary=vocabulary_deltas.get(index)
             if vocabulary:
                 assert vocabulary["query"]==expected["query"] and vocabulary["options"]==expected["options"]
@@ -13363,23 +13377,44 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     evidence=json.loads((Path(ROOT)/"docs/accent-vowel-prefilter-p283.json").read_text())
     expected=next(r["rows"] for r in evidence["paired"] if r["trial"]==1 and r["variant"]=="baseline")
     assert len(expected)==24
+    deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
+    assert set(deltas)=={4,5,14,15}
+    for i,delta in deltas.items():
+        row=expected[i]
+        assert all(delta[k]==row[k] for k in ("q","focus","range","accent"))
+        assert delta["original_digest"]==row["hash"] and delta["before"]==delta["after"]==row["count"]
+        names=["sourced","mods"] if i in (4,5) else ["maths"]
+        assert [r["row"][0] for r in delta["prior_rows"]]==names
+        assert [r["row"][0] for r in delta["current_rows"]]==names
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page()
         page.goto(site_url+"phone/?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async cases=>{
-          for(const row of cases){
+        page.evaluate("""async ([cases,deltas])=>{
+          async function digest(rows){
+            const bytes=new TextEncoder().encode(JSON.stringify(rows));
+            const h=await crypto.subtle.digest("SHA-256",bytes);
+            return Array.from(new Uint8Array(h),x=>x.toString(16).padStart(2,"0")).join("");
+          }
+          for(const [index,row] of cases.entries()){
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
-            const bytes=new TextEncoder().encode(JSON.stringify(r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type])));
-            const h=await crypto.subtle.digest("SHA-256",bytes);
-            const hash=Array.from(new Uint8Array(h),x=>x.toString(16).padStart(2,"0")).join("");
-            if(r.rows.length!==row.count||hash!==row.hash)
+            let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta=deltas[index];
+            if(delta){
+              if(observed.length!==delta.after||await digest(observed)!==delta.current_digest||
+                delta.current_rows.some(x=>JSON.stringify(observed[x.index])!==JSON.stringify(x.row)))
+                throw Error("Incorrect reviewed accent delta "+index);
+              const positions=new Set(delta.current_rows.map(x=>x.index));
+              observed=observed.filter((_,i)=>!positions.has(i));
+              for(const x of delta.prior_rows)observed.splice(x.index,0,x.row);
+            }
+            if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",expected)
+        }""",[expected,deltas])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -13435,3 +13470,34 @@ def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(brows
         expect(page.locator("#status strong")).to_have_text("light", timeout=30000)
         expect(page.locator("#q")).to_have_value("unfinished search")
         page.wait_for_function("Math.abs(scrollY - 1800) < 4")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_source_reviewed_vocabulary_p285(browser,site_url,scope):
+    from pathlib import Path
+    rows=json.loads((Path(ROOT)/"docs/vocabulary-p285.json").read_text())
+    assert len(rows)==16
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=maths")
+        expect(page.locator("#status strong")).to_have_text("maths",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async rows=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const row of rows){
+            const w=row.word,item=W.info.get(w),source=W.lex.reviewedWords.get(w);
+            if(item.conf!=="dict"||item.freq!==row.freq||!verifiedResultWord(w)||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(row.phones)||
+              source?.url!==row.url||!source?.meaning)throw Error("Missing reviewed reading "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return result.rows.map(r=>r.word);
+          }
+          for(const [a,b] of [["maths","baths"],["refs","chefs"],["honours","goners"],
+              ["favoured","wavered"],["tweeting","meeting"],["sourced","forced"],
+              ["millennials","perennials"],["doping","hoping"],["meds","beds"],
+              ["mods","odds"],["insanely","mainly"]])
+            if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
+        }""",rows)

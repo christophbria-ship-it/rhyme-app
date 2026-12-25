@@ -1,0 +1,306 @@
+[
+  {
+    "index": 4,
+    "q": "cot",
+    "focus": "Assonance",
+    "accent": "Merged",
+    "range": 24,
+    "before": 1963,
+    "after": 1963,
+    "original_digest": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5",
+    "current_digest": "5b946c24c2b38fc055918c5efbb3b71d5060379e48ca8382f76a3f8fecb05a12",
+    "prior_rows": [
+      {
+        "index": 871,
+        "row": [
+          "sourced",
+          70,
+          76.7385,
+          [
+            "S",
+            "AO1",
+            "R",
+            "S",
+            "T"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      },
+      {
+        "index": 954,
+        "row": [
+          "mods",
+          70,
+          76.509,
+          [
+            "M",
+            "AO1",
+            "D",
+            "Z"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ],
+    "current_rows": [
+      {
+        "index": 500,
+        "row": [
+          "sourced",
+          70,
+          77.7385,
+          [
+            "S",
+            "AO1",
+            "R",
+            "S",
+            "T"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      },
+      {
+        "index": 578,
+        "row": [
+          "mods",
+          70,
+          77.509,
+          [
+            "M",
+            "AA1",
+            "D",
+            "Z"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "q": "cot",
+    "focus": "Assonance",
+    "accent": "Merged",
+    "range": 0,
+    "before": 1963,
+    "after": 1963,
+    "original_digest": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5",
+    "current_digest": "5b946c24c2b38fc055918c5efbb3b71d5060379e48ca8382f76a3f8fecb05a12",
+    "prior_rows": [
+      {
+        "index": 871,
+        "row": [
+          "sourced",
+          70,
+          76.7385,
+          [
+            "S",
+            "AO1",
+            "R",
+            "S",
+            "T"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      },
+      {
+        "index": 954,
+        "row": [
+          "mods",
+          70,
+          76.509,
+          [
+            "M",
+            "AO1",
+            "D",
+            "Z"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ],
+    "current_rows": [
+      {
+        "index": 500,
+        "row": [
+          "sourced",
+          70,
+          77.7385,
+          [
+            "S",
+            "AO1",
+            "R",
+            "S",
+            "T"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      },
+      {
+        "index": 578,
+        "row": [
+          "mods",
+          70,
+          77.509,
+          [
+            "M",
+            "AA1",
+            "D",
+            "Z"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "q": "cat",
+    "focus": "Assonance",
+    "accent": "Cluster",
+    "range": 24,
+    "before": 1218,
+    "after": 1218,
+    "original_digest": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a",
+    "current_digest": "406889ed7ebb35143304b37ad06a03b13530ec4e27aa50ba8a57f5ba5f528e3e",
+    "prior_rows": [
+      {
+        "index": 563,
+        "row": [
+          "maths",
+          70,
+          77.0625,
+          [
+            "M",
+            "AE1",
+            "TH",
+            "S"
+          ],
+          [
+            "K",
+            "AE1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ],
+    "current_rows": [
+      {
+        "index": 282,
+        "row": [
+          "maths",
+          70,
+          78.0625,
+          [
+            "M",
+            "AE1",
+            "TH",
+            "S"
+          ],
+          [
+            "K",
+            "AE1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "q": "cat",
+    "focus": "Assonance",
+    "accent": "Cluster",
+    "range": 0,
+    "before": 1218,
+    "after": 1218,
+    "original_digest": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a",
+    "current_digest": "406889ed7ebb35143304b37ad06a03b13530ec4e27aa50ba8a57f5ba5f528e3e",
+    "prior_rows": [
+      {
+        "index": 563,
+        "row": [
+          "maths",
+          70,
+          77.0625,
+          [
+            "M",
+            "AE1",
+            "TH",
+            "S"
+          ],
+          [
+            "K",
+            "AE1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ],
+    "current_rows": [
+      {
+        "index": 282,
+        "row": [
+          "maths",
+          70,
+          78.0625,
+          [
+            "M",
+            "AE1",
+            "TH",
+            "S"
+          ],
+          [
+            "K",
+            "AE1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  }
+]

@@ -7385,5 +7385,185 @@
       "SH AA1 K R AH0",
       "CH AH1 K R AH0"
     ]
+  },
+  "programmes": {
+    "phones": "P R OW1 G R AE2 M Z",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "British English",
+    "meaning": "Broadcasts, organized plans, or acts of programming.",
+    "source": "Cambridge Dictionary; CMUdict programs; UK spelling",
+    "url": "https://dictionary.cambridge.org/dictionary/english/programme"
+  },
+  "footballer": {
+    "phones": "F UH1 T B AO0 L ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "British English / sport",
+    "meaning": "A football player, particularly a professional.",
+    "source": "Cambridge Dictionary; Collins American and Cambridge US pronunciations",
+    "url": "https://dictionary.cambridge.org/dictionary/english/footballer",
+    "alternate_phones": [
+      "F UH1 T B AA0 L ER0"
+    ]
+  },
+  "maths": {
+    "phones": "M AE1 TH S",
+    "pos": [
+      "n"
+    ],
+    "register": "British English",
+    "meaning": "Mathematics as a field or subject.",
+    "source": "Cambridge Dictionary; Cambridge US pronunciation",
+    "url": "https://dictionary.cambridge.org/dictionary/english/maths"
+  },
+  "refs": {
+    "phones": "R EH1 F S",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Informal / sport",
+    "meaning": "Referees, references, or acts of officiating.",
+    "source": "Cambridge Dictionary; CMUdict ref, regular voiceless suffix",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ref"
+  },
+  "honours": {
+    "phones": "AA1 N ER0 Z",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "British English",
+    "meaning": "Distinctions or acts of giving respect or recognition.",
+    "source": "Cambridge Dictionary; CMUdict honors; UK spelling",
+    "url": "https://dictionary.cambridge.org/dictionary/english/honour"
+  },
+  "favourites": {
+    "phones": "F EY1 V ER0 IH0 T S",
+    "pos": [
+      "n"
+    ],
+    "register": "British English",
+    "meaning": "People or things preferred over alternatives.",
+    "source": "Cambridge Dictionary; CMUdict favorites; UK spelling",
+    "url": "https://dictionary.cambridge.org/dictionary/english/favourite",
+    "alternate_phones": [
+      "F EY1 V R AH0 T S"
+    ]
+  },
+  "favoured": {
+    "phones": "F EY1 V ER0 D",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "British English",
+    "meaning": "Preferred, supported or treated advantageously.",
+    "source": "Cambridge Dictionary; CMUdict favored; UK spelling",
+    "url": "https://dictionary.cambridge.org/dictionary/english/favoured"
+  },
+  "tweeting": {
+    "phones": "T W IY1 T IH0 NG",
+    "pos": [
+      "v"
+    ],
+    "register": "General English",
+    "meaning": "Making short bird sounds or posting short messages on the former Twitter service.",
+    "source": "Cambridge Dictionary; CMUdict tweet; regular -ing",
+    "url": "https://dictionary.cambridge.org/dictionary/english/tweet"
+  },
+  "sourced": {
+    "phones": "S AO1 R S T",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Obtained or traced from a source.",
+    "source": "Cambridge Dictionary; CMUdict source; regular voiceless past suffix",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sourced"
+  },
+  "millennials": {
+    "phones": "M IH0 L EH1 N IY0 AH0 L Z",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "Members of a generation reaching adulthood around the turn of the millennium.",
+    "source": "Cambridge Dictionary; CMUdict millennial; regular voiced plural",
+    "url": "https://dictionary.cambridge.org/dictionary/english/millennial"
+  },
+  "mindfulness": {
+    "phones": "M AY1 N D F AH0 L N AH0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "Awareness of present experience or careful attention to something.",
+    "source": "Cambridge Dictionary; Cambridge US pronunciation; CMUdict mindful",
+    "url": "https://dictionary.cambridge.org/dictionary/english/mindfulness"
+  },
+  "podcasts": {
+    "phones": "P AA1 D K AE2 S T S",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Media",
+    "meaning": "Digital episodes for on-demand listening, or acts of distributing such episodes.",
+    "source": "Cambridge Dictionary; Cambridge US and CMUdict podcast; regular voiceless plural",
+    "url": "https://dictionary.cambridge.org/dictionary/english/podcast",
+    "alternate_phones": [
+      "P AO1 D K AE2 S T S"
+    ]
+  },
+  "doping": {
+    "phones": "D OW1 P IH0 NG",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "General English / sport",
+    "meaning": "Using substances to influence athletic performance or administering drugs.",
+    "source": "Cambridge Dictionary; Cambridge US pronunciation",
+    "url": "https://dictionary.cambridge.org/dictionary/english/doping"
+  },
+  "meds": {
+    "phones": "M EH1 D Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "Medications.",
+    "source": "Cambridge Dictionary; Cambridge US pronunciation",
+    "url": "https://dictionary.cambridge.org/dictionary/english/meds"
+  },
+  "mods": {
+    "phones": "M AA1 D Z",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Informal",
+    "meaning": "Moderators, modifications, or acts of moderating or modifying.",
+    "source": "Cambridge Dictionary; Cambridge US and CMUdict mod; regular voiced suffix",
+    "url": "https://dictionary.cambridge.org/dictionary/english/mod",
+    "alternate_phones": [
+      "M AO1 D Z"
+    ]
+  },
+  "insanely": {
+    "phones": "IH0 N S EY1 N L IY0",
+    "pos": [
+      "adv"
+    ],
+    "register": "General English",
+    "meaning": "Extremely, wildly, or in an irrational manner.",
+    "source": "Cambridge Dictionary; Cambridge US pronunciation",
+    "url": "https://dictionary.cambridge.org/dictionary/english/insanely"
   }
 }
