@@ -351,4 +351,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 272 | Owner-private preview update | Complete P380 — exact green P375 pin, private same-origin Site v3; 286 assets, 16 migration steps, 204/204/403 AI CORS. |
 
-| 273 | 7.5 / 10.3 / 10.4 / 14.17 | Revisit startup/submit latency using a current profile and a distinct bounded optimization, or address a newly reproduced product defect first. |
+| 273 | 7.5 / 10.3 / 10.4 / 14.17 | Rejected P381 — numeric code/stress decode exact 69 response digests and full index, but inconsistent cold and 360px phase timing; original source/site retained. |
+
+| 274 | 12.39 / 14.9 / 14.17 | Inspect current real workflows and remaining actionable failure evidence; prioritize independently reproducible user-facing defects over previously rejected performance variants. |
