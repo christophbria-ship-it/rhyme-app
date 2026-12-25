@@ -1,0 +1,743 @@
+{
+  "words": 251515,
+  "suffix_exact": true,
+  "non_target_posting_ids_exact": true,
+  "records": {
+    "barrelled": {
+      "before": {
+        "syl": 2,
+        "freq": 2.31,
+        "conf": "derived",
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "B AA0 R EY1 L D"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.31,
+        "conf": "derived",
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ],
+          [
+            [
+              "R"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "B AE1 R AH0 L D",
+          "B EH1 R AH0 L D"
+        ]
+      }
+    },
+    "barrelling": {
+      "before": {
+        "syl": 3,
+        "freq": 1.71,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "B AA0 R EY1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 1.71,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ],
+          [
+            [
+              "R"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "B AE1 R AH0 L IH0 NG",
+          "B EH1 R AH0 L IH0 NG"
+        ]
+      }
+    },
+    "devilled": {
+      "before": {
+        "syl": 2,
+        "freq": 1.54,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "D AH0 V IH1 L D"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.54,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "V"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "D EH1 V AH0 L D"
+        ]
+      }
+    },
+    "labelling": {
+      "before": {
+        "syl": 3,
+        "freq": 3.15,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "L AH0 B EH1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 3.15,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "B"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "L EY1 B AH0 L IH0 NG"
+        ]
+      }
+    },
+    "levelling": {
+      "before": {
+        "syl": 3,
+        "freq": 2.92,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "L EY0 V EY1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 2.92,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "L EH1 V AH0 L IH0 NG"
+        ]
+      }
+    },
+    "marvelling": {
+      "before": {
+        "syl": 3,
+        "freq": 2.01,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "M AA0 R V EH1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 2.01,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "M AA1 R V AH0 L IH0 NG"
+        ]
+      }
+    },
+    "metalled": {
+      "before": {
+        "syl": 2,
+        "freq": 1.54,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "M EH1 T AO1 L D"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.54,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "M EH1 T AH0 L D"
+        ]
+      }
+    },
+    "modelled": {
+      "before": {
+        "syl": 2,
+        "freq": 3.25,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "M OW0 D EY1 L D"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.25,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "D"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "M AA1 D AH0 L D"
+        ]
+      }
+    },
+    "parcelled": {
+      "before": {
+        "syl": 2,
+        "freq": 1.7,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "P AA0 R S EY1 L D"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.7,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "S"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "P AA1 R S AH0 L D"
+        ]
+      }
+    },
+    "parcelling": {
+      "before": {
+        "syl": 3,
+        "freq": 1.27,
+        "conf": "derived",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "P AA0 R S EY1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 1.27,
+        "conf": "derived",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "S"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "P AA1 R S AH0 L IH0 NG"
+        ]
+      }
+    },
+    "revelled": {
+      "before": {
+        "syl": 2,
+        "freq": 2.1,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R EY0 V EY1 L D"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.1,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "V"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R EH1 V AH0 L D"
+        ]
+      }
+    },
+    "revelling": {
+      "before": {
+        "syl": 3,
+        "freq": 2.1,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "R EY0 V EY1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 2.1,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "R EH1 V AH0 L IH0 NG"
+        ]
+      }
+    },
+    "subletting": {
+      "before": {
+        "syl": 3,
+        "freq": 2.13,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "B",
+              "L"
+            ],
+            [
+              "T"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "S UW1 B L IH0 T IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 2.13,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "B",
+              "L"
+            ],
+            [
+              "T"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "S AH1 B L EH2 T IH0 NG"
+        ]
+      }
+    },
+    "towelling": {
+      "before": {
+        "syl": 3,
+        "freq": 1.71,
+        "conf": "derived",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "W"
+            ],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "T AA1 W EH0 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.71,
+        "conf": "derived",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ],
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "T AW1 AH0 L IH0 NG",
+          "T AW1 L IH0 NG"
+        ]
+      }
+    }
+  }
+}

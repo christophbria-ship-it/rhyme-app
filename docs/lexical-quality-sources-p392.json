@@ -1,0 +1,338 @@
+{
+  "parent": "55cb21d94504594f078b2323244d8e3350782d36",
+  "alternate_base_audit_count": 101,
+  "different_derived_reading_count": 19,
+  "source_sha256": {
+    "data/wordnet/verb.exc": "dbbcf9a601b2d77e934e413b91d90e88ec7f933a8b77cfc00602a923b891b42c",
+    "data/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "data/extra_words.tsv": "8bb5a5aafd62e1f0a2efb6408867b35f07dd03bc46e683c6633142b930d97c09"
+  },
+  "entries": {
+    "modelled": {
+      "phones": "M AA1 D AH0 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Past tense of model.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "past_of": "model",
+      "base_readings": [
+        "M AA1 D AH0 L"
+      ],
+      "previous_phones": "M OW0 D EY1 L D"
+    },
+    "labelling": {
+      "phones": "L EY1 B AH0 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of label.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "label",
+      "base_readings": [
+        "L EY1 B AH0 L"
+      ],
+      "previous_phones": "L AH0 B EH1 L IH0 NG"
+    },
+    "levelling": {
+      "phones": "L EH1 V AH0 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of level.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "level",
+      "base_readings": [
+        "L EH1 V AH0 L"
+      ],
+      "previous_phones": "L EY0 V EY1 L IH0 NG"
+    },
+    "barrelled": {
+      "phones": "B AE1 R AH0 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Past tense of barrel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "past_of": "barrel",
+      "base_readings": [
+        "B AE1 R AH0 L",
+        "B EH1 R AH0 L"
+      ],
+      "previous_phones": "B AA0 R EY1 L D",
+      "alternate_phones": [
+        "B EH1 R AH0 L D"
+      ]
+    },
+    "subletting": {
+      "phones": "S AH1 B L EH2 T IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of sublet.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "sublet",
+      "base_readings": [
+        "S AH1 B L EH2 T"
+      ],
+      "previous_phones": "S UW1 B L IH0 T IH0 NG"
+    },
+    "revelled": {
+      "phones": "R EH1 V AH0 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Past tense of revel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "past_of": "revel",
+      "base_readings": [
+        "R EH1 V AH0 L"
+      ],
+      "previous_phones": "R EY0 V EY1 L D"
+    },
+    "revelling": {
+      "phones": "R EH1 V AH0 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of revel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "revel",
+      "base_readings": [
+        "R EH1 V AH0 L"
+      ],
+      "previous_phones": "R EY0 V EY1 L IH0 NG"
+    },
+    "marvelling": {
+      "phones": "M AA1 R V AH0 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of marvel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "marvel",
+      "base_readings": [
+        "M AA1 R V AH0 L"
+      ],
+      "previous_phones": "M AA0 R V EH1 L IH0 NG"
+    },
+    "barrelling": {
+      "phones": "B AE1 R AH0 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of barrel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "barrel",
+      "base_readings": [
+        "B AE1 R AH0 L",
+        "B EH1 R AH0 L"
+      ],
+      "previous_phones": "B AA0 R EY1 L IH0 NG",
+      "alternate_phones": [
+        "B EH1 R AH0 L IH0 NG"
+      ]
+    },
+    "towelling": {
+      "phones": "T AW1 AH0 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of towel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "towel",
+      "base_readings": [
+        "T AW1 AH0 L",
+        "T AW1 L"
+      ],
+      "previous_phones": "T AA1 W EH0 L IH0 NG",
+      "alternate_phones": [
+        "T AW1 L IH0 NG"
+      ]
+    },
+    "parcelled": {
+      "phones": "P AA1 R S AH0 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Past tense of parcel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "past_of": "parcel",
+      "base_readings": [
+        "P AA1 R S AH0 L"
+      ],
+      "previous_phones": "P AA0 R S EY1 L D"
+    },
+    "devilled": {
+      "phones": "D EH1 V AH0 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Past tense of devil.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "past_of": "devil",
+      "base_readings": [
+        "D EH1 V AH0 L"
+      ],
+      "previous_phones": "D AH0 V IH1 L D"
+    },
+    "metalled": {
+      "phones": "M EH1 T AH0 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Past tense of metal.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "past_of": "metal",
+      "base_readings": [
+        "M EH1 T AH0 L"
+      ],
+      "previous_phones": "M EH1 T AO1 L D"
+    },
+    "parcelling": {
+      "phones": "P AA1 R S AH0 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Present participle of parcel.",
+      "source": "Princeton WordNet 3.0 verb exception; CMUdict base; regular inflection; source-reviewed correction",
+      "url": "https://wordnet.princeton.edu/download/current-version",
+      "progressive_of": "parcel",
+      "base_readings": [
+        "P AA1 R S AH0 L"
+      ],
+      "previous_phones": "P AA0 R S EY1 L IH0 NG"
+    }
+  },
+  "held": {
+    "palling": {
+      "reason": "Pall is also a verb; retain existing reading until both senses are independently reviewed.",
+      "lead": {
+        "word": "palling",
+        "freq": 1.79,
+        "old": "P AA1 L IH0 NG",
+        "wrong_base": "pall",
+        "base": "pal",
+        "kind": "NG",
+        "base_readings": [
+          "P AE1 L"
+        ],
+        "corrected": [
+          "P AE1 L IH0 NG"
+        ],
+        "exception": [
+          "pal"
+        ]
+      }
+    },
+    "palled": {
+      "reason": "Pall is also a verb; retain existing reading until both senses are independently reviewed.",
+      "lead": {
+        "word": "palled",
+        "freq": 1.37,
+        "old": "P AA1 L D",
+        "wrong_base": "pall",
+        "base": "pal",
+        "kind": "D",
+        "base_readings": [
+          "P AE1 L"
+        ],
+        "corrected": [
+          "P AE1 L D"
+        ],
+        "exception": [
+          "pal"
+        ]
+      }
+    },
+    "duelling": {
+      "reason": "Potential UK yod-coalescence and vowel reduction; require direct form evidence.",
+      "lead": {
+        "word": "duelling",
+        "freq": 2.42,
+        "old": "JH UW1 L IH0 NG",
+        "wrong_base": "duell",
+        "base": "duel",
+        "kind": "NG",
+        "base_readings": [
+          "D UW1 AH0 L"
+        ],
+        "corrected": [
+          "D UW1 AH0 L IH0 NG"
+        ],
+        "exception": [
+          "duel"
+        ]
+      }
+    },
+    "duelled": {
+      "reason": "Potential UK yod-coalescence and vowel reduction; require direct form evidence.",
+      "lead": {
+        "word": "duelled",
+        "freq": 1.4,
+        "old": "JH UW1 L D",
+        "wrong_base": "duell",
+        "base": "duel",
+        "kind": "D",
+        "base_readings": [
+          "D UW1 AH0 L"
+        ],
+        "corrected": [
+          "D UW1 AH0 L D"
+        ],
+        "exception": [
+          "duel"
+        ]
+      }
+    },
+    "jewelled": {
+      "reason": "Potential vowel reduction variant; require direct form evidence.",
+      "lead": {
+        "word": "jewelled",
+        "freq": 2.27,
+        "old": "JH UW1 IH0 L D",
+        "wrong_base": "jewell",
+        "base": "jewel",
+        "kind": "D",
+        "base_readings": [
+          "JH UW1 AH0 L",
+          "JH UW1 L"
+        ],
+        "corrected": [
+          "JH UW1 AH0 L D",
+          "JH UW1 L D"
+        ],
+        "exception": [
+          "jewel"
+        ]
+      }
+    }
+  }
+}

@@ -363,4 +363,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 280 | 9.3 / 9.9 / 17.99 | Partial P388 — 112 positively verified surnames, 122 unwanted default occurrences, 318→249 unclassified, full historical exact inverse, 90 browser/466 core. |
 | 281 | 2.1 | Partial P389 — both legacy files byte-identical to pinned upstream, source-specific notices and README, all 286 runtime assets exact, 8 related tests. |
 | 282 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P390 — source-backed shes reading correction, 4 possessives and 3 bases, every other posting exact, 15 browser/470 core. |
-| 283 | Owner-private preview update | Exact P384 fully green hosted candidate; same-origin migration and private Site version, preserving prior preview pins and public main. |
+| 283 | Owner-private preview update | Complete P391 — exact fully green P384 pin, 1,357 hosted tests, 20 final migration steps, private Site v4, AI unchanged. |
+| 284 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P392 — 14 source-confirmed wrong-base verb readings repaired, both formats and full historical inverse tested; five ambiguous forms held. |
+| 285 | 9.3 / 9.9 / 12.39 / 17.99 | Direct dictionary verification of five held source-derived forms; preserve genuine senses/accents and existing exact historical references. |

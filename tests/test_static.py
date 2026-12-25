@@ -13493,6 +13493,8 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     assert {r["index"] for r in reviewed377}=={4,5}
     reviewed378=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p378.json").read_text())["formats"]["phone/"]["changed"]
     assert {r["index"] for r in reviewed378}=={4,5}
+    reviewed392=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p392.json").read_text())["formats"]["phone"]["changed"]
+    assert {r["index"] for r in reviewed392}=={0,1,4,5}
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13536,7 +13538,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13546,6 +13548,16 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta392=reviewed392.find(x=>x.index===index);
+            if(delta392){
+              if(observed.length!==delta392.after||await digest(observed)!==delta392.new_js||
+                 delta392.added.length||delta392.modified.length||delta392.removed.length!==1||
+                 delta392.removed[0].row[0]!== (index<2?"devilled":"metalled"))
+                throw Error("P392 exact current accent delta "+index);
+              observed.splice(delta392.removed[0].index,0,delta392.removed[0].row);
+              if(observed.length!==delta392.before||await digest(observed)!==delta392.old_js)
+                throw Error("P392 prior accent digest "+index);
+            }
             const delta378=reviewed378.find(x=>x.index===index);
             if(delta378){
               if(observed.length!==delta378.after||await digest(observed)!==delta378.new_js||
@@ -13673,7 +13685,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -15802,6 +15814,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed_p390=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p390.json").read_text())["formats"]["phone" if scope else "primary"]
     delta_p390={d["index"]:d for d in reviewed_p390["changed"]}
     assert set(delta_p390)=={97}
+    reviewed_p392=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p392.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p392={d["index"]:d for d in reviewed_p392["changed"]}
+    assert set(delta_p392)=={2,25,84,85,88,93,100}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15819,6 +15834,22 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
             delta=deltas.get(case["index"])
             current=delta_p371.get(case["index"])
             newest_review=delta_p374.get(case["index"])
+            newest392=delta_p392.get(case["index"])
+            if newest392:
+                assert (newest392["q"],newest392["options"])==(case["q"],case["options"])
+                assert len(r["rows"])==newest392["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest392["new_digest"]
+                assert not newest392["modified"]
+                expected_added={2:{"towelling"},85:{"subletting"},88:{"parcelling","modelled","marvelling","parcelled"},93:{"towelling"},100:{"towelling"}}
+                expected_removed={25:{"devilled"},84:{"devilled"},88:{"metalled","towelling"}}
+                assert {e["row"][0] for e in newest392["added"]}==expected_added.get(case["index"],set())
+                assert {e["row"][0] for e in newest392["removed"]}==expected_removed.get(case["index"],set())
+                for entry in sorted(newest392["added"],key=lambda x:x["index"],reverse=True):
+                    assert r["rows"].pop(entry["index"])==entry["row"]
+                for entry in sorted(newest392["removed"],key=lambda x:x["index"]):
+                    r["rows"].insert(entry["index"],entry["row"])
+                assert len(r["rows"])==newest392["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest392["old_digest"]
             newest390=delta_p390.get(case["index"])
             if newest390:
                 assert (newest390["q"],newest390["options"])==(case["q"],case["options"])
@@ -16580,3 +16611,36 @@ def test_reviewed_plural_and_proper_possessives_p390(browser,site_url,scope):
             }
           }
         }""",entries)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_verb_exception_derivations_p392(browser,site_url,scope):
+    """Check actual offline results, base readings and both spelling directions."""
+    from pathlib import Path
+    source=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p392.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=modelled")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async source=>{
+          const {W}=soundData(),strict={kind:"Words",focus:"End rhyme",range:0};
+          for(const [word,e] of Object.entries(source.entries)){
+            const rec=W.info.get(word),review=W.lex.reviewedWords.get(word);
+            const expected=[e.phones,...(e.alternate_phones||[])].map(p=>p.split(" "));
+            if(JSON.stringify(rec.prons)!==JSON.stringify(expected)||!rec.pos.includes("v")||
+               rec.conf!=="derived"||!review||review.url!==e.url)throw Error("derived record "+word);
+            const result=await SoundSearch.run(word,strict);
+            if(JSON.stringify(result.variants)!==JSON.stringify(expected))throw Error("query reading "+word);
+          }
+          for(const [a,b] of [["modelled","modeled"],["labelling","labeling"],["levelling","leveling"],
+            ["marvelling","marveling"],["revelled","reveled"],["parcelling","parceling"]]){
+            for(const [q,w] of [[a,b],[b,a]]){
+              const result=await SoundSearch.run(q,strict);
+              if(!result.rows.some(x=>x.word===w&&x.strength===100))throw Error("missing corrected spelling "+q+" -> "+w);
+            }
+          }
+          for(const [word,h] of Object.entries(source.held)){
+            if(JSON.stringify(W.info.get(word).prons)!==JSON.stringify([h.lead.old.split(" ")]))
+              throw Error("ambiguous reading changed "+word);
+          }
+        }""",source)

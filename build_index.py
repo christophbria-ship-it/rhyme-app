@@ -256,7 +256,7 @@ def build():
         prons[word] = [reading.split()]
         conf[word] = "dict"
     for word, entry in DOCUMENTED_WORDS.items():
-        if "plural_of" in entry or "spelling_of" in entry or "past_of" in entry or "possessive_of" in entry:
+        if "plural_of" in entry or "spelling_of" in entry or "past_of" in entry or "possessive_of" in entry or "progressive_of" in entry:
             continue
         readings = [entry["phones"], *entry.get("alternate_phones", ())]
         if conf.get(word) != "dict":
@@ -310,7 +310,38 @@ def build():
         reading = base_phones + ["Z"]
         if prons[word] != [reading] or entry["phones"].split() != reading:
             raise ValueError(f"Review existing derived possessive reading for {word}")
+    # Explicit verb-exception repairs preserve the legacy generated file and
+    # derived confidence, while checking the exact old and new phone sets.
+    with open(os.path.join(D, "wordnet", "verb.exc"), encoding="utf-8") as source:
+        verb_exceptions = {parts[0]: parts[1:] for line in source
+                           if (parts := line.split())}
     for word, entry in DOCUMENTED_WORDS.items():
+        if not entry.get("base_readings"):
+            continue
+        past = entry.get("past_of")
+        progressive = entry.get("progressive_of")
+        base = past or progressive
+        if (bool(past) == bool(progressive) or not base
+                or base not in verb_exceptions.get(word, ())
+                or not word.endswith("ed" if past else "ing")
+                or conf.get(base) != "dict" or conf.get(word) != "derived"
+                or prons[base] != [p.split() for p in entry["base_readings"]]
+                or prons[word] != [entry["previous_phones"].split()]):
+            raise ValueError(f"Review verb-exception derivation for {word}")
+        readings = []
+        for phones in prons[base]:
+            if progressive:
+                readings.append(phones + ["IH0", "NG"])
+            elif phones[-1] == "L":
+                readings.append(phones + ["D"])
+            else:
+                raise ValueError(f"Review explicit past allomorph for {word}")
+        if readings != [p.split() for p in [entry["phones"], *entry.get("alternate_phones", ())]]:
+            raise ValueError(f"Review verb-exception derived reading for {word}")
+        prons[word] = readings
+    for word, entry in DOCUMENTED_WORDS.items():
+        if entry.get("base_readings"):
+            continue
         base = entry.get("plural_of") or entry.get("spelling_of") or entry.get("past_of")
         if not base:
             continue

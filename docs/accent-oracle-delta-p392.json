@@ -1,0 +1,283 @@
+{
+  "parent": "55cb21d94504594f078b2323244d8e3350782d36",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14129,
+      "candidate_rows": 14125,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1729,
+          "after": 1728,
+          "added": [],
+          "removed": [
+            {
+              "index": 1696,
+              "row": [
+                "devilled",
+                70,
+                71.079,
+                [
+                  "D",
+                  "AH0",
+                  "V",
+                  "IH1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "new_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63"
+        },
+        {
+          "index": 1,
+          "before": 1729,
+          "after": 1728,
+          "added": [],
+          "removed": [
+            {
+              "index": 1696,
+              "row": [
+                "devilled",
+                70,
+                71.079,
+                [
+                  "D",
+                  "AH0",
+                  "V",
+                  "IH1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "new_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63"
+        },
+        {
+          "index": 4,
+          "before": 1973,
+          "after": 1972,
+          "added": [],
+          "removed": [
+            {
+              "index": 1924,
+              "row": [
+                "metalled",
+                70,
+                71.079,
+                [
+                  "M",
+                  "EH1",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576",
+          "new_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110"
+        },
+        {
+          "index": 5,
+          "before": 1973,
+          "after": 1972,
+          "added": [],
+          "removed": [
+            {
+              "index": 1924,
+              "row": [
+                "metalled",
+                70,
+                71.079,
+                [
+                  "M",
+                  "EH1",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576",
+          "new_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 24,
+      "baseline_rows": 14129,
+      "candidate_rows": 14125,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1729,
+          "after": 1728,
+          "added": [],
+          "removed": [
+            {
+              "index": 1696,
+              "row": [
+                "devilled",
+                70,
+                71.079,
+                [
+                  "D",
+                  "AH0",
+                  "V",
+                  "IH1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "new_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63"
+        },
+        {
+          "index": 1,
+          "before": 1729,
+          "after": 1728,
+          "added": [],
+          "removed": [
+            {
+              "index": 1696,
+              "row": [
+                "devilled",
+                70,
+                71.079,
+                [
+                  "D",
+                  "AH0",
+                  "V",
+                  "IH1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "new_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63"
+        },
+        {
+          "index": 4,
+          "before": 1973,
+          "after": 1972,
+          "added": [],
+          "removed": [
+            {
+              "index": 1924,
+              "row": [
+                "metalled",
+                70,
+                71.079,
+                [
+                  "M",
+                  "EH1",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576",
+          "new_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110"
+        },
+        {
+          "index": 5,
+          "before": 1973,
+          "after": 1972,
+          "added": [],
+          "removed": [
+            {
+              "index": 1924,
+              "row": [
+                "metalled",
+                70,
+                71.079,
+                [
+                  "M",
+                  "EH1",
+                  "T",
+                  "AO1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576",
+          "new_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110"
+        }
+      ]
+    }
+  }
+}
