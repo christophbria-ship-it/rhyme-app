@@ -1,0 +1,247 @@
+{
+  "source_pin": "f0895287ff474a751af932d786c46f654ab36131",
+  "branch": "preview/chris-p375-20261225",
+  "previous_pin": "284680da229f3f12d3a190dcb9a9eba3465b1648",
+  "site_source_commit": "7a94d8b7c1192b4bf976c3405177b35a10619b67",
+  "site_version": 3,
+  "hosted_tests": {
+    "core": 449,
+    "offline": 777,
+    "server": 94,
+    "worker": 15,
+    "total": 1335,
+    "stress_pass": true,
+    "run": 51818051385
+  },
+  "assets": 286,
+  "archive_sha256": "1166f3507e8d1d864f9f7616ca22c8e48f4fd52063696486e435d2eecb0ad99c",
+  "final_unchanged_shard": [
+    {
+      "scope": "root",
+      "trial": 1,
+      "old_version": "42da0536d1f9",
+      "new_version": "48cdceb73909",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "activation": {
+        "keys": [
+          "rhymer-48cdceb73909"
+        ],
+        "state": "activated"
+      },
+      "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "old_version": "4bd4b928caa5",
+      "new_version": "9736d9071bc9",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "activation": {
+        "keys": [
+          "phone-rhymer-9736d9071bc9"
+        ],
+        "state": "activated"
+      },
+      "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+    }
+  ],
+  "final_changed_shard": [
+    {
+      "scope": "root",
+      "trial": 1,
+      "old_version": "42da0536d1f9",
+      "new_version": "48cdceb73909",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cf2d24ed029366c730a5f8b899ab53e1169bad37dfeb2c2e73f27111b4da41af",
+      "activation": {
+        "keys": [
+          "rhymer-48cdceb73909"
+        ],
+        "state": "activated"
+      },
+      "definition_after": null,
+      "expected_definition": "69d5c97c0606fac5ec6137aa7618b6825649eccfa248b484625528ea64004ed3",
+      "definition_refetched": "69d5c97c0606fac5ec6137aa7618b6825649eccfa248b484625528ea64004ed3"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "old_version": "4bd4b928caa5",
+      "new_version": "9736d9071bc9",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cf2d24ed029366c730a5f8b899ab53e1169bad37dfeb2c2e73f27111b4da41af",
+      "activation": {
+        "keys": [
+          "phone-rhymer-9736d9071bc9"
+        ],
+        "state": "activated"
+      },
+      "definition_after": null,
+      "expected_definition": "69d5c97c0606fac5ec6137aa7618b6825649eccfa248b484625528ea64004ed3",
+      "definition_refetched": "69d5c97c0606fac5ec6137aa7618b6825649eccfa248b484625528ea64004ed3"
+    }
+  ],
+  "rejected_initial_package": "AI base incorrectly contained /lines, resulting in /lines/lines; corrected base and rebuilt. Not published. Initial primary changed-shard worker stayed waiting in one attempt; final corrected full migration both cases and formats passed.",
+  "initial_changed_shard": [
+    {
+      "scope": "root",
+      "trial": 1,
+      "old_version": "42da0536d1f9",
+      "new_version": "eab6d5a062e1",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": false,
+          "error": "Page.evaluate: Error: Worker version not active: eab6d5a062e1\n    at eval (eval at evaluate (:370:30), <anonymous>:13:11)\n    at async <anonymous>:381:23",
+          "workers": {
+            "caches": [
+              "rhymer-42da0536d1f9",
+              "rhymer-eab6d5a062e1"
+            ],
+            "active": "activated",
+            "waiting": "installed",
+            "installing": null
+          }
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cf2d24ed029366c730a5f8b899ab53e1169bad37dfeb2c2e73f27111b4da41af"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "old_version": "4bd4b928caa5",
+      "new_version": "3eccd0e0dc43",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "cf2d24ed029366c730a5f8b899ab53e1169bad37dfeb2c2e73f27111b4da41af",
+      "activation": {
+        "keys": [
+          "phone-rhymer-3eccd0e0dc43"
+        ],
+        "state": "activated"
+      },
+      "definition_after": null,
+      "expected_definition": "69d5c97c0606fac5ec6137aa7618b6825649eccfa248b484625528ea64004ed3",
+      "definition_refetched": "69d5c97c0606fac5ec6137aa7618b6825649eccfa248b484625528ea64004ed3"
+    }
+  ],
+  "publication": {
+    "status": "succeeded",
+    "url": "https://sound-similar-chris-preview.christophbria.chatgpt.site",
+    "owner_only": true,
+    "allowed_users": 1,
+    "groups": 0,
+    "editors": 0,
+    "external": 0,
+    "deployment_id": "appgdep_6b2eaa2d80a48191ab8e6ad0ae22c9ec",
+    "version_id": "appgprj_6b2d20c9e75881918797a60163c26d0e~appgver_5f2d6ec53f6c81919dd340ff48948bb2"
+  },
+  "ai_preflight": {
+    "private_preview": 204,
+    "public_origin": 204,
+    "unrelated_origin": 403,
+    "same_production_config": true
+  }
+}

@@ -349,4 +349,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 271 | 9.3 / 9.9 / 17.99 | Partial P379 — three source-confirmed derived possessives, fixed verified Names opt-in omission; exact 20 broad/strict controls and unchanged posting maps; 9 browser/456 core. |
 
-| 272 | Owner-private preview update | Pin exact fully green P375 and independently validate same-origin upgrade, preserve private access and AI, keep development and public main separate. |
+| 272 | Owner-private preview update | Complete P380 — exact green P375 pin, private same-origin Site v3; 286 assets, 16 migration steps, 204/204/403 AI CORS. |
+
+| 273 | 7.5 / 10.3 / 10.4 / 14.17 | Revisit startup/submit latency using a current profile and a distinct bounded optimization, or address a newly reproduced product defect first. |
