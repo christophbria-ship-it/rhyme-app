@@ -2420,9 +2420,10 @@ def test_collection_recovery_offline(browser, site_url, scope):
     page.close()
 
 
-def test_common_sort_and_ranking_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_common_sort_and_ranking_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     page.get_by_role("button", name="30 common rhymes").tap()
@@ -13846,3 +13847,60 @@ def test_ai_line_copy_reports_actual_denial_and_exact_fallback_p294(browser,site
         assert page.evaluate("copyAttempts.at(-1)")==exact
         assert page.evaluate("getSelection().toString()")==exact
         assert word.inner_text()==before
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_common_shortlist_membership_and_order_across_queries_p295(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.get_by_role("button",name="30 common rhymes").tap()
+        page.locator("#filters summary").tap()
+        results=page.locator("#results .w")
+        for query in ["forget","light","rhyme"]:
+            page.fill("#q",query)
+            page.locator("#q").press("Enter")
+            expect(page.locator("#status strong")).to_have_text(query,timeout=30000)
+            if not page.locator("#filters").evaluate("e=>e.open"):
+                page.locator("#filters summary").tap()
+            for kind in ["All","Words"]:
+                page.select_option("#kind",kind)
+                membership=None
+                for order in ["alpha","syllables","freq","strength","length","score"]:
+                    page.select_option("#sort",order)
+                    expected=page.evaluate("""async q=>{
+                      const prefs=Object.fromEntries([...document.querySelectorAll("#filters select,#filters input:not(#meaningMode),.modes select,.modes input,#themeOnly")].map(n=>[n.id,n.type==="checkbox"?n.checked:n.value]));
+                      const rows=(await SoundSearch.run(q,{...prefs,kind:"Words",focus:prefs.focusSound,lyrics:document.querySelector("#pad").value})).rows;
+                      const eligible=rows.filter(x=>x.record.freq>=2&&!x.word.includes(" ")&&x.strength>=79);
+                      eligible.sort((a,b)=>b.strength-a.strength||b.record.freq-a.record.freq||b.score-a.score||a.word.localeCompare(b.word));
+                      const selected=new Set(eligible.slice(0,30).map(r=>r.word));
+                      return rows.filter(r=>selected.has(r.word)).map(r=>r.word);
+                    }""",query)
+                    assert len(expected)>0
+                    page.wait_for_function("""expected=>JSON.stringify([...document.querySelectorAll("#results .w")].map(x=>x.dataset.w))===JSON.stringify(expected)""",arg=expected,timeout=10000)
+                    if membership is None:membership=set(expected)
+                    assert set(expected)==membership
+                    assert list(map(int,page.locator("#results .rhyme-rank").all_text_contents()))==list(range(1,len(expected)+1))
+        # The full view must still display the complete untrimmed ordered set.
+        page.get_by_role("button",name="Full results").tap()
+        expect(page.locator('[data-rhyme-view="all"]')).to_have_attribute("aria-pressed","true")
+        expect(page.locator("#status")).to_have_attribute("data-state","done")
+        full=page.evaluate("""async ()=>{
+          const expected=(await SoundSearch.run("rhyme",{kind:"Words",sort:"score"})).rows.map(r=>r.word);
+          while(document.querySelector("#results .next"))document.querySelector("#results .next").click();
+          return {expected,actual:[...document.querySelectorAll("#results .w")].map(x=>x.dataset.w)};
+        }""")
+        assert full["actual"]==full["expected"] and len(full["actual"])>=30
+        page.get_by_role("button",name="30 common rhymes").tap()
+        expect(page.locator('[data-rhyme-view="common"]')).to_have_attribute("aria-pressed","true")
+        # Selecting phrases must return to the full view, not a words-only
+        # shortlist or misleading common-list label.
+        page.select_option("#kind","Phrases")
+        page.wait_for_function("document.querySelector('#status').dataset.state==='done'")
+        expect(page.locator(".result-views")).to_be_hidden()
+        assert page.locator("#results .w").count() > 0
+        expect(page.locator('[data-rhyme-view="all"]')).to_have_attribute("aria-pressed","true")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

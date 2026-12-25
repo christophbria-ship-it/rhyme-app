@@ -594,6 +594,7 @@ window.songSheet = (() => {
       if (initial) await window.RHYME_READY;
       const data = await SoundSearch.run(word, {
         ...filter,
+        kind: rhymeView === "common" ? "Words" : filter.kind,
         lyrics: pad.value,
         lyricReadings: filter.kind === "My lyric lines" ? padReadings(pad.value) : undefined,
         focus: filter.focusSound,
@@ -621,16 +622,20 @@ window.songSheet = (() => {
         (data.performanceChoices||[]).map(c=>'<option value="'+esc(c.value)+'">Performance only · '+esc(c.label+' · '+c.phones.join(" "))+'</option>').join("");
       $("#pron").value = filter.pron || "";
       let rows = data.rows;
-      if (rhymeView === "common")
-        rows = rows
+      if (rhymeView === "common") {
+        // Choose the same shortlist regardless of the requested display order.
+        const shortlist = new Set(rows
           .filter(
             (x) =>
               x.record.freq >= 2 && !x.word.includes(" ") && x.strength >= 79,
           )
           .sort(
-            (a, b) => b.strength - a.strength || b.record.freq - a.record.freq,
+            (a, b) => b.strength - a.strength || b.record.freq - a.record.freq ||
+              b.score - a.score || a.word.localeCompare(b.word),
           )
-          .slice(0, 30);
+          .slice(0, 30));
+        rows = rows.filter(row => shortlist.has(row));
+      }
       $(".result-views").hidden =
         filter.mode !== "Rhymes only" ||
         ["Phrases", "My lyric lines"].includes(filter.kind) ||
