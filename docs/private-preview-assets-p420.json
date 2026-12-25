@@ -1,0 +1,32 @@
+{
+  "assets": 286,
+  "unchanged": 280,
+  "changed": {
+    "index.html": {
+      "before": "1d70923cbeceeaf41347b5fdfb30dbdb0382ae2111f15fab4017de8450cee056",
+      "after": "91cce1d40c75ba66ae442c7e47472db4f05948e0575a257f368ed2dcd92abb94"
+    },
+    "songsheet.css": {
+      "before": "9fe21605477e39818416a105d1e6c5504cdfdf56cbed5316f6419de4ec72acea",
+      "after": "46fd044cd3de05726d0cc65038b1ad026a3addf1d3ed717cb5fd2f811396fd96"
+    },
+    "sw.js": {
+      "before": "aef2442413ed7894e2fdf3aed3d334bc69772bfec71e07f5084a425230b3df33",
+      "after": "6c1d3e396a41cc11cf7941c22e25ce8ee7f4f03813d826ac594b6c5050f016b2"
+    },
+    "phone/index.html": {
+      "before": "64bee8fcba1adf2ee6d0f359d32fd7f89e1c17108c12e4060fd90beee1362814",
+      "after": "70ce55f12bc070541a5078f59e45564dbbc17af9d70c29c1e6dc993639dfdd41"
+    },
+    "phone/songsheet.css": {
+      "before": "4d85015fa176b8fee57f369ceeb208a5a05d33d1cb35f2a07e30b0544864b4d6",
+      "after": "fb4ba19ea8a66ae448e3813e71be6a5363df5577278fd61ba3fec82a05029757"
+    },
+    "phone/sw.js": {
+      "before": "79e6771012a87c8f5818aaf0afbf871dc1efcc7e47c5243e251c1d15568319f8",
+      "after": "8a981ad1d5b9e02b812ee1a2ceae91b47de8be89f05d591a431d54bcac583172"
+    }
+  },
+  "baseline": "e513b95cc3bab9e521aaf293bca581dac3384253",
+  "scope": "Only CSS plus HTML/service worker asset version changes"
+}

@@ -1,0 +1,17 @@
+{
+  "product_commit":"90e52bf22c6ebfc0b5f99a7a05960b6fec6e99e5",
+  "pin":"preview/chris-p420-theme-fix-20261225",
+  "development_fix_commit":"9bb517ec6f5672d4c748af61f1f280edb6126928",
+  "previous_product_commit":"e513b95cc3bab9e521aaf293bca581dac3384253",
+  "site_source_commit":"4be987478712a8d8f4689e6a2eb193507f0e3110",
+  "site_version":10,
+  "site_url":"https://sound-similar-chris-preview.christophbria.chatgpt.site",
+  "published_at":"2026-12-25T22:11:34.243025Z",
+  "owner_only":true,
+  "assets":{"total":286,"changed":6,"unchanged":280},
+  "focused_development_tests":12,
+  "exact_private_browser_upgrade_contexts":2,
+  "full_hotfix_ci":"pending",
+  "native_phone_confirmation":"pending",
+  "main_unchanged":"337dbdcb60e9bf35647c104a1053b53c0a4304b2"
+}
