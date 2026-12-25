@@ -241,4 +241,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 202 | 10.3 / 17.14 | Partial P308 — retained bounded exact phoneme normalization; actual offline status median162.55→142.05ms/frame p95 447.1→407.3ms; cold first result median10.83→9.97s, adverse trials retained,243 exact paired responses, 379 automated passes. |
 | 203 | 16.3 | Completed P309 — exact development/source inspection, public main HTTP+published version match,329 pinned blobs/282 app assets match, private Site version1 and owner access intact. 3 proof+358 core, no deployment change. |
 | 204 | 13.6 | Completed P310 — exact before/after/current source and ancestry for four concrete implemented features; 3 proof+18 current repeated static+359 core. Process demonstrated, final implementation open. |
-| 205 | 13.7 | Verify continued real testing via multiple exact hosted logs and current local test evidence; no final comprehensive acceptance claim. |
+| 205 | 13.7 | Completed P311 — six full hosted successes, retained adverse P293, 21 repeated partition/evidence checks, 4 current browser and 360 core passes. Testing process demonstrated, final acceptance open. |
+| 206 | 13.8 | Verify actual correction of the retained P293 failure using unchanged original server tests, three layout repetitions. |
