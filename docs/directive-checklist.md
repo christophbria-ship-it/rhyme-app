@@ -4,7 +4,7 @@
 
 **Development only.** A check covers the stated behavior in the cited test. An empty box means missing, incomplete or awaiting evidence, even when a feature exists. The public build, separate phone preview and development build are distinct. Green tests alone cannot establish artistic quality, device readiness or a finished product.
 
-Keep each ID stable. Append newly discovered requirements without deleting earlier ones. Reopen affected checks after regressions. Record the revision, three successful checks and limitations before marking work complete. Review [acceptance evidence](acceptance.md), [release gates](release-checklist.md) and [research](songwriter-release.md) together. Sections 1–14 follow the original directive. Sections 0, 15 and 16 retain its objective, priority order and subsequent instructions.
+Keep each ID stable. Append newly discovered requirements without deleting earlier ones. Reopen affected checks after regressions. Record the revision, three successful checks and limitations before marking work complete. Review [acceptance evidence through P400](acceptance.md), [continuing acceptance evidence](acceptance-continuation.md), [release gates](release-checklist.md) and [research](songwriter-release.md) together. Sections 1–14 follow the original directive. Sections 0, 15 and 16 retain its objective, priority order and subsequent instructions.
 
 ## 0. Product and scope
 
