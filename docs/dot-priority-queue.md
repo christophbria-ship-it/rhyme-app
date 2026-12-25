@@ -315,4 +315,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 254 | 7.5 / 14.9 / 17.96 | Partial P360 — actual ineligible assonance/echo false retries in both formats, seven requests reduced to one startup; exact 24 related and 284 recovered eligible rows, 152-case matrix unchanged. |
 
-| 255 | 16.9 / 14.17 / 14.23 | Review all 64 still-open requirements against latest independent evidence, isolate remaining achievable technical work from genuine handset/human/final-release dependencies, and choose next measurable defect or optimization. |
+| 255 | 16.9 / 14.17 / 14.23 | Partial P361 — exact all-64 dependency review (14 technical/28 human-native/21 final/1 authorization), current warm and cold benchmark still misses strict gates; next compact warm optimization. |
+
+| 256 | 10.3 / 7.5 / 14.9 | Profile compact warm search engine vs UI; trial bounded primary-equivalent unaccented End-rhyme phrase candidate filtering, compare exact full response and actual paired warm measurements before retaining. |
