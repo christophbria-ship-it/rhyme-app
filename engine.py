@@ -339,7 +339,7 @@ class Engine:
 
     def rhymes(self, word, syllables=None, pos=None, min_len=None, max_len=None,
                min_freq=None, sort="score", limit=200, include=("perfect", "near", "slant"), theme=None, theme_only=False,
-               min_match=None, verified_words=False, line_names=None):
+               min_match=None, verified_words=False, line_names=None, line_classified=False):
         w = self.normalize(word)
         if not WORD_RE.match(w): raise ValueError("invalid word")
         original = w
@@ -370,6 +370,9 @@ class Engine:
                 if verified_words and not self.verified_result_word(c): continue
                 if line_names is not None and (inf["conf"] not in ("dict", "derived")
                     or not re.search(r"[aeiouy]", c) or (not line_names and c in self.case_only)):
+                    continue
+                if line_classified and not (self.verified_result_word(c) or
+                                            (line_names and c in self.case_only)):
                     continue
                 if syllables and inf["syl"] not in syllables: continue
                 if pos and not (pos & set(inf["pos"])): continue
@@ -680,7 +683,7 @@ class Engine:
             for i, mark in marks.items(): lines[i]["plan"] = mark
         return out
 
-    def line_help(self, prev, line="", theme=None, limit=40, theme_only=False, include_names=False):
+    def line_help(self, prev, line="", theme=None, limit=40, theme_only=False, include_names=False, classified_only=False):
         """Suggest end words that rhyme with the previous line and complete `line` to the same syllable count."""
         a = self.analyze((prev or "").strip() + "\n" + (line or "").strip())
         p, l = a["lines"][0], a["lines"][1]
@@ -688,7 +691,7 @@ class Engine:
         if theme and theme != "related" and theme not in self.themes: raise ValueError("unknown theme")
         needed = p["syllables"] - l["syllables"]
         tiers = ("perfect", "near", "slant")
-        base = dict(theme=theme, limit=limit, sort="score", theme_only=theme_only, line_names=include_names)
+        base = dict(theme=theme, limit=limit, sort="score", theme_only=theme_only, line_names=include_names, line_classified=classified_only)
         def verified(r):
             return {t: [x for x in r[t] if x["conf"] in ("dict", "derived")
                         and re.search(r"[aeiouy]", x["word"])] for t in tiers}

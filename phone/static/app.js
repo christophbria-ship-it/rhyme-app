@@ -279,7 +279,9 @@ function offerLineRetry(query,message){
 function lineHelp(){
   const prev=$('#prevLine').value.trim();
   if(!prev){lineSeq++;lastLineResult=null;lastLineQuery=null;lineStatus.dataset.state='error';lineStatus.innerHTML='<div class="err" role="alert">Write the line you want to rhyme with first.</div>';lineOut.innerHTML='';return}
-  return runLine(themeParams(new URLSearchParams({prev,line:$('#curLine').value,limit:'60',names:$('#lineNames').checked?'1':'0'})));
+  const params=new URLSearchParams({prev,line:$('#curLine').value,limit:'60',names:$('#lineNames').checked?'1':'0'});
+  if($('#lineClassified').checked)params.set('classified_only','1');
+  return runLine(themeParams(params));
 }
 async function runLine(p,retry=false){
   const seq=++lineSeq;
@@ -312,10 +314,16 @@ function renderLine(result){lastLineResult=result;
     <div class="mrow"><span class="ml">${d.line.syllables}</span><div class="mws">${meter(d.line)}</div></div></div>`+
     (all.length?['perfect','near','slant'].filter(t=>d.suggestions[t].length).map(t=>`<section class="tier" data-tier="${t}"><h2>${{perfect:'Perfect endings',near:'Near endings',slant:'Slant endings'}[t]}<span class="badge b-${t}">${d.suggestions[t].length}</span></h2><div class="words">`+
       d.suggestions[t].map(x=>`<span class="chip"><button type="button" class="w sugw${x.themed?' on':''}${x.conf!=='dict'?' gen':''}" data-w="${esc(x.word)}" title="${x.syllables} syllable${x.syllables==1?'':'s'}${x.themed?' · on theme':''}">${esc(x.word)}<sup>${x.syllables}</sup></button>${starBtn(x.word,'word')}</span>`).join('')+'</div></section>').join('')
-    :`<div class="empty" id="lineEmpty">No endings found for “${esc(d.end_word)}”. Try a different word at the end of the first line.</div>`)}
+    :`<div class="empty" id="lineEmpty">No endings found for “${esc(d.end_word)}”. Try a different word at the end of the first line.${lastLineQuery?.get('classified_only')==='1'?' Or turn off Verified words only to explore unclassified spellings.':''}</div>`)}
 lineOut.addEventListener('click',e=>{const b=e.target.closest('.sugw');if(!b)return;const c=$('#curLine');c.value=(c.value.trim()+' '+b.dataset.w).trim();c.focus();lineHelp()});
 $('#lineGo').addEventListener('click',lineHelp);
 $('#lineNames').addEventListener('change',()=>{if(lastLineQuery&&$('#prevLine').value.trim())lineHelp()});
+const LINE_CLASSIFIED_KEY='rhymer-line-classified';
+$('#lineClassified').checked=deviceStore.getItem(LINE_CLASSIFIED_KEY)==='1';
+$('#lineClassified').addEventListener('change',()=>{
+  deviceStore.setItem(LINE_CLASSIFIED_KEY,$('#lineClassified').checked?'1':'0');
+  if(lastLineQuery&&$('#prevLine').value.trim())lineHelp();
+});
 ['#prevLine','#curLine'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lineHelp()}}));
 $('#lineSample').addEventListener('click',()=>{$('#prevLine').value='The waves were crashing at my feet';$('#curLine').value='My heart was skipping';lineHelp()});
 // ---------------- lyrics pad ----------------

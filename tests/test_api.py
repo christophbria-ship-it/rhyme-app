@@ -252,3 +252,12 @@ def test_reviewed_function_word_pos_filter_p326(base_url,word,pos,target):
     d=json.loads(b);rows=d["perfect"]+d["near"]+d["slant"]
     assert target in {r["word"] for r in rows}
     assert all(pos in r["pos"] for r in rows)
+
+@pytest.mark.parametrize("names",["0","1"])
+@pytest.mark.parametrize("classified",["0","1"])
+def test_line_helper_classified_api_parity_p411(base_url,engine,names,classified):
+    prev,cur="I remember shame","I will never"
+    status,body,_=get(base_url,"/api/line?"+urllib.parse.urlencode(
+        {"prev":prev,"line":cur,"names":names,"classified_only":classified}))
+    assert status==200
+    assert json.loads(body)==engine.line_help(prev,cur,include_names=names=="1",classified_only=classified=="1")

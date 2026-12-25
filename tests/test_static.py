@@ -17178,3 +17178,55 @@ def test_source_reviewed_name_cohort_p410(browser,site_url,scope):
           for(const w of ["foley","serrano","romano","shaikh","tong","otto","cate","clarke","sharpe","broome","coombe","broun","hurtado","furtado","jake","hoon","hoose","choon","fest","moly"])
             if(W.lex.reviewedWords.get(w)?.names_only)throw Error("held ordinary/ambiguous word withheld "+w);
         }""",{"entries":entries,"groups":groups})
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_line_classified_offline_ui_and_reopen_p411(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"#line")
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        page.evaluate("window.RHYME_READY")
+        ctx.set_offline(True)
+        expect(page.locator("#t-line")).to_have_attribute("aria-selected","true")
+        expect(page.locator("#lineClassified")).not_to_be_checked()
+        prev,cur="I remember shame","I will never"
+        page.locator("#prevLine").fill(prev);page.locator("#curLine").fill(cur)
+        page.locator("#lineGo").tap()
+        expect(page.locator("#lineStatus")).to_have_attribute("data-state","done")
+        before=page.locator("#lineOut .sugw").evaluate_all("els=>els.map(e=>e.dataset.w)")
+        assert before
+        assert page.evaluate("""words=>words.some(w=>!soundData().verifiedResultWord(w))""",before)
+        def monitor_local_requests():
+            # Offline /api calls are served by the local fetch shim, not network
+            # response events. Observe the actual returned local response.
+            page.evaluate("""()=>{const original=window.fetch;window.lineRequests=[];
+              window.fetch=async function(input,...rest){const response=await original.call(this,input,...rest);
+                const url=new URL(typeof input==="string"?input:input.url,location.href);
+                if(url.pathname.endsWith("/api/line"))lineRequests.push({classified:url.searchParams.get("classified_only"),ok:response.ok});
+                return response;};}""")
+        monitor_local_requests()
+        page.locator("#lineClassified").tap()
+        expect(page.locator("#lineClassified")).to_be_checked()
+        page.wait_for_function("lineRequests.some(r=>r.classified==='1'&&r.ok)")
+        page.wait_for_function("before=>JSON.stringify([...document.querySelectorAll('#lineOut .sugw')].map(e=>e.dataset.w))!==JSON.stringify(before)",arg=before)
+        expect(page.locator("#lineStatus")).to_have_attribute("data-state","done")
+        filtered=page.locator("#lineOut .sugw").evaluate_all("els=>els.map(e=>e.dataset.w)")
+        assert filtered and filtered!=before
+        assert page.evaluate("""words=>words.every(w=>soundData().verifiedResultWord(w))""",filtered)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert page.locator("#lineClassified").get_attribute("aria-describedby")=="lineClassifiedHint"
+        page.reload()
+        expect(page.locator("#lineClassified")).to_be_checked()
+        expect(page.locator("#prevLine")).to_have_value(prev)
+        expect(page.locator("#curLine")).to_have_value(cur)
+        page.locator("#lineGo").tap()
+        expect(page.locator("#lineStatus")).to_have_attribute("data-state","done")
+        assert page.locator("#lineOut .sugw").evaluate_all("els=>els.map(e=>e.dataset.w)")==filtered
+        monitor_local_requests()
+        page.locator("#lineClassified").tap()
+        expect(page.locator("#lineClassified")).not_to_be_checked()
+        page.wait_for_function("lineRequests.some(r=>r.classified===null&&r.ok)")
+        page.wait_for_function("before=>JSON.stringify([...document.querySelectorAll('#lineOut .sugw')].map(e=>e.dataset.w))===JSON.stringify(before)",arg=before)
+        expect(page.locator("#lineStatus")).to_have_attribute("data-state","done")
+        assert page.locator("#lineOut .sugw").evaluate_all("els=>els.map(e=>e.dataset.w)")==before
+        page.reload()
+        expect(page.locator("#lineClassified")).not_to_be_checked()
