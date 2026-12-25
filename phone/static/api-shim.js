@@ -843,11 +843,11 @@ function relatedCore(w,limit,minFreq,nPhr){const q=aquery(w),res={word:w,in_voca
   res.related_total=items.length;res.related=items.slice(0,limit);res.phrase_total=out.length;res.phrases=out.slice(0,nPhr);
   for(const x of items)res.groups[x.group]++;return res}
 function relatedSet(w){const r=relatedCore(w,1e9,null,0);return new Set([...r.related.map(x=>x.word),...r.associations])}
-function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];const w=abbreviationKey(caseKey(raw));
+function related(q){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];const w=abbreviationKey(caseKey(lookupText(raw)));
   if(!WORD_RE.test(w))return[400,{error:"invalid word"}];const mf=q.get("min_freq");
   return[200,relatedCore(w,Math.min(parseInt(q.get("limit")||"300",10),1000),mf?Number(mf):null,Math.min(parseInt(q.get("phrases")||"80",10),300))]}
 // ---- verify AI brainstorm items (port of Engine.verify) ----
-function verify(word,items){const w=abbreviationKey(caseKey(String(word||"").trim()));if(!WORD_RE.test(w))throw new RangeError("invalid word");
+function verify(word,items){const w=abbreviationKey(caseKey(lookupText(String(word||"")).trim()));if(!WORD_RE.test(w))throw new RangeError("invalid word");
   if(!Array.isArray(items)||items.length>200||!items.every(x=>typeof x==="string"&&x.length>0&&x.length<=60))throw new RangeError("invalid items");
   const reading=wordInfo(w);if(!reading.known)return{word:w,items:[]};
   const cd=candidates(reading.norm),qph=cd.prons.length?cd.prons[0]:[],tierOf=new Map();for(const t of["slant","near","perfect"])for(const[c]of cd[t])tierOf.set(c,t);
@@ -964,7 +964,7 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
   }
   if(p==="/api/related"||((p==="/api/rhymes"||p==="/api/line")&&url.searchParams.get("theme")==="related")){
     const tk=p==="/api/line"?lookupTokens(url.searchParams.get("prev")||""):[];
-    const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):(url.searchParams.get("word")||"").trim().toLowerCase();
+    const ww=p==="/api/line"?(tk.length?tk[tk.length-1].toLowerCase().replace(/^'+|'+$/g,""):""):lookupText(url.searchParams.get("word")||"").trim().toLowerCase();
     try{if(WORD_RE.test(ww))await assocEnsure(ww)}catch(e){
       if(p==="/api/related"||["1","true"].includes(url.searchParams.get("theme_only")))
         return new Response(JSON.stringify({error:"Related data unavailable. Reconnect and retry."}),{status:503,headers:{"Content-Type":"application/json"}});
@@ -982,7 +982,7 @@ window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input
       else if(p!=="/api/analyze")r=[404,{error:"not found"}];
       else r=b&&typeof b.text==="string"?(()=>{try{return[200,analyzeText(b.text,typeof b.plan==="string"?b.plan:null,b.readings,b.combinations===true)]}catch(e){if(e instanceof RangeError)return[400,{error:e.message}];return[400,{error:e.message}]}})():[400,{error:"missing 'text'"}]}
     else r=p==="/api/related"?related(url.searchParams):p==="/api/themes"?themesList():p==="/api/analyze"?analyze(url.searchParams):p==="/api/line"?lineHelp(url.searchParams):p==="/api/rhymes"?rhymes(url.searchParams):p==="/api/suggest"?suggest(url.searchParams):p==="/api/health"?[200,{ok:true,words:W.words.length}]:[404,{error:"not found"}]}
-  catch(e){r=[500,{error:"internal error"}]}
+  catch(e){window.deviceHealth?.log("Static " + p,e);r=[500,{error:"internal error"}]}
   if(relatedUnavailable && r[0]===200)r[1].related_unavailable=true;
   return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})};
 startDictionary();

@@ -1488,9 +1488,10 @@ def test_slider_thresholds_and_phrase_recall(browser, site_url):
     page.close()
 
 
-def test_phone_lyric_punctuation(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_phone_lyric_punctuation(browser, site_url, engine, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "#pad")
+    page.goto(site_url + scope + "#pad")
     page.evaluate("window.RHYME_READY")
     song = "I’m sure we can’t\nI'm sure we can't\nDon’t say don’t\nDonʼt say donʼt"
     page.context.set_offline(True)
@@ -1498,7 +1499,7 @@ def test_phone_lyric_punctuation(browser, site_url, engine):
     expect(page.locator("#scheme")).to_have_text("Scheme AABB", timeout=15000)
     expect(page.locator("#padLines .syl")).to_have_text(["4", "4", "3", "3"])
     expect(page.locator("#pad")).to_have_value(song)
-    assert page.evaluate("localStorage.getItem('rhymer-pad')") == song
+    assert page.evaluate("deviceStore.getItem(padKey)") == song
 
     text = song + "\nWell‑known light—bright night\nWe‘ll sing rock’n’roll"
     result = page.evaluate("""async text => {
@@ -1520,9 +1521,10 @@ def test_phone_lyric_punctuation(browser, site_url, engine):
     page.close()
 
 
-def test_phone_contraction_lookup(browser, site_url, engine):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_phone_contraction_lookup(browser, site_url, engine, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, is_mobile=True, has_touch=True)
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     for smart, plain in [("can’t", "can't"), ("weʼll", "we'll"), ("well‑known", "well-known")]:
         assert engine.rhymes(smart) == engine.rhymes(plain)
@@ -13948,3 +13950,62 @@ def test_result_details_associated_with_each_trigger_and_list_p296(browser,site_
             updated=trigger.get_attribute("aria-controls")
             assert updated and page.locator("#"+updated).count()==1
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_related_and_verify_typographic_query_canonical_parity_p297(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        cases=[
+            ["can’t","can't",["chant","plant","rant","zzqxplant"]],
+            ["don’t","don't",["won't","goat","note","zzqxnight"]],
+            ["weʼll","we'll",["shell","well","tell"]],
+            ["they‘re","they're",["hair","care","there"]],
+            ["well‑known","well-known",["stone","alone","grown"]],
+            ["good‐for‐nothing","good-for-nothing",["nothing","something","bluffing"]],
+        ]
+        observed=page.evaluate("""async cases=>{
+          async function req(api,word,items){
+            const response=api==='verify'
+              ? await fetch('api/verify',{method:'POST',body:JSON.stringify({word,items})})
+              : await fetch('api/'+api+'?limit=10&word='+encodeURIComponent(word));
+            const body=await response.json();delete body.elapsed_ms;
+            return {status:response.status,body};
+          }
+          const out=[];
+          for(const [smart,plain,items] of cases){
+            for(const api of ['related','verify'])out.push({smart,plain,api,typed:await req(api,smart,items),canonical:await req(api,plain,items)});
+          }
+          const invalid=[];for(const word of ["can't!","well–known","zzqxnight"])for(const api of ['related','verify'])
+            invalid.push({word,api,result:await req(api,word,['night','light'])});
+          return {out,invalid};
+        }""",cases)
+        assert all(row["typed"]==row["canonical"] and row["typed"]["status"]==200 for row in observed["out"]),observed
+        cant=next(r for r in observed["out"] if r["smart"]=="can’t" and r["api"]=="verify")
+        assert {"chant","plant"}<={x["text"] for x in cant["typed"]["body"]["items"]}
+        assert "zzqxplant" not in {x["text"] for x in cant["typed"]["body"]["items"]}
+        for row in observed["invalid"]:
+            assert row["result"]["status"]==(200 if row["word"]=="zzqxnight" else 400),row
+            if row["word"]=="zzqxnight":
+                b=row["result"]["body"]
+                assert not b.get("items") and not b.get("related") and not b.get("phrases"),row
+        context.set_offline(True)
+        offline=page.evaluate("""async cases=>{
+          for(const [smart,plain,items] of cases)for(const api of ["related","verify"]){
+            const req=async word=>{const r=api==="verify"?await fetch("api/verify",{method:"POST",body:JSON.stringify({word,items})}):await fetch("api/related?limit=10&word="+encodeURIComponent(word));
+              if(!r.ok)throw Error(api+" unavailable offline");return await r.json()};
+            if(JSON.stringify(await req(smart))!==JSON.stringify(await req(plain)))throw Error(api+" offline normalization mismatch");
+          }
+          return true;
+        }""",cases)
+        assert offline
+        page.locator("#t-pad").tap()
+        personal="I can’t forget\nThat well‑known night"
+        page.fill("#pad",personal)
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        assert page.locator("#pad").input_value()==personal
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(personal)
