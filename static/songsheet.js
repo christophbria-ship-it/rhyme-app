@@ -623,6 +623,9 @@ window.songSheet = (() => {
       // Startup already attempted the dictionary for themes. Reuse any
       // failure on automatic restore, retry only on a subsequent search.
       if (initial) await window.RHYME_READY;
+      // A pad edit or newer search can invalidate the submitted query
+      // during dictionary startup. Stop before doing any obsolete scoring.
+      if (signal.aborted) return;
       const data = await SoundSearch.run(word, {
         ...filter,
         kind: rhymeView === "common" ? "Words" : filter.kind,

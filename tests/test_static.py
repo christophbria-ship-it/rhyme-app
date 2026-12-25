@@ -3441,9 +3441,11 @@ def test_personal_results_refresh_offline(browser, site_url, scope):
     page.close()
 
 
-def test_overlapping_personal_refresh_offline(browser, site_url):
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_overlapping_personal_refresh_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 320, "height": 740}, has_touch=True)
-    page.goto(site_url + "?w=night")
+    page.goto(site_url + scope + "?w=night")
+    state_key="phone-sound-sheet-1" if scope else "sound-sheet-1"
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     lyrics = "\n".join(f"line {i} light" for i in range(120))
@@ -3488,7 +3490,7 @@ def test_overlapping_personal_refresh_offline(browser, site_url):
     expect(page.locator('[data-w="new light"]')).to_have_count(1)
     expect(page.locator('[data-w="old light"]')).to_have_count(0)
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
-    saved = page.evaluate("JSON.parse(localStorage.getItem('sound-sheet-1'))")
+    saved = page.evaluate("key=>JSON.parse(localStorage.getItem(key))",state_key)
     assert sorted(saved["expanded"]) == sorted([selected[0], selected[2]])
     # A third delayed result must also be harmless while still on the pad.
     page.tap("#t-pad")
@@ -3498,11 +3500,11 @@ def test_overlapping_personal_refresh_offline(browser, site_url):
     page.tap("#t-pad")
     page.once("dialog", lambda dialog: dialog.accept())
     page.tap("#padClear")
-    assert page.evaluate("JSON.parse(localStorage.getItem('sound-sheet-1')).expanded") == []
+    assert page.evaluate("key=>JSON.parse(localStorage.getItem(key)).expanded",state_key) == []
     page.evaluate("waiting[2]()")
     expect(rows).to_have_count(0)
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
-    assert page.evaluate("JSON.parse(localStorage.getItem('sound-sheet-1')).expanded") == []
+    assert page.evaluate("key=>JSON.parse(localStorage.getItem(key)).expanded",state_key) == []
     page.close()
 
 
@@ -14874,3 +14876,37 @@ def test_lyric_alternatives_clear_while_new_analysis_pending_p323(browser,site_u
         expect(page.locator("#swapResults")).to_contain_text("WordNet")
         expect(page.locator("#swapResults")).not_to_contain_text("design")
         expect(page.locator("#pad")).to_have_value("remember")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_obsolete_initial_personal_search_stops_before_engine_work_p324(browser,site_url,scope):
+    key="phone-sound-sheet-1" if scope else "sound-sheet-1"
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,service_workers="block") as context:
+        page=context.new_page()
+        page.add_init_script(f'''localStorage.setItem({json.dumps(key)}, JSON.stringify({{query:"night",filters:{{kind:"My lyric lines",mode:"Rhymes only"}},expanded:[],index:32}}));''')
+        held=[]
+        page.route("**/data/words-0.json",lambda route:held.append(route))
+        page.goto(site_url+scope+"?w=night",wait_until="domcontentloaded")
+        expect(page.locator("#kind")).to_have_value("My lyric lines")
+        expect(page.locator("#status")).to_have_attribute("data-state","loading")
+        page.wait_for_function("!!window.SoundSearch")
+        page.evaluate('''()=>{
+          const old=SoundSearch.run;
+          window.personalCalls=[];
+          SoundSearch.run=(word,opt)=>{personalCalls.push({word,lyrics:opt.lyrics});return old(word,opt)};
+        }''')
+        for _ in range(30):
+            if held:break
+            page.wait_for_timeout(50)
+        assert len(held)==1
+        page.tap("#t-pad")
+        page.fill("#pad","new light")
+        expect(page.locator("#pad")).to_have_value("new light")
+        held[0].continue_()
+        page.evaluate("window.RHYME_READY")
+        expect(page.locator("#padLines")).to_contain_text("light",timeout=10000)
+        assert page.evaluate("personalCalls")==[],"Obsolete suspended search performed unnecessary engine work"
+        page.tap("#t-rhymes")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=10000)
+        expect(page.locator("#results")).to_contain_text("new light")
+        assert page.evaluate("personalCalls")==[{"word":"night","lyrics":"new light"}]
