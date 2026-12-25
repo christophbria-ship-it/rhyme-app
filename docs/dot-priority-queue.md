@@ -194,4 +194,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 155 | 5.16 / 5.17 / 5.19 | Partial P261 — repaired erased apostrophes, curly contractions and copied author vocabulary; unverified endings still rejected; 45 worker +16 static +327 core. Meaning/emotion/personality judgement remains open. |
 | 156 | 9.9 / 2.1 | Partial P262 — 29 source-reviewed hyphenated WordNet omissions, one exact association reading correction and explicit historic reference deltas; 25 static +328 core. |
 | 157 | 9.3 / 9.9 | Partial P263 — eight reviewed closed forms, one new hyphenated term, explicit inbetween query-only alias; fixed phone builder parity, 137 aliases exact, separate spelling label; 25 static +329 core, P257 hosted 1,040 checks and stress passed. |
-| 158 | 10.4 / 10.1 | Test cold index-construction optimization removing repeated decoding/scanning overhead while preserving exact full inventory, UI access, and existing startup gates. |
+| 158 | 10.4 / 10.1 | Partial P264 — 138 exact paired responses; fused startup loop regressed both medians and rejected. P258/P259 full hosted and stress passed. |
+| 159 | 9.3 / 9.9 | Separate unmeasured popularity from genuinely low measured frequency on verified additions; audit results and preserve explicit sorting/filter semantics. |
