@@ -937,6 +937,8 @@ def test_common_generated_reading_cohort_p202(engine):
     assert set(compound_deltas)=={"quran"}
     loanword_deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p267-delta.json").read_text())}
     assert set(loanword_deltas)=={"quran"}
+    omission_deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p318-delta.json").read_text())}
+    assert set(omission_deltas)=={"ncaa","ucla"}
     for row in cohort:
         w=row["word"];i=engine.info[w];a=by_word[w]
         assert i["prons"]==a["after_phones"] and i["conf"]==a["after_confidence"]
@@ -959,6 +961,15 @@ def test_common_generated_reading_cohort_p202(engine):
             assert loanword_delta["before"]==expected and loanword_delta["added"]==["balagan"] and not loanword_delta["removed"]
             expected=loanword_delta["after"]
             assert "balagan" in {x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]}
+        if w in omission_deltas:
+            import hashlib
+            change=omission_deltas[w]
+            assert change["before"]==expected and change["added"]==["piquet"] and not change["removed"]
+            expected=change["after"]
+            ordered=[x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]]
+            assert "piquet" in ordered
+            assert hashlib.sha256(json.dumps(ordered).encode()).hexdigest()==change["after_order_sha256"]
+            assert hashlib.sha256(json.dumps([x for x in ordered if x!="piquet"]).encode()).hexdigest()==change["before_order_sha256"]
         assert query["perfect_total"]==expected
         if row["decision"]=="admit_source_reviewed":
             assert w in REVIEWED_WORDS and REVIEWED_WORDS[w]["url"]==row["source"]

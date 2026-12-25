@@ -10461,18 +10461,21 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
     assert [r["word"] for r in compound_deltas]==["quran"]
     loanword_deltas=json.loads((Path(ROOT)/"docs/generated-reading-p267-delta.json").read_text())
     assert [r["word"] for r in loanword_deltas]==["quran"]
+    omission_deltas=json.loads((Path(ROOT)/"docs/generated-reading-p318-delta.json").read_text())
+    assert {r["word"] for r in omission_deltas}=={"ncaa","ucla"}
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=mix")
         expect(page.locator("#status strong")).to_have_text("mix",timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
-        outcome=page.evaluate("""async ([cohort,audit,deltas,compoundDeltas,loanwordDeltas])=>{
+        outcome=page.evaluate("""async ([cohort,audit,deltas,compoundDeltas,loanwordDeltas,omissionDeltas])=>{
           const {W,verifiedResultWord}=soundData();
           const byWord=new Map(audit.map(row=>[row.word,row]));
           const byDelta=new Map(deltas.map(row=>[row.word,row]));
           const byCompoundDelta=new Map(compoundDeltas.map(row=>[row.word,row]));
           const byLoanwordDelta=new Map(loanwordDeltas.map(row=>[row.word,row]));
+          const byOmissionDelta=new Map(omissionDeltas.map(row=>[row.word,row]));
           let admitted=0,alias=0,withheld=0,receiver=0;
           for(const row of cohort){
             const w=row.word,record=byWord.get(w),info=W.info.get(w);
@@ -10502,6 +10505,13 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
               expected=ld.after;
               const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
               if(!all.perfect.some(row=>row.word==="balagan"))throw Error("Missing reviewed loanword "+w);
+            }
+            const od=byOmissionDelta.get(w);
+            if(od){
+              if(od.before!==expected||od.added.join()!=="piquet"||od.removed.length)throw Error("Unexpected P318 delta "+w);
+              expected=od.after;
+              const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
+              if(!all.perfect.some(row=>row.word==="piquet"))throw Error("Missing reviewed piquet "+w);
             }
             if(exact.perfect_total!==expected)throw Error("Verified query differs "+w);
             if(row.decision==="admit_source_reviewed"){
@@ -10537,7 +10547,7 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
           const analysis=await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json();
           if(analysis.lines.map(line=>line.text).join("\\n")!==text)throw Error("Changed original lyrics");
           return {admitted,alias,withheld,receiver};
-        }""",[cohort,audit,deltas,compound_deltas,loanword_deltas])
+        }""",[cohort,audit,deltas,compound_deltas,loanword_deltas,omission_deltas])
         assert outcome=={"admitted":36,"alias":13,"withheld":8,"receiver":25}
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -13449,13 +13459,22 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         names=["cuz","coz"] if i in (2,3) else ["coz"]
         assert [r["row"][0] for r in delta["current_rows"]]==names
         assert delta["after"]==delta["before"]+len(names)
+    omission_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p318-delta.json").read_text())}
+    assert set(omission_deltas)=={6,12,13}
+    reviewed={"unmet","unset","luncheonette","nyet","charrette","charette","vedette","falconet","piquette","rillette","piquet"}
+    for i,delta in omission_deltas.items():
+        row=expected[i]
+        assert all(delta[k]==row[k] for k in ("q","focus","range","accent"))
+        assert delta["original_digest"]==row["hash"] and delta["before"]==row["count"]
+        assert not delta["prior_rows"] and delta["after"]==delta["before"]+11
+        assert {r["row"][0] for r in delta["current_rows"]}==reviewed
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page()
         page.goto(site_url+"phone/?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13465,6 +13484,14 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const omission=omissionDeltas[index];
+            if(omission){
+              if(observed.length!==omission.after||await digest(observed)!==omission.current_digest||
+                omission.current_rows.some(x=>JSON.stringify(observed[x.index])!==JSON.stringify(x.row)))
+                throw Error("Incorrect P318 accent delta "+index);
+              const positions=new Set(omission.current_rows.map(x=>x.index));
+              observed=observed.filter((_,i)=>!positions.has(i));
+            }
             const updated=clippedDeltas[index];
             if(updated){
               if(observed.length!==updated.after||await digest(observed)!==updated.current_digest||
@@ -13485,7 +13512,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas])
+        }""",[expected,deltas,clipped_deltas,omission_deltas])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -14630,3 +14657,32 @@ def test_fused_compact_decoder_reads_every_packed_record_p317(browser,site_url):
         }''')
         assert result["count"]==result["words"]==result["infoSize"]
         assert result["count"]>=251515 and result["readings"]>=260830
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
+    from pathlib import Path
+    reference=json.loads((Path(ROOT)/"docs/five-query-omissions-after-p318.json").read_text())[scope or "primary"]
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate('''async reference=>{
+          const base={range:0,focus:"End rhyme",mode:"Rhymes only"},show=r=>r.rows.map(x=>[x.word,x.strength,x.type,x.m,x.raw]);
+          const added=["unmet","unset","luncheonette","nyet","charrette","charette","vedette","falconet","piquette","rillette","piquet"];
+          for(const mode of ["strict","named"])for(const [q,rows] of Object.entries(reference[mode])){
+            const actual=show(await SoundSearch.run(q,{...base,names:mode==="named"}));
+            if(JSON.stringify(actual)!==JSON.stringify(rows))throw Error("Exact row difference "+mode+":"+q);
+          }
+          const {W}=soundData();
+          for(const word of added){
+            const entry=W.info.get(word),review=W.lex.reviewedWords.get(word);
+            if(entry.conf!=="dict"||!review.url||!entry.pos.length||!review.meaning)throw Error("Missing reviewed entry "+word);
+            const reverse=show(await SoundSearch.run(word,base));
+            if(!reverse.some(r=>r[0]==="forget"))throw Error("Missing reverse match "+word);
+          }
+          return added.length;
+        }''',reference)
+        assert result==11

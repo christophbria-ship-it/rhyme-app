@@ -7565,5 +7565,137 @@
     "meaning": "Extremely, wildly, or in an irrational manner.",
     "source": "Cambridge Dictionary; Cambridge US pronunciation",
     "url": "https://dictionary.cambridge.org/dictionary/english/insanely"
+  },
+  "unmet": {
+    "phones": "AH0 N M EH1 T",
+    "alternate_phones": [
+      "AH2 N M EH1 T"
+    ],
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Not fulfilled; sometimes used of people one has not encountered.",
+    "source": "Cambridge; Merriam-Webster",
+    "url": "https://dictionary.cambridge.org/dictionary/english/unmet"
+  },
+  "unset": {
+    "phones": "AH0 N S EH1 T",
+    "alternate_phones": [
+      "AH2 N S EH1 T"
+    ],
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Not fixed in place or not yet hardened; also a gemstone not mounted in jewelry.",
+    "source": "Cambridge; Merriam-Webster",
+    "url": "https://dictionary.cambridge.org/dictionary/english/unset"
+  },
+  "luncheonette": {
+    "phones": "L AH2 N CH AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "American English",
+    "meaning": "A small eating place specializing in quick, light lunches.",
+    "source": "Cambridge; Merriam-Webster",
+    "url": "https://dictionary.cambridge.org/dictionary/english/luncheonette"
+  },
+  "nyet": {
+    "phones": "N Y EH1 T",
+    "pos": [
+      "adv",
+      "interj"
+    ],
+    "register": "Russian borrowing",
+    "meaning": "A Russian word for a negative reply, sometimes used in English for a firm refusal.",
+    "source": "Collins American English; Merriam-Webster",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/nyet"
+  },
+  "charrette": {
+    "phones": "SH AH0 R EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Planning and design",
+    "meaning": "An intensive collaborative design session, or a concentrated final period of work before a design deadline.",
+    "source": "American Heritage; Merriam-Webster charette",
+    "url": "https://www.ahdictionary.com/word/search.html?q=charrette"
+  },
+  "charette": {
+    "phones": "SH AH0 R EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Variant spelling",
+    "meaning": "Another spelling of charrette, an intensive design workshop or deadline session.",
+    "source": "Collins American English; Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/charette"
+  },
+  "vedette": {
+    "phones": "V IH0 D EH1 T",
+    "alternate_phones": [
+      "V AH0 D EH1 T"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Historical military/naval term",
+    "meaning": "A scout or forward sentry, historically on horseback; also a small scouting vessel.",
+    "source": "Merriam-Webster; Collins American English",
+    "url": "https://www.collinsdictionary.com/dictionary/english/vedette"
+  },
+  "falconet": {
+    "phones": "F AE2 L K AH0 N EH1 T",
+    "alternate_phones": [
+      "F AO2 L K AH0 N EH1 T",
+      "F AO2 K AH0 N EH1 T"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Zoology and historical term",
+    "meaning": "One of several tiny falcon species; also a historical small artillery piece.",
+    "source": "Merriam-Webster; Collins",
+    "url": "https://www.merriam-webster.com/dictionary/falconet"
+  },
+  "piquette": {
+    "phones": "P IY0 K EH1 T",
+    "alternate_phones": [
+      "P IH0 K EH1 T"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Wine term",
+    "meaning": "A fermented drink made with water and the grape residue remaining after pressing.",
+    "source": "Merriam-Webster; existing CMUdict reading",
+    "url": "https://www.merriam-webster.com/dictionary/piquette"
+  },
+  "rillette": {
+    "phones": "R IH0 L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "French cookery; variant spelling",
+    "meaning": "A seasoned cooked-meat preparation, usually pork, preserved in fat and eaten as a spread.",
+    "source": "Merriam-Webster rillett; Collins rillettes",
+    "url": "https://www.merriam-webster.com/dictionary/rillette"
+  },
+  "piquet": {
+    "phones": "P IH0 K EY1",
+    "alternate_phones": [
+      "P IH0 K EH1 T",
+      "P IY0 K EY1",
+      "P IY0 K EH1 T"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Card game",
+    "meaning": "A traditional two-player trick-taking game using a shortened deck of 32 cards.",
+    "source": "Merriam-Webster; Collins American English",
+    "url": "https://www.merriam-webster.com/dictionary/piquet"
   }
 }
