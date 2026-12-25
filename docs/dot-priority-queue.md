@@ -293,4 +293,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 243 | 7.19 / 10.5 | Partial P349 — single parse per tier/batch, eight actual automatic 1,634-row scroll passes and exact rank/control/deep restoration tests; direction p95 and script/task improvement across both repeats, adverse maxima retained. Native scroll gate open. |
 
-| 244 | 17.99 / 9.9 | Review remaining five-query unresolved strict omissions with independent lexical and pronunciation evidence; accept only documented eligible cases and retain dialect/rare distinctions. |
+| 244 | 17.99 / 9.9 | Partial P350 — eight verified strict omissions, two corrected nonmatching phonetic estimates; 104 paired source-oracle cases, exact retained scores and sound evidence, ten isolated records. Native feedback and full discovery open. |
+
+| 245 | 16.8 | Verify three complete hosted regression runs on identical app code/data and the actual repeated focused change checks; process criterion only, no retroactive certainty claim. |

@@ -13468,6 +13468,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     expected=next(r["rows"] for r in evidence["paired"] if r["trial"]==1 and r["variant"]=="baseline")
     assert len(expected)==24
     lexical=json.loads((Path(ROOT)/"docs/lexical-ranking-oracle-deltas-p343.json").read_text())["cases"]
+    vocabulary350=json.loads((Path(ROOT)/"docs/vocabulary-oracle-deltas-p350.json").read_text())["cases"]["phone/"]
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13511,7 +13512,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13521,6 +13522,16 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta350=vocabulary350["accent|"+index];
+            if(delta350){
+              if(observed.length!==delta350.after||await digest(observed)!==delta350.new_js||
+                 delta350.order.length!==delta350.before||new Set(delta350.order).size!==delta350.before||
+                 delta350.order.some(i=>!Number.isInteger(i)||i<0||i>=observed.length)||
+                 delta350.added.some(x=>JSON.stringify(observed[x.index])!==JSON.stringify(x.row)))
+                throw Error("P350 exact current accent delta "+index);
+              observed=delta350.order.map(i=>observed[i]);
+              if(await digest(observed)!==delta350.old_js)throw Error("P350 historical accent digest "+index);
+            }
             const rankDelta=lexical["accent|"+index];
             if(rankDelta.query!==row.q||rankDelta.options.accent!==row.accent||
                rankDelta.options.focus!==row.focus||rankDelta.options.range!==row.range||rankDelta.options.kind!=="Words")
@@ -13575,7 +13586,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -14727,18 +14738,29 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
     from pathlib import Path
     reference=json.loads((Path(ROOT)/"docs/five-query-omissions-after-p318.json").read_text())[scope or "primary"]
     lexical=json.loads((Path(ROOT)/"docs/lexical-ranking-oracle-deltas-p343.json").read_text())["cases"] if scope else None
+    vocabulary350=json.loads((Path(ROOT)/"docs/vocabulary-oracle-deltas-p350.json").read_text())["cases"][scope or "primary"]
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         context.set_offline(True)
-        result=page.evaluate('''async ([reference,lexical])=>{
+        result=page.evaluate('''async ([reference,lexical,vocabulary350])=>{
           const base={range:0,focus:"End rhyme",mode:"Rhymes only"},show=r=>r.rows.map(x=>[x.word,x.strength,x.type,x.m,x.raw]);
           const digest=async rows=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows)))),x=>x.toString(16).padStart(2,"0")).join("");
           const added=["unmet","unset","luncheonette","nyet","charrette","charette","vedette","falconet","piquette","rillette","piquet"];
           for(const mode of ["strict","named"])for(const [q,rows] of Object.entries(reference[mode])){
             let actual=show(await SoundSearch.run(q,{...base,names:mode==="named"}));
+            const delta350=vocabulary350["five|"+mode+":"+q];
+            if(delta350){
+              if(actual.length!==delta350.after||await digest(actual)!==delta350.new_five_js||
+                 delta350.order.length!==delta350.before||new Set(delta350.order).size!==delta350.before||
+                 delta350.order.some(i=>!Number.isInteger(i)||i<0||i>=actual.length)||
+                 delta350.added.some(x=>JSON.stringify(actual[x.index])!==JSON.stringify(x.five)))
+                throw Error("P350 exact current strict delta "+mode+":"+q);
+              actual=delta350.order.map(i=>actual[i]);
+              if(await digest(actual)!==delta350.old_five_js)throw Error("P350 historical strict digest "+mode+":"+q);
+            }
             const rankDelta=lexical?.["five|"+mode+":"+q];
             if(rankDelta&&!rankDelta.unchanged){
               if(rankDelta.query!==q||rankDelta.options.names!==(mode==="named")||
@@ -14759,7 +14781,7 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
             if(!reverse.some(r=>r[0]==="forget"))throw Error("Missing reverse match "+word);
           }
           return added.length;
-        }''',[reference,lexical])
+        }''',[reference,lexical,vocabulary350])
         assert result==11
 
 
@@ -15259,3 +15281,30 @@ def test_batched_result_markup_and_deep_detail_restoration_p349(browser,site_url
             assert trigger.get_attribute('aria-controls')==f'rhyme-details-{i+1}'
             assert page.locator(f'#rhyme-details-{i+1}').count()==1
         assert not errors
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_strict_omissions_and_nonrhymes_p350(browser,site_url,scope):
+    from pathlib import Path
+    evidence=json.loads((Path(ROOT)/"docs/vocabulary-oracle-deltas-p350.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        assert page.evaluate("""async records=>{
+          const base={range:0,focus:"End rhyme",mode:"Rhymes only"};
+          const f=await SoundSearch.run("forget",base),hits=new Set(f.rows.filter(r=>r.strength===100).map(r=>r.word));
+          if(hits.size!==130)throw Error("Wrong strict total "+hits.size);
+          const {W}=soundData();
+          for(const [w,e] of Object.entries(records)){
+            const record=W.info.get(w),review=W.lex.reviewedWords.get(w);
+            if(record.conf!=="dict"||!review?.url||!review?.meaning||JSON.stringify(record.prons.map(p=>p.join(" ")))!==JSON.stringify(e.after.prons))
+              throw Error("Unverified entry "+w);
+            const exact=!["terete","rachet"].includes(w),reverse=await SoundSearch.run(w,base);
+            if(hits.has(w)!==exact||reverse.rows.some(r=>r.word==="forget"&&r.strength===100)!==exact)
+              throw Error("Incorrect strict direction "+w);
+          }
+          return true;
+        }""",evidence["reviewed_records"])

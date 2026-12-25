@@ -296,3 +296,5 @@ P347 #241 rejected deferred family postings: exact full record/map fingerprint a
 P348 #242 rejected broad/narrow accent postings streaming: 102 exact paired comparisons, mixed target latency and negligible retained memory gain. Restored exact source/site. 443/509;66 open. Next #243.
 
 P349 #243 partial: batch parse per tier, all eight automatic scroll passes reached exact 1,634 ranks, all direction p95 improved in two paired series, adverse maxima retained; data unchanged, full scroll gate open. P343 full hosted corrected run now passed 1,241 automated tests and stress. 443/509;66 open. Next #244.
+
+P350 #244 partial: eight verified strict forget matches, terete/rachet false phonetic estimates corrected. 104 paired historical cases, all retained scores/phonetics exact. 10 isolated records, 251505 unchanged; 443/509,66 open. Next #245.
