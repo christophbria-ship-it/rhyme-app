@@ -323,4 +323,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 258 | 14.9 / 12.39 / 7.15 | Partial P364 — P356–P359 same eight hosted keyboard failures reproduced and all corrected locally in 3 repeat suites, focus now search input, 24 actual paired captures preserve diagnostic and status accessibility. |
 
-| 259 | 9.3 / 9.9 / 17.99 | Audit a fresh representative cohort of actual songwriter line/rhyme suggestions for unclassified forms and source-confirmed missed or misclassified words, including the unresolved eastern-west artifact. Do not bulk-classify names or change legitimate slang without independent evidence. |
+| 259 | 9.3 / 9.9 / 17.99 | Partial P365 — 16 documented names/27 default line occurrences corrected, 2 legitimate terms verified; 128 line/64 rhyme exact cross-format cases each, 376 unclassified leads retained, P363 two intended rows reversible historical ledger. |
+
+| 260 | 12.39 / 14.9 / 14.17 | Investigate separate actual P362 hosted core timing assertion: CPU 563.96ms vs elapsed 563.81ms + 0.1. Reproduce independent measurements, correct truthful diagnostics and regression contract without hiding raw clocks, increasing tolerance blindly or altering wall latency gates. |

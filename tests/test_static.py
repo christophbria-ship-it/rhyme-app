@@ -15652,6 +15652,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     import hashlib
     from pathlib import Path
     cases=json.loads((Path(ROOT)/"docs/singing-prefilter-cases-p363.json").read_text())
+    reviewed=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p365.json").read_text())["formats"]["phone" if scope else "primary"]
+    deltas={d["index"]:d for d in reviewed["changed"]}
+    assert set(deltas)=={88}  # the source-confirmed proper names in merged cot
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15663,6 +15666,58 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
               return {metadata:{variants:r.variants,last:r.last,performedLast:r.performedLast,missing:r.missing,estimated:r.estimated,informal:r.informal,openingMissing:r.openingMissing,phraseError:r.phraseError},
                 rows:r.rows.map(x=>[x.word,x.strength,x.score,x.type,x.raw,x.adjustedQuery,x.adjustedWord,x.syl,x.m,x.shared,x.on,x.opening||"",!!x.regional,!!x.variant,!!x.fragment,!!x.abbreviation,!!x.vocalExpression,x.genreWord||"",x.dropped||"",x.original])};
             }""",case)
+            delta=deltas.get(case["index"])
+            if delta:
+                assert (delta["q"],delta["options"],delta["before"],delta["old_digest"])==(case["q"],case["options"],case["count"],case["digest"])
+                assert len(r["rows"])==delta["after"]
+                data=json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True)
+                assert hashlib.sha256(data.encode()).hexdigest()==delta["new_digest"]
+                assert not delta["added"] and not delta["modified"]
+                assert {x["row"][0] for x in delta["removed"]}=={"st-thomas","thomas'"}
+                assert not any(row[0] in {"st-thomas","thomas'"} for row in r["rows"])
+                for entry in sorted(delta["removed"],key=lambda x:x["index"]):
+                    assert 0<=entry["index"]<=len(r["rows"])
+                    r["rows"].insert(entry["index"],entry["row"])
             assert len(r["rows"])==case["count"]
             data=json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True)
             assert hashlib.sha256(data.encode()).hexdigest()==case["digest"],case
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_source_reviewed_new_name_and_word_quality_p365(browser,site_url,scope):
+    """Real leaked names are explicit opt-ins; verified compounds retain their readings."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page();page.goto(site_url+scope+"?w=promise")
+        expect(page.locator("#status strong")).to_have_text("promise",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");context.set_offline(True)
+        page.wait_for_function("!navigator.onLine")
+        page.evaluate("""async()=>{
+          const cases=[
+            ['deceive','I still',['abdulaziz']],
+            ['tomorrow','I will never',['alvaro','gennaro','gonzalo','lazaro','navarro','ruffalo']],
+            ['memory','I will never',['emory']],
+            ['lost','I still',['microsoft','ivory-coast']],
+            ['truth','I still',['newport-news','santa-cruz']],
+            ['illusion','I still',['susan']],
+            ['hope','I still',['terre-haute']],
+            ['promise','I will never',["thomas'"]]
+          ];
+          const names=new Set([...cases.flatMap(c=>c[2]),'st-thomas']);
+          for(const [q,line,need] of cases){
+            const get=async on=>{const r=await fetch('api/line?'+new URLSearchParams({prev:'I remember '+q,line,names:on?'1':'0',limit:'40'}));if(!r.ok)throw Error(r.status);return r.json()};
+            const a=await get(false),b=await get(true);
+            const aw=Object.values(a.suggestions).flat().map(x=>x.word),bw=Object.values(b.suggestions).flat().map(x=>x.word);
+            if(aw.some(w=>names.has(w))||need.some(w=>!bw.includes(w)))throw Error(q+' explicit names');
+            if(q==='hope'&&(a.fits_count!==false||b.fits_count!==true||!a.suggestions.perfect.length))throw Error('Named-only fit fallback');
+          }
+          const find=async(q,names)=>new Map((await SoundSearch.run(q,{focus:'End rhyme',kind:'Words',range:24,names})).rows.map(x=>[x.word,x]));
+          const a=await find('promise',false),b=await find('promise',true);
+          for(const w of ['st-thomas',"thomas'"]){if(a.has(w)||b.get(w)?.strength!==100)throw Error('Strict name '+w);}
+          const W=soundData().W;
+          for(const w of names){if(!W.lex.reviewedWords.get(w)?.names_only||!W.info.get(w)?.pos.includes('n'))throw Error('Name metadata '+w);}
+          for(const [w,q,pos,raw] of [['recheck','check','v','R IY1 CH EH1 K'],['non-event','meant','n','N AA1 N IH0 V EH1 N T']]){
+            const inf=W.info.get(w),r=(await find(q,false)).get(w);
+            if(!inf?.pos.includes(pos)||!inf.prons.some(p=>p.join(' ')==raw)||!r)throw Error('Verified word '+w);
+          }
+          if(W.lex.reviewedWords.has('eastern-west')||W.info.get('eastern-west')?.pos.length)throw Error('Promoted uncertain spelling');
+        }""")

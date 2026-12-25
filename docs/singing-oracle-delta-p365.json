@@ -1,0 +1,255 @@
+{
+  "original_evidence": "singing-prefilter-cases-p363.json",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67922,
+      "candidate_rows": 67920,
+      "changed": [
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11607,
+          "after": 11605,
+          "old_digest": "8c51a751990750cf84b9f89ef65a9355e2c96d74eb62f6e04649c482d2618ad7",
+          "new_digest": "9a6de27d6b8b382a2af1206b61fd95f164e904a771002816d97086e18fcff40e",
+          "removed": [
+            {
+              "index": 1195,
+              "row": [
+                "st-thomas",
+                86,
+                92.318,
+                "Sustained vowel",
+                [
+                  "S",
+                  "EY1",
+                  "N",
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "EY1",
+                  "N",
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 11594,
+              "row": [
+                "thomas'",
+                86,
+                82.534,
+                "Sustained vowel",
+                [
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S",
+                  "IH0",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S",
+                  "IH0",
+                  "Z"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                true,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "added": [],
+          "modified": []
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67922,
+      "candidate_rows": 67920,
+      "changed": [
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11607,
+          "after": 11605,
+          "old_digest": "8c51a751990750cf84b9f89ef65a9355e2c96d74eb62f6e04649c482d2618ad7",
+          "new_digest": "9a6de27d6b8b382a2af1206b61fd95f164e904a771002816d97086e18fcff40e",
+          "removed": [
+            {
+              "index": 1195,
+              "row": [
+                "st-thomas",
+                86,
+                92.318,
+                "Sustained vowel",
+                [
+                  "S",
+                  "EY1",
+                  "N",
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "EY1",
+                  "N",
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 11594,
+              "row": [
+                "thomas'",
+                86,
+                82.534,
+                "Sustained vowel",
+                [
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S",
+                  "IH0",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "T",
+                  "AA1",
+                  "M",
+                  "AH0",
+                  "S",
+                  "IH0",
+                  "Z"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                true,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "added": [],
+          "modified": []
+        }
+      ]
+    }
+  }
+}

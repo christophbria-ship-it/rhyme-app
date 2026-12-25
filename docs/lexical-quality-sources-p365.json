@@ -1,0 +1,246 @@
+{
+  "entries": {
+    "thomas'": {
+      "phones": "T AA1 M AH0 S IH0 Z",
+      "alternate_phones": [
+        "T AA1 M AH0 S"
+      ],
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Thomas'",
+      "names_only": true,
+      "meaning": "A possessive form of the personal name Thomas.",
+      "source": "CMUdict; WordNet case-only Thomas; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "st-thomas": {
+      "phones": "S EY1 N T AA1 M AH0 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "St. Thomas",
+      "names_only": true,
+      "meaning": "A geographic or saint's name, including the U.S. Virgin Islands island.",
+      "source": "CMUdict; U.S. Department of the Interior",
+      "url": "https://www.doi.gov/oia/islands/virgin-islands"
+    },
+    "terre-haute": {
+      "phones": "T EH1 R AH0 HH OW1 T",
+      "alternate_phones": [
+        "T EH1 R AH0 HH AH1 T"
+      ],
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Terre Haute",
+      "names_only": true,
+      "meaning": "A place name, including the Indiana city.",
+      "source": "CMUdict; Indiana Department of Transportation",
+      "url": "https://www.in.gov/dA/ea4c43030d/2025-Annual-Report-Updated-07-24-2026.pdf?language_id=1#page=84"
+    },
+    "microsoft": {
+      "phones": "M AY1 K R OW2 S AO1 F T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Microsoft",
+      "names_only": true,
+      "meaning": "The technology company's proper name.",
+      "source": "CMUdict; Microsoft corporate information",
+      "url": "https://www.microsoft.com/en-us/about"
+    },
+    "santa-cruz": {
+      "phones": "S AE1 N T AH0 K R UW1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Santa Cruz",
+      "names_only": true,
+      "meaning": "A place name, including the city in California.",
+      "source": "CMUdict; City of Santa Cruz",
+      "url": "https://www.santacruzca.gov/Government/About-Us/Community-Profile/FAQs"
+    },
+    "ivory-coast": {
+      "phones": "AY1 V ER0 IY0 K OW1 S T",
+      "alternate_phones": [
+        "AY1 V R IY0 K OW1 S T"
+      ],
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ivory Coast",
+      "names_only": true,
+      "meaning": "The English geographic name historically used for Côte d’Ivoire.",
+      "source": "CMUdict; U.S. Department of State Office of the Historian",
+      "url": "https://history.state.gov/countries/cote-divoire"
+    },
+    "newport-news": {
+      "phones": "N UW1 P AO0 R T N UW1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Newport News",
+      "names_only": true,
+      "meaning": "A city name in Virginia.",
+      "source": "CMUdict; City of Newport News",
+      "url": "https://www.nnva.gov/1738/About-Newport-News"
+    },
+    "ruffalo": {
+      "phones": "R UW0 F AA1 L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ruffalo",
+      "names_only": true,
+      "meaning": "A surname, including that of actor Mark Ruffalo.",
+      "source": "CMUdict; Academy of Motion Picture Arts and Sciences",
+      "url": "https://www.oscars.org/oscars/ceremonies/2024"
+    },
+    "emory": {
+      "phones": "EH1 M ER0 IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Emory",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "susan": {
+      "phones": "S UW1 Z AH0 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Susan",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "gonzalo": {
+      "phones": "G AA0 N Z AA1 L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Gonzalo",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "navarro": {
+      "phones": "N AH0 V AA1 R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Navarro",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "alvaro": {
+      "phones": "AH0 L V AA1 R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Alvaro",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "gennaro": {
+      "phones": "JH AH0 N AA1 R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Gennaro",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "abdulaziz": {
+      "phones": "AE0 B D UW2 L AH0 Z IY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Abdulaziz",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "lazaro": {
+      "phones": "L AH0 Z AA1 R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Lazaro",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "recheck": {
+      "phones": "R IY1 CH EH1 K",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "register": "General English",
+      "meaning": "A repeated inspection, or the action of examining something again.",
+      "source": "CMUdict; Cambridge Dictionary; Merriam-Webster",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/recheck"
+    },
+    "non-event": {
+      "phones": "N AA1 N IH0 V EH1 N T",
+      "pos": [
+        "n"
+      ],
+      "register": "General English",
+      "meaning": "An anticipated occasion that proves uneventful or fails to matter.",
+      "source": "CMUdict; Cambridge Dictionary; Merriam-Webster",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/non-event"
+    }
+  },
+  "source_crosschecks": {
+    "recheck": "https://www.merriam-webster.com/dictionary/recheck",
+    "non-event": "https://www.merriam-webster.com/dictionary/nonevent"
+  },
+  "ssa_archive_sha256": "cd78e975ed7bb358e018dd62fbe14ced89295e9581c49172ca4eedcb011b3724",
+  "ssa_reported_counts_1880_2025": {
+    "susan": 1126022,
+    "thomas": 2367087,
+    "emory": 29762,
+    "gonzalo": 11010,
+    "gennaro": 2542,
+    "lazaro": 7118,
+    "alvaro": 17362,
+    "navarro": 252,
+    "abdulaziz": 1727
+  },
+  "ssa_limitations": "Positive recorded personal-name use, not exclusive meaning or all individuals. Only manually reviewed POS-empty CMU source spellings selected.",
+  "unresolved": {
+    "eastern-west": "CMUdict and wordfreq records exist; no independent reliable lexical sense or name source found in targeted exact-spelling searches. Preserve as unclassified; no positive evidence for deletion or promotion."
+  }
+}
