@@ -216,4 +216,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 177 | 10.3 / 17.14 | Partial P283 — profile-guided phone raw-vowel prefilter, first group median 842→644ms, 72 exact paired results, 31.3M exhaustive +405k synthetic comparisons; repeat adverse retained. 36 static +339 core. |
 | 178 | 12.38 / 10.3 | Partial P284 — P281 hosted full pass; primary defer layout-only scroll read, 40.5→22.2ms median done, slightly adverse frame p95; phone variant rejected. 162 exact responses, 69 static +339 core. |
 | 179 | 9.3 / 9.9 / 17.99 | Partial P285 — 16 existing derived terms individually sourced, five corrected/expanded, eleven confirmed; expression and association byte-identical, P202 unchanged; two P250 and four P283 exact deltas. 21 static +340 core. |
-| 180 | 9.3 / 9.9 / 17.49 | Audit common unpunctuated informal lyric queries and line-pad reading parity; preserve literal words and private original text. |
+| 180 | 9.3 / 9.9 / 17.49 | Partial P286 — 11 sourced informal readings, ten nonpromoting bare aliases, two literal choices; precisely one sourced expression and association restored. P202/P250/P283 unchanged. 39 static +341 core, P282 hosted pass. |
+| 181 | 9.3 / 9.9 / 17.49 | Review high-frequency missing contractions and clipped spoken forms; verify bare and explicit spelling lookup/analysis parity. |

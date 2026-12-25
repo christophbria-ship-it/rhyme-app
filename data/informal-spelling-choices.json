@@ -52,5 +52,17 @@
     "base": "fucking",
     "url": "https://en.wiktionary.org/wiki/fuckin",
     "hint": "Vulgar informal spelling already has the same documented sounds. Apostrophe choice is optional."
+  },
+  "goin": {
+    "target": "goin'",
+    "base": "going",
+    "url": "https://mediastudies.as.virginia.edu/people/keara-goin",
+    "hint": "Existing surname spelling retained; choose the informal verb only if intended."
+  },
+  "flippin": {
+    "target": "flippin'",
+    "base": "flipping",
+    "url": "https://peoria.medicine.uic.edu/profiles/flippin-j-alford-ford/",
+    "hint": "Existing surname spelling retained; choose the informal verb only if intended."
   }
 }

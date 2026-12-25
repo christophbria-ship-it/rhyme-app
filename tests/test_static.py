@@ -11788,7 +11788,10 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         next_delta=json.loads(Path(ROOT,"docs/expression-delta-p282.json").read_text())
         assert next_delta["before"]==delta["after"] and next_delta["before_sha256"]==delta["after_sha256"]
         assert not next_delta["removed"] and set(next_delta["added"])=={"polish a turd","you can't polish a turd","king shit of turd island"}
-        result=page.evaluate("""async ([additions,delta,nextDelta])=>{
+        informal_delta=json.loads(Path(ROOT,"docs/expression-delta-p286.json").read_text())
+        assert informal_delta["before"]==next_delta["after"] and informal_delta["before_sha256"]==next_delta["after_sha256"]
+        assert not informal_delta["removed"] and informal_delta["added"]=={"chillin' like a villain":"CH IH1 L IH0 N L AY1 K AH0 V IH1 L AH0 N"}
+        result=page.evaluate("""async ([additions,delta,nextDelta,informalDelta])=>{
           const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
           const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla'];
           const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
@@ -11808,21 +11811,26 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
             const hash=await crypto.subtle.digest("SHA-256",bytes);
             return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
           }
-          result.currentHash=await digest(ordered);
+          result.latestHash=await digest(ordered);
+          result.informalReviewed=Object.fromEntries(Object.keys(informalDelta.added).map(w=>[w,data[w]]));
+          const beforeInformal=ordered.filter(([w])=>!Object.hasOwn(informalDelta.added,w));
+          result.currentHash=await digest(beforeInformal);
           result.nextReviewed=Object.fromEntries(Object.keys(nextDelta.added).map(w=>[w,data[w]]));
-          const prior=ordered.filter(([w])=>!Object.hasOwn(nextDelta.added,w));
+          const prior=beforeInformal.filter(([w])=>!Object.hasOwn(nextDelta.added,w));
           result.afterHash=await digest(prior);
           result.beforeHash=await digest(prior.filter(([w])=>!Object.hasOwn(delta.added,w)));
           const up=(await SoundSearch.run("cup",{kind:"Phrases",range:100})).rows;
           result.reviewedAvailable=up.filter(r=>Object.hasOwn(delta.added,r.word)).map(r=>r.word);
           return result;
-        }""",[additions,delta,next_delta])
+        }""",[additions,delta,next_delta,informal_delta])
+        assert result["informalReviewed"]==informal_delta["added"] and result["latestHash"]==informal_delta["after_sha256"],result
         assert result["added"]==additions,result
         assert result["reviewed"]==delta["added"] and set(result["reviewedAvailable"])==set(delta["added"]),result
         assert result["nextReviewed"]==next_delta["added"] and result["currentHash"]==next_delta["after_sha256"],result
         assert result["beforeHash"]==delta["before_sha256"] and result["afterHash"]==delta["after_sha256"],result
         assert not result["missing"] and not result["leaked"] and delta["after"]==delta["before"]+len(delta["added"]),result
-        assert result["count"]==next_delta["after"]==next_delta["before"]+len(next_delta["added"]),result
+        assert next_delta["after"]==next_delta["before"]+len(next_delta["added"]),result
+        assert result["count"]==informal_delta["after"]==informal_delta["before"]+len(informal_delta["added"]),result
         assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}
         assert not any(x["leaked"] for x in result["cases"])
         case={x["q"]:x["restored"] for x in result["cases"]}
@@ -13501,3 +13509,47 @@ def test_source_reviewed_vocabulary_p285(browser,site_url,scope):
               ["mods","odds"],["insanely","mainly"]])
             if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
         }""",rows)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_lyric_spellings_p286(browser,site_url,scope):
+    from pathlib import Path
+    review=json.loads((Path(ROOT)/"docs/informal-review-p286.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=smokin")
+        expect(page.locator("#status strong")).to_have_text("smokin",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async review=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const row of review.words){
+            const w=row.word,bare=row.bare,item=W.info.get(w),original=W.info.get(bare);
+            const source=W.lex.informalWords.get(w);
+            if(item.conf!=="dict"||!verifiedResultWord(w)||source?.url!==row.url||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(row.phones)||
+              JSON.stringify(original.prons.map(p=>p.join(" ")))!==JSON.stringify(row.bare_prior)||
+              original.conf!==row.bare_conf)throw Error("Incorrect verified reading "+w);
+            if(row.choice){if(W.lex.aliases.has(bare))throw Error("Name replaced "+bare);continue;}
+            if(W.lex.aliases.get(bare)!==w||verifiedResultWord(bare))throw Error("Nonpromoting alias lost "+bare);
+            const q=await SoundSearch.run(bare,{kind:"Words",range:0,mode:"Rhymes only",clean:false});
+            if(JSON.stringify(q.variants.map(p=>p.join(" ")))!==JSON.stringify(row.phones)||
+                 q.rows.some(r=>[w,bare].includes(r.word)))throw Error("Alias reading changed "+bare);
+            const data=await (await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:bare})})).json();
+            const result=data.lines[0].words[0];
+            if(result.word!==bare||result.norm!==w||!result.known)throw Error("Private spelling changed "+bare);
+          }
+          const rhyme=async w=>(await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only",clean:false})).rows.map(r=>r.word);
+          for(const [a,b] of [["trippin'","drippin'"],["trippin'","sippin'"],["flippin'","drippin'"]])
+            if(!(await rhyme(a)).includes(b)||!(await rhyme(b)).includes(a))throw Error("Missing explicit informal rhyme");
+          const raw=await SoundSearch.run("switching",{kind:"Words",range:100,clean:false});
+          const clean=await SoundSearch.run("switching",{kind:"Words",range:100,clean:true});
+          if(!SoundSearch.hasProfanity("bitchin'")||!raw.rows.some(r=>r.word==="bitchin'")||clean.rows.some(r=>r.word==="bitchin'"))
+            throw Error("Clean filter failed");
+        }""",review)
+        page.tap("#t-pad")
+        original="I'm smokin and jammin\nStill trippin, still drippin"
+        page.fill("#pad",original)
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(original,timeout=30000)

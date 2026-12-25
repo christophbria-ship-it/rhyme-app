@@ -136,6 +136,7 @@ LYRIC_SPELLINGS = frozenset("""
         livin' lookin' payin' playin' rockin' runnin' sayin' shootin' singin' sittin'
         somethin' standin' steppin' sweatin' takin' tellin' tryin' waitin' walkin'
         watchin' workin' talkin' thinkin' rock'n'roll singin' payin' shootin' rollin'
+        freakin' friggin' trippin' drippin' sippin' smokin' chillin' jammin' bitchin' flippin' bangin'
     """.split())
 
 

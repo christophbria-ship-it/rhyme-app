@@ -856,12 +856,12 @@ def test_double_contraction_performance_readings_are_not_dictionary_variants(eng
 
 def test_bare_informal_verb_and_name_collisions(engine):
     from build_index import INFORMAL_SPELLING_CHOICES, INFORMAL_BASES, REVIEWED_WORDS
-    assert len(INFORMAL_SPELLING_CHOICES)==9
+    assert len(INFORMAL_SPELLING_CHOICES)==11
     collision={"chasin":["CH AE1 S IH0 N"],"lovin":["L OW1 V IH0 N"],
                "talkin":["T AA1 K AH0 N"],"fallin":["F AE1 L IH0 N"],
                "pullin":["P UH1 L IH0 N"],"rollin":["R AA1 L IH0 N"],
                "liftin":["L IH1 F T IH0 N"],"statin":["S T AE1 T IH0 N","S T AE1 T AH0 N"],
-               "fuckin":["F AH1 K IH0 N"]}
+               "fuckin":["F AH1 K IH0 N"],"goin":["G OY1 N"],"flippin":["F L IH1 P IH0 N"]}
     for word,ref in INFORMAL_SPELLING_CHOICES.items():
         assert word not in engine.lookup_aliases
         assert engine.info[word]["prons"]==collision[word]
@@ -1239,3 +1239,29 @@ def test_source_reviewed_vocabulary_p285(engine):
                 ("millennials","perennials"),("doping","hoping"),("meds","beds"),
                 ("mods","odds"),("insanely","mainly")]:
         assert a in exact(b) and b in exact(a),(a,b)
+
+
+def test_reviewed_lyric_spellings_p286(engine):
+    import json
+    from pathlib import Path
+    from build_index import INFORMAL_WORDS
+    review=json.loads((Path(__file__).resolve().parents[1]/"docs/informal-review-p286.json").read_text())
+    assert len(review["words"])==11 and set(review["choices"])=={"goin","flippin"}
+    for row in review["words"]:
+        w,bare=row["word"],row["bare"]
+        assert engine.info[w]["prons"]==row["phones"] and engine.info[w]["conf"]=="dict"
+        assert engine.verified_result_word(w) and INFORMAL_WORDS[w]["url"]==row["url"]
+        assert engine.info[bare]["prons"]==row["bare_prior"] and engine.info[bare]["conf"]==row["bare_conf"]
+        if row["choice"]:
+            assert bare not in engine.lookup_aliases and engine.word_info(bare)["norm"]==bare
+        else:
+            assert engine.lookup_aliases[bare]==w and not engine.verified_result_word(bare)
+            info=engine.word_info(bare)
+            assert info["word"]==bare and info["norm"]==w and info["known"]
+            result=engine.rhymes(bare,verified_words=True,limit=5000)
+            assert result["word"]==bare and result["reading"]==w and result["confidence"]=="dict"
+            assert not {w,bare}&{x["word"] for x in result["perfect"]}
+    for a,b in [("trippin'","drippin'"),("trippin'","sippin'"),("flippin'","drippin'")]:
+        assert b in words(engine.rhymes(a,verified_words=True,limit=5000),"perfect")
+        assert a in words(engine.rhymes(b,verified_words=True,limit=5000),"perfect")
+    assert not engine.word_info("qzflippin")["known"]

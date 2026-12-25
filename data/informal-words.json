@@ -1072,5 +1072,122 @@
     "source": "Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/summat",
     "override_pos": true
+  },
+  "freakin'": {
+    "phones": "F R IY1 K IH0 N",
+    "pos": [
+      "adv",
+      "adj"
+    ],
+    "register": "Informal euphemism",
+    "meaning": "An emphatic substitute used to intensify an expression.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/freakin%27"
+  },
+  "friggin'": {
+    "phones": "F R IH1 G IH0 N",
+    "pos": [
+      "adv",
+      "adj"
+    ],
+    "register": "Informal euphemism",
+    "meaning": "An emphatic alternative to a stronger swearword.",
+    "source": "Dictionary.com; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.dictionary.com/browse/frigging"
+  },
+  "trippin'": {
+    "phones": "T R IH1 P IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Stumbling, taking a trip, or behaving irrationally.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/trippin%27"
+  },
+  "drippin'": {
+    "phones": "D R IH1 P IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Falling or running in drops.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/drippin%27"
+  },
+  "sippin'": {
+    "phones": "S IH1 P IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Drinking in small amounts at a time.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/sippin%27"
+  },
+  "smokin'": {
+    "phones": "S M OW1 K IH0 N",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Giving off smoke, using tobacco, or emphatically describing something impressive.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/smokin%27"
+  },
+  "chillin'": {
+    "phones": "CH IH1 L IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Relaxing, spending time casually, or cooling something.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/chillin%27"
+  },
+  "jammin'": {
+    "phones": "JH AE1 M IH0 N",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Informal / music",
+    "meaning": "Playing music together informally, or describing something especially good.",
+    "source": "Dictionary.com and Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.dictionary.com/browse/jammin"
+  },
+  "bitchin'": {
+    "phones": "B IH1 CH IH0 N",
+    "pos": [
+      "adj"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Very good, exciting, or impressive.",
+    "source": "Dictionary.com; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.dictionary.com/browse/bitchin"
+  },
+  "flippin'": {
+    "phones": "F L IH1 P IH0 N",
+    "pos": [
+      "v",
+      "adv",
+      "adj"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Turning something over, or an emphatic euphemism.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/flippin%27"
+  },
+  "bangin'": {
+    "phones": "B AE1 NG IH0 N",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Slang / informal",
+    "meaning": "Striking or making repeated loud sounds; also especially good.",
+    "source": "Collins; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/bangin"
   }
 }

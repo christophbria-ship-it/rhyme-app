@@ -217,7 +217,10 @@ def test_association_candidates_require_current_pronunciation(engine):
                 accepted+=1
             else:
                 rejected.add(text)
-    assert (audited,accepted)==(15448,15249)
+    assert (audited,accepted)==(15448,15250)
+    # P286: exactly one established colloquial phrase is restored.
+    assert "chillin' like a villain" not in rejected
+    assert association_phrase_reading("chillin' like a villain","CH IH1 L IH0 N L AY1 K AH0 V IH1 L AH0 N".split(),engine.info,engine.lookup_aliases)
     # P282: verified turd restores three source-recorded vulgar idioms.
     for text,raw in {"polish a turd":"P AA1 L IH0 SH AH0 T ER1 D","you can't polish a turd":"Y UW0 K AE0 N T P AA1 L IH0 SH AH0 T ER1 D","king shit of turd island":"K IH1 NG SH IH1 T AH0 V T ER1 D AY1 L AH0 N D"}.items():
         assert text not in rejected
