@@ -1,0 +1,3709 @@
+{
+  "recovered_inline_refs": {
+    "7.7": {
+      "commit": "3f0f132cf8faa9ae8668f3881e8737c486fbf768",
+      "reference": "P211"
+    },
+    "7.8": {
+      "commit": "cd3eac212b427ced6a3f2c3978a40fc831e2e698",
+      "reference": "P210"
+    },
+    "7.12": {
+      "commit": "b50bcef447dd5dc01dc76094f722629ba11d0478",
+      "reference": "P212"
+    },
+    "10.9": {
+      "commit": "a8542a3a7477a1592807788f7ceed25aa6703e61",
+      "reference": "P209"
+    },
+    "12.35": {
+      "commit": "f0c18b2fd57b8d5bfcf24ccdb425e75c75c2ad53",
+      "reference": "P224"
+    }
+  },
+  "baseline": "9953e42f7f7c4099ba4581356f3463b687a47394",
+  "baseline_count": 509,
+  "baseline_checked": 221,
+  "identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "historical_revisions": [
+    {
+      "sha": "9953e42f7f7c4099ba4581356f3463b687a47394",
+      "total": 509,
+      "checked": 221
+    },
+    {
+      "sha": "6ef0f76f0fd56e36b918db0b8e5961734ea99cb7",
+      "total": 509,
+      "checked": 244
+    },
+    {
+      "sha": "a2cb6beeca847a76aef5cca3a17bc8152378e3b8",
+      "total": 509,
+      "checked": 246
+    },
+    {
+      "sha": "24d30cde8d82d39205c8ed6e67c14594eb7cb3fe",
+      "total": 509,
+      "checked": 247
+    },
+    {
+      "sha": "88d168bd84beb4a860cad75bafa48d9c47d83ae3",
+      "total": 509,
+      "checked": 248
+    },
+    {
+      "sha": "82e125049719445f4376f737252545597646616a",
+      "total": 509,
+      "checked": 259
+    },
+    {
+      "sha": "5d52675b0d304d28c4d9a5e336d16f3b9b968da0",
+      "total": 509,
+      "checked": 260
+    },
+    {
+      "sha": "a5fe173072f235085e13ce37eb904c2b9a15550f",
+      "total": 509,
+      "checked": 262
+    },
+    {
+      "sha": "08dc996f645fbf7ca6da3a357bf56e2d1c6fd4ad",
+      "total": 509,
+      "checked": 264
+    },
+    {
+      "sha": "d0efe01529d422fe7d6422706cd1a7906b637ad1",
+      "total": 509,
+      "checked": 265
+    },
+    {
+      "sha": "6d25b969479c58de91a1d211a5f4bae7c1bbc937",
+      "total": 509,
+      "checked": 270
+    },
+    {
+      "sha": "19a1d0bf8d5d3dc6f9ac28f933dbce5d162ae65b",
+      "total": 509,
+      "checked": 272
+    },
+    {
+      "sha": "a32e28ebfb5f1ff4ee0dd956f7593430c4174d8d",
+      "total": 509,
+      "checked": 273
+    },
+    {
+      "sha": "1f5044e99876a468cdff221cfbe52af962508eb8",
+      "total": 509,
+      "checked": 278
+    },
+    {
+      "sha": "4a8453be6e123f8827f3bfb23ad2fda736ab0436",
+      "total": 509,
+      "checked": 279
+    },
+    {
+      "sha": "40ddbec56e5fc66cac68de8bf40c3a8a821fbf6d",
+      "total": 509,
+      "checked": 280
+    },
+    {
+      "sha": "31748ba5906ed361e45e7fa0fca93770e14b3014",
+      "total": 509,
+      "checked": 280
+    },
+    {
+      "sha": "52371e4a6e960e5985e696124ea16078d1c1eea4",
+      "total": 509,
+      "checked": 280
+    },
+    {
+      "sha": "bd05a20667d7da7ea26b6573b139632cc9dbf97d",
+      "total": 509,
+      "checked": 280
+    },
+    {
+      "sha": "de74a5934fe0aae6166b83485284d6e2d3229325",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "6db5127474506b94cc34406bb15a41e67811cdfe",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "d6fe53e68570bff5545034fe04bed1c4b1a2dcd8",
+      "total": 509,
+      "checked": 283
+    },
+    {
+      "sha": "495577d02115a2a48b8a300fe69e5129f1fae2b5",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "7b497389a754c2aac49f84062b4cfa383ab0bc4d",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "5e02372f1522efe8136a75d72873b6df49161a56",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "e0b31a2c0cdc3cb3c3791af67739e884ebc4d196",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "a44e1570ed72a03989ea1a25d00d2beb2943cf46",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "e78c1b1e65839784ce8a0c13342e3068006edf89",
+      "total": 509,
+      "checked": 281
+    },
+    {
+      "sha": "db07c8df1e9862c0e9384030e2e4d47c9b8269f7",
+      "total": 509,
+      "checked": 282
+    },
+    {
+      "sha": "4025aa45ffe290c3048f4438f1d72ffb8f3e1690",
+      "total": 509,
+      "checked": 283
+    },
+    {
+      "sha": "6234175eb301ded4da4d240b839958c82b0f7edf",
+      "total": 509,
+      "checked": 283
+    },
+    {
+      "sha": "48f2b12052246a3c0038495248ec69e76db07290",
+      "total": 509,
+      "checked": 283
+    },
+    {
+      "sha": "01a5728ed661bb4b294bb9db835d364c42c24188",
+      "total": 509,
+      "checked": 285
+    },
+    {
+      "sha": "68e5541aa1e9579e1fbc17c0ae567064a21cd8a9",
+      "total": 509,
+      "checked": 286
+    },
+    {
+      "sha": "d9141122d55cdd96dddf25a4ef54f0f8bbe5b0d6",
+      "total": 509,
+      "checked": 288
+    },
+    {
+      "sha": "35bd0190375f15ed65b0845e4e7e30ce9a100a2c",
+      "total": 509,
+      "checked": 289
+    },
+    {
+      "sha": "0371514db13a0d8517ab0a801312b1197b6b5408",
+      "total": 509,
+      "checked": 290
+    },
+    {
+      "sha": "7143d866270663fc40d39750cb393fdd09ed21ba",
+      "total": 509,
+      "checked": 291
+    },
+    {
+      "sha": "59e4fd08b76fceffa7a1c6c78f73d8fdf0fb7409",
+      "total": 509,
+      "checked": 292
+    },
+    {
+      "sha": "4751cba9cb5dece8ebba857db059579f97a58b11",
+      "total": 509,
+      "checked": 293
+    },
+    {
+      "sha": "cccde56fc270b51bcd725db24226e6cda67f3e3b",
+      "total": 509,
+      "checked": 299
+    },
+    {
+      "sha": "e90d4714d55431bd1eb21136dd2ded9ac4c79cae",
+      "total": 509,
+      "checked": 301
+    },
+    {
+      "sha": "353736183518cc34bda0df8a563c7e35ffdda993",
+      "total": 509,
+      "checked": 303
+    },
+    {
+      "sha": "09bf78245e7444efa3ce23d461e6d695c9bc4167",
+      "total": 509,
+      "checked": 304
+    },
+    {
+      "sha": "ef52f164f1338fd17b6106458cfd40b21b31df91",
+      "total": 509,
+      "checked": 308
+    },
+    {
+      "sha": "ad745989f272f8ad383663e943afc1c56782e569",
+      "total": 509,
+      "checked": 309
+    },
+    {
+      "sha": "eb5e9e53b9505ebfecad030cd8396eb71c12fba2",
+      "total": 509,
+      "checked": 311
+    },
+    {
+      "sha": "3f71f6552a845cf94f55406aef16b5e39b1f57eb",
+      "total": 509,
+      "checked": 309
+    },
+    {
+      "sha": "4671ae1fb20e5df47d2fab2c618407c1c6de4d3e",
+      "total": 509,
+      "checked": 309
+    },
+    {
+      "sha": "a21295bdc50e3d943c756d11ae43d1248ec6ba86",
+      "total": 509,
+      "checked": 310
+    },
+    {
+      "sha": "eb1e984271e3465e89b6387d3bdf9f2c49235a3a",
+      "total": 509,
+      "checked": 312
+    },
+    {
+      "sha": "73f2199a1f3a582d2074ddf9568b5e259a6d821f",
+      "total": 509,
+      "checked": 315
+    },
+    {
+      "sha": "c4a9df76cb18b060bf4ea6730600fab3c99351ef",
+      "total": 509,
+      "checked": 315
+    },
+    {
+      "sha": "f65360ffd1569d950c9b568ff7fac003b8e43f37",
+      "total": 509,
+      "checked": 316
+    },
+    {
+      "sha": "c8345985b59b4a4a1d46896c7a435eefa7cace4e",
+      "total": 509,
+      "checked": 317
+    },
+    {
+      "sha": "557dcb39cf7f97254e483f66e8df2234e4719420",
+      "total": 509,
+      "checked": 318
+    },
+    {
+      "sha": "833994bc4954c08b4f4ac0c75a27a2d256bba1cb",
+      "total": 509,
+      "checked": 319
+    },
+    {
+      "sha": "5a9f73e7f2eb72ad28c355174e0732c95585feb1",
+      "total": 509,
+      "checked": 320
+    },
+    {
+      "sha": "8796868a80d0dda7cb3716dab7cd821563e68599",
+      "total": 509,
+      "checked": 321
+    },
+    {
+      "sha": "3dbb73c12c4071dd9e6dc0c33e2de415b60d66d5",
+      "total": 509,
+      "checked": 322
+    },
+    {
+      "sha": "533c63a42ebf11f646ba7fbe0acf5857a4e0e2fc",
+      "total": 509,
+      "checked": 323
+    },
+    {
+      "sha": "3f14f6bbb9fef930bdceedb561f57add7cb259f5",
+      "total": 509,
+      "checked": 324
+    },
+    {
+      "sha": "79981efa492431dfafec1a7dcf3354911bb2188c",
+      "total": 509,
+      "checked": 325
+    },
+    {
+      "sha": "b66adfe27ea1ff3d36b6613e7de7f6233b1f3b41",
+      "total": 509,
+      "checked": 326
+    },
+    {
+      "sha": "19c4cff542b8e9f11db54b03e80c7502c3f2b6f9",
+      "total": 509,
+      "checked": 327
+    },
+    {
+      "sha": "8b5bd9c01325d88178187d227cd2e020426bbb33",
+      "total": 509,
+      "checked": 328
+    },
+    {
+      "sha": "008d680ff033c15fe0aed107e40a5a70a2734763",
+      "total": 509,
+      "checked": 329
+    },
+    {
+      "sha": "31eb6f11031dabf95c7f4adf379d564b20472c9b",
+      "total": 509,
+      "checked": 330
+    },
+    {
+      "sha": "1050b9c353b03c6334c8948459a3c872e59ae445",
+      "total": 509,
+      "checked": 331
+    },
+    {
+      "sha": "4dabe265c230c16b27ca9a7c31d4085b7a9f2ebb",
+      "total": 509,
+      "checked": 332
+    },
+    {
+      "sha": "22e5e2660302d89cab9629d27383cd7fda431515",
+      "total": 509,
+      "checked": 333
+    },
+    {
+      "sha": "f729219f92ba57ccfa1320dfe0052d622655aea4",
+      "total": 509,
+      "checked": 334
+    },
+    {
+      "sha": "ae09c97be2f2a50b77e30e61f0599aff2a5e95ac",
+      "total": 509,
+      "checked": 335
+    },
+    {
+      "sha": "d7cc18ec759150470b4385e698405a1e03720be5",
+      "total": 509,
+      "checked": 336
+    },
+    {
+      "sha": "51c1634f3016f1193be15b19739c95fa5de512bb",
+      "total": 509,
+      "checked": 337
+    },
+    {
+      "sha": "cb1db7f0de6d080ec8e82764fb57fb97f2e7aec4",
+      "total": 509,
+      "checked": 338
+    },
+    {
+      "sha": "4cc1d3e8da0cece28b335defbb1140af2ca74fa4",
+      "total": 509,
+      "checked": 339
+    },
+    {
+      "sha": "2dcafba73cc6af9aa905986f6f6485338be8b07d",
+      "total": 509,
+      "checked": 340
+    },
+    {
+      "sha": "d78218899c79c1fb20786781b31795a6b1c9b29c",
+      "total": 509,
+      "checked": 341
+    },
+    {
+      "sha": "a56b3c19e1be7b559ef364f12a73c271d3d42603",
+      "total": 509,
+      "checked": 342
+    },
+    {
+      "sha": "2d338514de69ef13cca5b02a2a623bb200c1c681",
+      "total": 509,
+      "checked": 343
+    },
+    {
+      "sha": "a0d4b75a540c4148dc26f745f476949e6d6c4ad8",
+      "total": 509,
+      "checked": 344
+    },
+    {
+      "sha": "57d5becad222c6311218e94f119fdd96dd118493",
+      "total": 509,
+      "checked": 345
+    },
+    {
+      "sha": "62bf23253273c75ee4186d9e83ca70aae09ba555",
+      "total": 509,
+      "checked": 346
+    },
+    {
+      "sha": "4a92582dab88b38b3f995d1ed39437992728b167",
+      "total": 509,
+      "checked": 347
+    },
+    {
+      "sha": "f76212a2477d5e0e410e7e609d315a75b4df1734",
+      "total": 509,
+      "checked": 348
+    },
+    {
+      "sha": "2fc8e3c84689a11e7f66eac1b1fc2b804425f516",
+      "total": 509,
+      "checked": 349
+    },
+    {
+      "sha": "3c69ea79714f7e81af61a0db6fa896c242e952b8",
+      "total": 509,
+      "checked": 350
+    },
+    {
+      "sha": "b229f6b9ddf06d262707d4d99a9af926d1354af0",
+      "total": 509,
+      "checked": 351
+    },
+    {
+      "sha": "27998a88570e6633d9771fb06102b6885791e015",
+      "total": 509,
+      "checked": 352
+    },
+    {
+      "sha": "a7591e40fc3ab49c68569d4a54d92bf2a8d3f0fc",
+      "total": 509,
+      "checked": 353
+    },
+    {
+      "sha": "056fb91f1456415b6693cab5842bdaa6e82d8cc4",
+      "total": 509,
+      "checked": 354
+    },
+    {
+      "sha": "deb4358b0757e0b4d84749bbd51a36c53069aebd",
+      "total": 509,
+      "checked": 355
+    },
+    {
+      "sha": "c33e6e4d8ddf85ee1a2449b391f718b3a8bb902e",
+      "total": 509,
+      "checked": 356
+    },
+    {
+      "sha": "7fb9509a397d9127040169551d0bd0e322551594",
+      "total": 509,
+      "checked": 357
+    },
+    {
+      "sha": "b04c05a16b2f3543fe681b99e06963ad1c83020a",
+      "total": 509,
+      "checked": 358
+    },
+    {
+      "sha": "5021b21baeaa3189162950773f03fc17a1a807a6",
+      "total": 509,
+      "checked": 358
+    },
+    {
+      "sha": "b075ae86b986cb2c0491777f619a5b06b8feb3af",
+      "total": 509,
+      "checked": 359
+    },
+    {
+      "sha": "164bcdda2fab1c6739ecb9adbafd77a7c26ea381",
+      "total": 509,
+      "checked": 360
+    },
+    {
+      "sha": "c0a359f06f405d282c9187f9023994e5c27a1e73",
+      "total": 509,
+      "checked": 361
+    },
+    {
+      "sha": "874292674858cc2d4bc9cd37bbd6477c5e6f74d4",
+      "total": 509,
+      "checked": 362
+    },
+    {
+      "sha": "df087dd31404d3dc90a3936c4f4b989c1043d735",
+      "total": 509,
+      "checked": 363
+    },
+    {
+      "sha": "2d0b76ad5439a89c355c9b41ef397fd58f2db41f",
+      "total": 509,
+      "checked": 364
+    },
+    {
+      "sha": "2570301e10eda8cfef6fcac68899c71e44800f81",
+      "total": 509,
+      "checked": 365
+    },
+    {
+      "sha": "74fa3b522c5dbd9f5288e230328e9ebacbc454b8",
+      "total": 509,
+      "checked": 366
+    },
+    {
+      "sha": "4c674d1e077bc037dacfb6f5c9b3ce05f029811f",
+      "total": 509,
+      "checked": 367
+    },
+    {
+      "sha": "c0883e19735519383789799e922b3cf7be1639c7",
+      "total": 509,
+      "checked": 368
+    },
+    {
+      "sha": "cad731df7fdd90c85a45689e5901f8cdbe45a98e",
+      "total": 509,
+      "checked": 369
+    },
+    {
+      "sha": "b97275c30db7cc612387b7aea3539980f0e547fd",
+      "total": 509,
+      "checked": 370
+    },
+    {
+      "sha": "d7b8f5ac748e31c8583ab53a5e31cf6a019d578f",
+      "total": 509,
+      "checked": 371
+    },
+    {
+      "sha": "9a712433b24a62d815ba5e6e36faf1c9dee5be81",
+      "total": 509,
+      "checked": 372
+    },
+    {
+      "sha": "62e9f8ecef6c01c94bc4a0f0266a20f341d2d512",
+      "total": 509,
+      "checked": 373
+    },
+    {
+      "sha": "56840eacda96bdc0cdc5274ef914ca09c87a073f",
+      "total": 509,
+      "checked": 374
+    },
+    {
+      "sha": "5b1ba36bbcbf5b9294a37a8d9a5448f5871161ad",
+      "total": 509,
+      "checked": 375
+    },
+    {
+      "sha": "b0d64aebe1398f025ebde50399cc9b0263805d1f",
+      "total": 509,
+      "checked": 376
+    },
+    {
+      "sha": "a21206539346a17b8581377dd2fadd79eede2802",
+      "total": 509,
+      "checked": 377
+    },
+    {
+      "sha": "589e87127a0ed30951c044f11c0e732f4664e4c1",
+      "total": 509,
+      "checked": 378
+    },
+    {
+      "sha": "23d3c6f89ed4a6ef804c14033df16d912b19ae16",
+      "total": 509,
+      "checked": 379
+    },
+    {
+      "sha": "616e37a2f8090a5678527fda56abc86938a00439",
+      "total": 509,
+      "checked": 380
+    },
+    {
+      "sha": "cddd547432c05b1a34b4ee30747381069c171e21",
+      "total": 509,
+      "checked": 381
+    },
+    {
+      "sha": "b62bb77079e1af78bfc4d2b8b98cc8225c30e960",
+      "total": 509,
+      "checked": 382
+    },
+    {
+      "sha": "97d89fed43c869fa49d3fdd709fd56365238a2af",
+      "total": 509,
+      "checked": 383
+    },
+    {
+      "sha": "e255959e39cdd9b84491bad51d7116ea32590ff2",
+      "total": 509,
+      "checked": 384
+    },
+    {
+      "sha": "ef5ba0ac46205729ad6b3d4703e27ae23b6b364e",
+      "total": 509,
+      "checked": 385
+    },
+    {
+      "sha": "01e1453cafc5041d167cf239c197e6d35e2ad5c5",
+      "total": 509,
+      "checked": 386
+    },
+    {
+      "sha": "1cca4afcfa6b907394587554c14b727b3b0f179a",
+      "total": 509,
+      "checked": 387
+    },
+    {
+      "sha": "a8542a3a7477a1592807788f7ceed25aa6703e61",
+      "total": 509,
+      "checked": 388
+    },
+    {
+      "sha": "cd3eac212b427ced6a3f2c3978a40fc831e2e698",
+      "total": 509,
+      "checked": 389
+    },
+    {
+      "sha": "3f0f132cf8faa9ae8668f3881e8737c486fbf768",
+      "total": 509,
+      "checked": 390
+    },
+    {
+      "sha": "b50bcef447dd5dc01dc76094f722629ba11d0478",
+      "total": 509,
+      "checked": 391
+    },
+    {
+      "sha": "16dfe2cd3d01e2730b54352141dab0c7fd4d0756",
+      "total": 509,
+      "checked": 392
+    },
+    {
+      "sha": "2af9134e4a89af92daa70cab7dff922c46b6bddb",
+      "total": 509,
+      "checked": 393
+    },
+    {
+      "sha": "5715e0bde52bcfd9c52c02cffbb80aa4b7adf911",
+      "total": 509,
+      "checked": 394
+    },
+    {
+      "sha": "d53662e13c95f576ea7305f361a7a87a6d8e07f3",
+      "total": 509,
+      "checked": 395
+    },
+    {
+      "sha": "19c448db08a27cf70cfdcbb073d602a98ad483c8",
+      "total": 509,
+      "checked": 396
+    },
+    {
+      "sha": "f1743abf97deff33dafc568abdd6510ed7c4c03e",
+      "total": 509,
+      "checked": 396
+    },
+    {
+      "sha": "7372b66e917d08844e26d82e107a45aa8081b89b",
+      "total": 509,
+      "checked": 397
+    },
+    {
+      "sha": "18224327c4a21b2b398ef9e0ccaa8ce7536f5459",
+      "total": 509,
+      "checked": 398
+    },
+    {
+      "sha": "f0c18b2fd57b8d5bfcf24ccdb425e75c75c2ad53",
+      "total": 509,
+      "checked": 399
+    },
+    {
+      "sha": "123869e329d1cc40547049cdb605f491f38b595e",
+      "total": 509,
+      "checked": 400
+    },
+    {
+      "sha": "c4bc139aa1c694a548ad35331aacdc4732403d0a",
+      "total": 509,
+      "checked": 401
+    },
+    {
+      "sha": "cd70e526c323a57aa9353a04b3af6f5156189cf2",
+      "total": 509,
+      "checked": 402
+    },
+    {
+      "sha": "52a058007757ae3f9367a472f115026357addcca",
+      "total": 509,
+      "checked": 403
+    },
+    {
+      "sha": "e2ab79f8d058ab557c7e5c64a327cf717d647876",
+      "total": 509,
+      "checked": 404
+    },
+    {
+      "sha": "782e083262d8b16ef07534224061704942f41ac6",
+      "total": 509,
+      "checked": 405
+    },
+    {
+      "sha": "dfd83d77dae0641b824b676ffeb2ba3bd520c71e",
+      "total": 509,
+      "checked": 406
+    },
+    {
+      "sha": "8c9ffd6a122376926e25f369f01c14740edccae7",
+      "total": 509,
+      "checked": 407
+    },
+    {
+      "sha": "e885298b0a73ec084569bced62ff8f9f97c6cab9",
+      "total": 509,
+      "checked": 408
+    },
+    {
+      "sha": "c95ee221ba33c61fdbd51796c2524acb360d5a4f",
+      "total": 509,
+      "checked": 409
+    },
+    {
+      "sha": "6f4b1842b5f78eca2ce623615422f3b7fb9af8cd",
+      "total": 509,
+      "checked": 410
+    },
+    {
+      "sha": "2d4e4707450ee90d50e934ebbaf7a61a1a3f05f5",
+      "total": 509,
+      "checked": 411
+    },
+    {
+      "sha": "7a1ed0ec0ebb43c22911452b6312918fde4306fb",
+      "total": 509,
+      "checked": 412
+    },
+    {
+      "sha": "8499d011e87473c9b6cf2235c5bdaf7c8ba896e8",
+      "total": 509,
+      "checked": 413
+    },
+    {
+      "sha": "17bcd31f704ee86de8e1ae0d813769ddc26e6b41",
+      "total": 509,
+      "checked": 414
+    },
+    {
+      "sha": "9001c60397cea3b5026c14a36fc40ffcd012d1bd",
+      "total": 509,
+      "checked": 415
+    },
+    {
+      "sha": "3e10c5799200ac062d38c73f734d12e5e93a52e1",
+      "total": 509,
+      "checked": 416
+    },
+    {
+      "sha": "4dc470061016018655c81277953118b1db5f8976",
+      "total": 509,
+      "checked": 417
+    },
+    {
+      "sha": "b115f054c4ec022f149a2d4a99687d4d37b3bae1",
+      "total": 509,
+      "checked": 418
+    },
+    {
+      "sha": "6d8e2a8f87b427d82c74e8dd74b08df5b3fd098e",
+      "total": 509,
+      "checked": 419
+    },
+    {
+      "sha": "8b7cce606bfac913bcbf4aaf653e1984233404a5",
+      "total": 509,
+      "checked": 420
+    },
+    {
+      "sha": "4decd5d7479743d133d4d2c356b921cf77f9d434",
+      "total": 509,
+      "checked": 421
+    },
+    {
+      "sha": "7a28fb0783c951b34b6b68488d0be881325b34ed",
+      "total": 509,
+      "checked": 422
+    },
+    {
+      "sha": "e43a3da33813a8fc8e22600fa12c0f1f042126aa",
+      "total": 509,
+      "checked": 423
+    },
+    {
+      "sha": "a6642432d8041b46ab01f71e07b205470f453555",
+      "total": 509,
+      "checked": 424
+    },
+    {
+      "sha": "86fb9b6a9f127f204c10d13deed8f4b31c863950",
+      "total": 509,
+      "checked": 425
+    },
+    {
+      "sha": "3d3e5d1a7efb0fe931228afe0c0fcdb44cf67474",
+      "total": 509,
+      "checked": 426
+    },
+    {
+      "sha": "540d15d709c5e36bc24ed0d3a6e3e435a5c75b3e",
+      "total": 509,
+      "checked": 427
+    },
+    {
+      "sha": "90cbddf5234ea97dbefb12d8a3cbd711cea2e168",
+      "total": 509,
+      "checked": 428
+    },
+    {
+      "sha": "c66c8753e5c681a2da056188adb2e990bbfeafe7",
+      "total": 509,
+      "checked": 429
+    },
+    {
+      "sha": "4a4d72ec93ca1776d3f4a7843f026d10707fe7ae",
+      "total": 509,
+      "checked": 430
+    },
+    {
+      "sha": "67a9782c8e79f3dacb2051edd521a0da12ae8662",
+      "total": 509,
+      "checked": 431
+    },
+    {
+      "sha": "47acc4da931485e5c1524b5cd0ed8bd46662ecb6",
+      "total": 509,
+      "checked": 432
+    }
+  ],
+  "verified_at_head": "47acc4da931485e5c1524b5cd0ed8bd46662ecb6",
+  "current_count": 509,
+  "current_checked": 433,
+  "current_open": 76,
+  "checked_evidence": {
+    "0.1": [
+      "P108"
+    ],
+    "1.1": [
+      "P82"
+    ],
+    "1.2": [
+      "P82"
+    ],
+    "1.5": [
+      "S"
+    ],
+    "1.6": [
+      "S"
+    ],
+    "1.7": [
+      "T"
+    ],
+    "1.8": [
+      "B"
+    ],
+    "1.9": [
+      "T"
+    ],
+    "1.10": [
+      "F"
+    ],
+    "1.11": [
+      "P30"
+    ],
+    "1.12": [
+      "M"
+    ],
+    "1.13": [
+      "P30"
+    ],
+    "1.14": [
+      "P68"
+    ],
+    "1.15": [
+      "L"
+    ],
+    "1.16": [
+      "L"
+    ],
+    "1.17": [
+      "F"
+    ],
+    "1.18": [
+      "F"
+    ],
+    "1.19": [
+      "I"
+    ],
+    "1.20": [
+      "T"
+    ],
+    "1.21": [
+      "F"
+    ],
+    "1.22": [
+      "P30"
+    ],
+    "1.23": [
+      "P29"
+    ],
+    "1.24": [
+      "P29"
+    ],
+    "1.25": [
+      "P29"
+    ],
+    "1.26": [
+      "P29"
+    ],
+    "1.27": [
+      "F"
+    ],
+    "1.28": [
+      "F"
+    ],
+    "1.29": [
+      "I"
+    ],
+    "1.30": [
+      "S"
+    ],
+    "1.31": [
+      "F"
+    ],
+    "1.32": [
+      "F"
+    ],
+    "1.33": [
+      "F"
+    ],
+    "1.34": [
+      "S"
+    ],
+    "1.35": [
+      "I"
+    ],
+    "1.36": [
+      "S"
+    ],
+    "1.37": [
+      "P76"
+    ],
+    "1.38": [
+      "S"
+    ],
+    "1.39": [
+      "S"
+    ],
+    "1.40": [
+      "L"
+    ],
+    "1.41": [
+      "P122"
+    ],
+    "1.42": [
+      "P123"
+    ],
+    "1.43": [
+      "I"
+    ],
+    "1.44": [
+      "P77"
+    ],
+    "1.45": [
+      "P77"
+    ],
+    "1.46": [
+      "O"
+    ],
+    "2.2": [
+      "P98"
+    ],
+    "2.3": [
+      "P150"
+    ],
+    "2.4": [
+      "P151"
+    ],
+    "2.5": [
+      "P152"
+    ],
+    "2.6": [
+      "P136"
+    ],
+    "2.7": [
+      "P137"
+    ],
+    "2.8": [
+      "P153"
+    ],
+    "2.9": [
+      "P133"
+    ],
+    "2.10": [
+      "P134"
+    ],
+    "2.11": [
+      "P154"
+    ],
+    "2.12": [
+      "P155"
+    ],
+    "2.13": [
+      "P156"
+    ],
+    "2.14": [
+      "P157"
+    ],
+    "2.15": [
+      "P158"
+    ],
+    "2.16": [
+      "P159"
+    ],
+    "2.17": [
+      "P160"
+    ],
+    "2.18": [
+      "P144"
+    ],
+    "2.19": [
+      "P145"
+    ],
+    "2.20": [
+      "P146"
+    ],
+    "2.21": [
+      "P147"
+    ],
+    "2.22": [
+      "P177"
+    ],
+    "2.23": [
+      "P148"
+    ],
+    "2.24": [
+      "P149"
+    ],
+    "2.25": [
+      "P161"
+    ],
+    "2.26": [
+      "P162"
+    ],
+    "2.27": [
+      "P163"
+    ],
+    "2.28": [
+      "P164"
+    ],
+    "2.29": [
+      "P165"
+    ],
+    "2.30": [
+      "P166"
+    ],
+    "2.31": [
+      "P167"
+    ],
+    "2.32": [
+      "P168"
+    ],
+    "2.33": [
+      "P169"
+    ],
+    "2.34": [
+      "P131"
+    ],
+    "2.35": [
+      "P135"
+    ],
+    "2.36": [
+      "P142"
+    ],
+    "2.37": [
+      "P141"
+    ],
+    "2.38": [
+      "P170"
+    ],
+    "3.1": [
+      "I"
+    ],
+    "3.2": [
+      "I"
+    ],
+    "3.3": [
+      "S"
+    ],
+    "3.4": [
+      "F"
+    ],
+    "3.5": [
+      "F"
+    ],
+    "3.6": [
+      "S"
+    ],
+    "3.7": [
+      "P70"
+    ],
+    "3.8": [
+      "P103"
+    ],
+    "3.9": [
+      "P28"
+    ],
+    "3.10": [
+      "L"
+    ],
+    "3.11": [
+      "I"
+    ],
+    "3.12": [
+      "P115"
+    ],
+    "3.13": [
+      "P115"
+    ],
+    "3.14": [
+      "L"
+    ],
+    "3.15": [
+      "F"
+    ],
+    "3.16": [
+      "L"
+    ],
+    "3.17": [
+      "S"
+    ],
+    "3.18": [
+      "S"
+    ],
+    "3.19": [
+      "S"
+    ],
+    "3.20": [
+      "S"
+    ],
+    "3.21": [
+      "S"
+    ],
+    "3.22": [
+      "S"
+    ],
+    "3.23": [
+      "S"
+    ],
+    "3.24": [
+      "S"
+    ],
+    "3.25": [
+      "S"
+    ],
+    "3.26": [
+      "S"
+    ],
+    "3.27": [
+      "S"
+    ],
+    "3.28": [
+      "S"
+    ],
+    "3.29": [
+      "P35"
+    ],
+    "3.30": [
+      "B"
+    ],
+    "3.31": [
+      "P70"
+    ],
+    "4.1": [
+      "S"
+    ],
+    "4.2": [
+      "F"
+    ],
+    "4.3": [
+      "S"
+    ],
+    "4.4": [
+      "L"
+    ],
+    "4.5": [
+      "I"
+    ],
+    "4.6": [
+      "F"
+    ],
+    "4.7": [
+      "F"
+    ],
+    "4.8": [
+      "F"
+    ],
+    "4.9": [
+      "F"
+    ],
+    "4.10": [
+      "F"
+    ],
+    "4.11": [
+      "P124"
+    ],
+    "4.12": [
+      "F"
+    ],
+    "4.13": [
+      "S"
+    ],
+    "4.14": [
+      "F"
+    ],
+    "4.15": [
+      "M"
+    ],
+    "4.16": [
+      "P102"
+    ],
+    "4.17": [
+      "P70"
+    ],
+    "4.18": [
+      "F"
+    ],
+    "4.19": [
+      "B"
+    ],
+    "4.21": [
+      "P124"
+    ],
+    "4.22": [
+      "P124"
+    ],
+    "5.1": [
+      "S"
+    ],
+    "5.2": [
+      "S"
+    ],
+    "5.3": [
+      "L"
+    ],
+    "5.4": [
+      "L"
+    ],
+    "5.5": [
+      "L"
+    ],
+    "5.6": [
+      "P38"
+    ],
+    "5.7": [
+      "U"
+    ],
+    "5.8": [
+      "M"
+    ],
+    "5.9": [
+      "P68"
+    ],
+    "5.10": [
+      "P68"
+    ],
+    "5.11": [
+      "P68"
+    ],
+    "5.12": [
+      "P68"
+    ],
+    "5.13": [
+      "D"
+    ],
+    "5.14": [
+      "P171"
+    ],
+    "5.15": [
+      "P122"
+    ],
+    "5.20": [
+      "P122"
+    ],
+    "6.1": [
+      "H"
+    ],
+    "6.2": [
+      "P70"
+    ],
+    "6.4": [
+      "P70"
+    ],
+    "6.5": [
+      "P29"
+    ],
+    "6.6": [
+      "P70"
+    ],
+    "6.7": [
+      "P70"
+    ],
+    "6.8": [
+      "P70"
+    ],
+    "6.9": [
+      "P70"
+    ],
+    "6.10": [
+      "P70"
+    ],
+    "6.11": [
+      "P29"
+    ],
+    "6.12": [
+      "P70"
+    ],
+    "6.13": [
+      "P70"
+    ],
+    "6.14": [
+      "P70"
+    ],
+    "6.15": [
+      "P109"
+    ],
+    "6.16": [
+      "S"
+    ],
+    "6.17": [
+      "S"
+    ],
+    "6.18": [
+      "S"
+    ],
+    "6.19": [
+      "P110"
+    ],
+    "7.2": [
+      "P70"
+    ],
+    "7.4": [
+      "P79",
+      "P84",
+      "P141"
+    ],
+    "7.6": [
+      "P130"
+    ],
+    "7.7": [
+      "P211"
+    ],
+    "7.8": [
+      "P210"
+    ],
+    "7.9": [
+      "H"
+    ],
+    "7.10": [
+      "U"
+    ],
+    "7.11": [
+      "P125",
+      "P128"
+    ],
+    "7.12": [
+      "P212"
+    ],
+    "7.13": [
+      "P78"
+    ],
+    "7.14": [
+      "P116"
+    ],
+    "7.16": [
+      "P127"
+    ],
+    "7.18": [
+      "P97"
+    ],
+    "7.20": [
+      "P72"
+    ],
+    "7.21": [
+      "D"
+    ],
+    "7.22": [
+      "R"
+    ],
+    "7.23": [
+      "P121"
+    ],
+    "7.24": [
+      "C"
+    ],
+    "7.25": [
+      "H"
+    ],
+    "7.26": [
+      "P34"
+    ],
+    "7.27": [
+      "U"
+    ],
+    "7.28": [
+      "P34"
+    ],
+    "7.29": [
+      "O"
+    ],
+    "7.30": [
+      "P128"
+    ],
+    "7.31": [
+      "P70"
+    ],
+    "7.32": [
+      "P70"
+    ],
+    "7.33": [
+      "P126",
+      "P130"
+    ],
+    "7.34": [
+      "H"
+    ],
+    "7.35": [
+      "P70"
+    ],
+    "7.37": [
+      "P126",
+      "P130"
+    ],
+    "7.38": [
+      "P91",
+      "P101"
+    ],
+    "8.2": [
+      "P70"
+    ],
+    "8.3": [
+      "P118"
+    ],
+    "8.4": [
+      "P70"
+    ],
+    "8.5": [
+      "P215"
+    ],
+    "8.6": [
+      "P119"
+    ],
+    "8.7": [
+      "P217"
+    ],
+    "8.8": [
+      "P218"
+    ],
+    "8.9": [
+      "H"
+    ],
+    "8.10": [
+      "H"
+    ],
+    "8.11": [
+      "P90"
+    ],
+    "8.12": [
+      "P219"
+    ],
+    "8.13": [
+      "P90"
+    ],
+    "8.14": [
+      "P220"
+    ],
+    "8.15": [
+      "O"
+    ],
+    "8.16": [
+      "P68"
+    ],
+    "8.17": [
+      "T"
+    ],
+    "8.18": [
+      "T"
+    ],
+    "8.19": [
+      "T"
+    ],
+    "8.20": [
+      "T"
+    ],
+    "8.21": [
+      "T"
+    ],
+    "8.22": [
+      "T"
+    ],
+    "8.24": [
+      "H"
+    ],
+    "8.25": [
+      "P214",
+      "P221"
+    ],
+    "9.1": [
+      "P222"
+    ],
+    "9.2": [
+      "A"
+    ],
+    "9.4": [
+      "S"
+    ],
+    "9.5": [
+      "P138"
+    ],
+    "9.6": [
+      "P140"
+    ],
+    "9.7": [
+      "P139"
+    ],
+    "9.8": [
+      "P76"
+    ],
+    "9.10": [
+      "V"
+    ],
+    "9.11": [
+      "F"
+    ],
+    "9.12": [
+      "F"
+    ],
+    "9.13": [
+      "F"
+    ],
+    "9.14": [
+      "F"
+    ],
+    "9.15": [
+      "P35"
+    ],
+    "9.16": [
+      "P79"
+    ],
+    "9.17": [
+      "P79"
+    ],
+    "9.18": [
+      "P79"
+    ],
+    "9.19": [
+      "P79"
+    ],
+    "9.20": [
+      "P79"
+    ],
+    "10.1": [
+      "P248"
+    ],
+    "10.2": [
+      "P249"
+    ],
+    "10.7": [
+      "P226"
+    ],
+    "10.8": [
+      "P207"
+    ],
+    "10.9": [
+      "P209"
+    ],
+    "10.10": [
+      "P83"
+    ],
+    "10.11": [
+      "P80"
+    ],
+    "10.12": [
+      "O"
+    ],
+    "10.13": [
+      "P206"
+    ],
+    "11.1": [
+      "P74"
+    ],
+    "11.2": [
+      "P74"
+    ],
+    "11.3": [
+      "P74"
+    ],
+    "11.4": [
+      "P74"
+    ],
+    "11.5": [
+      "P74"
+    ],
+    "11.6": [
+      "P74"
+    ],
+    "11.7": [
+      "P74"
+    ],
+    "11.8": [
+      "P74"
+    ],
+    "11.9": [
+      "P74"
+    ],
+    "11.10": [
+      "P114"
+    ],
+    "11.11": [
+      "P74"
+    ],
+    "11.12": [
+      "P114",
+      "P132"
+    ],
+    "11.13": [
+      "P114"
+    ],
+    "12.3": [
+      "A"
+    ],
+    "12.4": [
+      "S"
+    ],
+    "12.5": [
+      "S"
+    ],
+    "12.6": [
+      "S"
+    ],
+    "12.7": [
+      "S"
+    ],
+    "12.8": [
+      "S"
+    ],
+    "12.9": [
+      "S"
+    ],
+    "12.10": [
+      "S"
+    ],
+    "12.11": [
+      "S"
+    ],
+    "12.12": [
+      "S"
+    ],
+    "12.13": [
+      "S"
+    ],
+    "12.14": [
+      "S"
+    ],
+    "12.15": [
+      "S"
+    ],
+    "12.16": [
+      "S"
+    ],
+    "12.17": [
+      "S"
+    ],
+    "12.18": [
+      "S"
+    ],
+    "12.19": [
+      "S"
+    ],
+    "12.20": [
+      "S"
+    ],
+    "12.21": [
+      "P70"
+    ],
+    "12.22": [
+      "S"
+    ],
+    "12.23": [
+      "I"
+    ],
+    "12.24": [
+      "P28"
+    ],
+    "12.25": [
+      "P68"
+    ],
+    "12.26": [
+      "P28"
+    ],
+    "12.27": [
+      "A"
+    ],
+    "12.28": [
+      "P82"
+    ],
+    "12.29": [
+      "A"
+    ],
+    "12.30": [
+      "P176"
+    ],
+    "12.31": [
+      "P178"
+    ],
+    "12.32": [
+      "P182"
+    ],
+    "12.33": [
+      "P175"
+    ],
+    "12.34": [
+      "P81"
+    ],
+    "12.35": [
+      "P224"
+    ],
+    "12.36": [
+      "P74"
+    ],
+    "12.37": [
+      "P179"
+    ],
+    "12.41": [
+      "P174"
+    ],
+    "13.1": [
+      "P320"
+    ],
+    "13.2": [
+      "P303"
+    ],
+    "13.3": [
+      "P304"
+    ],
+    "13.4": [
+      "P305"
+    ],
+    "13.5": [
+      "P306"
+    ],
+    "13.6": [
+      "P310"
+    ],
+    "13.7": [
+      "P311"
+    ],
+    "13.8": [
+      "P312"
+    ],
+    "13.9": [
+      "P313"
+    ],
+    "13.10": [
+      "P314"
+    ],
+    "13.12": [
+      "P321"
+    ],
+    "13.13": [
+      "P75"
+    ],
+    "13.15": [
+      "P172"
+    ],
+    "13.16": [
+      "P173"
+    ],
+    "13.17": [
+      "P88"
+    ],
+    "14.1": [
+      "P228"
+    ],
+    "14.2": [
+      "P230"
+    ],
+    "14.3": [
+      "P231"
+    ],
+    "14.4": [
+      "P232"
+    ],
+    "14.5": [
+      "P233"
+    ],
+    "14.6": [
+      "P234"
+    ],
+    "14.7": [
+      "P235"
+    ],
+    "14.8": [
+      "P236"
+    ],
+    "14.10": [
+      "P238"
+    ],
+    "14.11": [
+      "P239"
+    ],
+    "14.12": [
+      "P240"
+    ],
+    "14.13": [
+      "P241"
+    ],
+    "14.14": [
+      "P242"
+    ],
+    "14.15": [
+      "P243"
+    ],
+    "14.16": [
+      "P244"
+    ],
+    "14.18": [
+      "P245"
+    ],
+    "16.3": [
+      "P309"
+    ],
+    "16.5": [
+      "P329"
+    ],
+    "16.7": [
+      "P330"
+    ],
+    "16.10": [
+      "P71"
+    ],
+    "17.1": [
+      "P28"
+    ],
+    "17.2": [
+      "P31"
+    ],
+    "17.3": [
+      "P29"
+    ],
+    "17.4": [
+      "P28"
+    ],
+    "17.6": [
+      "P277"
+    ],
+    "17.7": [
+      "P29"
+    ],
+    "17.8": [
+      "P204"
+    ],
+    "17.9": [
+      "P30"
+    ],
+    "17.10": [
+      "P203"
+    ],
+    "17.11": [
+      "P31"
+    ],
+    "17.12": [
+      "P205"
+    ],
+    "17.13": [
+      "P32"
+    ],
+    "17.15": [
+      "P33"
+    ],
+    "17.16": [
+      "P34"
+    ],
+    "17.17": [
+      "P180"
+    ],
+    "17.18": [
+      "P35"
+    ],
+    "17.19": [
+      "P36",
+      "P37"
+    ],
+    "17.20": [
+      "P36"
+    ],
+    "17.21": [
+      "P197"
+    ],
+    "17.22": [
+      "P37"
+    ],
+    "17.24": [
+      "P38"
+    ],
+    "17.25": [
+      "P186"
+    ],
+    "17.26": [
+      "P39"
+    ],
+    "17.27": [
+      "P39"
+    ],
+    "17.28": [
+      "P43"
+    ],
+    "17.29": [
+      "P40"
+    ],
+    "17.30": [
+      "P202"
+    ],
+    "17.31": [
+      "P40"
+    ],
+    "17.32": [
+      "P40"
+    ],
+    "17.33": [
+      "P40"
+    ],
+    "17.34": [
+      "P183"
+    ],
+    "17.36": [
+      "P41"
+    ],
+    "17.37": [
+      "P41"
+    ],
+    "17.38": [
+      "P104"
+    ],
+    "17.39": [
+      "P103"
+    ],
+    "17.40": [
+      "P42"
+    ],
+    "17.41": [
+      "P42"
+    ],
+    "17.42": [
+      "P43"
+    ],
+    "17.43": [
+      "P199"
+    ],
+    "17.44": [
+      "P198"
+    ],
+    "17.45": [
+      "P44"
+    ],
+    "17.46": [
+      "P122"
+    ],
+    "17.47": [
+      "P45"
+    ],
+    "17.48": [
+      "P193"
+    ],
+    "17.50": [
+      "P46"
+    ],
+    "17.51": [
+      "P82"
+    ],
+    "17.53": [
+      "P71"
+    ],
+    "17.54": [
+      "P47"
+    ],
+    "17.55": [
+      "P47"
+    ],
+    "17.57": [
+      "P48"
+    ],
+    "17.58": [
+      "P48"
+    ],
+    "17.59": [
+      "P49"
+    ],
+    "17.60": [
+      "P49"
+    ],
+    "17.61": [
+      "P181"
+    ],
+    "17.62": [
+      "P50"
+    ],
+    "17.63": [
+      "P195"
+    ],
+    "17.64": [
+      "P50"
+    ],
+    "17.65": [
+      "P82"
+    ],
+    "17.66": [
+      "P51"
+    ],
+    "17.67": [
+      "P52"
+    ],
+    "17.68": [
+      "P194"
+    ],
+    "17.69": [
+      "P53"
+    ],
+    "17.70": [
+      "P53"
+    ],
+    "17.71": [
+      "P54"
+    ],
+    "17.72": [
+      "P54"
+    ],
+    "17.73": [
+      "P184"
+    ],
+    "17.74": [
+      "P117"
+    ],
+    "17.75": [
+      "P55"
+    ],
+    "17.76": [
+      "P55"
+    ],
+    "17.77": [
+      "P106"
+    ],
+    "17.78": [
+      "P56"
+    ],
+    "17.79": [
+      "P56"
+    ],
+    "17.80": [
+      "P191"
+    ],
+    "17.81": [
+      "P57"
+    ],
+    "17.82": [
+      "P187"
+    ],
+    "17.83": [
+      "P58"
+    ],
+    "17.84": [
+      "P188"
+    ],
+    "17.85": [
+      "P59"
+    ],
+    "17.86": [
+      "P59"
+    ],
+    "17.87": [
+      "P200"
+    ],
+    "17.88": [
+      "P60"
+    ],
+    "17.89": [
+      "P60"
+    ],
+    "17.90": [
+      "P61"
+    ],
+    "17.91": [
+      "P61"
+    ],
+    "17.92": [
+      "P201"
+    ],
+    "17.93": [
+      "P62"
+    ],
+    "17.95": [
+      "P63"
+    ],
+    "17.97": [
+      "P64"
+    ],
+    "17.98": [
+      "P64"
+    ],
+    "17.100": [
+      "P65"
+    ],
+    "17.101": [
+      "P196"
+    ],
+    "17.102": [
+      "P66"
+    ],
+    "17.103": [
+      "P66"
+    ],
+    "17.104": [
+      "P67"
+    ],
+    "17.105": [
+      "P67"
+    ],
+    "17.106": [
+      "P192"
+    ],
+    "17.107": [
+      "P73"
+    ],
+    "17.108": [
+      "P189"
+    ],
+    "17.109": [
+      "P68"
+    ],
+    "17.110": [
+      "P69"
+    ]
+  },
+  "evidence_anchors": {
+    "A": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **A** [Index and sound audit](../tools/audit-sounds.js) run three times using the same deterministic 5,000 queries. Each run returned 4,592 nonempty searches, 408 empty searches, 3,453 with at least ten results, 160,927 exact matches, zero exact-key disagreements, zero duplicate result strings and zero missing index entries. There were 14 vowel-free readings. This measures consistency and sample coverage. The 408 empty searches remain subject to review."
+      }
+    ],
+    "B": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **B** `test_slider_thresholds_and_phrase_recall`"
+      }
+    ],
+    "C": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **C** `test_offline_copy_retries_and_denial`"
+      }
+    ],
+    "D": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **D** `test_drafts_and_synonyms`"
+      }
+    ],
+    "F": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **F** `test_sound_filter_and_sort_matrix`"
+      }
+    ],
+    "H": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **H** `test_sound_sheet`"
+      }
+    ],
+    "I": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **I** `test_indexed_initial_sounds_offline`"
+      }
+    ],
+    "L": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **L** `test_performance_readings_and_own_lines`"
+      }
+    ],
+    "M": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **M** `test_mood_and_unusual_phones`"
+      }
+    ],
+    "O": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **O** `test_numbered_verified_rhymes_work_offline`"
+      }
+    ],
+    "P101": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P101 · December 23, 2026 · Restore a position beyond a temporarily shorter list"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P101 · December 23, 2026"
+      }
+    ],
+    "P102": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P102 · December 23, 2026 · Optional musical genre preferences"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P102 · December 23, 2026"
+      }
+    ],
+    "P103": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P103 · December 23, 2026 · Dropped endings and performed lines"
+      }
+    ],
+    "P104": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P104 · December 23, 2026 · Reading examples for ambiguous lyrics"
+      }
+    ],
+    "P106": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P106 · December 23, 2026 · Spelling choices in context"
+      }
+    ],
+    "P108": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P108 · December 23, 2026 · Full application branding (queue 1 / 0.1)"
+      }
+    ],
+    "P109": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P109 · December 23, 2026 · Single-tap word details (queue 2 / 6.15)"
+      }
+    ],
+    "P110": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P110 · December 23, 2026 · Theme-independent phonetic result gate (queue 3 / 6.19)"
+      }
+    ],
+    "P114": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P114 · December 24, 2026 · Recover research and verify offline workflow"
+      }
+    ],
+    "P115": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P115 · December 24, 2026 · Recover singing and rap pronunciation handling"
+      }
+    ],
+    "P116": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P116 · December 24, 2026 · Nonintrusive ordinary songwriting"
+      }
+    ],
+    "P117": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P117 · December 24, 2026 · Straight quoted titles and music connectors"
+      }
+    ],
+    "P118": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P118 · December 24, 2026 · Readable brown typography during a theme switch"
+      }
+    ],
+    "P119": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P119 · December 24, 2026 · Contrast across light and dark interface states"
+      }
+    ],
+    "P121": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P121 · December 24, 2026 · Back and Forward across the writing workflow"
+      }
+    ],
+    "P122": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P122 · December 24, 2026 · Preserve lyric identity and optional suggestions"
+      }
+    ],
+    "P123": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P123 · December 24, 2026 · Additional sound variations"
+      }
+    ],
+    "P124": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P124 · December 24, 2026 · Optional explicit vocabulary and progressive controls"
+      }
+    ],
+    "P125": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P125 · December 24, 2026 · Intrinsic-width zoom regression"
+      }
+    ],
+    "P126": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P126 · December 24, 2026 · Exact departure position across browser teardown"
+      }
+    ],
+    "P127": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P127 · December 24, 2026 · Prevent accidental search loss"
+      }
+    ],
+    "P128": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P128 · December 24, 2026 · Verified offline tool inventory and hosted zoom correction"
+      }
+    ],
+    "P130": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P130 · December 24, 2026 · Minimize retyping; verified hosted scroll fixes"
+      }
+    ],
+    "P131": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P131 · December 24, 2026 · Specific labels for adjusted sound matches"
+      }
+    ],
+    "P132": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P132 · December 24, 2026 · Preserve draft-history interaction during reload and autosave"
+      }
+    ],
+    "P133": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P133 · December 24, 2026 · Verified conventional contractions"
+      }
+    ],
+    "P134": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P134 · December 24, 2026 · Informal pronunciation coverage"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P134 · Informal pronunciations"
+      }
+    ],
+    "P135": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P135 · December 24, 2026 · Identify unconventional results without obscuring match type"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P135 · Unconventional match identification"
+      }
+    ],
+    "P136": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P136 · December 24, 2026 · Reviewed profanity vocabulary"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P136 · Reviewed profanity vocabulary"
+      }
+    ],
+    "P137": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P137 · December 24, 2026 · Explicit language distinct from neutral vocabulary"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P137 · Explicit and neutral vocabulary"
+      }
+    ],
+    "P138": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P138 · December 24, 2026 · Explicit pronunciation caveats on results"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P138 · Explicit pronunciation caveats"
+      }
+    ],
+    "P139": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P139 · December 24, 2026 · Verified evidence for rhyme analysis and suggestions"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P139 · Do not promote estimates to verified sound evidence"
+      }
+    ],
+    "P140": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P140 · December 24, 2026 · Source-backed definitions and fail-closed verification"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P140 · Source-backed and integrity-checked definitions"
+      }
+    ],
+    "P141": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P141 · December 24, 2026 · Reject invented words and outdated phrase readings"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P141 · Verified lexical and phrase membership"
+      }
+    ],
+    "P142": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P142 · December 24, 2026 · Exclude meaningless padding (2.36)"
+      }
+    ],
+    "P144": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P144 · December 24, 2026 · Written abbreviations (2.18)"
+      }
+    ],
+    "P145": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P145 · December 24, 2026 · Acronyms, initialisms and casing (2.19)"
+      }
+    ],
+    "P146": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P146 · December 24, 2026 · Compound word coverage (2.20)"
+      }
+    ],
+    "P147": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P147 · December 24, 2026 · Hyphenated words (2.21) and regression repair"
+      }
+    ],
+    "P148": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P148 · December 24, 2026 · Recognizable vocal expressions (2.23)"
+      }
+    ],
+    "P149": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P149 · December 24, 2026 · Common spoken phonetic variations (2.24)"
+      }
+    ],
+    "P150": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P150 · December 24, 2026 · Uncommon English (2.3)"
+      }
+    ],
+    "P151": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P151 · December 24, 2026 · Slang (2.4)"
+      }
+    ],
+    "P152": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P152 · December 24, 2026 · Street terminology (2.5)"
+      }
+    ],
+    "P153": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P153 · December 24, 2026 · Regional expressions (2.8)"
+      }
+    ],
+    "P154": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P154 · December 24, 2026 · Historical words (2.11)"
+      }
+    ],
+    "P155": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P155 · December 24, 2026 · Archaic words (2.12)"
+      }
+    ],
+    "P156": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P156 · December 24, 2026 · Scientific terminology (2.13)"
+      }
+    ],
+    "P157": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P157 · December 24, 2026 · Medical terminology (2.14)"
+      }
+    ],
+    "P158": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P158 · December 24, 2026 · Technical terminology (2.15)"
+      }
+    ],
+    "P159": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P159 · December 24, 2026 · Proper names (2.16)"
+      }
+    ],
+    "P160": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P160 · December 24, 2026 · Geographical names (2.17)"
+      }
+    ],
+    "P161": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P161 · December 24, 2026 · American English coverage (2.25)"
+      }
+    ],
+    "P162": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P162 · December 24, 2026 · British English coverage (2.26)"
+      }
+    ],
+    "P163": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P163 · December 24, 2026 · Scottish English coverage (2.27)"
+      }
+    ],
+    "P164": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P164 · December 24, 2026 · Irish English coverage (2.28)"
+      }
+    ],
+    "P165": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P165 · December 24, 2026 · Australian English coverage (2.29)"
+      }
+    ],
+    "P166": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P166 · December 24, 2026 · Canadian English coverage (2.30)"
+      }
+    ],
+    "P167": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P167 · December 24, 2026 · New Zealand English coverage (2.31)"
+      }
+    ],
+    "P168": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P168 · December 24, 2026 · Yorkshire English coverage (2.32)"
+      }
+    ],
+    "P169": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P169 · December 24, 2026 · Other English pronunciation variations (2.33)"
+      }
+    ],
+    "P170": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P170 · December 24, 2026 · Exclude irrelevant results (2.38)"
+      }
+    ],
+    "P171": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P171 · December 24, 2026 · Identify possible rhyme combinations (5.14)"
+      }
+    ],
+    "P172": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P172 · December 24, 2026 · Maintain version history (13.15)"
+      }
+    ],
+    "P173": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P173 · December 24, 2026 · Maintain restorable backups (13.16)"
+      }
+    ],
+    "P174": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P174 · December 24, 2026 · Impartial acceptance evidence and adverse results (12.41)"
+      }
+    ],
+    "P175": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P175 · December 24, 2026 · Measure accessibility (12.33)"
+      }
+    ],
+    "P176": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P176 · December 24, 2026 · Measure vocabulary coverage by category (12.30)"
+      }
+    ],
+    "P177": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P177 · December 24, 2026 · Restore spoken-number parity (2.22)"
+      }
+    ],
+    "P178": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P178 · December 24, 2026 · Measure result relevance (12.31)"
+      }
+    ],
+    "P179": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P179 · December 24, 2026 · Apply identical competitor evaluation criteria (12.37)"
+      }
+    ],
+    "P180": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P180 · December 24, 2026 · Simultaneous collection edits and failed-write recovery (17.17)"
+      }
+    ],
+    "P181": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P181 · December 24, 2026 · Personal lyric and word-bank retention (17.61)"
+      }
+    ],
+    "P182": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P182 · December 24, 2026 · Measure search speed across simulated device profiles (12.32)"
+      }
+    ],
+    "P183": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P183 · December 24, 2026 · Profile and repair 2,000-line rendering and editing (17.34)"
+      }
+    ],
+    "P184": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P184 · December 24, 2026 · Preview suffix initialization and density parity"
+      }
+    ],
+    "P186": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P186 · December 24, 2026 · Estimated and alternate line-reading review"
+      }
+    ],
+    "P187": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P187 · December 24, 2026 · Eager/lazy echo startup and accent profiling"
+      }
+    ],
+    "P188": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P188 · December 24, 2026 · Phase isolation and responsive phone preview startup"
+      }
+    ],
+    "P189": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P189 · December 24, 2026 · Embedded-index startup and broad rendered search"
+      }
+    ],
+    "P191": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P191 · December 24, 2026 · Competing spelling corrections and responsive pastes"
+      }
+    ],
+    "P192": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P192 · December 24, 2026 · Complete historical closed-compound review"
+      }
+    ],
+    "P193": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P193 · December 24, 2026 · Contextual noun/verb readings"
+      }
+    ],
+    "P194": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P194 · December 24, 2026 · Opt-in reduced negative-perfect contractions"
+      }
+    ],
+    "P195": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P195 · December 24, 2026 · Bare informal verbs and protected ambiguous spellings"
+      }
+    ],
+    "P196": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P196 · December 24, 2026 · Reviewed regional rare endings and nearby phrase grouping"
+      }
+    ],
+    "P197": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P197 · December 24, 2026 · Review of source dictionary all-zero stress entries"
+      }
+    ],
+    "P198": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P198 · December 24, 2026 · Occurrence-specific readings in the isolated preview and server"
+      }
+    ],
+    "P199": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P199 · December 24, 2026 · Whole-stanza reading comparison"
+      }
+    ],
+    "P200": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P200 · December 24, 2026 · Manifest corruption, optional asset recovery and constrained first paint"
+      }
+    ],
+    "P201": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P201 · December 24, 2026 · Repeated disconnections, optional hangs and pressure recovery"
+      }
+    ],
+    "P202": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P202 · December 24, 2026 · Common generated readings and verified match recovery"
+      }
+    ],
+    "P203": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P203 · December 24, 2026 · Strict and partial compound boundaries"
+      }
+    ],
+    "P204": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P204 · December 24, 2026 · Secondary accent and performed stress labels"
+      }
+    ],
+    "P205": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P205 · December 24, 2026 · Contextual, regional and deliberately masked suggestion review"
+      }
+    ],
+    "P206": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P206 · December 24, 2026 · PWA identity isolation and actual-install verification (pending)"
+      },
+      {
+        "file": "acceptance.md",
+        "heading": "### P206 final installation evidence · December 24, 2026"
+      }
+    ],
+    "P207": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P207 · December 24, 2026 · Measured mobile transfer and verified cache reuse"
+      }
+    ],
+    "P209": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P209 · December 24, 2026 · Slow successful transfers, association batches and PWA recovery"
+      }
+    ],
+    "P210": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P210 · December 24, 2026 · Direct writer navigation, without redundant screens"
+      }
+    ],
+    "P211": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P211 · December 24, 2026 · Logical navigation and visible focus"
+      }
+    ],
+    "P212": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P212 · December 24, 2026 · Writer-first mobile layout and progressive disclosure"
+      }
+    ],
+    "P214": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P214 · December 24, 2026 · Responsive result readability"
+      }
+    ],
+    "P215": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P215 · December 24, 2026 · Comfortable spacing without wasting mobile space"
+      }
+    ],
+    "P217": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P217 · December 24, 2026 · Visual hierarchy reflects the local-first workflow"
+      }
+    ],
+    "P218": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P218 · December 24, 2026 · Scalable typography and rank-column correction"
+      }
+    ],
+    "P219": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P219 · December 24, 2026 · Remove decoration that serves no task"
+      }
+    ],
+    "P220": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P220 · December 24, 2026 · Consistent visual identity and a reopened hosted finding"
+      }
+    ],
+    "P221": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P221 · December 24, 2026 · Restore readability with wider fallback fonts"
+      }
+    ],
+    "P222": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P222 · December 24, 2026 · Strongest first, with measured and bounded ending variety"
+      }
+    ],
+    "P224": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P224 — Mobile usability measurement (12.35)"
+      }
+    ],
+    "P226": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P226 — Browser retained memory measurement and reduction (10.7)"
+      }
+    ],
+    "P228": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P228 — Songwriter-oriented workflow inspection and phone multi-vowel parity (14.1)"
+      }
+    ],
+    "P230": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P230 — Rapper-oriented workflow inspection and phone internal rhyme parity (14.2)"
+      }
+    ],
+    "P231": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P231 — Beginner-oriented first-use review (14.3)"
+      }
+    ],
+    "P232": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P232 — Recording-artist text workflow review and phone held-reading parity (14.4)"
+      }
+    ],
+    "P233": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P233 — Mobile accessibility specialist-oriented review (14.5)"
+      }
+    ],
+    "P234": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P234 — Senior software engineer-oriented cross-format review (14.6)"
+      }
+    ],
+    "P235": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P235 — Interface designer-oriented review (14.7)"
+      }
+    ],
+    "P236": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P236 — Demanding smartphone user-oriented interruption and recovery review (14.8)"
+      }
+    ],
+    "P238": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P238 — Repeat missing-feature review (14.10)"
+      }
+    ],
+    "P239": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P239 — Repeat speed review (14.11); focused phone opening optimization and hosted regression follow-up"
+      }
+    ],
+    "P240": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P240 — Repeat simplicity review (14.12)"
+      }
+    ],
+    "P241": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P241 — Repeat accuracy review (14.13)"
+      }
+    ],
+    "P242": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P242 — Repeat readability review (14.14)"
+      }
+    ],
+    "P243": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P243 — Repeat songwriter frustration review (14.15)"
+      }
+    ],
+    "P244": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P244 — Evaluate songwriter choice (14.16)"
+      }
+    ],
+    "P245": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P245 — Evidence-bounded product claims (14.18)"
+      }
+    ],
+    "P248": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P248 — Compact phone dictionary and affordable-device proxy optimization (10.1)"
+      }
+    ],
+    "P249": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P249 — Midrange smartphone proxy optimization evidence (10.2)"
+      }
+    ],
+    "P277": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P277 — Close the specific cold HTTP variability investigation (17.6)"
+      }
+    ],
+    "P28": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P28 · December 15, 2026"
+      }
+    ],
+    "P29": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P29 · December 15, 2026"
+      }
+    ],
+    "P30": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P30 · December 15, 2026"
+      }
+    ],
+    "P303": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P303 — Independently identify current weaknesses (13.2)"
+      }
+    ],
+    "P304": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P304 — Independently identify missing functionality (13.3)"
+      }
+    ],
+    "P305": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P305 — Independently identify bugs (13.4)"
+      }
+    ],
+    "P306": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P306 — Independently identify improvement opportunities (13.5)"
+      }
+    ],
+    "P309": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P309 — Read-only inspection of development, public main and separate private preview (16.3)"
+      }
+    ],
+    "P31": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P31 · December 15, 2026"
+      }
+    ],
+    "P310": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P310 — Continue through implementation (13.6)"
+      }
+    ],
+    "P311": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P311 — Continue through testing (13.7)"
+      }
+    ],
+    "P312": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P312 — Continue through correction (13.8)"
+      }
+    ],
+    "P313": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P313 — Continue through optimization (13.9)"
+      }
+    ],
+    "P314": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P314 — Continue through refinement (13.10)"
+      }
+    ],
+    "P32": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P32 · December 15, 2026"
+      }
+    ],
+    "P320": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P320 — Inspect existing app and preserve working behavior (13.1)"
+      }
+    ],
+    "P321": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P321 — Handle routine technical decisions independently (13.12)"
+      }
+    ],
+    "P329": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P329 — Verify continued protection of other work and both published surfaces (16.5, completed)"
+      }
+    ],
+    "P33": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P33 · December 15, 2026"
+      }
+    ],
+    "P330": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P330 — Maintain stable checklist identities and traceable evidence (16.7, completed)"
+      }
+    ],
+    "P34": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P34 · December 16, 2026"
+      }
+    ],
+    "P35": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P35 · December 16, 2026"
+      }
+    ],
+    "P36": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P36 · December 16, 2026"
+      }
+    ],
+    "P37": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P37 · December 16, 2026"
+      }
+    ],
+    "P38": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P38 · December 16, 2026"
+      }
+    ],
+    "P39": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P39 · December 16, 2026"
+      }
+    ],
+    "P40": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P40 · December 16, 2026"
+      }
+    ],
+    "P41": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P41 · December 16, 2026"
+      }
+    ],
+    "P42": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P42 · December 16, 2026"
+      }
+    ],
+    "P43": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P43 · December 16, 2026"
+      }
+    ],
+    "P44": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P44 · December 16, 2026"
+      }
+    ],
+    "P45": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P45 · December 16, 2026"
+      }
+    ],
+    "P46": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P46 · December 16, 2026"
+      }
+    ],
+    "P47": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P47 · December 16, 2026"
+      }
+    ],
+    "P48": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P48 · December 17, 2026"
+      }
+    ],
+    "P49": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P49 · December 17, 2026"
+      }
+    ],
+    "P50": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P50 · December 17, 2026"
+      }
+    ],
+    "P51": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P51 · December 17, 2026"
+      }
+    ],
+    "P52": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P52 · December 17, 2026"
+      }
+    ],
+    "P53": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P53 · December 17, 2026"
+      }
+    ],
+    "P54": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P54 · December 17, 2026"
+      }
+    ],
+    "P55": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P55 · December 17, 2026 · Offline spelling repair within a line"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P55 · December 17, 2026"
+      }
+    ],
+    "P56": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P56 · December 17, 2026 · Recovering spelling choices within a line"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P56 · December 17, 2026"
+      }
+    ],
+    "P57": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P57 · December 17, 2026 · First vowel echo search"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P57 · December 17, 2026"
+      }
+    ],
+    "P58": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P58 · December 18, 2026 · Typing during dictionary startup"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P58 · December 18, 2026"
+      }
+    ],
+    "P59": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P59 · December 18, 2026 · Dictionary integrity and startup"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P59 · December 18, 2026"
+      }
+    ],
+    "P60": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P60 · December 18, 2026 · Retry a failed dictionary without losing a draft"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P60 · December 18, 2026"
+      }
+    ],
+    "P61": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P61 · December 18, 2026 · Pad and mood recovery"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P61 · December 18, 2026"
+      }
+    ],
+    "P62": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P62 · December 18, 2026 · Recovery from stalled dictionary downloads"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P62 · December 18, 2026"
+      }
+    ],
+    "P63": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P63 · December 18, 2026 · Related words, phrases and emotion filters"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P63 · December 18, 2026"
+      }
+    ],
+    "P64": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P64 · December 18, 2026 · Dictionary accuracy, offline repair and slower transfers"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P64 · December 18, 2026"
+      }
+    ],
+    "P65": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P65 · December 18, 2026 · Rare exact endings"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P65 · December 18, 2026"
+      }
+    ],
+    "P66": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P66 · December 18, 2026 · Adjusted embedded sounds and secondary stress"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P66 · December 18, 2026"
+      }
+    ],
+    "P67": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P67 · December 18, 2026 · Embedded search cost and vocabulary audit"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P67 · December 18, 2026"
+      }
+    ],
+    "P68": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P68 · December 20, 2026 · Multisyllabic line endings and dictionary transfer"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P68 · December 20, 2026"
+      }
+    ],
+    "P69": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P69 · December 20, 2026 · Closed compound spellings"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P69 · December 20, 2026"
+      }
+    ],
+    "P70": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P70 · December 21, 2026 · Sound explanations and acceptance checks"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P70 · December 21, 2026"
+      }
+    ],
+    "P71": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P71 · December 22, 2026 · Protect the draft before clearing it"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P71 · December 22, 2026"
+      }
+    ],
+    "P72": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P72 · December 22, 2026 · Keep recent searches current across open tabs"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P72 · December 22, 2026"
+      }
+    ],
+    "P73": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P73 · December 22, 2026 · Use the actual first word in opening-sound search"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P73 · December 22, 2026"
+      }
+    ],
+    "P74": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P74 · December 22, 2026"
+      }
+    ],
+    "P75": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P75 · December 22, 2026 · Protect the pad from a stale tab"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P75 · December 22, 2026"
+      }
+    ],
+    "P76": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P76 · December 22, 2026 · Creative phrase matches and complete result lists"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P76 · December 22, 2026"
+      }
+    ],
+    "P77": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P77 · December 22, 2026 · Give stress alternatives a usable context"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P77 · December 22, 2026"
+      }
+    ],
+    "P78": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P78 · December 22, 2026 · Respect reduced motion while scrolling"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P78 · December 22, 2026"
+      }
+    ],
+    "P79": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P79 · December 22, 2026 · Draft touch targets and scoring controls"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P79 · December 22, 2026"
+      }
+    ],
+    "P80": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P80 · December 22, 2026 · Verify browser restart and core network boundaries"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P80 · December 22, 2026"
+      }
+    ],
+    "P81": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P81 · December 22, 2026 · Server stress and memory follow-up"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P81 · December 22, 2026"
+      }
+    ],
+    "P82": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P82 · December 22, 2026 · Spoken pronunciation and standalone collection pauses"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P82 · December 22, 2026"
+      }
+    ],
+    "P83": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P83 · December 22, 2026 · Connection recovery and cold startup"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P83 · December 22, 2026"
+      }
+    ],
+    "P84": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P84 · December 22, 2026 · Larger touch targets across songwriting tools"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P84 · December 22, 2026"
+      }
+    ],
+    "P88": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P88 · December 22, 2026 · Development rollback rehearsal"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P88 · December 22, 2026"
+      }
+    ],
+    "P90": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P90 · December 22, 2026 · Solid cream and brown palette"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P90 · December 22, 2026"
+      }
+    ],
+    "P91": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P91 · December 22, 2026"
+      }
+    ],
+    "P97": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P97 · December 22, 2026 · Search remains reachable deep in a result list"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P97 · December 22, 2026"
+      }
+    ],
+    "P98": [
+      {
+        "file": "acceptance.md",
+        "heading": "### P98 · December 22, 2026 · Common-English vocabulary coverage"
+      },
+      {
+        "file": "directive-checklist.md",
+        "heading": "### P98 · December 22, 2026"
+      }
+    ],
+    "R": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **R** `test_back_recovers_deep_result_offline`"
+      }
+    ],
+    "S": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **S** `test_sound_search`"
+      }
+    ],
+    "T": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **T** `test_directive_syllables_and_rhyme_classes`"
+      }
+    ],
+    "U": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **U** `test_offline_pad_edit_history`"
+      }
+    ],
+    "V": [
+      {
+        "file": "directive-checklist.md",
+        "heading": "Evidence register: - **V** `test_repeated_endings_beyond_first_window`"
+      }
+    ]
+  },
+  "limitations": "Evidence links are traceable; this audit does not re-prove artistic quality, physical handset behavior or every historical test execution."
+}

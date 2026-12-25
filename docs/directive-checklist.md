@@ -217,12 +217,12 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.4 Large comfortable touch targets throughout · **P79**, **P84**, **P141** coordinate precision correction
 - [ ] 7.5 Immediate search response
 - [x] 7.6 Minimal typing · **P130**
-- [x] 7.7 Logical navigation
-- [x] 7.8 No unnecessary screens
+- [x] 7.7 Logical navigation · **P211**
+- [x] 7.8 No unnecessary screens · **P210**
 - [x] 7.9 No horizontal scrolling across six tested result widths · **H**
 - [x] 7.10 No horizontal scrolling across four tested pad widths · **U**
 - [x] 7.11 No horizontal scrolling in remaining states including zoom · **P125/P128**, all hosted reflow cases passed
-- [x] 7.12 No clutter
+- [x] 7.12 No clutter · **P212**
 - [x] 7.13 No excessive animations · **P78**
 - [x] 7.14 No intrusive pop-ups · **P116**
 - [ ] 7.15 No frustrating double taps
@@ -311,7 +311,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 10.6 Measure and minimize battery consumption
 - [x] 10.7 Measure and minimize memory consumption · **P226**
 - [x] 10.8 Measure and minimize mobile data consumption · **P207**
-- [x] 10.9 Reliable slow-connection operation
+- [x] 10.9 Reliable slow-connection operation · **P209**
 - [x] 10.10 Graceful recovery from interrupted connections · **P83**
 - [x] 10.11 Review and eliminate unnecessary external dependencies · **P80**
 - [x] 10.12 Core rhyme engine without paid AI · **O**
@@ -371,7 +371,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.32 Measure search speed on representative device profiles · **P182**
 - [x] 12.33 Measure accessibility · **P175**
 - [x] 12.34 Measure memory usage · **P81**
-- [x] 12.35 Measure mobile usability
+- [x] 12.35 Measure mobile usability · **P224**
 - [x] 12.36 Compare actual results with leading competitors using identical search terms · **P74**
 - [x] 12.37 Apply identical evaluation criteria to all competitors · **P179**
 - [ ] 12.38 Investigate each failure including empty searches
@@ -447,7 +447,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 16.4 Choose the highest-impact reproducible remaining issue
 - [x] 16.5 Protect other work and the active published app and phone preview · **P329**
 - [ ] 16.6 Use no paid services and send no messages to other people
-- [ ] 16.7 Maintain this numbered checklist and record evidence for each completed item
+- [x] 16.7 Maintain this numbered checklist and record evidence for each completed item · **P330**
 - [ ] 16.8 Triple-check changes and regressions before checking them off
 - [ ] 16.9 Resolve all independently achievable work before requesting a phone test
 - [x] 16.10 Reconcile preview-only features including protected draft versions on development · **P71**
