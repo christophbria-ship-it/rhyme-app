@@ -205,6 +205,17 @@ summary {
   margin: 0;
   padding: 0;
 }
+/* Keep the full native option text visible; wrap the adjacent controls
+   rather than shrinking the selector between two labels on a phone. */
+#themebar #theme {
+  flex: 1 0 auto;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+}
+#themebar .chk {
+  min-height: 44px;
+}
 #tab-rhymes .themebar:not(:has(#themeToggle:checked)) :is(#theme, .chk) {
   display: none;
 }

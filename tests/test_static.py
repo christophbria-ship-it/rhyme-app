@@ -17357,3 +17357,55 @@ def test_source_reviewed_name_cohort_p416(browser, site_url, scope):
           for(const w of ["hurtado","furtado","romano","serrano","palazzo","jess","ollie","hoon","choon"])
             if(W.lex.reviewedWords.get(w)?.names_only)throw Error("held class "+w);
         }""", {"entries": entries, "groups": groups})
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_theme_select_keeps_full_selected_label_on_phone_p420(browser, site_url, scope):
+    """Native A16 report: 'Night & dreams' was clipped in the selected control."""
+    with browser.new_context(viewport={"width":412,"height":820},has_touch=True,
+                             is_mobile=True,device_scale_factor=2.625) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=shallow")
+        expect(page.locator("#status strong")).to_have_text("shallow",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        page.locator("#themebar .switch").tap()
+        expect(page.locator('#theme option[value="night"]')).to_have_count(1)
+        page.locator("#theme").select_option("night")
+        page.locator("#themeOnly").check()
+        context.set_offline(True)
+        for large in (False,True):
+            page.evaluate("v=>{const e=document.getElementById('large');if(e.checked!==v)e.click()}",large)
+            for width in (320,360,384,393,412,480,600,768):
+                page.set_viewport_size({"width":width,"height":820})
+                metrics=page.evaluate("""()=>{
+                  const select=document.querySelector('#theme'),bar=document.querySelector('#themebar');
+                  const cs=getComputedStyle(select),r=select.getBoundingClientRect();
+                  const clone=select.cloneNode(true);clone.removeAttribute('id');
+                  clone.style.cssText=`position:absolute;visibility:hidden;flex:none;width:max-content;min-width:0;max-width:none;font:${cs.font};padding:${cs.padding};border:${cs.border};appearance:${cs.appearance};`;
+                  document.body.append(clone);const intrinsic=clone.getBoundingClientRect().width;clone.remove();
+                  const canvas=document.createElement('canvas').getContext('2d');canvas.font=cs.font;
+                  const labels=[...select.options].map(o=>o.text);
+                  const required=Math.max(...labels.map(text=>canvas.measureText(text).width))+
+                    parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+
+                    parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth)+16;
+                  const controls=[...bar.querySelectorAll(':scope > .switch,:scope > select,:scope > .chk')].map(e=>e.getBoundingClientRect());
+                  const overlap=controls.some((a,i)=>controls.slice(i+1).some(b=>
+                    Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&
+                    Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1));
+                  return {width:r.width,intrinsic,required,bar:bar.clientWidth,overlap,labels,
+                    targets:controls.every(c=>c.height>=44),
+                    overflow:document.documentElement.scrollWidth>innerWidth};
+                }""")
+                assert "Night & dreams" in metrics["labels"] and "Freedom & escape" in metrics["labels"]
+                assert metrics["width"]+1>=metrics["required"],(scope,width,large,metrics)
+                assert metrics["width"]+1>=min(metrics["intrinsic"],metrics["bar"]),metrics
+                assert not metrics["overlap"] and not metrics["overflow"] and metrics["targets"],metrics
+        expect(page.locator("#theme")).to_have_value("night")
+        expect(page.locator("#themeOnly")).to_be_checked()
+        page.set_viewport_size({"width":412,"height":820})
+        page.locator("#q").fill("shallow")
+        page.locator("#go").tap()
+        expect(page.locator("#status strong")).to_have_text("shallow")
+        expect(page.locator("#theme")).to_have_value("night")
+        page.reload()
+        expect(page.locator("#theme")).to_have_value("night")
+        expect(page.locator("#themeOnly")).to_be_checked()
