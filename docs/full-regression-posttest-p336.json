@@ -1,0 +1,49 @@
+{
+  "origin": "https://github.com/christophbria-ship-it/rhyme-app.git",
+  "branch": "development/songwriter-acceptance-20261214",
+  "dirty": "",
+  "head": "fdffd4b514244c1b681d283dfafa51b4619dab7d",
+  "tree": "700257378272745dc1eda926cf8568d1eecce88a",
+  "remote": {
+    "refs/heads/development/songwriter-acceptance-20261214": "fdffd4b514244c1b681d283dfafa51b4619dab7d",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "checked": 436,
+  "open": 73,
+  "queue": 230,
+  "requirement": "12.1 / 12.38 / 12.39",
+  "queue_action": "Verify comprehensive exact-candidate regression using matching full hosted success or current local offline/browser/server/worker/stress suites; investigate actual failures.",
+  "open_target_ids": [
+    "12.1",
+    "12.38",
+    "12.39"
+  ],
+  "inspected": [
+    {
+      "path": ".github/workflows/test.yml",
+      "tracked": true,
+      "bytes": 2321,
+      "sha256": "7e58eab68266e11296ece4d51d52fa404c36c8565860bfbd272218d3153d623b"
+    },
+    {
+      "path": "tests/test_static.py",
+      "tracked": true,
+      "bytes": 865067,
+      "sha256": "927f89c2bf5d57f7975a17dd7c10aec9761ef599e05d459f352db50e0cbe8a46"
+    }
+  ],
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  }
+}
