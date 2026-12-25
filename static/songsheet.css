@@ -624,6 +624,15 @@ body.night .result-views [aria-pressed="true"] {
   padding-block: 10px;
   font-weight: 600;
 }
+#devicePanel .device-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 6px;
+}
+#devicePanel .device-actions button {
+  max-inline-size: 100%;
+}
 #devicePanel button {
   min-height: 44px;
 }

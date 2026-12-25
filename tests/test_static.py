@@ -6685,6 +6685,7 @@ def test_full_offline_pack_supports_local_songwriter_workflow(browser, site_url,
         expect(page.locator("#pad")).to_have_value(original,timeout=30000)
         page.tap("#devicePanel summary")
         page.tap("#diagnose")
+        expect(page.locator("#devicePanel pre")).to_be_visible()
         report=json.loads(page.locator("#devicePanel pre").inner_text())
         assert report["online"] is False and original not in json.dumps(report)
         # Only the expressly requested AI fallback may attempt the configured
@@ -15534,6 +15535,7 @@ def test_diagnostics_and_status_reachable_with_long_results_p356(browser, site_u
         assert in_view(summary),"Opening diagnostics scrolled away from its disclosure"
         assert page.locator("#pack").is_enabled(), "Opening the panel must not start a download"
         page.locator("#diagnose").tap()
+        expect(page.locator("#devicePanel pre")).to_be_visible()
         report=json.loads(page.locator("#devicePanel pre").inner_text())
         assert report["online"] is False and "errors" in report and "searchToRowsMs" in report
         summary.tap()
@@ -16113,3 +16115,54 @@ def test_reviewed_derived_verbs_and_farro_p374(browser, site_url, scope):
           if(nithered.conf!=="derived"||JSON.stringify(nithered.prons)!==JSON.stringify([["N","IH1","DH","AH0","D"]]))
             throw Error("prior vowel-final inflection regressed");
         }""",entries)
+
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320,360])
+def test_diagnostics_touch_survives_async_pack_status_p375(browser,site_url,scope,width):
+    """Natural async status must not retarget a touch between down/up."""
+    with browser.new_context(viewport={"width":width,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page()
+        page.add_init_script("""(()=>{
+          const keys=Cache.prototype.keys;
+          Cache.prototype.keys=async function(...args){
+            if(window.__packGate){
+              await new Promise(resolve=>window.__releasePackGate=resolve);
+              window.__packGate=false;
+            }
+            return keys.apply(this,args);
+          };
+        })()""")
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        ctx.set_offline(True)
+        page.locator("#t-pad").tap()
+        draft="A private invented lyric for a test\nI put another notion to rest"
+        page.locator("#pad").fill(draft)
+        expect(page.locator("#pad")).to_have_value(draft)
+        expect(page.locator("#scheme")).to_contain_text("AA",timeout=30000)
+        page.evaluate("""async()=>{
+          await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
+          window.__packGate=true;document.querySelector('#devicePanel').open=true;
+        }""")
+        page.wait_for_function("typeof window.__releasePackGate==='function'")
+        button=page.locator("#diagnose");button.scroll_into_view_if_needed()
+        before=button.bounding_box();assert before
+        x=before["x"]+before["width"]/2;y=before["y"]+before["height"]/2
+        hit="([x,y])=>document.elementFromPoint(x,y)?.id"
+        assert page.evaluate(hit,[x,y])=="diagnose"
+        cdp=ctx.new_cdp_session(page)
+        cdp.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
+        page.evaluate("window.__releasePackGate()")
+        expect(page.locator("#packState")).not_to_have_text("")
+        page.evaluate("async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)}")
+        after=button.bounding_box()
+        assert after and abs(after["y"]-before["y"])<1 and page.evaluate(hit,[x,y])=="diagnose"
+        cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+        report=page.locator("#devicePanel pre");expect(report).to_be_visible()
+        result=json.loads(report.inner_text())
+        assert result["online"] is False and result["controlled"] is True
+        assert draft not in json.dumps(result)
+        assert page.locator("#pack").get_attribute("aria-describedby")=="packState"

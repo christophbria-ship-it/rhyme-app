@@ -53,7 +53,9 @@
   const panel = document.createElement("details");
   panel.id = "devicePanel";
   panel.innerHTML =
-    '<summary>Offline data & diagnostics</summary><p>Save all available WordNet definitions and related-word data on this device. Voice playback depends on installed voices. Wiktionary and AI need a connection.</p><button type="button" class="ghost" id="pack">Save offline data</button><p role="status" id="packState"></p><button type="button" class="ghost" id="diagnose">Show local report</button><pre hidden></pre>';
+    '<summary>Offline data & diagnostics</summary><p>Save all available WordNet definitions and related-word data on this device. Voice playback depends on installed voices. Wiktionary and AI need a connection.</p><div class="device-actions"><button type="button" class="ghost" id="diagnose">Show local report</button><button type="button" class="ghost" id="pack" aria-describedby="packState">Save offline data</button></div><p role="status" id="packState"></p><pre hidden></pre>';
+  // Keep the report action above asynchronously changing pack labels and
+  // status. A completed storage check must not move a tapped button.
   // Keep diagnostics ahead of automatically growing rhyme results but
   // below the focused writing workspaces, whose first viewport is reserved
   // for the editor. Preserve the very same disclosure, report and state.
