@@ -1,0 +1,366 @@
+{
+  "words": 251515,
+  "pos_only": 7,
+  "reading_and_pos": 1,
+  "scope": [
+    "shes",
+    "louie",
+    "louie's",
+    "jolie",
+    "jolie's",
+    "mcgill",
+    "mcgill's",
+    "nepal's"
+  ],
+  "suffix_exact": true,
+  "all_non_shes_posting_ids_exact": true,
+  "shes_id": 126000,
+  "shes_memberships": {
+    "before": {
+      "perfect": [
+        "IH Z"
+      ],
+      "family": [
+        "IH FRIC_V"
+      ],
+      "asson": [
+        "u:IH"
+      ],
+      "conson": [
+        "* Z"
+      ]
+    },
+    "after": {
+      "perfect": [
+        "IY Z"
+      ],
+      "family": [
+        "IY FRIC_V"
+      ],
+      "asson": [
+        "IY"
+      ],
+      "conson": [
+        "* Z"
+      ]
+    }
+  },
+  "records": {
+    "jolie": {
+      "before": {
+        "syl": 2,
+        "freq": 3.37,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "JH OW2 L IY1"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.37,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "JH OW2 L IY1"
+        ]
+      }
+    },
+    "louie": {
+      "before": {
+        "syl": 2,
+        "freq": 3.38,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "L UW0 IY1"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.38,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "L UW0 IY1"
+        ]
+      }
+    },
+    "mcgill": {
+      "before": {
+        "syl": 2,
+        "freq": 3.26,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "M AH0 G IH1 L"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.26,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "M AH0 G IH1 L"
+        ]
+      }
+    },
+    "shes": {
+      "before": {
+        "syl": 1,
+        "freq": 3.59,
+        "conf": "derived",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "SH IH0 Z"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 3.59,
+        "conf": "derived",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "SH IY1 Z"
+        ]
+      }
+    },
+    "nepal's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.45,
+        "conf": "derived",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "N AH0 P AO1 L Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.45,
+        "conf": "derived",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "N AH0 P AO1 L Z"
+        ]
+      }
+    },
+    "louie's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.19,
+        "conf": "derived",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "L UW0 IY1 Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.19,
+        "conf": "derived",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "L UW0 IY1 Z"
+        ]
+      }
+    },
+    "jolie's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.13,
+        "conf": "derived",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "JH OW2 L IY1 Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.13,
+        "conf": "derived",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "JH OW2 L IY1 Z"
+        ]
+      }
+    },
+    "mcgill's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.01,
+        "conf": "derived",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "M AH0 G IH1 L Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.01,
+        "conf": "derived",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "M AH0 G IH1 L Z"
+        ]
+      }
+    }
+  }
+}

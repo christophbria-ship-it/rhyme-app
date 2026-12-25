@@ -11027,5 +11027,106 @@
     "meaning": "A recorded surname.",
     "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
     "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "shes": {
+    "phones": "SH IY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "Plural noun of she, referring to female beings.",
+    "source": "Wiktionary English plural; Cambridge noun usage; CMUdict base; regular plural allomorph",
+    "url": "https://en.wiktionary.org/wiki/shes",
+    "plural_of": "she",
+    "base_phones": "SH IY1",
+    "previous_phones": "SH IH0 Z"
+  },
+  "louie": {
+    "phones": "L UW0 IY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Louie",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "louie's": {
+    "phones": "L UW0 IY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Louie's",
+    "names_only": true,
+    "meaning": "Possessive of the proper name Louie.",
+    "source": "CMUdict; U.S. Social Security Administration national names data; regular possessive allomorph",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "possessive_of": "louie"
+  },
+  "jolie": {
+    "phones": "JH OW2 L IY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Jolie",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "jolie's": {
+    "phones": "JH OW2 L IY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Jolie's",
+    "names_only": true,
+    "meaning": "Possessive of the proper name Jolie.",
+    "source": "CMUdict; U.S. Social Security Administration national names data; regular possessive allomorph",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "possessive_of": "jolie"
+  },
+  "mcgill": {
+    "phones": "M AH0 G IH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "McGill",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "mcgill's": {
+    "phones": "M AH0 G IH1 L Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "McGill's",
+    "names_only": true,
+    "meaning": "Possessive of the proper name McGill.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names; regular possessive allomorph",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+    "possessive_of": "mcgill"
+  },
+  "nepal's": {
+    "phones": "N AH0 P AO1 L Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Nepal's",
+    "names_only": true,
+    "meaning": "Possessive of the proper name Nepal.",
+    "source": "Official geographic reference; CMUdict; WordNet case-only base; regular possessive allomorph",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/nepal.html",
+    "possessive_of": "nepal"
   }
 }

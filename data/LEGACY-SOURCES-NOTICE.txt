@@ -1,0 +1,47 @@
+Legacy repository-source notices
+================================
+
+These two stored files are not distributed by the generated offline app.
+They are retained in the repository; the frequency list also supplies a
+frozen vocabulary-audit test sample. Matching upstream bytes were verified
+on 2026-12-25. These source links identify a matching pinned source revision,
+not a recovered historical download timestamp.
+
+freq.txt
+--------
+Source: Hermit Dave's FrequencyWords project, English 2018 en_50k list.
+https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/en/en_50k.txt
+Project attribution and source documentation:
+https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/README.md
+The upstream project identifies OPUS OpenSubtitles2018 as the corpus source:
+https://opus.nlpl.eu/OpenSubtitles2018.php
+Upstream declares CC BY-SA 4.0 for its frequency data, distinct from the MIT
+license for its generator code (the generator code is not included here).
+https://creativecommons.org/licenses/by-sa/4.0/
+The retained file is byte-identical to its matching 2018 published data,
+with no modifications. Its data license remains CC BY-SA 4.0.
+
+ipa_en_US.txt
+-------------
+Source: open-dict-data/ipa-dict, General American English data, project
+copyright notice dohliam (2016).
+https://github.com/open-dict-data/ipa-dict/blob/972cd67dd5f96bc5660e28070cde26e3928abcd7/data/en_US.txt
+https://github.com/open-dict-data/ipa-dict/blob/972cd67dd5f96bc5660e28070cde26e3928abcd7/README.md
+The project identifies the US data as a modified cmudict-ipa transformation
+by Lingliang Zhang, adding stress markings with Kyle Gorman's syllabify tool.
+The retained IPA file is byte-identical to that pinned upstream file.
+Keep the exact IPA-dict and cmudict-ipa MIT notices:
+  IPA-DICT-LICENSE.txt
+  CMUDICT-IPA-LICENSE.txt
+Also retain the linked syllabify source's copyright and permission notice:
+  SYLLABIFY-NOTICE.txt
+The Carnegie Mellon pronunciation dictionary attribution and notice is
+already retained in CMUdict-LICENSE.txt.
+Underlying credits:
+https://github.com/lingz/cmudict-ipa
+https://github.com/kylebgorman/syllabify
+The conversion software and syllabify code are not distributed in this app.
+
+These scoped notices do not license the app's own software or unrelated
+data, establish historical download provenance, or certify unresolved
+third-party corpus or phrase-source rights.

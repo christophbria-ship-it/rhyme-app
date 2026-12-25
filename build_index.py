@@ -291,6 +291,10 @@ def build():
     # reading to dictionary confidence or retagging its already-known base.
     with open(os.path.join(D, "wordnet", "case_only.txt"), encoding="utf-8") as source:
         proper_bases = {line.strip() for line in source if line.strip()}
+    # A source-reviewed dictionary name is an equally documented base.
+    proper_bases.update(w for w, e in DOCUMENTED_WORDS.items()
+                        if e.get("names_only") and not e.get("possessive_of")
+                        and conf.get(w) == "dict")
     for word, entry in DOCUMENTED_WORDS.items():
         base = entry.get("possessive_of")
         if not base:
@@ -300,8 +304,8 @@ def build():
                 or entry.get("alternate_phones") or len(prons[base]) != 1):
             raise ValueError(f"Review proper possessive base for {word}")
         base_phones = prons[base][0]
-        # The three reviewed bases end in a vowel or the voiced stop /d/.
-        if not (is_v(base_phones[-1]) or base_phones[-1] == "D"):
+        # Explicitly reviewed bases end in a vowel, voiced /d/ or /l/.
+        if not (is_v(base_phones[-1]) or base_phones[-1] in {"D", "L"}):
             raise ValueError(f"Review proper possessive allomorph for {word}")
         reading = base_phones + ["Z"]
         if prons[word] != [reading] or entry["phones"].split() != reading:
@@ -310,9 +314,20 @@ def build():
         base = entry.get("plural_of") or entry.get("spelling_of") or entry.get("past_of")
         if not base:
             continue
-        if conf.get(base) != "dict" or base not in DOCUMENTED_WORDS:
+        if conf.get(base) != "dict":
             raise ValueError(f"Unverified base {base} for {word}")
-        reading = DOCUMENTED_WORDS[base]["phones"].split()
+        if base in DOCUMENTED_WORDS:
+            reading = DOCUMENTED_WORDS[base]["phones"].split()
+        elif "plural_of" in entry and entry.get("base_phones") and entry.get("previous_phones"):
+            # A documented plural may correct a specific historical derivation
+            # without modifying the already verified underlying dictionary base.
+            reading = entry["base_phones"].split()
+            if (word != base + "s" or reading not in prons[base]
+                    or conf.get(word) != "derived"
+                    or prons[word] != [entry["previous_phones"].split()]):
+                raise ValueError(f"Review previously derived plural reading for {word}")
+        else:
+            raise ValueError(f"Unverified base {base} for {word}")
         if "plural_of" in entry:
             # Validate the documented plural's allomorph rather than
             # promoting a spelling-model guess. Current reviewed bases end

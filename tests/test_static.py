@@ -15799,6 +15799,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed_p378=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p378.json").read_text())["formats"]["phone" if scope else "primary"]
     delta_p378={d["index"]:d for d in reviewed_p378["changed"]}
     assert set(delta_p378)=={88}
+    reviewed_p390=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p390.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p390={d["index"]:d for d in reviewed_p390["changed"]}
+    assert set(delta_p390)=={97}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15816,6 +15819,19 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
             delta=deltas.get(case["index"])
             current=delta_p371.get(case["index"])
             newest_review=delta_p374.get(case["index"])
+            newest390=delta_p390.get(case["index"])
+            if newest390:
+                assert (newest390["q"],newest390["options"])==(case["q"],case["options"])
+                assert len(r["rows"])==newest390["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest390["new_digest"]
+                assert not newest390["modified"] and not newest390["removed"]
+                assert len(newest390["added"])==1
+                entry=newest390["added"][0]
+                assert entry["row"][0:2]==["shes",86] and entry["row"][4]==["SH","IY1","Z"]
+                assert r["rows"][entry["index"]]==entry["row"]
+                r["rows"].pop(entry["index"])
+                assert len(r["rows"])==newest390["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest390["old_digest"]
             newest378=delta_p378.get(case["index"])
             if newest378:
                 assert (newest378["q"],newest378["options"])==(case["q"],case["options"])
@@ -16526,3 +16542,41 @@ def test_source_reviewed_surname_cohort_p388(browser,site_url,scope):
           for(const w of ["foley","serrano","romano","shaikh","tong","otto","cate","clarke","sharpe","broome","coombe","broun"])
             if(W.lex.reviewedWords.get(w)?.names_only)throw Error("held ordinary/ambiguous word withheld "+w);
         }""",{"entries":entries,"groups":groups})
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_plural_and_proper_possessives_p390(browser,site_url,scope):
+    """Correct a historical false derivation, retain opt-in possessives."""
+    from pathlib import Path
+    entries=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p390.json").read_text())["entries"]
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=shes")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W}=soundData(),strict={kind:"Words",focus:"End rhyme",range:0};
+          if(JSON.stringify(W.info.get("she").prons)!==JSON.stringify([["SH","IY1"]]))throw Error("base altered");
+          for(const [word,e] of Object.entries(entries)){
+            const rec=W.info.get(word),review=W.lex.reviewedWords.get(word);
+            if(JSON.stringify(rec.prons)!==JSON.stringify([e.phones.split(" ")])||
+               JSON.stringify(rec.pos)!==JSON.stringify(["n"])||!review||review.url!==e.url)
+              throw Error("reviewed exact entry "+word);
+            if(e.possessive_of||e.plural_of){
+              if(rec.conf!=="derived")throw Error("promoted confidence "+word);
+            }else if(rec.conf!=="dict")throw Error("lost base "+word);
+          }
+          const shes=await SoundSearch.run("shes",strict);
+          if(JSON.stringify(shes.variants)!==JSON.stringify([["SH","IY1","Z"]]))throw Error("wrong plural query");
+          const cheese=await SoundSearch.run("cheese",strict);
+          if(!cheese.rows.some(x=>x.word==="shes"&&x.strength===100))throw Error("missing correct plural rhyme");
+          const old=await (await fetch("api/line?prev=I+remember+forgive&line=I+still&limit=40")).json();
+          if(old.suggestions.near.some(x=>x.word==="shes"))throw Error("obsolete near suggestion");
+          for(const [q,words] of [["cheese",["louie's","jolie's"]],["bills",["mcgill's"]],["walls",["nepal's"]]]){
+            const ordinary=await SoundSearch.run(q,strict),named=await SoundSearch.run(q,{...strict,names:true});
+            for(const w of words){
+              const row=named.rows.find(x=>x.word===w);
+              if(ordinary.rows.some(x=>x.word===w)||!row||row.strength!==100||row.record.conf!=="derived")
+                throw Error("proper possessive opt-in "+q+" "+w);
+            }
+          }
+        }""",entries)

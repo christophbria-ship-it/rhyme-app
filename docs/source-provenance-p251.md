@@ -28,3 +28,5 @@ Follow-ups [P288](source-provenance-p288.md) and [P289](pronunciation-provenance
 Follow-up [P290](association-provenance-p290.md) reproduces all 78 historical association files and 14,555 ConceptNet-tagged raw phrases using verified matching archive inputs, preserving the sole subsequent P262 metadata correction. Original historical installation versions and the independent Wiktionary/generated phrase inputs remain unresolved.
 
 Follow-up [P291](wiktionary-provenance-p291.md) records current page/revision candidates for all historical Wiktionary normalization rows with explicit ambiguity and missing/current-deletion distinctions. It does not recover the original historical revisions or the original generated phrase inputs.
+
+Follow-up [P389](legacy-source-provenance-p389.md) recovers byte-identical pinned upstream sources for both previously unidentified legacy files and records their distinct repository redistribution notices. This resolves their matching origin and scoped attribution, not the original historical download timestamps or remaining phrase-input obligations. They remain excluded from runtime.
