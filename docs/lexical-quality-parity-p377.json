@@ -1,0 +1,4042 @@
+{
+  "parent": "d59b6e93ee8b9e1a354e533c67edd447d5c66eb6",
+  "terms": [
+    "farro",
+    "hong",
+    "overbought",
+    "sark",
+    "sci-fi",
+    "spake"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "01d445eac52385287ee3c363e89d0cf6b1afa66470691e71f46648828cbf3ba2",
+      "line_after": "a7cdb600ef44535d4a6630e4674b9d83172c785fcb6f6bafd4c5c61dbb17302a",
+      "rhyme_before": "3e4232305022a81c52bd2fa40c78b87c4cf3429c68237e0ad073a1ab68d95fb4",
+      "rhyme_after": "90dc9d37e320b44e1f354bd88306e8b27125b774044892364808a23449622e4d",
+      "line_deltas": [
+        {
+          "q": "heart",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 36,
+              "new_index": 18,
+              "before": {
+                "word": "sark",
+                "syllables": 1,
+                "freq": 2.68,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sark",
+                "syllables": 1,
+                "freq": 2.68,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "heart",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 21,
+              "row": {
+                "word": "sark",
+                "syllables": 1,
+                "freq": 2.68,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 39,
+              "row": {
+                "word": "parke",
+                "syllables": 1,
+                "freq": 2.76,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "break",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 23,
+              "new_index": 18,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "break",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 19,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 2,
+              "before": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [
+                  "adj"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 2,
+              "before": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [
+                  "adj"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 12,
+              "new_index": 5,
+              "before": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 5,
+              "before": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 38,
+              "new_index": 30,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 39,
+              "new_index": 31,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "goodbye",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 26,
+              "new_index": 14,
+              "before": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [
+                  "adj",
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "goodbye",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 17,
+              "before": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [
+                  "adj",
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "break",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [
+            {
+              "index": 18,
+              "row": [
+                "spake",
+                100,
+                108.4425,
+                "Perfect",
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                1,
+                1,
+                [
+                  "v"
+                ],
+                2.55,
+                "dict",
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "break",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 19,
+              "row": [
+                "spake",
+                100,
+                108.4425,
+                "Perfect",
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                1,
+                1,
+                [
+                  "v"
+                ],
+                2.55,
+                "dict",
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 24,
+              "before": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ],
+              "after": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 31,
+              "before": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ],
+              "after": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "q": "goodbye",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [
+            {
+              "index": 7,
+              "row": [
+                "sci-fi",
+                100,
+                110.0895,
+                "Perfect",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                1,
+                [
+                  "adj",
+                  "n"
+                ],
+                3.77,
+                "dict",
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "goodbye",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 9,
+              "row": [
+                "sci-fi",
+                100,
+                110.0895,
+                "Perfect",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                1,
+                [
+                  "adj",
+                  "n"
+                ],
+                3.77,
+                "dict",
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        }
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "01d445eac52385287ee3c363e89d0cf6b1afa66470691e71f46648828cbf3ba2",
+      "line_after": "a7cdb600ef44535d4a6630e4674b9d83172c785fcb6f6bafd4c5c61dbb17302a",
+      "rhyme_before": "3e4232305022a81c52bd2fa40c78b87c4cf3429c68237e0ad073a1ab68d95fb4",
+      "rhyme_after": "90dc9d37e320b44e1f354bd88306e8b27125b774044892364808a23449622e4d",
+      "line_deltas": [
+        {
+          "q": "heart",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 36,
+              "new_index": 18,
+              "before": {
+                "word": "sark",
+                "syllables": 1,
+                "freq": 2.68,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sark",
+                "syllables": 1,
+                "freq": 2.68,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "heart",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 21,
+              "row": {
+                "word": "sark",
+                "syllables": 1,
+                "freq": 2.68,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 39,
+              "row": {
+                "word": "parke",
+                "syllables": 1,
+                "freq": 2.76,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "break",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 23,
+              "new_index": 18,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "break",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 19,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 2,
+              "before": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [
+                  "adj"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 2,
+              "before": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overbought",
+                "syllables": 3,
+                "freq": 2.02,
+                "pos": [
+                  "adj"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 12,
+              "new_index": 5,
+              "before": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 5,
+              "before": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "hong",
+                "syllables": 1,
+                "freq": 4.53,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 38,
+              "new_index": 30,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 39,
+              "new_index": 31,
+              "before": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "spake",
+                "syllables": 1,
+                "freq": 2.55,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "goodbye",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 26,
+              "new_index": 14,
+              "before": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [
+                  "adj",
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "goodbye",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 17,
+              "before": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sci-fi",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [
+                  "adj",
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "break",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [
+            {
+              "index": 18,
+              "row": [
+                "spake",
+                100,
+                108.4425,
+                "Perfect",
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                1,
+                1,
+                [
+                  "v"
+                ],
+                2.55,
+                "dict",
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "break",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 19,
+              "row": [
+                "spake",
+                100,
+                108.4425,
+                "Perfect",
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ],
+                [
+                  "S",
+                  "P",
+                  "EY1",
+                  "K"
+                ],
+                1,
+                1,
+                [
+                  "v"
+                ],
+                2.55,
+                "dict",
+                [
+                  "B",
+                  "R",
+                  "EY1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 24,
+              "before": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ],
+              "after": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 31,
+              "before": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ],
+              "after": [
+                "hong",
+                87,
+                96.1155,
+                "Close",
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "HH",
+                  "AO1",
+                  "NG"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                4.53,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "q": "goodbye",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [
+            {
+              "index": 7,
+              "row": [
+                "sci-fi",
+                100,
+                110.0895,
+                "Perfect",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                1,
+                [
+                  "adj",
+                  "n"
+                ],
+                3.77,
+                "dict",
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "goodbye",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 9,
+              "row": [
+                "sci-fi",
+                100,
+                110.0895,
+                "Perfect",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                1,
+                [
+                  "adj",
+                  "n"
+                ],
+                3.77,
+                "dict",
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        }
+      ]
+    }
+  },
+  "index": {
+    "words": 251515,
+    "farro_posting_id": 38177,
+    "changed_postings": [
+      {
+        "path": [
+          "idx",
+          "perfect",
+          "AE R OW"
+        ],
+        "old_count": 14,
+        "new_count": 15
+      },
+      {
+        "path": [
+          "idx",
+          "family",
+          "AE LIQ OW"
+        ],
+        "old_count": 52,
+        "new_count": 53
+      },
+      {
+        "path": [
+          "idx",
+          "asson",
+          "AE OW"
+        ],
+        "old_count": 967,
+        "new_count": 968
+      },
+      {
+        "path": [
+          "assonsig",
+          "AE OW",
+          "(('R',), ())"
+        ],
+        "old_count": 14,
+        "new_count": 15
+      }
+    ],
+    "records": {
+      "farro": {
+        "before": {
+          "syl": 2,
+          "freq": 2.03,
+          "conf": "dict",
+          "pos": [
+            "n"
+          ],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "R"
+              ],
+              []
+            ]
+          ],
+          "len": 5,
+          "prons": [
+            "F AA1 R OW0"
+          ]
+        },
+        "after": {
+          "syl": 2,
+          "freq": 2.03,
+          "conf": "dict",
+          "pos": [
+            "n"
+          ],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "R"
+              ],
+              []
+            ],
+            [
+              [
+                "R"
+              ],
+              []
+            ]
+          ],
+          "len": 5,
+          "prons": [
+            "F AA1 R OW0",
+            "F AE1 R OW0"
+          ]
+        }
+      },
+      "hong": {
+        "before": {
+          "syl": 1,
+          "freq": 4.53,
+          "conf": "dict",
+          "pos": [],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "NG"
+              ]
+            ]
+          ],
+          "len": 4,
+          "prons": [
+            "HH AO1 NG"
+          ]
+        },
+        "after": {
+          "syl": 1,
+          "freq": 4.53,
+          "conf": "dict",
+          "pos": [
+            "n"
+          ],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "NG"
+              ]
+            ]
+          ],
+          "len": 4,
+          "prons": [
+            "HH AO1 NG"
+          ]
+        }
+      },
+      "overbought": {
+        "before": {
+          "syl": 3,
+          "freq": 2.02,
+          "conf": "dict",
+          "pos": [],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "T"
+              ]
+            ]
+          ],
+          "len": 10,
+          "prons": [
+            "OW1 V ER0 B AO1 T"
+          ]
+        },
+        "after": {
+          "syl": 3,
+          "freq": 2.02,
+          "conf": "dict",
+          "pos": [
+            "adj"
+          ],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "T"
+              ]
+            ]
+          ],
+          "len": 10,
+          "prons": [
+            "OW1 V ER0 B AO1 T"
+          ]
+        }
+      },
+      "sark": {
+        "before": {
+          "syl": 1,
+          "freq": 2.68,
+          "conf": "dict",
+          "pos": [],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "R",
+                "K"
+              ]
+            ]
+          ],
+          "len": 4,
+          "prons": [
+            "S AA1 R K"
+          ]
+        },
+        "after": {
+          "syl": 1,
+          "freq": 2.68,
+          "conf": "dict",
+          "pos": [
+            "n"
+          ],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "R",
+                "K"
+              ]
+            ]
+          ],
+          "len": 4,
+          "prons": [
+            "S AA1 R K"
+          ]
+        }
+      },
+      "sci-fi": {
+        "before": {
+          "syl": 2,
+          "freq": 3.77,
+          "conf": "dict",
+          "pos": [],
+          "pos_inferred": false,
+          "segs": [
+            [
+              []
+            ]
+          ],
+          "len": 6,
+          "prons": [
+            "S AY2 F AY1"
+          ]
+        },
+        "after": {
+          "syl": 2,
+          "freq": 3.77,
+          "conf": "dict",
+          "pos": [
+            "adj",
+            "n"
+          ],
+          "pos_inferred": false,
+          "segs": [
+            [
+              []
+            ]
+          ],
+          "len": 6,
+          "prons": [
+            "S AY2 F AY1"
+          ]
+        }
+      },
+      "spake": {
+        "before": {
+          "syl": 1,
+          "freq": 2.55,
+          "conf": "dict",
+          "pos": [],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "K"
+              ]
+            ]
+          ],
+          "len": 5,
+          "prons": [
+            "S P EY1 K"
+          ]
+        },
+        "after": {
+          "syl": 1,
+          "freq": 2.55,
+          "conf": "dict",
+          "pos": [
+            "v"
+          ],
+          "pos_inferred": false,
+          "segs": [
+            [
+              [
+                "K"
+              ]
+            ]
+          ],
+          "len": 5,
+          "prons": [
+            "S P EY1 K"
+          ]
+        }
+      }
+    },
+    "data_assets": {
+      "primary": {
+        "unchanged": 116,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json"
+        ]
+      },
+      "phone/": {
+        "unchanged": 116,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json"
+        ]
+      }
+    }
+  },
+  "leads": {
+    "before": 343,
+    "after": 338,
+    "default_suggestions_before": 3241,
+    "default_suggestions_after": 3241
+  },
+  "farro_actual_browser_directions": [
+    {
+      "site": "../p377-before-site",
+      "scope": "",
+      "result": [
+        {
+          "q": "borrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "borrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "barrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "barrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 48,
+              "type": "Half rhyme",
+              "original": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 55.7405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 0,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 100,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "span": 0,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "tomorrow",
+          "span": 100,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 0,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 100,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            },
+            {
+              "word": "tomorrow",
+              "raw": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 84.05
+            },
+            {
+              "word": "borrow",
+              "raw": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 82.7
+            },
+            {
+              "word": "barrow",
+              "raw": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 48,
+              "type": "Half rhyme",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 57.563
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "../p377-before-site",
+      "scope": "phone/",
+      "result": [
+        {
+          "q": "borrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "borrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "barrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "barrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 48,
+              "type": "Half rhyme",
+              "original": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 55.7405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 0,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 100,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "span": 0,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "tomorrow",
+          "span": 100,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 0,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 100,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            },
+            {
+              "word": "tomorrow",
+              "raw": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 84.05
+            },
+            {
+              "word": "borrow",
+              "raw": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 82.7
+            },
+            {
+              "word": "barrow",
+              "raw": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 48,
+              "type": "Half rhyme",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 57.563
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "site",
+      "scope": "",
+      "result": [
+        {
+          "q": "borrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "borrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "barrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "barrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 0,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 100,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "span": 0,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "tomorrow",
+          "span": 100,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 0,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            },
+            {
+              "word": "barrow",
+              "raw": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 111.863
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 100,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            },
+            {
+              "word": "barrow",
+              "raw": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 111.863
+            },
+            {
+              "word": "tomorrow",
+              "raw": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 84.05
+            },
+            {
+              "word": "borrow",
+              "raw": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 82.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "site",
+      "scope": "phone/",
+      "result": [
+        {
+          "q": "borrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "borrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "barrow",
+          "span": 0,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "barrow",
+          "span": 100,
+          "prons": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "B",
+              "AE1",
+              "R",
+              "OW0"
+            ],
+            [
+              "B",
+              "EH1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 0,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "sorrow",
+          "span": 100,
+          "prons": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "S",
+              "AA1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 110.0405
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "span": 0,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "q": "tomorrow",
+          "span": 100,
+          "prons": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "variants": [
+            [
+              "T",
+              "AH0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ],
+            [
+              "T",
+              "UW0",
+              "M",
+              "AA1",
+              "R",
+              "OW2"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "farro",
+              "raw": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "score": 80.0405
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 0,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            },
+            {
+              "word": "barrow",
+              "raw": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 111.863
+            }
+          ]
+        },
+        {
+          "q": "farro",
+          "span": 100,
+          "prons": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "variants": [
+            [
+              "F",
+              "AA1",
+              "R",
+              "OW0"
+            ],
+            [
+              "F",
+              "AE1",
+              "R",
+              "OW0"
+            ]
+          ],
+          "rows": [
+            {
+              "word": "sorrow",
+              "raw": [
+                "S",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 112.3355
+            },
+            {
+              "word": "barrow",
+              "raw": [
+                "B",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "strength": 100,
+              "type": "Perfect",
+              "original": [
+                "F",
+                "AE1",
+                "R",
+                "OW0"
+              ],
+              "score": 111.863
+            },
+            {
+              "word": "tomorrow",
+              "raw": [
+                "T",
+                "AH0",
+                "M",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 84.05
+            },
+            {
+              "word": "borrow",
+              "raw": [
+                "B",
+                "AA1",
+                "R",
+                "OW2"
+              ],
+              "strength": 73,
+              "type": "Family",
+              "original": [
+                "F",
+                "AA1",
+                "R",
+                "OW0"
+              ],
+              "score": 82.7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "server_default_line_parity": {
+    "cases_each": 64,
+    "candidate_exact": true,
+    "baseline_exact_at_p374": true
+  }
+}

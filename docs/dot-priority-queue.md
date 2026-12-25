@@ -343,4 +343,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 268 | 7.19 / 10.5 / 14.17 | Rejected P376 — 1,643-row exact baseline; rebuilt content visibility trial severely regressed primary layout and frame timings; original source/site retained. |
 
-| 269 | 9.3 / 9.9 / 17.99 | Review source-supported pronunciation alternatives and remaining explicit lexical leads, preserving all previously verified readings and confidence. |
+| 269 | 9.3 / 9.9 / 17.99 | Partial P377 — five sourced POS-only records, additive farro pronunciation; 343→338 unclassified, exact source/inverse evidence, final 9 browser/451 core. |
+
+| 270 | 9.3 / 9.9 / 17.99 | Individually source-review unresolved name-like default suggestions; preserve recognized ordinary senses and opt-in names, and verify exact data and ordered deltas. |

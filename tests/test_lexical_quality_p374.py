@@ -9,10 +9,10 @@ def test_p374_lexical_provenance_and_actual_results(engine):
     assert set(source)=={"overclock","overclocked","uninstall","uninstalled","suss","sussed","farro"}
     local=load("data/reviewed-words.json")
     for w,v in source.items():
-        assert local[w]==v and not v.get("names_only")
+        assert local[w]==(load("docs/lexical-quality-sources-p377.json")["farro_after"] if w=="farro" else v) and not v.get("names_only")
         x=engine.info[w]
         assert x["conf"]==("derived" if v.get("past_of") else "dict")
-        assert x["prons"]==[v["phones"]] and x["pos"]==sorted(v["pos"])
+        assert x["prons"]==[v["phones"], *local[w].get("alternate_phones",[])] and x["pos"]==sorted(v["pos"])
         if v.get("past_of"):
             base=source[v["past_of"]]["phones"].split()
             suffix={"K":"T","L":"D","S":"T"}[base[-1]]

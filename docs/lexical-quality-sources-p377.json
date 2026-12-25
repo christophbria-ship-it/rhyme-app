@@ -1,0 +1,85 @@
+{
+  "parent": "d59b6e93ee8b9e1a354e533c67edd447d5c66eb6",
+  "entries": {
+    "spake": {
+      "phones": "S P EY1 K",
+      "pos": [
+        "v"
+      ],
+      "register": "Archaic verb",
+      "meaning": "Spoke; an older form often encountered in historical or deliberately archaic writing.",
+      "source": "Merriam-Webster; existing CMUdict reading",
+      "url": "https://www.merriam-webster.com/dictionary/spake"
+    },
+    "sark": {
+      "phones": "S AA1 R K",
+      "pos": [
+        "n"
+      ],
+      "register": "Chiefly British dialect",
+      "meaning": "A shirt or similar garment, particularly in Scots usage.",
+      "source": "Merriam-Webster; existing CMUdict reading",
+      "url": "https://www.merriam-webster.com/dictionary/sark"
+    },
+    "hong": {
+      "phones": "HH AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Historical trade term",
+      "meaning": "A commercial trading establishment in China.",
+      "source": "Merriam-Webster; existing CMUdict reading",
+      "url": "https://www.merriam-webster.com/dictionary/hong"
+    },
+    "overbought": {
+      "phones": "OW1 V ER0 B AO1 T",
+      "pos": [
+        "adj"
+      ],
+      "register": "Finance term",
+      "meaning": "Describes an investment whose price may have risen beyond its underlying value.",
+      "source": "Cambridge Dictionary; existing CMUdict reading",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/overbought"
+    },
+    "sci-fi": {
+      "phones": "S AY2 F AY1",
+      "pos": [
+        "n",
+        "adj"
+      ],
+      "register": "Genre shorthand",
+      "meaning": "Science fiction, or relating to that genre.",
+      "source": "Merriam-Webster; existing CMUdict reading",
+      "url": "https://www.merriam-webster.com/dictionary/sci-fi"
+    }
+  },
+  "farro_before": {
+    "phones": "F AA1 R OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Culinary term",
+    "meaning": "An ancient wheat grain used in cooking, often in salads and soups.",
+    "source": "Dictionary.com (US /fɑr oʊ/); Cambridge Dictionary (noun and alternate vowel); existing CMUdict reading",
+    "url": "https://www.dictionary.com/browse/farro"
+  },
+  "farro_after": {
+    "phones": "F AA1 R OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Culinary term",
+    "meaning": "An ancient wheat grain used in cooking, often in salads and soups.",
+    "source": "Cambridge Dictionary (two US variants); Dictionary.com; existing CMUdict reading",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/farro",
+    "alternate_phones": [
+      "F AE1 R OW0"
+    ]
+  },
+  "held": {
+    "merc": "MW documents ER+K and ER+S; raw CMUdict also AA+R+K, requires distinct sense review before classifying as one entry.",
+    "choon": "Collins supports music slang but prints /tjuːn/, raw CH UW1 N not directly verified as distinct spoken variant.",
+    "om": "MW documents /oʊm/ while existing AO1 M is not independently confirmed here.",
+    "hong_alternate": "Alternative AA variant documented, not included in this mixed cohort until explicit separate review."
+  }
+}

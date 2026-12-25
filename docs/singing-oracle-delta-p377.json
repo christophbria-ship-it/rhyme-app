@@ -1,0 +1,611 @@
+{
+  "parent": "d59b6e93ee8b9e1a354e533c67edd447d5c66eb6",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67938,
+      "candidate_rows": 67943,
+      "changed": [
+        {
+          "index": 2,
+          "before": 7102,
+          "after": 7103,
+          "added": [
+            {
+              "index": 1395,
+              "row": [
+                "sci-fi",
+                86,
+                91.0895,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "night",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46
+          },
+          "old_digest": "f8884e6324f54ab1a192673703c407603ea103e3c32e436093740046a162c630",
+          "new_digest": "0df4f200ee9e48903057c2dfa96d8d0c10eb952b24728828b2d5779b9150bb44"
+        },
+        {
+          "index": 88,
+          "before": 11615,
+          "after": 11617,
+          "added": [
+            {
+              "index": 1028,
+              "row": [
+                "sark",
+                86,
+                92.618,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 3952,
+              "row": [
+                "overbought",
+                86,
+                90.727,
+                "Sustained vowel",
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AO1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AA1",
+                  "T"
+                ],
+                3,
+                1,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "71cdfbdc49870e4aef0469396b204e918047efc239163a016fe74330f8f8fa92",
+          "new_digest": "9b3cd908bb07bec6b0a9375cb7c052dbf68389cd372f430365bd7f452951d069"
+        },
+        {
+          "index": 93,
+          "before": 7083,
+          "after": 7084,
+          "added": [
+            {
+              "index": 1338,
+              "row": [
+                "sci-fi",
+                86,
+                91.0895,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "fire",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "old_digest": "14bd4ab74b0f53de26558f5217a681a7ddbc4dd0b7b74960876418ac52afeaa5",
+          "new_digest": "8325470c2abead4c8b4d4a7546ea08048e63b7ad27f379a3cd678b09bc692cc1"
+        },
+        {
+          "index": 100,
+          "before": 7102,
+          "after": 7103,
+          "added": [
+            {
+              "index": 150,
+              "row": [
+                "sci-fi",
+                86,
+                94.0895,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "qxzqzq cat",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "readAs": "cat night"
+          },
+          "old_digest": "2eea1e965784338362a7bc9ed148984b0c588278113d1f9d48ff82590dda2a8f",
+          "new_digest": "a72084e5ec1e8488f3703eb058b5b4365372198268d27e1ee74c2b1978e13307"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67938,
+      "candidate_rows": 67943,
+      "changed": [
+        {
+          "index": 2,
+          "before": 7102,
+          "after": 7103,
+          "added": [
+            {
+              "index": 1395,
+              "row": [
+                "sci-fi",
+                86,
+                91.0895,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "night",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46
+          },
+          "old_digest": "f8884e6324f54ab1a192673703c407603ea103e3c32e436093740046a162c630",
+          "new_digest": "0df4f200ee9e48903057c2dfa96d8d0c10eb952b24728828b2d5779b9150bb44"
+        },
+        {
+          "index": 88,
+          "before": 11615,
+          "after": 11617,
+          "added": [
+            {
+              "index": 1028,
+              "row": [
+                "sark",
+                86,
+                92.618,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 3952,
+              "row": [
+                "overbought",
+                86,
+                90.727,
+                "Sustained vowel",
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AO1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AA1",
+                  "T"
+                ],
+                3,
+                1,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "71cdfbdc49870e4aef0469396b204e918047efc239163a016fe74330f8f8fa92",
+          "new_digest": "9b3cd908bb07bec6b0a9375cb7c052dbf68389cd372f430365bd7f452951d069"
+        },
+        {
+          "index": 93,
+          "before": 7083,
+          "after": 7084,
+          "added": [
+            {
+              "index": 1338,
+              "row": [
+                "sci-fi",
+                86,
+                91.0895,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "fire",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "old_digest": "14bd4ab74b0f53de26558f5217a681a7ddbc4dd0b7b74960876418ac52afeaa5",
+          "new_digest": "8325470c2abead4c8b4d4a7546ea08048e63b7ad27f379a3cd678b09bc692cc1"
+        },
+        {
+          "index": 100,
+          "before": 7102,
+          "after": 7103,
+          "added": [
+            {
+              "index": 150,
+              "row": [
+                "sci-fi",
+                86,
+                94.0895,
+                "Sustained vowel",
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AY2",
+                  "F",
+                  "AY1"
+                ],
+                2,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "qxzqzq cat",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "readAs": "cat night"
+          },
+          "old_digest": "2eea1e965784338362a7bc9ed148984b0c588278113d1f9d48ff82590dda2a8f",
+          "new_digest": "a72084e5ec1e8488f3703eb058b5b4365372198268d27e1ee74c2b1978e13307"
+        }
+      ]
+    }
+  }
+}

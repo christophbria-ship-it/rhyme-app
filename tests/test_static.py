@@ -13487,6 +13487,8 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     assert {r["index"] for r in reviewed371}=={0,1,2,3,4,5}
     reviewed374=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p374.json").read_text())["formats"]["phone/"]["changed"]
     assert {r["index"] for r in reviewed374}=={2,3,4,5}
+    reviewed377=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p377.json").read_text())["formats"]["phone/"]["changed"]
+    assert {r["index"] for r in reviewed377}=={4,5}
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13530,7 +13532,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13540,6 +13542,18 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta377=reviewed377.find(x=>x.index===index);
+            if(delta377){
+              if(observed.length!==delta377.after||await digest(observed)!==delta377.new_js||
+                 JSON.stringify(delta377.added.map(x=>x.row[0]).sort())!==JSON.stringify(["overbought","sark"])||
+                 delta377.removed.length||delta377.modified.length||delta377.after!==delta377.before+2)
+                throw Error("P377 exact current accent delta "+index);
+              for(const e of [...delta377.added].sort((a,b)=>b.index-a.index)){
+                if(JSON.stringify(observed[e.index])!==JSON.stringify(e.row))throw Error("P377 incorrect accent row "+index);
+                observed.splice(e.index,1);
+              }
+              if(observed.length!==delta377.before||await digest(observed)!==delta377.old_js)throw Error("P377 prior accent digest "+index);
+            }
             const delta374=reviewed374.find(x=>x.index===index);
             if(delta374){
               const expectedAdded=index<4?["suss","sussed"]:["overclock","overclocked","uninstall","uninstalled"];
@@ -13646,7 +13660,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -15730,6 +15744,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed_p374=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p374.json").read_text())["formats"]["phone" if scope else "primary"]
     delta_p374={d["index"]:d for d in reviewed_p374["changed"]}
     assert set(delta_p374)=={85,88}
+    reviewed_p377=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p377.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p377={d["index"]:d for d in reviewed_p377["changed"]}
+    assert set(delta_p377)=={2,88,93,100}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15747,6 +15764,18 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
             delta=deltas.get(case["index"])
             current=delta_p371.get(case["index"])
             newest_review=delta_p374.get(case["index"])
+            newest377=delta_p377.get(case["index"])
+            if newest377:
+                assert (newest377["q"],newest377["options"])==(case["q"],case["options"])
+                assert len(r["rows"])==newest377["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest377["new_digest"]
+                assert not newest377["modified"] and not newest377["removed"]
+                assert {e["row"][0] for e in newest377["added"]}==({"overbought","sark"} if case["index"]==88 else {"sci-fi"})
+                for entry in sorted(newest377["added"],key=lambda x:x["index"],reverse=True):
+                    assert r["rows"][entry["index"]]==entry["row"]
+                    r["rows"].pop(entry["index"])
+                assert len(r["rows"])==newest377["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest377["old_digest"]
             if newest_review:
                 assert current is not None
                 assert (newest_review["q"],newest_review["options"],newest_review["before"],newest_review["old_digest"])==(case["q"],case["options"],current["after"],current["new_digest"])
@@ -16102,8 +16131,8 @@ def test_reviewed_derived_verbs_and_farro_p374(browser, site_url, scope):
             uninstalled:"called",suss:"bus",sussed:"trust",farro:"tomorrow"};
           for(const [word,entry] of Object.entries(entries)){
             const rec=W.info.get(word),review=W.lex.reviewedWords.get(word),confidence=entry.past_of?"derived":"dict";
-            if(!rec||rec.conf!==confidence||!review||review.url!==entry.url||
-              JSON.stringify(rec.prons)!==JSON.stringify([entry.phones.split(" ")])||
+            if(!rec||rec.conf!==confidence||!review||review.url!==(word==="farro"?"https://dictionary.cambridge.org/pronunciation/english/farro":entry.url)||
+              JSON.stringify(rec.prons)!==JSON.stringify([entry.phones.split(" "),...(word==="farro"?[["F","AE1","R","OW0"]]:[])])||
               JSON.stringify([...rec.pos].sort())!==JSON.stringify([...entry.pos].sort()))
               throw Error("record mismatch "+word);
             if(W.lex.caseOnly.has(word))throw Error("incorrect names restriction "+word);
@@ -16166,3 +16195,37 @@ def test_diagnostics_touch_survives_async_pack_status_p375(browser,site_url,scop
         assert result["online"] is False and result["controlled"] is True
         assert draft not in json.dumps(result)
         assert page.locator("#pack").get_attribute("aria-describedby")=="packState"
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_source_reviewed_words_and_two_farro_readings_p377(browser,site_url,scope):
+    from pathlib import Path
+    evidence=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p377.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async evidence=>{
+          const {W}=soundData(),opts={kind:"Words",focus:"End rhyme",range:0};
+          const q={spake:"break",sark:"mark",hong:"song",overbought:"thought","sci-fi":"goodbye"};
+          for(const [w,e] of Object.entries(evidence.entries)){
+            const record=W.info.get(w),review=W.lex.reviewedWords.get(w);
+            if(record.conf!=="dict"||review.url!==e.url||JSON.stringify(record.prons)!==JSON.stringify([e.phones.split(" ")])||
+              JSON.stringify([...record.pos].sort())!==JSON.stringify([...e.pos].sort())||W.lex.caseOnly.has(w))throw Error("review "+w);
+            const match=(await SoundSearch.run(q[w],opts)).rows.find(x=>x.word===w);
+            if(!match||match.strength!==100)throw Error("strict match "+w);
+          }
+          const farro=W.info.get("farro");
+          if(JSON.stringify(farro.prons)!==JSON.stringify([["F","AA1","R","OW0"],["F","AE1","R","OW0"]]))throw Error("farro variants");
+          for(const q of ["sorrow","barrow"]){
+            const match=(await SoundSearch.run(q,opts)).rows.find(x=>x.word==="farro");
+            if(!match||match.strength!==100)throw Error("farro strict match "+q);
+          }
+          const reverse=await SoundSearch.run("farro",opts);
+          for(const q of ["sorrow","barrow"])if(!reverse.rows.some(x=>x.word===q&&x.strength===100))throw Error("farro reverse "+q);
+          for(const q of ["borrow","tomorrow"]){
+            if((await SoundSearch.run(q,opts)).rows.some(x=>x.word==="farro"))throw Error("strict stress mismatch "+q);
+            const flexible=(await SoundSearch.run(q,{...opts,range:100})).rows.find(x=>x.word==="farro");
+            if(!flexible||flexible.strength!==73||flexible.type!=="Family")throw Error("farro stress-aware family "+q);
+          }
+        }""",evidence)
