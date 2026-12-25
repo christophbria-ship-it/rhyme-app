@@ -13133,3 +13133,35 @@ def test_british_spellings_source_review_p275(browser,site_url,scope):
               ["calibre","caliber"],["litres","meters"],["labourers","laborers"]])
             if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
         }""",rows)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_common_source_reviewed_readings_p276(browser,site_url,scope):
+    from pathlib import Path
+    rows=json.loads((Path(ROOT)/"docs/common-words-p276.json").read_text())
+    assert len(rows)==18
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=merch")
+        expect(page.locator("#status strong")).to_have_text("merch",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async rows=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const row of rows){
+            const w=row.word,item=W.info.get(w),source=W.lex.reviewedWords.get(w);
+            if(item.conf!=="dict"||item.freq!==row.freq||!verifiedResultWord(w)||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(row.phones)||
+              source?.url!==row.url||!source?.meaning)throw Error("Missing reviewed reading "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return result.rows.map(r=>r.word);
+          }
+          for(const [a,b] of [["dodgy","stodgy"],["kiddo","widow"],["emoji","shoji"],
+              ["undead","red"],["merch","search"],["ahem","gem"],["scrum","drum"],
+              ["frat","cat"],["remastered","mastered"],["untitled","entitled"]])
+            if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
+          if((await exact("smoothie")).includes("movie")||(await exact("movie")).includes("smoothie"))throw Error("False smoothie/movie rhyme");
+          if(verifiedResultWord("atleast")||verifiedResultWord("lmao"))throw Error("Unverified form admitted");
+        }""",rows)

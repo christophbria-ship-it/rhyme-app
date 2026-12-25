@@ -206,4 +206,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 167 | 10.4 / 10.1 | Partial P273 — retain abort-safe yielded word-shard parsing primary only: 6 pairs input 2125→1115ms median, result 11065→9863ms mixed; phone alternatives rejected. 417 exact comparisons, 39 static +334 core; real slow transfer/retry passes. |
 | 168 | 9.3 / 9.9 | Partial P274 — individually verified 16 useful existing English words, 10 corrected and six confirmed; only those records changed, P202 unchanged, two explicit P250 echo deltas. 18 final static +335 core. |
 | 169 | 9.3 / 9.9 | Partial P275 — 18 frequent British spellings in American baseline, 13 corrections, 5 confirmations, only documented records changed; two explicit P250 timing deltas. 24 static +336 core. |
-| 170 | 9.3 / 9.9 | Review frequent music, technical and colloquial estimates; confirm actual readings from authoritative sources and withhold unverified forms. |
+| 170 | 9.3 / 9.9 | Partial P276 — 18 source-backed contemporary/music/colloquial readings, 11 corrected and seven confirmed; one documented existing scrum up association restored, P202/P250 unchanged. 30 static +3 focused +337 core. |
+| 171 | 17.6 | Repeat unchanged production stress gate three times; inspect phase attribution and adverse results without lowering the 200ms gate. |

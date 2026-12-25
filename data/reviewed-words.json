@@ -6739,5 +6739,196 @@
     "meaning": "Workers whose jobs mainly involve physical work.",
     "source": "Cambridge Dictionary spelling equivalence; CMUdict laborers",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/labourer"
+  },
+  "frontman": {
+    "phones": "F R AH1 N T M AE2 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Music / popular culture",
+    "meaning": "The lead performer or public representative of a group.",
+    "source": "Dictionary.com",
+    "url": "https://www.dictionary.com/browse/frontman"
+  },
+  "remastered": {
+    "phones": "R IY2 M AE1 S T ER0 D",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Music / audio",
+    "meaning": "Reprocessed from an earlier recording to make a new master.",
+    "source": "Cambridge Dictionary; regular voiced past-tense -d",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/remaster"
+  },
+  "merch": {
+    "phones": "M ER1 CH",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "Merchandise, often items sold to fans.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/merch"
+  },
+  "emoji": {
+    "phones": "IY0 M OW1 JH IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Digital communication",
+    "meaning": "A pictographic symbol used in digital messages.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/emoji"
+  },
+  "kiddo": {
+    "phones": "K IH1 D OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "An affectionate or familiar term for a child or younger person.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/kiddo"
+  },
+  "fanbase": {
+    "phones": "F AE1 N B EY0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Popular culture",
+    "meaning": "The collective supporters of a person, group or work.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/fanbase"
+  },
+  "untitled": {
+    "phones": "AH0 N T AY1 T AH0 L D",
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Having no assigned title.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/untitled"
+  },
+  "smoothie": {
+    "phones": "S M UW1 DH IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Food",
+    "meaning": "A blended drink often made with fruit and other ingredients.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/smoothie"
+  },
+  "immersive": {
+    "phones": "IH0 M ER1 S IH0 V",
+    "pos": [
+      "adj"
+    ],
+    "register": "Arts / technology",
+    "meaning": "Creating a strong sense of being surrounded or involved.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/immersive"
+  },
+  "downloadable": {
+    "phones": "D AW2 N L OW1 D AH0 B AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "Technology",
+    "meaning": "Available to transfer from a remote digital source.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/downloadable"
+  },
+  "dystopian": {
+    "phones": "D IH0 S T OW1 P IY0 AH0 N",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Literary term",
+    "meaning": "Relating to an imagined society marked by suffering or oppression.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/dystopian",
+    "alternate_phones": [
+      "D IH2 S T OW1 P IY0 AH0 N"
+    ]
+  },
+  "camo": {
+    "phones": "K AE1 M OW0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Informal",
+    "meaning": "Camouflage or a pattern designed to blend with surroundings.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/camo"
+  },
+  "dodgy": {
+    "phones": "D AA1 JH IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Informal",
+    "meaning": "Unreliable, suspicious or not entirely safe.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/dodgy"
+  },
+  "ahem": {
+    "phones": "AH0 HH EH1 M",
+    "pos": [
+      "interj"
+    ],
+    "register": "Interjection",
+    "meaning": "A sound used to attract attention or indicate hesitation.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/ahem"
+  },
+  "frat": {
+    "phones": "F R AE1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "A college social fraternity.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/frat"
+  },
+  "scrum": {
+    "phones": "S K R AH1 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Sport / general",
+    "meaning": "A grouped contest for possession in rugby, or a crowded gathering.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/scrum"
+  },
+  "undead": {
+    "phones": "AH2 N D EH1 D",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Fiction",
+    "meaning": "Describing a dead being that continues to act as if alive.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/undead"
+  },
+  "postseason": {
+    "phones": "P OW1 S T S IY2 Z AH0 N",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Sport",
+    "meaning": "The period of competition following a regular season.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/postseason",
+    "alternate_phones": [
+      "P OW1 S S IY2 Z AH0 N"
+    ]
   }
 }

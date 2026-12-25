@@ -1159,3 +1159,25 @@ def test_british_spellings_source_review_p275(engine):
                 ("criticise","criticize"),("analysing","analyzing"),("specialised","specialized"),
                 ("calibre","caliber"),("litres","meters"),("labourers","laborers")]:
         assert a in exact(b) and b in exact(a),(a,b)
+
+
+def test_common_source_reviewed_readings_p276(engine):
+    import json
+    from pathlib import Path
+    from build_index import REVIEWED_WORDS
+    rows=json.loads((Path(__file__).resolve().parents[1]/"docs/common-words-p276.json").read_text())
+    assert len(rows)==18
+    for r in rows:
+        w=r["word"]
+        item=engine.info[w]
+        assert item["prons"]==r["phones"] and item["conf"]=="dict"
+        assert engine.verified_result_word(w) and item["freq"]==r["freq"]
+        assert REVIEWED_WORDS[w]["url"]==r["url"] and REVIEWED_WORDS[w]["meaning"]
+    assert not engine.verified_result_word("lmao")
+    assert not engine.verified_result_word("atleast")
+    def exact(w):return words(engine.rhymes(w,verified_words=True,limit=5000),"perfect")
+    for a,b in [("dodgy","stodgy"),("kiddo","widow"),("emoji","shoji"),
+                ("undead","red"),("merch","search"),("ahem","gem"),("scrum","drum"),
+                ("frat","cat"),("remastered","mastered"),("untitled","entitled")]:
+        assert a in exact(b) and b in exact(a),(a,b)
+    assert "movie" not in exact("smoothie") and "smoothie" not in exact("movie")

@@ -216,7 +216,10 @@ def test_association_candidates_require_current_pronunciation(engine):
                 accepted+=1
             else:
                 rejected.add(text)
-    assert (audited,accepted)==(15448,15245)
+    assert (audited,accepted)==(15448,15246)
+    # P276: the exactly documented scrum reading restores the existing phrase.
+    assert "scrum up" not in rejected
+    assert association_phrase_reading("scrum up","S K R AH1 M AH1 P".split(),engine.info,engine.lookup_aliases)
     # Three previously phonetic-valid but malformed normalized entries were
     # withheld in P223; two leading-hyphen artifacts were already rejected.
     assert {"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"} <= rejected
