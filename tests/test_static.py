@@ -14813,3 +14813,64 @@ def test_rhyme_flexibility_explains_non_end_focus_and_preserves_value_p322(brows
         page.select_option("#mode","Related words only")
         expect(control).to_be_disabled()
         expect(page.locator("#rangeHelp")).to_contain_text("Related words only")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_lyric_alternative_labels_follow_selected_pronunciation_p323(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page();page.goto(site_url+scope+"#pad")
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        verse="I project"
+        page.locator("#pad").fill(verse)
+        expect(page.locator("#padReadings")).to_be_visible(timeout=10000)
+        page.locator("#swapWords summary").tap()
+        page.select_option("#swapPick","project")
+        design=page.locator("#swapResults .banktxt").filter(has_text=re.compile(r"^design ·"))
+        expect(design).to_contain_text("2 syll.")
+        context.set_offline(True)
+        expect(design).not_to_contain_text("same stress")
+        page.locator("#padReadings summary").tap()
+        page.select_option("#readingLine","0")
+        page.select_option("#readingWord","1")
+        page.select_option("#readingSound",value='{"norm":"project","phones":"P R AH0 JH EH1 K T"}')
+        expect(page.locator("#readingCount")).to_contain_text("1 chosen")
+        expect(design).to_contain_text("same stress")
+        expect(page.locator("#swapResults")).to_contain_text("Chosen pronunciation")
+        expect(page.locator("#pad")).to_have_value(verse)
+        # The unchanged first line retains the selected reading, the new
+        # occurrence defaults to the other pronunciation.
+        mixed=verse+"\nThat project"
+        page.locator("#pad").fill(mixed)
+        expect(page.locator("#swapResults")).to_contain_text("different pronunciations")
+        expect(design).not_to_contain_text("same stress")
+        expect(page.locator("#pad")).to_have_value(mixed)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_lyric_alternatives_clear_while_new_analysis_pending_p323(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page();page.goto(site_url+scope+"#pad")
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        page.locator("#pad").fill("project")
+        expect(page.locator("#swapPick")).to_have_value("project")
+        page.locator("#swapWords summary").tap()
+        expect(page.locator("#swapResults")).to_contain_text("design")
+        page.evaluate('''()=>{
+          const real=window.fetch;
+          window.fetch=(url,options)=>{
+            if(String(url).includes("api/analyze")&&options?.method==="POST"&&
+               JSON.parse(options.body).text==="remember"){
+              return new Promise(resolve=>window.releaseNewAnalysis=()=>resolve(real(url,options)));
+            }
+            return real(url,options);
+          };
+        }''')
+        page.locator("#pad").fill("remember")
+        expect(page.locator("#swapResults")).to_contain_text("Updating lyric alternatives")
+        expect(page.locator("#swapResults")).not_to_contain_text("design")
+        page.wait_for_function("typeof window.releaseNewAnalysis==='function'")
+        page.evaluate("window.releaseNewAnalysis()")
+        expect(page.locator("#swapPick")).to_have_value("remember")
+        expect(page.locator("#swapResults")).to_contain_text("WordNet")
+        expect(page.locator("#swapResults")).not_to_contain_text("design")
+        expect(page.locator("#pad")).to_have_value("remember")

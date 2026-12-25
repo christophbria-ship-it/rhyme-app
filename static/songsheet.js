@@ -1478,18 +1478,46 @@ window.songSheet = (() => {
   toolsBox.innerHTML =
     '<summary>Alternatives for a lyric</summary><label>Word in your lyrics <select id="swapPick"></select></label><div aria-live="polite" id="swapResults"></div>';
   $("#beats").after(toolsBox);
-  let pickRequest = 0;
+  let pickRequest = 0, alternativeSignature = "";
+  function invalidateAlternatives() {
+    pickRequest++;
+    alternativeSignature = "";
+    if (toolsBox.open) $("#swapResults").textContent = "Updating lyric alternatives…";
+  }
+  function alternativeComparison(word) {
+    const { W, selectableReadings } = soundData();
+    const occurrences=analyzed.flatMap(line=>line.words||[]).filter(w=>w.norm===word);
+    const readings=new Map();
+    for(const occurrence of occurrences){
+      if(!occurrence.known)continue;
+      const available=selectableReadings(word);
+      const ph=occurrence.selected==null ? W.info.get(word)?.prons[0] : available[occurrence.selected];
+      if(ph?.length)readings.set(ph.join(" "),ph);
+    }
+    const source=readings.size===1 ? readings.values().next().value : null;
+    const hint=readings.size>1
+      ? "This word has different pronunciations in your lyrics. Same-stress and same-ending labels are omitted."
+      : source
+        ? (occurrences.every(w=>w.selected!=null) ? "Chosen pronunciation" : "Default pronunciation used in the pad") + " · " + source.join(" ")
+        : "No verified pronunciation to compare.";
+    return {source,hint,signature:JSON.stringify([word,hint])};
+  }
   async function showAlternatives() {
     const id = ++pickRequest,
       word = value("swapPick"),
       box = $("#swapResults");
-    if (!word || !toolsBox.open) return;
+    if (!word || !toolsBox.open || pad.value!==analyzedText) {
+      alternativeSignature="";
+      return;
+    }
+    const comparison=alternativeComparison(word);
+    alternativeSignature=comparison.signature;
     box.textContent = "Looking up synonyms…";
     try {
       const senses = await sensesFor(word);
-      if (id !== pickRequest) return;
+      if (id !== pickRequest || value("swapPick")!==word || pad.value!==analyzedText || !toolsBox.open) return;
       const { W, keys } = soundData(),
-        source = W.info.get(word)?.prons[0];
+        source = comparison.source;
       const blocks = senses
         .map(([pos, gloss, syn]) => {
           const options = syn
@@ -1536,12 +1564,14 @@ window.songSheet = (() => {
             : "";
         })
         .join("");
-      box.innerHTML = blocks
+      box.innerHTML = '<p class="hint">'+esc(comparison.hint)+
+        ' · Sound tags use each synonym’s default pronunciation. Choose the intended dictionary sense.</p>' +
+        (blocks
         ? blocks +
           '<p><a href="data/WordNet-LICENSE.txt" target="_blank" rel="noopener">WordNet 3.0 · Princeton University</a></p>'
-        : "No synonyms with known pronunciations for this form.";
+        : "No synonyms with known pronunciations for this form.");
     } catch (err) {
-      if (id === pickRequest)
+      if (id === pickRequest && value("swapPick")===word && pad.value===analyzedText && toolsBox.open)
         offerLookupRetry(box, "Retry synonyms", showAlternatives);
       console.warn("Synonyms", err);
     }
@@ -1568,6 +1598,7 @@ window.songSheet = (() => {
   function setReadings(next) {
     if (next === overrides) return;
     invalidatePersonalResults();
+    invalidateAlternatives();
     overrides = next;
     if (Object.keys(next).length) save(readingKey, next);
     else deviceStore.removeItem(readingKey);
@@ -1703,7 +1734,10 @@ window.songSheet = (() => {
   });
   pad.addEventListener("compositionstart", () => { group = ""; });
   function rememberPad(event) {
-    if (event.type === "input" || pad.value !== current.text) invalidatePersonalResults();
+    if (event.type === "input" || pad.value !== current.text) {
+      invalidatePersonalResults();
+      invalidateAlternatives();
+    }
     if (!applyCutOrPaste(event)) alignReadings(current.text, pad.value);
     const next = padSnapshot();
     const prior = before && before.text === current.text ? before : current;
@@ -2062,7 +2096,9 @@ window.songSheet = (() => {
     if (!value("swapPick")) {
       $("#swapResults").textContent = "Type a lyric first.";
       pickRequest++;
-    } else if (value("swapPick") !== current) showAlternatives();
+      alternativeSignature="";
+    } else if (toolsBox.open && (value("swapPick") !== current ||
+      alternativeComparison(value("swapPick")).signature !== alternativeSignature)) showAlternatives();
     $("#beats div").innerHTML =
       "● Strong · ○ Weak · dictionary estimate" +
       (estimates ? " · ? Unknown stress" : "") + "<p>" +
