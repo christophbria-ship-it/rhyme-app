@@ -210,4 +210,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 171 | 17.6 | Completed P277 — specific variability investigation; three full original production stress passes, cold p99 124.45/138.29/176.81ms, phase evidence retained with older failures. |
 | 172 | 10.4 / 10.1 | Partial P278 — immutable short homophone sharing keeps full indexes/207 query results exact and saves ~0.8MB retained JS heap, but phone latency and repeat primary regressions; reject both production variants. 337 core. |
 | 173 | 9.3 / 9.9 | Partial P279 — 20 reviewed words including previously absent GIF with existing frequency; 15 corrected and four confirmed existing estimates. P202 unchanged, exact ten P250 deltas; 36 static +338 core. |
-| 174 | 12.38 / 12.40 / 10.3 | Review recent hosted runs, diagnose any novel failure; otherwise focus on representative search latency. |
+| 174 | 12.38 / 10.3 / 17.14 | Partial P280 — P274/P275 hosted pass; reject ordinary invariant-only phone variant. Retain bounded embedded postings after 378 exact paired responses, repeated median 665→493ms, 1.5MiB cap. Production 81 exact general queries, 72 independent embedded sweeps, 36 static +338 core. |
+| 175 | 10.3 / 17.14 | Measure accent search candidate-posting reuse without changing membership or ranking; reject adverse memory or latency. |

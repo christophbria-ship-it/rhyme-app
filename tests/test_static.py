@@ -13211,3 +13211,37 @@ def test_reviewed_regular_inflections_p279(browser,site_url,scope):
             if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
           if(verifiedResultWord("atleast"))throw Error("Unverified spelling admitted");
         }""",rows)
+
+
+def test_phone_embedded_posting_cache_eviction_p280(browser,site_url):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page()
+        page.goto(site_url+"phone/?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        result=page.evaluate("""async ()=>{
+          const {W}=soundData(), map=W.info, original=map.get;
+          let calls=0;
+          map.get=function(w){calls++;return original.call(this,w)};
+          try{
+            async function search(w,accent,range=100){
+              calls=0;
+              const r=await SoundSearch.run(w,{kind:"Words",focus:"Embedded",range,accent});
+              return {calls,rows:r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type])};
+            }
+            const first=await search("pin","PinPen"),repeat=await search("pin","PinPen");
+            if(!first.rows.length||JSON.stringify(first.rows)!==JSON.stringify(repeat.rows))
+              throw Error("Repeat changed embedded results");
+            if(first.calls-repeat.calls<100000)throw Error("Repeated source scan not avoided");
+            // Nine distinct source-phone anchors force LRU/byte eviction.
+            for(const w of ["cat","moon","sun","bird","go","house","boy","feet","day"])
+              await search(w,"",0);
+            const after=await search("pin","PinPen");
+            if(JSON.stringify(first.rows)!==JSON.stringify(after.rows)||after.calls-repeat.calls<100000)
+              throw Error("Evicted posting did not rebuild exactly");
+            return {first:first.calls,repeat:repeat.calls,after:after.calls,count:first.rows.length};
+          }finally{map.get=original}
+        }""")
+        assert result["count"]>0
+        assert result["repeat"]<result["first"] and result["repeat"]<result["after"]

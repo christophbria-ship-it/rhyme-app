@@ -193,6 +193,36 @@ window.SoundSearch = (() => {
   const vowelSources = {
     Nonrhotic:["AH","ER"], North:["UH","AH"], PinPen:["IH","EH"], Merged:["AA","AO"],
   };
+  // Keep repeated embedded-vowel searches responsive without adding any
+  // startup index or persistent storage. Cache only complete source-phone
+  // postings in word order, scoped to the current dictionary object.
+  // The first scan still supplies the pool directly. Adaptation and final
+  // scoring remain unchanged; bound both entry count and retained bytes.
+  const embeddedPostingCaches=new WeakMap();
+  const EMBEDDED_POSTING_BYTES=1536*1024, EMBEDDED_POSTING_ENTRIES=8;
+  function collectEmbeddedPostings(W,sourcePhones,pool){
+    let cache=embeddedPostingCaches.get(W);
+    if(!cache){cache=new Map();embeddedPostingCaches.set(W,cache)}
+    const key=JSON.stringify([...sourcePhones].sort());
+    if(cache.has(key)){
+      const ids=cache.get(key);cache.delete(key);cache.set(key,ids);
+      for(const id of ids){const w=W.words[id];pool.set(w,W.info.get(w))}
+      return;
+    }
+    const ids=[];
+    for(let id=0;id<W.words.length;id++){
+      const w=W.words[id],r=W.info.get(w);
+      if(r.conf!=="g2p"&&r.prons.some(p=>p.some(x=>sourcePhones.has(x)))){pool.set(w,r);ids.push(id)}
+    }
+    const packed=Uint32Array.from(ids);
+    cache.set(key,packed);
+    let bytes=0;
+    for(const value of cache.values())bytes+=value.byteLength;
+    while(cache.size>EMBEDDED_POSTING_ENTRIES||bytes>EMBEDDED_POSTING_BYTES){
+      const oldest=cache.keys().next().value;
+      bytes-=cache.get(oldest).byteLength;cache.delete(oldest);
+    }
+  }
   function embeddedSourcePhones(phone, accent, strip, isV) {
     const key=strip(phone), possible=new Set();
     function include(base) {
@@ -666,24 +696,21 @@ window.SoundSearch = (() => {
         } else if (beginning) {
           if (initial) for (const {prefix,ids} of initialBuckets(W).values())
             if (strip(adapt(prefix)[0]) === initial) collect(ids);
-        } else if (
-          focus === "Embedded" ||
-          o.accent
-        ) {
+        } else if (focus === "Embedded") {
+          collectEmbeddedPostings(W,embeddedFirst,pool);
+        } else if (o.accent) {
           for (const w of W.words) {
             const record = W.info.get(w);
             if (
               record.conf !== "g2p" &&
               record.prons.some((p) =>
-                focus === "Embedded"
-                  ? p.some(x => embeddedFirst.has(x))
-                  : wide >= 60 ||
-                      focus === "Consonance" ||
-                      adapt(p).some(
-                        (x) =>
-                          strip(x) === strip(end[0]) ||
-                          (landing && strip(x) === strip(end[secondary])),
-                      ),
+                wide >= 60 ||
+                focus === "Consonance" ||
+                adapt(p).some(
+                  (x) =>
+                    strip(x) === strip(end[0]) ||
+                    (landing && strip(x) === strip(end[secondary])),
+                ),
               )
             )
               pool.set(w, record);
