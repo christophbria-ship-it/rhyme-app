@@ -12094,5 +12094,209 @@
     "meaning": "A recorded personal name.",
     "source": "CMUdict; U.S. Social Security Administration national names data",
     "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "arquette": {
+    "phones": "AA0 R K EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Arquette",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "bechtel": {
+    "phones": "B EH2 K T EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Bechtel",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "brentano": {
+    "phones": "B R EH2 N T AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Brentano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "cantrell": {
+    "phones": "K AE0 N T R EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Cantrell",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "cassano": {
+    "phones": "K AA0 S AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Cassano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "cottrell": {
+    "phones": "K AA2 T R EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Cottrell",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "grinnell": {
+    "phones": "G R IH0 N EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Grinnell",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "schiavo": {
+    "phones": "S K IY0 AA1 V OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Schiavo",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "albano": {
+    "phones": "AA0 L B AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Albano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "germano": {
+    "phones": "JH ER0 M AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Germano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "mariano": {
+    "phones": "M EH2 R IY0 AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Mariano",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "pisano": {
+    "phones": "P IY0 S AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Pisano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "mihai": {
+    "phones": "M IY2 HH AY1",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Mihai",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "janette": {
+    "phones": "JH AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Janette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "nanette": {
+    "phones": "N AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Nanette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "rocco": {
+    "phones": "R AA1 K OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Rocco",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "cristiano": {
+    "phones": "K R IY0 S T IY0 AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Cristiano",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
   }
 }

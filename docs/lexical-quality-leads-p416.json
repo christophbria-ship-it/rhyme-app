@@ -1,0 +1,40 @@
+{
+  "before_raw_no_pos": 233,
+  "after_raw_no_pos": 230,
+  "removed": [
+    "albano",
+    "arquette",
+    "bechtel",
+    "brentano",
+    "cantrell",
+    "cassano",
+    "cottrell",
+    "cristiano",
+    "germano",
+    "grinnell",
+    "janette",
+    "mariano",
+    "mihai",
+    "nanette",
+    "pisano",
+    "rocco",
+    "schiavo"
+  ],
+  "newly_exposed": [
+    "accel",
+    "arlette",
+    "atwell",
+    "bracknell",
+    "caetano",
+    "follette",
+    "lago",
+    "lisette",
+    "marano",
+    "rachelle",
+    "renamo",
+    "sato",
+    "schiano",
+    "urbano"
+  ],
+  "scope": "Same 64 default-name-off lines; no POS is only a review lead, not a claim a word is invalid."
+}
