@@ -13,8 +13,53 @@ def test_rhymes(base_url):
     assert wall == f"rhyme;dur={d['elapsed_ms']:.2f}"
     assert cpu.startswith("rhyme-cpu;dur=")
     assert headers.get("X-Rhyme-Context-Switches") is None
-    assert 0 <= float(cpu.removeprefix("rhyme-cpu;dur=")) <= d["elapsed_ms"] + 0.1
+    cpu_ms = float(cpu.removeprefix("rhyme-cpu;dur="))
+    assert cpu_ms >= 0 and d["elapsed_ms"] >= 0
+    status = headers.get("X-Rhyme-Timing-Clock-Status")
+    if cpu_ms > d["elapsed_ms"]:
+        # Independent clocks are not forced into a physically plausible range.
+        # A reported disagreement must be explicitly identified, not rounded away.
+        expected = f"cpu-exceeds-wall; excess-ms={cpu_ms-d['elapsed_ms']:.2f}"
+        assert status == expected or (status and status.startswith(expected + "; raw-wall-ms="))
+        if "; raw-wall-ms=" in status:
+            assert float(status.split("; raw-wall-ms=",1)[1]) >= 0
+    else:
+        assert status is None
     assert all(x["syllables"] == 3 for x in d["perfect"] + d["near"] + d["slant"])
+@pytest.mark.parametrize("cpu_ns,raw_ns", [(500_000_000, 563_990_000),
+                                             (563_960_000, 563_990_000),
+                                             (563_960_000, None)])
+def test_rhyme_clock_disagreement_is_explicit_p366(base_url, monkeypatch, capsys, cpu_ns, raw_ns):
+    import server
+    # The real HTTP path still executes the query; inject only the three
+    # independently sampled clocks to reproduce the exact hosted discrepancy.
+    wall_values = iter((10_000, 563_820_000))
+    cpu_values = iter((20_000, 20_000 + cpu_ns))
+    raw_values = iter((30_000, 30_000 + raw_ns)) if raw_ns is not None else iter((None,None))
+    monkeypatch.setattr(server, "_wall_clock_ns", lambda: next(wall_values))
+    monkeypatch.setattr(server, "_cpu_clock_ns", lambda: next(cpu_values))
+    monkeypatch.setattr(server, "_raw_wall_clock_ns", lambda: next(raw_values))
+    capsys.readouterr()
+    c,b,h = get(base_url, "/api/rhymes?word=Silver&syllables=3&limit=10")
+    d=json.loads(b)
+    assert c==200 and d["word"]=="silver" and d["elapsed_ms"]==563.81
+    assert h["Server-Timing"]==f"rhyme;dur=563.81, rhyme-cpu;dur={cpu_ns/1e6:.2f}"
+    assert all(x["syllables"]==3 for x in d["perfect"]+d["near"]+d["slant"])
+    logs=capsys.readouterr().err.splitlines()
+    if cpu_ns==500_000_000:
+        assert h.get("X-Rhyme-Timing-Clock-Status") is None and not logs
+    else:
+        expected="cpu-exceeds-wall; excess-ms=0.15"
+        if raw_ns is not None: expected+="; raw-wall-ms=563.99"
+        assert h["X-Rhyme-Timing-Clock-Status"]==expected
+        assert len(logs)==1
+        event=json.loads(logs[0])
+        assert event["severity"]=="warning" and event["error_type"]=="TimingClockInconsistency"
+        assert event["route"]=="/api/rhymes" and event["function"]=="finish_rhyme_clocks" and event["line"]>0
+        assert (event["wall_ms"],event["thread_cpu_ms"])==(563.81,563.96)
+        assert event["raw_monotonic_ms"]==(563.99 if raw_ns is not None else None)
+        assert "Silver" not in logs[0] and "syllables" not in logs[0]
+
 def test_suggest(base_url):
     c, b, _ = get(base_url, "/api/suggest?q=ora"); assert c == 200 and "orange" in json.loads(b)["suggestions"]
 @pytest.mark.parametrize("q,code", [("/api/rhymes", 400), ("/api/rhymes?word=", 400), ("/api/rhymes?word=%3Cscript%3E", 400),

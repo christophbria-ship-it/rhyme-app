@@ -23,6 +23,59 @@ def thread_switches():
         return usage.ru_nvcsw, usage.ru_nivcsw
     return None
 
+# Keep elapsed and serving-thread CPU as independently measured clocks.
+# On Linux the raw monotonic clock provides an extra diagnostic comparison;
+# it has a slightly wider sampling window and is never the latency gate.
+_wall_clock_ns = time.perf_counter_ns
+_cpu_clock_ns = time.thread_time_ns
+_RAW_MONOTONIC = getattr(time, "CLOCK_MONOTONIC_RAW", None)
+
+
+def _raw_wall_clock_ns():
+    if _RAW_MONOTONIC is None:
+        return None
+    try:
+        return time.clock_gettime_ns(_RAW_MONOTONIC)
+    except OSError:
+        return None
+
+
+def start_rhyme_clocks():
+    return _raw_wall_clock_ns(), _wall_clock_ns(), _cpu_clock_ns()
+
+
+def finish_rhyme_clocks(start):
+    raw_start, wall_start, cpu_start = start
+    cpu_end = _cpu_clock_ns()
+    wall_end = _wall_clock_ns()
+    raw_end = _raw_wall_clock_ns()
+    wall_ms = (wall_end - wall_start) / 1e6
+    cpu_ms = (cpu_end - cpu_start) / 1e6
+    raw_ms = (raw_end - raw_start) / 1e6 if raw_start is not None and raw_end is not None else None
+    elapsed_ms = round(wall_ms, 2)
+    # Only flag inconsistencies visible at the published timing precision.
+    # Never cap the raw CPU or inflate elapsed time to make the clocks agree.
+    status = None
+    if round(cpu_ms, 2) > elapsed_ms:
+        excess = round(cpu_ms, 2) - elapsed_ms
+        status = f"cpu-exceeds-wall; excess-ms={excess:.2f}"
+        if raw_ms is not None:
+            status += f"; raw-wall-ms={raw_ms:.2f}"
+        event = {"timestamp": datetime.now(timezone.utc).isoformat(),
+                 "severity": "warning", "component": "HTTP timing",
+                 "route": "/api/rhymes", "error_type": "TimingClockInconsistency",
+                 "description": "Independent thread CPU and elapsed clocks disagree at reported precision",
+                 "file": os.path.basename(__file__), "line": sys._getframe().f_lineno,
+                 "function": "finish_rhyme_clocks",
+                 "wall_ms": wall_ms, "thread_cpu_ms": cpu_ms,
+                 "raw_monotonic_ms": raw_ms, "process": os.getpid(),
+                 "thread": threading.get_ident()}
+        sys.stderr.write(json.dumps(event, separators=(",", ":")) + "\n")
+        sys.stderr.flush()
+    timing = f"rhyme;dur={elapsed_ms:.2f}, rhyme-cpu;dur={cpu_ms:.2f}"
+    return elapsed_ms, timing, status
+
+
 def report_failure(method, path, error, *, disconnected=False):
     """Local structured diagnostics without raw requests, lyrics or credentials."""
     route = path if path in {"/api/health", "/api/suggest", "/api/rhymes",
@@ -81,11 +134,13 @@ class H(BaseHTTPRequestHandler):
         with (getattr(self.server,"engine_slots",None) or nullcontext()):
             return function(*args, **kwargs)
     def log_message(self, *a): pass
-    def send(self, code, body, ctype="application/json", *, timing=None, switches=None):
+    def send(self, code, body, ctype="application/json", *, timing=None, switches=None, clock_status=None):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code); self.send_header("Content-Type", ctype)
         if timing is not None:
             self.send_header("Server-Timing", timing)
+        if clock_status is not None:
+            self.send_header("X-Rhyme-Timing-Clock-Status", clock_status)
         if switches is not None:
             self.send_header("X-Rhyme-Context-Switches", f"{switches[0]},{switches[1]}")
         self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
@@ -150,8 +205,7 @@ class H(BaseHTTPRequestHandler):
                 pos = q.get("pos", "").split(",") if q.get("pos") else None
                 if pos and not set(pos) <= POS: return self.send(400, {"error": "invalid pos"})
                 switch_start = thread_switches()
-                t = time.perf_counter()
-                cpu_start = time.thread_time()
+                clocks = start_rhyme_clocks()
                 mm = int(q["min_match"]) if q.get("min_match") else None
                 r = self.engine_call(ENGINE.rhymes, q["word"], syllables=ints(q.get("syllables")), pos=pos,
                                   min_len=int(q["min_len"]) if q.get("min_len") else None,
@@ -160,13 +214,11 @@ class H(BaseHTTPRequestHandler):
                                   sort=sort, limit=min(int(q.get("limit", 300)), 5000),
                                   theme=q.get("theme") or None, theme_only=q.get("theme_only") in ("1", "true"),
                                   min_match=mm, verified_words=q.get("verified_words") in ("1", "true"))
-                cpu_ms = (time.thread_time() - cpu_start) * 1000
-                elapsed_ms = round((time.perf_counter() - t) * 1000, 2)
+                elapsed_ms, timing, clock_status = finish_rhyme_clocks(clocks)
                 switch_end = thread_switches()
                 switches = tuple(b-a for a,b in zip(switch_start,switch_end)) if switch_start is not None else None
                 r["elapsed_ms"] = elapsed_ms
-                timing = f"rhyme;dur={elapsed_ms:.2f}, rhyme-cpu;dur={cpu_ms:.2f}"
-                return self.send(200, r, timing=timing, switches=switches)
+                return self.send(200, r, timing=timing, switches=switches, clock_status=clock_status)
             if u.path == "/api/themes":
                 return self.send(200, {"themes": [{"id": k, "label": v, "size": len(ENGINE.themes[k])} for k, v in ENGINE.theme_labels.items()]})
             if u.path == "/api/related":

@@ -63,10 +63,11 @@ def one(words,workers,threads=0,engine_slots=0,*,server_script=None,response_dig
                 switches=r.headers.get("X-Rhyme-Context-Switches")
                 voluntary,involuntary=map(int,switches.split(",")) if switches else (None,None)
                 pid=r.headers.get("X-Rhyme-Worker")
+                clock_status=r.headers.get("X-Rhyme-Timing-Clock-Status")
                 assert r.status==200
             sample={"word":word,"start_ns":start_ns,"end_ns":time.perf_counter_ns(),"pid":pid,"total_ms":round((end-start)*1000,3),
                 "headers_ms":round((headers-start)*1000,3),"engine_ms":float(metrics["rhyme"]),
-                "cpu_ms":float(metrics["rhyme-cpu"]),"voluntary":voluntary,"involuntary":involuntary,
+                "cpu_ms":float(metrics["rhyme-cpu"]),"clock_status":clock_status,"voluntary":voluntary,"involuntary":involuntary,
                 "bytes":len(body)}
             if response_digests:
                 sample["body_sha256"]=hashlib.sha256(body).hexdigest()
@@ -81,7 +82,7 @@ def one(words,workers,threads=0,engine_slots=0,*,server_script=None,response_dig
         return {"workers":workers,"threads_per_worker":threads,"engine_slots_per_worker":engine_slots,"total_pss_mib":sum(memory) if all(m is not None for m in memory) else None,
             "throughput":len(words)/elapsed,"p99_ms":pct([r["total_ms"] for r in rows],99),
             "engine_p99_ms":pct([r["engine_ms"] for r in rows],99),
-            "cpu_p99_ms":pct([r["cpu_ms"] for r in rows],99),"samples":rows}
+            "cpu_p99_ms":pct([r["cpu_ms"] for r in rows],99),"clock_inconsistent_count":sum(bool(r["clock_status"]) for r in rows),"samples":rows}
     finally:
         proc.terminate();proc.wait(timeout=30)
 

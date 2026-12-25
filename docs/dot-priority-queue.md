@@ -325,4 +325,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 259 | 9.3 / 9.9 / 17.99 | Partial P365 — 16 documented names/27 default line occurrences corrected, 2 legitimate terms verified; 128 line/64 rhyme exact cross-format cases each, 376 unclassified leads retained, P363 two intended rows reversible historical ledger. |
 
-| 260 | 12.39 / 14.9 / 14.17 | Investigate separate actual P362 hosted core timing assertion: CPU 563.96ms vs elapsed 563.81ms + 0.1. Reproduce independent measurements, correct truthful diagnostics and regression contract without hiding raw clocks, increasing tolerance blindly or altering wall latency gates. |
+| 260 | 12.39 / 14.9 / 14.17 | Partial P366 — real clock discrepancy reproduced, exact hosted pattern injected in HTTP and flagged without hiding raw measurements; 63+6000 canonical paired responses exact, all API/server browser tests pass. Full local stress cold p99 remains adverse, narrow pairs retained. |
+
+| 261 | 9.3 / 9.9 / 17.99 | Continue the actual P365 high-rank unclassified lexical lead inventory: verify technical acronyms/proper names separately from legitimate compounds and ordinary words; retain ambiguous forms and real slang, exact data and ranking controls. |

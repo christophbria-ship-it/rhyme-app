@@ -38,6 +38,7 @@ class RhymeTiming(NamedTuple):
     headers: float
     engine: float
     cpu: float
+    clock_status: str | None = None
 
 def hit(word):
     start = time.perf_counter()
@@ -46,20 +47,24 @@ def hit(word):
         response.read()
         end = time.perf_counter()
         timing = dict(metric.split(";dur=", 1) for metric in response.headers["Server-Timing"].split(", "))
+        clock_status = response.headers.get("X-Rhyme-Timing-Clock-Status")
     return RhymeTiming(word, (end - start) * 1000, (headers - start) * 1000,
-                       float(timing["rhyme"]), float(timing["rhyme-cpu"]))
+                       float(timing["rhyme"]), float(timing["rhyme-cpu"]), clock_status)
 
 def report_http(cache, samples):
     result = rep(f"HTTP 2k lookups, 16 concurrent, {cache}", [item.total for item in samples])
     rep("  engine wall", [item.engine for item in samples])
-    rep("  engine CPU", [item.cpu for item in samples])
+    rep("  engine CPU (independent clock, raw)", [item.cpu for item in samples])
+    flagged = [item for item in samples if item.clock_status]
+    print(f"  clock-inconsistent samples: {len(flagged)} (raw timing retained; do not infer off-CPU gap for flagged samples)")
     rep("  before headers outside engine", [item.headers - item.engine for item in samples])
     rep("  after headers", [item.total - item.headers for item in samples])
     if cache == "cold":
         for item in sorted(samples, key=lambda item: item.total, reverse=True)[:5]:
             print(f"  {item.word!r}: total={item.total:.2f}ms engine={item.engine:.2f}ms "
                   f"cpu={item.cpu:.2f}ms outside_before_headers={item.headers-item.engine:.2f}ms "
-                  f"after_headers={item.total-item.headers:.2f}ms")
+                  f"after_headers={item.total-item.headers:.2f}ms"
+                  + (f" timing_clock_status={item.clock_status}" if item.clock_status else ""))
     return result
 
 def hit_rel(word):
