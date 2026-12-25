@@ -381,7 +381,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 13. Autonomous development and release
 
-- [ ] 13.1 Inspect the existing app and preserve working behavior
+- [x] 13.1 Inspect the existing app and preserve working behavior · **P320**
 - [x] 13.2 Independently identify weaknesses · **P303**
 - [x] 13.3 Independently identify missing functionality · **P304**
 - [x] 13.4 Independently identify bugs · **P305**
