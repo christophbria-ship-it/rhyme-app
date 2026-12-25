@@ -37,11 +37,18 @@ def pss(pid):
     try:return sum(int(x.split()[1]) for x in open(f"/proc/{pid}/smaps_rollup") if x.startswith("Pss:"))/1024
     except OSError:return None
 
-def one(words,workers,threads=0,engine_slots=0):
+def canonical_response_digest(body):
+    """Exclude only the measured wall-time field; preserve all result arrays."""
+    payload = json.loads(body)
+    payload.pop("elapsed_ms")
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def one(words,workers,threads=0,engine_slots=0,*,server_script=None,response_digests=False):
     with socket.socket() as s:
         s.bind(("127.0.0.1",0));port=s.getsockname()[1]
     base=f"http://127.0.0.1:{port}"
-    script=ROOT/("tools/gc_profile_server.py" if os.environ.get("RHYME_DIAG_GC")=="1" else "server.py")
+    script=server_script or ROOT/("tools/gc_profile_server.py" if os.environ.get("RHYME_DIAG_GC")=="1" else "server.py")
     proc=subprocess.Popen([sys.executable,str(script),str(port)],stdout=subprocess.PIPE,
         text=True,env={**os.environ,"WORKERS":str(workers),"RHYME_DIAG_SWITCHES":"1","RHYME_MAX_THREADS":str(threads),"RHYME_ENGINE_SLOTS":str(engine_slots)})
     try:
@@ -57,10 +64,14 @@ def one(words,workers,threads=0,engine_slots=0):
                 voluntary,involuntary=map(int,switches.split(",")) if switches else (None,None)
                 pid=r.headers.get("X-Rhyme-Worker")
                 assert r.status==200
-            return {"word":word,"start_ns":start_ns,"end_ns":time.perf_counter_ns(),"pid":pid,"total_ms":round((end-start)*1000,3),
+            sample={"word":word,"start_ns":start_ns,"end_ns":time.perf_counter_ns(),"pid":pid,"total_ms":round((end-start)*1000,3),
                 "headers_ms":round((headers-start)*1000,3),"engine_ms":float(metrics["rhyme"]),
                 "cpu_ms":float(metrics["rhyme-cpu"]),"voluntary":voluntary,"involuntary":involuntary,
                 "bytes":len(body)}
+            if response_digests:
+                sample["body_sha256"]=hashlib.sha256(body).hexdigest()
+                sample["canonical_sha256"]=canonical_response_digest(body)
+            return sample
         t=time.perf_counter()
         with ThreadPoolExecutor(16) as pool:
             rows=list(pool.map(hit,words))
