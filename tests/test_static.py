@@ -14324,3 +14324,185 @@ def test_curated_word_optional_lookup_privacy_and_retry_p301(browser,site_url,sc
             "https://en.wiktionary.org/api/rest_v1/page/definition/sippin'",
             "https://en.wiktionary.org/api/rest_v1/page/definition/sippin%27")
         assert requests[-1][1:]==("GET",None,None)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_online_meaning_opt_out_survives_storage_denial_and_reload_p302(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        calls=[]
+        context.route("https://en.wiktionary.org/api/rest_v1/page/definition/**",lambda r:(
+            calls.append(r.request.url.rsplit("/",1)[-1]),
+            r.fulfill(status=200,headers={"access-control-allow-origin":"*"},json={"en":[{"language":"English","partOfSpeech":"Noun","definitions":[{"definition":"Public example."}]}]})
+        ))
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=cat")
+        expect(page.locator("#status strong")).to_have_text("cat",timeout=60000)
+        page.locator("#filters summary").tap()
+        toggle=page.locator("#meaningMode")
+        toggle.check()
+        expect(page.locator("#meaningPanel")).to_contain_text("Public example.")
+        key=("phone-" if scope else "")+"rhymer-online-meanings"
+        assert page.evaluate("key=>localStorage.getItem(key)",key)=="1"
+        page.evaluate("""key=>{
+          const original=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(k,v){
+            if(this===localStorage&&k===key)throw new DOMException("denied","QuotaExceededError");
+            return original.call(this,k,v);
+          };
+        }""",key)
+        toggle.uncheck()
+        expect(page.locator("#meaningPanel")).to_be_hidden()
+        expect(page.locator("#meaningPreferenceWarning")).to_contain_text("including after reload")
+        expect(page.locator("#saveWarning")).to_be_visible()
+        assert page.evaluate("key=>localStorage.getItem(key)",key)=="1"
+        count=len(calls)
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text("cat",timeout=60000)
+        expect(toggle).not_to_be_checked()
+        page.fill("#q","dog")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("dog")
+        assert len(calls)==count,calls
+        expect(page.locator("#meaningPanel")).to_be_hidden()
+        if not page.locator("#filters").evaluate("e=>e.open"):page.locator("#filters summary").tap()
+        toggle.check()
+        expect(page.locator("#meaningPanel")).to_contain_text("Public example.")
+        assert calls[-1]=="dog" and len(calls)==count+1
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("denied", [False,True])
+def test_online_meaning_opt_out_disables_stale_tabs_p302(browser,site_url,scope,denied):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        calls=[]
+        context.route("https://en.wiktionary.org/api/rest_v1/page/definition/**",lambda r:(
+            calls.append(r.request.url.rsplit("/",1)[-1]),
+            r.fulfill(status=200,headers={"access-control-allow-origin":"*"},json={"en":[{"language":"English","partOfSpeech":"Noun","definitions":[{"definition":"Public example."}]}]})
+        ))
+        first=context.new_page()
+        first.goto(site_url+scope+"?w=cat")
+        expect(first.locator("#status strong")).to_have_text("cat",timeout=60000)
+        first.locator("#filters summary").tap()
+        first.locator("#meaningMode").check()
+        expect(first.locator("#meaningPanel")).to_contain_text("Public example.")
+        second=context.new_page()
+        second.goto(site_url+scope+"?w=dog")
+        expect(second.locator("#status strong")).to_have_text("dog",timeout=60000)
+        expect(second.locator("#meaningMode")).to_be_checked()
+        if denied:
+            key=("phone-" if scope else "")+"rhymer-online-meanings"
+            first.evaluate("""key=>{
+                const original=Storage.prototype.setItem;
+                Storage.prototype.setItem=function(k,v){
+                    if(this===localStorage&&k===key)throw new DOMException("denied","QuotaExceededError");
+                    return original.call(this,k,v);
+                };
+            }""",key)
+        first.locator("#meaningMode").uncheck()
+        expect(second.locator("#meaningMode")).not_to_be_checked()
+        expect(second.locator("#meaningPanel")).to_be_hidden()
+        count=len(calls)
+        second.fill("#q","rain")
+        second.press("#q","Enter")
+        expect(second.locator("#status strong")).to_have_text("rain")
+        assert len(calls)==count,calls
+        second.reload()
+        expect(second.locator("#status strong")).to_have_text("rain",timeout=60000)
+        expect(second.locator("#meaningMode")).not_to_be_checked()
+        assert len(calls)==count,calls
+        # An opt-in in another tab may not silently opt this one back in.
+        first.locator("#meaningMode").check()
+        expect(first.locator("#meaningPanel")).to_contain_text("Public example.")
+        expect(second.locator("#meaningMode")).not_to_be_checked()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_online_meaning_unreadable_guard_is_fail_closed_p302(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        calls=[]
+        context.route("https://en.wiktionary.org/api/rest_v1/page/definition/**",lambda r:(
+            calls.append(r.request.url.rsplit("/",1)[-1]),
+            r.fulfill(status=200,headers={"access-control-allow-origin":"*"},json={"en":[{"language":"English","partOfSpeech":"Noun","definitions":[{"definition":"Public example."}]}]})
+        ))
+        key=("phone-" if scope else "")+"rhymer-online-meanings"
+        context.add_init_script(script="""(() => {
+          const key=%s;
+          localStorage.setItem(key,"1");
+          const original=Storage.prototype.getItem;
+          Storage.prototype.getItem=function(k){
+              if(this===sessionStorage&&k===key+"-off-in-tab")throw new DOMException("denied","SecurityError");
+              return original.call(this,k);
+          };
+        })()""" % json.dumps(key))
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=cat")
+        expect(page.locator("#status strong")).to_have_text("cat",timeout=60000)
+        expect(page.locator("#meaningMode")).not_to_be_checked()
+        assert not calls
+        page.locator("#filters summary").tap()
+        expect(page.locator("#meaningPreferenceWarning")).to_contain_text("could not be read")
+        page.locator("#meaningMode").check()
+        expect(page.locator("#meaningPanel")).to_contain_text("Public example.")
+        assert calls==["cat"]
+        page.evaluate("""key=>{
+            const original=Storage.prototype.setItem;
+            Storage.prototype.setItem=function(k,v){
+                if(k===key||k===key+"-off-in-tab")throw new DOMException("denied","QuotaExceededError");
+                return original.call(this,k,v);
+            };
+        }""",key)
+        page.locator("#meaningMode").uncheck()
+        expect(page.locator("#meaningPreferenceWarning")).to_contain_text("recheck it after reload")
+        expect(page.locator("#meaningPanel")).to_be_hidden()
+        page.fill("#q","dog")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("dog")
+        assert calls==["cat"]
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_online_meaning_explicit_page_only_enable_and_dispatch_guard_p302(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        calls=[]
+        context.route("https://en.wiktionary.org/api/rest_v1/page/definition/**",lambda r:(
+            calls.append(r.request.url.rsplit("/",1)[-1]),
+            r.fulfill(status=200,headers={"access-control-allow-origin":"*"},json={"en":[{"language":"English","partOfSpeech":"Noun","definitions":[{"definition":"Public example."}]}]})
+        ))
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=cat")
+        expect(page.locator("#status strong")).to_have_text("cat",timeout=60000)
+        key=("phone-" if scope else "")+"rhymer-online-meanings"
+        page.evaluate("""key=>{
+            const original=Storage.prototype.setItem;
+            Storage.prototype.setItem=function(k,v){
+              if(this===localStorage&&k===key)throw new DOMException("denied","QuotaExceededError");
+              return original.call(this,k,v);
+            };
+        }""",key)
+        page.locator("#filters summary").tap()
+        toggle=page.locator("#meaningMode")
+        toggle.check()
+        expect(page.locator("#meaningPreferenceWarning")).to_contain_text("enabled on this page only")
+        expect(page.locator("#meaningPanel")).to_contain_text("Public example.")
+        page.fill("#q","dog")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("dog")
+        expect(page.locator("#meaningPanel")).to_contain_text("Meaning of “dog”")
+        assert calls==["cat","dog"]
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text("dog",timeout=60000)
+        expect(toggle).not_to_be_checked()
+        assert calls==["cat","dog"]
+        if not page.locator("#filters").evaluate("e=>e.open"):page.locator("#filters summary").tap()
+        toggle.check()
+        expect(page.locator("#meaningPanel")).to_contain_text("Meaning of “dog”")
+        assert calls==["cat","dog","dog"]
+        # Simulate a durable opt-out before any queued cross-tab event is
+        # delivered. Same-document storage writes generate no storage event.
+        page.evaluate("key=>localStorage.setItem(key,'0')",key)
+        expect(toggle).to_be_checked()
+        page.fill("#q","rain")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("rain")
+        expect(toggle).not_to_be_checked()
+        assert calls==["cat","dog","dog"]
