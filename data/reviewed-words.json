@@ -6364,5 +6364,28 @@
     "meaning": "Preparation before the main activity; alternate spelling of warm-up.",
     "source": "Dictionary.com",
     "url": "https://www.dictionary.com/browse/warmup"
+  },
+  "balagan": {
+    "phones": "B AA0 L AA0 G AA1 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Jewish English · Hebrew loanword",
+    "meaning": "A chaotic or disorganized situation.",
+    "source": "Jewish English Lexicon (documented final stress)",
+    "url": "https://jel.jewish-languages.org/words/41"
+  },
+  "oyabun": {
+    "phones": "OY1 AH0 B UH2 N",
+    "alternate_phones": [
+      "OW1 Y AH0 B UH2 N"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Japanese loanword · specialized",
+    "meaning": "A Japanese leader or superior, notably in organized crime groups.",
+    "source": "Upton & Kretzschmar, Routledge Dictionary of Pronunciation for Current English, 2nd ed. (2017), US readings, entry oyabun",
+    "url": "https://www.routledge.com/The-Routledge-Dictionary-of-Pronunciation-for-Current-English-2nd-Edition/Upton-Kretzschmar-Jr/p/book/9781138125667"
   }
 }

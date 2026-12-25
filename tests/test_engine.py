@@ -934,6 +934,8 @@ def test_common_generated_reading_cohort_p202(engine):
     deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p252-delta.json").read_text())}
     compound_deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p262-delta.json").read_text())}
     assert set(compound_deltas)=={"quran"}
+    loanword_deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p267-delta.json").read_text())}
+    assert set(loanword_deltas)=={"quran"}
     for row in cohort:
         w=row["word"];i=engine.info[w];a=by_word[w]
         assert i["prons"]==a["after_phones"] and i["conf"]==a["after_confidence"]
@@ -951,6 +953,11 @@ def test_common_generated_reading_cohort_p202(engine):
             assert compound_delta["before"]==expected and compound_delta["added"]==["head-on"] and not compound_delta["removed"]
             expected=compound_delta["after"]
             assert "head-on" in {x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]}
+        loanword_delta=loanword_deltas.get(w)
+        if loanword_delta:
+            assert loanword_delta["before"]==expected and loanword_delta["added"]==["balagan"] and not loanword_delta["removed"]
+            expected=loanword_delta["after"]
+            assert "balagan" in {x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]}
         assert query["perfect_total"]==expected
         if row["decision"]=="admit_source_reviewed":
             assert w in REVIEWED_WORDS and REVIEWED_WORDS[w]["url"]==row["source"]
@@ -1083,3 +1090,20 @@ def test_zero_popularity_represents_missing_measurement_p265(engine):
         assert all(row["freq"]>=min_freq for row in rows)
         assert not any(row["word"]=="open-minded" for row in rows)
     assert any(row["word"]=="open-minded" for row in engine.rhymes("blinded",verified_words=True,limit=5000)["perfect"])
+
+
+def test_reviewed_nonhyphenated_wordnet_omissions_p267(engine):
+    from build_index import REVIEWED_WORDS
+    expected={"balagan":["B AA0 L AA0 G AA1 N"],
+              "oyabun":["OY1 AH0 B UH2 N","OW1 Y AH0 B UH2 N"]}
+    for word,phones in expected.items():
+        assert engine.verified_result_word(word)
+        assert engine.info[word]["prons"]==phones
+        assert engine.info[word]["conf"]=="dict"
+        assert engine.info[word]["freq"]==0
+        assert REVIEWED_WORDS[word]["url"].startswith("https://")
+        assert REVIEWED_WORDS[word]["meaning"]
+    def exact(word):
+        return {r["word"] for r in engine.rhymes(word,verified_words=True,limit=5000)["perfect"]}
+    assert "balagan" in exact("con") and "con" in exact("balagan")
+    assert "oyabun" not in exact("bun") and "bun" not in exact("oyabun")

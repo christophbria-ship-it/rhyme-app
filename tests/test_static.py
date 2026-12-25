@@ -10432,17 +10432,20 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
     deltas=json.loads((Path(ROOT)/"docs/generated-reading-p252-delta.json").read_text())
     compound_deltas=json.loads((Path(ROOT)/"docs/generated-reading-p262-delta.json").read_text())
     assert [r["word"] for r in compound_deltas]==["quran"]
+    loanword_deltas=json.loads((Path(ROOT)/"docs/generated-reading-p267-delta.json").read_text())
+    assert [r["word"] for r in loanword_deltas]==["quran"]
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=mix")
         expect(page.locator("#status strong")).to_have_text("mix",timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
-        outcome=page.evaluate("""async ([cohort,audit,deltas,compoundDeltas])=>{
+        outcome=page.evaluate("""async ([cohort,audit,deltas,compoundDeltas,loanwordDeltas])=>{
           const {W,verifiedResultWord}=soundData();
           const byWord=new Map(audit.map(row=>[row.word,row]));
           const byDelta=new Map(deltas.map(row=>[row.word,row]));
           const byCompoundDelta=new Map(compoundDeltas.map(row=>[row.word,row]));
+          const byLoanwordDelta=new Map(loanwordDeltas.map(row=>[row.word,row]));
           let admitted=0,alias=0,withheld=0,receiver=0;
           for(const row of cohort){
             const w=row.word,record=byWord.get(w),info=W.info.get(w);
@@ -10465,6 +10468,13 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
               expected=cd.after;
               const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
               if(!all.perfect.some(row=>row.word==="head-on"))throw Error("Missing reviewed compound "+w);
+            }
+            const ld=byLoanwordDelta.get(w);
+            if(ld){
+              if(ld.before!==expected||ld.added.join()!=="balagan"||ld.removed.length)throw Error("Unexpected loanword delta "+w);
+              expected=ld.after;
+              const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
+              if(!all.perfect.some(row=>row.word==="balagan"))throw Error("Missing reviewed loanword "+w);
             }
             if(exact.perfect_total!==expected)throw Error("Verified query differs "+w);
             if(row.decision==="admit_source_reviewed"){
@@ -10500,7 +10510,7 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
           const analysis=await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json();
           if(analysis.lines.map(line=>line.text).join("\\n")!==text)throw Error("Changed original lyrics");
           return {admitted,alias,withheld,receiver};
-        }""",[cohort,audit,deltas,compound_deltas])
+        }""",[cohort,audit,deltas,compound_deltas,loanword_deltas])
         assert outcome=={"admitted":36,"alias":13,"withheld":8,"receiver":25}
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -12746,4 +12756,33 @@ def test_unmeasured_frequency_is_not_claimed_rare_p265(browser,site_url,scope):
         expect(top).to_be_visible(timeout=30000)
         expect(top).to_contain_text("Low frequency")
         expect(top).not_to_contain_text("Frequency not measured")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_nonhyphenated_wordnet_omissions_p267(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=balagan")
+        expect(page.locator("#status strong")).to_have_text("balagan",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async ()=>{
+          const {W,verifiedResultWord}=soundData();
+          const expected={balagan:["B AA0 L AA0 G AA1 N"],oyabun:["OY1 AH0 B UH2 N","OW1 Y AH0 B UH2 N"]};
+          for(const [w,phones] of Object.entries(expected)){
+            const item=W.info.get(w),source=W.lex.reviewedWords.get(w);
+            if(!item||item.conf!=="dict"||item.freq!==0||!verifiedResultWord(w)||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(phones)||
+              !source?.url||!source?.meaning)throw Error("Invalid verified loanword "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return result.rows.map(r=>r.word);
+          }
+          if(!(await exact("con")).includes("balagan")||!(await exact("balagan")).includes("con"))
+            throw Error("Missing reciprocal verified AA rhyme");
+          if((await exact("bun")).includes("oyabun")||(await exact("oyabun")).includes("bun"))
+            throw Error("False AH rhyme with UH ending");
+        }""")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
