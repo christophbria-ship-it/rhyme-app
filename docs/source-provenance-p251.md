@@ -1,5 +1,7 @@
 # P251 source and redistribution audit (2.1, incomplete)
 
+Subsequent [P288 source reproduction](source-provenance-p288.md) confirms exact official CMUdict/license bytes and regenerates the stored wordfreq frequency file byte for byte from a matching 3.1.1 release. The original historical installation/download metadata and other findings remain distinguished.
+
 Audit date: 2026-12-24. [Artifact inventory](source-provenance-p251.json) records the exact local input bytes and current index counts. Identifies local stored data only; hashes of historical downloads or original source revisions cannot be retroactively inferred from transformed bytes.
 
 | Source | Actual stored/use | Upstream terms and evidence | Outstanding |

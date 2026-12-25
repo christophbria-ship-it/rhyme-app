@@ -1,0 +1,40 @@
+{
+  "wordfreq": {
+    "version": "3.1.1",
+    "wheel_sha256": "4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473",
+    "english_data_sha256": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+    "dependencies": {
+      "ftfy": "6.3.1",
+      "langcodes": "3.5.2",
+      "locate": "1.1.1",
+      "msgpack": "1.2.4",
+      "regex": "2026.12.23",
+      "wcwidth": "0.9.6"
+    },
+    "zipf_sha256": "22ad079ad45cbe4d34e5fb83bca5284ca3ec79309f58664a7a45c09f004431fc",
+    "regenerated_sha256": "22ad079ad45cbe4d34e5fb83bca5284ca3ec79309f58664a7a45c09f004431fc",
+    "frequency_rows": 235851,
+    "exact_frequency_file_bytes": true,
+    "extra_sha256": "8bb5a5aafd62e1f0a2efb6408867b35f07dd03bc46e683c6633142b930d97c09",
+    "extra_rows": 135947,
+    "source_top_count": 319938,
+    "cmu_keys": 126052,
+    "inferred_target": 262000,
+    "omitted_candidate": "nwc",
+    "omitted_candidate_zero_based_index": 24642,
+    "exact_order_except_omission": true,
+    "upstream_notice_commit": "912caf64b657478d1dff1138efdc078947d54bb1",
+    "upstream_notice_sha256": "d9b104dafe63886af55e7cea7484824e32e12d4e1f57f319923dd643b36d6b15",
+    "upstream_package_license_sha256": "262b51ebd3e7e29d3e5b82cb1fceefcf0a0db5627f119d4ad85157adfb6e16fe",
+    "packaged_notice_sha256": "941e2eaecd4aba2d8d4f23e9d684b5024166335db5542f770f6245de7c06c8cf"
+  },
+  "cmudict": {
+    "verified_commit": "74790861f652b15e4ac49015a90074ad62a27690",
+    "matching_path_commit": "0f8072f814306c5ee4fbf992ed853601b12c01f9",
+    "dictionary_blob": "2c0411740cce3e2026a80b90b650d5f6a7258164",
+    "dictionary_sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "license_sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+    "exact_dictionary_bytes": true,
+    "exact_license_bytes": true
+  }
+}

@@ -218,4 +218,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 179 | 9.3 / 9.9 / 17.99 | Partial P285 — 16 existing derived terms individually sourced, five corrected/expanded, eleven confirmed; expression and association byte-identical, P202 unchanged; two P250 and four P283 exact deltas. 21 static +340 core. |
 | 180 | 9.3 / 9.9 / 17.49 | Partial P286 — 11 sourced informal readings, ten nonpromoting bare aliases, two literal choices; precisely one sourced expression and association restored. P202/P250/P283 unchanged. 39 static +341 core, P282 hosted pass. |
 | 181 | 9.3 / 9.9 / 17.49 | Partial P287 — eight source-reviewed clipped forms, two aliases, two literal choices; one expression restored and four precise accent-array deltas, P202/P250 unchanged. 39 static +342 core. |
-| 182 | 2.1 | Attempt reproducible wordfreq source-data provenance match and audit derivative-data attribution; no unverified source/version claim. |
+| 182 | 2.1 | Partial P288 — exact 235,851-row wordfreq 3.1.1 regeneration, ordered selection except one omission, byte-exact official CMUdict/license, packaged scoped provenance/attribution. 30 static +343 core. |
+| 183 | 2.1 | Reproduce deterministic pronunciation derivations and evaluate a verified released G2P inference snapshot against existing estimates. |

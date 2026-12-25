@@ -282,9 +282,14 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
         expect(page.get_by_role("main")).to_contain_text("Marc Brysbaert")
         expect(page.get_by_role("main")).to_contain_text("share-alike terms")
         expect(page.get_by_role("main")).to_contain_text("revision IDs")
+        expect(page.get_by_role("main")).to_contain_text("235,851 stored frequency rows")
+        expect(page.get_by_role("main")).to_contain_text("wordfreq 3.1.1")
+        expect(page.get_by_role("link", name="verified source revision")).to_have_attribute(
+            "href","https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690")
         for name, filename, author in (
             ("Packaged CMUdict notice", "CMUdict-LICENSE.txt", "Carnegie Mellon University"),
             ("Packaged WordNet notice", "WordNet-LICENSE.txt", "Princeton University"),
+            ("Packaged wordfreq notice", "WORDFREQ-NOTICE.txt", "Copyright 2022 Robyn Speer"),
         ):
             page.get_by_role("link", name=name).tap()
             expect(page).to_have_url(base + "data/" + filename)
@@ -292,6 +297,9 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
             page.go_back()
             expect(page.get_by_role("heading", name="Data sources and licenses")).to_be_visible()
 
+        from pathlib import Path
+        expected=(Path(ROOT)/"data/WORDFREQ-NOTICE.txt").read_text()
+        assert page.evaluate("async ()=>(await fetch('data/WORDFREQ-NOTICE.txt')).text()")==expected
         expect(page.get_by_role("link",name="Oxford Learner’s Dictionaries")).to_have_attribute("href","https://www.oxfordlearnersdictionaries.com/")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.get_by_role("link", name="Back to rhymes").tap()
