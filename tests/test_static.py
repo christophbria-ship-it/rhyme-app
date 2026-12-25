@@ -14828,18 +14828,30 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
     vocabulary350=json.loads((Path(ROOT)/"docs/vocabulary-oracle-deltas-p350.json").read_text())["cases"][scope or "primary"]
     names354=json.loads((Path(ROOT)/"docs/name-only-review-p354.json").read_text())["cases"][scope or "primary"]
     names384=json.loads((Path(ROOT)/"docs/name-only-review-p384.json").read_text())["cases"][scope or "primary"]
+    names387=json.loads((Path(ROOT)/"docs/name-only-review-p387.json").read_text())["cases"][scope or "primary"]
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         context.set_offline(True)
-        result=page.evaluate('''async ([reference,lexical,vocabulary350,names354,names384])=>{
+        result=page.evaluate('''async ([reference,lexical,vocabulary350,names354,names384,names387])=>{
           const base={range:0,focus:"End rhyme",mode:"Rhymes only"},show=r=>r.rows.map(x=>[x.word,x.strength,x.type,x.m,x.raw]);
           const digest=async rows=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows)))),x=>x.toString(16).padStart(2,"0")).join("");
           const added=["unmet","unset","luncheonette","nyet","charrette","charette","vedette","falconet","piquette","rillette","piquet"];
           for(const mode of ["strict","named"])for(const [q,rows] of Object.entries(reference[mode])){
             let actual=show(await SoundSearch.run(q,{...base,names:mode==="named"}));
+            const delta387=names387["five|"+mode+":"+q];
+            if(delta387){
+              if(mode!=="named"||actual.length!==delta387.after||await digest(actual)!==delta387.new_five_js||
+                 delta387.order.length!==delta387.before||new Set(delta387.order).size!==delta387.before||
+                 delta387.order.some(i=>!Number.isInteger(i)||i<0||i>=actual.length)||
+                 delta387.added.some(x=>JSON.stringify(actual[x.index])!==JSON.stringify(x.five)||
+                   !soundData().W.lex.reviewedWords.get(x.five[0])?.names_only))
+                throw Error("P387 exact reviewed name delta "+mode+":"+q);
+              actual=delta387.order.map(i=>actual[i]);
+              if(await digest(actual)!==delta387.old_five_js)throw Error("P387 historical strict digest "+mode+":"+q);
+            }
             const delta384=names384["five|"+mode+":"+q];
             if(delta384){
               if(mode!=="named"||actual.length!==delta384.after||await digest(actual)!==delta384.new_five_js||
@@ -14891,7 +14903,7 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
             if(!reverse.some(r=>r[0]==="forget"))throw Error("Missing reverse match "+word);
           }
           return added.length;
-        }''',[reference,lexical,vocabulary350,names354,names384])
+        }''',[reference,lexical,vocabulary350,names354,names384,names387])
         assert result==11
 
 
@@ -16443,3 +16455,30 @@ def test_conflicting_draft_recovery_saves_version_without_overwrite_p383(browser
         stale.reload();expect(stale.locator("#pad")).to_have_value(next_draft)
         stale.locator("#versions summary").tap()
         expect(stale.locator("#versions pre").filter(has_text=local.split("\n")[0])).to_have_text(local)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_source_reviewed_common_personal_names_p387(browser,site_url,scope):
+    from pathlib import Path
+    entries=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p387.json").read_text())["entries"]
+    prior=json.loads((Path(ROOT)/"docs/lexical-quality-unclassified-p379.json").read_text())["rows"]
+    queries={r["word"]:r["occurrences"][0][0] for r in prior if r["word"] in entries}
+    assert set(queries)==set(entries)
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async ({entries,queries})=>{
+          const {W}=soundData(),opts={kind:"Words",focus:"End rhyme",range:100};
+          for(const [w,e] of Object.entries(entries)){
+            const rec=W.info.get(w),review=W.lex.reviewedWords.get(w);
+            if(!rec||rec.conf!=="dict"||JSON.stringify(rec.prons)!==JSON.stringify([e.phones,...(e.alternate_phones||[])].map(p=>p.split(" ")))||
+              JSON.stringify(rec.pos)!==JSON.stringify(["n"])||!W.lex.caseOnly.has(w)||!review.names_only||review.display!==e.display||review.url!==e.url)
+              throw Error("reviewed name "+w);
+            const q=queries[w];
+            const a=await SoundSearch.run(q,opts),b=await SoundSearch.run(q,{...opts,names:true});
+            if(a.rows.some(x=>x.word===w)||!b.rows.some(x=>x.word===w))throw Error("names opt-in "+w+" "+q);
+          }
+          for(const w of ["spake","sark","hong","overbought","sci-fi","farro","cate","otto"])
+            if(W.lex.reviewedWords.get(w)?.names_only)throw Error("ordinary or held word withheld "+w);
+        }""",{"entries":entries,"queries":queries})

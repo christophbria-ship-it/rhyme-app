@@ -1,0 +1,4627 @@
+{
+  "parent": "a4f6c98fc0ba2cad6175ef62fccab853fa41d23c",
+  "terms": [
+    "adele",
+    "bess",
+    "bjorn",
+    "carlo",
+    "christophe",
+    "claudette",
+    "estelle",
+    "fidel",
+    "geoff",
+    "janelle",
+    "jeannette",
+    "jeff",
+    "kate",
+    "lorne",
+    "louise",
+    "manuel",
+    "michel",
+    "miguel",
+    "nate",
+    "odell",
+    "raquel",
+    "sean",
+    "steph",
+    "tess"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "9d50ed5fb7a22652c42f7a8ded9ed3e8ca775883b3cf2eb4c2a746f62551edd7",
+      "line_after": "c2e48db39fc8a17fbb01b4b135ab87557cd055c81ca3081aa8e1d683dcd6eb81",
+      "rhyme_before": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "rhyme_after": "94a6665bb55f7e7a91b9fc2bcd0cafc9c962b3cfc3fdcef1fa3493fcbe631a13",
+      "line_deltas": [
+        {
+          "q": "break",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 18,
+              "row": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 23,
+              "row": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 38,
+              "row": {
+                "word": "drape",
+                "syllables": 1,
+                "freq": 2.74,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "scape",
+                "syllables": 1,
+                "freq": 2.71,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 11,
+              "row": {
+                "word": "sean",
+                "syllables": 1,
+                "freq": 4.31,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 23,
+              "row": {
+                "word": "bjorn",
+                "syllables": 1,
+                "freq": 2.9,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 24,
+              "row": {
+                "word": "lorne",
+                "syllables": 1,
+                "freq": 2.87,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 2,
+              "before": {
+                "word": "sean",
+                "syllables": 1,
+                "freq": 4.31,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sean",
+                "syllables": 1,
+                "freq": 4.31,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 15,
+              "before": {
+                "word": "bjorn",
+                "syllables": 1,
+                "freq": 2.9,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "bjorn",
+                "syllables": 1,
+                "freq": 2.9,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 25,
+              "new_index": 16,
+              "before": {
+                "word": "lorne",
+                "syllables": 1,
+                "freq": 2.87,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "lorne",
+                "syllables": 1,
+                "freq": 2.87,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 24,
+              "row": {
+                "word": "louise",
+                "syllables": 2,
+                "freq": 4,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 4,
+              "before": {
+                "word": "louise",
+                "syllables": 2,
+                "freq": 4,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "louise",
+                "syllables": 2,
+                "freq": 4,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "breath",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [
+            {
+              "index": 35,
+              "row": {
+                "word": "ques",
+                "syllables": 1,
+                "freq": 2.64,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "esse",
+                "syllables": 1,
+                "freq": 2.6,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "esh",
+                "syllables": 1,
+                "freq": 2.28,
+                "pos": [],
+                "len": 3,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "kress",
+                "syllables": 1,
+                "freq": 2.28,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "ches",
+                "syllables": 1,
+                "freq": 2.23,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 31,
+              "row": {
+                "word": "jeff",
+                "syllables": 1,
+                "freq": 4.45,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 33,
+              "row": {
+                "word": "geoff",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "steph",
+                "syllables": 1,
+                "freq": 3.44,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "tess",
+                "syllables": 1,
+                "freq": 3.23,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "bess",
+                "syllables": 1,
+                "freq": 3.06,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "breath",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 26,
+              "row": {
+                "word": "steph",
+                "syllables": 1,
+                "freq": 3.44,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 28,
+              "row": {
+                "word": "tess",
+                "syllables": 1,
+                "freq": 3.23,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "bess",
+                "syllables": 1,
+                "freq": 3.06,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 35,
+              "row": {
+                "word": "thresh",
+                "syllables": 1,
+                "freq": 2.2,
+                "pos": [
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "press'",
+                "syllables": 1,
+                "freq": 5.16,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "jess",
+                "syllables": 1,
+                "freq": 3.66,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": [
+            {
+              "old_index": 37,
+              "new_index": 8,
+              "before": {
+                "word": "jeff",
+                "syllables": 1,
+                "freq": 4.45,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "jeff",
+                "syllables": 1,
+                "freq": 4.45,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 39,
+              "new_index": 25,
+              "before": {
+                "word": "geoff",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "geoff",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 39,
+              "row": {
+                "word": "nepal's",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 34,
+              "row": {
+                "word": "christophe",
+                "syllables": 2,
+                "freq": 3,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 35,
+              "new_index": 11,
+              "before": {
+                "word": "christophe",
+                "syllables": 2,
+                "freq": 3,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "christophe",
+                "syllables": 2,
+                "freq": 3,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 38,
+              "row": {
+                "word": "hachette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "odette",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 37,
+              "row": {
+                "word": "jeannette",
+                "syllables": 2,
+                "freq": 2.63,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "claudette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 29,
+              "row": {
+                "word": "jeannette",
+                "syllables": 2,
+                "freq": 2.63,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "claudette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 38,
+              "row": {
+                "word": "courgette",
+                "syllables": 2,
+                "freq": 2.19,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "coquette",
+                "syllables": 2,
+                "freq": 2.16,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 28,
+              "row": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 29,
+              "row": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 14,
+              "before": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 32,
+              "new_index": 18,
+              "before": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 31,
+              "row": {
+                "word": "mattel",
+                "syllables": 2,
+                "freq": 2.87,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "ansel",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 33,
+              "row": {
+                "word": "giselle",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "darnell",
+                "syllables": 2,
+                "freq": 2.8,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "adel",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "noelle",
+                "syllables": 2,
+                "freq": 2.78,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "chappelle",
+                "syllables": 2,
+                "freq": 2.77,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "nouvelle",
+                "syllables": 2,
+                "freq": 2.68,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "waddell",
+                "syllables": 2,
+                "freq": 2.66,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 27,
+              "row": {
+                "word": "manuel",
+                "syllables": 2,
+                "freq": 3.86,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 28,
+              "row": {
+                "word": "miguel",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 29,
+              "row": {
+                "word": "michel",
+                "syllables": 2,
+                "freq": 3.72,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "adele",
+                "syllables": 2,
+                "freq": 3.45,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "fidel",
+                "syllables": 2,
+                "freq": 3.2,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "odell",
+                "syllables": 2,
+                "freq": 2.96,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "estelle",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "raquel",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "janelle",
+                "syllables": 2,
+                "freq": 2.88,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 3,
+              "row": {
+                "word": "manuel",
+                "syllables": 2,
+                "freq": 3.86,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 5,
+              "row": {
+                "word": "miguel",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 7,
+              "row": {
+                "word": "michel",
+                "syllables": 2,
+                "freq": 3.72,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 15,
+              "row": {
+                "word": "adele",
+                "syllables": 2,
+                "freq": 3.45,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 20,
+              "row": {
+                "word": "fidel",
+                "syllables": 2,
+                "freq": 3.2,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 27,
+              "row": {
+                "word": "odell",
+                "syllables": 2,
+                "freq": 2.96,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 29,
+              "row": {
+                "word": "estelle",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "raquel",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "janelle",
+                "syllables": 2,
+                "freq": 2.88,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 31,
+              "row": {
+                "word": "cabell",
+                "syllables": 2,
+                "freq": 2.33,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "foretell",
+                "syllables": 2,
+                "freq": 2.31,
+                "pos": [
+                  "v"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 33,
+              "row": {
+                "word": "misspell",
+                "syllables": 2,
+                "freq": 2.26,
+                "pos": [
+                  "v"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "moselle",
+                "syllables": 2,
+                "freq": 2.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "retell",
+                "syllables": 2,
+                "freq": 2.24,
+                "pos": [
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "cavell",
+                "syllables": 2,
+                "freq": 2.22,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "rozelle",
+                "syllables": 2,
+                "freq": 2.16,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "outsell",
+                "syllables": 2,
+                "freq": 2.13,
+                "pos": [
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "cattell",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 39,
+              "row": {
+                "word": "nano",
+                "syllables": 2,
+                "freq": 3.47,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 32,
+              "row": {
+                "word": "carlo",
+                "syllables": 2,
+                "freq": 3.69,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 1,
+              "row": [
+                "sean",
+                100,
+                110.8185,
+                "Perfect",
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                4.31,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 25,
+              "row": [
+                "jeannette",
+                100,
+                108.8505,
+                "Perfect",
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.63,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 34,
+              "row": [
+                "claudette",
+                100,
+                108.51,
+                "Perfect",
+                [
+                  "K",
+                  "L",
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "L",
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.6,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "fate",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 14,
+              "row": [
+                "kate",
+                100,
+                110.859,
+                "Perfect",
+                [
+                  "K",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "EY1",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                4.34,
+                "dict",
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 18,
+              "row": [
+                "nate",
+                100,
+                110.1435,
+                "Perfect",
+                [
+                  "N",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "N",
+                  "EY1",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.81,
+                "dict",
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 25,
+              "row": [
+                "manuel",
+                100,
+                107.211,
+                "Perfect",
+                [
+                  "M",
+                  "AA0",
+                  "N",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "AA0",
+                  "N",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.86,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 31,
+              "row": [
+                "miguel",
+                100,
+                107.0895,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "G",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "G",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.77,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 33,
+              "row": [
+                "michel",
+                100,
+                107.022,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.72,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 43,
+              "row": [
+                "adele",
+                100,
+                106.6575,
+                "Perfect",
+                [
+                  "AH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "AH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.45,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 49,
+              "row": [
+                "fidel",
+                100,
+                106.32,
+                "Perfect",
+                [
+                  "F",
+                  "IH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "IH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.2,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 53,
+              "row": [
+                "estelle",
+                100,
+                106.2285,
+                "Perfect",
+                [
+                  "EH0",
+                  "S",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "EH0",
+                  "S",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.91,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 59,
+              "row": [
+                "odell",
+                100,
+                105.996,
+                "Perfect",
+                [
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.96,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 61,
+              "row": [
+                "raquel",
+                100,
+                105.9285,
+                "Perfect",
+                [
+                  "R",
+                  "AH0",
+                  "K",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "K",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.91,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 62,
+              "row": [
+                "janelle",
+                100,
+                105.888,
+                "Perfect",
+                [
+                  "ZH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "ZH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.88,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ],
+      "fallback": [],
+      "removed_names": {
+        "sean": 1,
+        "bjorn": 1,
+        "lorne": 1,
+        "louise": 1,
+        "jeff": 1,
+        "geoff": 1,
+        "steph": 1,
+        "tess": 1,
+        "bess": 1,
+        "christophe": 1,
+        "jeannette": 1,
+        "claudette": 1,
+        "kate": 1,
+        "nate": 1,
+        "manuel": 1,
+        "miguel": 1,
+        "michel": 1,
+        "adele": 1,
+        "fidel": 1,
+        "odell": 1,
+        "estelle": 1,
+        "raquel": 1,
+        "janelle": 1,
+        "carlo": 1
+      },
+      "optin_line_names": [
+        "adele",
+        "bess",
+        "bjorn",
+        "christophe",
+        "claudette",
+        "estelle",
+        "fidel",
+        "geoff",
+        "janelle",
+        "jeannette",
+        "jeff",
+        "kate",
+        "lorne",
+        "louise",
+        "manuel",
+        "michel",
+        "miguel",
+        "nate",
+        "odell",
+        "raquel",
+        "sean",
+        "steph",
+        "tess"
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "9d50ed5fb7a22652c42f7a8ded9ed3e8ca775883b3cf2eb4c2a746f62551edd7",
+      "line_after": "c2e48db39fc8a17fbb01b4b135ab87557cd055c81ca3081aa8e1d683dcd6eb81",
+      "rhyme_before": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "rhyme_after": "94a6665bb55f7e7a91b9fc2bcd0cafc9c962b3cfc3fdcef1fa3493fcbe631a13",
+      "line_deltas": [
+        {
+          "q": "break",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 18,
+              "row": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 23,
+              "row": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 38,
+              "row": {
+                "word": "drape",
+                "syllables": 1,
+                "freq": 2.74,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "scape",
+                "syllables": 1,
+                "freq": 2.71,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 11,
+              "row": {
+                "word": "sean",
+                "syllables": 1,
+                "freq": 4.31,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 23,
+              "row": {
+                "word": "bjorn",
+                "syllables": 1,
+                "freq": 2.9,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 24,
+              "row": {
+                "word": "lorne",
+                "syllables": 1,
+                "freq": 2.87,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 2,
+              "before": {
+                "word": "sean",
+                "syllables": 1,
+                "freq": 4.31,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "sean",
+                "syllables": 1,
+                "freq": 4.31,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 15,
+              "before": {
+                "word": "bjorn",
+                "syllables": 1,
+                "freq": 2.9,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "bjorn",
+                "syllables": 1,
+                "freq": 2.9,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 25,
+              "new_index": 16,
+              "before": {
+                "word": "lorne",
+                "syllables": 1,
+                "freq": 2.87,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "lorne",
+                "syllables": 1,
+                "freq": 2.87,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 24,
+              "row": {
+                "word": "louise",
+                "syllables": 2,
+                "freq": 4,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 4,
+              "before": {
+                "word": "louise",
+                "syllables": 2,
+                "freq": 4,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "louise",
+                "syllables": 2,
+                "freq": 4,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "breath",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [
+            {
+              "index": 35,
+              "row": {
+                "word": "ques",
+                "syllables": 1,
+                "freq": 2.64,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "esse",
+                "syllables": 1,
+                "freq": 2.6,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "esh",
+                "syllables": 1,
+                "freq": 2.28,
+                "pos": [],
+                "len": 3,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "kress",
+                "syllables": 1,
+                "freq": 2.28,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "ches",
+                "syllables": 1,
+                "freq": 2.23,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 31,
+              "row": {
+                "word": "jeff",
+                "syllables": 1,
+                "freq": 4.45,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 33,
+              "row": {
+                "word": "geoff",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "steph",
+                "syllables": 1,
+                "freq": 3.44,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "tess",
+                "syllables": 1,
+                "freq": 3.23,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "bess",
+                "syllables": 1,
+                "freq": 3.06,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "breath",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 26,
+              "row": {
+                "word": "steph",
+                "syllables": 1,
+                "freq": 3.44,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 28,
+              "row": {
+                "word": "tess",
+                "syllables": 1,
+                "freq": 3.23,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "bess",
+                "syllables": 1,
+                "freq": 3.06,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 35,
+              "row": {
+                "word": "thresh",
+                "syllables": 1,
+                "freq": 2.2,
+                "pos": [
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "press'",
+                "syllables": 1,
+                "freq": 5.16,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "jess",
+                "syllables": 1,
+                "freq": 3.66,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": [
+            {
+              "old_index": 37,
+              "new_index": 8,
+              "before": {
+                "word": "jeff",
+                "syllables": 1,
+                "freq": 4.45,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "jeff",
+                "syllables": 1,
+                "freq": 4.45,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 39,
+              "new_index": 25,
+              "before": {
+                "word": "geoff",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "geoff",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 39,
+              "row": {
+                "word": "nepal's",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 34,
+              "row": {
+                "word": "christophe",
+                "syllables": 2,
+                "freq": 3,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 35,
+              "new_index": 11,
+              "before": {
+                "word": "christophe",
+                "syllables": 2,
+                "freq": 3,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "christophe",
+                "syllables": 2,
+                "freq": 3,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 38,
+              "row": {
+                "word": "hachette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "odette",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 37,
+              "row": {
+                "word": "jeannette",
+                "syllables": 2,
+                "freq": 2.63,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "claudette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 29,
+              "row": {
+                "word": "jeannette",
+                "syllables": 2,
+                "freq": 2.63,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "claudette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 38,
+              "row": {
+                "word": "courgette",
+                "syllables": 2,
+                "freq": 2.19,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "coquette",
+                "syllables": 2,
+                "freq": 2.16,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 28,
+              "row": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 29,
+              "row": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "fate",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 31,
+              "new_index": 14,
+              "before": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "kate",
+                "syllables": 1,
+                "freq": 4.34,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 32,
+              "new_index": 18,
+              "before": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "nate",
+                "syllables": 1,
+                "freq": 3.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 31,
+              "row": {
+                "word": "mattel",
+                "syllables": 2,
+                "freq": 2.87,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "ansel",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 33,
+              "row": {
+                "word": "giselle",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "darnell",
+                "syllables": 2,
+                "freq": 2.8,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "adel",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "noelle",
+                "syllables": 2,
+                "freq": 2.78,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "chappelle",
+                "syllables": 2,
+                "freq": 2.77,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "nouvelle",
+                "syllables": 2,
+                "freq": 2.68,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "waddell",
+                "syllables": 2,
+                "freq": 2.66,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 27,
+              "row": {
+                "word": "manuel",
+                "syllables": 2,
+                "freq": 3.86,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 28,
+              "row": {
+                "word": "miguel",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 29,
+              "row": {
+                "word": "michel",
+                "syllables": 2,
+                "freq": 3.72,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "adele",
+                "syllables": 2,
+                "freq": 3.45,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "fidel",
+                "syllables": 2,
+                "freq": 3.2,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "odell",
+                "syllables": 2,
+                "freq": 2.96,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "estelle",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "raquel",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "janelle",
+                "syllables": 2,
+                "freq": 2.88,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 3,
+              "row": {
+                "word": "manuel",
+                "syllables": 2,
+                "freq": 3.86,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 5,
+              "row": {
+                "word": "miguel",
+                "syllables": 2,
+                "freq": 3.77,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 7,
+              "row": {
+                "word": "michel",
+                "syllables": 2,
+                "freq": 3.72,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 15,
+              "row": {
+                "word": "adele",
+                "syllables": 2,
+                "freq": 3.45,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 20,
+              "row": {
+                "word": "fidel",
+                "syllables": 2,
+                "freq": 3.2,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 27,
+              "row": {
+                "word": "odell",
+                "syllables": 2,
+                "freq": 2.96,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 29,
+              "row": {
+                "word": "estelle",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "raquel",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "janelle",
+                "syllables": 2,
+                "freq": 2.88,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 31,
+              "row": {
+                "word": "cabell",
+                "syllables": 2,
+                "freq": 2.33,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "foretell",
+                "syllables": 2,
+                "freq": 2.31,
+                "pos": [
+                  "v"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 33,
+              "row": {
+                "word": "misspell",
+                "syllables": 2,
+                "freq": 2.26,
+                "pos": [
+                  "v"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "moselle",
+                "syllables": 2,
+                "freq": 2.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "retell",
+                "syllables": 2,
+                "freq": 2.24,
+                "pos": [
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "cavell",
+                "syllables": 2,
+                "freq": 2.22,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "rozelle",
+                "syllables": 2,
+                "freq": 2.16,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "outsell",
+                "syllables": 2,
+                "freq": 2.13,
+                "pos": [
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "cattell",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 39,
+              "row": {
+                "word": "nano",
+                "syllables": 2,
+                "freq": 3.47,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 32,
+              "row": {
+                "word": "carlo",
+                "syllables": 2,
+                "freq": 3.69,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 1,
+              "row": [
+                "sean",
+                100,
+                110.8185,
+                "Perfect",
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                4.31,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 25,
+              "row": [
+                "jeannette",
+                100,
+                108.8505,
+                "Perfect",
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.63,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 34,
+              "row": [
+                "claudette",
+                100,
+                108.51,
+                "Perfect",
+                [
+                  "K",
+                  "L",
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "L",
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.6,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "fate",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 14,
+              "row": [
+                "kate",
+                100,
+                110.859,
+                "Perfect",
+                [
+                  "K",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "EY1",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                4.34,
+                "dict",
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 18,
+              "row": [
+                "nate",
+                100,
+                110.1435,
+                "Perfect",
+                [
+                  "N",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ],
+                [
+                  "N",
+                  "EY1",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.81,
+                "dict",
+                [
+                  "F",
+                  "EY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 25,
+              "row": [
+                "manuel",
+                100,
+                107.211,
+                "Perfect",
+                [
+                  "M",
+                  "AA0",
+                  "N",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "AA0",
+                  "N",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.86,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 31,
+              "row": [
+                "miguel",
+                100,
+                107.0895,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "G",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "G",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.77,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 33,
+              "row": [
+                "michel",
+                100,
+                107.022,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.72,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 43,
+              "row": [
+                "adele",
+                100,
+                106.6575,
+                "Perfect",
+                [
+                  "AH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "AH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.45,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 49,
+              "row": [
+                "fidel",
+                100,
+                106.32,
+                "Perfect",
+                [
+                  "F",
+                  "IH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "IH0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.2,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 53,
+              "row": [
+                "estelle",
+                100,
+                106.2285,
+                "Perfect",
+                [
+                  "EH0",
+                  "S",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "EH0",
+                  "S",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.91,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 59,
+              "row": [
+                "odell",
+                100,
+                105.996,
+                "Perfect",
+                [
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "OW0",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.96,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 61,
+              "row": [
+                "raquel",
+                100,
+                105.9285,
+                "Perfect",
+                [
+                  "R",
+                  "AH0",
+                  "K",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "K",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.91,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 62,
+              "row": [
+                "janelle",
+                100,
+                105.888,
+                "Perfect",
+                [
+                  "ZH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "ZH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.88,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ],
+      "fallback": [],
+      "removed_names": {
+        "sean": 1,
+        "bjorn": 1,
+        "lorne": 1,
+        "louise": 1,
+        "jeff": 1,
+        "geoff": 1,
+        "steph": 1,
+        "tess": 1,
+        "bess": 1,
+        "christophe": 1,
+        "jeannette": 1,
+        "claudette": 1,
+        "kate": 1,
+        "nate": 1,
+        "manuel": 1,
+        "miguel": 1,
+        "michel": 1,
+        "adele": 1,
+        "fidel": 1,
+        "odell": 1,
+        "estelle": 1,
+        "raquel": 1,
+        "janelle": 1,
+        "carlo": 1
+      },
+      "optin_line_names": [
+        "adele",
+        "bess",
+        "bjorn",
+        "christophe",
+        "claudette",
+        "estelle",
+        "fidel",
+        "geoff",
+        "janelle",
+        "jeannette",
+        "jeff",
+        "kate",
+        "lorne",
+        "louise",
+        "manuel",
+        "michel",
+        "miguel",
+        "nate",
+        "odell",
+        "raquel",
+        "sean",
+        "steph",
+        "tess"
+      ]
+    }
+  },
+  "index": {
+    "words": 251515,
+    "exact_posting_maps": true,
+    "pos_only_changes": 24,
+    "data_assets": {
+      "primary": {
+        "unchanged": 115,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-0.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json"
+        ]
+      },
+      "phone/": {
+        "unchanged": 115,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-0.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json"
+        ]
+      }
+    }
+  },
+  "leads": {
+    "before": 324,
+    "after": 318,
+    "new_unclassified": [
+      "adel",
+      "ansel",
+      "chappelle",
+      "ches",
+      "darnell",
+      "esh",
+      "esse",
+      "giselle",
+      "hachette",
+      "kress",
+      "mattel",
+      "nano",
+      "nepal's",
+      "noelle",
+      "nouvelle",
+      "odette",
+      "ques",
+      "waddell"
+    ],
+    "other_no_longer_in_cohort": [],
+    "default_suggestions_before": 3219,
+    "default_suggestions_after": 3213
+  }
+}

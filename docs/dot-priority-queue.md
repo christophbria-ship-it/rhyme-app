@@ -357,4 +357,7 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 275 | 12.39 / 14.9 / 14.17 | Partial P383 — explicit manual-backup then durable draft adoption, failure-safe, 48px target, zero adoption writes, 26 browser tests. |
 | 276 | 12.39 / 9.9 / 17.99 | Partial P384 — repair stale exact historical five-query test after P378: 3 source-reviewed opt-in additions, 18 other cohorts exact, prior digests preserved, 10 browser and 458 core combined. |
-| 277 | 17.14 / 7.5 / 10.3 | Trial low-allocation exact echo-key comparison, keeping actual adjusted readings, full ordered responses and mobile proxy timings. |
+| 277 | 17.14 / 7.5 / 10.3 | Rejected P385 — 200 exact ordered response comparisons, 3,069,716 predicate checks, inconsistent first lookup and adverse repeated 360 timing. |
+| 278 | 7.19 / 10.5 / 14.17 | Rejected P386 — four exact icon pixel pairs, all 1,645 ranks, both scroll p95/max adverse; source/site restored. |
+| 279 | 9.3 / 9.9 / 17.99 | Partial P387 — 24 source-verified proper names, 24 default occurrences removed, 318 open leads, exact historical inverse for two optional names, 17 browser/462 core. |
+| 280 | 9.3 / 9.9 / 17.99 | Review distinct surname cohort using official 2020 Census workbook (successfully retrieved, SHA verified), individually exclude ordinary/ambiguous spellings and preserve all exact readings. |

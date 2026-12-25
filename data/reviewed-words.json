@@ -9373,5 +9373,297 @@
     "source": "Official geographic reference; CMUdict base; WordNet case-only base; phonological possessive allomorph",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/spain.html",
     "possessive_of": "madrid"
+  },
+  "sean": {
+    "phones": "SH AO1 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Sean",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "bjorn": {
+    "phones": "B Y AO1 R N",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Bjorn",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "lorne": {
+    "phones": "L AO1 R N",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Lorne",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "louise": {
+    "phones": "L UW0 IY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Louise",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "jeff": {
+    "phones": "JH EH1 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Jeff",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "geoff": {
+    "phones": "JH EH1 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Geoff",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "steph": {
+    "phones": "S T EH1 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Steph",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "tess": {
+    "phones": "T EH1 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Tess",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "bess": {
+    "phones": "B EH1 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Bess",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "christophe": {
+    "phones": "K R IH0 S T AO1 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Christophe",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "manuel": {
+    "phones": "M AA0 N W EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Manuel",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "miguel": {
+    "phones": "M IH0 G EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Miguel",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "michel": {
+    "phones": "M IH0 SH EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Michel",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "M IH1 CH AH0 L",
+      "M AY1 K AH0 L"
+    ]
+  },
+  "adele": {
+    "phones": "AH0 D EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Adele",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "fidel": {
+    "phones": "F IH0 D EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Fidel",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "odell": {
+    "phones": "OW0 D EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Odell",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "estelle": {
+    "phones": "EH0 S T EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Estelle",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "raquel": {
+    "phones": "R AH0 K EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Raquel",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "janelle": {
+    "phones": "ZH AH0 N EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Janelle",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "claudette": {
+    "phones": "K L OW0 D EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Claudette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "jeannette": {
+    "phones": "JH AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Jeannette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "kate": {
+    "phones": "K EY1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Kate",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "nate": {
+    "phones": "N EY1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Nate",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "carlo": {
+    "phones": "K AA1 R L OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Carlo",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
   }
 }
