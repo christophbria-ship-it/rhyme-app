@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P336)
+## Current resume pointer (P337)
 
-Development only: `development/songwriter-acceptance-20261214`. As of P336, 437/509 checked; 72 remain. The exact verified parent is P335 `fdffd4b514244c1b681d283dfafa51b4619dab7d`. Use the Git branch head for P336's own published commit after verifying the remote and clean checkout. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` remain protected. Do not publish or alter those surfaces.
+Development only: `development/songwriter-acceptance-20261214`. 438/509 checked; 71 remain. Exact parent P336 `29be04c9a20fda4c6a436ec5c071dc5d9d6f6670`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify the published development head before resuming.
 
-Next queue #231: run `python tools/check_development_preflight.py --queue 231 --inspect docs/full-regression-p336.json --inspect docs/acceptance.md` against clean verified development, then audit actual failure investigations and repeated correction tests. Original P328 cause unknown; no premature final claim. Read the immediately preceding checkpoint entries and the numbered queue; avoid replaying historical experiments with the same mechanism. [Directive/evidence audit](directive-review-p331.json) records distinct accepted and rejected experiments. Remaining actual handset, creative-use, and performance gates remain open. No schedules and no paid services.
+Next queue #232: preflight, then audit actual empty searches and documented historical failure causes. P328 original root unknown. Keep 12.38/12.39 open unless actual evidence satisfies the requirement; no readiness claim. Remaining physical and subjective gates separate. No schedules or paid services.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -270,3 +270,5 @@ P334 queue #228 partial corrected diagnostic harness: P328 root build stderr was
 P335 queue #229 partial: actual fresh P334 exact archive build from no index/site/WordNet cache succeeded, original hosted root not reproduced. Hardened independently identified one-attempt/direct archive write: bounded transient retry, terminal/error/digest fail-closed, verified atomic write. Actual new uncached acquisition exact archive/index and all286 artifacts, 27 repeated evidence + 7 fresh candidate browser + 402 core passed. Recent hosted P334 and others pending. 436/509,73 open. Next #230 perform comprehensive current exact-candidate local browser/server/worker/stress regression (or use matching full hosted success if already available), investigate actual failures without modifying protected surfaces.
 
 P336 queue #230 completed 12.1 comprehensive exact P335 automated checks: matching hosted full success run51766846512 and independent local full success all 402 core+718 offline+94 server+15 worker=1229 each, original stress criteria passed (cold HTTP p99 hosted121.57/local198.57ms, local margin only1.43ms). Exact partition, clean pre/post ref checks, 46 generated screenshot changes restored; recent P326–P334 full runs except known P328 build incident all confirmed success. Original P328 root unknown, other final/manual/device gates remain open. 437/509,72 open. Next #231 review historical/current failure investigations and repeat corrected regressions; preserve original adverse evidence, leave any unresolved actual root-cause or final gate open.
+
+P337 #231: three identical runs of 25 corrected browser regressions and 13 build/acquisition cases (114 passes), exact node IDs and log digests. 12.40 checked; 438/509,71 open. P328 original root unknown, 12.38/39 open; next #232.

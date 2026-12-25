@@ -267,4 +267,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 228 | 12.38 / 12.39 | Partial P334 — first build status/trace output now visible and fail-fast on shared prerequisite. Actual subprocess and nested suite test, 12 repeats+6 ordinary-build browsers+393 core passed, all generated files exact. Hosted underlying root still unknown. |
 | 229 | 12.38 / 12.39 | Partial P335 — original fresh build and new fresh verified retry/atomic acquisition both exact archive/index and 286 assets. 27 repeated+7 fresh browser+402 core passed. Original hosted root not reproduced. |
 | 230 | 12.1 | Completed P336 — exact P335 full hosted and separate full local suites each pass 1229 automated tests plus stress; all stages complete and protected refs unchanged. Local cold HTTP p99 198.57ms, original P328 root unknown. |
-| 231 | 12.38 / 12.40 | Review documented historical/current failures and verify repeated corrected regressions, preserving unresolved cause and adverse measurements; do not assert final acceptance. |
+| 231 | 12.38 / 12.40 | Completed P337 (12.40) — three independent runs of the same 25 corrected browser and 13 build/acquisition regressions, 114 passes, exact node IDs and log digests; 12.38 remains open. |
+
+| 232 | 12.38 | Audit current reproducible empty searches and historical failure ledger against the current candidate; preserve unknown causes and investigate independently. |
