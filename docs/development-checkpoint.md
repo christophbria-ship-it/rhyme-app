@@ -316,3 +316,5 @@ P356 #250 partial: actual diagnostics and hidden status both reproduced and corr
 P357 #251 partial: 12 final worker-controlled contexts; 66 slow body transfers, 24 exact slow/fast response digests, 48 genuinely disconnected offline replays; complete optional-cache SHA and private draft preserved. No product change, physical OS/speech acceptance open. 445/509;64 open. Next #252 non-default phonetic cross-format matrix.
 
 P358 #252 partial: actual 152-case non-default matrix unchanged, 208365 rows per format; 32 targeted optional-ending cases now exact primary/phone. Corrected 710 missing three-point/label costs and two full alternate ties; no membership/strength change, all data and primary output unchanged. 445/509;64 open. Next #253 missing-opening/optional-phrase failure parity.
+
+P359 #253 partial: actual two compact widths false phrase retry/9 requests reduced to one existing background request; 83 exact recovered ordered rows in all eight paths and combined related preserved. 445/509;64 open. Next #254 no-vowel/single-vowel optional dependency.

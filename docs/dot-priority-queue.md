@@ -311,4 +311,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 252 | 9.3 / 9.9 / 14.9 | Partial P358 — exact 152-case non-default matrix/208,365 rows; actual 16 compact complete-ending disparities resolved (710 score/label changes, two full-reading ties), all 32 targeted cases exact. |
 
-| 253 | 7.5 / 14.9 / 17.96 | Reproduce and correct missing-opening failure with optional phrase downloads unavailable: preserve real unknown first-word explanation, avoid unnecessary phrase retry in both formats and retain successful explicit reading recovery. |
+| 253 | 7.5 / 14.9 / 17.96 | Partial P359 — actual compact unknown-first-word false phrase retry, nine requests reduced to one startup request; exact valid-reading recovery and related-only suggestions preserved. |
+
+| 254 | 7.5 / 14.9 / 17.96 | Investigate no-vowel assonance and single-vowel echo queries under unavailable phrase data; avoid false retry and dependency while preserving eligible multi-vowel and combined related results. |

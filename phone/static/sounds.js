@@ -639,8 +639,10 @@ window.SoundSearch = (() => {
         }
       }
     }
-    if (!last || !variants.length) return result;
-    const wantsPhrases=mode!=="Related words only"&&o.kind!=="Words"&&o.kind!=="My lyric lines";
+    // An unknown first word cannot supply an opening match. Do not wait
+    // for unrelated phrases or advertise a false retry when no match is possible.
+    if (!last || !variants.length || (openingMissing && mode === "Rhymes only")) return result;
+    const wantsPhrases=mode!=="Related words only"&&!openingMissing&&o.kind!=="Words"&&o.kind!=="My lyric lines";
     const phrases=wantsPhrases?await phraseIndex(W,keys):null;
     result.phraseError=wantsPhrases&&!phrases;
     let themed = W.tsets[o.theme],

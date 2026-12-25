@@ -1,0 +1,847 @@
+{
+  "scope": "actual Chromium with a local phrase-file HTTP 503, not native A16 or physical network acceptance",
+  "baseline_commit": "b53d287a526cb534d46946842e9b3796a5781f8f",
+  "candidate_sound_sha256": "e616661790fcf3fa9d679fc9a5d5f8112ddf15e4d30a988a8022cb7513af3744",
+  "primary_generated_files_unchanged": true,
+  "data_assets_unchanged": {
+    "primary": 121,
+    "phone": 121
+  },
+  "baseline": [
+    {
+      "scope": "primary",
+      "width": 320,
+      "initial_attempts": 1,
+      "after_direct_attempts": 1,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "5c9ba406d932656cd3b2fface86f706b87d8737472e802ec991077c5cc6564db"
+      },
+      "recovery": {
+        "firstError": true,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    },
+    {
+      "scope": "primary",
+      "width": 360,
+      "initial_attempts": 1,
+      "after_direct_attempts": 1,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "a203261f3d1ecf4a84a73c1da61addf48386dfbe58a6c84cf9a476b9a3c032f8"
+      },
+      "recovery": {
+        "firstError": true,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "initial_attempts": 1,
+      "after_direct_attempts": 8,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq \u00b7 Phrases unavailable.Retry search",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 1,
+        "attempts": 9,
+        "overflow": false,
+        "sha256": "de5215ee464e9b8e92e520f8dbfcb3c11282a0f80c657ad65745d1dcce1a4d76"
+      },
+      "recovery": {
+        "firstError": false,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "initial_attempts": 1,
+      "after_direct_attempts": 8,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": true,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq \u00b7 Phrases unavailable.Retry search",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 1,
+        "attempts": 9,
+        "overflow": false,
+        "sha256": "4ec556b3469aa49406e6e3b02ce0331ffec940f7b88e59b869cafe704391c82b"
+      },
+      "recovery": {
+        "firstError": false,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "scope": "primary",
+      "width": 320,
+      "initial_attempts": 1,
+      "after_direct_attempts": 1,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "5c9ba406d932656cd3b2fface86f706b87d8737472e802ec991077c5cc6564db"
+      },
+      "recovery": {
+        "firstError": true,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    },
+    {
+      "scope": "primary",
+      "width": 360,
+      "initial_attempts": 1,
+      "after_direct_attempts": 1,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "a203261f3d1ecf4a84a73c1da61addf48386dfbe58a6c84cf9a476b9a3c032f8"
+      },
+      "recovery": {
+        "firstError": true,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "initial_attempts": 1,
+      "after_direct_attempts": 1,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "57e9bd14399481e3f1bf652cc5d9b103d8196776b097856594bb9341db995346"
+      },
+      "recovery": {
+        "firstError": true,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "initial_attempts": 1,
+      "after_direct_attempts": 1,
+      "cases": [
+        {
+          "focus": "Beginning",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Beginning",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Opening vowel",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "First syllable",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "All",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        },
+        {
+          "focus": "Alliteration",
+          "kind": "Phrases",
+          "openingMissing": true,
+          "phraseError": false,
+          "missing": [
+            "qxzqzq"
+          ],
+          "count": 0
+        }
+      ],
+      "ui": {
+        "status": "qxzqzq cat \u00b7 0 results \u00b7 1 syll.\nUnknown words: qxzqzq",
+        "empty": "No pronunciation for the first word. Check its spelling or use Read as.",
+        "retry": 0,
+        "attempts": 1,
+        "overflow": false,
+        "sha256": "3d83634d267554bf0c1ab4740147692432189a8fc7e2e918dfc4a75517aca501"
+      },
+      "recovery": {
+        "firstError": true,
+        "phraseError": false,
+        "openingMissing": false,
+        "count": 83,
+        "contains_cattle": true,
+        "digest": "d80d0e458621d8818b5222ee8ac8633e8d99c4531ad754ba7043fb1a897cfa00"
+      }
+    }
+  ],
+  "observation": "Actual compact 320 baseline shows Phrases unavailable and Retry search despite missing the initial word; final shows only the relevant first-word/Read as explanation. Both genuine explicit-reading recovery responses have exactly 83 rows and identical ordered digest."
+}

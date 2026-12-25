@@ -15530,3 +15530,52 @@ def test_optional_dropped_final_reading_keeps_label_and_rank_p358(browser, site_
         expect(info).to_contain_text("Uses a reading of your search without the final T sound.")
         expect(info.locator("details").filter(has_text="How this ranks")).to_contain_text("Dropped final consonant")
         assert not page.evaluate("document.documentElement.scrollWidth>innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_unknown_opening_avoids_unneeded_phrase_failure_p359(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,service_workers="block") as ctx:
+        page=ctx.new_page();attempts=[]
+        def unavailable(route):
+            attempts.append(route.request.url);route.fulfill(status=503,body="Temporarily unavailable")
+        page.route("**/data/expressions.json",unavailable)
+        page.goto(site_url+scope)
+        page.evaluate("RHYME_READY")
+        page.wait_for_function("document.querySelector('#focusSound')!==null")
+        assert len(attempts)==1  # background startup attempt, not a search dependency
+        cases=page.evaluate("""async()=>{
+          const out=[];
+          for(const focus of ["Beginning","Opening vowel","First syllable","Alliteration"]){
+            for(const kind of ["All","Phrases"]){
+              const r=await SoundSearch.run("qxzqzq cat",{focus,kind,range:46});
+              out.push({focus,kind,openingMissing:r.openingMissing,phraseError:r.phraseError,missing:r.missing,count:r.rows.length});
+            }
+          }return out;
+        }""")
+        assert all(r["openingMissing"] and not r["phraseError"] and r["missing"]==["qxzqzq"] and r["count"]==0 for r in cases),cases
+        assert len(attempts)==1,"Impossible opening must not retry phrase files"
+        combined=page.evaluate("""async()=>{
+          const r=await SoundSearch.run("qxzqzq cat",{focus:"First syllable",kind:"All",range:46,mode:"Rhymes and related words"});
+          return {openingMissing:r.openingMissing,phraseError:r.phraseError,offline:!!r.offline,
+            related:r.rows.filter(x=>!x.strength).map(x=>x.word),sound:r.rows.filter(x=>x.strength).length};
+        }""")
+        assert combined["openingMissing"] and not combined["phraseError"] and not combined["offline"]
+        assert combined["related"] and combined["sound"]==0 and len(attempts)==1
+        page.locator("#filters summary").tap()
+        page.select_option("#focusSound","First syllable")
+        page.locator("#q").fill("qxzqzq cat");page.locator("#q").press("Enter")
+        expect(page.locator("#status")).to_contain_text("Unknown words: qxzqzq",timeout=60000)
+        expect(page.locator("#empty")).to_contain_text("first word")
+        expect(page.locator("#status")).not_to_contain_text("Phrases unavailable")
+        expect(page.get_by_role("button",name="Retry search")).to_have_count(0)
+        assert len(attempts)==1
+        # The real dependency is still checked for a valid explicit reading.
+        page.unroute("**/data/expressions.json")
+        result=page.evaluate("""async()=>{
+          const opts={focus:"First syllable",kind:"All",readAs:"cat night",range:46};
+          const first=await SoundSearch.run("qxzqzq cat",opts);
+          const recovered=first.phraseError?await SoundSearch.run("qxzqzq cat",opts):first;
+          return {rows:recovered.rows.map(x=>x.word),phraseError:recovered.phraseError,openingMissing:recovered.openingMissing};
+        }""")
+        assert not result["phraseError"] and not result["openingMissing"] and "cattle" in result["rows"]
+        assert page.locator("#q").input_value()=="qxzqzq cat"
