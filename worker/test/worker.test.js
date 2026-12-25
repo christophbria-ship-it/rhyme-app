@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import worker, { parseLines, parseBrainstorm, validate, validateBrainstorm, buildMessages, buildBrainstorm, lastWord, modelText, parseJudge, _resetRate, corsHeaders } from "../src/index.js";
 import { keepText, filterLines, filterBrainstorm } from "../src/filter.js";
 import { LEX } from "../src/lex.js";
@@ -242,4 +243,31 @@ test("author punctuation and intentional unfamiliar internal words survive conti
   assert.ok(writer[1].content.includes(context) && judge[1].content.includes(context));
   for(const line of kept)assert.ok(judge[1].content.includes(line));
   assert.equal(filterBrainstorm({perfect:["xylovance"]}, "snow").perfect.length,0);
+});
+
+test("deployment allowlist preserves the public app and exactly one owner-private preview", async () => {
+  _resetRate();
+  const config = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const configured = config.match(/^ALLOWED_ORIGINS\s*=\s*"([^"]+)"$/m)?.[1];
+  const preview = "https://sound-similar-chris-preview.christophbria.chatgpt.site";
+  assert.deepEqual(configured?.split(","), [ORIGIN,preview]);
+  const e=env(LINES,{ALLOWED_ORIGINS:configured});
+  for (const origin of [ORIGIN,preview]) {
+    const p=await worker.fetch(req(null,{method:"OPTIONS",origin}),e);
+    assert.equal(p.status,204);
+    assert.equal(p.headers.get("Access-Control-Allow-Origin"),origin);
+    assert.equal(p.headers.get("Vary"),"Origin");
+  }
+  for(const origin of ["https://evil.example",preview+".evil.example",preview+"/", "null"]) {
+    const p=await worker.fetch(req(null,{method:"OPTIONS",origin}),e);
+    assert.equal(p.status,403);
+    assert.equal(p.headers.get("Access-Control-Allow-Origin"),null);
+  }
+  assert.equal(e.calls,0);
+  const r=await worker.fetch(req({line:"walking through the falling snow",count:4,judge:false},{origin:preview}),e);
+  assert.equal(r.status,200);
+  assert.equal(r.headers.get("Access-Control-Allow-Origin"),preview);
+  assert.equal(r.headers.get("Cache-Control"),"no-store");
+  assert.equal((await r.json()).lines.length,4);
+  assert.equal(e.calls,1);
 });

@@ -1,1 +1,1 @@
-{ "name": "rhymer-ai", "private": true, "type": "module", "scripts": { "test": "node --test test/" } }
+{ "name": "rhymer-ai", "private": true, "type": "module", "scripts": { "test": "node --test" } }
