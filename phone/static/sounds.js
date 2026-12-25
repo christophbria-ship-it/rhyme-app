@@ -480,7 +480,8 @@ window.SoundSearch = (() => {
   // ordinary lexical words just because they are on a broad stop list.
   const commonFunctionWord = (word, lex) => lex.func.has(word) && lex.stop.has(word);
   function rankScore(strength, fragment, abbreviation, vocalExpression, variant, shared, type,
-                     commonWord, record, m, sameMeter, on, genreWord, phrase, details) {
+                     commonWord, record, m, sameMeter, on, genreWord, phrase, dropped, details) {
+    const dropCost = dropped ? 3 : 0;
     const fragmentCost = fragment ? 10 : 0;
     const abbreviationCost = abbreviation ? 10 : 0;
     const vocalCost = vocalExpression ? 6 : 0;
@@ -497,13 +498,13 @@ window.SoundSearch = (() => {
     if (details) details.push(
       ["Sound strength", strength], ["Short or clipped form", -fragmentCost],
       ["Written abbreviation", -abbreviationCost],
-      ["Vocal expression", -vocalCost], ["Similar spelling", -variantCost],
+      ["Vocal expression", -vocalCost], ["Dropped final consonant", -dropCost], ["Similar spelling", -variantCost],
       ["Extra matching vowels", vowels], ["Common function word", -stopCost],
       ["Derived reading", -derivedCost], ["Matching syllables", syllables],
       ["Frequency", popularity], ["Same stress pattern", cadence],
       ["Theme", theme], ["Favored vocabulary", genre], ["Phrase or line", -phraseCost],
     );
-    return strength - fragmentCost - abbreviationCost - vocalCost - variantCost + vowels - stopCost -
+    return strength - dropCost - fragmentCost - abbreviationCost - vocalCost - variantCost + vowels - stopCost -
       derivedCost + syllables + popularity + cadence + theme + genre - phraseCost;
   }
   function ranking(x) {
@@ -511,7 +512,7 @@ window.SoundSearch = (() => {
     rankScore(x.strength, x.fragment, x.abbreviation, x.vocalExpression, x.variant, x.shared, x.type,
       commonFunctionWord(x.word, window.soundData().W.lex), x.record, x.m,
       pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.genreWord,
-      x.record.conf === "phrase" || x.record.conf === "line", details);
+      x.record.conf === "phrase" || x.record.conf === "line", x.dropped, details);
     return details.filter(([,points])=>points!==0);
   }
   async function run(text, o = {}) {
@@ -661,6 +662,11 @@ window.SoundSearch = (() => {
       result.activePerformance ? [result.activePerformance.phones] :
       variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
+      // Match the primary search preference and explanation for optional
+      // shortened dictionary readings; an explicitly chosen reading has no cost.
+      const omitted = focus === "End rhyme" && active.length > 1 &&
+        active.find(p => p.length === original.length + 1 && !isV(p.at(-1)) &&
+          original.every((phone, i) => phone === p[i]));
       const target = adapt(original),
         k = keys(target),
         end = tail(target),
@@ -1046,8 +1052,9 @@ window.SoundSearch = (() => {
             !W.lex.stop.has(word) && !word.includes("'");
           const fragment = !abbreviation && (shortForm ||
             (!phrase && word.endsWith("'") && !word.endsWith("in'")));
+          const dropped = strength && omitted ? omitted.at(-1) : "";
           const score = rankScore(strength, fragment, abbreviation, vocalExpression, variant, shared, type,
-            commonFunctionWord(word, W.lex), record, m, beat === meter, on, genreWord, phrase);
+            commonFunctionWord(word, W.lex), record, m, beat === meter, on, genreWord, phrase, dropped);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||
@@ -1071,6 +1078,7 @@ window.SoundSearch = (() => {
               reducedShift: type === "Stress shift" && strength === 55,
               score,
               genreWord,
+              dropped,
               variant,
               fragment,
               abbreviation,

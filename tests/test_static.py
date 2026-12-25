@@ -2945,9 +2945,10 @@ def test_missing_apostrophes_offline(browser, site_url, engine):
     page.close()
 
 
-def test_final_consonant_reading_priority_offline(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_final_consonant_reading_priority_offline(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
-    page.goto(site_url + "?w=dont")
+    page.goto(site_url + scope + "?w=dont")
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
     page.context.set_offline(True)
     expect(page.locator("#results .w").first).to_have_attribute("data-w", "won't")
@@ -15492,3 +15493,40 @@ def test_diagnostics_and_status_reachable_with_long_results_p356(browser, site_u
         page.locator("#t-line").tap();expect(page.locator("main > #devicePanel:last-child")).to_have_count(1)
         assert page.evaluate("window.__p356Panel===document.querySelector('#devicePanel')")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_optional_dropped_final_reading_keeps_label_and_rank_p358(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=don't")
+        expect(page.locator("#status strong")).to_have_text("don't",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        evidence=page.evaluate("""async()=>{
+          const opts={kind:"Words",range:0}, all=await SoundSearch.run("don't",opts);
+          const short=all.variants.findIndex(p=>p.at(-1)==="N"),full=all.variants.findIndex(p=>p.at(-1)==="T");
+          const selected=await SoundSearch.run("don't",{...opts,pron:String(short)});
+          const complete=await SoundSearch.run("don't",{...opts,pron:String(full)});
+          const own=all.rows.find(x=>x.word==="own"),wont=all.rows.find(x=>x.word==="won't"),explicit=selected.rows.find(x=>x.word==="own");
+          const summary=x=>({word:x.word,score:x.score,strength:x.strength,dropped:x.dropped||"",raw:x.raw,
+            query:x.adjustedQuery,rank:SoundSearch.ranking(x)});
+          return {variants:all.variants,own:summary(own),wont:summary(wont),explicit:summary(explicit),
+            ownRank:all.rows.indexOf(own),wontRank:all.rows.indexOf(wont),
+            completeContainsOwn:complete.rows.some(x=>x.word==="own")};
+        }""")
+        assert evidence["variants"]==[["D","OW1","N","T"],["D","OW1","N"]]
+        assert evidence["own"]["strength"]==evidence["explicit"]["strength"]==100
+        assert evidence["own"]["dropped"]=="T"
+        assert ["Dropped final consonant",-3] in evidence["own"]["rank"]
+        assert evidence["explicit"]["dropped"]=="" and abs(evidence["explicit"]["score"]-evidence["own"]["score"]-3)<1e-8
+        assert not any(n=="Dropped final consonant" for n,v in evidence["explicit"]["rank"])
+        assert evidence["wont"]["dropped"]=="" and evidence["wontRank"]<evidence["ownRank"]
+        assert not evidence["completeContainsOwn"]
+        for row in ("own","explicit","wont"):
+            assert abs(sum(n for _,n in evidence[row]["rank"])-evidence[row]["score"])<1e-8
+        word=page.locator('#results .w[data-w="own"]').first
+        expect(word).to_be_visible(timeout=60000)
+        word.tap()
+        info=word.locator("..").locator(".info")
+        expect(info).to_contain_text("Uses a reading of your search without the final T sound.")
+        expect(info.locator("details").filter(has_text="How this ranks")).to_contain_text("Dropped final consonant")
+        assert not page.evaluate("document.documentElement.scrollWidth>innerWidth")

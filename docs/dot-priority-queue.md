@@ -309,4 +309,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 251 | 17.94 / 17.96 / 17.99 | Partial P357 — actual controlling-worker three paired paced repeats; 66 slow transfers, 24 exact fast/slow comparisons, 48 disconnected offline replays; manifest hashes and draft verified. |
 
-| 252 | 9.3 / 9.9 / 14.9 | Audit a fresh cross-format matrix of non-default sound modes, word and phrase inputs, strict/creative and regional settings; isolate and correct genuine differences, preserving exact unaffected evidence. |
+| 252 | 9.3 / 9.9 / 14.9 | Partial P358 — exact 152-case non-default matrix/208,365 rows; actual 16 compact complete-ending disparities resolved (710 score/label changes, two full-reading ties), all 32 targeted cases exact. |
+
+| 253 | 7.5 / 14.9 / 17.96 | Reproduce and correct missing-opening failure with optional phrase downloads unavailable: preserve real unknown first-word explanation, avoid unnecessary phrase retry in both formats and retain successful explicit reading recovery. |

@@ -1,0 +1,274 @@
+[
+  {
+    "q": "don't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "don't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "don't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "don't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  },
+  {
+    "q": "most",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "most",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "most",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "most",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  },
+  {
+    "q": "last",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "last",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "last",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "last",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  },
+  {
+    "q": "around",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "around",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "around",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "around",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  },
+  {
+    "q": "next",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "next",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "next",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "next",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  },
+  {
+    "q": "didn't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "didn't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "didn't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "didn't",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  },
+  {
+    "q": "thousand",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "thousand",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "thousand",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "thousand",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  },
+  {
+    "q": "kong",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 0
+    }
+  },
+  {
+    "q": "kong",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24
+    }
+  },
+  {
+    "q": "kong",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "0"
+    }
+  },
+  {
+    "q": "kong",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Words",
+      "range": 24,
+      "pron": "1"
+    }
+  }
+]
