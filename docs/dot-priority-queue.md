@@ -331,4 +331,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 262 | 9.3 / 9.9 / 14.9 | Partial P368 — two explicit spelling-equivalence groups, 19 real self-match removals in 62 paired cases per format, 71,039→71,020 complete rows; unchanged retained values and independently reconstructed ranking, genuine homophones and personal lines retained. |
 
-| 263 | 9.9 / 9.3 / 17.99 | Independently verify canonical question mark expression missing from curated bank; preserve actual hyphen source representation and genuine sound/classification behavior; explicitly prevent duplicate only where both same-expression forms qualify. |
+| 263 | 9.9 / 9.3 / 17.99 | Partial P369 — canonical phrase and licensed existing WordNet sense admitted, duplicate observed and coalesced only on equal evidence; 62 three-way cases each, 71020→71021→71020 ordered rows; exact P363 row substitution reversible. |
+
+| 264 | 9.9 / 9.3 / 17.99 | Fresh actual default line-helper unclassified lead inventory: review legitimate grammatical, contemporary informal and technical terms independently; preserve original sound/frequency and uncertain cases, no blanket name or morphology inference. |

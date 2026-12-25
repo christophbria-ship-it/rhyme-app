@@ -48,5 +48,26 @@ window.CompoundBoundaryReview = (() => {
     }
     return forms;
   }
-  return {compare,expressionFinal,recordedFinal,equivalentQueryForms};
+  // Only coalesce two actual qualifying dictionary/expression rows
+  // when every relevant phonetic/classification signal agrees. Keep the
+  // canonical spaced headword in mixed results; a Words-only lookup
+  // retains its source spelling, a Phrases-only lookup the expression.
+  const samePhones=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((p,i)=>p===b[i]);
+  const evidenceKeys=[
+    "strength","type","syl","m","shared","opening","regional","variant",
+    "fragment","abbreviation","vocalExpression","genreWord","dropped",
+    "emphasized","reducedShift","on","mosaic","crossWord",
+    "partialMosaic","partialCrossWord","uncertainBoundary"
+  ];
+  function preferCanonicalExpressions(rows) {
+    for(const [canonical,alternate] of spellingEquivalents){
+      if(!canonical.includes(" "))continue;
+      const a=rows.get(canonical),b=rows.get(alternate);
+      if(a?.record?.conf!=="phrase" || b?.record?.conf!=="dict" || !a.strength)continue;
+      if(!evidenceKeys.every(k=>a[k]===b[k]))continue;
+      if(!["raw","original","adjustedWord","adjustedQuery"].every(k=>samePhones(a[k],b[k])))continue;
+      rows.delete(alternate);
+    }
+  }
+  return {compare,expressionFinal,recordedFinal,equivalentQueryForms,preferCanonicalExpressions};
 })();

@@ -15658,6 +15658,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed_p367=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p367.json").read_text())["formats"]["phone" if scope else "primary"]
     delta_p367={d["index"]:d for d in reviewed_p367["changed"]}
     assert set(delta_p367)=={88,97}
+    reviewed_p369=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p369.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p369={d["index"]:d for d in reviewed_p369["changed"]}
+    assert set(delta_p369)=={88}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15669,8 +15672,25 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
               return {metadata:{variants:r.variants,last:r.last,performedLast:r.performedLast,missing:r.missing,estimated:r.estimated,informal:r.informal,openingMissing:r.openingMissing,phraseError:r.phraseError},
                 rows:r.rows.map(x=>[x.word,x.strength,x.score,x.type,x.raw,x.adjustedQuery,x.adjustedWord,x.syl,x.m,x.shared,x.on,x.opening||"",!!x.regional,!!x.variant,!!x.fragment,!!x.abbreviation,!!x.vocalExpression,x.genreWord||"",x.dropped||"",x.original])};
             }""",case)
+            newest=delta_p369.get(case["index"])
             newer=delta_p367.get(case["index"])
             delta=deltas.get(case["index"])
+            if newest:
+                assert newer is not None
+                assert (newest["q"],newest["options"],newest["before"],newest["old_digest"])==(case["q"],case["options"],newer["after"],newer["new_digest"])
+                assert len(r["rows"])==newest["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest["new_digest"]
+                assert not newest["modified"]
+                assert {e["row"][0] for e in newest["added"]}=={"question mark"}
+                assert {e["row"][0] for e in newest["removed"]}=={"question-mark"}
+                for entry in sorted(newest["added"],key=lambda x:x["index"],reverse=True):
+                    assert r["rows"][entry["index"]]==entry["row"]
+                    r["rows"].pop(entry["index"])
+                for entry in sorted(newest["removed"],key=lambda x:x["index"]):
+                    assert 0<=entry["index"]<=len(r["rows"])
+                    r["rows"].insert(entry["index"],entry["row"])
+                assert len(r["rows"])==newest["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest["old_digest"]
             if newer:
                 expected_count=delta["after"] if delta else case["count"]
                 expected_digest=delta["new_digest"] if delta else case["digest"]
@@ -15809,7 +15829,9 @@ def test_reviewed_expression_self_spelling_equivalence_p368(browser,site_url,sco
             if(JSON.stringify(a.variants)!==JSON.stringify(canonical.variants))throw Error('Changed reading '+q);
           }
           const heart=await run('heart'),remorse=await run('remorse');
-          if(!heart.rows.some(x=>x.word==='question-mark')||!remorse.rows.some(x=>x.word==='gift horse'&&x.strength===100))throw Error('Lost genuine independent rhyme');
+          const words=await run('heart',{kind:'Words'});
+          if(!heart.rows.some(x=>x.word==='question mark')||heart.rows.some(x=>x.word==='question-mark')||
+             !words.rows.some(x=>x.word==='question-mark')||!remorse.rows.some(x=>x.word==='gift horse'&&x.strength===100))throw Error('Lost genuine independent rhyme or duplicate spelling');
           const homophone=await run('there');
           if(!homophone.rows.some(x=>x.word==='their'&&x.strength===100))throw Error('Lost homophone');
           const readAs=await run('qxzqzq',{readAs:'gift-horse'});
@@ -15818,4 +15840,52 @@ def test_reviewed_expression_self_spelling_equivalence_p368(browser,site_url,sco
           if(forms.size)throw Error('Unreviewed blanket collapse');
           const data=soundData().W;
           if(!data.info.has('question-mark')||!data.info.has('gift-horse'))throw Error('Deleted dictionary entry');
+        }""")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_canonical_expression_and_dedup_p369(browser,site_url,scope):
+    """Independently verified phrase admission and exact-evidence duplicate policy."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.evaluate("""async()=>{
+          const r=await fetch('data/definitions/q.json');
+          const d=await r.json(),senses=d['question mark'];
+          if(!r.ok||!senses?.some(x=>x[0]==='noun'&&x[2].includes('interrogation point')))throw Error('Missing canonical WordNet sense');
+        }""")
+        ctx.set_offline(True)
+        page.wait_for_function("!navigator.onLine")
+        page.evaluate("""async()=>{
+          const match=['question mark','question-mark'];
+          const a=await SoundSearch.run('heart',{focus:'End rhyme',kind:'All',range:100});
+          const w=await SoundSearch.run('heart',{focus:'End rhyme',kind:'Words',range:100});
+          const p=await SoundSearch.run('heart',{focus:'End rhyme',kind:'Phrases',range:100});
+          const find=r=>r.rows.filter(x=>match.includes(x.word));
+          const aa=find(a),ww=find(w),pp=find(p);
+          if(aa.length!==1||ww.length!==1||pp.length!==1||aa[0].word!=='question mark'||ww[0].word!=='question-mark'||pp[0].word!=='question mark')throw Error('Canonical and source rows');
+          if(aa[0].strength!==73||ww[0].strength!==73||pp[0].strength!==73||aa[0].type!=='Family'||pp[0].type!=='Family'||
+             [aa[0],ww[0],pp[0]].some(x=>x.raw.join(' ')!=='K W EH1 S CH AH0 N M AA1 R K'))throw Error('Reading or classification changed');
+          for(const q of match){
+            const r=await SoundSearch.run(q,{focus:'End rhyme',kind:'All',range:100});
+            if(find(r).length||!r.variants.length||r.missing.length)throw Error('Self expression '+q);
+          }
+          const bank=await (await fetch('data/expressions.json')).json();
+          if(bank['question mark']!=='K W EH1 S CH AH0 N M AA1 R K'||!soundData().W.info.has('question-mark'))throw Error('Lost source entry');
+          // Equal public sound evidence coalesces. Different boundaries,
+          // strengths, theme flags or readings retain independent evidence.
+          const alternate=ww[0],canonical=aa[0],choose=(b=alternate,a=canonical)=>{
+            const map=new Map([[a.word,a],[b.word,b]]);
+            CompoundBoundaryReview.preferCanonicalExpressions(map);
+            return [...map.keys()];
+          };
+          if(choose().join()!=='question mark')throw Error('Exact coalescence');
+          for(const b of [
+            {...alternate,strength:72},{...alternate,type:'Identical'},
+            {...alternate,raw:['M','AA1','R','K']},{...alternate,mosaic:true},
+            {...alternate,on:!alternate.on},{...alternate,record:{...alternate.record,conf:'line'}},
+          ])if(choose(b).length!==2)throw Error('Collapsed distinct evidence');
+          const other={...alternate,word:'questionmarker'};
+          if(choose(other).length!==2)throw Error('Collapsed unreviewed form');
         }""")

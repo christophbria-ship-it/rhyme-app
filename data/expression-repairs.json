@@ -9,6 +9,7 @@
     "plus a change": {"source":"https://en.wiktionary.org/w/index.php?oldid=95721126","reason":"The French cedilla was erased, turning plus ça change into unrelated English phonemes. Original raw source stays intact; do not promote an unverified French reading."}
   },
   "spoken": {
+    "question mark": {"source":"https://dictionary.cambridge.org/us/dictionary/english/question-mark","reason":"Independently reviewed canonical spaced noun; both component pronunciations and exact existing CMUdict hyphenated form agree. The historical ConceptNet entry was not admitted to the curated bank; this explicit lexical review adds the legitimate expression without importing that corpus or a fabricated association vector."},
     "e equals m c squared": {"source":"https://en.wiktionary.org/wiki/E%3Dmc%C2%B2","reason":"Explicit spoken form of the complete formula, using existing verified dictionary token pronunciations."},
     "eleventh commandment": {"source":"https://en.wiktionary.org/wiki/11th_commandment","reason":"Documented spelled-out variant."},
     "thirteenth reason why": {"source":"https://en.wiktionary.org/wiki/13th_reason_why","reason":"Documented complete form; preserve existing verified expression reading."},

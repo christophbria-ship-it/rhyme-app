@@ -1,0 +1,286 @@
+{
+  "parent": "284680da229f3f12d3a190dcb9a9eba3465b1648",
+  "scope": "Fresh exact 12-case historical P363 Singing oracle; replace only the source-reviewed question-mark row with canonical question mark, preserving all earlier evidence.",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67922,
+      "candidate_rows": 67922,
+      "changed": [
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11606,
+          "after": 11606,
+          "old_digest": "e9038797db8f7f91c84cc3f453db4b67cc7227cc28a092271ab5bf71f1fbd660",
+          "new_digest": "705e92ee650d0b2a6ee1c618834880d0ef7eb6d76f71dc084d42185a4aac2d8f",
+          "added": [
+            {
+              "index": 1951,
+              "row": [
+                "question mark",
+                86,
+                91.75,
+                "Sustained vowel",
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [
+            {
+              "index": 1054,
+              "row": [
+                "question-mark",
+                86,
+                92.5745,
+                "Sustained vowel",
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67922,
+      "candidate_rows": 67922,
+      "changed": [
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11606,
+          "after": 11606,
+          "old_digest": "e9038797db8f7f91c84cc3f453db4b67cc7227cc28a092271ab5bf71f1fbd660",
+          "new_digest": "705e92ee650d0b2a6ee1c618834880d0ef7eb6d76f71dc084d42185a4aac2d8f",
+          "added": [
+            {
+              "index": 1951,
+              "row": [
+                "question mark",
+                86,
+                91.75,
+                "Sustained vowel",
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [
+            {
+              "index": 1054,
+              "row": [
+                "question-mark",
+                86,
+                92.5745,
+                "Sustained vowel",
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "W",
+                  "EH1",
+                  "S",
+                  "CH",
+                  "AH0",
+                  "N",
+                  "M",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "modified": []
+        }
+      ]
+    }
+  }
+}

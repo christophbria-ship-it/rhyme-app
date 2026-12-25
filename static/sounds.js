@@ -1207,6 +1207,7 @@ window.SoundSearch = (() => {
       syllables: (a, b) => a.syl - b.syl,
       strength: (a, b) => b.strength - a.strength,
     };
+    CompoundBoundaryReview.preferCanonicalExpressions(rows);
     result.rows = [...rows.values()].sort(
       (a, b) =>
         Number(!a.strength) - Number(!b.strength) ||
