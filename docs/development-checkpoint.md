@@ -310,3 +310,5 @@ P353a queue-only correction: preflight correctly rejected queue 248 while future
 P354 #248 partial: 11 previously unclassified names now require existing opt-in, all raw pronunciations/frequencies preserved; 104 paired rhyme and 20 line cases with isolated intended delta. 445/509;64 open. Next #249.
 
 P355 #249 partial: 25/40 baseline analysis labels clipped, final 0/40 across both formats and four width/scale combinations; 48px targets, exact draft preserved, all 121 assets unchanged each. 445/509;64 open. Next #250.
+
+P356 #250 partial: actual diagnostics and hidden status both reproduced and corrected across four paired mobile contexts. Writer-first initial regression fixed; 24 final paired screenshots, 12 rejected initial placements, same disclosure/report, exact retained bank/draft; all 121 assets unchanged each. 445/509;64 open. Next #251 actual service-worker-controlled paced sequential transfer audit.

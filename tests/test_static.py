@@ -15442,3 +15442,53 @@ def test_narrow_pad_full_ending_labels_p355(browser,site_url,scope,width,scale):
         expect(page.locator("#status strong")).to_have_text("regret",timeout=60000)
         page.locator("#t-pad").tap()
         expect(page.locator("#pad")).to_have_value(draft)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("width", [320, 360])
+def test_diagnostics_and_status_reachable_with_long_results_p356(browser, site_url, scope, width):
+    with browser.new_context(viewport={"width":width,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        words=page.locator("#results .star").evaluate_all("a=>a.slice(0,10).map(e=>[e.dataset.save,e.dataset.kind])")
+        page.evaluate("async words=>{for(const [w,k] of words)await bankToggle(w,k)}",words)
+        expect(page.locator("#bankCount")).to_have_text("10")
+        page.evaluate("window.__p356Panel=document.querySelector('#devicePanel')")
+        page.locator("#t-pad").tap();expect(page.locator("main > #devicePanel:last-child")).to_have_count(1)
+        draft="I remember the night\nI still seek the light"
+        page.locator("#pad").fill(draft)
+        page.locator("#t-rhymes").tap();expect(page.locator("main > #devicePanel:first-child")).to_have_count(1)
+        assert page.evaluate("window.__p356Panel===document.querySelector('#devicePanel')")
+        page.locator("#q").fill("a");page.locator("#go").tap()
+        expect(page.locator("#status strong")).to_have_text("a",timeout=60000)
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        summary=page.locator("#devicePanel summary")
+        def in_view(el):
+            return el.evaluate("e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1}")
+        assert in_view(summary),"Diagnostics are below long automatic results"
+        summary.tap()
+        expect(page.locator("#devicePanel")).to_have_js_property("open",True)
+        expect(page.locator("#packState")).not_to_have_text("",timeout=30000)
+        assert in_view(summary),"Opening diagnostics scrolled away from its disclosure"
+        assert page.locator("#pack").is_enabled(), "Opening the panel must not start a download"
+        page.locator("#diagnose").tap()
+        report=json.loads(page.locator("#devicePanel pre").inner_text())
+        assert report["online"] is False and "errors" in report and "searchToRowsMs" in report
+        summary.tap()
+        expect(page.locator("#devicePanel")).to_have_js_property("open",False)
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        page.locator("#bankBox summary").tap()
+        expect(page.locator("#bankBox")).to_have_js_property("open",True)
+        page.locator("#q").fill("qzxvbnmlk");page.locator("#go").tap()
+        expect(page.locator("#status")).to_contain_text("Unknown words",timeout=60000)
+        assert in_view(page.locator("#status")), "An open word bank obscures search feedback"
+        expect(page.locator("#bankBox")).to_have_js_property("open",True)
+        assert page.locator("#bankList .bank-search").count()==10
+        page.locator("#q").fill("night");page.locator("#go").tap()
+        expect(page.locator("#status strong")).to_have_text("night",timeout=60000)
+        page.locator("#t-pad").tap();expect(page.locator("#pad")).to_have_value(draft)
+        expect(page.locator("main > #devicePanel:last-child")).to_have_count(1)
+        page.locator("#t-line").tap();expect(page.locator("main > #devicePanel:last-child")).to_have_count(1)
+        assert page.evaluate("window.__p356Panel===document.querySelector('#devicePanel')")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

@@ -54,7 +54,20 @@
   panel.id = "devicePanel";
   panel.innerHTML =
     '<summary>Offline data & diagnostics</summary><p>Save all available WordNet definitions and related-word data on this device. Voice playback depends on installed voices. Wiktionary and AI need a connection.</p><button type="button" class="ghost" id="pack">Save offline data</button><p role="status" id="packState"></p><button type="button" class="ghost" id="diagnose">Show local report</button><pre hidden></pre>';
-  document.querySelector("main").append(panel);
+  // Keep diagnostics ahead of automatically growing rhyme results but
+  // below the focused writing workspaces, whose first viewport is reserved
+  // for the editor. Preserve the very same disclosure, report and state.
+  const main = document.querySelector("main");
+  function placePanel() {
+    const tab = document.body.dataset.tab || location.hash.slice(1);
+    if (tab === "line" || tab === "pad") {
+      if (main.lastElementChild !== panel) main.append(panel);
+    } else if (main.firstElementChild !== panel) main.prepend(panel);
+  }
+  placePanel();
+  new MutationObserver(placePanel).observe(document.body, {
+    attributes: true, attributeFilter: ["data-tab"],
+  });
   panel.querySelector("#diagnose").onclick = () => {
     const view = panel.querySelector("pre");
     const times = report.searches.slice().sort((a, b) => a - b);

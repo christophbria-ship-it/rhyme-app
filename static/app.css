@@ -358,3 +358,12 @@ body.night .skip-link{color:var(--bg);background:var(--ink)}
     text-overflow: clip;
   }
 }
+
+
+/* Keep the closed rhyme-view disclosure compact; writing views preserve
+   the original diagnostics footer and editor-first geometry. */
+body[data-tab="rhymes"] main > #devicePanel:not([open]){
+  margin:0 0 4px;padding:0 2px;background:none;border:0;box-shadow:none;
+}
+main > #devicePanel > summary{min-height:48px;line-height:1.35;overflow-wrap:anywhere}
+body[data-tab="rhymes"] main > #devicePanel[open]{margin:0 0 12px}

@@ -1,0 +1,1036 @@
+{
+  "scope": "actual offline Chromium navigation and screenshots; not native A16 acceptance",
+  "baseline_commit": "343ddfda037cf75a6270fb9f0b5a3004d7df4da3",
+  "data_assets_unchanged": {
+    "primary": 121,
+    "phone": 121
+  },
+  "candidate_source_sha256": {
+    "static/device.js": "e5f127e9195bbe0756cee37497e03c260987bac6de09fa7c20d9e867af79fcb6",
+    "phone/static/device.js": "e5f127e9195bbe0756cee37497e03c260987bac6de09fa7c20d9e867af79fcb6",
+    "static/songsheet.js": "8f5249106111e3643c3ea71fc6d378cbebac174ce62feda5c6bf15c088c8fa19",
+    "phone/static/songsheet.js": "18cefba8db0602034e7aa979eeeb4a015ecdb7e81cb79a8af0282a7d8854c2e1",
+    "static/app.css": "78b6a60152d8eb8c1ead0924d2562321856bd7a70ac487e450d972e8339f8697"
+  },
+  "captures": {
+    "baseline": [
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "start",
+        "file": "primary-320-start.png",
+        "sha256": "fc540ffbb72bab14d36aaa03ca7b9084e86132bd5d67f0d7f4595325ddbcedeb",
+        "summary": {
+          "top": 2581.15625,
+          "bottom": 2629.15625,
+          "height": 48
+        },
+        "status": {
+          "top": 481.34375,
+          "bottom": 515.15625,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 425.34375,
+          "bottom": 473.34375,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "opened",
+        "file": "primary-320-opened.png",
+        "sha256": "0777addb72e2d7683facf204ccc59b2781457cd7994450b79b1d34530757628b",
+        "summary": {
+          "top": 3126.65625,
+          "bottom": 3174.65625,
+          "height": 48
+        },
+        "status": {
+          "top": -1559.65625,
+          "bottom": -1525.84375,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": -1615.65625,
+          "bottom": -1567.65625,
+          "height": 48
+        },
+        "rows": 72,
+        "scrollY": 2041,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "primary-320-unknown-with-bank.png",
+        "sha256": "3d1dbc8de1890c12817f9ae07c5fd43d812e710ec000454914f4760e0fdc1468",
+        "summary": {
+          "top": 1586.09375,
+          "bottom": 1634.09375,
+          "height": 48
+        },
+        "status": {
+          "top": 1430.875,
+          "bottom": 1487.5,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 479.34375,
+          "bottom": 1422.875,
+          "height": 943.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "start",
+        "file": "primary-360-start.png",
+        "sha256": "81dc0081b72eeadc7a6bf29b92c70c33f7dba7d9296bfc058bd76d64424c233b",
+        "summary": {
+          "top": 2575.5,
+          "bottom": 2623.5,
+          "height": 48
+        },
+        "status": {
+          "top": 475.6875,
+          "bottom": 509.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 419.6875,
+          "bottom": 467.6875,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "opened",
+        "file": "primary-360-opened.png",
+        "sha256": "cb3472cefb70420a7c620c59cd799a87506d93783fdb0a038dbf4fc510bcf207",
+        "summary": {
+          "top": 3019.40625,
+          "bottom": 3067.40625,
+          "height": 48
+        },
+        "status": {
+          "top": -1559.3125,
+          "bottom": -1525.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": -1615.3125,
+          "bottom": -1567.3125,
+          "height": 48
+        },
+        "rows": 72,
+        "scrollY": 2035,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "primary-360-unknown-with-bank.png",
+        "sha256": "ae2599c515906ed8812423354d9d6273b11f7e85380d9ddacc2154e07d5787d2",
+        "summary": {
+          "top": 1532.59375,
+          "bottom": 1580.59375,
+          "height": 48
+        },
+        "status": {
+          "top": 1402.171875,
+          "bottom": 1458.796875,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 473.6875,
+          "bottom": 1394.171875,
+          "height": 920.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "start",
+        "file": "phone-320-start.png",
+        "sha256": "b2bab8c1521a75cd8b427b2629f209d95e630fa607d08a38104826704ef14300",
+        "summary": {
+          "top": 2588.78125,
+          "bottom": 2633.578125,
+          "height": 44.796875
+        },
+        "status": {
+          "top": 490.171875,
+          "bottom": 523.984375,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 438.171875,
+          "bottom": 482.171875,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "opened",
+        "file": "phone-320-opened.png",
+        "sha256": "14add58ccbecbab9ae10262f9da0e1268d8276fc03a86c85362cb644bbe72c11",
+        "summary": {
+          "top": 3428.109375,
+          "bottom": 3472.90625,
+          "height": 44.796875
+        },
+        "status": {
+          "top": -3929.828125,
+          "bottom": -3896.015625,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": -3981.828125,
+          "bottom": -3937.828125,
+          "height": 44
+        },
+        "rows": 112,
+        "scrollY": 4420,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "phone-320-unknown-with-bank.png",
+        "sha256": "8078c7b6c79498ceda2d6d3bc2b2e4712db1a3f28cb61bdc2c55a944d0f1a05e",
+        "summary": {
+          "top": 1550.921875,
+          "bottom": 1595.71875,
+          "height": 44.796875
+        },
+        "status": {
+          "top": 1395.703125,
+          "bottom": 1452.328125,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 488.171875,
+          "bottom": 1387.703125,
+          "height": 899.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "start",
+        "file": "phone-360-start.png",
+        "sha256": "cd81a55de23daf0ac7fb6ff64af81887f3d0922bda2cb6038d15606aa84f2db9",
+        "summary": {
+          "top": 2579.125,
+          "bottom": 2623.921875,
+          "height": 44.796875
+        },
+        "status": {
+          "top": 480.515625,
+          "bottom": 514.328125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 428.515625,
+          "bottom": 472.515625,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "opened",
+        "file": "phone-360-opened.png",
+        "sha256": "859df2f7d599ea8b40d47521d7589f752f7dbbacc3241106323a2ae754f1d91a",
+        "summary": {
+          "top": 3023.03125,
+          "bottom": 3067.828125,
+          "height": 44.796875
+        },
+        "status": {
+          "top": -1554.484375,
+          "bottom": -1520.671875,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": -1606.484375,
+          "bottom": -1562.484375,
+          "height": 44
+        },
+        "rows": 72,
+        "scrollY": 2035,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "phone-360-unknown-with-bank.png",
+        "sha256": "2f7b5e6da0a94ba20dd5df46f7fbdcdb1164d6e650790b921aae2ef072d1e8e8",
+        "summary": {
+          "top": 1493.421875,
+          "bottom": 1538.21875,
+          "height": 44.796875
+        },
+        "status": {
+          "top": 1363,
+          "bottom": 1419.625,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 478.515625,
+          "bottom": 1355,
+          "height": 876.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      }
+    ],
+    "candidate": [
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "start",
+        "file": "primary-320-start.png",
+        "sha256": "c51faeee266988606447ca6acdedd5f98de53b8539ec03a7b947bc2bdaae3069",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 477.34375,
+          "bottom": 511.15625,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 511.15625,
+          "bottom": 559.15625,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "opened",
+        "file": "primary-320-opened.png",
+        "sha256": "e523089bd09376fa875d01eb9d7e0a5fc386037d0523390d653c1c330d9ad07d",
+        "summary": {
+          "top": 142.6875,
+          "bottom": 190.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 865.71875,
+          "bottom": 899.53125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 899.53125,
+          "bottom": 947.53125,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "primary-320-unknown-with-bank.png",
+        "sha256": "ccf1c10c8d17578a4c2813093da69e7e2ba35c973674e3b95748828a200c3100",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 477.34375,
+          "bottom": 533.96875,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 587.96875,
+          "bottom": 1531.5,
+          "height": 943.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "start",
+        "file": "primary-360-start.png",
+        "sha256": "6f1712168d2fd2a01da8b1c719b1a1cc9c7b15a2b67d9629a597ed755822fd86",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 471.6875,
+          "bottom": 505.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 505.5,
+          "bottom": 553.5,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "opened",
+        "file": "primary-360-opened.png",
+        "sha256": "c423351e0b05aec918779db04cadcb4f0a1755c085718a8204683050041d5f7b",
+        "summary": {
+          "top": 142.6875,
+          "bottom": 190.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 835.265625,
+          "bottom": 869.078125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 869.078125,
+          "bottom": 917.078125,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "primary-360-unknown-with-bank.png",
+        "sha256": "95a121885351f41bc8c71036af5f253d594ff92b098463a0bb7a13976e733599",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 471.6875,
+          "bottom": 528.3125,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 582.3125,
+          "bottom": 1502.796875,
+          "height": 920.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "start",
+        "file": "phone-320-start.png",
+        "sha256": "3e211469c7e763b1f40cf9bef6da1b52eb6802cfed4b14664950e254c9bd1dfb",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 490.171875,
+          "bottom": 523.984375,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 523.984375,
+          "bottom": 567.984375,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "opened",
+        "file": "phone-320-opened.png",
+        "sha256": "c01f444163baf167294c171538419bd816f08b7e7f7272b1c9eb506b06a17a0a",
+        "summary": {
+          "top": 170.515625,
+          "bottom": 218.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 876.140625,
+          "bottom": 909.953125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 909.953125,
+          "bottom": 953.953125,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "phone-320-unknown-with-bank.png",
+        "sha256": "28acd95188613143af919150e949d616dfdbe384035e085ddd3e3337aeabab05",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 490.171875,
+          "bottom": 546.796875,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 596.796875,
+          "bottom": 1496.328125,
+          "height": 899.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "start",
+        "file": "phone-360-start.png",
+        "sha256": "711bf2ff5f9e6dc7dbb2e7e66cfed449f20d8535420ad8c440c486e9b48b2abc",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 480.515625,
+          "bottom": 514.328125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 514.328125,
+          "bottom": 558.328125,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "opened",
+        "file": "phone-360-opened.png",
+        "sha256": "fb6ea5488c4cb2215cca41b27326a8ebbfb8f5fd711bd61aa4a1c627fe151a20",
+        "summary": {
+          "top": 170.515625,
+          "bottom": 218.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 841.6875,
+          "bottom": 875.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 875.5,
+          "bottom": 919.5,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "phone-360-unknown-with-bank.png",
+        "sha256": "7d761f2bc8bc9030aa0f4d823f88486104905a537fcdc1ac83ab2659746666ed",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 480.515625,
+          "bottom": 537.140625,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 587.140625,
+          "bottom": 1463.625,
+          "height": 876.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false
+      }
+    ]
+  },
+  "observations": [
+    "Baseline compact 320 opening diagnostics lands among automatically mounted ranks 63\u201374 without showing diagnostics; candidate shows the actual disclosure, pack estimate and report action near top without loading additional result rows.",
+    "Baseline unknown query with ten saved entries open shows the list but hides unknown-word status below the viewport; candidate shows the full query and unknown feedback first and retains all ten entries.",
+    "Initial candidate moved diagnostics to the top of every workspace; seven existing writer-first viewport tests failed, so the final variant keeps the same panel at the end of Line helper and Lyrics pad and relocates it only for Rhymes. Final rhyme measurements are unchanged as observed in all paired captures."
+  ],
+  "initial_candidate_captures": [
+    {
+      "format": "primary",
+      "width": 320,
+      "state": "start",
+      "file": "primary-320-start.png",
+      "sha256": "e3f034fc0ef8522ed8f22c5db2ace3c455856ab9fb91279879eb7c2adf9ff99d",
+      "summary": {
+        "top": 131.6875,
+        "bottom": 179.6875,
+        "height": 48
+      },
+      "status": {
+        "top": 477.34375,
+        "bottom": 511.15625,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 511.15625,
+        "bottom": 559.15625,
+        "height": 48
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    },
+    {
+      "format": "primary",
+      "width": 320,
+      "state": "opened",
+      "file": "primary-320-opened.png",
+      "sha256": "302d3cbd7d31307d49e5cf7ff78d2ee335102095f6c439610236d9314c2da7db",
+      "summary": {
+        "top": 142.6875,
+        "bottom": 190.6875,
+        "height": 48
+      },
+      "status": {
+        "top": 865.71875,
+        "bottom": 899.53125,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 899.53125,
+        "bottom": 947.53125,
+        "height": 48
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": true
+    },
+    {
+      "format": "primary",
+      "width": 320,
+      "state": "unknown-with-bank",
+      "file": "primary-320-unknown-with-bank.png",
+      "sha256": "ccf1c10c8d17578a4c2813093da69e7e2ba35c973674e3b95748828a200c3100",
+      "summary": {
+        "top": 131.6875,
+        "bottom": 179.6875,
+        "height": 48
+      },
+      "status": {
+        "top": 477.34375,
+        "bottom": 533.96875,
+        "height": 56.625
+      },
+      "bank": {
+        "top": 587.96875,
+        "bottom": 1531.5,
+        "height": 943.53125
+      },
+      "rows": 0,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    },
+    {
+      "format": "primary",
+      "width": 360,
+      "state": "start",
+      "file": "primary-360-start.png",
+      "sha256": "a444631cea9d8ba11d833db6d952a2514f58088b91d135c0610a5767aeb2dd3b",
+      "summary": {
+        "top": 131.6875,
+        "bottom": 179.6875,
+        "height": 48
+      },
+      "status": {
+        "top": 471.6875,
+        "bottom": 505.5,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 505.5,
+        "bottom": 553.5,
+        "height": 48
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    },
+    {
+      "format": "primary",
+      "width": 360,
+      "state": "opened",
+      "file": "primary-360-opened.png",
+      "sha256": "c423351e0b05aec918779db04cadcb4f0a1755c085718a8204683050041d5f7b",
+      "summary": {
+        "top": 142.6875,
+        "bottom": 190.6875,
+        "height": 48
+      },
+      "status": {
+        "top": 835.265625,
+        "bottom": 869.078125,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 869.078125,
+        "bottom": 917.078125,
+        "height": 48
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": true
+    },
+    {
+      "format": "primary",
+      "width": 360,
+      "state": "unknown-with-bank",
+      "file": "primary-360-unknown-with-bank.png",
+      "sha256": "95a121885351f41bc8c71036af5f253d594ff92b098463a0bb7a13976e733599",
+      "summary": {
+        "top": 131.6875,
+        "bottom": 179.6875,
+        "height": 48
+      },
+      "status": {
+        "top": 471.6875,
+        "bottom": 528.3125,
+        "height": 56.625
+      },
+      "bank": {
+        "top": 582.3125,
+        "bottom": 1502.796875,
+        "height": 920.484375
+      },
+      "rows": 0,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    },
+    {
+      "format": "phone/",
+      "width": 320,
+      "state": "start",
+      "file": "phone-320-start.png",
+      "sha256": "0555bcd8221b2fe10f1cb3def21473e53c5f2e17a25ba733b9a4ee4c9878ddeb",
+      "summary": {
+        "top": 159.515625,
+        "bottom": 207.515625,
+        "height": 48
+      },
+      "status": {
+        "top": 490.171875,
+        "bottom": 523.984375,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 523.984375,
+        "bottom": 567.984375,
+        "height": 44
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    },
+    {
+      "format": "phone/",
+      "width": 320,
+      "state": "opened",
+      "file": "phone-320-opened.png",
+      "sha256": "c01f444163baf167294c171538419bd816f08b7e7f7272b1c9eb506b06a17a0a",
+      "summary": {
+        "top": 170.515625,
+        "bottom": 218.515625,
+        "height": 48
+      },
+      "status": {
+        "top": 876.140625,
+        "bottom": 909.953125,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 909.953125,
+        "bottom": 953.953125,
+        "height": 44
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": true
+    },
+    {
+      "format": "phone/",
+      "width": 320,
+      "state": "unknown-with-bank",
+      "file": "phone-320-unknown-with-bank.png",
+      "sha256": "28acd95188613143af919150e949d616dfdbe384035e085ddd3e3337aeabab05",
+      "summary": {
+        "top": 159.515625,
+        "bottom": 207.515625,
+        "height": 48
+      },
+      "status": {
+        "top": 490.171875,
+        "bottom": 546.796875,
+        "height": 56.625
+      },
+      "bank": {
+        "top": 596.796875,
+        "bottom": 1496.328125,
+        "height": 899.53125
+      },
+      "rows": 0,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    },
+    {
+      "format": "phone/",
+      "width": 360,
+      "state": "start",
+      "file": "phone-360-start.png",
+      "sha256": "38aab0463b5091cd07751f0f4721daff6683f8d4fc4e30070fb6ea931fa785ae",
+      "summary": {
+        "top": 159.515625,
+        "bottom": 207.515625,
+        "height": 48
+      },
+      "status": {
+        "top": 480.515625,
+        "bottom": 514.328125,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 514.328125,
+        "bottom": 558.328125,
+        "height": 44
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    },
+    {
+      "format": "phone/",
+      "width": 360,
+      "state": "opened",
+      "file": "phone-360-opened.png",
+      "sha256": "fb6ea5488c4cb2215cca41b27326a8ebbfb8f5fd711bd61aa4a1c627fe151a20",
+      "summary": {
+        "top": 170.515625,
+        "bottom": 218.515625,
+        "height": 48
+      },
+      "status": {
+        "top": 841.6875,
+        "bottom": 875.5,
+        "height": 33.8125
+      },
+      "bank": {
+        "top": 875.5,
+        "bottom": 919.5,
+        "height": 44
+      },
+      "rows": 32,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": true
+    },
+    {
+      "format": "phone/",
+      "width": 360,
+      "state": "unknown-with-bank",
+      "file": "phone-360-unknown-with-bank.png",
+      "sha256": "7d761f2bc8bc9030aa0f4d823f88486104905a537fcdc1ac83ab2659746666ed",
+      "summary": {
+        "top": 159.515625,
+        "bottom": 207.515625,
+        "height": 48
+      },
+      "status": {
+        "top": 480.515625,
+        "bottom": 537.140625,
+        "height": 56.625
+      },
+      "bank": {
+        "top": 587.140625,
+        "bottom": 1463.625,
+        "height": 876.484375
+      },
+      "rows": 0,
+      "scrollY": 0,
+      "viewport": 800,
+      "overflow": false,
+      "bankCount": "10",
+      "diagnosticsOpen": false
+    }
+  ]
+}

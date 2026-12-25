@@ -305,4 +305,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 249 | 7.19 / 8.23 / 14.9 | Partial P355 — actual 25/40 baseline labels clipped, final 0/40, 48px minimum and verified draft/search navigation; all data unchanged. |
 
-| 250 | 7.15 / 14.9 | Reproduce long-results diagnostics access displacement and retained bank hiding search status; correct actual navigation without losing saved words, draft or results. |
+| 250 | 7.15 / 14.9 | Partial P356 — actual diagnostics/header displaced by 72–112 mounted rows and hidden status behind ten saved words; corrected both, preserving writer-first layout and existing panel/state. |
+
+| 251 | 17.94 / 17.96 / 17.99 | Verify serial progressing association transfers with an actual controlling service worker and server-paced link, cached offline replays, exact response membership and no external requests. |

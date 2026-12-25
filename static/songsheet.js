@@ -177,6 +177,9 @@ window.songSheet = (() => {
   });
   $("#filters").insertAdjacentHTML("beforebegin", '<div class="drawer"></div>');
   $(".drawer").append($("#filters"), $("#bankBox"), $("#historyBox"));
+  // The current query and any error/recovery controls must remain ahead
+  // of expanded saved words, search history and filter settings.
+  $(".drawer").before(status);
   $("#historyBox summary").firstChild.textContent = "Recent ";
   $("#bankBox summary").firstChild.textContent = "Saved ";
   const filtersGuide = document.createElement("p");
@@ -1154,8 +1157,8 @@ window.songSheet = (() => {
       options.textContent = "Offline data options";
       options.onclick = () => {
         panel.open = true;
-        panel.querySelector("summary")?.focus();
-        panel.scrollIntoView({block:"start"});
+        panel.querySelector("summary")?.focus({preventScroll:true});
+        panel.scrollIntoView({block:"start",behavior:"instant"});
       };
       box.append(" ", options);
     }
