@@ -1,0 +1,17 @@
+{
+  "parent": "a36eb606a2ebc0a8da05b1a4aef44814f1a63984",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14129,
+      "candidate_rows": 14129,
+      "changed": []
+    },
+    "phone/": {
+      "cases": 24,
+      "baseline_rows": 14129,
+      "candidate_rows": 14129,
+      "changed": []
+    }
+  }
+}

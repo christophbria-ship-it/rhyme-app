@@ -861,7 +861,10 @@ window.SoundSearch = (() => {
             record.freq >= 4.5 &&
             !W.lex.caseOnly.has(word)
           ) &&
-          !(o.names && record.conf === "dict" && W.lex.caseOnly.has(word))
+          !(o.names && W.lex.caseOnly.has(word) &&
+            (record.conf === "dict" || (record.conf === "derived" &&
+              W.lex.reviewedWords.get(word)?.names_only &&
+              W.lex.reviewedWords.get(word)?.possessive_of)))
         )
           continue;
         if (

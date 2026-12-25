@@ -16278,5 +16278,30 @@ def test_source_reviewed_personal_and_place_names_p378(browser,site_url,scope):
             if(a.rows.some(x=>x.word===w)||!b.rows.some(x=>x.word===w))throw Error("names opt-in "+w+" "+q);
           }
           for(const w of ["spake","sark","hong","overbought","sci-fi","farro"])if(W.lex.caseOnly.has(w))throw Error("ordinary word withheld "+w);
-          for(const w of ["mumbai's","dubai's","madrid's"])if(W.info.get(w).conf!=="derived"||W.lex.reviewedWords.has(w))throw Error("unverified confidence promotion "+w);
+          for(const w of ["mumbai's","dubai's","madrid's"])if(W.info.get(w).conf!=="derived"||W.lex.reviewedWords.get(w)?.possessive_of+"'s"!==w)throw Error("incorrect derived confidence or source "+w);
         }""",{"entries":entries,"queries":queries})
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_documented_proper_possessives_keep_derived_confidence_p379(browser,site_url,scope):
+    from pathlib import Path
+    source=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p379.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async source=>{
+          const {W}=soundData(),opts={kind:"Words",focus:"End rhyme",range:100};
+          const queries={"mumbai's":"survive","dubai's":"alive","madrid's":"forgive"};
+          for(const [w,e] of Object.entries(source.entries)){
+            const base=e.possessive_of,rec=W.info.get(w),root=W.info.get(base),review=W.lex.reviewedWords.get(w);
+            if(!rec||rec.conf!=="derived"||root.conf!=="dict"||!W.lex.caseOnly.has(base)||!W.lex.caseOnly.has(w)||
+              JSON.stringify(root.prons)!==JSON.stringify([source.base_phones[base].split(" ")])||
+              JSON.stringify(rec.prons)!==JSON.stringify([[...root.prons[0],"Z"]])||
+              JSON.stringify(rec.pos)!==JSON.stringify(["n"])||review.possessive_of!==base||review.display!==e.display)throw Error("derived name "+w);
+            const a=await SoundSearch.run(queries[w],opts),b=await SoundSearch.run(queries[w],{...opts,names:true});
+            if(a.rows.some(x=>x.word===w)||!b.rows.some(x=>x.word===w&&x.record.conf==="derived"))throw Error("derived names opt-in "+w);
+            const line=await (await fetch('api/line?'+new URLSearchParams({prev:'I remember '+queries[w],line:'I will never',names:'0',limit:'40'}))).json();
+            if(Object.values(line.suggestions).flat().some(x=>x.word===w))throw Error("default line name "+w);
+          }
+        }""",source)

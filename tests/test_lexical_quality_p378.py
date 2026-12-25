@@ -12,8 +12,11 @@ def test_p378_names_and_inventory(engine):
         assert local[w]==e and e["names_only"] and e["pos"]==["n"]
         assert engine.info[w]["prons"]==[e["phones"],*e.get("alternate_phones",[])]
         assert engine.info[w]["conf"]=="dict" and engine.info[w]["pos"]==["n"]
-    for w in s["held"]["derived_possessives"]["words"]:
-        assert w not in local and engine.info[w]["conf"]=="derived"
+    resolved=load("docs/lexical-quality-sources-p379.json")["entries"]
+    assert set(resolved)==set(s["held"]["derived_possessives"]["words"])
+    for w,e in resolved.items():
+        assert local[w]==e and e["possessive_of"]+"'s"==w
+        assert engine.info[w]["conf"]=="derived"
     d=load("docs/lexical-quality-parity-p378.json")
     assert d["index"]["words"]==251515 and d["index"]["pos_only_changes"]==27 and d["index"]["exact_posting_maps"]
     assert all(v["unchanged"]==115 for v in d["index"]["data_assets"].values())

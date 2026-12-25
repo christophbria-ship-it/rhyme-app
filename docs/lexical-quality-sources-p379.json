@@ -1,0 +1,52 @@
+{
+  "parent": "a36eb606a2ebc0a8da05b1a4aef44814f1a63984",
+  "entries": {
+    "mumbai's": {
+      "phones": "M UH2 M B AY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Mumbai's",
+      "names_only": true,
+      "meaning": "Possessive of the place name Mumbai.",
+      "source": "Official geographic reference; CMUdict base; WordNet case-only base; phonological possessive allomorph",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/BMB-Mumbai.html",
+      "possessive_of": "mumbai"
+    },
+    "dubai's": {
+      "phones": "D UW0 B AY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Dubai's",
+      "names_only": true,
+      "meaning": "Possessive of the place name Dubai.",
+      "source": "Official geographic reference; CMUdict base; WordNet case-only base; phonological possessive allomorph",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/united-arab-emirates.html",
+      "possessive_of": "dubai"
+    },
+    "madrid's": {
+      "phones": "M AH0 D R IH1 D Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Madrid's",
+      "names_only": true,
+      "meaning": "Possessive of the place name Madrid.",
+      "source": "Official geographic reference; CMUdict base; WordNet case-only base; phonological possessive allomorph",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/spain.html",
+      "possessive_of": "madrid"
+    }
+  },
+  "base_phones": {
+    "mumbai": "M UH2 M B AY1",
+    "dubai": "D UW0 B AY1",
+    "madrid": "M AH0 D R IH1 D"
+  },
+  "allomorph": "Existing source-backed proper base with one dictionary reading, add voiced Z to vowel or D; assert the already-derived record has exactly this reading, never change confidence.",
+  "phonology_source": "https://nou.edu.ng/coursewarecontent/ENG%20121.pdf#page=137",
+  "cross_check": "https://www.sciencedirect.com/science/article/abs/pii/S0010027707003009"
+}

@@ -9334,5 +9334,44 @@
     "meaning": "Possessive of the name Shanghai.",
     "source": "CMUdict; official geographic reference",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/china.html"
+  },
+  "mumbai's": {
+    "phones": "M UH2 M B AY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Mumbai's",
+    "names_only": true,
+    "meaning": "Possessive of the place name Mumbai.",
+    "source": "Official geographic reference; CMUdict base; WordNet case-only base; phonological possessive allomorph",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/BMB-Mumbai.html",
+    "possessive_of": "mumbai"
+  },
+  "dubai's": {
+    "phones": "D UW0 B AY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Dubai's",
+    "names_only": true,
+    "meaning": "Possessive of the place name Dubai.",
+    "source": "Official geographic reference; CMUdict base; WordNet case-only base; phonological possessive allomorph",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/united-arab-emirates.html",
+    "possessive_of": "dubai"
+  },
+  "madrid's": {
+    "phones": "M AH0 D R IH1 D Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Madrid's",
+    "names_only": true,
+    "meaning": "Possessive of the place name Madrid.",
+    "source": "Official geographic reference; CMUdict base; WordNet case-only base; phonological possessive allomorph",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/spain.html",
+    "possessive_of": "madrid"
   }
 }

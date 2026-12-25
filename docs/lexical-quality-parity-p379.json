@@ -1,0 +1,631 @@
+{
+  "parent": "a36eb606a2ebc0a8da05b1a4aef44814f1a63984",
+  "terms": [
+    "dubai's",
+    "madrid's",
+    "mumbai's"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "5cadfb3793054063ebe6b42478f41051fd63056dced7b5ef3758a7cf925d5aaa",
+      "line_after": "9d50ed5fb7a22652c42f7a8ded9ed3e8ca775883b3cf2eb4c2a746f62551edd7",
+      "rhyme_before": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "rhyme_after": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "line_deltas": [
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 33,
+              "row": {
+                "word": "madrid's",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 38,
+              "new_index": 31,
+              "before": {
+                "word": "madrid's",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "madrid's",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 30,
+              "before": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 33,
+              "new_index": 31,
+              "before": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 30,
+              "before": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 33,
+              "new_index": 31,
+              "before": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [],
+      "fallback": [],
+      "removed_names": {
+        "madrid's": 1,
+        "dubai's": 2,
+        "mumbai's": 2
+      },
+      "optin_line_names": [
+        "dubai's",
+        "madrid's",
+        "mumbai's"
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "5cadfb3793054063ebe6b42478f41051fd63056dced7b5ef3758a7cf925d5aaa",
+      "line_after": "9d50ed5fb7a22652c42f7a8ded9ed3e8ca775883b3cf2eb4c2a746f62551edd7",
+      "rhyme_before": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "rhyme_after": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "line_deltas": [
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 33,
+              "row": {
+                "word": "madrid's",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 38,
+              "new_index": 31,
+              "before": {
+                "word": "madrid's",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "madrid's",
+                "syllables": 2,
+                "freq": 2.79,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 30,
+              "before": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 33,
+              "new_index": 31,
+              "before": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 32,
+              "new_index": 30,
+              "before": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "dubai's",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 33,
+              "new_index": 31,
+              "before": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "mumbai's",
+                "syllables": 2,
+                "freq": 2.3,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [],
+      "fallback": [],
+      "removed_names": {
+        "madrid's": 1,
+        "dubai's": 2,
+        "mumbai's": 2
+      },
+      "optin_line_names": [
+        "dubai's",
+        "madrid's",
+        "mumbai's"
+      ]
+    }
+  },
+  "index": {
+    "words": 251515,
+    "exact_posting_maps": true,
+    "pos_only_changes": 3,
+    "data_assets": {
+      "primary": {
+        "unchanged": 118,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-4.json"
+        ]
+      },
+      "phone/": {
+        "unchanged": 118,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-4.json"
+        ]
+      }
+    }
+  },
+  "leads": {
+    "before": 327,
+    "after": 324,
+    "new_unclassified": [],
+    "other_no_longer_in_cohort": [],
+    "default_suggestions_before": 3224,
+    "default_suggestions_after": 3219
+  },
+  "server_default_line_parity": {
+    "cases_each": 64,
+    "candidate_exact": true,
+    "baseline_exact_at_p378": true
+  },
+  "actual_optin_probe": "derived-name-optin-p379.json"
+}

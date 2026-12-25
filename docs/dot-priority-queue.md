@@ -347,4 +347,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 270 | 9.3 / 9.9 / 17.99 | Partial P378 — 27 sourced proper forms, 33 default occurrences removed; all explicitly searchable, 338→327 unclassified; 9 browser/453 core. |
 
-| 271 | 9.3 / 9.9 / 17.99 | Review three specifically derived geographic possessives against documented base names and spoken allomorph; preserve derived confidence and Names access or leave explicitly held. |
+| 271 | 9.3 / 9.9 / 17.99 | Partial P379 — three source-confirmed derived possessives, fixed verified Names opt-in omission; exact 20 broad/strict controls and unchanged posting maps; 9 browser/456 core. |
+
+| 272 | Owner-private preview update | Pin exact fully green P375 and independently validate same-origin upgrade, preserve private access and AI, keep development and public main separate. |

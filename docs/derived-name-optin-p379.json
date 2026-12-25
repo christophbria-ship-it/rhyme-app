@@ -1,0 +1,1504 @@
+{
+  "baseline": {
+    "primary": [
+      {
+        "q": "survive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "controls": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "controls": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "controls": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": true,
+        "count": 1176,
+        "hash": "f52e62bde4828f81b36d75426d4ef10cf8b63552553f106975a0fa10450d6ba1",
+        "controls": "f52e62bde4828f81b36d75426d4ef10cf8b63552553f106975a0fa10450d6ba1",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "controls": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "controls": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "controls": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": true,
+        "count": 1176,
+        "hash": "b60c272d13ee4ab70456948d6174d95bcbea5fda9a01723343facc6b052bb42e",
+        "controls": "b60c272d13ee4ab70456948d6174d95bcbea5fda9a01723343facc6b052bb42e",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": false,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": true,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": false,
+        "count": 1521,
+        "hash": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "controls": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": true,
+        "count": 1603,
+        "hash": "34d39564f51764ca92c9b828a5f953e02a18dbfdeb3518acc09a8663bbbe4889",
+        "controls": "34d39564f51764ca92c9b828a5f953e02a18dbfdeb3518acc09a8663bbbe4889",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": false,
+        "count": 102,
+        "hash": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "controls": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": true,
+        "count": 104,
+        "hash": "2e2203d1d78b2d8810e5c0fe7b419a3a5487bf987de10e598c7d8bd061e17b10",
+        "controls": "2e2203d1d78b2d8810e5c0fe7b419a3a5487bf987de10e598c7d8bd061e17b10",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": false,
+        "count": 2035,
+        "hash": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "controls": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": true,
+        "count": 2125,
+        "hash": "0c1b356e927868d7a6a122da4c5b431f7db3f0c5e86f53adfde9741378d1f337",
+        "controls": "0c1b356e927868d7a6a122da4c5b431f7db3f0c5e86f53adfde9741378d1f337",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": false,
+        "count": 15,
+        "hash": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "controls": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": true,
+        "count": 16,
+        "hash": "94c31b651fc26c0844da4938edabb90039252ebb5fe38d645c06c258f6e90526",
+        "controls": "94c31b651fc26c0844da4938edabb90039252ebb5fe38d645c06c258f6e90526",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": false,
+        "count": 1676,
+        "hash": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "controls": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": true,
+        "count": 1755,
+        "hash": "2c1c25806134d2e2babb4fa991679b47a78ac90e595816adee3f7d73c032ecfc",
+        "controls": "2c1c25806134d2e2babb4fa991679b47a78ac90e595816adee3f7d73c032ecfc",
+        "targets": []
+      }
+    ],
+    "phone/": [
+      {
+        "q": "survive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "controls": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "controls": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "controls": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": true,
+        "count": 1176,
+        "hash": "f52e62bde4828f81b36d75426d4ef10cf8b63552553f106975a0fa10450d6ba1",
+        "controls": "f52e62bde4828f81b36d75426d4ef10cf8b63552553f106975a0fa10450d6ba1",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "controls": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "controls": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "controls": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": true,
+        "count": 1176,
+        "hash": "b60c272d13ee4ab70456948d6174d95bcbea5fda9a01723343facc6b052bb42e",
+        "controls": "b60c272d13ee4ab70456948d6174d95bcbea5fda9a01723343facc6b052bb42e",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": false,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": true,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": false,
+        "count": 1521,
+        "hash": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "controls": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": true,
+        "count": 1603,
+        "hash": "34d39564f51764ca92c9b828a5f953e02a18dbfdeb3518acc09a8663bbbe4889",
+        "controls": "34d39564f51764ca92c9b828a5f953e02a18dbfdeb3518acc09a8663bbbe4889",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": false,
+        "count": 102,
+        "hash": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "controls": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": true,
+        "count": 104,
+        "hash": "2e2203d1d78b2d8810e5c0fe7b419a3a5487bf987de10e598c7d8bd061e17b10",
+        "controls": "2e2203d1d78b2d8810e5c0fe7b419a3a5487bf987de10e598c7d8bd061e17b10",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": false,
+        "count": 2035,
+        "hash": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "controls": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": true,
+        "count": 2125,
+        "hash": "0c1b356e927868d7a6a122da4c5b431f7db3f0c5e86f53adfde9741378d1f337",
+        "controls": "0c1b356e927868d7a6a122da4c5b431f7db3f0c5e86f53adfde9741378d1f337",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": false,
+        "count": 15,
+        "hash": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "controls": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": true,
+        "count": 16,
+        "hash": "94c31b651fc26c0844da4938edabb90039252ebb5fe38d645c06c258f6e90526",
+        "controls": "94c31b651fc26c0844da4938edabb90039252ebb5fe38d645c06c258f6e90526",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": false,
+        "count": 1676,
+        "hash": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "controls": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": true,
+        "count": 1755,
+        "hash": "2c1c25806134d2e2babb4fa991679b47a78ac90e595816adee3f7d73c032ecfc",
+        "controls": "2c1c25806134d2e2babb4fa991679b47a78ac90e595816adee3f7d73c032ecfc",
+        "targets": []
+      }
+    ]
+  },
+  "candidate": {
+    "primary": [
+      {
+        "q": "survive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "controls": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "controls": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "controls": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": true,
+        "count": 1178,
+        "hash": "f31412702fec4d310e06dd5e5d46da64a717f757134218d36dc84b094075f3d5",
+        "controls": "f52e62bde4828f81b36d75426d4ef10cf8b63552553f106975a0fa10450d6ba1",
+        "targets": [
+          {
+            "index": 79,
+            "row": [
+              "dubai's",
+              73,
+              78.2805,
+              "Family",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "S",
+                "ER0",
+                "V",
+                "AY1",
+                "V"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 168,
+            "row": [
+              "mumbai's",
+              73,
+              75.105,
+              "Family",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "S",
+                "ER0",
+                "V",
+                "AY1",
+                "V"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "controls": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "controls": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "controls": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": true,
+        "count": 1178,
+        "hash": "38e5a0e6b9d019753da42db3f2e607748924ba3a79212d66ebf5303578e22323",
+        "controls": "b60c272d13ee4ab70456948d6174d95bcbea5fda9a01723343facc6b052bb42e",
+        "targets": [
+          {
+            "index": 79,
+            "row": [
+              "dubai's",
+              73,
+              78.2805,
+              "Family",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AH0",
+                "L",
+                "AY1",
+                "V"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 168,
+            "row": [
+              "mumbai's",
+              73,
+              75.105,
+              "Family",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AH0",
+                "L",
+                "AY1",
+                "V"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": false,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": true,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": false,
+        "count": 1521,
+        "hash": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "controls": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": true,
+        "count": 1604,
+        "hash": "d2bccb74949d0ed52367f2834c15342c22ab0d166fa7fe02215000766ec60f00",
+        "controls": "34d39564f51764ca92c9b828a5f953e02a18dbfdeb3518acc09a8663bbbe4889",
+        "targets": [
+          {
+            "index": 173,
+            "row": [
+              "madrid's",
+              47,
+              52.7665,
+              "Slant",
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "F",
+                "ER0",
+                "G",
+                "IH1",
+                "V"
+              ],
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": false,
+        "count": 102,
+        "hash": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "controls": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": true,
+        "count": 106,
+        "hash": "d0022ed6b2dba7b8c06388f8eed1ea0a4f3a5539b3421e4b3e8b1d228281ee14",
+        "controls": "2e2203d1d78b2d8810e5c0fe7b419a3a5487bf987de10e598c7d8bd061e17b10",
+        "targets": [
+          {
+            "index": 95,
+            "row": [
+              "dubai's",
+              100,
+              104.2805,
+              "Perfect",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 98,
+            "row": [
+              "mumbai's",
+              100,
+              104.105,
+              "Perfect",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": false,
+        "count": 2035,
+        "hash": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "controls": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": true,
+        "count": 2127,
+        "hash": "55d639a6ee019d1af5a1cb1fbe8775dc1c8c5a4d888809e8b03e5b619935b033",
+        "controls": "0c1b356e927868d7a6a122da4c5b431f7db3f0c5e86f53adfde9741378d1f337",
+        "targets": [
+          {
+            "index": 95,
+            "row": [
+              "dubai's",
+              100,
+              104.2805,
+              "Perfect",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 98,
+            "row": [
+              "mumbai's",
+              100,
+              104.105,
+              "Perfect",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": false,
+        "count": 15,
+        "hash": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "controls": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": true,
+        "count": 17,
+        "hash": "83dd6502fc43996bcfa71bfdcb01c68abb9f75da607a903402444c7e583d7dc9",
+        "controls": "94c31b651fc26c0844da4938edabb90039252ebb5fe38d645c06c258f6e90526",
+        "targets": [
+          {
+            "index": 14,
+            "row": [
+              "madrid's",
+              100,
+              104.7665,
+              "Perfect",
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "K",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": false,
+        "count": 1676,
+        "hash": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "controls": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": true,
+        "count": 1756,
+        "hash": "dea2c1f9956f1a4085b1246d2362b185bfc2d438880b3d9264ee4639cf409cf6",
+        "controls": "2c1c25806134d2e2babb4fa991679b47a78ac90e595816adee3f7d73c032ecfc",
+        "targets": [
+          {
+            "index": 14,
+            "row": [
+              "madrid's",
+              100,
+              104.7665,
+              "Perfect",
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "K",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "phone/": [
+      {
+        "q": "survive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "controls": "b3c60390dfe420d5f846ed0f3133e0d7af8bb96aa8e523231300f55a1faea34d",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "controls": "c27c760a05eb1f5a075b7b849d3b38577ab3a2e543c63c0ef44fa3f8da4567d4",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "controls": "56c61e603cefbc3dfaf4557ad301ce080f28c79f19930822a92e718ca507f464",
+        "targets": []
+      },
+      {
+        "q": "survive",
+        "range": 100,
+        "names": true,
+        "count": 1178,
+        "hash": "f31412702fec4d310e06dd5e5d46da64a717f757134218d36dc84b094075f3d5",
+        "controls": "f52e62bde4828f81b36d75426d4ef10cf8b63552553f106975a0fa10450d6ba1",
+        "targets": [
+          {
+            "index": 79,
+            "row": [
+              "dubai's",
+              73,
+              78.2805,
+              "Family",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "S",
+                "ER0",
+                "V",
+                "AY1",
+                "V"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 168,
+            "row": [
+              "mumbai's",
+              73,
+              75.105,
+              "Family",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "S",
+                "ER0",
+                "V",
+                "AY1",
+                "V"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": false,
+        "count": 17,
+        "hash": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "controls": "871209f44f7b4a6ad14a3616993032ac8e53bec928951c8cfb5468b581b4ef62",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 0,
+        "names": true,
+        "count": 18,
+        "hash": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "controls": "56bb25a40defa98cff9baf7e763ba64de698efbb68b068b0f67858fa44e16245",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": false,
+        "count": 1127,
+        "hash": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "controls": "f522c6b8ba91bf0c817bb514df6d8fdd6325c305e9164665650d3c14e80c5dfc",
+        "targets": []
+      },
+      {
+        "q": "alive",
+        "range": 100,
+        "names": true,
+        "count": 1178,
+        "hash": "38e5a0e6b9d019753da42db3f2e607748924ba3a79212d66ebf5303578e22323",
+        "controls": "b60c272d13ee4ab70456948d6174d95bcbea5fda9a01723343facc6b052bb42e",
+        "targets": [
+          {
+            "index": 79,
+            "row": [
+              "dubai's",
+              73,
+              78.2805,
+              "Family",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AH0",
+                "L",
+                "AY1",
+                "V"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 168,
+            "row": [
+              "mumbai's",
+              73,
+              75.105,
+              "Family",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AH0",
+                "L",
+                "AY1",
+                "V"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": false,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 0,
+        "names": true,
+        "count": 7,
+        "hash": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "controls": "aa9e9a48d47768f47465172c723dbef340ea6ed90f74411087a4496b4b8a3321",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": false,
+        "count": 1521,
+        "hash": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "controls": "54318ba899d6a156d4370c90f0f15ea3a5ce2e54c14f81c59a2b99ebb18ccbe5",
+        "targets": []
+      },
+      {
+        "q": "forgive",
+        "range": 100,
+        "names": true,
+        "count": 1604,
+        "hash": "d2bccb74949d0ed52367f2834c15342c22ab0d166fa7fe02215000766ec60f00",
+        "controls": "34d39564f51764ca92c9b828a5f953e02a18dbfdeb3518acc09a8663bbbe4889",
+        "targets": [
+          {
+            "index": 173,
+            "row": [
+              "madrid's",
+              47,
+              52.7665,
+              "Slant",
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "F",
+                "ER0",
+                "G",
+                "IH1",
+                "V"
+              ],
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": false,
+        "count": 102,
+        "hash": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "controls": "d2733259bd5e9696ebf901d340a2ef42ba8d1a5eff784c36fb88ac5a7ce1bfb2",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 0,
+        "names": true,
+        "count": 106,
+        "hash": "d0022ed6b2dba7b8c06388f8eed1ea0a4f3a5539b3421e4b3e8b1d228281ee14",
+        "controls": "2e2203d1d78b2d8810e5c0fe7b419a3a5487bf987de10e598c7d8bd061e17b10",
+        "targets": [
+          {
+            "index": 95,
+            "row": [
+              "dubai's",
+              100,
+              104.2805,
+              "Perfect",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 98,
+            "row": [
+              "mumbai's",
+              100,
+              104.105,
+              "Perfect",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": false,
+        "count": 2035,
+        "hash": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "controls": "9e2911eb8302952d995c50833c0bbfdb0c7adc536944a0282434a7169ca9d013",
+        "targets": []
+      },
+      {
+        "q": "eyes",
+        "range": 100,
+        "names": true,
+        "count": 2127,
+        "hash": "55d639a6ee019d1af5a1cb1fbe8775dc1c8c5a4d888809e8b03e5b619935b033",
+        "controls": "0c1b356e927868d7a6a122da4c5b431f7db3f0c5e86f53adfde9741378d1f337",
+        "targets": [
+          {
+            "index": 95,
+            "row": [
+              "dubai's",
+              100,
+              104.2805,
+              "Perfect",
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "D",
+                "UW0",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          },
+          {
+            "index": 98,
+            "row": [
+              "mumbai's",
+              100,
+              104.105,
+              "Perfect",
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              [
+                "AY1",
+                "Z"
+              ],
+              [
+                "M",
+                "UH2",
+                "M",
+                "B",
+                "AY1",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": false,
+        "count": 15,
+        "hash": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "controls": "c233474404d18c32da8766858899348b5777c00caa1f2836eec4de0188fe6d5a",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 0,
+        "names": true,
+        "count": 17,
+        "hash": "83dd6502fc43996bcfa71bfdcb01c68abb9f75da607a903402444c7e583d7dc9",
+        "controls": "94c31b651fc26c0844da4938edabb90039252ebb5fe38d645c06c258f6e90526",
+        "targets": [
+          {
+            "index": 14,
+            "row": [
+              "madrid's",
+              100,
+              104.7665,
+              "Perfect",
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "K",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": false,
+        "count": 1676,
+        "hash": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "controls": "18942630540101e81aa17bd36f15bcac80e081fe6b55da446962bae4c2a5e3e1",
+        "targets": []
+      },
+      {
+        "q": "kids",
+        "range": 100,
+        "names": true,
+        "count": 1756,
+        "hash": "dea2c1f9956f1a4085b1246d2362b185bfc2d438880b3d9264ee4639cf409cf6",
+        "controls": "2c1c25806134d2e2babb4fa991679b47a78ac90e595816adee3f7d73c032ecfc",
+        "targets": [
+          {
+            "index": 14,
+            "row": [
+              "madrid's",
+              100,
+              104.7665,
+              "Perfect",
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "K",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              [
+                "M",
+                "AH0",
+                "D",
+                "R",
+                "IH1",
+                "D",
+                "Z"
+              ],
+              "derived",
+              [
+                "n"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

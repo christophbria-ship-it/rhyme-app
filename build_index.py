@@ -256,7 +256,7 @@ def build():
         prons[word] = [reading.split()]
         conf[word] = "dict"
     for word, entry in DOCUMENTED_WORDS.items():
-        if "plural_of" in entry or "spelling_of" in entry or "past_of" in entry:
+        if "plural_of" in entry or "spelling_of" in entry or "past_of" in entry or "possessive_of" in entry:
             continue
         readings = [entry["phones"], *entry.get("alternate_phones", ())]
         if conf.get(word) != "dict":
@@ -287,6 +287,25 @@ def build():
                 prons[base].remove(moved)
             if not prons[base]:
                 raise ValueError(f"Missing lowercase reading for {base}")
+    # Review a source-backed proper possessive without upgrading a derived
+    # reading to dictionary confidence or retagging its already-known base.
+    with open(os.path.join(D, "wordnet", "case_only.txt"), encoding="utf-8") as source:
+        proper_bases = {line.strip() for line in source if line.strip()}
+    for word, entry in DOCUMENTED_WORDS.items():
+        base = entry.get("possessive_of")
+        if not base:
+            continue
+        if (word != base + "'s" or base not in proper_bases or conf.get(base) != "dict"
+                or not entry.get("names_only") or conf.get(word) != "derived"
+                or entry.get("alternate_phones") or len(prons[base]) != 1):
+            raise ValueError(f"Review proper possessive base for {word}")
+        base_phones = prons[base][0]
+        # The three reviewed bases end in a vowel or the voiced stop /d/.
+        if not (is_v(base_phones[-1]) or base_phones[-1] == "D"):
+            raise ValueError(f"Review proper possessive allomorph for {word}")
+        reading = base_phones + ["Z"]
+        if prons[word] != [reading] or entry["phones"].split() != reading:
+            raise ValueError(f"Review existing derived possessive reading for {word}")
     for word, entry in DOCUMENTED_WORDS.items():
         base = entry.get("plural_of") or entry.get("spelling_of") or entry.get("past_of")
         if not base:
