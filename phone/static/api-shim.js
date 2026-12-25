@@ -11,9 +11,21 @@ for(const p of [...VOWELS,...Object.keys(FAM)]){
 const strip=p=>typeof p==="string"?(STRIPPED[p]??p.replace(/\d/g,"")):p.replace(/\d/g,""),isV=p=>VOWELS.has(strip(p)),SLANT_MIN=0.6,WORD_RE=/^[a-zà-öø-ÿ][a-zà-öø-ÿ'.\-]{0,44}$/;
 function tail(ph){for(const m of["1","2"]){let i=-1;ph.forEach((p,j)=>{if(p.endsWith(m))i=j});if(i>=0)return ph.slice(i)}
   let i=-1;ph.forEach((p,j)=>{if(isV(p))i=j});return i>=0?ph.slice(i):ph}
-function keys(ph){const raw=tail(ph),t=raw.map(strip),stressed=raw.some(p=>/[12]$/.test(p));
-  return{perfect:t.join(" "),family:t.map(p=>VOWELS.has(p)?p:(FAM[p]||p)).join(" "),
-    asson:(stressed?"":"u:")+t.filter(p=>VOWELS.has(p)).join(" "),conson:t.map(p=>VOWELS.has(p)?"*":p).join(" ")}}
+function keys(ph){
+  const raw=tail(ph);
+  let perfect="",family="",asson="",conson="",stressed=false;
+  for(let i=0;i<raw.length;i++){
+    const gap=i?" ":"";
+    if(!(i in raw)){perfect+=gap;family+=gap;conson+=gap;continue}
+    const token=raw[i],p=strip(token),vowel=VOWELS.has(p);
+    if(!stressed&&/[12]$/.test(token))stressed=true;
+    perfect+=gap+p;
+    family+=gap+(vowel?p:(FAM[p]||p));
+    conson+=gap+(vowel?"*":p);
+    if(vowel)asson+=(asson?" ":"")+p;
+  }
+  return{perfect,family,asson:(stressed?"":"u:")+asson,conson}
+}
 function segments(ph){const s=[];for(const p of tail(ph).map(strip)){if(VOWELS.has(p))s.push([]);else if(s.length)s[s.length-1].push(p)}return s}
 // Called only for matching vowel sequences.
 function oneInnerCodaChange(a,b){if(!a.length||a.length!==b.length||a.slice(0,-1).some((x,i)=>x.join(' ')!==b[i].join(' ')))return false;

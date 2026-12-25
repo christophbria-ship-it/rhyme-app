@@ -14573,3 +14573,30 @@ def test_compact_coda_score_matches_frozen_reference_p315(browser,site_url):
           return {real,tested,nonzero}
         }''')
         assert result["real"]>=13139 and result["tested"]>=15257 and result["nonzero"]>=136
+
+
+def test_compact_keys_match_frozen_reference_p316(browser,site_url):
+    from pathlib import Path
+    reference=(Path(__file__).parent/"fixtures/key-reference-p315.js").read_text()
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+"phone/?w=hello")
+        expect(page.locator("#status strong")).to_have_text("hello",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate('''()=>{
+          const {W,keys:actual,tail,strip}=soundData();
+          '''+reference+'''
+          let count=0;
+          function check(ph){
+            const expected=keys(ph),got=actual(ph);
+            if(JSON.stringify(expected)!==JSON.stringify(got))throw Error(JSON.stringify({ph,expected,got}));
+            count++;
+          }
+          for(const word of W.words)for(const ph of W.info.get(word).prons)check(ph);
+          const corpusCount=count;
+          for(const ph of [[],["R"],["AA0"],["AA1"],["AA2"],["AA1","N","EH2","T"],["AA2","N","EH1","T"],["AA0","N","EH0"],["K","AA","T"],[""],["A1B2","N","AH3"],["AA1","R T"],["AH1",,"T"],["AH0",,"T"],[,],["AH2","N",""],["__proto__"],["constructor"],["AH٠","R"],["AH12","N"]])check(ph);
+          return {corpusCount,count};
+        }''')
+        assert result["corpusCount"]>=260830
+        assert result["count"]==result["corpusCount"]+20
