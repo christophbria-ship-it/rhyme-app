@@ -236,4 +236,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 197 | 13.2 | Completed P303 — fresh 96 warm and six cold proxy outcomes across three paired trials; actual adverse latency retained, three evidence checks+352 core. Identification only, correction gates remain open. |
 | 198 | 13.3 | Completed P304 — actual P238 absent phone ranking controls, 84 matched historical output comparisons; current offline ranking and curated lookup checks pass (3 proof+15 static+353 core). Identification only. |
 | 199 | 13.4 | Completed P305 — actual 10 pre-fix punctuation failures, 3 copy and 4 opt-out defects verified; 3 evidence+24 current regressions+354 core. Identification only. |
-| 200 | 13.5 | Identify independently measurable current phone latency improvement opportunity with real engine/UI phase profile; no claim speed target achieved. |
+| 200 | 13.5 | Completed P306 — 96 paired current profiled searches; actual phone position-capture bottleneck identified in all three trials, storage writes not cause. 3 evidence+355 core, speed gate open. |
+| 201 | 10.3 / 12.38 / 7.36 | Test selective top-of-page changed-query compact persistence without synchronous post-render layout; preserve exact navigation/scroll and reject adverse speed alternatives. |
