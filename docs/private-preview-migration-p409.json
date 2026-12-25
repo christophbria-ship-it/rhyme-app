@@ -1,0 +1,246 @@
+[
+  {
+    "scope": "root",
+    "trial": 1,
+    "old_version": "c4add869d52d",
+    "new_version": "aed8e2bae615",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "c0044e0e4e0f7f55ea315e91d0d6ce486cc53a90713663318c3283cf7f72a79b",
+      "data/words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021",
+      "data/words-1.json": "65836b7f378b4a3c5ce301960ea67b4a3df6fa5c971712b485b556f6a1315cd7",
+      "data/words-2.json": "bd04f7608f7de9b201bf6926059a329dca840a538a4823d8af374959b5df2760",
+      "data/words-3.json": "022e9e9d1838efa3a42deee5a671758cf6b3e4e8422fd74ce8faa139075d5274",
+      "data/manifest.json": "4883f86662920d3d19334f1f5fa922e489acbc7cd21dd9311bbcb3fb20e48d68",
+      "manifest.webmanifest": "594c40b0b59226add1344858c92e53882ef686f3623bc23371109cf362a492d4",
+      "api-shim.js": "4c8ee419891c91151add45f915ae93889991ef094edf01cca227f54318185932",
+      "songsheet.js": "afb620132f820a8fbba1ed219d7ad5b5b9da100870de81c9305a818fb6ae2789"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-aed8e2bae615"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "3a44f1c7574b5771d77e71ba8cff6bbcf4c96934c2e1d396e288b94f775d714c",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "570b01cee11453dfe2b3c63b9d6940665657154a91c9e8d044fe57c35ff1d2ea",
+      "manifest.webmanifest": "64fc2cc072e2d691eb814735693f77b1251556177c48af49b6528e541a37add7",
+      "api-shim.js": "f72edd88f3ad399ab4c09b751b7de24587dd4869ae149a6a0f1fe14c7e653e2b",
+      "songsheet.js": "51f21ae98af2fd37107d35fa33a2e28bf039d3cf70a6dd2d6e5e6277d8fef389"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "phone/",
+    "trial": 1,
+    "old_version": "8c921cd34255",
+    "new_version": "c113a6e46119",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "11b88dc5f3fcd03fd471930fee5881e1305c12827048a71a973bbca3f9934eb8",
+      "data/words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021",
+      "data/words-1.json": "65836b7f378b4a3c5ce301960ea67b4a3df6fa5c971712b485b556f6a1315cd7",
+      "data/words-2.json": "bd04f7608f7de9b201bf6926059a329dca840a538a4823d8af374959b5df2760",
+      "data/words-3.json": "022e9e9d1838efa3a42deee5a671758cf6b3e4e8422fd74ce8faa139075d5274",
+      "data/manifest.json": "6e67977ee8737e4e062e0bb685a1a2a234567dd4d61a4d9d5a512b2630c7030a",
+      "manifest.webmanifest": "d5353083d6a83935c10539ec67da59426e775a65d5128f84e75b0ec2801a51fa",
+      "api-shim.js": "b40ee03d34b64d0876e24baa8495891e9dff5ea3fd264a234f5ba506b59d5d6a",
+      "songsheet.js": "e4facd95595dbe4f52c43ee608dbb9c5850149a8b3416ba3d804ba01c5f81dc7"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "phone-rhymer-c113a6e46119"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "88401c8d3bbf66615c6165576563bc6cdf0fb7871922187835d0d773c7efea21",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "1bc9ccd56f18c8cc4955cb649217327b4547719c042cbade8a49c40b537f653d",
+      "manifest.webmanifest": "00454795db3636c70a49bb19be095188c57c88b403e1d96c8eb383458d8d4407",
+      "api-shim.js": "6c84ba040829a184ab8cfea20511af21520445739b110f70a55425bc46c4b57e",
+      "songsheet.js": "201cd2c30476ba417703b2aa6ba7032b8d02a8d88da27dd880e7fe0a64afcc79"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "root",
+    "trial": 2,
+    "old_version": "c4add869d52d",
+    "new_version": "aed8e2bae615",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "c0044e0e4e0f7f55ea315e91d0d6ce486cc53a90713663318c3283cf7f72a79b",
+      "data/words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021",
+      "data/words-1.json": "65836b7f378b4a3c5ce301960ea67b4a3df6fa5c971712b485b556f6a1315cd7",
+      "data/words-2.json": "bd04f7608f7de9b201bf6926059a329dca840a538a4823d8af374959b5df2760",
+      "data/words-3.json": "022e9e9d1838efa3a42deee5a671758cf6b3e4e8422fd74ce8faa139075d5274",
+      "data/manifest.json": "4883f86662920d3d19334f1f5fa922e489acbc7cd21dd9311bbcb3fb20e48d68",
+      "manifest.webmanifest": "594c40b0b59226add1344858c92e53882ef686f3623bc23371109cf362a492d4",
+      "api-shim.js": "4c8ee419891c91151add45f915ae93889991ef094edf01cca227f54318185932",
+      "songsheet.js": "afb620132f820a8fbba1ed219d7ad5b5b9da100870de81c9305a818fb6ae2789"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-aed8e2bae615"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "3a44f1c7574b5771d77e71ba8cff6bbcf4c96934c2e1d396e288b94f775d714c",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "570b01cee11453dfe2b3c63b9d6940665657154a91c9e8d044fe57c35ff1d2ea",
+      "manifest.webmanifest": "64fc2cc072e2d691eb814735693f77b1251556177c48af49b6528e541a37add7",
+      "api-shim.js": "f72edd88f3ad399ab4c09b751b7de24587dd4869ae149a6a0f1fe14c7e653e2b",
+      "songsheet.js": "51f21ae98af2fd37107d35fa33a2e28bf039d3cf70a6dd2d6e5e6277d8fef389"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "phone/",
+    "trial": 2,
+    "old_version": "8c921cd34255",
+    "new_version": "c113a6e46119",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "11b88dc5f3fcd03fd471930fee5881e1305c12827048a71a973bbca3f9934eb8",
+      "data/words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021",
+      "data/words-1.json": "65836b7f378b4a3c5ce301960ea67b4a3df6fa5c971712b485b556f6a1315cd7",
+      "data/words-2.json": "bd04f7608f7de9b201bf6926059a329dca840a538a4823d8af374959b5df2760",
+      "data/words-3.json": "022e9e9d1838efa3a42deee5a671758cf6b3e4e8422fd74ce8faa139075d5274",
+      "data/manifest.json": "6e67977ee8737e4e062e0bb685a1a2a234567dd4d61a4d9d5a512b2630c7030a",
+      "manifest.webmanifest": "d5353083d6a83935c10539ec67da59426e775a65d5128f84e75b0ec2801a51fa",
+      "api-shim.js": "b40ee03d34b64d0876e24baa8495891e9dff5ea3fd264a234f5ba506b59d5d6a",
+      "songsheet.js": "e4facd95595dbe4f52c43ee608dbb9c5850149a8b3416ba3d804ba01c5f81dc7"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "phone-rhymer-c113a6e46119"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "88401c8d3bbf66615c6165576563bc6cdf0fb7871922187835d0d773c7efea21",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "1bc9ccd56f18c8cc4955cb649217327b4547719c042cbade8a49c40b537f653d",
+      "manifest.webmanifest": "00454795db3636c70a49bb19be095188c57c88b403e1d96c8eb383458d8d4407",
+      "api-shim.js": "6c84ba040829a184ab8cfea20511af21520445739b110f70a55425bc46c4b57e",
+      "songsheet.js": "201cd2c30476ba417703b2aa6ba7032b8d02a8d88da27dd880e7fe0a64afcc79"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  }
+]
