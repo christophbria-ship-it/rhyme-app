@@ -242,4 +242,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 203 | 16.3 | Completed P309 — exact development/source inspection, public main HTTP+published version match,329 pinned blobs/282 app assets match, private Site version1 and owner access intact. 3 proof+358 core, no deployment change. |
 | 204 | 13.6 | Completed P310 — exact before/after/current source and ancestry for four concrete implemented features; 3 proof+18 current repeated static+359 core. Process demonstrated, final implementation open. |
 | 205 | 13.7 | Completed P311 — six full hosted successes, retained adverse P293, 21 repeated partition/evidence checks, 4 current browser and 360 core passes. Testing process demonstrated, final acceptance open. |
-| 206 | 13.8 | Verify actual correction of the retained P293 failure using unchanged original server tests, three layout repetitions. |
+| 206 | 13.8 | Completed P312 — P293 three layout failures retained; P299 root cause corrected without changing the original test blob. 9 current server+4 static passes. Correction process only. |
+| 207 | 13.9 | Verify optimization process using P307 rejected and P308 accepted measured experiments; distinguish from final speed gate. |
