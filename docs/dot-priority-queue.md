@@ -365,4 +365,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 282 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P390 — source-backed shes reading correction, 4 possessives and 3 bases, every other posting exact, 15 browser/470 core. |
 | 283 | Owner-private preview update | Complete P391 — exact fully green P384 pin, 1,357 hosted tests, 20 final migration steps, private Site v4, AI unchanged. |
 | 284 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P392 — 14 source-confirmed wrong-base verb readings repaired, both formats and full historical inverse tested; five ambiguous forms held. |
-| 285 | 9.3 / 9.9 / 12.39 / 17.99 | Direct dictionary verification of five held source-derived forms; preserve genuine senses/accents and existing exact historical references. |
+| 285 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P393 — both pal/pall verb senses verified, 2 genuine readings added to each of two words, original retained; other three held. |
+| 286 | 9.3 / 9.9 / 12.39 / 17.99 | Correct independently reproduced missing dolled POS and erroneous baled/paling/unrivalled readings using direct dictionary sources, without broad heuristic changes. |

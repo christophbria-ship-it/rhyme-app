@@ -27,9 +27,14 @@ def test_p392_verb_exception_source_and_exact_readings(engine):
         assert rec["prons"] == [p + suffix for p in entry["base_readings"]]
         assert rec["prons"] == [entry["phones"], *entry.get("alternate_phones", [])]
         assert rec["conf"] == "derived" and "v" in rec["pos"]
+    resolved = json.loads((ROOT / "docs/lexical-quality-sources-p393.json").read_text())["entries"]
     for word, hold in proof["held"].items():
-        assert word not in data
-        assert engine.info[word]["prons"] == [hold["lead"]["old"]]
+        if word in resolved:
+            assert data[word] == resolved[word]
+            assert engine.info[word]["prons"][0] == hold["lead"]["old"]
+        else:
+            assert word not in data
+            assert engine.info[word]["prons"] == [hold["lead"]["old"]]
 
 
 def test_p392_exact_index_and_historical_ledger():

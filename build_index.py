@@ -256,7 +256,7 @@ def build():
         prons[word] = [reading.split()]
         conf[word] = "dict"
     for word, entry in DOCUMENTED_WORDS.items():
-        if "plural_of" in entry or "spelling_of" in entry or "past_of" in entry or "possessive_of" in entry or "progressive_of" in entry:
+        if "plural_of" in entry or "spelling_of" in entry or "past_of" in entry or "possessive_of" in entry or "progressive_of" in entry or "multiple_verb_bases" in entry:
             continue
         readings = [entry["phones"], *entry.get("alternate_phones", ())]
         if conf.get(word) != "dict":
@@ -315,6 +315,34 @@ def build():
     with open(os.path.join(D, "wordnet", "verb.exc"), encoding="utf-8") as source:
         verb_exceptions = {parts[0]: parts[1:] for line in source
                            if (parts := line.split())}
+    # A source-reviewed homograph can have more than one genuine verb base.
+    # Keep the old reading first (existing selections) and add the other
+    # explicitly verified allomorphs, rather than replacing a valid sense.
+    for word, entry in DOCUMENTED_WORDS.items():
+        bases = entry.get("multiple_verb_bases")
+        if not bases:
+            continue
+        suffix = entry["inflection_suffix"].split()
+        if (len(bases) != 2 or suffix not in (["D"], ["IH0", "NG"])
+                or not word.endswith("ed" if suffix == ["D"] else "ing")
+                or conf.get(word) != "derived"
+                or prons[word] != [entry["previous_phones"].split()]
+                or not any(base in verb_exceptions.get(word, ()) for base in bases)):
+            raise ValueError(f"Review homograph verb bases for {word}")
+        readings = []
+        for base, expected in bases.items():
+            if (conf.get(base) != "dict" or "v" not in pos.get(base, ())
+                    or prons[base] != [p.split() for p in expected]
+                    or any(phones[-1] != "L" for phones in prons[base])):
+                raise ValueError(f"Review homograph base pronunciation {base} for {word}")
+            for phones in prons[base]:
+                reading = phones + suffix
+                if reading not in readings:
+                    readings.append(reading)
+        if (readings[0] != prons[word][0] or
+                readings != [p.split() for p in [entry["phones"], *entry.get("alternate_phones", ())]]):
+            raise ValueError(f"Review homograph verb inflection for {word}")
+        prons[word] = readings
     for word, entry in DOCUMENTED_WORDS.items():
         if not entry.get("base_readings"):
             continue

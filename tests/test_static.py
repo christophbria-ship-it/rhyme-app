@@ -13495,6 +13495,8 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     assert {r["index"] for r in reviewed378}=={4,5}
     reviewed392=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p392.json").read_text())["formats"]["phone"]["changed"]
     assert {r["index"] for r in reviewed392}=={0,1,4,5}
+    reviewed393=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p393.json").read_text())["formats"]["phone"]["changed"]
+    assert {r["index"] for r in reviewed393}=={14,15}
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13538,7 +13540,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13548,6 +13550,18 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta393=reviewed393.find(x=>x.index===index);
+            if(delta393){
+              if(observed.length!==delta393.after||await digest(observed)!==delta393.new_js||
+                 delta393.removed.length||delta393.modified.length||delta393.added.length!==1||
+                 delta393.added[0].row[0]!=="palled")
+                throw Error("P393 exact current accent delta "+index);
+              const e=delta393.added[0];
+              if(JSON.stringify(observed[e.index])!==JSON.stringify(e.row))throw Error("P393 accent row "+index);
+              observed.splice(e.index,1);
+              if(observed.length!==delta393.before||await digest(observed)!==delta393.old_js)
+                throw Error("P393 prior accent digest "+index);
+            }
             const delta392=reviewed392.find(x=>x.index===index);
             if(delta392){
               if(observed.length!==delta392.after||await digest(observed)!==delta392.new_js||
@@ -13685,7 +13699,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -16640,7 +16654,35 @@ def test_reviewed_verb_exception_derivations_p392(browser,site_url,scope):
             }
           }
           for(const [word,h] of Object.entries(source.held)){
-            if(JSON.stringify(W.info.get(word).prons)!==JSON.stringify([h.lead.old.split(" ")]))
+            const rec=W.info.get(word);
+            if(JSON.stringify(rec.prons[0])!==JSON.stringify(h.lead.old.split(" "))||
+               (!["palled","palling"].includes(word)&&rec.prons.length!==1))
               throw Error("ambiguous reading changed "+word);
           }
         }""",source)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_multiple_verb_bases_pal_pall_p393(browser,site_url,scope):
+    """New ordinary homograph readings are independently selectable, old one retained."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=palled")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async()=>{
+          const {W}=soundData(),strict={kind:"Words",focus:"End rhyme",range:0};
+          for(const [word,suffix,queries] of [["palled",["D"],["lolled","called","corralled"]],
+              ["palling",["IH0","NG"],["falling","calling","corralling"]]]){
+            const expected=["AA1","AO1","AE1"].map(v=>["P",v,"L",...suffix]);
+            const record=W.info.get(word),review=W.lex.reviewedWords.get(word);
+            if(JSON.stringify(record.prons)!==JSON.stringify(expected)||record.conf!=="derived"||
+               !record.pos.includes("v")||!review?.meaning.includes("pal ("))throw Error("homograph reading "+word);
+            const all=await SoundSearch.run(word,strict);
+            if(JSON.stringify(all.variants)!==JSON.stringify(expected))throw Error("missing query readings "+word);
+            for(let i=0;i<3;i++){
+              const q=queries[i],inverse=await SoundSearch.run(q,strict),chosen=await SoundSearch.run(word,{...strict,pron:String(i)});
+              if(!inverse.rows.some(x=>x.word===word&&x.strength===100)||!chosen.rows.some(x=>x.word===q&&x.strength===100))
+                throw Error("missing exact selectable reading "+word+" / "+i+" / "+q);
+            }
+          }
+        }""")

@@ -1,0 +1,131 @@
+{
+  "words": 251515,
+  "suffix_exact": true,
+  "non_target_posting_ids_exact": true,
+  "records": {
+    "palled": {
+      "before": {
+        "syl": 1,
+        "freq": 1.37,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "P AA1 L D"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 1.37,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ],
+          [
+            [
+              "L",
+              "D"
+            ]
+          ],
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "P AA1 L D",
+          "P AO1 L D",
+          "P AE1 L D"
+        ]
+      }
+    },
+    "palling": {
+      "before": {
+        "syl": 2,
+        "freq": 1.79,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "P AA1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.79,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ],
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ],
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "P AA1 L IH0 NG",
+          "P AO1 L IH0 NG",
+          "P AE1 L IH0 NG"
+        ]
+      }
+    }
+  }
+}

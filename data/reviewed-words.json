@@ -11350,5 +11350,55 @@
       "P AA1 R S AH0 L"
     ],
     "previous_phones": "P AA0 R S EY1 L IH0 NG"
+  },
+  "palled": {
+    "phones": "P AA1 L D",
+    "alternate_phones": [
+      "P AO1 L D",
+      "P AE1 L D"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Documented English homograph",
+    "meaning": "Past tense of pall (lose appeal) or pal (associate as friends).",
+    "source": "Cambridge Dictionary (pall); Merriam-Webster (pal inflections); exact CMUdict base readings; regular inflection",
+    "url": "https://dictionary.cambridge.org/dictionary/english/palled",
+    "multiple_verb_bases": {
+      "pall": [
+        "P AA1 L",
+        "P AO1 L"
+      ],
+      "pal": [
+        "P AE1 L"
+      ]
+    },
+    "inflection_suffix": "D",
+    "previous_phones": "P AA1 L D"
+  },
+  "palling": {
+    "phones": "P AA1 L IH0 NG",
+    "alternate_phones": [
+      "P AO1 L IH0 NG",
+      "P AE1 L IH0 NG"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Documented English homograph",
+    "meaning": "Present participle of pall (lose appeal) or pal (associate as friends).",
+    "source": "Cambridge Dictionary (pall); Merriam-Webster (pal inflections); exact CMUdict base readings; regular inflection",
+    "url": "https://dictionary.cambridge.org/dictionary/english/palling",
+    "multiple_verb_bases": {
+      "pall": [
+        "P AA1 L",
+        "P AO1 L"
+      ],
+      "pal": [
+        "P AE1 L"
+      ]
+    },
+    "inflection_suffix": "IH0 NG",
+    "previous_phones": "P AA1 L IH0 NG"
   }
 }
