@@ -1,0 +1,3238 @@
+{
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "1b1988e644e33747b2c827dc5b2e0a5b34e5cc8abdd3b8b5a788af2c197ad786",
+      "baseline_digest": "b3261485ed03df59d2ab68acc3bd83da77beca7065874964fef72bf4e6320ab0",
+      "verified_delta": {
+        "metadata_changes": [
+          [
+            "lines",
+            54,
+            "near",
+            4,
+            "trustees'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            55,
+            "near",
+            6,
+            "trustees'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            13,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            22,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            31,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            37,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            13,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            22,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            32,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            38,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            3,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            7,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            11,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            12,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "slant",
+            21,
+            "baseball's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            3,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            7,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            12,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            13,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "slant",
+            23,
+            "baseball's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            70,
+            "slant",
+            16,
+            "premier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            70,
+            "slant",
+            18,
+            "cashier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            71,
+            "slant",
+            20,
+            "premier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            71,
+            "slant",
+            22,
+            "cashier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            30,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            33,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            114,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            117,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            35,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            38,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            121,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            125,
+            "resorts'",
+            [
+              "n"
+            ]
+          ]
+        ],
+        "order_or_admission_changes": [
+          {
+            "kind": "lines",
+            "case": 54,
+            "query": "deceive",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 24,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 4,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 55,
+            "query": "deceive",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 39,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 64,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 31,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 37,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "warps",
+                "syllables": 1,
+                "freq": 2.44,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "thwarts",
+                "syllables": 1,
+                "freq": 2.22,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "fortes",
+                "syllables": 1,
+                "freq": 2.1,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "exhorts",
+                "syllables": 2,
+                "freq": 2.09,
+                "pos": [
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 65,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 32,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 38,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "retorts",
+                "syllables": 2,
+                "freq": 2.44,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "warps",
+                "syllables": 1,
+                "freq": 2.44,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "thwarts",
+                "syllables": 1,
+                "freq": 2.22,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "fortes",
+                "syllables": 1,
+                "freq": 2.1,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 66,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 14,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 15,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 16,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 17,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 3,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 7,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 11,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 12,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 66,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 33,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 21,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 67,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 15,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 16,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 17,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 18,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 3,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 7,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 12,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 13,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 67,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 38,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 23,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 70,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 29,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 30,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 18,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 71,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 37,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 38,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 32,
+            "query": "remorse",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 112,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 30,
+                "row": [
+                  "report's",
+                  88,
+                  94.9315,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.69,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 33,
+                "row": [
+                  "resort's",
+                  88,
+                  94.675,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.5,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 114,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 117,
+                "row": [
+                  "resorts'",
+                  88,
+                  86.3625,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  3.75,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 33,
+            "query": "remorse",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 119,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 35,
+                "row": [
+                  "report's",
+                  88,
+                  94.9315,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.69,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 38,
+                "row": [
+                  "resort's",
+                  88,
+                  94.675,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.5,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 121,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 125,
+                "row": [
+                  "resorts'",
+                  88,
+                  86.3625,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  3.75,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          }
+        ]
+      }
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "1b1988e644e33747b2c827dc5b2e0a5b34e5cc8abdd3b8b5a788af2c197ad786",
+      "baseline_digest": "b3261485ed03df59d2ab68acc3bd83da77beca7065874964fef72bf4e6320ab0",
+      "verified_delta": {
+        "metadata_changes": [
+          [
+            "lines",
+            54,
+            "near",
+            4,
+            "trustees'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            55,
+            "near",
+            6,
+            "trustees'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            13,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            22,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            31,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "near",
+            37,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            13,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            22,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            32,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "near",
+            38,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            3,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            7,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            11,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "near",
+            12,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "slant",
+            21,
+            "baseball's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            3,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            7,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            12,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "near",
+            13,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "slant",
+            23,
+            "baseball's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            70,
+            "slant",
+            16,
+            "premier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            70,
+            "slant",
+            18,
+            "cashier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            71,
+            "slant",
+            20,
+            "premier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            71,
+            "slant",
+            22,
+            "cashier's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            30,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            33,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            114,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            32,
+            117,
+            "resorts'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            35,
+            "report's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            38,
+            "resort's",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            121,
+            "reports'",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            33,
+            125,
+            "resorts'",
+            [
+              "n"
+            ]
+          ]
+        ],
+        "order_or_admission_changes": [
+          {
+            "kind": "lines",
+            "case": 54,
+            "query": "deceive",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 24,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 4,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 55,
+            "query": "deceive",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 39,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": {
+                  "word": "trustees'",
+                  "syllables": 2,
+                  "freq": 3.84,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 64,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 31,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 37,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "warps",
+                "syllables": 1,
+                "freq": 2.44,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "thwarts",
+                "syllables": 1,
+                "freq": 2.22,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "fortes",
+                "syllables": 1,
+                "freq": 2.1,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "exhorts",
+                "syllables": 2,
+                "freq": 2.09,
+                "pos": [
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 65,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 32,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 38,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "retorts",
+                "syllables": 2,
+                "freq": 2.44,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "warps",
+                "syllables": 1,
+                "freq": 2.44,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "thwarts",
+                "syllables": 1,
+                "freq": 2.22,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              {
+                "word": "fortes",
+                "syllables": 1,
+                "freq": 2.1,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 66,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 14,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 15,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 16,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 17,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 3,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 7,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 11,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 12,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 66,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 33,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 21,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 67,
+            "query": "remorse",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 15,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 16,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 17,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 18,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 3,
+                "row": {
+                  "word": "reports'",
+                  "syllables": 2,
+                  "freq": 4.9,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 7,
+                "row": {
+                  "word": "resorts'",
+                  "syllables": 2,
+                  "freq": 3.75,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 12,
+                "row": {
+                  "word": "report's",
+                  "syllables": 2,
+                  "freq": 2.69,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 13,
+                "row": {
+                  "word": "resort's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 67,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 38,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 23,
+                "row": {
+                  "word": "baseball's",
+                  "syllables": 2,
+                  "freq": 2.79,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.6,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 70,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 29,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 30,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 18,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 71,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 37,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 38,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "premier's",
+                  "syllables": 2,
+                  "freq": 2.5,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "cashier's",
+                  "syllables": 2,
+                  "freq": 2.34,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 32,
+            "query": "remorse",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 112,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 30,
+                "row": [
+                  "report's",
+                  88,
+                  94.9315,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.69,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 33,
+                "row": [
+                  "resort's",
+                  88,
+                  94.675,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.5,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 114,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 117,
+                "row": [
+                  "resorts'",
+                  88,
+                  86.3625,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  3.75,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 33,
+            "query": "remorse",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 119,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 35,
+                "row": [
+                  "report's",
+                  88,
+                  94.9315,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.69,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 38,
+                "row": [
+                  "resort's",
+                  88,
+                  94.675,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  2.5,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 121,
+                "row": [
+                  "reports'",
+                  88,
+                  87.91499999999999,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "P",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  4.9,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              },
+              {
+                "position": 125,
+                "row": [
+                  "resorts'",
+                  88,
+                  86.3625,
+                  "Close",
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ],
+                  [
+                    "R",
+                    "IH0",
+                    "Z",
+                    "AO1",
+                    "R",
+                    "T",
+                    "S"
+                  ],
+                  2,
+                  0,
+                  [],
+                  3.75,
+                  "dict",
+                  [
+                    "R",
+                    "IH0",
+                    "M",
+                    "AO1",
+                    "R",
+                    "S"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          }
+        ]
+      }
+    }
+  },
+  "python_default_lines_exact": 64,
+  "data_assets": {
+    "primary": {
+      "unchanged": 116,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    },
+    "phone/": {
+      "unchanged": 116,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    }
+  },
+  "unchanged_leads": 244
+}

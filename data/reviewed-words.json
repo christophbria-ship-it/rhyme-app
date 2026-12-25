@@ -11702,5 +11702,94 @@
     "alternate_phones": [
       "G EH1 T HH W EH1 L"
     ]
+  },
+  "trustees'": {
+    "phones": "T R AH2 S T IY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Plural possessive",
+    "meaning": "Plural possessive of trustee.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s"
+  },
+  "reports'": {
+    "phones": "R IH0 P AO1 R T S",
+    "pos": [
+      "n"
+    ],
+    "register": "Plural possessive",
+    "meaning": "Plural possessive of report.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s",
+    "alternate_phones": [
+      "R IY0 P AO1 R T S"
+    ]
+  },
+  "resorts'": {
+    "phones": "R IH0 Z AO1 R T S",
+    "pos": [
+      "n"
+    ],
+    "register": "Plural possessive",
+    "meaning": "Plural possessive of resort.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s"
+  },
+  "report's": {
+    "phones": "R IY0 P AO1 R T S",
+    "pos": [
+      "n"
+    ],
+    "register": "Singular possessive",
+    "meaning": "Singular possessive of report.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s",
+    "alternate_phones": [
+      "R IH0 P AO1 R T S"
+    ]
+  },
+  "resort's": {
+    "phones": "R IH0 Z AO1 R T S",
+    "pos": [
+      "n"
+    ],
+    "register": "Singular possessive",
+    "meaning": "Singular possessive of resort.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s"
+  },
+  "baseball's": {
+    "phones": "B EY1 S B AO1 L Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Singular possessive",
+    "meaning": "Singular possessive of baseball.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s"
+  },
+  "cashier's": {
+    "phones": "K AE0 SH IH1 R Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Singular possessive",
+    "meaning": "Singular possessive of cashier.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s"
+  },
+  "premier's": {
+    "phones": "P R EH0 M IH1 R Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Singular possessive",
+    "meaning": "Singular possessive of premier.",
+    "source": "CMUdict exact existing reading(s); WordNet noun base and Cambridge possessive grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s",
+    "alternate_phones": [
+      "P R IY0 M IH1 R Z"
+    ]
   }
 }

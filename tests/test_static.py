@@ -13501,6 +13501,8 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     assert {r["index"] for r in reviewed394}=={4,5,14,15}
     reviewed400=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p400.json").read_text())["formats"]["phone"]["changed"]
     assert {r["index"] for r in reviewed400}=={0,1,4,5}
+    reviewed404=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p404.json").read_text())["formats"]["phone"]["changed"]
+    assert {r["index"] for r in reviewed404}=={0,1,4,5}
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13544,7 +13546,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393,reviewed394,reviewed400])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393,reviewed394,reviewed400,reviewed404])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13554,6 +13556,20 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta404=reviewed404.find(x=>x.index===index);
+            if(delta404){
+              if(observed.length!==delta404.after||await digest(observed)!==delta404.new_js||delta404.modified.length||delta404.removed.length)
+                throw Error("P404 exact current accent delta "+index);
+              const targets=index<2?["cashier's","premier's"]:["baseball's","report's","resort's","resorts'"];
+              if(JSON.stringify(delta404.added.map(e=>e.row[0]).sort())!==JSON.stringify(targets))
+                throw Error("P404 target accent rows "+index);
+              for(const e of [...delta404.added].sort((a,b)=>b.index-a.index)){
+                if(JSON.stringify(observed[e.index])!==JSON.stringify(e.row))throw Error("P404 accent row "+index);
+                observed.splice(e.index,1);
+              }
+              if(observed.length!==delta404.before||await digest(observed)!==delta404.old_js)
+                throw Error("P404 prior accent digest "+index);
+            }
             const delta400=reviewed400.find(x=>x.index===index);
             if(delta400){
               if(observed.length!==delta400.after||await digest(observed)!==delta400.new_js||delta400.modified.length||delta400.removed.length)
@@ -13733,7 +13749,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393,reviewed394,reviewed400])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393,reviewed394,reviewed400,reviewed404])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -15871,6 +15887,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed_p400=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p400.json").read_text())["formats"]["phone" if scope else "primary"]
     delta_p400={d["index"]:d for d in reviewed_p400["changed"]}
     assert set(delta_p400)=={2,25,84,88,93,100}
+    reviewed_p404=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p404.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p404={d["index"]:d for d in reviewed_p404["changed"]}
+    assert set(delta_p404)=={25,84,88,97}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15888,6 +15907,18 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
             delta=deltas.get(case["index"])
             current=delta_p371.get(case["index"])
             newest_review=delta_p374.get(case["index"])
+            newest404=delta_p404.get(case["index"])
+            if newest404:
+                assert (newest404["q"],newest404["options"])==(case["q"],case["options"])
+                assert len(r["rows"])==newest404["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest404["new_digest"]
+                assert not newest404["modified"] and not newest404["removed"]
+                expected_added={25:{"cashier's","premier's"},84:{"cashier's","premier's"},88:{"baseball's","report's","resort's","resorts'"},97:{"trustees'"}}
+                assert {e["row"][0] for e in newest404["added"]}==expected_added[case["index"]]
+                for entry in sorted(newest404["added"],key=lambda x:x["index"],reverse=True):
+                    assert r["rows"].pop(entry["index"])==entry["row"]
+                assert len(r["rows"])==newest404["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest404["old_digest"]
             newest400=delta_p400.get(case["index"])
             if newest400:
                 assert (newest400["q"],newest400["options"])==(case["q"],case["options"])
@@ -16938,5 +16969,28 @@ def test_reviewed_ordinary_pos_p400(browser,site_url,scope):
               if(!r.rows.some(x=>x.word===word)||r.rows.some(x=>!x.record.pos.includes(pos)))
                 throw Error("filter "+word+" "+pos+" "+queries[word]);
             }
+          }
+        }""",{"entries":entries,"queries":queries})
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_ordinary_possessive_p404(browser,site_url,scope):
+    from pathlib import Path
+    entries=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p404.json").read_text())["entries"]
+    queries={"trustees'":"trees","reports'":"courts","resorts'":"courts","report's":"courts",
+             "resort's":"courts","baseball's":"calls","cashier's":"years","premier's":"years"}
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=trees")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async ({entries,queries})=>{
+          const {W}=soundData(),base={kind:"Words",focus:"End rhyme",range:0,mode:"Rhymes only",pos:"n"};
+          for(const [word,e] of Object.entries(entries)){
+            const rec=W.info.get(word),expected=[e.phones,...(e.alternate_phones||[])].map(p=>p.split(" "));
+            if(rec.conf!=="dict"||JSON.stringify(rec.prons)!==JSON.stringify(expected)||
+               JSON.stringify(rec.pos)!=='["n"]'||W.lex.caseOnly.has(word))throw Error("record "+word);
+            const r=await SoundSearch.run(queries[word],base);
+            if(!r.rows.some(x=>x.word===word&&x.strength===100)||r.rows.some(x=>!x.record.pos.includes("n")))
+              throw Error("filter "+word+" "+queries[word]);
           }
         }""",{"entries":entries,"queries":queries})
