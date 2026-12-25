@@ -811,7 +811,15 @@ window.SoundSearch = (() => {
               pool.set(w, W.info.get(w));
           }
         }
-        if (phrases && echo) {
+        if (phrases && focus === "Singing") {
+          // The phrase bucket begins at the same stressed anchor as the
+          // primary implementation. Keep merger/glide candidates and let
+          // the full reading make the final sustained-vowel decision.
+          const anchor = sustainedVowel(target);
+          if (anchor) for (const [key, items] of phrases)
+            if (sustainedBucket(key, anchor, o.accent))
+              for (const [w, inf] of items) pool.set(w, inf);
+        } else if (phrases && echo) {
           if (echoTarget) collectEchoes(W, pool, backing, o.accent, phrases);
         } else if (phrases && focus === "End rhyme" && !o.accent && minimum > HALF) {
           const possible = beat && (emphasize || minimum <= WEAK_VOWEL)

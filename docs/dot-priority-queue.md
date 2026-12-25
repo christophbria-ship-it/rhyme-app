@@ -319,4 +319,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 256 | 10.3 / 7.5 / 14.9 | Partial P362 — compact phrase candidates 23353→2721, all 159 exact matrix cases/49662 rows, median160→98.35ms/p95 276.7→158.3; adverse individual tail retained, strict gate open. |
 
-| 257 | 17.14 / 10.3 / 7.5 | Measure current phonetic engine/GUI phase costs after retained P362 change and test a distinct, bounded sustained-vowel expression prefilter for compact Singing mode; preserve full result evidence and paired measurements. |
+| 257 | 17.14 / 10.3 / 7.5 | Partial P363 — compact Singing expression entries 175210→22743, 102 configurations/634328 ordered rows exact; all three compact warm median/tail pairs improve, aggregate median996.45→683.9ms; 100ms gate remains open. |
+
+| 258 | 14.9 / 12.39 / 7.15 | Correct actual hosted P356 keyboard focus regression (8 failures): reproduce the next-Tab focus loss outside the active Rhymes panel at all three widths, preserve reachable diagnostics, editor-first layout and status visibility; rerun original tests without weakening their functional assertions. |

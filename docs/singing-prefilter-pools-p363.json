@@ -1,0 +1,258 @@
+{
+  "baseline": [
+    {
+      "q": "night",
+      "counts": [
+        {
+          "pool": 28216,
+          "phrases": 12515
+        }
+      ],
+      "rows": 7102,
+      "digest": "ebdbcda4dac50ffdd7822ccd2314e1b468818887a9c81112be77f57c198e7cf8"
+    },
+    {
+      "q": "fire",
+      "counts": [
+        {
+          "pool": 28216,
+          "phrases": 12515
+        },
+        {
+          "pool": 28216,
+          "phrases": 12515
+        }
+      ],
+      "rows": 7083,
+      "digest": "5fb3aebff716826cd94a608ca20663dcb2d1c4672371404abc6b124fc9b7f636"
+    },
+    {
+      "q": "love",
+      "counts": [
+        {
+          "pool": 24959,
+          "phrases": 12515
+        }
+      ],
+      "rows": 5632,
+      "digest": "a4bd90d220a30d7aee51d471a1afa24e6346a8c6e6d4c99f3d13852dcfe7476e"
+    },
+    {
+      "q": "around",
+      "counts": [
+        {
+          "pool": 28216,
+          "phrases": 12515
+        },
+        {
+          "pool": 28216,
+          "phrases": 12515
+        }
+      ],
+      "rows": 6973,
+      "digest": "c34bb0d205b3ee9f1a6b37ed856230b1526e49959302862ae0030dbab5e1016e"
+    },
+    {
+      "q": "choir",
+      "counts": [
+        {
+          "pool": 28216,
+          "phrases": 12515
+        }
+      ],
+      "rows": 7116,
+      "digest": "9ce9d44eccb9d3840e62813026ae3abf36d20c1c102f9ab8abf6d0a1729a8651"
+    },
+    {
+      "q": "banjo",
+      "counts": [
+        {
+          "pool": 45495,
+          "phrases": 12515
+        }
+      ],
+      "rows": 8536,
+      "digest": "d72712b90dd9b813d9407b6b3905f3ab39eb20f68e7f0d76f8b8e5aad0881619"
+    },
+    {
+      "q": "didgeridoo",
+      "counts": [
+        {
+          "pool": 26261,
+          "phrases": 12515
+        },
+        {
+          "pool": 41891,
+          "phrases": 12515
+        }
+      ],
+      "rows": 11979,
+      "digest": "fa00480e8054acafa935964b50b013a956dc31200adf93b2cca7f69dca58d580"
+    },
+    {
+      "q": "read",
+      "counts": [
+        {
+          "pool": 49034,
+          "phrases": 12515
+        },
+        {
+          "pool": 31535,
+          "phrases": 12515
+        }
+      ],
+      "rows": 13835,
+      "digest": "499f9e82e851ac685c795b2961fd7214b807a2943415922b4be6679360469dc9"
+    },
+    {
+      "q": "singing",
+      "counts": [
+        {
+          "pool": 41891,
+          "phrases": 12515
+        }
+      ],
+      "rows": 8624,
+      "digest": "a670ade83744b9a59152ea2dcaefe9022aca7ec14730b95c45721b189c06ec73"
+    },
+    {
+      "q": "heart",
+      "counts": [
+        {
+          "pool": 47684,
+          "phrases": 12515
+        }
+      ],
+      "rows": 7083,
+      "digest": "6d86bf3bf147ea07ca5ed2b5ce6371a2d1398d7e6ce7cbd6c4e15a3d5b9911a6"
+    }
+  ],
+  "candidate": [
+    {
+      "q": "night",
+      "counts": [
+        {
+          "pool": 18217,
+          "phrases": 2516
+        }
+      ],
+      "rows": 7102,
+      "digest": "ebdbcda4dac50ffdd7822ccd2314e1b468818887a9c81112be77f57c198e7cf8"
+    },
+    {
+      "q": "fire",
+      "counts": [
+        {
+          "pool": 18217,
+          "phrases": 2516
+        },
+        {
+          "pool": 18217,
+          "phrases": 2516
+        }
+      ],
+      "rows": 7083,
+      "digest": "5fb3aebff716826cd94a608ca20663dcb2d1c4672371404abc6b124fc9b7f636"
+    },
+    {
+      "q": "love",
+      "counts": [
+        {
+          "pool": 14275,
+          "phrases": 1831
+        }
+      ],
+      "rows": 5632,
+      "digest": "a4bd90d220a30d7aee51d471a1afa24e6346a8c6e6d4c99f3d13852dcfe7476e"
+    },
+    {
+      "q": "around",
+      "counts": [
+        {
+          "pool": 18217,
+          "phrases": 2516
+        },
+        {
+          "pool": 18217,
+          "phrases": 2516
+        }
+      ],
+      "rows": 6973,
+      "digest": "c34bb0d205b3ee9f1a6b37ed856230b1526e49959302862ae0030dbab5e1016e"
+    },
+    {
+      "q": "choir",
+      "counts": [
+        {
+          "pool": 18217,
+          "phrases": 2516
+        }
+      ],
+      "rows": 7116,
+      "digest": "9ce9d44eccb9d3840e62813026ae3abf36d20c1c102f9ab8abf6d0a1729a8651"
+    },
+    {
+      "q": "banjo",
+      "counts": [
+        {
+          "pool": 33956,
+          "phrases": 976
+        }
+      ],
+      "rows": 8536,
+      "digest": "d72712b90dd9b813d9407b6b3905f3ab39eb20f68e7f0d76f8b8e5aad0881619"
+    },
+    {
+      "q": "didgeridoo",
+      "counts": [
+        {
+          "pool": 14145,
+          "phrases": 399
+        },
+        {
+          "pool": 30258,
+          "phrases": 882
+        }
+      ],
+      "rows": 11979,
+      "digest": "fa00480e8054acafa935964b50b013a956dc31200adf93b2cca7f69dca58d580"
+    },
+    {
+      "q": "read",
+      "counts": [
+        {
+          "pool": 37557,
+          "phrases": 1038
+        },
+        {
+          "pool": 19611,
+          "phrases": 591
+        }
+      ],
+      "rows": 13835,
+      "digest": "499f9e82e851ac685c795b2961fd7214b807a2943415922b4be6679360469dc9"
+    },
+    {
+      "q": "singing",
+      "counts": [
+        {
+          "pool": 30258,
+          "phrases": 882
+        }
+      ],
+      "rows": 8624,
+      "digest": "a670ade83744b9a59152ea2dcaefe9022aca7ec14730b95c45721b189c06ec73"
+    },
+    {
+      "q": "heart",
+      "counts": [
+        {
+          "pool": 36217,
+          "phrases": 1048
+        }
+      ],
+      "rows": 7083,
+      "digest": "6d86bf3bf147ea07ca5ed2b5ce6371a2d1398d7e6ce7cbd6c4e15a3d5b9911a6"
+    }
+  ]
+}

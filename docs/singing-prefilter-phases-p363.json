@@ -1,0 +1,794 @@
+{
+  "browser": "158.0.8127.0",
+  "protocol": "4x CPU, offline after ready dictionary, paired 360px contexts; wrapper records engine wall, synchronous storage-call wall and elapsed-to-result status. UI residual is a timing difference, not a pure rendering measurement. CPU profiling adds overhead; self samples cover visible script JS only.",
+  "rows": [
+    {
+      "trial": 1,
+      "format": "static",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 93.8,
+          "visible_rows": 32,
+          "frame_ms": 190.9,
+          "engine_calls": 1,
+          "engine_ms": 55.7,
+          "storage_ms": 0.6,
+          "storage_writes": 4,
+          "ui_residual_ms": 38.1
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 94.7,
+          "visible_rows": 32,
+          "frame_ms": 188.9,
+          "engine_calls": 1,
+          "engine_ms": 67.4,
+          "storage_ms": 1.0,
+          "storage_writes": 4,
+          "ui_residual_ms": 27.3
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 43.4,
+          "visible_rows": 32,
+          "frame_ms": 161,
+          "engine_calls": 1,
+          "engine_ms": 15.2,
+          "storage_ms": 2.0,
+          "storage_writes": 4,
+          "ui_residual_ms": 28.2
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 51.5,
+          "visible_rows": 32,
+          "frame_ms": 141.6,
+          "engine_calls": 1,
+          "engine_ms": 25.8,
+          "storage_ms": 0,
+          "storage_writes": 4,
+          "ui_residual_ms": 25.7
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 51.7,
+          "visible_rows": 32,
+          "frame_ms": 142.6,
+          "engine_calls": 1,
+          "engine_ms": 23,
+          "storage_ms": 0.7,
+          "storage_writes": 4,
+          "ui_residual_ms": 28.7
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 61.1,
+          "visible_rows": 32,
+          "frame_ms": 165.9,
+          "engine_calls": 1,
+          "engine_ms": 32.8,
+          "storage_ms": 0.6,
+          "storage_writes": 4,
+          "ui_residual_ms": 28.3
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 46,
+          "visible_rows": 32,
+          "frame_ms": 142.4,
+          "engine_calls": 1,
+          "engine_ms": 23.7,
+          "storage_ms": 2.6,
+          "storage_writes": 4,
+          "ui_residual_ms": 22.3
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 72.4,
+          "visible_rows": 18,
+          "frame_ms": 129.1,
+          "engine_calls": 1,
+          "engine_ms": 46,
+          "storage_ms": 1.8,
+          "storage_writes": 4,
+          "ui_residual_ms": 26.4
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 58.6,
+          "visible_rows": 32,
+          "frame_ms": 114.6,
+          "engine_calls": 1,
+          "engine_ms": 28.7,
+          "storage_ms": 0.1,
+          "storage_writes": 4,
+          "ui_residual_ms": 29.9
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 41,
+          "visible_rows": 32,
+          "frame_ms": 130.2,
+          "engine_calls": 1,
+          "engine_ms": 9.6,
+          "storage_ms": 1.8,
+          "storage_writes": 4,
+          "ui_residual_ms": 31.4
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 46,
+          "visible_rows": 32,
+          "frame_ms": 124.4,
+          "engine_calls": 1,
+          "engine_ms": 18.8,
+          "storage_ms": 0.8,
+          "storage_writes": 4,
+          "ui_residual_ms": 27.2
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 57.8,
+          "visible_rows": 17,
+          "frame_ms": 125.8,
+          "engine_calls": 1,
+          "engine_ms": 36.9,
+          "storage_ms": 1.5,
+          "storage_writes": 4,
+          "ui_residual_ms": 20.9
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 48,
+          "visible_rows": 6,
+          "frame_ms": 78.1,
+          "engine_calls": 1,
+          "engine_ms": 30.3,
+          "storage_ms": 0.1,
+          "storage_writes": 4,
+          "ui_residual_ms": 17.7
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 92.4,
+          "visible_rows": 32,
+          "frame_ms": 246.5,
+          "engine_calls": 1,
+          "engine_ms": 33.5,
+          "storage_ms": 3.8,
+          "storage_writes": 4,
+          "ui_residual_ms": 58.9
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 116.6,
+          "visible_rows": 32,
+          "frame_ms": 174.1,
+          "engine_calls": 1,
+          "engine_ms": 57.1,
+          "storage_ms": 1.4,
+          "storage_writes": 5,
+          "ui_residual_ms": 59.5
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 49.9,
+          "visible_rows": 0,
+          "frame_ms": 64.8,
+          "engine_calls": 1,
+          "engine_ms": 26.4,
+          "storage_ms": 0.2,
+          "storage_writes": 3,
+          "ui_residual_ms": 23.5
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 54.75,
+          "p95_ms": 94.7,
+          "max_ms": 94.7,
+          "over_100_ms": 0,
+          "frame_proxy_p95_ms": 190.9
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 54.75,
+          "p95_ms": 116.6,
+          "max_ms": 116.6,
+          "over_100_ms": 1,
+          "frame_proxy_p95_ms": 246.5
+        }
+      },
+      "engine_median_ms": 27.25,
+      "ui_residual_median_ms": 27.75,
+      "storage_median_ms": 0.9,
+      "top_js_self_samples": [
+        {
+          "file": "sounds.js",
+          "function": "run",
+          "line": 748,
+          "self_sample_ms": 183.965
+        },
+        {
+          "file": "songsheet.js",
+          "function": "capturePosition",
+          "line": 718,
+          "self_sample_ms": 61.659
+        },
+        {
+          "file": "songsheet.js",
+          "function": "find",
+          "line": 1059,
+          "self_sample_ms": 41.938
+        },
+        {
+          "file": "api-shim.js",
+          "function": "verifiedResultWord",
+          "line": 356,
+          "self_sample_ms": 36.464
+        },
+        {
+          "file": "sounds.js",
+          "function": "collect",
+          "line": 952,
+          "self_sample_ms": 28.162
+        },
+        {
+          "file": "api-shim.js",
+          "function": "getSegments",
+          "line": 286,
+          "self_sample_ms": 22.937
+        },
+        {
+          "file": "api-shim.js",
+          "function": "keys",
+          "line": 9,
+          "self_sample_ms": 21.206
+        },
+        {
+          "file": "sounds.js",
+          "function": "stress",
+          "line": 390,
+          "self_sample_ms": 20.986
+        },
+        {
+          "file": "api-shim.js",
+          "function": "closeCodaScore",
+          "line": 29,
+          "self_sample_ms": 19.346
+        },
+        {
+          "file": "api-shim.js",
+          "function": "isV",
+          "line": 6,
+          "self_sample_ms": 15.499
+        },
+        {
+          "file": "sounds.js",
+          "function": "pattern",
+          "line": 395,
+          "self_sample_ms": 14.62
+        },
+        {
+          "file": "api-shim.js",
+          "function": "strip",
+          "line": 6,
+          "self_sample_ms": 13.946
+        },
+        {
+          "file": "api-shim.js",
+          "function": "matched",
+          "line": 60,
+          "self_sample_ms": 12.356
+        },
+        {
+          "file": "app.js",
+          "function": "write",
+          "line": 177,
+          "self_sample_ms": 10.742
+        },
+        {
+          "file": "songsheet.js",
+          "function": "append",
+          "line": 1417,
+          "self_sample_ms": 10.633
+        },
+        {
+          "file": "songsheet.js",
+          "function": "persist",
+          "line": 815,
+          "self_sample_ms": 9.606
+        },
+        {
+          "file": "api-shim.js",
+          "function": "(anonymous)",
+          "line": 11,
+          "self_sample_ms": 8.851
+        },
+        {
+          "file": "songsheet.js",
+          "function": "flush",
+          "line": 1422,
+          "self_sample_ms": 8.702
+        },
+        {
+          "file": "sounds.js",
+          "function": "(anonymous)",
+          "line": 485,
+          "self_sample_ms": 7.932
+        },
+        {
+          "file": "api-shim.js",
+          "function": "tail",
+          "line": 7,
+          "self_sample_ms": 7.829
+        },
+        {
+          "file": "songsheet.js",
+          "function": "snapshot",
+          "line": 780,
+          "self_sample_ms": 7.78
+        },
+        {
+          "file": "songsheet.js",
+          "function": "(anonymous)",
+          "line": 685,
+          "self_sample_ms": 5.902
+        },
+        {
+          "file": "meanings.js",
+          "function": "headword",
+          "line": 9,
+          "self_sample_ms": 5.78
+        },
+        {
+          "file": "api-shim.js",
+          "function": "(anonymous)",
+          "line": 31,
+          "self_sample_ms": 5.736
+        },
+        {
+          "file": "sounds.js",
+          "function": "(anonymous)",
+          "line": 515,
+          "self_sample_ms": 5.582
+        }
+      ],
+      "sample_count": 2104
+    },
+    {
+      "trial": 1,
+      "format": "phone/",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 155.1,
+          "visible_rows": 32,
+          "frame_ms": 179.5,
+          "engine_calls": 1,
+          "engine_ms": 46.1,
+          "storage_ms": 0.2,
+          "storage_writes": 4,
+          "ui_residual_ms": 109.0
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 167.7,
+          "visible_rows": 32,
+          "frame_ms": 195.6,
+          "engine_calls": 1,
+          "engine_ms": 64.9,
+          "storage_ms": 0.5,
+          "storage_writes": 4,
+          "ui_residual_ms": 102.8
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 123,
+          "visible_rows": 32,
+          "frame_ms": 151.8,
+          "engine_calls": 1,
+          "engine_ms": 4.2,
+          "storage_ms": 0.3,
+          "storage_writes": 4,
+          "ui_residual_ms": 118.8
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 130.4,
+          "visible_rows": 32,
+          "frame_ms": 158.2,
+          "engine_calls": 1,
+          "engine_ms": 29.5,
+          "storage_ms": 1.1,
+          "storage_writes": 4,
+          "ui_residual_ms": 100.9
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 114.9,
+          "visible_rows": 32,
+          "frame_ms": 136,
+          "engine_calls": 1,
+          "engine_ms": 15.2,
+          "storage_ms": 1.1,
+          "storage_writes": 4,
+          "ui_residual_ms": 99.7
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 142,
+          "visible_rows": 32,
+          "frame_ms": 167.8,
+          "engine_calls": 1,
+          "engine_ms": 36.6,
+          "storage_ms": 1.1,
+          "storage_writes": 4,
+          "ui_residual_ms": 105.4
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 122.6,
+          "visible_rows": 32,
+          "frame_ms": 148,
+          "engine_calls": 1,
+          "engine_ms": 25.6,
+          "storage_ms": 0.6,
+          "storage_writes": 4,
+          "ui_residual_ms": 97.0
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 149.3,
+          "visible_rows": 18,
+          "frame_ms": 163.7,
+          "engine_calls": 1,
+          "engine_ms": 61.8,
+          "storage_ms": 1.1,
+          "storage_writes": 4,
+          "ui_residual_ms": 87.5
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 160.3,
+          "visible_rows": 32,
+          "frame_ms": 185.6,
+          "engine_calls": 1,
+          "engine_ms": 46.3,
+          "storage_ms": 2.4,
+          "storage_writes": 4,
+          "ui_residual_ms": 114.0
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 104.3,
+          "visible_rows": 32,
+          "frame_ms": 126.3,
+          "engine_calls": 1,
+          "engine_ms": 10.2,
+          "storage_ms": 0.5,
+          "storage_writes": 4,
+          "ui_residual_ms": 94.1
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 127.2,
+          "visible_rows": 32,
+          "frame_ms": 150.8,
+          "engine_calls": 1,
+          "engine_ms": 17,
+          "storage_ms": 1.0,
+          "storage_writes": 4,
+          "ui_residual_ms": 110.2
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 115.9,
+          "visible_rows": 17,
+          "frame_ms": 135.3,
+          "engine_calls": 1,
+          "engine_ms": 47.6,
+          "storage_ms": 1.7,
+          "storage_writes": 4,
+          "ui_residual_ms": 68.3
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 79.5,
+          "visible_rows": 6,
+          "frame_ms": 90.8,
+          "engine_calls": 1,
+          "engine_ms": 34.1,
+          "storage_ms": 0.2,
+          "storage_writes": 4,
+          "ui_residual_ms": 45.4
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 155.5,
+          "visible_rows": 32,
+          "frame_ms": 179.9,
+          "engine_calls": 1,
+          "engine_ms": 43.1,
+          "storage_ms": 1.7,
+          "storage_writes": 4,
+          "ui_residual_ms": 112.4
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 158,
+          "visible_rows": 32,
+          "frame_ms": 179.1,
+          "engine_calls": 1,
+          "engine_ms": 45.7,
+          "storage_ms": 0.6,
+          "storage_writes": 5,
+          "ui_residual_ms": 112.3
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 41.2,
+          "visible_rows": 0,
+          "frame_ms": 53.3,
+          "engine_calls": 1,
+          "engine_ms": 5.7,
+          "storage_ms": 0.9,
+          "storage_writes": 3,
+          "ui_residual_ms": 35.5
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 128.8,
+          "p95_ms": 167.7,
+          "max_ms": 167.7,
+          "over_100_ms": 12,
+          "frame_proxy_p95_ms": 195.6
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 128.8,
+          "p95_ms": 167.7,
+          "max_ms": 167.7,
+          "over_100_ms": 14,
+          "frame_proxy_p95_ms": 195.6
+        }
+      },
+      "engine_median_ms": 33.05,
+      "ui_residual_median_ms": 101.85,
+      "storage_median_ms": 1.05,
+      "top_js_self_samples": [
+        {
+          "file": "songsheet.js",
+          "function": "capturePosition",
+          "line": 723,
+          "self_sample_ms": 1062.575
+        },
+        {
+          "file": "sounds.js",
+          "function": "run",
+          "line": 740,
+          "self_sample_ms": 178.317
+        },
+        {
+          "file": "songsheet.js",
+          "function": "find",
+          "line": 1039,
+          "self_sample_ms": 50.515
+        },
+        {
+          "file": "api-shim.js",
+          "function": "getSegments",
+          "line": 264,
+          "self_sample_ms": 47.795
+        },
+        {
+          "file": "api-shim.js",
+          "function": "closeCodaScore",
+          "line": 46,
+          "self_sample_ms": 31.881
+        },
+        {
+          "file": "sounds.js",
+          "function": "collect",
+          "line": 917,
+          "self_sample_ms": 29.562
+        },
+        {
+          "file": "api-shim.js",
+          "function": "tail",
+          "line": 12,
+          "self_sample_ms": 26.944
+        },
+        {
+          "file": "sounds.js",
+          "function": "pattern",
+          "line": 609,
+          "self_sample_ms": 24.904
+        },
+        {
+          "file": "api-shim.js",
+          "function": "verifiedResultWord",
+          "line": 334,
+          "self_sample_ms": 18.531
+        },
+        {
+          "file": "songsheet.js",
+          "function": "flush",
+          "line": 1386,
+          "self_sample_ms": 15.755
+        },
+        {
+          "file": "songsheet.js",
+          "function": "append",
+          "line": 1381,
+          "self_sample_ms": 15.26
+        },
+        {
+          "file": "songsheet.js",
+          "function": "prefs",
+          "line": 688,
+          "self_sample_ms": 14.193
+        },
+        {
+          "file": "api-shim.js",
+          "function": "matched",
+          "line": 89,
+          "self_sample_ms": 12.153
+        },
+        {
+          "file": "sounds.js",
+          "function": "(anonymous)",
+          "line": 1343,
+          "self_sample_ms": 11.311
+        },
+        {
+          "file": "api-shim.js",
+          "function": "keys",
+          "line": 14,
+          "self_sample_ms": 10.845
+        },
+        {
+          "file": "sounds.js",
+          "function": "(anonymous)",
+          "line": 606,
+          "self_sample_ms": 9.7
+        },
+        {
+          "file": "songsheet.js",
+          "function": "(anonymous)",
+          "line": 690,
+          "self_sample_ms": 9.676
+        },
+        {
+          "file": "app.js",
+          "function": "search",
+          "line": 279,
+          "self_sample_ms": 8.998
+        },
+        {
+          "file": "api-shim.js",
+          "function": "strip",
+          "line": 11,
+          "self_sample_ms": 8.762
+        },
+        {
+          "file": "songsheet.js",
+          "function": "snapshot",
+          "line": 776,
+          "self_sample_ms": 7.92
+        },
+        {
+          "file": "api-shim.js",
+          "function": "isV",
+          "line": 11,
+          "self_sample_ms": 7.395
+        },
+        {
+          "file": "sounds.js",
+          "function": "apply",
+          "line": 114,
+          "self_sample_ms": 6.942
+        },
+        {
+          "file": "sounds.js",
+          "function": "(anonymous)",
+          "line": 678,
+          "self_sample_ms": 6.593
+        },
+        {
+          "file": "app.js",
+          "function": "write",
+          "line": 177,
+          "self_sample_ms": 6.529
+        },
+        {
+          "file": "sounds.js",
+          "function": "(anonymous)",
+          "line": 695,
+          "self_sample_ms": 6.378
+        }
+      ],
+      "sample_count": 2430
+    }
+  ]
+}

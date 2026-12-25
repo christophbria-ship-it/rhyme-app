@@ -1,0 +1,1156 @@
+{
+  "baseline_head": "49512325963029296ecdc14315f53002e020a98f",
+  "total_cases": 102,
+  "exact_cases": 102,
+  "rows_each": 634328,
+  "primary_generated_files_unchanged": 143,
+  "data_assets_unchanged": {
+    "primary": 121,
+    "phone": 121
+  },
+  "baseline_primary_manifest_sha256": "83f07143ac5d21aa0e223dd94fbb315867c3f52b6f6b11b73f67c5f7adc45569",
+  "baseline_phone_manifest_sha256": "83f07143ac5d21aa0e223dd94fbb315867c3f52b6f6b11b73f67c5f7adc45569",
+  "candidate_phone_manifest_sha256": "83f07143ac5d21aa0e223dd94fbb315867c3f52b6f6b11b73f67c5f7adc45569",
+  "candidate_primary_full_retry": "Initial parallel attempt crashed at page.evaluate after seven completed queries (Target crashed). All 143 generated primary files are byte-identical to baseline; full baseline primary matrix completed. Candidate phone independently completed all 102 cases. Retain failed harness evidence; targeted primary regression run on rebuilt candidate required.",
+  "cases": [
+    {
+      "index": 0,
+      "q": "night",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 7102,
+      "digest": "f8884e6324f54ab1a192673703c407603ea103e3c32e436093740046a162c630"
+    },
+    {
+      "index": 1,
+      "q": "night",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 7102,
+      "digest": "f8884e6324f54ab1a192673703c407603ea103e3c32e436093740046a162c630"
+    },
+    {
+      "index": 2,
+      "q": "night",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 7102,
+      "digest": "f8884e6324f54ab1a192673703c407603ea103e3c32e436093740046a162c630"
+    },
+    {
+      "index": 3,
+      "q": "night",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 7102,
+      "digest": "f8884e6324f54ab1a192673703c407603ea103e3c32e436093740046a162c630"
+    },
+    {
+      "index": 4,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 7083,
+      "digest": "38ec465bbe63f62b3522bf7a7ebea5ff4500e8c6a9f31304b9fc3a6b2cf96602"
+    },
+    {
+      "index": 5,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 7083,
+      "digest": "38ec465bbe63f62b3522bf7a7ebea5ff4500e8c6a9f31304b9fc3a6b2cf96602"
+    },
+    {
+      "index": 6,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 7083,
+      "digest": "38ec465bbe63f62b3522bf7a7ebea5ff4500e8c6a9f31304b9fc3a6b2cf96602"
+    },
+    {
+      "index": 7,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 7083,
+      "digest": "38ec465bbe63f62b3522bf7a7ebea5ff4500e8c6a9f31304b9fc3a6b2cf96602"
+    },
+    {
+      "index": 8,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 7110,
+      "digest": "f54cfcef9aa600455dd472162d41a221edffdf9c7696adbdb5de0df62889b9ed"
+    },
+    {
+      "index": 9,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 7110,
+      "digest": "f54cfcef9aa600455dd472162d41a221edffdf9c7696adbdb5de0df62889b9ed"
+    },
+    {
+      "index": 10,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 7110,
+      "digest": "f54cfcef9aa600455dd472162d41a221edffdf9c7696adbdb5de0df62889b9ed"
+    },
+    {
+      "index": 11,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 7110,
+      "digest": "f54cfcef9aa600455dd472162d41a221edffdf9c7696adbdb5de0df62889b9ed"
+    },
+    {
+      "index": 12,
+      "q": "choir",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 7116,
+      "digest": "c272546a701bae33a0542f5c0e9a6c828a4846087471eb0fdc79d3396f19aced"
+    },
+    {
+      "index": 13,
+      "q": "choir",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 7116,
+      "digest": "c272546a701bae33a0542f5c0e9a6c828a4846087471eb0fdc79d3396f19aced"
+    },
+    {
+      "index": 14,
+      "q": "choir",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 7116,
+      "digest": "c272546a701bae33a0542f5c0e9a6c828a4846087471eb0fdc79d3396f19aced"
+    },
+    {
+      "index": 15,
+      "q": "choir",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 7116,
+      "digest": "c272546a701bae33a0542f5c0e9a6c828a4846087471eb0fdc79d3396f19aced"
+    },
+    {
+      "index": 16,
+      "q": "banjo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 8536,
+      "digest": "477b6da26ab59f1d0daa8f9d278ce5ea0f6c37a4113f3600f9a568df43625512"
+    },
+    {
+      "index": 17,
+      "q": "banjo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 8536,
+      "digest": "477b6da26ab59f1d0daa8f9d278ce5ea0f6c37a4113f3600f9a568df43625512"
+    },
+    {
+      "index": 18,
+      "q": "banjo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 8536,
+      "digest": "477b6da26ab59f1d0daa8f9d278ce5ea0f6c37a4113f3600f9a568df43625512"
+    },
+    {
+      "index": 19,
+      "q": "banjo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 8536,
+      "digest": "477b6da26ab59f1d0daa8f9d278ce5ea0f6c37a4113f3600f9a568df43625512"
+    },
+    {
+      "index": 20,
+      "q": "didgeridoo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 11979,
+      "digest": "e4d0594df70f54c654e4c254a23d3b9bfef235761b47af665ab1f3b4d1f3aa17"
+    },
+    {
+      "index": 21,
+      "q": "didgeridoo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 11979,
+      "digest": "e4d0594df70f54c654e4c254a23d3b9bfef235761b47af665ab1f3b4d1f3aa17"
+    },
+    {
+      "index": 22,
+      "q": "didgeridoo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 11979,
+      "digest": "e4d0594df70f54c654e4c254a23d3b9bfef235761b47af665ab1f3b4d1f3aa17"
+    },
+    {
+      "index": 23,
+      "q": "didgeridoo",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 11979,
+      "digest": "e4d0594df70f54c654e4c254a23d3b9bfef235761b47af665ab1f3b4d1f3aa17"
+    },
+    {
+      "index": 24,
+      "q": "singing",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 8624,
+      "digest": "88ca51318dafb5691aed151c62f5930c1564c0f278d5598df59e419aed3bdf83"
+    },
+    {
+      "index": 25,
+      "q": "singing",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 8624,
+      "digest": "88ca51318dafb5691aed151c62f5930c1564c0f278d5598df59e419aed3bdf83"
+    },
+    {
+      "index": 26,
+      "q": "singing",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 8624,
+      "digest": "88ca51318dafb5691aed151c62f5930c1564c0f278d5598df59e419aed3bdf83"
+    },
+    {
+      "index": 27,
+      "q": "singing",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 8624,
+      "digest": "88ca51318dafb5691aed151c62f5930c1564c0f278d5598df59e419aed3bdf83"
+    },
+    {
+      "index": 28,
+      "q": "love",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 5632,
+      "digest": "1dc064985150897a7cf4cbde887d418965755b16d2a30f5993a22f8178850905"
+    },
+    {
+      "index": 29,
+      "q": "love",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 5632,
+      "digest": "1dc064985150897a7cf4cbde887d418965755b16d2a30f5993a22f8178850905"
+    },
+    {
+      "index": 30,
+      "q": "love",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 5632,
+      "digest": "1dc064985150897a7cf4cbde887d418965755b16d2a30f5993a22f8178850905"
+    },
+    {
+      "index": 31,
+      "q": "love",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 5632,
+      "digest": "1dc064985150897a7cf4cbde887d418965755b16d2a30f5993a22f8178850905"
+    },
+    {
+      "index": 32,
+      "q": "heart",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 7083,
+      "digest": "82a5361497a5f6e5bac86d740b302ae544df76dfb89dd9b817a2c0971d8cb7f6"
+    },
+    {
+      "index": 33,
+      "q": "heart",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 7083,
+      "digest": "82a5361497a5f6e5bac86d740b302ae544df76dfb89dd9b817a2c0971d8cb7f6"
+    },
+    {
+      "index": 34,
+      "q": "heart",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 7083,
+      "digest": "82a5361497a5f6e5bac86d740b302ae544df76dfb89dd9b817a2c0971d8cb7f6"
+    },
+    {
+      "index": 35,
+      "q": "heart",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 7083,
+      "digest": "82a5361497a5f6e5bac86d740b302ae544df76dfb89dd9b817a2c0971d8cb7f6"
+    },
+    {
+      "index": 36,
+      "q": "time",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 7065,
+      "digest": "f6cee58ed01db77abe48b1c4b93b92b241dadd3a3037b162b9956a3bd74ea127"
+    },
+    {
+      "index": 37,
+      "q": "time",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 7065,
+      "digest": "f6cee58ed01db77abe48b1c4b93b92b241dadd3a3037b162b9956a3bd74ea127"
+    },
+    {
+      "index": 38,
+      "q": "time",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 7065,
+      "digest": "f6cee58ed01db77abe48b1c4b93b92b241dadd3a3037b162b9956a3bd74ea127"
+    },
+    {
+      "index": 39,
+      "q": "time",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 7065,
+      "digest": "f6cee58ed01db77abe48b1c4b93b92b241dadd3a3037b162b9956a3bd74ea127"
+    },
+    {
+      "index": 40,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 6973,
+      "digest": "49fb3b9184ffe556f9d78514dd338bdc846114ee224e3d8a6129846f339f3b22"
+    },
+    {
+      "index": 41,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 6973,
+      "digest": "49fb3b9184ffe556f9d78514dd338bdc846114ee224e3d8a6129846f339f3b22"
+    },
+    {
+      "index": 42,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 6973,
+      "digest": "49fb3b9184ffe556f9d78514dd338bdc846114ee224e3d8a6129846f339f3b22"
+    },
+    {
+      "index": 43,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 6973,
+      "digest": "49fb3b9184ffe556f9d78514dd338bdc846114ee224e3d8a6129846f339f3b22"
+    },
+    {
+      "index": 44,
+      "q": "never met",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 9504,
+      "digest": "dc0c512538738b3f34a54fb65ecf5bd7c4539b66c55b6e3e49d43cb7f307c79f"
+    },
+    {
+      "index": 45,
+      "q": "never met",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 9504,
+      "digest": "dc0c512538738b3f34a54fb65ecf5bd7c4539b66c55b6e3e49d43cb7f307c79f"
+    },
+    {
+      "index": 46,
+      "q": "never met",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 9504,
+      "digest": "dc0c512538738b3f34a54fb65ecf5bd7c4539b66c55b6e3e49d43cb7f307c79f"
+    },
+    {
+      "index": 47,
+      "q": "never met",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 9504,
+      "digest": "dc0c512538738b3f34a54fb65ecf5bd7c4539b66c55b6e3e49d43cb7f307c79f"
+    },
+    {
+      "index": 48,
+      "q": "hold the light",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 7098,
+      "digest": "3b2fc84a664680082c5807f3a45594ecdddff2ed9f3af69d36a53d705b16878c"
+    },
+    {
+      "index": 49,
+      "q": "hold the light",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 7098,
+      "digest": "3b2fc84a664680082c5807f3a45594ecdddff2ed9f3af69d36a53d705b16878c"
+    },
+    {
+      "index": 50,
+      "q": "hold the light",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 7098,
+      "digest": "3b2fc84a664680082c5807f3a45594ecdddff2ed9f3af69d36a53d705b16878c"
+    },
+    {
+      "index": 51,
+      "q": "hold the light",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 7098,
+      "digest": "3b2fc84a664680082c5807f3a45594ecdddff2ed9f3af69d36a53d705b16878c"
+    },
+    {
+      "index": 52,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 14
+      },
+      "count": 13835,
+      "digest": "78af265a95b9309672dbb7e05ba09d69bf15639da81330446e06277f94618d0e"
+    },
+    {
+      "index": 53,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 13835,
+      "digest": "78af265a95b9309672dbb7e05ba09d69bf15639da81330446e06277f94618d0e"
+    },
+    {
+      "index": 54,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 13835,
+      "digest": "78af265a95b9309672dbb7e05ba09d69bf15639da81330446e06277f94618d0e"
+    },
+    {
+      "index": 55,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 100
+      },
+      "count": 13835,
+      "digest": "78af265a95b9309672dbb7e05ba09d69bf15639da81330446e06277f94618d0e"
+    },
+    {
+      "index": 56,
+      "q": "night",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2500,
+      "digest": "9f2249a7d4d23095cb7d26f2f1c00f2b79af9f22266d94abce7cd089997c5466"
+    },
+    {
+      "index": 57,
+      "q": "night",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 2500,
+      "digest": "9f2249a7d4d23095cb7d26f2f1c00f2b79af9f22266d94abce7cd089997c5466"
+    },
+    {
+      "index": 58,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2481,
+      "digest": "30b01eae95bb14f4f98516ea4c67b7c4ea7ed96f0fa1422ef64056e5a2f60167"
+    },
+    {
+      "index": 59,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 2481,
+      "digest": "30b01eae95bb14f4f98516ea4c67b7c4ea7ed96f0fa1422ef64056e5a2f60167"
+    },
+    {
+      "index": 60,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2508,
+      "digest": "ad0b53bd394c2f6d0c9ffb7cc7b9104bbfa64f53f7189d8cea583ffd4277ced8"
+    },
+    {
+      "index": 61,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 2508,
+      "digest": "ad0b53bd394c2f6d0c9ffb7cc7b9104bbfa64f53f7189d8cea583ffd4277ced8"
+    },
+    {
+      "index": 62,
+      "q": "choir",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2514,
+      "digest": "c6c69e924f20be44680200fe5b45ca6ab356719d09c8f40cf233c1fdc56cd9c1"
+    },
+    {
+      "index": 63,
+      "q": "choir",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 2514,
+      "digest": "c6c69e924f20be44680200fe5b45ca6ab356719d09c8f40cf233c1fdc56cd9c1"
+    },
+    {
+      "index": 64,
+      "q": "banjo",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 976,
+      "digest": "580c6529a4f1cd664ab9d04c4cca0309956a7246f167b2fac8ece8e98e3b613a"
+    },
+    {
+      "index": 65,
+      "q": "banjo",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 976,
+      "digest": "580c6529a4f1cd664ab9d04c4cca0309956a7246f167b2fac8ece8e98e3b613a"
+    },
+    {
+      "index": 66,
+      "q": "didgeridoo",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 1281,
+      "digest": "aaa0e4319cdfdb2fb57bf68db04631c51b336a370b3ffccbe32938a41f0da24d"
+    },
+    {
+      "index": 67,
+      "q": "didgeridoo",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 1281,
+      "digest": "aaa0e4319cdfdb2fb57bf68db04631c51b336a370b3ffccbe32938a41f0da24d"
+    },
+    {
+      "index": 68,
+      "q": "singing",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 882,
+      "digest": "149066d4e6b78df4113debeb01e62b1778729e56767ba00112f0342493277534"
+    },
+    {
+      "index": 69,
+      "q": "singing",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 882,
+      "digest": "149066d4e6b78df4113debeb01e62b1778729e56767ba00112f0342493277534"
+    },
+    {
+      "index": 70,
+      "q": "love",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 1824,
+      "digest": "f84d686fdcbb5af797f6e9287cc6659ead3e32a272ac1fedab76e5d9ddcc0350"
+    },
+    {
+      "index": 71,
+      "q": "love",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 1824,
+      "digest": "f84d686fdcbb5af797f6e9287cc6659ead3e32a272ac1fedab76e5d9ddcc0350"
+    },
+    {
+      "index": 72,
+      "q": "heart",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 1034,
+      "digest": "572f8fd13ca72e76ec76f2486449edb28ba947a37107680c11cab36ae99f89dd"
+    },
+    {
+      "index": 73,
+      "q": "heart",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 1034,
+      "digest": "572f8fd13ca72e76ec76f2486449edb28ba947a37107680c11cab36ae99f89dd"
+    },
+    {
+      "index": 74,
+      "q": "time",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2463,
+      "digest": "48e721ff5600e80c38d1f97d73bc2d63199daf5c2bbe5b7d00bce8731183a2e9"
+    },
+    {
+      "index": 75,
+      "q": "time",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 2463,
+      "digest": "48e721ff5600e80c38d1f97d73bc2d63199daf5c2bbe5b7d00bce8731183a2e9"
+    },
+    {
+      "index": 76,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2371,
+      "digest": "b16609572c0bb951ff7443fd187bd91e73d3810f2410065f8a788bbdc3591e90"
+    },
+    {
+      "index": 77,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 2371,
+      "digest": "b16609572c0bb951ff7443fd187bd91e73d3810f2410065f8a788bbdc3591e90"
+    },
+    {
+      "index": 78,
+      "q": "never met",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 1037,
+      "digest": "186786893bcbeae44dec62fca623523bd47683f5559d81339a1d5d032ec30f8f"
+    },
+    {
+      "index": 79,
+      "q": "never met",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 1037,
+      "digest": "186786893bcbeae44dec62fca623523bd47683f5559d81339a1d5d032ec30f8f"
+    },
+    {
+      "index": 80,
+      "q": "hold the light",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2496,
+      "digest": "565edff601bfaa534ff91d8ce76de233f8476927d98d3e87d1a9befcfc30b00d"
+    },
+    {
+      "index": 81,
+      "q": "hold the light",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 2496,
+      "digest": "565edff601bfaa534ff91d8ce76de233f8476927d98d3e87d1a9befcfc30b00d"
+    },
+    {
+      "index": 82,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 1627,
+      "digest": "2a94917d473d04350879e3361ef2a7026810de7776b41f3ee9757b8b9225c8a0"
+    },
+    {
+      "index": 83,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "Phrases",
+        "range": 46
+      },
+      "count": 1627,
+      "digest": "2a94917d473d04350879e3361ef2a7026810de7776b41f3ee9757b8b9225c8a0"
+    },
+    {
+      "index": 84,
+      "q": "pin",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "PinPen"
+      },
+      "count": 10980,
+      "digest": "00ec9d956359a5375047217ce8c39bde672214dd0b1bbf456a2a6dee6523cd13"
+    },
+    {
+      "index": 85,
+      "q": "book",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "North"
+      },
+      "count": 6513,
+      "digest": "5c5bcb9184ef1186f2e9648f25e8b9b6df987c82a27be4eadfb35e2d753a2d70"
+    },
+    {
+      "index": 86,
+      "q": "cold",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "Cluster"
+      },
+      "count": 3855,
+      "digest": "396ce3ba1eb9cd68696513b6717910acd7e81d7cfa2e5e9c07d0f8c1a537afab"
+    },
+    {
+      "index": 87,
+      "q": "car",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "Nonrhotic"
+      },
+      "count": 7095,
+      "digest": "49ba736cecb53cbac38f80a63d31617cf2c95de7578e7e013e8cf1b76a91a10a"
+    },
+    {
+      "index": 88,
+      "q": "cot",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "Merged"
+      },
+      "count": 11607,
+      "digest": "8c51a751990750cf84b9f89ef65a9355e2c96d74eb62f6e04649c482d2618ad7"
+    },
+    {
+      "index": 89,
+      "q": "singing",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "Sung"
+      },
+      "count": 8624,
+      "digest": "2c70c718d8de8523c5d1b7c1a79669cfc02a889f11fff105f9829d2361115c84"
+    },
+    {
+      "index": 90,
+      "q": "reader",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "Flap"
+      },
+      "count": 4398,
+      "digest": "59e26ca36befee4a5361734d0eba00c77c3a17db27e691615695d2cda868028d"
+    },
+    {
+      "index": 91,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "accent": "Rap"
+      },
+      "count": 6973,
+      "digest": "2deb081da2e4f30d76130ab8f90d57e5b810bd0b7a0cb182c7facc05087eb581"
+    },
+    {
+      "index": 92,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "0"
+      },
+      "count": 7083,
+      "digest": "f2039a764c0602d677e56ecfbb4a617f7dbd0ab3db2194433b84ef77ed65947f"
+    },
+    {
+      "index": 93,
+      "q": "fire",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "1"
+      },
+      "count": 7083,
+      "digest": "14bd4ab74b0f53de26558f5217a681a7ddbc4dd0b7b74960876418ac52afeaa5"
+    },
+    {
+      "index": 94,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "0"
+      },
+      "count": 7110,
+      "digest": "2939dedb7abd8927328d69fdad3e1f545907e250a4e0a6d4b9f2776528e9034a"
+    },
+    {
+      "index": 95,
+      "q": "hour",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "1"
+      },
+      "count": 7110,
+      "digest": "fd29a4178c56ed27fb3f32e520d2e2f8c9d51f6afcbfa712c629defbbb207f87"
+    },
+    {
+      "index": 96,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "0"
+      },
+      "count": 9503,
+      "digest": "80b3f406bf753d4c714d1b030de03d799913822d8ecaeca73926703ee7ea77d9"
+    },
+    {
+      "index": 97,
+      "q": "read",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "1"
+      },
+      "count": 4398,
+      "digest": "1c9ecd70c7cc8129379885a9643a40325dbd65572b363ca4595ed08d9faae4a8"
+    },
+    {
+      "index": 98,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "0"
+      },
+      "count": 6973,
+      "digest": "e6a69bdb0a7ebd52d1ddac9f165930c550f4f4660d48da2caa9a6e58a26abe3a"
+    },
+    {
+      "index": 99,
+      "q": "around",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "pron": "1"
+      },
+      "count": 6973,
+      "digest": "9208105d341f61cfd38510b88e23657dfd0ad8c5fc89ede613611fe7f0a0f89a"
+    },
+    {
+      "index": 100,
+      "q": "qxzqzq cat",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46,
+        "readAs": "cat night"
+      },
+      "count": 7102,
+      "digest": "2eea1e965784338362a7bc9ed148984b0c588278113d1f9d48ff82590dda2a8f"
+    },
+    {
+      "index": 101,
+      "q": "hm",
+      "options": {
+        "focus": "Singing",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 0,
+      "digest": "adfcb516b74805719ce639a4af7b8b5fc40e5082f9e6545621689431bee0e08b"
+    }
+  ]
+}
