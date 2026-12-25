@@ -353,4 +353,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 273 | 7.5 / 10.3 / 10.4 / 14.17 | Rejected P381 — numeric code/stress decode exact 69 response digests and full index, but inconsistent cold and 360px phase timing; original source/site retained. |
 
-| 274 | 12.39 / 14.9 / 14.17 | Inspect current real workflows and remaining actionable failure evidence; prioritize independently reproducible user-facing defects over previously rejected performance variants. |
+| 274 | 12.39 / 14.9 / 14.17 | Partial P382 — two-tab unsaved warning masked by Suno copy in both formats; separate transfer feedback and stale request guard, 22 browser/457 core. |
+
+| 275 | 12.39 / 14.9 / 14.17 | Examine adjacent editor and draft interactions with realistic offline and multiple-tab use, reproduce and fix only independently evidenced defects. |

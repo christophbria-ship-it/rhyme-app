@@ -1021,7 +1021,9 @@ def test_storage_failure_preserves_editor(browser, site_url, fault, scope):
     expect(page.locator("#padSaved")).to_contain_text("Not saved")
     expect(page.locator("#saveWarning")).to_be_visible()
     page.click("#padCopy")
-    expect(page.locator("#padSaved")).to_contain_text("Copy failed")
+    expect(page.locator("#padSaved")).to_contain_text("Not saved")
+    expect(page.locator("#padTransferStatus")).to_be_visible()
+    expect(page.locator("#padTransferStatus")).to_contain_text("Copy failed")
     with page.expect_download() as item:
         page.click("#padDownload")
     assert item.value.path().read_text() == "night\nlight"
@@ -16305,3 +16307,57 @@ def test_documented_proper_possessives_keep_derived_confidence_p379(browser,site
             if(Object.values(line.suggestions).flat().some(x=>x.word===w))throw Error("default line name "+w);
           }
         }""",source)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_unsaved_pad_warning_survives_copy_and_suno_feedback_p382(browser,site_url,scope):
+    """Never let successful or failed clipboard feedback mask a conflicting draft."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        ctx.add_init_script("""Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__copied=text}}})""")
+        writer=ctx.new_page();writer.goto(site_url+scope+"#pad")
+        writer.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        writer.locator("#pad").fill("Original synthetic draft")
+        expect(writer.locator("#padSaved")).to_have_text("Saved")
+        ctx.set_offline(True);stale=ctx.new_page();stale.goto(site_url+scope+"#pad")
+        expect(stale.locator("#pad")).to_have_value("Original synthetic draft")
+        writer.locator("#pad").fill("Newer synthetic draft")
+        expect(writer.locator("#padSaved")).to_have_text("Saved")
+        private="Unsaved synthetic conflicting edit"
+        stale.locator("#pad").fill(private)
+        saved=stale.locator("#padSaved");transfer=stale.locator("#padTransferStatus")
+        expect(saved).to_contain_text("different draft is saved")
+        expect(transfer).to_be_hidden()
+        stale.locator("#padSuno").tap()
+        expect(transfer).to_have_text("Suno copy")
+        expect(transfer).to_be_visible()
+        assert stale.evaluate("window.__copied")==private
+        expect(saved).to_contain_text("different draft is saved")
+        stale.evaluate("""()=>{navigator.clipboard.writeText=async()=>{throw new DOMException('Denied','NotAllowedError')};document.execCommand=cmd=>{window.__copied=getSelection().toString()||document.querySelector('#pad').value;return cmd==='copy'}}""")
+        stale.locator("#padCopy").tap()
+        expect(transfer).to_have_text("Copied")
+        expect(saved).to_contain_text("different draft is saved")
+        assert stale.evaluate("window.__copied")==private
+        stale.evaluate("()=>{document.execCommand=()=>false}")
+        stale.locator("#padCopy").tap()
+        expect(transfer).to_contain_text("Copy failed")
+        expect(saved).to_contain_text("different draft is saved")
+        # A delayed earlier request must not overwrite the newest outcome.
+        stale.evaluate("""()=>{window.__pending=[];navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>__pending.push({text,resolve,reject}))}""")
+        stale.locator("#padCopy").tap();stale.locator("#padSuno").tap()
+        stale.wait_for_function("__pending.length===2")
+        stale.evaluate("__pending[1].resolve()")
+        expect(transfer).to_have_text("Suno copy")
+        stale.evaluate("__pending[0].reject(new Error('stale copy'))")
+        expect(transfer).to_have_text("Suno copy")
+        expect(saved).to_contain_text("different draft is saved")
+        key=("phone-" if scope else "")+"rhymer-pad"
+        assert stale.evaluate("k=>localStorage.getItem(k)",key)=="Newer synthetic draft"
+        expect(stale.locator("#pad")).to_have_value(private)
+        # Equal current saved content is safe; clean state restores the original single feedback line.
+        stale.locator("#pad").fill("Newer synthetic draft")
+        expect(saved).to_have_text("Saved")
+        expect(transfer).to_be_hidden()
+        stale.evaluate("()=>{navigator.clipboard.writeText=async text=>{window.__copied=text}}")
+        stale.locator("#padSuno").tap()
+        expect(saved).to_have_text("Suno copy")
+        expect(transfer).to_be_hidden()

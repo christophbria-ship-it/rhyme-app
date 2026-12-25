@@ -306,12 +306,35 @@ $('#lineSample').addEventListener('click',()=>{$('#prevLine').value='The waves w
 const pad=$('#pad'),padLines=$('#padLines'),padKey='rhymer-pad';let padTimer,padSeq=0;
 let persistedPad=deviceStore.getItem(padKey);
 pad.value=persistedPad||'';
+// Clipboard feedback must never replace an unresolved draft-save warning.
+const padTransferStatus=document.createElement('span');
+padTransferStatus.id='padTransferStatus';
+padTransferStatus.className='saved';
+padTransferStatus.setAttribute('role','status');
+padTransferStatus.hidden=true;
+$('#padSaved').after(padTransferStatus);
+let padSaveUnresolved=false,padCopyRequest=0;
+function clearPadTransferFeedback(){
+  padTransferStatus.textContent='';
+  padTransferStatus.hidden=true;
+}
+function padCopyFeedback(message){
+  if(padSaveUnresolved){
+    padTransferStatus.hidden=false;
+    padTransferStatus.textContent=message;
+  }else{
+    clearPadTransferFeedback();
+    $('#padSaved').textContent=message;
+  }
+}
 function persistPadDraft(value) {
   const status = $('#padSaved');
   const clearing = value === null;
   const saved = clearing
     ? deviceStore.removeItem(padKey, persistedPad)
     : deviceStore.setItem(padKey, value, persistedPad);
+  clearPadTransferFeedback();
+  padSaveUnresolved=saved!==true;
   if (saved === 'conflict') {
     status.textContent = 'Not saved. A different draft is saved on this device. Download these lyrics before reopening.';
     return false;
@@ -419,21 +442,22 @@ $('#padClear').addEventListener('click', () => {
   padAnalyze();
 });
 async function copyPad(label){
-  const text=pad.value;
+  const text=pad.value,request=++padCopyRequest;
+  clearPadTransferFeedback();
   try {
     await navigator.clipboard.writeText(text);
   } catch (error) {
-    if (pad.value!==text) return;
+    if (request!==padCopyRequest||pad.value!==text) return;
     pad.select();
     try {
       if (!document.execCommand('copy')) throw error;
     } catch (failure) {
       window.deviceHealth?.log('Copy lyrics',failure);
-      $('#padSaved').textContent='Copy failed. Use Copy on the selected lyrics.';
+      padCopyFeedback('Copy failed. Use Copy on the selected lyrics.');
       return;
     }
   }
-  if (pad.value===text) $('#padSaved').textContent=label;
+  if (request===padCopyRequest&&pad.value===text) padCopyFeedback(label);
 }
 function downloadText(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#padCopy').addEventListener('click',()=>copyPad('Copied'));
