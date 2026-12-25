@@ -302,3 +302,5 @@ P350 #244 partial: eight verified strict forget matches, terete/rachet false pho
 P351 #245 completed 16.8 as current verification process. Three full hosted regressions on identical non-test/doc tree, 1241/1242/1249 checks and stress passed; P343 240 repeated and P349/350 30/33. 444/509;65 open. Next #246.
 
 P352 #246 partial: corrected explicit lookup keyboard focus loss in both formats; no duplicate request, polite accessibility-tree feedback, no focus theft on recovery; all 121 assets unchanged each format. 444/509;65 open. Next #247.
+
+P353 #247 completed 12.2 current manual browser review: 48 +16 supplemental visual observations, four offline contexts, no overflow/errors/external; real names, narrow labels and diagnostic visibility findings open. 445/509;64 open. Next #248.

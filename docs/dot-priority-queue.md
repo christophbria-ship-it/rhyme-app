@@ -299,4 +299,8 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 246 | 17.96 / 17.99 | Partial P352 — reproduced two actual keyboard focus losses on explicit online meaning requests, corrected pending state and polite live output; 18 broad +24 repeated targeted browser checks; native spoken feedback open. |
 
-| 247 | 12.2 | Conduct a current human-readable manual visual and interactive QA walkthrough of actual built primary/compact app surfaces, including desktop and phone-width, error/recovery and offline state; distinct from scripted regression and final physical phone. |
+| 247 | 12.2 | Completed P353 — visually inspected 48 current screenshots plus 16 supplemental observations, four actual offline contexts, exact export/reload; three concrete open usability/relevance findings queued. Browser review, not A16. |
+
+| 248 | 9.3 / 9.9 / 14.9 | Correct confirmed unclassified proper names leaking into Line helper with names-off; verify independent name-only sources, preserve ordinary words and opt-in retrieval. |
+| 249 | 7.19 / 8.23 / 14.9 | Reproduce compact 320px lyric analysis labels truncation; make full short endings visible and preserve readable structure. |
+| 250 | 7.3 / 7.5 / 14.9 | Investigate diagnostic shortcut and search status visibility when automatic result batches or expanded word bank displace current target. |

@@ -338,7 +338,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 ## 12. Testing and quality assurance
 
 - [x] 12.1 Run comprehensive automated checks · **P336**
-- [ ] 12.2 Run comprehensive manual checks
+- [x] 12.2 Run comprehensive manual checks · **P353**
 - [x] 12.3 Test thousands of representative searches · **A**
 - [x] 12.4 Orange returns porridge · **S**
 - [x] 12.5 Purple returns circle · **S**
