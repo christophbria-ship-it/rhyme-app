@@ -11791,7 +11791,10 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         informal_delta=json.loads(Path(ROOT,"docs/expression-delta-p286.json").read_text())
         assert informal_delta["before"]==next_delta["after"] and informal_delta["before_sha256"]==next_delta["after_sha256"]
         assert not informal_delta["removed"] and informal_delta["added"]=={"chillin' like a villain":"CH IH1 L IH0 N L AY1 K AH0 V IH1 L AH0 N"}
-        result=page.evaluate("""async ([additions,delta,nextDelta,informalDelta])=>{
+        clipped_delta=json.loads(Path(ROOT,"docs/expression-delta-p287.json").read_text())
+        assert clipped_delta["before"]==informal_delta["after"] and clipped_delta["before_sha256"]==informal_delta["after_sha256"]
+        assert not clipped_delta["removed"] and clipped_delta["added"]=={"whatcha know good":"W AH1 CH AH0 N OW1 G UH1 D"}
+        result=page.evaluate("""async ([additions,delta,nextDelta,informalDelta,clippedDelta])=>{
           const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
           const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla'];
           const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
@@ -11811,9 +11814,12 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
             const hash=await crypto.subtle.digest("SHA-256",bytes);
             return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
           }
-          result.latestHash=await digest(ordered);
+          result.clippedHash=await digest(ordered);
+          result.clippedReviewed=Object.fromEntries(Object.keys(clippedDelta.added).map(w=>[w,data[w]]));
+          const beforeClipped=ordered.filter(([w])=>!Object.hasOwn(clippedDelta.added,w));
+          result.latestHash=await digest(beforeClipped);
           result.informalReviewed=Object.fromEntries(Object.keys(informalDelta.added).map(w=>[w,data[w]]));
-          const beforeInformal=ordered.filter(([w])=>!Object.hasOwn(informalDelta.added,w));
+          const beforeInformal=beforeClipped.filter(([w])=>!Object.hasOwn(informalDelta.added,w));
           result.currentHash=await digest(beforeInformal);
           result.nextReviewed=Object.fromEntries(Object.keys(nextDelta.added).map(w=>[w,data[w]]));
           const prior=beforeInformal.filter(([w])=>!Object.hasOwn(nextDelta.added,w));
@@ -11822,7 +11828,8 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
           const up=(await SoundSearch.run("cup",{kind:"Phrases",range:100})).rows;
           result.reviewedAvailable=up.filter(r=>Object.hasOwn(delta.added,r.word)).map(r=>r.word);
           return result;
-        }""",[additions,delta,next_delta,informal_delta])
+        }""",[additions,delta,next_delta,informal_delta,clipped_delta])
+        assert result["clippedReviewed"]==clipped_delta["added"] and result["clippedHash"]==clipped_delta["after_sha256"],result
         assert result["informalReviewed"]==informal_delta["added"] and result["latestHash"]==informal_delta["after_sha256"],result
         assert result["added"]==additions,result
         assert result["reviewed"]==delta["added"] and set(result["reviewedAvailable"])==set(delta["added"]),result
@@ -11830,7 +11837,8 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         assert result["beforeHash"]==delta["before_sha256"] and result["afterHash"]==delta["after_sha256"],result
         assert not result["missing"] and not result["leaked"] and delta["after"]==delta["before"]+len(delta["added"]),result
         assert next_delta["after"]==next_delta["before"]+len(next_delta["added"]),result
-        assert result["count"]==informal_delta["after"]==informal_delta["before"]+len(informal_delta["added"]),result
+        assert informal_delta["after"]==informal_delta["before"]+len(informal_delta["added"]),result
+        assert result["count"]==clipped_delta["after"]==clipped_delta["before"]+len(clipped_delta["added"]),result
         assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}
         assert not any(x["leaked"] for x in result["cases"])
         case={x["q"]:x["restored"] for x in result["cases"]}
@@ -13394,13 +13402,24 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         names=["sourced","mods"] if i in (4,5) else ["maths"]
         assert [r["row"][0] for r in delta["prior_rows"]]==names
         assert [r["row"][0] for r in delta["current_rows"]]==names
+    clipped_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p287-delta.json").read_text())}
+    assert set(clipped_deltas)=={2,3,4,5}
+    for i,delta in clipped_deltas.items():
+        row=expected[i]; prior=deltas.get(i)
+        assert all(delta[k]==row[k] for k in ("q","focus","range","accent"))
+        assert delta["original_digest"]==(prior["current_digest"] if prior else row["hash"])
+        assert delta["before"]==(prior["after"] if prior else row["count"])
+        assert not delta["prior_rows"]
+        names=["cuz","coz"] if i in (2,3) else ["coz"]
+        assert [r["row"][0] for r in delta["current_rows"]]==names
+        assert delta["after"]==delta["before"]+len(names)
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page()
         page.goto(site_url+"phone/?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13410,6 +13429,14 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const updated=clippedDeltas[index];
+            if(updated){
+              if(observed.length!==updated.after||await digest(observed)!==updated.current_digest||
+                updated.current_rows.some(x=>JSON.stringify(observed[x.index])!==JSON.stringify(x.row)))
+                throw Error("Incorrect clipped-word accent delta "+index);
+              const positions=new Set(updated.current_rows.map(x=>x.index));
+              observed=observed.filter((_,i)=>!positions.has(i));
+            }
             const delta=deltas[index];
             if(delta){
               if(observed.length!==delta.after||await digest(observed)!==delta.current_digest||
@@ -13422,7 +13449,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas])
+        }""",[expected,deltas,clipped_deltas])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -13549,6 +13576,57 @@ def test_reviewed_lyric_spellings_p286(browser,site_url,scope):
         }""",review)
         page.tap("#t-pad")
         original="I'm smokin and jammin\nStill trippin, still drippin"
+        page.fill("#pad",original)
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(original,timeout=30000)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_source_reviewed_clipped_words_p287(browser,site_url,scope):
+    from pathlib import Path
+    review=json.loads((Path(ROOT)/"docs/clipped-words-p287.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=whatcha")
+        expect(page.locator("#status strong")).to_have_text("whatcha",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async review=>{
+          const {W,verifiedResultWord}=soundData();
+          const analysis=async text=>(await (await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json()).lines[0].words[0];
+          for(const row of review.words){
+            const w=row.word,item=W.info.get(w),source=W.lex.informalWords.get(w);
+            if(item.conf!=="dict"||!verifiedResultWord(w)||source?.url!==row.url||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(row.phones))throw Error("Incorrect verified reading "+w);
+            const r=await analysis(w);
+            if(r.word!==w||r.norm!==w||!r.known)throw Error("Preservation failure "+w);
+          }
+          for(const [w,entry] of Object.entries(review.aliases)){
+            if(W.lex.aliases.get(w)!==entry.target||W.info.has(w)&&verifiedResultWord(w))throw Error("Nonpromoting alias lost "+w);
+            const got=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            if(JSON.stringify(got.variants)!==JSON.stringify(W.info.get(entry.target).prons))throw Error("Wrong alias sounds "+w);
+            const r=await analysis(w);
+            if(r.word!==w||r.norm!==entry.target||!r.known)throw Error("Wrong analysis alias "+w);
+          }
+          for(const [w,entry] of Object.entries(review.choices)){
+            if(W.lex.aliases.has(w)||(await analysis(w)).norm!==w)throw Error("Original literal spelling changed "+w);
+            const got=await SoundSearch.run(w,{kind:"Words",range:0,readAs:entry.target});
+            if(JSON.stringify(got.variants)!==JSON.stringify(W.info.get(entry.target).prons))throw Error("Wrong explicit reading "+w);
+          }
+          if(!(await SoundSearch.run("buzz",{kind:"Words",range:0,mode:"Rhymes only"})).rows.some(x=>x.word==="cuz"))throw Error("Missing verified slang rhyme");
+        }""",review)
+        page.fill("#q","cause")
+        page.press("#q","Enter")
+        button=page.get_by_role("button",name="Read as 'cause")
+        expect(button).to_be_visible(timeout=30000)
+        button.tap()
+        expect(page.locator("#q")).to_have_value("cause")
+        expect(page.get_by_role("button",name="Use original reading")).to_be_visible()
+        page.reload()
+        expect(page.get_by_role("button",name="Use original reading")).to_be_visible(timeout=30000)
+        page.tap("#t-pad")
+        original="Cmon cuz whadya mean\nI'm here 'cause I wanna be"
         page.fill("#pad",original)
         expect(page.locator("#padSaved")).to_have_text("Saved")
         page.reload()

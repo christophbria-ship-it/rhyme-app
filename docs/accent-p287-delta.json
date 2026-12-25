@@ -1,0 +1,172 @@
+[
+  {
+    "index": 2,
+    "q": "book",
+    "focus": "Assonance",
+    "accent": "North",
+    "range": 24,
+    "before": 1079,
+    "after": 1081,
+    "original_digest": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7",
+    "current_digest": "955a66441cb97d03b34209e2bf9f06eaa7f5ea34973ab9e0606f4b37033cc58d",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 201,
+        "row": [
+          "cuz",
+          70,
+          78.25150000000001,
+          [
+            "K",
+            "AH1",
+            "Z"
+          ],
+          [
+            "B",
+            "UH1",
+            "K"
+          ],
+          "Assonance"
+        ]
+      },
+      {
+        "index": 378,
+        "row": [
+          "coz",
+          70,
+          77.2525,
+          [
+            "K",
+            "AH1",
+            "Z"
+          ],
+          [
+            "B",
+            "UH1",
+            "K"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "q": "book",
+    "focus": "Assonance",
+    "accent": "North",
+    "range": 0,
+    "before": 1079,
+    "after": 1081,
+    "original_digest": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7",
+    "current_digest": "955a66441cb97d03b34209e2bf9f06eaa7f5ea34973ab9e0606f4b37033cc58d",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 201,
+        "row": [
+          "cuz",
+          70,
+          78.25150000000001,
+          [
+            "K",
+            "AH1",
+            "Z"
+          ],
+          [
+            "B",
+            "UH1",
+            "K"
+          ],
+          "Assonance"
+        ]
+      },
+      {
+        "index": 378,
+        "row": [
+          "coz",
+          70,
+          77.2525,
+          [
+            "K",
+            "AH1",
+            "Z"
+          ],
+          [
+            "B",
+            "UH1",
+            "K"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "q": "cot",
+    "focus": "Assonance",
+    "accent": "Merged",
+    "range": 24,
+    "before": 1963,
+    "after": 1964,
+    "original_digest": "5b946c24c2b38fc055918c5efbb3b71d5060379e48ca8382f76a3f8fecb05a12",
+    "current_digest": "2f96caaef59acbb8f7450cb83318f5c63a8e3885df178ad308d4d0d7ffafc76e",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 664,
+        "row": [
+          "coz",
+          70,
+          77.2525,
+          [
+            "K",
+            "AA1",
+            "Z"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "q": "cot",
+    "focus": "Assonance",
+    "accent": "Merged",
+    "range": 0,
+    "before": 1963,
+    "after": 1964,
+    "original_digest": "5b946c24c2b38fc055918c5efbb3b71d5060379e48ca8382f76a3f8fecb05a12",
+    "current_digest": "2f96caaef59acbb8f7450cb83318f5c63a8e3885df178ad308d4d0d7ffafc76e",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 664,
+        "row": [
+          "coz",
+          70,
+          77.2525,
+          [
+            "K",
+            "AA1",
+            "Z"
+          ],
+          [
+            "K",
+            "AA1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  }
+]

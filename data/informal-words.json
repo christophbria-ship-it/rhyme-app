@@ -1189,5 +1189,98 @@
     "meaning": "Striking or making repeated loud sounds; also especially good.",
     "source": "Collins; CMUdict base pronunciation with attested informal ending",
     "url": "https://www.collinsdictionary.com/us/dictionary/english/bangin"
+  },
+  "cuz": {
+    "phones": "K AH1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "A shortened form of because or an informal way to address a cousin.",
+    "source": "Cambridge Dictionary; Collins; Dictionary.com",
+    "url": "https://dictionary.cambridge.org/dictionary/english/cuz",
+    "alternate_phones": [
+      "K AH0 Z"
+    ]
+  },
+  "coz": {
+    "phones": "K AH1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "A casual form of because or an old familiar term for a cousin.",
+    "source": "Cambridge US pronunciation; Dictionary.com; CMUdict retained variant",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/coz",
+    "alternate_phones": [
+      "K AH0 Z"
+    ],
+    "prefer_reviewed": true
+  },
+  "'cause": {
+    "phones": "K AH0 Z",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual shortened pronunciation of because.",
+    "source": "Cambridge English Grammar Today; Wiktionary US strong form",
+    "url": "https://en.wiktionary.org/wiki/%27cause",
+    "alternate_phones": [
+      "K AH1 Z"
+    ]
+  },
+  "'cos": {
+    "phones": "K AH0 Z",
+    "pos": [],
+    "register": "Informal / British spelling",
+    "meaning": "Shortened informal form of because; the stronger alternative reflects UK usage.",
+    "source": "Cambridge English Grammar Today",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/because-because-of",
+    "alternate_phones": [
+      "K AA1 Z"
+    ]
+  },
+  "whatcha": {
+    "phones": "W AH1 CH AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual reduction of what are, have, or do you, or what you.",
+    "source": "Wiktionary US IPA",
+    "url": "https://en.wiktionary.org/w/index.php?title=whatcha&oldid=92400955",
+    "alternate_phones": [
+      "W AH1 CH Y AH0"
+    ]
+  },
+  "watcha": {
+    "phones": "W AH1 CH AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "An alternative spelling of whatcha.",
+    "source": "Wiktionary alternative spelling; American reading from whatcha",
+    "url": "https://en.wiktionary.org/wiki/watcha",
+    "alternate_phones": [
+      "W AH1 CH Y AH0"
+    ]
+  },
+  "whaddaya": {
+    "phones": "W AH1 D AH0 Y AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of what do you.",
+    "source": "Wiktionary General American IPA",
+    "url": "https://en.wiktionary.org/w/index.php?title=whaddaya&oldid=92400957"
+  },
+  "helluva": {
+    "phones": "HH EH1 L AH0 V AH0",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Informal",
+    "meaning": "A strongly emphatic form of hell of a.",
+    "source": "Cambridge and Dictionary.com US IPA",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/helluva",
+    "excluded_phones": [
+      "HH EH2 L UW1 V AH0"
+    ]
   }
 }

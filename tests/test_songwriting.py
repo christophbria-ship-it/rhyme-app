@@ -172,7 +172,7 @@ def test_reviewed_bare_performances(engine):
     compounds = {"rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"}
     from engine import reviewed_query_aliases
     spelling_aliases=reviewed_query_aliases(engine.info)
-    assert spelling_aliases=={"inbetween":"in-between"}
+    assert spelling_aliases=={"inbetween":"in-between","cmon":"c'mon","whadya":"whaddaya"}
     assert engine.lookup_aliases.keys() - engine.lyric_aliases.keys() - spelling_aliases.keys() == set(forms) | double | compounds
     for raw in forms:
         target = raw + "'"

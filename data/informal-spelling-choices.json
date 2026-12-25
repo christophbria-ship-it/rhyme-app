@@ -64,5 +64,17 @@
     "base": "flipping",
     "url": "https://peoria.medicine.uic.edu/profiles/flippin-j-alford-ford/",
     "hint": "Existing surname spelling retained; choose the informal verb only if intended."
+  },
+  "cause": {
+    "target": "'cause",
+    "base": "because",
+    "url": "https://dictionary.cambridge.org/dictionary/english/cause",
+    "hint": "Cause is a noun or verb; choose the casual shortening of because only if intended."
+  },
+  "cos": {
+    "target": "'cos",
+    "base": "because",
+    "url": "https://dictionary.cambridge.org/dictionary/english/cos",
+    "hint": "Keep the literal cos reading; choose the informal conjunction only if intended."
   }
 }

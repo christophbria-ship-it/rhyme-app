@@ -856,12 +856,13 @@ def test_double_contraction_performance_readings_are_not_dictionary_variants(eng
 
 def test_bare_informal_verb_and_name_collisions(engine):
     from build_index import INFORMAL_SPELLING_CHOICES, INFORMAL_BASES, REVIEWED_WORDS
-    assert len(INFORMAL_SPELLING_CHOICES)==11
+    assert len(INFORMAL_SPELLING_CHOICES)==13
     collision={"chasin":["CH AE1 S IH0 N"],"lovin":["L OW1 V IH0 N"],
                "talkin":["T AA1 K AH0 N"],"fallin":["F AE1 L IH0 N"],
                "pullin":["P UH1 L IH0 N"],"rollin":["R AA1 L IH0 N"],
                "liftin":["L IH1 F T IH0 N"],"statin":["S T AE1 T IH0 N","S T AE1 T AH0 N"],
-               "fuckin":["F AH1 K IH0 N"],"goin":["G OY1 N"],"flippin":["F L IH1 P IH0 N"]}
+               "fuckin":["F AH1 K IH0 N"],"goin":["G OY1 N"],"flippin":["F L IH1 P IH0 N"],
+               "cause":["K AA1 Z","K AO1 Z"],"cos":["K AO1 S"]}
     for word,ref in INFORMAL_SPELLING_CHOICES.items():
         assert word not in engine.lookup_aliases
         assert engine.info[word]["prons"]==collision[word]
@@ -1066,7 +1067,10 @@ def test_reviewed_closed_compounds_and_nonpromoting_input_alias_p263(engine):
     assert not any(r["word"]=="inbetween" for r in engine.rhymes("green",verified_words=True,limit=5000)["perfect"])
     assert REVIEWED_QUERY_ALIASES["inbetween"]["url"].startswith("https://")
     # An independently added real homograph must never be overwritten by a correction.
-    assert reviewed_query_aliases({"inbetween":{"conf":"dict"},"in-between":{"conf":"dict"}})=={}
+    all_literals={w:{"conf":"dict"} for w in ("inbetween","in-between","cmon","c'mon","whadya","whaddaya")}
+    assert reviewed_query_aliases(all_literals)=={}
+    with pytest.raises(ValueError,match="Unverified target for reviewed query alias"):
+        reviewed_query_aliases({"inbetween":{"conf":"dict"},"in-between":{"conf":"dict"}})
     for w in ("headon","wouldbe","highfive","highclass"):
         assert w not in engine.lookup_aliases and not engine.verified_result_word(w)
     for a,b in [("showoff","show-off"),("smalltime","small-time"),("booboo","boo-boo"),
@@ -1265,3 +1269,32 @@ def test_reviewed_lyric_spellings_p286(engine):
         assert b in words(engine.rhymes(a,verified_words=True,limit=5000),"perfect")
         assert a in words(engine.rhymes(b,verified_words=True,limit=5000),"perfect")
     assert not engine.word_info("qzflippin")["known"]
+
+
+def test_source_reviewed_clipped_words_p287(engine):
+    import json
+    from pathlib import Path
+    from build_index import INFORMAL_WORDS
+    review=json.loads((Path(__file__).resolve().parents[1]/"docs/clipped-words-p287.json").read_text())
+    assert len(review["words"])==8 and set(review["aliases"])=={"cmon","whadya"}
+    assert set(review["choices"])=={"cause","cos"}
+    for row in review["words"]:
+        w=row["word"]
+        assert engine.info[w]["prons"]==row["phones"] and engine.info[w]["conf"]=="dict"
+        assert engine.verified_result_word(w) and INFORMAL_WORDS[w]["url"]==row["url"]
+        info=engine.word_info(w)
+        assert info["word"]==w and info["norm"]==w and info["known"]
+    for w,entry in review["aliases"].items():
+        target=entry["target"]
+        assert engine.lookup_aliases[w]==target
+        assert w not in engine.info or not engine.verified_result_word(w)
+        info=engine.word_info(w)
+        assert info["word"]==w and info["norm"]==target and info["known"]
+        assert engine.rhymes(w,verified_words=True,limit=5000)["pronunciations"]==engine.info[target]["prons"]
+    for w,entry in review["choices"].items():
+        assert w not in engine.lookup_aliases and engine.word_info(w)["norm"]==w
+        target=entry["target"];phones=engine.info[target]["prons"][0]
+        chosen=engine.word_info(w,{"norm":target,"phones":phones})
+        assert chosen["word"]==w and chosen["norm"]==target and chosen["known"]
+    assert "HH EH2 L UW1 V AH0" not in engine.info["helluva"]["prons"]
+    assert "cuz" in words(engine.rhymes("buzz",verified_words=True,limit=5000),"perfect")

@@ -1,0 +1,143 @@
+{
+  "words": [
+    {
+      "word": "cuz",
+      "prior": null,
+      "prior_conf": null,
+      "phones": [
+        "K AH1 Z",
+        "K AH0 Z"
+      ],
+      "url": "https://dictionary.cambridge.org/dictionary/english/cuz",
+      "secondary_sources": [
+        "https://www.dictionary.com/browse/cuz",
+        "https://www.collinsdictionary.com/us/dictionary/english/cuz"
+      ]
+    },
+    {
+      "word": "coz",
+      "prior": [
+        "K AA1 Z"
+      ],
+      "prior_conf": "dict",
+      "phones": [
+        "K AH1 Z",
+        "K AH0 Z",
+        "K AA1 Z"
+      ],
+      "url": "https://dictionary.cambridge.org/us/pronunciation/english/coz",
+      "secondary_sources": [
+        "https://www.dictionary.com/browse/coz",
+        "https://dictionary.cambridge.org/dictionary/english/cos"
+      ]
+    },
+    {
+      "word": "'cause",
+      "prior": [
+        "K AH0 Z"
+      ],
+      "prior_conf": "dict",
+      "phones": [
+        "K AH0 Z",
+        "K AH1 Z"
+      ],
+      "url": "https://en.wiktionary.org/wiki/%27cause",
+      "secondary_sources": [
+        "https://en.wiktionary.org/w/index.php?title=%27cause&oldid=96191974",
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/because-because-of"
+      ]
+    },
+    {
+      "word": "'cos",
+      "prior": null,
+      "prior_conf": null,
+      "phones": [
+        "K AH0 Z",
+        "K AA1 Z"
+      ],
+      "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/because-because-of"
+    },
+    {
+      "word": "whatcha",
+      "prior": [
+        "CH AA1 CH AH0"
+      ],
+      "prior_conf": "g2p",
+      "phones": [
+        "W AH1 CH AH0",
+        "W AH1 CH Y AH0"
+      ],
+      "url": "https://en.wiktionary.org/w/index.php?title=whatcha&oldid=92400955"
+    },
+    {
+      "word": "watcha",
+      "prior": [
+        "W AA1 CH AH0"
+      ],
+      "prior_conf": "g2p",
+      "phones": [
+        "W AH1 CH AH0",
+        "W AH1 CH Y AH0"
+      ],
+      "url": "https://en.wiktionary.org/wiki/watcha",
+      "secondary_sources": [
+        "https://en.wiktionary.org/w/index.php?title=watcha&oldid=87651825",
+        "https://en.wiktionary.org/w/index.php?title=whatcha&oldid=92400955"
+      ]
+    },
+    {
+      "word": "whaddaya",
+      "prior": [
+        "W AH0 D EY1 AH0"
+      ],
+      "prior_conf": "g2p",
+      "phones": [
+        "W AH1 D AH0 Y AH0"
+      ],
+      "url": "https://en.wiktionary.org/w/index.php?title=whaddaya&oldid=92400957"
+    },
+    {
+      "word": "helluva",
+      "prior": [
+        "HH EH2 L UW1 V AH0"
+      ],
+      "prior_conf": "dict",
+      "phones": [
+        "HH EH1 L AH0 V AH0"
+      ],
+      "url": "https://dictionary.cambridge.org/us/pronunciation/english/helluva",
+      "secondary_sources": [
+        "https://www.dictionary.com/browse/helluva",
+        "https://dictionary.cambridge.org/us/dictionary/english/helluva"
+      ]
+    }
+  ],
+  "aliases": {
+    "cmon": {
+      "target": "c'mon",
+      "source": "Wiktionary attested informal spelling",
+      "url": "https://en.wiktionary.org/w/index.php?title=cmon&oldid=85293866",
+      "reason": "Offer the documented spoken reading without promoting an alternate input form or changing the writer's spelling."
+    },
+    "whadya": {
+      "target": "whaddaya",
+      "source": "Wiktionary attested informal spelling",
+      "url": "https://en.wiktionary.org/w/index.php?title=whadya&oldid=87652143",
+      "reason": "Offer the documented spoken reading without promoting an alternate input form or changing the writer's spelling."
+    }
+  },
+  "choices": {
+    "cause": {
+      "target": "'cause",
+      "base": "because",
+      "url": "https://dictionary.cambridge.org/dictionary/english/cause",
+      "hint": "Cause is a noun or verb; choose the casual shortening of because only if intended."
+    },
+    "cos": {
+      "target": "'cos",
+      "base": "because",
+      "url": "https://dictionary.cambridge.org/dictionary/english/cos",
+      "hint": "Keep the literal cos reading; choose the informal conjunction only if intended."
+    }
+  }
+}
