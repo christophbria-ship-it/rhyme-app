@@ -14009,3 +14009,81 @@ def test_related_and_verify_typographic_query_canonical_parity_p297(browser,site
         assert page.locator("#pad").input_value()==personal
         page.reload()
         expect(page.locator("#pad")).to_have_value(personal)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_automatic_common_view_reset_storage_failure_visible_p298(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.locator("#t-pad").tap()
+        draft="Original private verse"
+        page.fill("#pad",draft)
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        page.locator("#t-rhymes").tap()
+        page.get_by_role("button",name="30 common rhymes").tap()
+        expect(page.locator('[data-rhyme-view="common"]')).to_have_attribute("aria-pressed","true")
+        assert page.evaluate("deviceStore.getItem(VIEW_KEY)")=="common"
+        page.locator("#filters summary").tap()
+        page.evaluate("""()=>{
+          window.realViewWrite=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(key,val){
+            if(key===VIEW_KEY&&val==="all")throw new DOMException("View preference denied","QuotaExceededError");
+            return realViewWrite.call(this,key,val);
+          };
+        }""")
+        page.select_option("#kind","Phrases")
+        expect(page.locator('[data-rhyme-view="all"]')).to_have_attribute("aria-pressed","true")
+        expect(page.locator(".result-views")).to_be_hidden()
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=30000)
+        report=page.evaluate("""()=>({pending:deviceStore.getItem(VIEW_KEY),durable:localStorage.getItem(VIEW_KEY),warning:!document.querySelector('#saveWarning').hidden})""")
+        assert report=={"pending":"all","durable":"common","warning":True},report
+        expect(page.locator("#pad")).to_have_value(draft)
+        page.evaluate("()=>{Storage.prototype.setItem=realViewWrite;}")
+        page.select_option("#kind","Words")
+        expect(page.locator(".result-views")).to_be_visible()
+        page.get_by_role("button",name="30 common rhymes").tap()
+        page.get_by_role("button",name="Full results").tap()
+        assert page.evaluate("localStorage.getItem(VIEW_KEY)")=="all"
+        expect(page.locator("#saveWarning")).to_be_hidden()
+        expect(page.locator("#pad")).to_have_value(draft)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_stale_dictionary_retry_does_not_analyze_replaced_pad_p298(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True,service_workers="block") as context:
+        page=context.new_page()
+        page.route("**/data/words-2.json",lambda r:r.abort())
+        page.goto(site_url+scope+"#pad")
+        original="Walk at night\nSee the light"
+        latest="I hear the rain\nI feel the pain"
+        page.fill("#pad",original)
+        retry=page.get_by_role("button",name="Retry analysis")
+        expect(retry).to_be_visible(timeout=30000)
+        page.unroute("**/data/words-2.json")
+        held=[]
+        page.route("**/data/words-2.json",lambda route:held.append(route))
+        page.evaluate("""()=>{
+          window.analysisRequests=[];
+          const old=window.fetch;
+          window.fetch=(url,options)=>{if(String(url).includes('api/analyze')&&options?.method==='POST')analysisRequests.push(JSON.parse(options.body).text);return old(url,options)};
+        }""")
+        retry.tap()
+        # Poll via browser calls so the intercepted real data transfer stays
+        # pending until the user starts a newer analysis.
+        for _ in range(30):
+            if held:break
+            page.wait_for_timeout(100)
+        assert held,"Dictionary retry did not start the expected shard transfer"
+        page.evaluate("()=>{analysisRequests.length=0;}")
+        page.fill("#pad",latest)
+        page.wait_for_function("(text)=>analysisRequests.includes(text)",arg=latest,timeout=2500)
+        for route in held:route.continue_()
+        expect(page.locator("#scheme b")).to_have_text("AA",timeout=30000)
+        expect(page.locator("#padStats")).to_contain_text("8 syllables")
+        assert page.evaluate("analysisRequests")==[latest],page.evaluate("analysisRequests")
+        expect(page.locator("#pad")).to_have_value(latest)
+        assert page.evaluate("deviceStore.getItem(padKey)")==latest

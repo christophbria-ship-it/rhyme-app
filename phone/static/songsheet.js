@@ -463,7 +463,7 @@ window.songSheet = (() => {
     });
   function saveView() {
     try {
-      localStorage.setItem(VIEW_KEY, rhymeView);
+      deviceStore.setItem(VIEW_KEY, rhymeView);
     } catch (err) {
       console.warn(err);
     }
