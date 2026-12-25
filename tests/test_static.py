@@ -284,6 +284,9 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
         expect(page.get_by_role("main")).to_contain_text("revision IDs")
         expect(page.get_by_role("main")).to_contain_text("235,851 stored frequency rows")
         expect(page.get_by_role("main")).to_contain_text("wordfreq 3.1.1")
+        expect(page.get_by_role("main")).to_contain_text("115,071 model estimates")
+        expect(page.get_by_role("main")).to_contain_text("does not make an estimate a verified dictionary reading")
+        expect(page.get_by_role("link",name="g2p_en 2.1.0 release")).to_have_attribute("href","https://pypi.org/project/g2p-en/2.1.0/")
         expect(page.get_by_role("link", name="verified source revision")).to_have_attribute(
             "href","https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690")
         for name, filename, author in (

@@ -21,3 +21,7 @@ These source-attribution improvements do not determine the copyright status of i
 ## Reproduction
 
 Verify the wheel hash against the PyPI JSON before installing it in an isolated environment, then run `tools/audit_wordfreq_provenance.py --wheel PATH_TO_VERIFIED_WHEEL --cmudict-upstream PATH_TO_OFFICIAL_CLONE --output REPORT.json`. The tool performs no network access or source mutations; the optional clone must contain the pinned verification commits. Three independent final runs produced an identical full ledger. The normal application's build/test environment does not need wordfreq or any new runtime dependency. Permanent tests pin the verified local input bytes and exact packaged notice segments; the actual offline source notice is exercised in both interfaces.
+
+## Follow-up P289
+
+[Full pronunciation reconstruction](pronunciation-provenance-p289.md) matches all raw stored extra-word pronunciations and inferred selection order using a verified matching release. The original historical environment remains uniquely unrecorded; neural inference provenance is now reproducible, not a guarantee of linguistic accuracy. Association and phrase-source concerns remain open.

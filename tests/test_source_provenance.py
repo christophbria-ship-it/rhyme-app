@@ -37,3 +37,23 @@ def test_reproducible_wordfreq_and_cmudict_provenance_p288():
                   b"Creative Commons Attribution-ShareAlike 4.0", b"share-alike",
                   b"not license the application's software", w["wheel_sha256"].encode()):
         assert value in notice
+
+
+def test_raw_pronunciation_supplement_reproduction_p289():
+    p = json.loads((ROOT / "docs/pronunciation-provenance-p289.json").read_text())
+    raw = (ROOT / "data/extra_words.tsv").read_bytes()
+    rows = [line.split(b"\t", 2) for line in raw.splitlines()]
+    assert p["exact_bytes"] and not p["changed_rows"] and not p["missing_rows"]
+    assert p["omitted"] == ["nwc"]
+    assert p["candidate_count"] == p["generated_rows"]+len(p["omitted"]) == 135948
+    assert len(rows) == p["generated_rows"] == 135947
+    assert sum(confidence == b"derived" for _, confidence, _ in rows) == p["derived_rows"] == 20876
+    assert sum(confidence == b"g2p" for _, confidence, _ in rows) == p["estimated_rows"] == 115071
+    assert digest(raw) == p["stored_sha256"] == p["reconstructed_sha256"]
+    assert digest((ROOT / "prepare_words.py").read_bytes()) == p["prepare_words_sha256"]
+    assert digest((ROOT / "data/cmudict.dict").read_bytes()) == p["cmudict_sha256"]
+    assert p["dependencies"]["g2p-en"] == "2.1.0"
+    # Scope: reproduction is provenance, not an authorization to promote guesses.
+    source_page = (ROOT / "static/data-sources.html").read_text()
+    assert "does not make an estimate a verified dictionary reading" in source_page
+    assert "model weights and initialization corpora are not distributed" in source_page
