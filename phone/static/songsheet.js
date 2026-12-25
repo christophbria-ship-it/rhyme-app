@@ -168,7 +168,7 @@ window.songSheet = (() => {
         "Related words only",
         "Rhymes and related words",
       ]) +
-      '<label class="range">Exact <input aria-label="Rhyme flexibility" type="range" id="range" value="24" min="0" max="100"> Creative</label></div>',
+      '<label class="range">Exact <input aria-label="Rhyme flexibility" type="range" id="range" value="24" min="0" max="100"> Creative</label></div><p id="rangeHelp" class="hint" hidden></p>',
   );
   $(".result-views").after($("#themebar"));
   const moveTheme = () => {
@@ -205,6 +205,15 @@ window.songSheet = (() => {
         if (n.type === "checkbox") n.checked = settings[n.id];
         else n.value = settings[n.id];
       }
+    const rangeControl=$("#range"),rangeHelp=$("#rangeHelp");
+    const relatedOnly=$("#mode").value==="Related words only";
+    rangeControl.disabled=relatedOnly||$("#focusSound").value!=="End rhyme";
+    rangeHelp.hidden=!rangeControl.disabled;
+    rangeHelp.textContent=relatedOnly
+      ? "Rhyme flexibility does not apply to Related words only."
+      : "Exact–Creative applies to End rhyme. Your previous setting is kept.";
+    if (rangeControl.disabled) rangeControl.setAttribute("aria-describedby","rangeHelp");
+    else rangeControl.removeAttribute("aria-describedby");
     document.body.classList.toggle("night", $("#night").checked);
     document.documentElement.style.fontSize = $("#large").checked ? "118%" : "";
   }
@@ -651,6 +660,7 @@ window.songSheet = (() => {
           ? "No vowel in this reading. Assonance needs a vowel."
           : "No vowel in this reading" : "",
         filter.mode !== "Related words only" &&
+        filter.focusSound === "End rhyme" &&
         rhymeView === "all" &&
         rows.length &&
         rows.length < 4 &&
@@ -768,6 +778,8 @@ window.songSheet = (() => {
                   ? "No end rhymes here. Try the last two vowels with the same final consonants."
                   : filter.focusSound === "Vowel echoes"
                   ? "Try a longer phrase with at least two vowels or change your filters."
+                  : filter.focusSound !== "End rhyme"
+                  ? "No matches here. Try another sound focus or reset filters."
                   : "No matches here. Try Creative, Full results or reset filters.") +
           "</p>";
       // Empty results should offer the next useful action at the point

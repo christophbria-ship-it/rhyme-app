@@ -14754,3 +14754,62 @@ def test_reopened_definition_shares_pending_letter_and_finishes_p319(browser,sit
         expect(page.locator(".senses")).to_have_count(1)
         expect(page.locator(".senses")).to_contain_text("base verb")
         assert len(held)==1 and len(bases)==1
+
+
+def test_phone_end_rhyme_slider_cutoffs_match_wide_oracle_p322(browser,site_url):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page();page.goto(site_url+"phone/?w=river")
+        expect(page.locator("#status strong")).to_have_text("river",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate('''async()=>{
+          const cases=[["river",{},[15,16,17,18]],["read",{accent:"Flap"},[51,52,53,59,60]]];
+          const errors=[];
+          for(const [word,options,ranges] of cases){
+            const opts={...options,focus:"End rhyme",kind:"Words",mode:"Rhymes only"};
+            const all=(await SoundSearch.run(word,{...opts,range:100})).rows;
+            for(const range of ranges){
+              const expected=new Map(all.filter(x=>x.strength>=100-range).map(x=>[x.word,x.strength]));
+              const actual=new Map((await SoundSearch.run(word,{...opts,range})).rows.map(x=>[x.word,x.strength]));
+              if(expected.size!==actual.size||[...expected].some(([w,s])=>actual.get(w)!==s))
+                errors.push({word,range,expected:expected.size,actual:actual.size});
+            }
+          }
+          return errors;
+        }''')
+        assert result==[]
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_rhyme_flexibility_explains_non_end_focus_and_preserves_value_p322(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        control=page.locator("#range")
+        control.fill("17")
+        page.locator("#filters summary").tap()
+        page.select_option("#focusSound","Vowel echoes")
+        expect(control).to_be_disabled()
+        expect(page.locator("#rangeHelp")).to_contain_text("End rhyme")
+        expect(control).to_have_value("17")
+        page.reload()
+        expect(page.locator("#focusSound")).to_have_value("Vowel echoes")
+        expect(control).to_be_disabled()
+        expect(control).to_have_value("17")
+        if not page.locator("#filters").evaluate("e=>e.open"):page.locator("#filters summary").tap()
+        page.select_option("#focusSound","Assonance")
+        page.fill("#start","zzzzzzzz")
+        page.press("#start","Tab")
+        expect(page.locator("#results")).to_contain_text("Try another sound focus or reset filters")
+        expect(control).to_be_disabled()
+        page.fill("#start","")
+        page.press("#start","Tab")
+        page.select_option("#focusSound","End rhyme")
+        expect(control).to_be_enabled()
+        expect(control).to_have_value("17")
+        expect(page.locator("#rangeHelp")).to_be_hidden()
+        page.select_option("#mode","Related words only")
+        expect(control).to_be_disabled()
+        expect(page.locator("#rangeHelp")).to_contain_text("Related words only")

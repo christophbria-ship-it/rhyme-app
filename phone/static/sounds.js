@@ -576,6 +576,8 @@ window.SoundSearch = (() => {
       mode = o.mode || "Rhymes only",
       focus = o.focus || "End rhyme",
       wide = Number(o.range ?? 24);
+    const minimum = 100 - wide;
+    const WEAK_VOWEL = 84, SECONDARY = 82, UNSTRESSED = 55, HALF = 48;
     const emphasize = o.emphasize && focus === "End rhyme" && wide >= 6;
     const vowelMinimum = o.match === "v2" ? 2 : o.match === "v3" ? 3 : 0;
     const strictMinimum = vowelMinimum ? 0 : Number(o.match || 0);
@@ -737,16 +739,20 @@ window.SoundSearch = (() => {
         } else if (focus === "Embedded") {
           collectEmbeddedPostings(W,embeddedFirst,pool);
         } else if (o.accent) {
-          collectAccentPostings(W,pool,o.accent,wide>=60||focus==="Consonance",
+          collectAccentPostings(W,pool,o.accent,minimum<=HALF||focus==="Consonance",
             strip(end[0]),landing&&strip(end[secondary]),adapt,strip);
         } else {
           collect(W.idx.perfect.get(k.perfect));
-          if ((emphasize || wide >= 18) && landing) {
+          if ((emphasize || minimum <= SECONDARY) && landing) {
             collect(W.idx.perfect.get(landing));
             for (const w of alternate.get(landing) || [])
               pool.set(w, W.info.get(w));
           }
-          if (wide >= 18 && sig.length > 1) collect(W.idx.conson.get(k.conson));
+          // Admit candidate masks as soon as their actual score can pass.
+          // Weak vowel shift starts at strength 84, not the secondary's 82.
+          if (minimum <= UNSTRESSED || focus === "Consonance" ||
+              (minimum <= WEAK_VOWEL && sig.length > 1))
+            collect(W.idx.conson.get(k.conson));
           if (wide > 0 || focus !== "End rhyme") {
             for (const { sig: other, ids } of (
               W.assonsig.get(k.asson) || new Map()
@@ -758,8 +764,6 @@ window.SoundSearch = (() => {
               )
                 collect(ids);
             }
-            if (wide >= 60 || focus === "Consonance")
-              collect(W.idx.conson.get(k.conson));
             for (const w of alternate.get(suffix) || [])
               pool.set(w, W.info.get(w));
           }
@@ -770,11 +774,11 @@ window.SoundSearch = (() => {
           for (const [v, items] of phrases)
             if (
               v === k.asson ||
-              ((emphasize || wide >= 18) && (v === strip(end[secondary] || "") ||
+              ((emphasize || minimum <= WEAK_VOWEL) && (v === strip(end[secondary] || "") ||
                 (beat && v.slice(-2) === k.asson.slice(-2)))) ||
               o.accent ||
               focus !== "End rhyme" ||
-              wide >= 60
+              minimum <= HALF
             )
               for (const [w, inf] of items) pool.set(w, inf);
       }
