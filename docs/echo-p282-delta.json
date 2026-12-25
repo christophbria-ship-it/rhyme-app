@@ -1,0 +1,162 @@
+[
+  {
+    "format": "primary",
+    "index": 6,
+    "query": "funny",
+    "options": {
+      "kind": "Words",
+      "accent": "Rap"
+    },
+    "before": 1967,
+    "after": 1968,
+    "original_digest": "53acb51f3e463310142365ee56b9435f6ade9015daea38d44556f5ea60474685",
+    "current_digest": "2dff49bb32bfa336d78dbf3bd0eae8374e1bff11ac7d055ec6f99f68eba8aed4",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 799,
+        "row": [
+          "cookery",
+          40,
+          46.512,
+          [
+            "K",
+            "UH1",
+            "K",
+            "AH0",
+            "R",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "primary",
+    "index": 11,
+    "query": "happened",
+    "options": {
+      "kind": "Words",
+      "accent": "Cluster"
+    },
+    "before": 170,
+    "after": 171,
+    "original_digest": "b01b4fc17c45a002ea4c4d172d57afdf01dbc055e0c20b163037acdc50392837",
+    "current_digest": "847b42a2744b0bc40454c08e636e215eccd5268c6bd9bae8cc124532af54c1fd",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 45,
+        "row": [
+          "batsman",
+          53,
+          62.89,
+          [
+            "B",
+            "AE1",
+            "T",
+            "S",
+            "M",
+            "AH0",
+            "N"
+          ],
+          [
+            "HH",
+            "AE1",
+            "P",
+            "AH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 6,
+    "query": "funny",
+    "options": {
+      "kind": "Words",
+      "accent": "Rap"
+    },
+    "before": 1967,
+    "after": 1968,
+    "original_digest": "53acb51f3e463310142365ee56b9435f6ade9015daea38d44556f5ea60474685",
+    "current_digest": "2dff49bb32bfa336d78dbf3bd0eae8374e1bff11ac7d055ec6f99f68eba8aed4",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 799,
+        "row": [
+          "cookery",
+          40,
+          46.512,
+          [
+            "K",
+            "UH1",
+            "K",
+            "AH0",
+            "R",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 11,
+    "query": "happened",
+    "options": {
+      "kind": "Words",
+      "accent": "Cluster"
+    },
+    "before": 170,
+    "after": 171,
+    "original_digest": "b01b4fc17c45a002ea4c4d172d57afdf01dbc055e0c20b163037acdc50392837",
+    "current_digest": "847b42a2744b0bc40454c08e636e215eccd5268c6bd9bae8cc124532af54c1fd",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 45,
+        "row": [
+          "batsman",
+          53,
+          62.89,
+          [
+            "B",
+            "AE1",
+            "T",
+            "S",
+            "M",
+            "AH0",
+            "N"
+          ],
+          [
+            "HH",
+            "AE1",
+            "P",
+            "AH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  }
+]

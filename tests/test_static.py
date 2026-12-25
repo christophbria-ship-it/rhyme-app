@@ -11785,7 +11785,10 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         delta=json.loads(Path(ROOT,"docs/expression-delta-p281.json").read_text())
         assert delta["before"]==12505+len(additions) and not delta["removed"]
         assert delta["added"]=={"camo up":"K AE1 M OW0 AH1 P","scrum up":"S K R AH1 M AH1 P"}
-        result=page.evaluate("""async ([additions,delta])=>{
+        next_delta=json.loads(Path(ROOT,"docs/expression-delta-p282.json").read_text())
+        assert next_delta["before"]==delta["after"] and next_delta["before_sha256"]==delta["after_sha256"]
+        assert not next_delta["removed"] and set(next_delta["added"])=={"polish a turd","you can't polish a turd","king shit of turd island"}
+        result=page.evaluate("""async ([additions,delta,nextDelta])=>{
           const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
           const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla'];
           const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
@@ -11805,16 +11808,21 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
             const hash=await crypto.subtle.digest("SHA-256",bytes);
             return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
           }
-          result.afterHash=await digest(ordered);
-          result.beforeHash=await digest(ordered.filter(([w])=>!Object.hasOwn(delta.added,w)));
+          result.currentHash=await digest(ordered);
+          result.nextReviewed=Object.fromEntries(Object.keys(nextDelta.added).map(w=>[w,data[w]]));
+          const prior=ordered.filter(([w])=>!Object.hasOwn(nextDelta.added,w));
+          result.afterHash=await digest(prior);
+          result.beforeHash=await digest(prior.filter(([w])=>!Object.hasOwn(delta.added,w)));
           const up=(await SoundSearch.run("cup",{kind:"Phrases",range:100})).rows;
           result.reviewedAvailable=up.filter(r=>Object.hasOwn(delta.added,r.word)).map(r=>r.word);
           return result;
-        }""",[additions,delta])
+        }""",[additions,delta,next_delta])
         assert result["added"]==additions,result
         assert result["reviewed"]==delta["added"] and set(result["reviewedAvailable"])==set(delta["added"]),result
+        assert result["nextReviewed"]==next_delta["added"] and result["currentHash"]==next_delta["after_sha256"],result
         assert result["beforeHash"]==delta["before_sha256"] and result["afterHash"]==delta["after_sha256"],result
-        assert not result["missing"] and not result["leaked"] and result["count"]==delta["after"]==delta["before"]+len(delta["added"]),result
+        assert not result["missing"] and not result["leaked"] and delta["after"]==delta["before"]+len(delta["added"]),result
+        assert result["count"]==next_delta["after"]==next_delta["before"]+len(next_delta["added"]),result
         assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}
         assert not any(x["leaked"] for x in result["cases"])
         case={x["q"]:x["restored"] for x in result["cases"]}
@@ -12335,6 +12343,8 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
     assert set(british_deltas)=={5}
     inflection_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p279-delta.json").read_text()) if r["format"]==fmt}
     assert set(inflection_deltas)=={0,2,3,5,12}
+    vocabulary_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p282-delta.json").read_text()) if r["format"]==fmt}
+    assert set(vocabulary_deltas)=={6,11}
     with browser.new_context(viewport={"width":320,"height":780},service_workers="block") as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
@@ -12348,6 +12358,19 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
             return out;
         }""",pages)
         for index,(observed,expected) in enumerate(zip(result,reference["rows"],strict=True)):
+            vocabulary=vocabulary_deltas.get(index)
+            if vocabulary:
+                assert vocabulary["query"]==expected["query"] and vocabulary["options"]==expected["options"]
+                prior=review_deltas.get(index)
+                assert vocabulary["before"]==(prior["after"] if prior else expected["count"])
+                assert vocabulary["original_digest"]==(prior["current_digest"] if prior else expected["sha256"])
+                assert not vocabulary["prior_rows"]
+                inserted=vocabulary["current_rows"]
+                assert [r["row"][0] for r in inserted]==["cookery" if index==6 else "batsman"]
+                assert len(observed)==vocabulary["after"] and all(observed[r["index"]]==r["row"] for r in inserted)
+                assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==vocabulary["current_digest"]
+                positions={r["index"] for r in inserted}
+                observed=[r for j,r in enumerate(observed) if j not in positions]
             inflection=inflection_deltas.get(index)
             if inflection:
                 assert inflection["query"]==expected["query"] and inflection["options"]==expected["options"]
@@ -13294,3 +13317,42 @@ def test_phone_accent_postings_share_lru_p281(browser,site_url):
           }finally{map.get=original}
         }""")
         assert result["count"]>0 and result["first"]>result["repeat"] and result["rebuilt"]>result["repeat"]
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_source_reviewed_vocabulary_p282(browser,site_url,scope):
+    from pathlib import Path
+    rows=json.loads((Path(ROOT)/"docs/vocabulary-p282.json").read_text())
+    assert len(rows)==22
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=kart")
+        expect(page.locator("#status strong")).to_have_text("kart",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async rows=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const row of rows){
+            const w=row.word,item=W.info.get(w),source=W.lex.reviewedWords.get(w);
+            if(item.conf!=="dict"||item.freq!==row.freq||!verifiedResultWord(w)||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(row.phones)||
+              source?.url!==row.url||!source?.meaning)throw Error("Missing reviewed reading "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return result.rows.map(r=>r.word);
+          }
+          for(const [a,b] of [["customization","organization"],["bachelorette","get"],["offside","side"],
+              ["relegation","delegation"],["kart","art"],["girly","early"],["selector","collector"],
+              ["aunty","auntie"],["turd","bird"],["spelt","felt"]])
+            if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
+          for (const w of ["turd","turds","polish a turd","you can't polish a turd","king shit of turd island"])
+            if(!SoundSearch.hasProfanity(w))throw Error("Vulgar suggestion not covered "+w);
+          for (const w of ["sturdy","Saturday","turbine"])
+            if(SoundSearch.hasProfanity(w))throw Error("False profanity "+w);
+          const raw=await SoundSearch.run("bird",{kind:"Both",range:100,clean:false});
+          const clean=await SoundSearch.run("bird",{kind:"Both",range:100,clean:true});
+          for(const w of ["turd","polish a turd","you can't polish a turd"]){
+            if(!raw.rows.some(r=>r.word===w)||clean.rows.some(r=>r.word===w))throw Error("Incorrect clean filter "+w);
+          }
+        }""",rows)

@@ -1201,3 +1201,21 @@ def test_reviewed_regular_inflections_p279(engine):
                 ("tumours","tumors")]:
         assert a in exact(b) and b in exact(a),(a,b)
     assert not engine.verified_result_word("atleast")
+
+
+def test_source_reviewed_vocabulary_p282(engine):
+    import json
+    from pathlib import Path
+    from build_index import REVIEWED_WORDS
+    rows=json.loads((Path(__file__).resolve().parents[1]/"docs/vocabulary-p282.json").read_text())
+    assert len(rows)==22 and sum(r["prior"]!=r["phones"] for r in rows)==12
+    for r in rows:
+        w=r["word"];item=engine.info[w]
+        assert item["prons"]==r["phones"] and item["conf"]=="dict"
+        assert item["freq"]==r["freq"] and engine.verified_result_word(w)
+        assert REVIEWED_WORDS[w]["url"]==r["url"] and REVIEWED_WORDS[w]["meaning"]
+    def exact(w):return words(engine.rhymes(w,verified_words=True,limit=5000),"perfect")
+    for a,b in [("customization","organization"),("bachelorette","get"),("offside","side"),
+                ("relegation","delegation"),("kart","art"),("girly","early"),
+                ("selector","collector"),("aunty","auntie"),("turd","bird"),("spelt","felt")]:
+        assert a in exact(b) and b in exact(a),(a,b)

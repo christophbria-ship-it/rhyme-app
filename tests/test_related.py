@@ -190,7 +190,8 @@ def test_verify_rejects_junk(engine):
         "gonna be the sight", "with all my might", "in plain sight"])["items"]}
     assert keep == {"plight", "upright", "gonna be the delight", "gonna be the right", "with all my might", "in plain sight"}, keep
     keep = {x["text"] for x in engine.verify("heart", ["vart", "shart", "kart", "airt", "cart", "impart", "falling apart"])["items"]}
-    assert keep == {"cart", "impart", "falling apart"}, keep
+    # P282: kart is a documented independent vehicle noun, not a typo.
+    assert keep == {"cart", "kart", "impart", "falling apart"}, keep
 
 
 def test_related_words_can_be_connected_by_meaning_without_rhyming(engine):
@@ -216,7 +217,11 @@ def test_association_candidates_require_current_pronunciation(engine):
                 accepted+=1
             else:
                 rejected.add(text)
-    assert (audited,accepted)==(15448,15246)
+    assert (audited,accepted)==(15448,15249)
+    # P282: verified turd restores three source-recorded vulgar idioms.
+    for text,raw in {"polish a turd":"P AA1 L IH0 SH AH0 T ER1 D","you can't polish a turd":"Y UW0 K AE0 N T P AA1 L IH0 SH AH0 T ER1 D","king shit of turd island":"K IH1 NG SH IH1 T AH0 V T ER1 D AY1 L AH0 N D"}.items():
+        assert text not in rejected
+        assert association_phrase_reading(text,raw.split(),engine.info,engine.lookup_aliases)
     # P276: the exactly documented scrum reading restores the existing phrase.
     assert "scrum up" not in rejected
     assert association_phrase_reading("scrum up","S K R AH1 M AH1 P".split(),engine.info,engine.lookup_aliases)

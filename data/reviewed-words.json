@@ -7149,5 +7149,241 @@
     "meaning": "Expressing disapproval or evaluating critically.",
     "source": "Cambridge Dictionary; verified criticise/CMUdict criticize; -ing ending",
     "url": "https://dictionary.cambridge.org/dictionary/english/criticizing"
+  },
+  "ecommerce": {
+    "phones": "IY2 K AA1 M ER0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Technology / business",
+    "meaning": "Buying and selling through electronic networks.",
+    "source": "Cambridge Dictionary attested closed spelling",
+    "url": "https://dictionary.cambridge.org/dictionary/english/e-commerce"
+  },
+  "esport": {
+    "phones": "IY1 S P AO2 R T",
+    "pos": [
+      "n"
+    ],
+    "register": "Gaming",
+    "meaning": "A competitive video-game event or discipline.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/esports"
+  },
+  "esports": {
+    "phones": "IY1 S P AO2 R T S",
+    "pos": [
+      "n"
+    ],
+    "register": "Gaming",
+    "meaning": "Organized competitive video gaming.",
+    "source": "Merriam-Webster explicit plural; voiceless -s",
+    "url": "https://www.merriam-webster.com/dictionary/esports"
+  },
+  "coronavirus": {
+    "phones": "K AH0 R OW1 N AH0 V AY2 R AH0 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Scientific term",
+    "meaning": "A virus belonging to a family that includes several human respiratory viruses.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/coronavirus"
+  },
+  "customization": {
+    "phones": "K AH2 S T AH0 M AH0 Z EY1 SH AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "Adapting something to individual requirements.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/customization"
+  },
+  "backstory": {
+    "phones": "B AE1 K S T AO2 R IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Narrative term",
+    "meaning": "Earlier events that explain a character or present situation.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/backstory"
+  },
+  "bodybuilding": {
+    "phones": "B AA1 D IY0 B IH2 L D IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Fitness",
+    "meaning": "Training intended to develop muscular size and form.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/bodybuilding"
+  },
+  "bachelorette": {
+    "phones": "B AE2 CH L AH0 R EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "An unmarried woman, often in the context of a pre-wedding celebration.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/bachelorette",
+    "alternate_phones": [
+      "B AE2 CH AH0 L AH0 R EH1 T"
+    ]
+  },
+  "codex": {
+    "phones": "K OW1 D EH2 K S",
+    "pos": [
+      "n"
+    ],
+    "register": "Historical term",
+    "meaning": "An early bound manuscript or collection of texts.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/codex"
+  },
+  "offside": {
+    "phones": "AA2 F S AY1 D",
+    "pos": [
+      "adj",
+      "adv",
+      "n"
+    ],
+    "register": "Sport",
+    "meaning": "A position or violation outside permitted play.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/offside"
+  },
+  "relegation": {
+    "phones": "R EH2 L AH0 G EY1 SH AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Sport / general",
+    "meaning": "Transfer to a lower rank or division.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/relegate"
+  },
+  "batsman": {
+    "phones": "B AE1 T S M AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Sport",
+    "meaning": "A cricket player who bats.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/batsman"
+  },
+  "kart": {
+    "phones": "K AA1 R T",
+    "pos": [
+      "n"
+    ],
+    "register": "Sport",
+    "meaning": "A small vehicle used for recreational or competitive racing.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/kart"
+  },
+  "smackdown": {
+    "phones": "S M AE1 K D AW2 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "A forceful defeat or confrontation.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/smackdown"
+  },
+  "girly": {
+    "phones": "G ER1 L IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Informal",
+    "meaning": "Resembling or associated with girls; often used stereotypically.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/girly"
+  },
+  "selector": {
+    "phones": "S AH0 L EH1 K T ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "A person or mechanism that chooses among alternatives.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/selector"
+  },
+  "aunty": {
+    "phones": "AE1 N T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "An affectionate name for an aunt.",
+    "source": "Merriam-Webster spelling variant; CMUdict auntie readings",
+    "url": "https://www.merriam-webster.com/dictionary/aunty",
+    "alternate_phones": [
+      "AO1 N T IY0"
+    ]
+  },
+  "turd": {
+    "phones": "T ER1 D",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "A lump of feces, or an insulting term for a person.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/turd"
+  },
+  "cookery": {
+    "phones": "K UH1 K AH0 R IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "The practice or skill of cooking food.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/cookery",
+    "alternate_phones": [
+      "K UH1 K R IY0"
+    ]
+  },
+  "spelt": {
+    "phones": "S P EH1 L T",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "British English / food",
+    "meaning": "A type of wheat, or the past form of spell.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/spelt"
+  },
+  "motorsport": {
+    "phones": "M OW1 T ER0 S P AO0 R T",
+    "pos": [
+      "n"
+    ],
+    "register": "Sport",
+    "meaning": "Competitive activity involving powered vehicles.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/motorsport"
+  },
+  "chakra": {
+    "phones": "CH AA1 K R AH0",
+    "pos": [
+      "n"
+    ],
+    "register": "Religious / cultural term",
+    "meaning": "A spiritual energy center in certain South Asian traditions.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/chakra",
+    "alternate_phones": [
+      "SH AA1 K R AH0",
+      "CH AH1 K R AH0"
+    ]
   }
 }
