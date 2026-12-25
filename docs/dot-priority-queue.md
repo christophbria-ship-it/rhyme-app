@@ -289,4 +289,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 241 | 10.3 / 10.4 | Rejected P347 — defer legacy family map and reconstruct from exact postings; full fingerprints and 69 query comparisons exact, 9MB heap reduction, but two cold frame regressions and first related query 2.6–3.7× slower. Restored exact source/site. |
 
-| 242 | 10.3 / 9.9 | Profile current phone phrase/word candidate gathering for actual warm query bottlenecks; test a sound-safe bounded prefilter distinct from prior startup work, preserving all exact rank/classification and valid weak-vowel shifts. |
+| 242 | 10.3 / 9.9 | Rejected P348 — broad and narrow candidate streaming both preserved all 102 paired ordered response digests, but inconsistent targeted latency and negligible memory benefit; original restored. |
+
+| 243 | 7.19 / 10.5 | Inspect rendered result row overhead for a distinct smooth-scroll optimization without reducing ranks, accessibility or controls. |
