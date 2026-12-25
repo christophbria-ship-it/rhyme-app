@@ -1343,3 +1343,18 @@ def test_source_reviewed_grammatical_coverage_p327(engine):
         assert engine.verified_result_word(w)
         assert REVIEWED_WORDS[w]["url"].startswith("https://dictionary.cambridge.org/")
         assert REVIEWED_WORDS[w]["meaning"]
+
+
+def test_reviewed_mixed_grammatical_senses_p328(engine):
+    expected={
+        "before":{"adv","prep","conj"},"after":{"adj","adv","prep","conj"},
+        "through":{"adj","adv","prep"},"under":{"adj","adv","prep"},
+        "within":{"adv","prep"},"between":{"adv","prep"},
+        "near":{"adj","adv","v","prep"},"about":{"adj","adv","prep"},
+        "across":{"adv","prep"},"beyond":{"adv","prep"},
+        "but":{"adv","conj"},"though":{"adv","conj"},
+        "while":{"n","conj"},"yet":{"adv","conj"},
+    }
+    for word,tags in expected.items():
+        assert set(engine.info[word]["pos"])==tags
+        assert engine.verified_result_word(word)

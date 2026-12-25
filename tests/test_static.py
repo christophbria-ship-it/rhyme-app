@@ -15005,3 +15005,42 @@ def test_grammatical_filter_coverage_and_disclosure_p327(browser,site_url,scope)
           }
           return true;
         }''')
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_mixed_grammatical_senses_preserved_p328(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=mile")
+        expect(page.locator("#status strong")).to_have_text("mile",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        page.locator("#filters summary").tap()
+        page.locator("#pos").select_option("conj")
+        hit=page.locator("#results .w[data-w=while]")
+        expect(hit).to_be_visible(timeout=30000)
+        hit.tap()
+        expect(page.locator(".info")).to_contain_text("noun")
+        expect(page.locator(".info")).to_contain_text("conjunction")
+        expect(page.locator(".info")).to_contain_text("As a conjunction")
+        # Definitions are optional offline data, not part of a cold core pack.
+        # Verify the actual retry, then the cached noun sense on reopening.
+        expect(page.locator(".additional-senses")).to_contain_text("WordNet unavailable",timeout=10000)
+        context.set_offline(False)
+        page.locator(".additional-senses").get_by_role("button",name="Retry definition").tap()
+        expect(page.locator(".additional-senses")).to_contain_text("noun",timeout=10000)
+        expect(page.locator(".additional-senses")).to_contain_text("period",timeout=10000)
+        context.set_offline(True)
+        hit.tap()
+        hit.tap()
+        expect(page.locator(".additional-senses")).to_contain_text("period",timeout=10000)
+        assert page.evaluate('''async ()=>{
+          const base={kind:"Words",range:100,focus:"End rhyme",mode:"Rhymes only"};
+          for(const [q,w,tags] of [["mile","while",["n","conj"]],["door","before",["adv","prep","conj"]],["clear","near",["v","prep"]]]){
+            for(const pos of tags){
+              const r=await SoundSearch.run(q,{...base,pos});
+              if(!r.rows.some(x=>x.word===w)||r.rows.some(x=>!x.record.pos.includes(pos)))throw Error(q+" "+pos);
+            }
+          }
+          return true;
+        }''')

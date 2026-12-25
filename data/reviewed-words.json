@@ -7931,5 +7931,147 @@
     "meaning": "A formal form of on; can also indicate an immediate consequence.",
     "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/us/dictionary/english/upon"
+  },
+  "before": {
+    "phones": "B IH0 F AO1 R",
+    "pos": [
+      "conj",
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "In grammatical use, marks an earlier time, place or event.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "after": {
+    "phones": "AE1 F T ER0",
+    "pos": [
+      "conj",
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "In grammatical use, identifies a later time, event or sequence.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "through": {
+    "phones": "TH R UW1",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, indicates passage across an area, period or process.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "under": {
+    "phones": "AH1 N D ER0",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, indicates lower position, authority or a limiting condition.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "within": {
+    "phones": "W IH0 DH IH1 N",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, indicates inclusion inside a boundary or time limit.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "between": {
+    "phones": "B IH0 T W IY1 N",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, connects distinct points, groups, alternatives or limits.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/between"
+  },
+  "near": {
+    "phones": "N IH1 R",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, indicates closeness in distance, time or condition.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "about": {
+    "phones": "AH0 B AW1 T",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, identifies a subject, approximate amount or surrounding location.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "across": {
+    "phones": "AH0 K R AO1 S",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, indicates a crossing or extent from one side to another.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "beyond": {
+    "phones": "B IH0 AA1 N D",
+    "pos": [
+      "prep"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a preposition, indicates something outside a limit or further away.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "but": {
+    "phones": "B AH1 T",
+    "pos": [
+      "conj"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a conjunction, introduces a contrasting or qualifying idea.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/but"
+  },
+  "though": {
+    "phones": "DH OW1",
+    "pos": [
+      "conj"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a conjunction, introduces a concession or contrasting circumstance.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/although-or-though"
+  },
+  "while": {
+    "phones": "W AY1 L",
+    "pos": [
+      "conj"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a conjunction, indicates concurrent events or contrasts two facts.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/while"
+  },
+  "yet": {
+    "phones": "Y EH1 T",
+    "pos": [
+      "conj"
+    ],
+    "register": "Reviewed grammatical sense",
+    "meaning": "As a conjunction, joins a statement to a surprising contrast.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/yet"
   }
 }
