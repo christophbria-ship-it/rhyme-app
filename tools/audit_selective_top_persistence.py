@@ -81,7 +81,7 @@ def candidate_source(text):
     return text
 
 
-def run(site,repeats,checkpoint=None,production_site=None):
+def run(site,repeats,checkpoint=None,production_site=None,patch_source=candidate_source,target_asset="phone/songsheet.js",measure_engine=False):
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self,*_): pass
     outputs=[]
@@ -90,13 +90,13 @@ def run(site,repeats,checkpoint=None,production_site=None):
         os.symlink(site.resolve(),root/"baseline")
         candidate=root/"candidate"
         if production_site:
-            expected=candidate_source((site/"phone/songsheet.js").read_text())
-            assert (production_site/"phone/songsheet.js").read_text()==expected
+            expected=patch_source((site/target_asset).read_text())
+            assert (production_site/target_asset).read_text()==expected
             os.symlink(production_site.resolve(),candidate)
         else:
             shutil.copytree(site,candidate,copy_function=os.link)
-            path=candidate/"phone/songsheet.js"
-            text=candidate_source(path.read_text())
+            path=candidate/target_asset
+            text=patch_source(path.read_text())
             path.unlink()
             path.write_text(text)
         server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=temp))
@@ -116,7 +116,26 @@ def run(site,repeats,checkpoint=None,production_site=None):
                             if production_site:
                                 page.wait_for_function("!!navigator.serviceWorker.controller",timeout=120000)
                                 context.set_offline(True)
-                            samples=[page.evaluate(SEARCH_JS,q) for q in QUERIES]
+                            if measure_engine:
+                                page.evaluate("""()=>{
+                                  const original=SoundSearch.run;
+                                  window.pairedEngineCalls=[];
+                                  SoundSearch.run=async function(...args){
+                                    const start=performance.now();
+                                    try{return await original.apply(this,args)}
+                                    finally{pairedEngineCalls.push({q:args[0],ms:performance.now()-start})}
+                                  };
+                                }""")
+                                samples=[]
+                                for q in QUERIES:
+                                    page.evaluate("()=>{pairedEngineCalls.length=0;}")
+                                    row=page.evaluate(SEARCH_JS,q)
+                                    times=page.evaluate("q=>pairedEngineCalls.filter(x=>x.q===q).map(x=>x.ms)",q["word"])
+                                    row["engine_ms"]=round(sum(times),2) if times else None
+                                    row["ui_residual_ms"]=round(row["ms"]-row["engine_ms"],2) if times else None
+                                    samples.append(row)
+                            else:
+                                samples=[page.evaluate(SEARCH_JS,q) for q in QUERIES]
                             # Exact results are independent of CPU emulation.
                             # Use unthrottled correctness sweeps after timing to
                             # avoid spending the test window on slow edge cases.

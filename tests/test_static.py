@@ -14506,3 +14506,33 @@ def test_online_meaning_explicit_page_only_enable_and_dispatch_guard_p302(browse
         expect(page.locator("#status strong")).to_have_text("rain")
         expect(toggle).not_to_be_checked()
         assert calls==["cat","dog","dog"]
+
+
+def test_phone_stress_strip_table_exact_for_all_dictionary_tokens_p308(browser,site_url):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+"phone/?w=hello")
+        expect(page.locator("#status strong")).to_have_text("hello",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        counts=page.evaluate(r"""()=>{
+          const {W,strip,isV}=soundData(),tokens=new Set();
+          for(const word of W.words)for(const reading of W.info.get(word).prons)
+            for(const token of reading)tokens.add(token);
+          const vowels=new Set("AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW".split(" "));
+          const consonants="B D G P T K V DH Z ZH F TH S SH HH M N NG L R CH JH W Y".split(" ");
+          const all=new Set([...tokens,"","__proto__","constructor","toString","AH3","A1B2","AH12","123","a0","AH1 AH2","AH٠","emoji🎵9","?"]);
+          for(const ph of [...vowels,...consonants])for(const suffix of ["","0","1","2"])all.add(ph+suffix);
+          for(const token of all){
+            const expected=token.replace(/\d/g,"");
+            if(strip(token)!==expected||isV(token)!==vowels.has(expected))throw Error("Mismatch "+token);
+          }
+          for(const invalid of [null,undefined,1,{},[]]){
+            let a,b;
+            try{invalid.replace(/\d/g,"");a="returned"}catch(e){a=e.name}
+            try{strip(invalid);b="returned"}catch(e){b=e.name}
+            if(a!==b)throw Error("Invalid-input behavior changed");
+          }
+          return [tokens.size,all.size];
+        }""")
+        assert counts[0]>=69 and counts[1]>=169

@@ -2575,3 +2575,20 @@ Compared a narrowly gated candidate against exact current compact build, not the
 | Actual offline typical >=100 ms | 33/36 | 19/36 |
 
 Although typical status improved ~18.1% in the actual offline cohort and exact results/scroll fixture passed, the actual offline frame tail deteriorated ~48.4%. Retain [temporary loopback](selective-top-persistence-loopback-p307.json) and [actual offline full measurements](selective-top-persistence-offline-p307.json), including all adverse trials. Reject the candidate; restored original production code and every built asset exactly, with no change to protected deployments. Three evidence tests+, six baseline navigation/privacy regressions and 356 core passed. P300 full hosted confirmed success (run 51738264505, 351 core+680 static+94 server, stress cold HTTP p99 99.69ms); no native speed claim, 10.3 stays open. 423/509,86 open. Next inspect phoneme normalization hot path independently of the position experiment.
+
+### P308 — Bounded compact phoneme normalization fast path (10.3/17.14, partial)
+
+Current P306 profile independently identified repeated regex stress normalization as an engine-side hot path. The bounded 156-entry null-prototype table covers known consonants/vowels with optional 0–2 stress, preserving the exact original regex fallback for other strings and the original invalid-input behavior. [Microbenchmark](phoneme-fastpath-micro-p308.json) used all 69 actual decoded dictionary tokens, 169 distinct exact test inputs including fallback/prototype strings, five invalid inputs, and 652,832 calls per each of five alternating paired trials on a deterministic real pronunciation sample; matching checksums, baseline median 263.9→108.8ms. That micro result alone is not app speed evidence.
+
+Three independent paired 16-query mobile-proxy cohorts, exact output digests for 27 additional cases per pair: **243 exact ordered response comparisons, 288 user-facing query outcomes**, no mismatch or error. Retain the adverse initial loopback median 137.9→149.75ms despite improved tail, so test further rather than infer improvement. A second instrumented loopback cohort showed engine median 79.65→56.75ms, UI status median 194.65→134.30ms and frame p95 499.4→282.0ms. Then compare the real before/after built formats, with actual service-worker offline operation, three fresh alternating paired contexts:
+
+| Actual offline 4× compact proxy | Baseline | Candidate |
+|---|---:|---:|
+| Typical status median | 162.55 ms | 142.05 ms |
+| Typical status p95 | 431.0 ms | 373.2 ms |
+| Typical engine median | 67.55 ms | 61.85 ms |
+| Frame median | 182.0 ms | 163.3 ms |
+| Frame p95 | 447.1 ms | 407.3 ms |
+| Typical >=100 ms | 31/36 | 28/36 |
+
+All aggregate production measures improved (status median ~12.6%, frame p95 ~8.9%, engine median ~8.4%), two of three status median pairs improved; the first was slightly adverse (142.1→144.25ms), and individual history retained. Additional three paired cold built contexts: input median 2261.8→2153.4ms, first result median 10830.3→9972.3ms; two input observations and one result observation adverse individually. No page errors, all 32 rows. [Initial loopback](phoneme-fastpath-loopback-p308.json), [phase rerun](phoneme-fastpath-phase-p308.json), [actual offline](phoneme-fastpath-offline-p308.json), [cold](phoneme-fastpath-cold-p308.json). Retain compact-only bounded table. Primary source and all 121 data assets both formats unchanged. No unbounded cache or changed matching rule. Initial permanent semantic fixture omitted one fallback input (168 rather than 169); corrected fixture confirmed exact full behavior. Three proof+12 repeated static+6 broad regression+1 corrected focused+357 core passes. P301/P302 hosted full success: 351 core+682/692 static+94 server respectively, stress cold p99 122.60/126.32ms; P308 hosted new run pending. Real phone, 100ms typical and two-second cold gates remain open. 423/509,86 open.

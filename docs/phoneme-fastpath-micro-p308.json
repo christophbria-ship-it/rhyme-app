@@ -1,0 +1,141 @@
+{
+  "dictionary_tokens": [
+    "AA0",
+    "AA1",
+    "AA2",
+    "AE0",
+    "AE1",
+    "AE2",
+    "AH0",
+    "AH1",
+    "AH2",
+    "AO0",
+    "AO1",
+    "AO2",
+    "AW0",
+    "AW1",
+    "AW2",
+    "AY0",
+    "AY1",
+    "AY2",
+    "B",
+    "CH",
+    "D",
+    "DH",
+    "EH0",
+    "EH1",
+    "EH2",
+    "ER0",
+    "ER1",
+    "ER2",
+    "EY0",
+    "EY1",
+    "EY2",
+    "F",
+    "G",
+    "HH",
+    "IH0",
+    "IH1",
+    "IH2",
+    "IY0",
+    "IY1",
+    "IY2",
+    "JH",
+    "K",
+    "L",
+    "M",
+    "N",
+    "NG",
+    "OW0",
+    "OW1",
+    "OW2",
+    "OY0",
+    "OY1",
+    "OY2",
+    "P",
+    "R",
+    "S",
+    "SH",
+    "T",
+    "TH",
+    "UH0",
+    "UH1",
+    "UH2",
+    "UW0",
+    "UW1",
+    "UW2",
+    "V",
+    "W",
+    "Y",
+    "Z",
+    "ZH"
+  ],
+  "table_entries": 156,
+  "verified_inputs": 169,
+  "invalid_inputs": 5,
+  "sample_tokens": 20401,
+  "calls_per_trial": 652832,
+  "rows": [
+    {
+      "trial": 1,
+      "variant": "baseline",
+      "ms": 296.2,
+      "checksum": 49872096
+    },
+    {
+      "trial": 1,
+      "variant": "candidate",
+      "ms": 99.9,
+      "checksum": 49872096
+    },
+    {
+      "trial": 2,
+      "variant": "candidate",
+      "ms": 204.7,
+      "checksum": 49872096
+    },
+    {
+      "trial": 2,
+      "variant": "baseline",
+      "ms": 318.4,
+      "checksum": 49872096
+    },
+    {
+      "trial": 3,
+      "variant": "baseline",
+      "ms": 263.9,
+      "checksum": 49872096
+    },
+    {
+      "trial": 3,
+      "variant": "candidate",
+      "ms": 135.8,
+      "checksum": 49872096
+    },
+    {
+      "trial": 4,
+      "variant": "candidate",
+      "ms": 108.8,
+      "checksum": 49872096
+    },
+    {
+      "trial": 4,
+      "variant": "baseline",
+      "ms": 197.9,
+      "checksum": 49872096
+    },
+    {
+      "trial": 5,
+      "variant": "baseline",
+      "ms": 176.4,
+      "checksum": 49872096
+    },
+    {
+      "trial": 5,
+      "variant": "candidate",
+      "ms": 70.5,
+      "checksum": 49872096
+    }
+  ],
+  "browser": "158.0.8127.0"
+}
