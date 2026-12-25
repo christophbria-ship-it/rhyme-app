@@ -195,4 +195,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 156 | 9.9 / 2.1 | Partial P262 — 29 source-reviewed hyphenated WordNet omissions, one exact association reading correction and explicit historic reference deltas; 25 static +328 core. |
 | 157 | 9.3 / 9.9 | Partial P263 — eight reviewed closed forms, one new hyphenated term, explicit inbetween query-only alias; fixed phone builder parity, 137 aliases exact, separate spelling label; 25 static +329 core, P257 hosted 1,040 checks and stress passed. |
 | 158 | 10.4 / 10.1 | Partial P264 — 138 exact paired responses; fused startup loop regressed both medians and rejected. P258/P259 full hosted and stress passed. |
-| 159 | 9.3 / 9.9 | Separate unmeasured popularity from genuinely low measured frequency on verified additions; audit results and preserve explicit sorting/filter semantics. |
+| 159 | 9.3 / 9.9 | Partial P265 — 26,317 unmeasured frequency records distinguished from measured rarity; no ranking changes; 31 static +6 server UI +330 core. |
+| 160 | 17.6 | Compare recent full hosted passes with adverse local cold HTTP tails using exact phase evidence; address a reproducible root cause without lowering the gate. |

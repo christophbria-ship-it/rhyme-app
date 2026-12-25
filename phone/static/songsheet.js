@@ -138,7 +138,7 @@ window.songSheet = (() => {
       check("names", "Include names") +
       check("clean", "Hide common profanity and recognized masked words in results and suggestions") +
       '<p class="hint">Word-based preference: may hide innocent uses of ambiguous words. Does not edit your lyrics.</p>' +
-      check("rare", "Rare words only"),
+      check("rare", "Rare or unmeasured words"),
   );
   const match = $("#match");
   match.querySelector('[value="2"]').textContent = "2+ strict syllables";
@@ -187,7 +187,7 @@ window.songSheet = (() => {
   const filtersGuide = document.createElement("p");
   filtersGuide.className = "hint";
   filtersGuide.textContent =
-    "Read as uses known words for a custom sound. My lyric lines compares endings in your Lyrics pad. Emotion filters use word associations. Move toward Creative to include looser types.";
+    "Popularity thresholds use measured frequencies; rare or unmeasured results include words without a score. Read as uses known words for a custom sound. My lyric lines compares endings in your Lyrics pad. Emotion filters use word associations. Move toward Creative to include looser types.";
   fields.after(filtersGuide);
   const controls = [
     ...document.querySelectorAll(
@@ -912,7 +912,7 @@ window.songSheet = (() => {
           const contraction = Object.hasOwn(lex.contractions.forms,x.word);
           const register = (lex.informalWords.get(x.word) || lex.reviewedWords.get(x.word))?.register;
           const labels = [
-            rare ? "Rare" : filter.rare && x.record.freq < 3 && x.record.conf !== "phrase" && x.record.conf !== "line" ? "Low frequency" : "",
+            rare ? "Rare" : filter.rare && x.record.freq < 3 && x.record.conf !== "phrase" && x.record.conf !== "line" ? (x.record.freq===0 ? "Frequency not measured" : "Low frequency") : "",
             register || (!contraction && (x.word.endsWith("in'") || x.word.endsWith("n't've") ||
               lex.lyricSpellings.has(x.word)) ? "Informal" : ""),
             contraction ? "Contraction" : "",
@@ -1163,6 +1163,7 @@ window.songSheet = (() => {
       .map((n) => ["weak", "strong", "secondary"][n])
       .join(" · ");
     info.innerHTML =
+      (x.record.freq===0 && x.record.conf!=="phrase" && x.record.conf!=="line" ? '<p class="hint">Popularity not measured in the available frequency data; the pronunciation can still be verified.</p>' : "") +
       "<strong>" +
       esc(why) +
       "</strong><br>" +

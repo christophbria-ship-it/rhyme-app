@@ -6969,7 +6969,7 @@ def test_unconventional_match_badges_and_sources_offline(browser, site_url, scop
         expect(row.locator("..").locator(".info")).to_contain_text("Derived reading")
         page.tap("#filters summary")
         page.check("#rare")
-        expect(row).to_contain_text("Low frequency")
+        expect(row).to_contain_text("Frequency not measured")
         page.uncheck("#rare")
         page.fill("#q","rain")
         page.press("#q","Enter")
@@ -12693,4 +12693,57 @@ def test_reviewed_closed_compounds_and_input_alias_p263(browser,site_url,scope,e
         expect(page.locator("#status")).to_contain_text("Spelling assistance")
         expect(page.locator("#status")).not_to_contain_text("Informal reading")
         expect(page.locator("#q")).to_have_value("inbetween")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_unmeasured_frequency_is_not_claimed_rare_p265(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=blinded")
+        expect(page.locator("#status strong")).to_have_text("blinded",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#filters summary")
+        expect(page.locator("label").filter(has=page.locator("#rare"))).to_contain_text("Rare or unmeasured words")
+        page.select_option("#kind","Words")
+        page.locator("#range").press("Home")
+        page.check("#rare")
+        page.tap("#filters summary")
+        row=page.locator('#results [data-w="open-minded"]')
+        expect(row).to_be_visible(timeout=30000)
+        expect(row).to_contain_text("Frequency not measured")
+        expect(row).not_to_contain_text("Low frequency")
+        row.tap()
+        expect(row.locator("..").locator(".info")).to_contain_text("Popularity not measured")
+        page.tap("#filters summary")
+        page.uncheck("#rare")
+        page.select_option("#freq","2")
+        expect(row).to_have_count(0)
+        page.select_option("#freq","")
+        page.check("#rare")
+        page.tap("#filters summary")
+        page.fill("#q","watch")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("watch",timeout=60000)
+        # Use the same underlying exact result membership for measured words.
+        page.evaluate("""async ()=>{
+          const {W}=soundData();
+          const exact={kind:"Words",range:0,rare:true};
+          const q=await SoundSearch.run("watch",exact);
+          if(!q.rows.some(r=>r.word==="topnotch"&&r.record.freq>0&&r.record.freq<3))
+            throw Error("Measured low-frequency compound missing");
+          const q2=await SoundSearch.run("blinded",{kind:"Words",range:0,rare:true});
+          if(!q2.rows.some(r=>r.word==="open-minded"&&r.record.freq===0))
+            throw Error("Unmeasured verified compound missing");
+        }""")
+        # Sort alphabetically and use explicit beginning sound to keep the row in the first batch.
+        page.tap("#filters summary")
+        page.fill("#start","T")
+        page.select_option("#sort","alpha")
+        page.tap("#filters summary")
+        top=page.locator('#results [data-w="topnotch"]')
+        expect(top).to_be_visible(timeout=30000)
+        expect(top).to_contain_text("Low frequency")
+        expect(top).not_to_contain_text("Frequency not measured")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

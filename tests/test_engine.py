@@ -1066,3 +1066,20 @@ def test_reviewed_closed_compounds_and_nonpromoting_input_alias_p263(engine):
                 ("singlehandedly","single-handedly"),("awardwinning","award-winning"),
                 ("topnotch","top-notch"),("ripoff","rip-off"),("warmup","warm-up")]:
         assert any(x["word"]==b for x in engine.rhymes(a,verified_words=True,limit=5000)["perfect"]),(a,b)
+
+
+def test_zero_popularity_represents_missing_measurement_p265(engine):
+    from pathlib import Path
+    source=Path(__file__).resolve().parents[1]/"data/zipf.tsv"
+    recorded=dict((w,float(z)) for w,z in (line.rstrip("\n").split("\t") for line in source.open()))
+    # Current UI uses zero as the missing-value sentinel. If the future
+    # dataset contains an actual measured zero, require explicit schema review.
+    assert not any(v==0 for v in recorded.values())
+    assert {w for w,row in engine.info.items() if row["freq"]==0}==set(engine.info)-set(recorded)
+    assert engine.info["open-minded"]["freq"]==0 and engine.verified_result_word("open-minded")
+    assert 0<engine.info["topnotch"]["freq"]<3 and engine.verified_result_word("topnotch")
+    for min_freq in (2,3,4):
+        rows=engine.rhymes("blinded",verified_words=True,min_freq=min_freq,limit=5000)["perfect"]
+        assert all(row["freq"]>=min_freq for row in rows)
+        assert not any(row["word"]=="open-minded" for row in rows)
+    assert any(row["word"]=="open-minded" for row in engine.rhymes("blinded",verified_words=True,limit=5000)["perfect"])
