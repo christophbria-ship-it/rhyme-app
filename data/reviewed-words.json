@@ -8989,5 +8989,350 @@
     "meaning": "Science fiction, or relating to that genre.",
     "source": "Merriam-Webster; existing CMUdict reading",
     "url": "https://www.merriam-webster.com/dictionary/sci-fi"
+  },
+  "graeme": {
+    "phones": "G R EY1 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Graeme",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "G R AE1 M"
+    ]
+  },
+  "grigory": {
+    "phones": "G R EH1 G ER0 IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Grigory",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "G R IY1 G ER0 IY0"
+    ]
+  },
+  "shaun": {
+    "phones": "SH AO1 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Shaun",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "vaughn": {
+    "phones": "V AO1 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Vaughn",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "charlize": {
+    "phones": "SH AA2 R L IY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Charlize",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "jeanette": {
+    "phones": "JH AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Jeanette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "yvette": {
+    "phones": "IH2 V EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Yvette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "lynette": {
+    "phones": "L AY2 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Lynette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "L IH0 N EH1 T"
+    ]
+  },
+  "danielle": {
+    "phones": "D AE2 N IY0 EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Danielle",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "D AE2 N Y EH1 L"
+    ]
+  },
+  "michelle": {
+    "phones": "M IH0 SH EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Michelle",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "michele": {
+    "phones": "M IH0 SH EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Michele",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "rochelle": {
+    "phones": "R OW0 SH EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Rochelle",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "R AH2 SH EH1 L"
+    ]
+  },
+  "giancarlo": {
+    "phones": "JH IY2 AE0 NG K AA1 R L OW2",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Giancarlo",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "alessandro": {
+    "phones": "AA0 L EY0 Z AA1 N D R OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Alessandro",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "AA0 L AH0 S AE1 N D R OW0"
+    ]
+  },
+  "leandro": {
+    "phones": "L IY0 AA1 N D R OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Leandro",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "pablo": {
+    "phones": "P AA1 B L OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Pablo",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "alejandro": {
+    "phones": "AA0 L EY0 Y AA1 N D R OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Alejandro",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html",
+    "alternate_phones": [
+      "AA0 L EY0 HH AA1 N D R OW0"
+    ]
+  },
+  "gustavo": {
+    "phones": "G AH0 S T AA1 V OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Gustavo",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "renato": {
+    "phones": "R EH0 N AA1 T OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Renato",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "giordano": {
+    "phones": "JH AO0 R D AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Giordano",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "little-rock": {
+    "phones": "L IH1 T AH0 L R AO1 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Little Rock",
+    "names_only": true,
+    "meaning": "A place name, including the Arkansas capital.",
+    "source": "CMUdict; official geographic reference",
+    "url": "https://www.littlerock.gov/"
+  },
+  "eau-claire": {
+    "phones": "OW1 K L EH1 R",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Eau Claire",
+    "names_only": true,
+    "meaning": "A place name, including the Wisconsin city.",
+    "source": "CMUdict; official geographic reference",
+    "url": "https://www.eauclairewi.gov/"
+  },
+  "new-york's": {
+    "phones": "N UW1 Y AO1 R K S",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "New York's",
+    "names_only": true,
+    "meaning": "Possessive of the place name New York.",
+    "source": "CMUdict; official geographic reference",
+    "url": "https://www.nyc.gov/main"
+  },
+  "brazil's": {
+    "phones": "B R AH0 Z IH1 L Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Brazil's",
+    "names_only": true,
+    "meaning": "Possessive of the country name Brazil.",
+    "source": "CMUdict; official geographic reference",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/brazil.html"
+  },
+  "berlin's": {
+    "phones": "B ER0 L IH1 N Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Berlin's",
+    "names_only": true,
+    "meaning": "Possessive of the place name Berlin, including the German capital.",
+    "source": "CMUdict; official geographic reference",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/germany.html"
+  },
+  "beijing's": {
+    "phones": "B EY2 ZH IH1 NG Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Beijing's",
+    "names_only": true,
+    "meaning": "Possessive of the name Beijing.",
+    "source": "CMUdict; official geographic reference",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/china.html"
+  },
+  "shanghai's": {
+    "phones": "SH AE1 NG HH AY1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Shanghai's",
+    "names_only": true,
+    "meaning": "Possessive of the name Shanghai.",
+    "source": "CMUdict; official geographic reference",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/china.html"
   }
 }

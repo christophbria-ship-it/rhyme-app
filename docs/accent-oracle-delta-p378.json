@@ -1,0 +1,159 @@
+{
+  "parent": "a5cbab8d48ff8c0eb585764e6846eacb32d8163a",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14131,
+      "candidate_rows": 14129,
+      "changed": [
+        {
+          "index": 4,
+          "before": 1974,
+          "after": 1973,
+          "added": [],
+          "removed": [
+            {
+              "index": 894,
+              "row": [
+                "little-rock",
+                70,
+                76.6825,
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e",
+          "new_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576"
+        },
+        {
+          "index": 5,
+          "before": 1974,
+          "after": 1973,
+          "added": [],
+          "removed": [
+            {
+              "index": 894,
+              "row": [
+                "little-rock",
+                70,
+                76.6825,
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e",
+          "new_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576"
+        }
+      ]
+    },
+    "phone/": {
+      "cases": 24,
+      "baseline_rows": 14131,
+      "candidate_rows": 14129,
+      "changed": [
+        {
+          "index": 4,
+          "before": 1974,
+          "after": 1973,
+          "added": [],
+          "removed": [
+            {
+              "index": 894,
+              "row": [
+                "little-rock",
+                70,
+                76.6825,
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e",
+          "new_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576"
+        },
+        {
+          "index": 5,
+          "before": 1974,
+          "after": 1973,
+          "added": [],
+          "removed": [
+            {
+              "index": 894,
+              "row": [
+                "little-rock",
+                70,
+                76.6825,
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e",
+          "new_js": "dc331d7ab4cd5dc9301e41e3a49211d70d65e12cd926ceed1f3b884160c24576"
+        }
+      ]
+    }
+  }
+}

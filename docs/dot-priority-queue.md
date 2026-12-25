@@ -345,4 +345,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 269 | 9.3 / 9.9 / 17.99 | Partial P377 — five sourced POS-only records, additive farro pronunciation; 343→338 unclassified, exact source/inverse evidence, final 9 browser/451 core. |
 
-| 270 | 9.3 / 9.9 / 17.99 | Individually source-review unresolved name-like default suggestions; preserve recognized ordinary senses and opt-in names, and verify exact data and ordered deltas. |
+| 270 | 9.3 / 9.9 / 17.99 | Partial P378 — 27 sourced proper forms, 33 default occurrences removed; all explicitly searchable, 338→327 unclassified; 9 browser/453 core. |
+
+| 271 | 9.3 / 9.9 / 17.99 | Review three specifically derived geographic possessives against documented base names and spoken allomorph; preserve derived confidence and Names access or leave explicitly held. |
