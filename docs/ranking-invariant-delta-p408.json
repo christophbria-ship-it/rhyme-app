@@ -1,0 +1,259 @@
+{
+  "reviewed_targets": [
+    "admin",
+    "admins",
+    "bake-offs",
+    "baseball's",
+    "cashier's",
+    "choon",
+    "criss-cross",
+    "drive-by",
+    "fest",
+    "get-well",
+    "hoon",
+    "hoose",
+    "jake",
+    "moly",
+    "premier's",
+    "reconnect",
+    "reconnects",
+    "reperfusion",
+    "report's",
+    "reports'",
+    "resort's",
+    "resorts'",
+    "shaikh",
+    "trustees'",
+    "whereby"
+  ],
+  "formats": {
+    "primary": {
+      "cases": 41,
+      "changed": [
+        {
+          "index": 26,
+          "q": "forget",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "Words",
+            "range": 100
+          },
+          "before": 2022,
+          "after": 2025,
+          "old_digest": "2f2fc29f5357ac8e7144af7ddd42c5345e4fab7f51946f620580c2014b627327",
+          "new_digest": "866ef88407ff67e1cdf852c02ad7678a5f9164c4c1042f4abe68d016ad681f36",
+          "added": [
+            "fest",
+            "reconnect",
+            "reconnects"
+          ],
+          "removed": [],
+          "target_metadata": [
+            "get-well"
+          ],
+          "non_target_order_positions_changed": 0
+        },
+        {
+          "index": 30,
+          "q": "light",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "All",
+            "range": 100
+          },
+          "before": 3552,
+          "after": 3553,
+          "old_digest": "9c448cdb9d0038e1b9c80b614486141724556694202f52ddbf54840c51bca7dc",
+          "new_digest": "dffad6acfa6baa9c5be4a365bfdd01e6592c47a2da914576bda2bf160e246a4d",
+          "added": [
+            "whereby"
+          ],
+          "removed": [],
+          "target_metadata": [
+            "drive-by"
+          ],
+          "non_target_order_positions_changed": 1004
+        },
+        {
+          "index": 33,
+          "q": "palling",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "Words",
+            "pron": "2",
+            "range": 100
+          },
+          "before": 1281,
+          "after": 1283,
+          "old_digest": "cd8262da047abf12cf03edf4939461233091cc2be801c4c1ca7ae7a38b473b15",
+          "new_digest": "f6f4c20e27ef0975e72764e0195dad611e2b6f5c34fc83fbcf1631b25b11db21",
+          "added": [
+            "admin",
+            "admins"
+          ],
+          "removed": [],
+          "target_metadata": [],
+          "non_target_order_positions_changed": 0
+        },
+        {
+          "index": 38,
+          "q": "cat",
+          "o": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "range": 24
+          },
+          "before": 5435,
+          "after": 5437,
+          "old_digest": "29654ba1db1b446da03eb933b703c9e146267a481919b35665dd6498d010d599",
+          "new_digest": "0c4dc876ac9c192d4cabb51fea3c5c4a58a44efcc23b107b62698459ba24c980",
+          "added": [
+            "cashier's",
+            "criss-cross"
+          ],
+          "removed": [],
+          "target_metadata": [],
+          "non_target_order_positions_changed": 0
+        },
+        {
+          "index": 40,
+          "q": "pale",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "Words",
+            "genre": "Rock",
+            "range": 100,
+            "clean": true
+          },
+          "before": 1801,
+          "after": 1803,
+          "old_digest": "a6bbaab7702f9de1148e9abf06f3bfccd15a20161c389b98b95ab75de30040ce",
+          "new_digest": "23b2d6ca0673fd743b96ea956caed6a17dc23f1d8500a3eedfd49a2bc199426c",
+          "added": [
+            "jake",
+            "shaikh"
+          ],
+          "removed": [],
+          "target_metadata": [
+            "get-well"
+          ],
+          "non_target_order_positions_changed": 0
+        }
+      ]
+    },
+    "phone/": {
+      "cases": 41,
+      "changed": [
+        {
+          "index": 26,
+          "q": "forget",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "Words",
+            "range": 100
+          },
+          "before": 2022,
+          "after": 2025,
+          "old_digest": "5ff6201b1c2227c646e8a00f2efd89ac3ef28dcc144068382261972ac8b85b5f",
+          "new_digest": "cdc0df21549809f5bc3babdb01c2095b72ee8903cd1a4b896dd9baee8344e062",
+          "added": [
+            "fest",
+            "reconnect",
+            "reconnects"
+          ],
+          "removed": [],
+          "target_metadata": [
+            "get-well"
+          ],
+          "non_target_order_positions_changed": 0
+        },
+        {
+          "index": 30,
+          "q": "light",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "All",
+            "range": 100
+          },
+          "before": 3552,
+          "after": 3553,
+          "old_digest": "ce7a6804ffe0651e9e698a16171167d6396a99e78017a35a660cb4ead9680af5",
+          "new_digest": "085ab42ee4de590ad382adacd23dbefece7471d4541a6bfa3d93076f81247dec",
+          "added": [
+            "whereby"
+          ],
+          "removed": [],
+          "target_metadata": [
+            "drive-by"
+          ],
+          "non_target_order_positions_changed": 1004
+        },
+        {
+          "index": 33,
+          "q": "palling",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "Words",
+            "pron": "2",
+            "range": 100
+          },
+          "before": 1281,
+          "after": 1283,
+          "old_digest": "e1710db572bf8cc21a3cf1315a74a854c26d82e75d19eea3240e550f16d78bb7",
+          "new_digest": "01662fca004b7c9d0a5b829f61dcac84bad8b43c4e43d74d6001cf7c224df228",
+          "added": [
+            "admin",
+            "admins"
+          ],
+          "removed": [],
+          "target_metadata": [],
+          "non_target_order_positions_changed": 0
+        },
+        {
+          "index": 38,
+          "q": "cat",
+          "o": {
+            "focus": "Beginning",
+            "kind": "Words",
+            "range": 24
+          },
+          "before": 5435,
+          "after": 5437,
+          "old_digest": "bf5d88ca91f4a6165ff082a17d650af3959f70a539ccf24e417521c835cec25d",
+          "new_digest": "5431754c691a028eda5711928493be6ce9852aba86833f7c951d6d1a4ecfad17",
+          "added": [
+            "cashier's",
+            "criss-cross"
+          ],
+          "removed": [],
+          "target_metadata": [],
+          "non_target_order_positions_changed": 0
+        },
+        {
+          "index": 40,
+          "q": "pale",
+          "o": {
+            "focus": "End rhyme",
+            "kind": "Words",
+            "genre": "Rock",
+            "range": 100,
+            "clean": true
+          },
+          "before": 1801,
+          "after": 1803,
+          "old_digest": "0c08c7cbd59f9621fdbb9ff7486b873a07e195202aabc604bbb7bc61b20fd44b",
+          "new_digest": "404eb09da8ebabfeb709293116a07379fc689ddc767fb5178002f6b640ae4a30",
+          "added": [
+            "jake",
+            "shaikh"
+          ],
+          "removed": [],
+          "target_metadata": [
+            "get-well"
+          ],
+          "non_target_order_positions_changed": 0
+        }
+      ]
+    }
+  }
+}

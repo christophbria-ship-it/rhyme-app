@@ -1,0 +1,3340 @@
+{
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "a47e3e527f2082b1ff12e7eb80c58779f857182bf46982bd8f470a7ccfd88be8",
+      "baseline_digest": "1b1988e644e33747b2c827dc5b2e0a5b34e5cc8abdd3b8b5a788af2c197ad786",
+      "verified_delta": {
+        "metadata_changes": [
+          [
+            "lines",
+            26,
+            "perfect",
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            26,
+            "perfect",
+            19,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            27,
+            "perfect",
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            27,
+            "perfect",
+            20,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            32,
+            "slant",
+            16,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            33,
+            "slant",
+            25,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            34,
+            "slant",
+            11,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            35,
+            "slant",
+            20,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            78,
+            "near",
+            25,
+            "hoose",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            79,
+            "near",
+            31,
+            "hoose",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            86,
+            "near",
+            12,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            86,
+            "near",
+            18,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            87,
+            "near",
+            17,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            87,
+            "near",
+            27,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            98,
+            "near",
+            14,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            98,
+            "near",
+            29,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            99,
+            "near",
+            14,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            99,
+            "near",
+            30,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            102,
+            "slant",
+            29,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            103,
+            "slant",
+            30,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            126,
+            "perfect",
+            15,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            127,
+            "perfect",
+            16,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            12,
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            12,
+            19,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            13,
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            13,
+            20,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            16,
+            6,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            17,
+            8,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            42,
+            36,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "rhymes",
+            42,
+            43,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            43,
+            46,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "rhymes",
+            43,
+            57,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            62,
+            15,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            63,
+            16,
+            "fest",
+            [
+              "n"
+            ]
+          ]
+        ],
+        "order_or_admission_changes": [
+          {
+            "kind": "lines",
+            "case": 26,
+            "query": "break",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 21,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 19,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 27,
+            "query": "break",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 23,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 24,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 20,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 32,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "serenely",
+                "syllables": 3,
+                "freq": 2.34,
+                "pos": [
+                  "adv"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 33,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 25,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "cleanly",
+                "syllables": 2,
+                "freq": 3.02,
+                "pos": [
+                  "adj",
+                  "adv"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 34,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 32,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 11,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 35,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "mouldy",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [
+                  "adj"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 78,
+            "query": "truth",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 25,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 79,
+            "query": "truth",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 32,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 31,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 86,
+            "query": "doom",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 12,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 18,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 87,
+            "query": "doom",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 31,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 33,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 17,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 27,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 98,
+            "query": "fate",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 33,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 35,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 14,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 29,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 99,
+            "query": "fate",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 36,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 38,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 14,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 30,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 102,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 29,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "crept",
+                "syllables": 1,
+                "freq": 3.15,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 103,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 30,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "spelt",
+                "syllables": 1,
+                "freq": 3.18,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 126,
+            "query": "west",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 24,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 15,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 127,
+            "query": "west",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 12,
+            "query": "break",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": [
+                  "jake",
+                  100,
+                  110.62950000000001,
+                  "Perfect",
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  4.17,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              },
+              {
+                "position": 19,
+                "row": [
+                  "shaikh",
+                  100,
+                  108.7125,
+                  "Perfect",
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  2.75,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 13,
+            "query": "break",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": [
+                  "jake",
+                  100,
+                  110.62950000000001,
+                  "Perfect",
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  4.17,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              },
+              {
+                "position": 20,
+                "row": [
+                  "shaikh",
+                  100,
+                  108.7125,
+                  "Perfect",
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  2.75,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 16,
+            "query": "lonely",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": [
+                  "moly",
+                  88,
+                  97.09349999999999,
+                  "Close",
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  2,
+                  1,
+                  [],
+                  2.81,
+                  "dict",
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 17,
+            "query": "lonely",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": [
+                  "moly",
+                  88,
+                  97.09349999999999,
+                  "Close",
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  2,
+                  1,
+                  [],
+                  2.81,
+                  "dict",
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 42,
+            "query": "doom",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 36,
+                "row": [
+                  "hoon",
+                  87,
+                  94.0365,
+                  "Close",
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.99,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              },
+              {
+                "position": 43,
+                "row": [
+                  "choon",
+                  87,
+                  93.0105,
+                  "Close",
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.23,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 43,
+            "query": "doom",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 46,
+                "row": [
+                  "hoon",
+                  87,
+                  94.0365,
+                  "Close",
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.99,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              },
+              {
+                "position": 57,
+                "row": [
+                  "choon",
+                  87,
+                  93.0105,
+                  "Close",
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.23,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 62,
+            "query": "west",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 15,
+                "row": [
+                  "fest",
+                  100,
+                  110.0085,
+                  "Perfect",
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  1,
+                  1,
+                  [],
+                  3.71,
+                  "dict",
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 63,
+            "query": "west",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": [
+                  "fest",
+                  100,
+                  110.0085,
+                  "Perfect",
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  1,
+                  1,
+                  [],
+                  3.71,
+                  "dict",
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          }
+        ]
+      }
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "a47e3e527f2082b1ff12e7eb80c58779f857182bf46982bd8f470a7ccfd88be8",
+      "baseline_digest": "1b1988e644e33747b2c827dc5b2e0a5b34e5cc8abdd3b8b5a788af2c197ad786",
+      "verified_delta": {
+        "metadata_changes": [
+          [
+            "lines",
+            26,
+            "perfect",
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            26,
+            "perfect",
+            19,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            27,
+            "perfect",
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            27,
+            "perfect",
+            20,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            32,
+            "slant",
+            16,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            33,
+            "slant",
+            25,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            34,
+            "slant",
+            11,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            35,
+            "slant",
+            20,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            78,
+            "near",
+            25,
+            "hoose",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            79,
+            "near",
+            31,
+            "hoose",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            86,
+            "near",
+            12,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            86,
+            "near",
+            18,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            87,
+            "near",
+            17,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            87,
+            "near",
+            27,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            98,
+            "near",
+            14,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            98,
+            "near",
+            29,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            99,
+            "near",
+            14,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            99,
+            "near",
+            30,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            102,
+            "slant",
+            29,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            103,
+            "slant",
+            30,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            126,
+            "perfect",
+            15,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            127,
+            "perfect",
+            16,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            12,
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            12,
+            19,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            13,
+            9,
+            "jake",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            13,
+            20,
+            "shaikh",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            16,
+            6,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            17,
+            8,
+            "moly",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            42,
+            36,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "rhymes",
+            42,
+            43,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            43,
+            46,
+            "hoon",
+            [
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "rhymes",
+            43,
+            57,
+            "choon",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            62,
+            15,
+            "fest",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            63,
+            16,
+            "fest",
+            [
+              "n"
+            ]
+          ]
+        ],
+        "order_or_admission_changes": [
+          {
+            "kind": "lines",
+            "case": 26,
+            "query": "break",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 21,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 19,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 27,
+            "query": "break",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 23,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 24,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 20,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 32,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "serenely",
+                "syllables": 3,
+                "freq": 2.34,
+                "pos": [
+                  "adv"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 33,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 25,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "cleanly",
+                "syllables": 2,
+                "freq": 3.02,
+                "pos": [
+                  "adj",
+                  "adv"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 34,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 32,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 11,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 35,
+            "query": "lonely",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "moly",
+                  "syllables": 2,
+                  "freq": 2.81,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 0.9,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "mouldy",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [
+                  "adj"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 78,
+            "query": "truth",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 25,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 79,
+            "query": "truth",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 32,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 31,
+                "row": {
+                  "word": "hoose",
+                  "syllables": 1,
+                  "freq": 2.01,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 86,
+            "query": "doom",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 20,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 22,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 12,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 18,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 87,
+            "query": "doom",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 31,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 33,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 17,
+                "row": {
+                  "word": "hoon",
+                  "syllables": 1,
+                  "freq": 2.99,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 27,
+                "row": {
+                  "word": "choon",
+                  "syllables": 1,
+                  "freq": 2.23,
+                  "pos": [],
+                  "len": 5,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 98,
+            "query": "fate",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 33,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 35,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 14,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 29,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 99,
+            "query": "fate",
+            "tier": "near",
+            "reviewed_before": [
+              {
+                "position": 36,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 38,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 14,
+                "row": {
+                  "word": "jake",
+                  "syllables": 1,
+                  "freq": 4.17,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 30,
+                "row": {
+                  "word": "shaikh",
+                  "syllables": 1,
+                  "freq": 2.75,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 102,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 29,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "crept",
+                "syllables": 1,
+                "freq": 3.15,
+                "pos": [
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 103,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 30,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "spelt",
+                "syllables": 1,
+                "freq": 3.18,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 126,
+            "query": "west",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 24,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 15,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 127,
+            "query": "west",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": {
+                  "word": "fest",
+                  "syllables": 1,
+                  "freq": 3.71,
+                  "pos": [],
+                  "len": 4,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 12,
+            "query": "break",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": [
+                  "jake",
+                  100,
+                  110.62950000000001,
+                  "Perfect",
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  4.17,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              },
+              {
+                "position": 19,
+                "row": [
+                  "shaikh",
+                  100,
+                  108.7125,
+                  "Perfect",
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  2.75,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 13,
+            "query": "break",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": [
+                  "jake",
+                  100,
+                  110.62950000000001,
+                  "Perfect",
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "JH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  4.17,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              },
+              {
+                "position": 20,
+                "row": [
+                  "shaikh",
+                  100,
+                  108.7125,
+                  "Perfect",
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ],
+                  [
+                    "SH",
+                    "EY1",
+                    "K"
+                  ],
+                  1,
+                  1,
+                  [],
+                  2.75,
+                  "dict",
+                  [
+                    "B",
+                    "R",
+                    "EY1",
+                    "K"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 16,
+            "query": "lonely",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": [
+                  "moly",
+                  88,
+                  97.09349999999999,
+                  "Close",
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  2,
+                  1,
+                  [],
+                  2.81,
+                  "dict",
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 17,
+            "query": "lonely",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": [
+                  "moly",
+                  88,
+                  97.09349999999999,
+                  "Close",
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ],
+                  [
+                    "M",
+                    "OW1",
+                    "L",
+                    "IY0"
+                  ],
+                  2,
+                  1,
+                  [],
+                  2.81,
+                  "dict",
+                  [
+                    "L",
+                    "OW1",
+                    "N",
+                    "L",
+                    "IY0"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 42,
+            "query": "doom",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 36,
+                "row": [
+                  "hoon",
+                  87,
+                  94.0365,
+                  "Close",
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.99,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              },
+              {
+                "position": 43,
+                "row": [
+                  "choon",
+                  87,
+                  93.0105,
+                  "Close",
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.23,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 43,
+            "query": "doom",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 46,
+                "row": [
+                  "hoon",
+                  87,
+                  94.0365,
+                  "Close",
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "HH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.99,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              },
+              {
+                "position": 57,
+                "row": [
+                  "choon",
+                  87,
+                  93.0105,
+                  "Close",
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ],
+                  [
+                    "CH",
+                    "UW1",
+                    "N"
+                  ],
+                  1,
+                  0,
+                  [],
+                  2.23,
+                  "dict",
+                  [
+                    "D",
+                    "UW1",
+                    "M"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 62,
+            "query": "west",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 15,
+                "row": [
+                  "fest",
+                  100,
+                  110.0085,
+                  "Perfect",
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  1,
+                  1,
+                  [],
+                  3.71,
+                  "dict",
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 63,
+            "query": "west",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 16,
+                "row": [
+                  "fest",
+                  100,
+                  110.0085,
+                  "Perfect",
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  [
+                    "F",
+                    "EH1",
+                    "S",
+                    "T"
+                  ],
+                  1,
+                  1,
+                  [],
+                  3.71,
+                  "dict",
+                  [
+                    "W",
+                    "EH1",
+                    "S",
+                    "T"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          }
+        ]
+      }
+    }
+  },
+  "python_default_lines_exact": 64,
+  "data_assets": {
+    "primary": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    },
+    "phone/": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    }
+  },
+  "unchanged_leads": 228
+}

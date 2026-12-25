@@ -1,0 +1,76 @@
+{
+  "primary": {
+    "count": 251515,
+    "eligible": 59031,
+    "digest": "1acba563b78cdf84ad587e86c42f6c19377198caa5cc5c5f9f9e52203d1c1000",
+    "inverseEligible": 59024,
+    "inverseDigest": "31aa3cf41e812f125120198d23140d47290c3401d43d0e23d58d5d7c0ed186ce",
+    "changed": [
+      {
+        "word": "fest",
+        "index": 39007
+      },
+      {
+        "word": "hoon",
+        "index": 52549
+      },
+      {
+        "word": "moly",
+        "index": 75062
+      },
+      {
+        "word": "shaikh",
+        "index": 101970
+      },
+      {
+        "word": "jake",
+        "index": 57224
+      },
+      {
+        "word": "hoose",
+        "index": 52561
+      },
+      {
+        "word": "choon",
+        "index": 19919
+      }
+    ]
+  },
+  "phone/": {
+    "count": 251515,
+    "eligible": 59031,
+    "digest": "1acba563b78cdf84ad587e86c42f6c19377198caa5cc5c5f9f9e52203d1c1000",
+    "inverseEligible": 59024,
+    "inverseDigest": "31aa3cf41e812f125120198d23140d47290c3401d43d0e23d58d5d7c0ed186ce",
+    "changed": [
+      {
+        "word": "fest",
+        "index": 39007
+      },
+      {
+        "word": "hoon",
+        "index": 52549
+      },
+      {
+        "word": "moly",
+        "index": 75062
+      },
+      {
+        "word": "shaikh",
+        "index": 101970
+      },
+      {
+        "word": "jake",
+        "index": 57224
+      },
+      {
+        "word": "hoose",
+        "index": 52561
+      },
+      {
+        "word": "choon",
+        "index": 19919
+      }
+    ]
+  }
+}

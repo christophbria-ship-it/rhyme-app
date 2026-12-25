@@ -16930,27 +16930,55 @@ def test_bounded_ordinary_search_memo_p397(browser,site_url,scope):
 
 @pytest.mark.parametrize("scope",["","phone/"])
 def test_ranking_invariant_full_response_p398(browser,site_url,scope):
-    """Keep the complete original response, not just the result count."""
+    """Keep the original full response oracle and exact reviewed POS admission delta."""
     from pathlib import Path
-    proof=json.loads((Path(ROOT)/"docs/ranking-invariant-p398.json").read_text())
+    docs=Path(ROOT)/"docs"
+    proof=json.loads((docs/"ranking-invariant-p398.json").read_text())
     fmt=scope or "primary"
     cases=next(r["data"] for r in proof if (r["pair"],r["format"],r["variant"])==(1,fmt,"baseline"))
-    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
-        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
-        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
-        page.wait_for_function("!!navigator.serviceWorker.controller")
-        page.evaluate("""async()=>{await SoundSearch.run('love',{focus:'End rhyme',mode:'Related words only'});}""")
-        ctx.set_offline(True)
-        page.evaluate("""async cases=>{
-          const digest=async obj=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
-            new TextEncoder().encode(JSON.stringify(obj)))),v=>v.toString(16).padStart(2,'0')).join('');
-          for(const c of cases){
-            const r=await SoundSearch.run(c.q,{focus:'Vowel echoes',...c.o});
-            if(r.rows.length!==c.count||r.phraseError!==c.phraseError||await digest(r)!==c.sha256)
-              throw Error("Exact ranking response changed "+c.q+" "+JSON.stringify(c.o));
-          }
-        }""",cases)
-
+    evidence=json.loads((docs/"ranking-invariant-delta-p408.json").read_text())
+    delta=evidence["formats"][fmt]["changed"]
+    entries={}
+    for p in (400,404,408):
+        entries.update(json.loads((docs/f"lexical-quality-sources-p{p}.json").read_text())["entries"])
+    assert sorted(entries)==evidence["reviewed_targets"]
+    assert evidence["formats"][fmt]["cases"]==len(cases)==41
+    assert len({x["index"] for x in delta})==len(delta)
+    for row in delta:
+        original=cases[row["index"]]
+        assert (row["q"],row["o"],row["before"],row["old_digest"])==(original["q"],original["o"],original["count"],original["sha256"])
+        assert set(row["added"]+row["removed"]+row["target_metadata"])<=entries.keys()
+    for inverse in (False,True):
+        # Use independent, throwaway contexts. The inverse changes only the 25
+        # documented grammar records in memory, never the delivered app/data.
+        with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+            page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+            expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+            page.wait_for_function("!!navigator.serviceWorker.controller")
+            page.evaluate("""async()=>{await SoundSearch.run('love',{focus:'End rhyme',mode:'Related words only'});}""")
+            ctx.set_offline(True)
+            page.evaluate("""async ({cases,delta,entries,inverse})=>{
+              const {W}=soundData();
+              const digest=async obj=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+                new TextEncoder().encode(JSON.stringify(obj)))),v=>v.toString(16).padStart(2,'0')).join('');
+              const changes=new Map(delta.map(x=>[x.index,x]));
+              if(inverse){
+                for(const [word,e] of Object.entries(entries)){
+                  const rec=W.info.get(word);
+                  if(rec.conf!=="dict"||JSON.stringify(rec.pos)!==JSON.stringify([...e.pos].sort())||
+                     !W.lex.reviewedWords.has(word))throw Error("Unexpected current reviewed record "+word);
+                  rec.pos=[];
+                  W.lex.reviewedWords.delete(word);
+                }
+              }
+              for(const [i,c] of cases.entries()){
+                const r=await SoundSearch.run(c.q,{focus:'Vowel echoes',...c.o});
+                const expected=!inverse&&changes.has(i)?changes.get(i):null;
+                if(r.rows.length!==(expected?expected.after:c.count)||r.phraseError!==c.phraseError||
+                   await digest(r)!==(expected?expected.new_digest:c.sha256))
+                  throw Error("Exact ranking response changed "+c.q+" "+JSON.stringify(c.o)+" inverse="+inverse);
+              }
+            }""",{"cases":cases,"delta":delta,"entries":entries,"inverse":inverse})
 
 @pytest.mark.parametrize("scope", ["", "phone/"])
 def test_reviewed_ordinary_pos_p400(browser,site_url,scope):
@@ -17007,15 +17035,25 @@ def test_exact_lexical_record_eligibility_p405(browser,site_url,scope):
     from pathlib import Path
     p=json.loads((Path(ROOT)/"docs/eligibility-invariant-p405.json").read_text())
     expected=next(x["eligibility"] for x in p if x["format"]==(scope or "primary") and x["variant"]=="baseline")
+    delta=json.loads((Path(ROOT)/"docs/eligibility-delta-p408.json").read_text())[scope or "primary"]
+    assert {x["word"] for x in delta["changed"]}=={"fest","hoon","moly","shaikh","jake","hoose","choon"}
+    assert (delta["inverseDigest"],delta["inverseEligible"])==(expected["digest"],expected["eligible"])
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
-        result=page.evaluate("""async expected=>{
+        result=page.evaluate("""async ({expected,delta})=>{
           const {W,verifiedResultWord,verifiedResultRecord}=soundData();
           const vals=W.words.map(w=>verifiedResultWord(w));
           const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(vals)))),v=>v.toString(16).padStart(2,"0")).join("");
-          if(sha!==expected.digest)throw Error("complete eligibility digest");
+          if(sha!==delta.digest||vals.filter(Boolean).length!==delta.eligible)throw Error("complete current eligibility digest");
+          const inverse=[...vals];
+          for(const {word,index} of delta.changed){
+            if(W.words[index]!==word||!inverse[index])throw Error("P408 exact eligibility "+word);
+            inverse[index]=false;
+          }
+          const prior=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(inverse)))),v=>v.toString(16).padStart(2,"0")).join("");
+          if(prior!==expected.digest||inverse.filter(Boolean).length!==expected.eligible)throw Error("complete original eligibility digest");
           if(verifiedResultRecord){
             let calls=0;const get=W.info.get;
             W.info.get=function(...args){calls++;return get.apply(this,args)};
@@ -17025,5 +17063,29 @@ def test_exact_lexical_record_eligibility_p405(browser,site_url,scope):
             }finally{W.info.get=get}
           }
           return {count:vals.length,eligible:vals.filter(Boolean).length,digest:sha,direct:!!verifiedResultRecord};
-        }""",expected)
-        assert result=={k:expected[k] for k in ("count","eligible","digest")}|{"direct":not bool(scope)}
+        }""",{"expected":expected,"delta":delta})
+        assert result=={k:delta[k] for k in ("count","eligible","digest")}|{"direct":not bool(scope)}
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_vernacular_and_ordinary_pos_p408(browser,site_url,scope):
+    from pathlib import Path
+    entries=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p408.json").read_text())["entries"]
+    queries={"fest":"rest","hoon":"moon","moly":"holy","shaikh":"make",
+             "jake":"make","hoose":"loose","choon":"moon"}
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=rest")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async ({entries,queries})=>{
+          const {W}=soundData(),base={kind:"Words",focus:"End rhyme",range:0,mode:"Rhymes only"};
+          for(const [word,e] of Object.entries(entries)){
+            const rec=W.info.get(word),expected=[e.phones.split(" ")];
+            if(rec.conf!=="dict"||JSON.stringify(rec.prons)!==JSON.stringify(expected)||
+               JSON.stringify(rec.pos)!==JSON.stringify([...e.pos].sort())||W.lex.caseOnly.has(word))throw Error("record "+word);
+            for(const pos of e.pos){
+              const r=await SoundSearch.run(queries[word],{...base,pos});
+              if(!r.rows.some(x=>x.word===word&&x.strength===100)||r.rows.some(x=>!x.record.pos.includes(pos)))
+                throw Error("strict filter "+word+" "+queries[word]+" "+pos);
+            }
+          }
+        }""",{"entries":entries,"queries":queries})

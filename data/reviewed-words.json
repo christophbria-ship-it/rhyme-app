@@ -11791,5 +11791,77 @@
     "alternate_phones": [
       "P R IY0 M IH1 R Z"
     ]
+  },
+  "fest": {
+    "phones": "F EH1 S T",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "An event celebrating or centered on a particular activity.",
+    "source": "Cambridge English Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/fest"
+  },
+  "hoon": {
+    "phones": "HH UW1 N",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Australian and New Zealand informal",
+    "meaning": "A reckless or obnoxious person, especially a dangerous driver; to behave or drive recklessly.",
+    "source": "Oxford Advanced Learner's Dictionary noun and verb; CMUdict",
+    "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hoon_1"
+  },
+  "moly": {
+    "phones": "M OW1 L IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Mythology / botany",
+    "meaning": "A magical plant from Greek myth; also the name of a yellow-flowered allium.",
+    "source": "Merriam-Webster; Collins; CMUdict",
+    "url": "https://www.merriam-webster.com/dictionary/moly"
+  },
+  "shaikh": {
+    "phones": "SH EY1 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Variant spelling",
+    "meaning": "A title for an Arab leader or elder, also spelled sheikh.",
+    "source": "Merriam-Webster shaikh and sheikh; CMUdict",
+    "url": "https://www.merriam-webster.com/dictionary/shaikh"
+  },
+  "jake": {
+    "phones": "JH EY1 K",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Slang / wildlife",
+    "meaning": "Acceptable or satisfactory (slang); a young male wild turkey.",
+    "source": "Merriam-Webster noun and adjective; CMUdict",
+    "url": "https://www.merriam-webster.com/dictionary/jake"
+  },
+  "hoose": {
+    "phones": "HH UW1 S",
+    "pos": [
+      "n"
+    ],
+    "register": "Scots",
+    "meaning": "Scots form of house.",
+    "source": "Education Scotland 100 Key Scots Words; CMUdict",
+    "url": "https://media.scotslanguage.com/library/document/100%20Key%20Scots%20words.pdf"
+  },
+  "choon": {
+    "phones": "CH UW1 N",
+    "pos": [
+      "n"
+    ],
+    "register": "British slang",
+    "meaning": "An enjoyable piece of music, especially a recorded track.",
+    "source": "Collins English Dictionary noun; CMUdict existing reading",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/choon"
   }
 }
