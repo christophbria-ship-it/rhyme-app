@@ -17230,3 +17230,83 @@ def test_line_classified_offline_ui_and_reopen_p411(browser,site_url,scope):
         assert page.locator("#lineOut .sugw").evaluate_all("els=>els.map(e=>e.dataset.w)")==before
         page.reload()
         expect(page.locator("#lineClassified")).not_to_be_checked()
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_native_diagnostic_capture_is_local_and_copyable_p413(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":780},has_touch=True) as ctx:
+        ctx.add_init_script("""Object.defineProperty(navigator,"clipboard",{configurable:true,value:{
+            writeText:async text=>{window.copiedDiagnostic=text}
+        }});""")
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.evaluate("window.RHYME_READY")
+        ctx.set_offline(True)
+        page.locator("#t-pad").tap()
+        page.locator("#pad").fill("SYNTHETIC-DIAGNOSTIC-PRIVATE-DRAFT")
+        expect(page.locator("#padSaved")).to_contain_text("Saved")
+        page.locator("#t-rhymes").tap()
+        summary=page.locator("#devicePanel summary")
+        summary.tap()
+        page.locator("#diagnose").tap()
+        report=lambda:json.loads(page.locator("#devicePanel pre").inner_text())
+        initial=report()
+        assert initial["startupMs"]["domReadyMs"]>=0
+        assert initial["startupMs"]["dictionaryReadyMs"]>=0
+        assert initial["online"] is False
+        assert initial["timingCapture"]["active"] is False
+        assert initial["timingCapture"]["visibleSearchToFrameOpportunityMs"]["samples"]==0
+        page.locator("#timingCapture").tap()
+        expect(page.locator("#timingCapture")).to_have_attribute("aria-pressed","true")
+        summary.tap()
+        for w in ("night","love","heart"):
+            page.locator("#q").fill(w);page.locator("#go").tap()
+            expect(page.locator("#status strong")).to_have_text(w)
+            page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))")
+        # Explicit restore and cancelled work must never add a frame sample.
+        page.evaluate("""()=>{const stop=new AbortController();stop.abort();
+            deviceHealth.measureFrameOpportunity(performance.now(),stop.signal,false);
+            deviceHealth.measureFrameOpportunity(performance.now(),new AbortController().signal,true);
+        }""")
+        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+        summary.tap()
+        page.locator("#timingCapture").tap()
+        expect(page.locator("#timingCapture")).to_have_attribute("aria-pressed","false")
+        page.locator("#diagnose").tap()
+        actual=report()
+        assert actual["timingCapture"]["active"] is False
+        assert actual["timingCapture"]["startedAt"] and actual["timingCapture"]["endedAt"]
+        for key in ("searchToRowsMs","visibleSearchToFrameOpportunityMs"):
+            stat=actual["timingCapture"][key]
+            assert stat["samples"]==3, (scope,key,stat)
+            assert 0<=stat["median"]<=stat["p95"]<=stat["max"]
+            assert 0<=stat["atOrOver100"]<=3
+        assert "SYNTHETIC-DIAGNOSTIC-PRIVATE-DRAFT" not in page.locator("#devicePanel pre").inner_text()
+        assert not any(k in actual for k in ("lyrics","query","words","history"))
+        assert page.evaluate("window.copiedDiagnostic===undefined")
+        page.locator("#copyDiagnostic").tap()
+        expect(page.locator("#diagnosticCopyStatus")).to_have_text("Local report copied.")
+        assert page.evaluate("window.copiedDiagnostic") == page.locator("#devicePanel pre").inner_text()
+        # A denied clipboard is a recoverable local selection, not a false copy claim.
+        page.evaluate("""()=>{Object.defineProperty(navigator,"clipboard",{value:{writeText:async()=>{throw new DOMException("Denied","NotAllowedError")}}});
+            document.execCommand=()=>false;
+        }""")
+        page.locator("#copyDiagnostic").tap()
+        expect(page.locator("#diagnosticCopyStatus")).to_have_text("Copy unavailable. Report selected for manual copy.")
+        assert page.evaluate("getSelection().toString()") == page.locator("#devicePanel pre").inner_text()
+        page.locator("#timingCapture").tap()
+        page.locator("#diagnose").tap()
+        reset=report()["timingCapture"]
+        assert reset["active"] and reset["searchToRowsMs"]["samples"]==0 and reset["visibleSearchToFrameOpportunityMs"]["samples"]==0
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        # Synthetic boundary samples only: classify on unrounded values and
+        # exclude restoration from the capture, even if both display as 100.
+        page.evaluate("deviceHealth.measure(99.96);deviceHealth.measure(100.01);deviceHealth.measure(500,true)")
+        page.locator("#diagnose").tap()
+        boundary=report()["timingCapture"]["searchToRowsMs"]
+        assert boundary["samples"]==2 and boundary["atOrOver100"]==1
+        # New search code remains compatible with the older diagnostics asset.
+        page.evaluate("delete deviceHealth.measureFrameOpportunity")
+        summary.tap()
+        page.locator("#q").fill("time");page.locator("#go").tap()
+        expect(page.locator("#status strong")).to_have_text("time")

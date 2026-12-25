@@ -1,0 +1,190 @@
+[
+  {
+    "scope": "root",
+    "trial": 1,
+    "old_version": "4261c11aba58",
+    "new_version": "f94bed455585",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "device.js": "cdac2f79afbea0d2490f7b98d4ce5bbacf826ced6f0926e35c58016b21207d58",
+      "songsheet.js": "51f21ae98af2fd37107d35fa33a2e28bf039d3cf70a6dd2d6e5e6277d8fef389"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-f94bed455585"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "device.js": "66a4d42972f4f9b4cd5d43521e1ca2307ce7e43d378f3b380201e684dce9f9b6",
+      "songsheet.js": "b62b491cf20fc9b6406e281e0510855ff39667f2ae7c8af1d7cadc410e0bafa0"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "phone/",
+    "trial": 1,
+    "old_version": "9f95b994d79c",
+    "new_version": "97f7a9683082",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "device.js": "56b280e9c2638f3df848bc85047e2559a0784306f664f2b82a25db9c3ac8e5f9",
+      "songsheet.js": "201cd2c30476ba417703b2aa6ba7032b8d02a8d88da27dd880e7fe0a64afcc79"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "phone-rhymer-97f7a9683082"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "device.js": "3076fa125bc2391f1b0ddc61909c97577fa27b12d51162fc3704bd7d914f20d9",
+      "songsheet.js": "e935b6c4546e5a66f02723cc92f1f1d9baf6d1a6b500410754d2c92deda43f9c"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "root",
+    "trial": 2,
+    "old_version": "4261c11aba58",
+    "new_version": "f94bed455585",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "device.js": "cdac2f79afbea0d2490f7b98d4ce5bbacf826ced6f0926e35c58016b21207d58",
+      "songsheet.js": "51f21ae98af2fd37107d35fa33a2e28bf039d3cf70a6dd2d6e5e6277d8fef389"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-f94bed455585"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "device.js": "66a4d42972f4f9b4cd5d43521e1ca2307ce7e43d378f3b380201e684dce9f9b6",
+      "songsheet.js": "b62b491cf20fc9b6406e281e0510855ff39667f2ae7c8af1d7cadc410e0bafa0"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "phone/",
+    "trial": 2,
+    "old_version": "9f95b994d79c",
+    "new_version": "97f7a9683082",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "device.js": "56b280e9c2638f3df848bc85047e2559a0784306f664f2b82a25db9c3ac8e5f9",
+      "songsheet.js": "201cd2c30476ba417703b2aa6ba7032b8d02a8d88da27dd880e7fe0a64afcc79"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "phone-rhymer-97f7a9683082"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "device.js": "3076fa125bc2391f1b0ddc61909c97577fa27b12d51162fc3704bd7d914f20d9",
+      "songsheet.js": "e935b6c4546e5a66f02723cc92f1f1d9baf6d1a6b500410754d2c92deda43f9c"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  }
+]

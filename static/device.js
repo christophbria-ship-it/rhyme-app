@@ -1,6 +1,25 @@
 // No uploads. Keep only sanitized stack locations and aggregate timings.
 (() => {
-  const report = { errors: [], searches: [] };
+  const report = { errors: [], searches: [], capturedRows: [], frameOpportunities: [],
+    startup: { domReadyMs: null, dictionaryReadyMs: null },
+    capture: { active: false, startedAt: null, endedAt: null } };
+  let visibilityEpoch = 0, captureEpoch = 0;
+  document.addEventListener("visibilitychange", () => visibilityEpoch++);
+  function remember(list, ms) {
+    if (!Number.isFinite(ms) || ms < 0) return;
+    list.push(ms);
+    if (list.length > 100) list.shift();
+  }
+  function startupReady() {
+    report.startup.domReadyMs = Math.round(performance.now());
+    // Observe the existing dictionary promise; never trigger an extra load.
+    window.RHYME_READY?.then(() => {
+      report.startup.dictionaryReadyMs = Math.round(performance.now());
+    }, () => {});
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", startupReady, { once: true });
+  else startupReady();
   const {build,packIntegrity} = document.currentScript.dataset;
   function log(component, error) {
     const frames = String(error?.stack || "")
@@ -45,15 +64,32 @@
   window.deviceHealth = {
     transferTimeout,
     log,
-    measure(ms) {
-      report.searches.push(Math.round(ms));
-      if (report.searches.length > 100) report.searches.shift();
+    measure(ms, restoring = false) {
+      remember(report.searches, Math.round(ms));
+      if (report.capture.active && !restoring) remember(report.capturedRows, ms);
+    },
+    measureFrameOpportunity(started, signal, restoring = false) {
+      // Two animation frames are a paint-opportunity proxy, not hardware
+      // presentation timing. Ignore restored, superseded or hidden searches.
+      if (!report.capture.active || restoring || !Number.isFinite(started) || signal?.aborted || document.hidden ||
+          typeof requestAnimationFrame !== "function") return;
+      const epoch = visibilityEpoch, capture = captureEpoch;
+      const current = () => report.capture.active && captureEpoch === capture &&
+        !signal?.aborted && !document.hidden && visibilityEpoch === epoch &&
+        document.body.dataset.tab === "rhymes" &&
+        document.querySelector("#status")?.dataset.state === "done";
+      requestAnimationFrame(() => {
+        if (!current()) return;
+        requestAnimationFrame(() => {
+          if (current()) remember(report.frameOpportunities, performance.now() - started);
+        });
+      });
     },
   };
   const panel = document.createElement("details");
   panel.id = "devicePanel";
   panel.innerHTML =
-    '<summary>Offline data & diagnostics</summary><p>Save all available WordNet definitions and related-word data on this device. Voice playback depends on installed voices. Wiktionary and AI need a connection.</p><div class="device-actions"><button type="button" class="ghost" id="diagnose">Show local report</button><button type="button" class="ghost" id="pack" aria-describedby="packState">Save offline data</button></div><p role="status" id="packState"></p><pre hidden></pre>';
+    '<summary>Offline data & diagnostics</summary><p>Save all available WordNet definitions and related-word data on this device. Voice playback depends on installed voices. Wiktionary and AI need a connection.</p><div class="device-actions"><button type="button" class="ghost" id="diagnose">Show local report</button><button type="button" class="ghost" id="pack" aria-describedby="packState">Save offline data</button></div><button type="button" class="ghost" id="timingCapture" aria-describedby="timingCaptureHint" aria-pressed="false">Start timing capture</button><p class="hint" id="timingCaptureHint">Optional, local to this tab. Records timing only, not words or lyrics.</p><div id="diagnosticCopyActions" hidden><button type="button" class="ghost" id="copyDiagnostic">Copy local report</button><p id="diagnosticCopyStatus" role="status"></p></div><p role="status" id="packState"></p><pre hidden></pre>';
   // Keep the report action above asynchronously changing pack labels and
   // status. A completed storage check must not move a tapped button.
   // Keep diagnostics ahead of automatically growing rhyme results but
@@ -76,10 +112,28 @@
   new MutationObserver(placePanel).observe(document.body, {
     attributes: true, attributeFilter: ["data-tab"],
   });
+  const captureButton = panel.querySelector("#timingCapture");
+  captureButton.onclick = () => {
+    captureEpoch++;
+    report.capture.active = !report.capture.active;
+    if (report.capture.active) {
+      report.capturedRows = [];
+      report.frameOpportunities = [];
+      report.capture.startedAt = new Date().toISOString();
+      report.capture.endedAt = null;
+    } else report.capture.endedAt = new Date().toISOString();
+    captureButton.textContent = report.capture.active ? "Stop timing capture" : "Start timing capture";
+    captureButton.setAttribute("aria-pressed", String(report.capture.active));
+  };
   panel.querySelector("#diagnose").onclick = () => {
     const view = panel.querySelector("pre");
-    const times = report.searches.slice().sort((a, b) => a - b);
-    const percentile = (p) => times[Math.ceil(times.length * p) - 1] ?? null;
+    const summarize = (samples) => {
+      const times = samples.slice().sort((a, b) => a - b);
+      const display = ms => Number.isFinite(ms) ? Math.round(ms * 10) / 10 : null;
+      const percentile = (p) => display(times[Math.ceil(times.length * p) - 1]);
+      return { samples: times.length, median: percentile(0.5), p95: percentile(0.95),
+        max: display(times.at(-1)), atOrOver100: times.filter(ms => ms >= 100).length };
+    };
     view.textContent = JSON.stringify(
       {
         build,
@@ -87,17 +141,47 @@
         online: navigator.onLine,
         viewport: [innerWidth, innerHeight],
         controlled: !!navigator.serviceWorker?.controller,
-        searchToRowsMs: {
-          samples: times.length,
-          median: percentile(0.5),
-          p95: percentile(0.95),
-        },
+        startupMs: report.startup,
+        searchToRowsMs: summarize(report.searches),
+        timingCapture: { ...report.capture,
+          searchToRowsMs: summarize(report.capturedRows),
+          visibleSearchToFrameOpportunityMs: summarize(report.frameOpportunities) },
         errors: report.errors,
       },
       null,
       2,
     );
     view.hidden = false;
+    panel.querySelector("#diagnosticCopyActions").hidden = false;
+    panel.querySelector("#diagnosticCopyStatus").textContent = "";
+  };
+  panel.querySelector("#copyDiagnostic").onclick = async () => {
+    const view = panel.querySelector("pre");
+    const status = panel.querySelector("#diagnosticCopyStatus");
+    if (view.hidden) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(view.textContent);
+      status.textContent = "Local report copied.";
+    } catch {
+      const selection = getSelection();
+      if (!selection) {
+        status.textContent = "Copy unavailable. Select and copy the local report.";
+        return;
+      }
+      const range = document.createRange();
+      range.selectNodeContents(view);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        if (document.execCommand("copy")) {
+          selection.removeAllRanges();
+          status.textContent = "Local report copied.";
+          return;
+        }
+      } catch {}
+      status.textContent = "Copy unavailable. Report selected for manual copy.";
+    }
   };
   const button = panel.querySelector("#pack"),
     state = panel.querySelector("#packState");

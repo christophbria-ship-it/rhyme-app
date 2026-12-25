@@ -7,6 +7,30 @@ preview remains distinct from the public site. Cloud Chromium evidence does
 not substitute for an actual Galaxy A16, a heard recording, or a writer's
 judgment.
 
+## Short first session (not the whole acceptance suite)
+
+On the fixed, explicitly named preview version, search **forget**, save
+**regret** if offered, open Lyrics Pad, write a two-line synthetic scratch draft,
+switch away and back, and try Copy for Suno without sending anything. Report
+only "smooth", "bug: [what happened]", or "preference: [what would feel better]".
+The developer records evidence and fixes defects; do not treat that short
+session as passing all 16 handset or 12 writer requirements. The optional APK
+widget is separate. The installed web-app long-press shortcuts are optional
+where Chrome/One UI supports them; do not disable phone security to install
+the optional APK.
+
+For the separate latency session on builds containing P413, use **Offline data
+& diagnostics → Start timing capture**, close the panel and perform the agreed
+searches normally. Reopen the panel, **Stop timing capture → Show local report
+→ Copy local report**, then paste the local report if comfortable. It contains
+aggregate times, build, viewport and sanitized errors, not query words or lyrics.
+The capture ignores restored/superseded or hidden frame samples; it is local to
+this tab and reset on starting a new capture. Startup DOM/dictionary timings
+and the two-animation-frame opportunity are browser measurements, not direct
+hardware display, network accuracy or battery measurements. No data is
+uploaded by the report or copy action. Do not use screenshots containing
+unrelated notifications or private lyrics.
+
 ## A. Sixteen handset-dependent boxes, grouped into nine practical sessions
 
 | Session | Checklist IDs | On the real Galaxy A16 | Evidence / acceptance |

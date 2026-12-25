@@ -1065,7 +1065,8 @@ window.songSheet = (() => {
         results.append(button);
       }
       if (more.isConnected) listener.observe(more);
-      window.deviceHealth?.measure(performance.now() - started);
+      window.deviceHealth?.measure(performance.now() - started, restoring);
+      window.deviceHealth?.measureFrameOpportunity?.(started, signal, restoring);
       if (restoring) {
         if (draft !== null) {
           q.value = draft;
