@@ -1,0 +1,15 @@
+{
+  "before": 12509,
+  "after": 12511,
+  "before_sha256": "c03ced12d7d62ff6a7fad6cbab0fedbf6b42f4acf34d2a97db3f3dce48aa427c",
+  "after_sha256": "0b511373736e06fbfccae5a24725c5ff935553fe9a2eee8edf8aa5e67027afd4",
+  "added": {
+    "camo up": "K AE1 M OW0 AH1 P",
+    "scrum up": "S K R AH1 M AH1 P"
+  },
+  "removed": [],
+  "source": {
+    "scrum up": "https://en.wiktionary.org/wiki/scrum_up",
+    "camo up": "https://en.wiktionary.org/wiki/camo_up"
+  }
+}

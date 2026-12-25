@@ -1,0 +1,2054 @@
+[
+  {
+    "trial": 1,
+    "variant": "baseline",
+    "before": {
+      "usedSize": 84694236,
+      "totalSize": 88145920,
+      "embedderHeapUsedSize": 3329384,
+      "backingStorageSize": 336705
+    },
+    "after": {
+      "usedSize": 85096704,
+      "totalSize": 88932352,
+      "embedderHeapUsedSize": 2911680,
+      "backingStorageSize": 608597
+    },
+    "rows": [
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1119.6000000089407,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 973.5,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1457.5,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 739.3999999910593,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 636.1000000089407,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 950.1000000089407,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 727.5999999940395,
+        "count": 198,
+        "hash": "c201fa8c7d22ace3bf42a7c9fa1d12e9d460feac27f6791dd81629d795bf00e1"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 745.2000000029802,
+        "count": 49,
+        "hash": "b39d4e420645897f3d786365e24ffb0a83416540c6eea33efb20e2b18bf41a55"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1103.2000000029802,
+        "count": 2539,
+        "hash": "ccade516d9095a0e1746a502cb6cf57973cf40f5da023f96e8c097d221e48286"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1583.9000000059605,
+        "count": 402,
+        "hash": "f132b729dbe682d6e1765fd6b33d4475fb04dbc460becf13b371c3291b05300c"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 1254.9000000059605,
+        "count": 101,
+        "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1752.1000000089407,
+        "count": 3427,
+        "hash": "c281be39bac28bd82a1f7a908be7f4d2dc3f71c73b1e51a9fb82877520d4b89c"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 654.7000000029802,
+        "count": 245,
+        "hash": "83259810444ec533f2e068232dda14926eb5b0b2fa74c9d89389978ff7704236"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 549,
+        "count": 63,
+        "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 977.3999999910593,
+        "count": 1632,
+        "hash": "1c77552e20e81c118d68e726af063cc046ab574704c16f6300092d3c0e634746"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 812.5,
+        "count": 30,
+        "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 752.8999999910593,
+        "count": 6,
+        "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 909.9000000059605,
+        "count": 1030,
+        "hash": "7e55ca8cc9d5851a96d8d1e6a7168b789009f76142bf38dd2e7045679de9b3ae"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1349,
+        "count": 195,
+        "hash": "d8341bbb1f0b233d4eae89ad94b06aeaa417f91b9c4b6b383189e5f3e3324a01"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 1631.5,
+        "count": 76,
+        "hash": "f35035103b7e7c370bd92cead93df2fcdbc48354c1403eaa4684d2f905ef78ee"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1967.2999999970198,
+        "count": 2049,
+        "hash": "c43bde435f4840ec388bd18a94b6d6cd0ae38977887894de45e8265d69834e9e"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 24,
+        "ms": 712,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 0,
+        "ms": 854.6000000089407,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 100,
+        "ms": 957.3000000119209,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 24,
+        "ms": 981.0999999940395,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 0,
+        "ms": 960,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 100,
+        "ms": 912,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 24,
+        "ms": 1457.0999999940395,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 0,
+        "ms": 837.0999999940395,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 100,
+        "ms": 582.7000000029802,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1019.9000000059605,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 806.6999999880791,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 846.5999999940395,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 571.1000000089407,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 761.2000000029802,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 946.1000000089407,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "variant": "candidate",
+    "before": {
+      "usedSize": 84684080,
+      "totalSize": 88145920,
+      "embedderHeapUsedSize": 3334904,
+      "backingStorageSize": 336803
+    },
+    "after": {
+      "usedSize": 85082896,
+      "totalSize": 88670208,
+      "embedderHeapUsedSize": 2910296,
+      "backingStorageSize": 1661491
+    },
+    "rows": [
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 917.5,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 581.7999999970198,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1323.800000011921,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 505.5,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 124.20000000298023,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 986.8000000119209,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 596.2999999970198,
+        "count": 198,
+        "hash": "c201fa8c7d22ace3bf42a7c9fa1d12e9d460feac27f6791dd81629d795bf00e1"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 220.5,
+        "count": 49,
+        "hash": "b39d4e420645897f3d786365e24ffb0a83416540c6eea33efb20e2b18bf41a55"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1086.1000000089407,
+        "count": 2539,
+        "hash": "ccade516d9095a0e1746a502cb6cf57973cf40f5da023f96e8c097d221e48286"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1128.7000000029802,
+        "count": 402,
+        "hash": "f132b729dbe682d6e1765fd6b33d4475fb04dbc460becf13b371c3291b05300c"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 395.70000000298023,
+        "count": 101,
+        "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 2087,
+        "count": 3427,
+        "hash": "c281be39bac28bd82a1f7a908be7f4d2dc3f71c73b1e51a9fb82877520d4b89c"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 453.20000000298023,
+        "count": 245,
+        "hash": "83259810444ec533f2e068232dda14926eb5b0b2fa74c9d89389978ff7704236"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 91.70000000298023,
+        "count": 63,
+        "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 2514.4000000059605,
+        "count": 1632,
+        "hash": "1c77552e20e81c118d68e726af063cc046ab574704c16f6300092d3c0e634746"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 821.7999999970198,
+        "count": 30,
+        "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 440.90000000596046,
+        "count": 6,
+        "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 847.6000000089407,
+        "count": 1030,
+        "hash": "7e55ca8cc9d5851a96d8d1e6a7168b789009f76142bf38dd2e7045679de9b3ae"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 895.6999999880791,
+        "count": 195,
+        "hash": "d8341bbb1f0b233d4eae89ad94b06aeaa417f91b9c4b6b383189e5f3e3324a01"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 448.29999999701977,
+        "count": 76,
+        "hash": "f35035103b7e7c370bd92cead93df2fcdbc48354c1403eaa4684d2f905ef78ee"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1965.9000000059605,
+        "count": 2049,
+        "hash": "c43bde435f4840ec388bd18a94b6d6cd0ae38977887894de45e8265d69834e9e"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 24,
+        "ms": 403.29999999701977,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 0,
+        "ms": 183.6000000089407,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 100,
+        "ms": 973.0999999940395,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 24,
+        "ms": 1086.7000000029802,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 0,
+        "ms": 955,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 100,
+        "ms": 931.7999999970198,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 24,
+        "ms": 822.8999999910593,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 0,
+        "ms": 660,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 100,
+        "ms": 611.9000000059605,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 647.8999999910593,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 412.70000000298023,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 883.2999999970198,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 472.1000000089407,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 78.29999999701977,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 923.2999999970198,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "variant": "candidate",
+    "before": {
+      "usedSize": 84685084,
+      "totalSize": 87621632,
+      "embedderHeapUsedSize": 3292024,
+      "backingStorageSize": 336803
+    },
+    "after": {
+      "usedSize": 85077060,
+      "totalSize": 88932352,
+      "embedderHeapUsedSize": 2910784,
+      "backingStorageSize": 1661491
+    },
+    "rows": [
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1010,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 613.8999999910593,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1849.7000000029802,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 523.7000000029802,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 174.6000000089407,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1449.2000000029802,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 666,
+        "count": 198,
+        "hash": "c201fa8c7d22ace3bf42a7c9fa1d12e9d460feac27f6791dd81629d795bf00e1"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 223.5,
+        "count": 49,
+        "hash": "b39d4e420645897f3d786365e24ffb0a83416540c6eea33efb20e2b18bf41a55"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 835.5,
+        "count": 2539,
+        "hash": "ccade516d9095a0e1746a502cb6cf57973cf40f5da023f96e8c097d221e48286"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1151.4000000059605,
+        "count": 402,
+        "hash": "f132b729dbe682d6e1765fd6b33d4475fb04dbc460becf13b371c3291b05300c"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 591.7000000029802,
+        "count": 101,
+        "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 2126.199999988079,
+        "count": 3427,
+        "hash": "c281be39bac28bd82a1f7a908be7f4d2dc3f71c73b1e51a9fb82877520d4b89c"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 564.9000000059605,
+        "count": 245,
+        "hash": "83259810444ec533f2e068232dda14926eb5b0b2fa74c9d89389978ff7704236"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 101.8999999910593,
+        "count": 63,
+        "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1077.5,
+        "count": 1632,
+        "hash": "1c77552e20e81c118d68e726af063cc046ab574704c16f6300092d3c0e634746"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 705.2000000029802,
+        "count": 30,
+        "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 464.6000000089407,
+        "count": 6,
+        "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 960.8000000119209,
+        "count": 1030,
+        "hash": "7e55ca8cc9d5851a96d8d1e6a7168b789009f76142bf38dd2e7045679de9b3ae"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 812.1000000089407,
+        "count": 195,
+        "hash": "d8341bbb1f0b233d4eae89ad94b06aeaa417f91b9c4b6b383189e5f3e3324a01"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 378.40000000596046,
+        "count": 76,
+        "hash": "f35035103b7e7c370bd92cead93df2fcdbc48354c1403eaa4684d2f905ef78ee"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 2108.300000011921,
+        "count": 2049,
+        "hash": "c43bde435f4840ec388bd18a94b6d6cd0ae38977887894de45e8265d69834e9e"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 24,
+        "ms": 619,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 0,
+        "ms": 157.09999999403954,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 100,
+        "ms": 928.4000000059605,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 24,
+        "ms": 853.4000000059605,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 0,
+        "ms": 813.6999999880791,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 100,
+        "ms": 801.2999999970198,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 24,
+        "ms": 904.9000000059605,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 0,
+        "ms": 562.9000000059605,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 100,
+        "ms": 588.4000000059605,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 753.3999999910593,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 390,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 829.1999999880791,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 448.3999999910593,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 85.09999999403954,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 816,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "variant": "baseline",
+    "before": {
+      "usedSize": 84687528,
+      "totalSize": 88145920,
+      "embedderHeapUsedSize": 3257568,
+      "backingStorageSize": 336705
+    },
+    "after": {
+      "usedSize": 85076692,
+      "totalSize": 88932352,
+      "embedderHeapUsedSize": 2913576,
+      "backingStorageSize": 608597
+    },
+    "rows": [
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1432,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 1089.0999999940395,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1960.5999999940395,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 756.8000000119209,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 682.2000000029802,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1388.5999999940395,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 735.7999999970198,
+        "count": 198,
+        "hash": "c201fa8c7d22ace3bf42a7c9fa1d12e9d460feac27f6791dd81629d795bf00e1"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 878.3999999910593,
+        "count": 49,
+        "hash": "b39d4e420645897f3d786365e24ffb0a83416540c6eea33efb20e2b18bf41a55"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1255.7000000029802,
+        "count": 2539,
+        "hash": "ccade516d9095a0e1746a502cb6cf57973cf40f5da023f96e8c097d221e48286"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1357.2000000029802,
+        "count": 402,
+        "hash": "f132b729dbe682d6e1765fd6b33d4475fb04dbc460becf13b371c3291b05300c"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 1429.2000000029802,
+        "count": 101,
+        "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 2260.3999999910593,
+        "count": 3427,
+        "hash": "c281be39bac28bd82a1f7a908be7f4d2dc3f71c73b1e51a9fb82877520d4b89c"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 626.1000000089407,
+        "count": 245,
+        "hash": "83259810444ec533f2e068232dda14926eb5b0b2fa74c9d89389978ff7704236"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 667.9000000059605,
+        "count": 63,
+        "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1002.1000000089407,
+        "count": 1632,
+        "hash": "1c77552e20e81c118d68e726af063cc046ab574704c16f6300092d3c0e634746"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 770.3999999910593,
+        "count": 30,
+        "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 842.7999999970198,
+        "count": 6,
+        "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 957.1000000089407,
+        "count": 1030,
+        "hash": "7e55ca8cc9d5851a96d8d1e6a7168b789009f76142bf38dd2e7045679de9b3ae"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1609.4000000059605,
+        "count": 195,
+        "hash": "d8341bbb1f0b233d4eae89ad94b06aeaa417f91b9c4b6b383189e5f3e3324a01"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 1371.9000000059605,
+        "count": 76,
+        "hash": "f35035103b7e7c370bd92cead93df2fcdbc48354c1403eaa4684d2f905ef78ee"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1892.7999999970198,
+        "count": 2049,
+        "hash": "c43bde435f4840ec388bd18a94b6d6cd0ae38977887894de45e8265d69834e9e"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 24,
+        "ms": 605.7999999970198,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 0,
+        "ms": 597.3999999910593,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 100,
+        "ms": 964.2999999970198,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 24,
+        "ms": 897.0999999940395,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 0,
+        "ms": 848.3000000119209,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 100,
+        "ms": 866.5,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 24,
+        "ms": 1155.5999999940395,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 0,
+        "ms": 576.8999999910593,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 100,
+        "ms": 554.2999999970198,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 825.7000000029802,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 784.3999999910593,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 936.2000000029802,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 677,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 578.3999999910593,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 976.0999999940395,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "variant": "baseline",
+    "before": {
+      "usedSize": 84687316,
+      "totalSize": 88145920,
+      "embedderHeapUsedSize": 3398640,
+      "backingStorageSize": 336705
+    },
+    "after": {
+      "usedSize": 85076424,
+      "totalSize": 88670208,
+      "embedderHeapUsedSize": 2941536,
+      "backingStorageSize": 608597
+    },
+    "rows": [
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 983.2000000029802,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 927.0999999940395,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1155.5,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 742.7999999970198,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 602,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1259.2000000029802,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 707,
+        "count": 198,
+        "hash": "c201fa8c7d22ace3bf42a7c9fa1d12e9d460feac27f6791dd81629d795bf00e1"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 682.0999999940395,
+        "count": 49,
+        "hash": "b39d4e420645897f3d786365e24ffb0a83416540c6eea33efb20e2b18bf41a55"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1164.1000000089407,
+        "count": 2539,
+        "hash": "ccade516d9095a0e1746a502cb6cf57973cf40f5da023f96e8c097d221e48286"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1280.2000000029802,
+        "count": 402,
+        "hash": "f132b729dbe682d6e1765fd6b33d4475fb04dbc460becf13b371c3291b05300c"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 1140.7000000029802,
+        "count": 101,
+        "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1795,
+        "count": 3427,
+        "hash": "c281be39bac28bd82a1f7a908be7f4d2dc3f71c73b1e51a9fb82877520d4b89c"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 563.9000000059605,
+        "count": 245,
+        "hash": "83259810444ec533f2e068232dda14926eb5b0b2fa74c9d89389978ff7704236"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 670.6000000089407,
+        "count": 63,
+        "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1076,
+        "count": 1632,
+        "hash": "1c77552e20e81c118d68e726af063cc046ab574704c16f6300092d3c0e634746"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 954.4000000059605,
+        "count": 30,
+        "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 709.3999999910593,
+        "count": 6,
+        "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 792.1000000089407,
+        "count": 1030,
+        "hash": "7e55ca8cc9d5851a96d8d1e6a7168b789009f76142bf38dd2e7045679de9b3ae"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1328.9000000059605,
+        "count": 195,
+        "hash": "d8341bbb1f0b233d4eae89ad94b06aeaa417f91b9c4b6b383189e5f3e3324a01"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 1287.300000011921,
+        "count": 76,
+        "hash": "f35035103b7e7c370bd92cead93df2fcdbc48354c1403eaa4684d2f905ef78ee"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1833.0999999940395,
+        "count": 2049,
+        "hash": "c43bde435f4840ec388bd18a94b6d6cd0ae38977887894de45e8265d69834e9e"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 24,
+        "ms": 573.5,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 0,
+        "ms": 573,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 100,
+        "ms": 1206.2000000029802,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 24,
+        "ms": 965.5,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 0,
+        "ms": 969.0999999940395,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 100,
+        "ms": 1058.3999999910593,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 24,
+        "ms": 1055.4000000059605,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 0,
+        "ms": 720.9000000059605,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 100,
+        "ms": 659.1000000089407,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 894,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 872.5,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1185,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 636.2999999970198,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 608.9000000059605,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1032,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "variant": "candidate",
+    "before": {
+      "usedSize": 84685960,
+      "totalSize": 87883776,
+      "embedderHeapUsedSize": 3376088,
+      "backingStorageSize": 336803
+    },
+    "after": {
+      "usedSize": 85074600,
+      "totalSize": 88670208,
+      "embedderHeapUsedSize": 2947024,
+      "backingStorageSize": 1661491
+    },
+    "rows": [
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 995.3000000119209,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 649.2000000029802,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1414.699999988079,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 574.5,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 124.3999999910593,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1201.2000000029802,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 601.5,
+        "count": 198,
+        "hash": "c201fa8c7d22ace3bf42a7c9fa1d12e9d460feac27f6791dd81629d795bf00e1"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 153,
+        "count": 49,
+        "hash": "b39d4e420645897f3d786365e24ffb0a83416540c6eea33efb20e2b18bf41a55"
+      },
+      {
+        "q": "cot",
+        "accent": "Merged",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 903.5999999940395,
+        "count": 2539,
+        "hash": "ccade516d9095a0e1746a502cb6cf57973cf40f5da023f96e8c097d221e48286"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 1083.699999988079,
+        "count": 402,
+        "hash": "f132b729dbe682d6e1765fd6b33d4475fb04dbc460becf13b371c3291b05300c"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 786.3999999910593,
+        "count": 101,
+        "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+      },
+      {
+        "q": "read",
+        "accent": "Flap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 2042,
+        "count": 3427,
+        "hash": "c281be39bac28bd82a1f7a908be7f4d2dc3f71c73b1e51a9fb82877520d4b89c"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 550,
+        "count": 245,
+        "hash": "83259810444ec533f2e068232dda14926eb5b0b2fa74c9d89389978ff7704236"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 102.09999999403954,
+        "count": 63,
+        "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+      },
+      {
+        "q": "night",
+        "accent": "Rap",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 1075.2999999970198,
+        "count": 1632,
+        "hash": "1c77552e20e81c118d68e726af063cc046ab574704c16f6300092d3c0e634746"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 718.9000000059605,
+        "count": 30,
+        "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 356.59999999403954,
+        "count": 6,
+        "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+      },
+      {
+        "q": "love",
+        "accent": "Sung",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 946.0999999940395,
+        "count": 1030,
+        "hash": "7e55ca8cc9d5851a96d8d1e6a7168b789009f76142bf38dd2e7045679de9b3ae"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 890.8999999910593,
+        "count": 195,
+        "hash": "d8341bbb1f0b233d4eae89ad94b06aeaa417f91b9c4b6b383189e5f3e3324a01"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 609.7999999970198,
+        "count": 76,
+        "hash": "f35035103b7e7c370bd92cead93df2fcdbc48354c1403eaa4684d2f905ef78ee"
+      },
+      {
+        "q": "forget",
+        "accent": "Nonrhotic",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 2365.9000000059605,
+        "count": 2049,
+        "hash": "c43bde435f4840ec388bd18a94b6d6cd0ae38977887894de45e8265d69834e9e"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 24,
+        "ms": 513.8999999910593,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 0,
+        "ms": 190,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Assonance",
+        "range": 100,
+        "ms": 777,
+        "count": 1218,
+        "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 24,
+        "ms": 952.5,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 0,
+        "ms": 1139.5,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "cat",
+        "accent": "Merged",
+        "focus": "Consonance",
+        "range": 100,
+        "ms": 853.2000000029802,
+        "count": 577,
+        "hash": "a57e0f6c2dce5e9cd7732f3d071303848f5224097cbad5ce6b71173e517a98ff"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 24,
+        "ms": 1002,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 0,
+        "ms": 636.8000000119209,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "Embedded",
+        "range": 100,
+        "ms": 659,
+        "count": 5360,
+        "hash": "e2a0ef8dd59192ad03b4295b392ac7fde0a75490e9aae236fa7b41fe07d8acf6"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 816.8000000119209,
+        "count": 132,
+        "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 423.79999999701977,
+        "count": 52,
+        "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+      },
+      {
+        "q": "pin",
+        "accent": "PinPen",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 851.2000000029802,
+        "count": 2431,
+        "hash": "abfbb9e939815d99bf5d0804f62dfee31acb5bff128ddba84dcb3c5ebad90a80"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 24,
+        "ms": 441.29999999701977,
+        "count": 106,
+        "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 0,
+        "ms": 147.69999998807907,
+        "count": 49,
+        "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+      },
+      {
+        "q": "book",
+        "accent": "North",
+        "focus": "End rhyme",
+        "range": 100,
+        "ms": 832.9000000059605,
+        "count": 1401,
+        "hash": "1b21556939622f7ae0555c1a13f43bbecf2483aa5c9d058733631a99e2cf1182"
+      }
+    ]
+  }
+]

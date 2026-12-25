@@ -193,17 +193,16 @@ window.SoundSearch = (() => {
   const vowelSources = {
     Nonrhotic:["AH","ER"], North:["UH","AH"], PinPen:["IH","EH"], Merged:["AA","AO"],
   };
-  // Keep repeated embedded-vowel searches responsive without adding any
+  // Keep repeated embedded-vowel and accent searches responsive without adding any
   // startup index or persistent storage. Cache only complete source-phone
   // postings in word order, scoped to the current dictionary object.
   // The first scan still supplies the pool directly. Adaptation and final
   // scoring remain unchanged; bound both entry count and retained bytes.
-  const embeddedPostingCaches=new WeakMap();
-  const EMBEDDED_POSTING_BYTES=1536*1024, EMBEDDED_POSTING_ENTRIES=8;
-  function collectEmbeddedPostings(W,sourcePhones,pool){
-    let cache=embeddedPostingCaches.get(W);
-    if(!cache){cache=new Map();embeddedPostingCaches.set(W,cache)}
-    const key=JSON.stringify([...sourcePhones].sort());
+  const phonePostingCaches=new WeakMap();
+  const PHONE_POSTING_BYTES=1536*1024, PHONE_POSTING_ENTRIES=8;
+  function collectPhonePostings(W,key,accept,pool){
+    let cache=phonePostingCaches.get(W);
+    if(!cache){cache=new Map();phonePostingCaches.set(W,cache)}
     if(cache.has(key)){
       const ids=cache.get(key);cache.delete(key);cache.set(key,ids);
       for(const id of ids){const w=W.words[id];pool.set(w,W.info.get(w))}
@@ -212,16 +211,30 @@ window.SoundSearch = (() => {
     const ids=[];
     for(let id=0;id<W.words.length;id++){
       const w=W.words[id],r=W.info.get(w);
-      if(r.conf!=="g2p"&&r.prons.some(p=>p.some(x=>sourcePhones.has(x)))){pool.set(w,r);ids.push(id)}
+      if(r.conf!=="g2p"&&accept(r)){pool.set(w,r);ids.push(id)}
     }
     const packed=Uint32Array.from(ids);
     cache.set(key,packed);
     let bytes=0;
     for(const value of cache.values())bytes+=value.byteLength;
-    while(cache.size>EMBEDDED_POSTING_ENTRIES||bytes>EMBEDDED_POSTING_BYTES){
+    while(cache.size>PHONE_POSTING_ENTRIES||bytes>PHONE_POSTING_BYTES){
       const oldest=cache.keys().next().value;
       bytes-=cache.get(oldest).byteLength;cache.delete(oldest);
     }
+  }
+  function collectEmbeddedPostings(W,sourcePhones,pool){
+    const key=JSON.stringify(["embedded",...[...sourcePhones].sort()]);
+    collectPhonePostings(W,key,r=>r.prons.some(p=>p.some(x=>sourcePhones.has(x))),pool);
+  }
+  function collectAccentPostings(W,pool,accent,broad,first,last,adapt,strip){
+    // A broad accent scan admits all non-estimated readings; a narrow
+    // scan depends on the exact accent and the two query vowel anchors.
+    // Sharing the same eviction budget avoids stacking up multiple caches.
+    const key=broad?"accent-wide":JSON.stringify(["accent",accent,first,last]);
+    collectPhonePostings(W,key,r=>r.prons.some(p=>broad||adapt(p).some(x=>{
+      const sound=strip(x);
+      return sound===first||(last&&sound===last);
+    })),pool);
   }
   function embeddedSourcePhones(phone, accent, strip, isV) {
     const key=strip(phone), possible=new Set();
@@ -699,22 +712,8 @@ window.SoundSearch = (() => {
         } else if (focus === "Embedded") {
           collectEmbeddedPostings(W,embeddedFirst,pool);
         } else if (o.accent) {
-          for (const w of W.words) {
-            const record = W.info.get(w);
-            if (
-              record.conf !== "g2p" &&
-              record.prons.some((p) =>
-                wide >= 60 ||
-                focus === "Consonance" ||
-                adapt(p).some(
-                  (x) =>
-                    strip(x) === strip(end[0]) ||
-                    (landing && strip(x) === strip(end[secondary])),
-                ),
-              )
-            )
-              pool.set(w, record);
-          }
+          collectAccentPostings(W,pool,o.accent,wide>=60||focus==="Consonance",
+            strip(end[0]),landing&&strip(end[secondary]),adapt,strip);
         } else {
           collect(W.idx.perfect.get(k.perfect));
           if ((emphasize || wide >= 18) && landing) {

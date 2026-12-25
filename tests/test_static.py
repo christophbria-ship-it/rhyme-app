@@ -11782,7 +11782,10 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         context.set_offline(True)
         additions=json.loads(Path(ROOT,"docs/names-phrases-p253.json").read_text())["phrases_added"]
         assert set(additions)=={"bad debt","chess set","cold sweat","not yet"}
-        result=page.evaluate("""async additions=>{
+        delta=json.loads(Path(ROOT,"docs/expression-delta-p281.json").read_text())
+        assert delta["before"]==12505+len(additions) and not delta["removed"]
+        assert delta["added"]=={"camo up":"K AE1 M OW0 AH1 P","scrum up":"S K R AH1 M AH1 P"}
+        result=page.evaluate("""async ([additions,delta])=>{
           const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
           const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla'];
           const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
@@ -11795,10 +11798,23 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
                restored:rows.filter(r=>restored.includes(r.word)).map(r=>r.word)});
           }
           result.added=Object.fromEntries(Object.keys(additions).map(w=>[w,data[w]]));
+          result.reviewed=Object.fromEntries(Object.keys(delta.added).map(w=>[w,data[w]]));
+          const ordered=Object.entries(data).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+          async function digest(entries){
+            const bytes=new TextEncoder().encode(JSON.stringify(entries));
+            const hash=await crypto.subtle.digest("SHA-256",bytes);
+            return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
+          }
+          result.afterHash=await digest(ordered);
+          result.beforeHash=await digest(ordered.filter(([w])=>!Object.hasOwn(delta.added,w)));
+          const up=(await SoundSearch.run("cup",{kind:"Phrases",range:100})).rows;
+          result.reviewedAvailable=up.filter(r=>Object.hasOwn(delta.added,r.word)).map(r=>r.word);
           return result;
-        }""",additions)
+        }""",[additions,delta])
         assert result["added"]==additions,result
-        assert not result["missing"] and not result["leaked"] and result["count"]==12505+len(additions),result
+        assert result["reviewed"]==delta["added"] and set(result["reviewedAvailable"])==set(delta["added"]),result
+        assert result["beforeHash"]==delta["before_sha256"] and result["afterHash"]==delta["after_sha256"],result
+        assert not result["missing"] and not result["leaked"] and result["count"]==delta["after"]==delta["before"]+len(delta["added"]),result
         assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}
         assert not any(x["leaked"] for x in result["cases"])
         case={x["q"]:x["restored"] for x in result["cases"]}
@@ -13245,3 +13261,36 @@ def test_phone_embedded_posting_cache_eviction_p280(browser,site_url):
         }""")
         assert result["count"]>0
         assert result["repeat"]<result["first"] and result["repeat"]<result["after"]
+
+
+def test_phone_accent_postings_share_lru_p281(browser,site_url):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page()
+        page.goto(site_url+"phone/?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        result=page.evaluate("""async ()=>{
+          const {W}=soundData(),map=W.info,original=map.get;
+          let calls=0;map.get=function(w){calls++;return original.call(this,w)};
+          try{
+            async function search(w,accent,range=24,focus="End rhyme"){
+              calls=0;
+              const r=await SoundSearch.run(w,{kind:"Words",range,accent,focus});
+              return {calls,rows:r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type])};
+            }
+            const first=await search("pin","PinPen"),repeat=await search("pin","PinPen");
+            if(!first.rows.length||JSON.stringify(first.rows)!==JSON.stringify(repeat.rows))
+              throw Error("Repeated accent results changed");
+            if(first.calls-repeat.calls<100000)throw Error("Repeated accent scan not avoided");
+            const contrast=await search("pin","Merged");
+            if(JSON.stringify(contrast.rows)===JSON.stringify(first.rows))throw Error("Different accent reused wrong postings");
+            for(const w of ["cat","moon","sun","bird","go","house","boy","feet","day"])
+              await search(w,"",0,"Embedded");
+            const rebuilt=await search("pin","PinPen");
+            if(JSON.stringify(rebuilt.rows)!==JSON.stringify(first.rows)||rebuilt.calls-repeat.calls<100000)
+              throw Error("Shared accent/embedded eviction did not rebuild exactly");
+            return {count:first.rows.length,first:first.calls,repeat:repeat.calls,rebuilt:rebuilt.calls};
+          }finally{map.get=original}
+        }""")
+        assert result["count"]>0 and result["first"]>result["repeat"] and result["rebuilt"]>result["repeat"]
