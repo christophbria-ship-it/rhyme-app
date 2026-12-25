@@ -869,7 +869,8 @@ window.SoundSearch = (() => {
             !phrase &&
             word.length === 1 &&
             !["a", "i"].includes(word)) ||
-          (word.startsWith("'") && !o.names) ||
+          (word.startsWith("'") && !o.names &&
+            (phrase || !window.SuggestionLanguage.reviewedLeadingElision(word, W.lex))) ||
           word === query.tokens.join(" ") ||
           // Only suppress the alternate spelling of the exact submitted or
           // performed expression, not independently authored lyric lines.

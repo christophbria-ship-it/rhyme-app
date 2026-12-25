@@ -13472,6 +13472,8 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     vocabulary350=json.loads((Path(ROOT)/"docs/vocabulary-oracle-deltas-p350.json").read_text())["cases"]["phone/"]
     reviewed370=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p370.json").read_text())["formats"]["phone/"]["changed"]
     assert {r["index"] for r in reviewed370}=={0,1,4,5}
+    reviewed371=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p371.json").read_text())["formats"]["phone/"]["changed"]
+    assert {r["index"] for r in reviewed371}=={0,1,2,3,4,5}
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13515,7 +13517,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13525,6 +13527,20 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta371=reviewed371.find(x=>x.index===index);
+            if(delta371){
+              const expectedAdded=index<2?["'tis"]:index<4?["'cause"]:["'cos","'course"];
+              if(observed.length!==delta371.after||await digest(observed)!==delta371.new_js||
+                 JSON.stringify(delta371.added.map(x=>x.row[0]).sort())!==JSON.stringify(expectedAdded)||
+                 delta371.after!==delta371.before+delta371.added.length)
+                throw Error("P371 exact current accent delta "+index);
+              for(const e of [...delta371.added].sort((a,b)=>b.index-a.index)){
+                if(JSON.stringify(observed[e.index])!==JSON.stringify(e.row))throw Error("P371 incorrect added accent row "+index);
+                observed.splice(e.index,1);
+              }
+              if(observed.length!==delta371.before||await digest(observed)!==delta371.old_js)
+                throw Error("P371 historical accent digest "+index);
+            }
             const delta370=reviewed370.find(x=>x.index===index);
             if(delta370){
               const expectedAdded=index<2?["commish"]:["bake-off","photoshopped"];
@@ -13603,7 +13619,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -15680,6 +15696,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed_p370=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p370.json").read_text())["formats"]["phone" if scope else "primary"]
     delta_p370={d["index"]:d for d in reviewed_p370["changed"]}
     assert set(delta_p370)=={25,84,88}
+    reviewed_p371=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p371.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p371={d["index"]:d for d in reviewed_p371["changed"]}
+    assert set(delta_p371)=={25,84,85,88}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15695,6 +15714,21 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
             newest=delta_p369.get(case["index"])
             newer=delta_p367.get(case["index"])
             delta=deltas.get(case["index"])
+            current=delta_p371.get(case["index"])
+            if current:
+                prior=latest or newest or newer or delta
+                expected_count=prior["after"] if prior else case["count"]
+                expected_digest=prior["new_digest"] if prior else case["digest"]
+                assert (current["q"],current["options"],current["before"],current["old_digest"])==(case["q"],case["options"],expected_count,expected_digest)
+                assert len(r["rows"])==current["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==current["new_digest"]
+                assert not current["modified"] and not current["removed"]
+                assert {e["row"][0] for e in current["added"]}=={25:{"'tis"},84:{"'tis"},85:{"'cause"},88:{"'cos","'course"}}[case["index"]]
+                for entry in sorted(current["added"],key=lambda x:x["index"],reverse=True):
+                    assert r["rows"][entry["index"]]==entry["row"]
+                    r["rows"].pop(entry["index"])
+                assert len(r["rows"])==current["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==current["old_digest"]
             if latest:
                 prior=newest or newer or delta
                 expected_count=prior["after"] if prior else case["count"]
@@ -15959,3 +15993,41 @@ def test_reviewed_ordinary_and_informal_words_p370(browser,site_url,scope):
           // The leading-apostrophe general-search restriction is a separate
           // known behavior. Do not claim it was fixed by metadata alone.
         }""",ledger["entries"])
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_documented_leading_elisions_p371(browser, site_url, scope):
+    """Four source-reviewed lyric forms must not require the Names setting."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        page.evaluate("""async ()=>{
+          const expected={"'cause":"Informal reduction","'cos":"Informal / British spelling",
+            "'tis":"Poetic contraction","'course":"Informal ellipsis"};
+          const {W}=soundData(),lex=W.lex,reviewed=SuggestionLanguage.reviewedLeadingElision;
+          for(const [word,register] of Object.entries(expected)){
+            const entry=lex.informalWords.get(word)||lex.reviewedWords.get(word);
+            if(entry?.register!==register||!entry.source||!entry.url||!reviewed(word,lex))throw Error(word);
+            const counterfeit={...lex,caseOnly:new Set([word])};
+            if(reviewed(word,counterfeit))throw Error('case-only '+word);
+          }
+          for(const word of ["'m","'n","'em","'s","'d","cause","anything"])
+            if(reviewed(word,lex))throw Error('unreviewed '+word);
+          for(const [query,words] of [["fizz",["'tis"]],["buzz",["'cause","'cos"]],["horse",["'course"]]]){
+            const opts={focus:"End rhyme",kind:"Words",range:100};
+            const ordinary=await SoundSearch.run(query,opts);
+            const names=await SoundSearch.run(query,{...opts,names:true});
+            const clean=await SoundSearch.run(query,{...opts,clean:true});
+            for(const word of words){
+              const a=ordinary.rows.find(x=>x.word===word),b=names.rows.find(x=>x.word===word),c=clean.rows.find(x=>x.word===word);
+              if(!a||!b||!c)throw Error('missing '+word+' '+query);
+              const signature=x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type];
+              if(JSON.stringify(signature(a))!==JSON.stringify(signature(b))||
+                 JSON.stringify(signature(a))!==JSON.stringify(signature(c)))throw Error('reading '+word);
+              if((await SoundSearch.run(word,opts)).rows.some(x=>x.word===word))throw Error('self '+word);
+            }
+            if(ordinary.rows.some(x=>["'m","'n","'em"].includes(x.word)))throw Error('fragment');
+          }
+        }""")

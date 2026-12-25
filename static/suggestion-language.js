@@ -11,5 +11,21 @@ window.SuggestionLanguage = (() => {
     const candidate=text.normalize("NFKC").replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g,"");
     return coarse.test(candidate)||masked.test(candidate);
   }
-  return {hasProfanity};
+  // Documented leading elisions are ordinary lyric/grammar forms, not names.
+  // Keep the review finite: fragments and case-only records retain their
+  // existing explicit Names gate even when a pronunciation is available.
+  const leadingElisions = new Map([
+    ["'cause", "Informal reduction"],
+    ["'cos", "Informal / British spelling"],
+    ["'tis", "Poetic contraction"],
+    ["'course", "Informal ellipsis"]
+  ]);
+  function reviewedLeadingElision(word, lex) {
+    const register = leadingElisions.get(word);
+    if (!register || !lex || lex.caseOnly.has(word)) return false;
+    const entry = lex.informalWords.get(word) || lex.reviewedWords.get(word);
+    return !!(entry && entry.register === register && entry.source &&
+      entry.url && !entry.names_only);
+  }
+  return {hasProfanity, reviewedLeadingElision};
 })();

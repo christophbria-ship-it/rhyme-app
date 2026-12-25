@@ -1,0 +1,584 @@
+{
+  "parent": "c08b42e969d53248a78ce0300507294eada31393",
+  "scope": "Exact historical P363 Singing additions only; reversible ordered row evidence.",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67926,
+      "candidate_rows": 67931,
+      "changed": [
+        {
+          "index": 25,
+          "q": "singing",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 24
+          },
+          "before": 8625,
+          "after": 8626,
+          "old_digest": "9616b723d41bf9bafa12a26dc986cf0aaaf42f58570c50c0bccdb30c9cf1e45e",
+          "new_digest": "30f93bea144929beb7d8bec84e44924ed43de96064313d4b334740b8b27832d1",
+          "added": [
+            {
+              "index": 3585,
+              "row": [
+                "'tis",
+                86,
+                90.86,
+                "Sustained vowel",
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "S",
+                  "IH1",
+                  "NG",
+                  "IH0",
+                  "NG"
+                ],
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "S",
+                  "IH1",
+                  "NG",
+                  "IH0",
+                  "NG"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 84,
+          "q": "pin",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "PinPen"
+          },
+          "before": 10981,
+          "after": 10982,
+          "old_digest": "6e9b2658427d102f7cb731d0929262a165a5cc3d52753c59d292d13d4d8bcb6d",
+          "new_digest": "b782179c99e12ac14af4c593126060fc9db99b88004856b8f42e2c105d625869",
+          "added": [
+            {
+              "index": 435,
+              "row": [
+                "'tis",
+                86,
+                93.86,
+                "Sustained vowel",
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 85,
+          "q": "book",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "North"
+          },
+          "before": 6513,
+          "after": 6514,
+          "old_digest": "5c5bcb9184ef1186f2e9648f25e8b9b6df987c82a27be4eadfb35e2d753a2d70",
+          "new_digest": "ecb962a00845faac62c00f9754aaec277c4b4ef0ddd33148a4d07bdde5a5a4be",
+          "added": [
+            {
+              "index": 17,
+              "row": [
+                "'cause",
+                86,
+                95.75,
+                "Sustained vowel",
+                [
+                  "K",
+                  "AH1",
+                  "Z"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "UH1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11608,
+          "after": 11610,
+          "old_digest": "05f4b86635c1f66fb52b11be5e2b4bbfecb672ce6f28919ecc924dd452f7639c",
+          "new_digest": "b5f6f9c0c21b1747f26e0f306f2e2713290b0ab5030cf26c326165695da92560",
+          "added": [
+            {
+              "index": 21,
+              "row": [
+                "'course",
+                86,
+                95.75,
+                "Sustained vowel",
+                [
+                  "K",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "R",
+                  "S"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 8536,
+              "row": [
+                "'cos",
+                86,
+                89,
+                "Sustained vowel",
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67926,
+      "candidate_rows": 67931,
+      "changed": [
+        {
+          "index": 25,
+          "q": "singing",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 24
+          },
+          "before": 8625,
+          "after": 8626,
+          "old_digest": "9616b723d41bf9bafa12a26dc986cf0aaaf42f58570c50c0bccdb30c9cf1e45e",
+          "new_digest": "30f93bea144929beb7d8bec84e44924ed43de96064313d4b334740b8b27832d1",
+          "added": [
+            {
+              "index": 3585,
+              "row": [
+                "'tis",
+                86,
+                90.86,
+                "Sustained vowel",
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "S",
+                  "IH1",
+                  "NG",
+                  "IH0",
+                  "NG"
+                ],
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "S",
+                  "IH1",
+                  "NG",
+                  "IH0",
+                  "NG"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 84,
+          "q": "pin",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "PinPen"
+          },
+          "before": 10981,
+          "after": 10982,
+          "old_digest": "6e9b2658427d102f7cb731d0929262a165a5cc3d52753c59d292d13d4d8bcb6d",
+          "new_digest": "b782179c99e12ac14af4c593126060fc9db99b88004856b8f42e2c105d625869",
+          "added": [
+            {
+              "index": 435,
+              "row": [
+                "'tis",
+                86,
+                93.86,
+                "Sustained vowel",
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 85,
+          "q": "book",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "North"
+          },
+          "before": 6513,
+          "after": 6514,
+          "old_digest": "5c5bcb9184ef1186f2e9648f25e8b9b6df987c82a27be4eadfb35e2d753a2d70",
+          "new_digest": "ecb962a00845faac62c00f9754aaec277c4b4ef0ddd33148a4d07bdde5a5a4be",
+          "added": [
+            {
+              "index": 17,
+              "row": [
+                "'cause",
+                86,
+                95.75,
+                "Sustained vowel",
+                [
+                  "K",
+                  "AH1",
+                  "Z"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "UH1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11608,
+          "after": 11610,
+          "old_digest": "05f4b86635c1f66fb52b11be5e2b4bbfecb672ce6f28919ecc924dd452f7639c",
+          "new_digest": "b5f6f9c0c21b1747f26e0f306f2e2713290b0ab5030cf26c326165695da92560",
+          "added": [
+            {
+              "index": 21,
+              "row": [
+                "'course",
+                86,
+                95.75,
+                "Sustained vowel",
+                [
+                  "K",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "R",
+                  "S"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 8536,
+              "row": [
+                "'cos",
+                86,
+                89,
+                "Sustained vowel",
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ]
+    }
+  }
+}

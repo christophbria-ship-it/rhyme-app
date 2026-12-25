@@ -335,4 +335,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 264 | 9.9 / 9.3 / 17.99 | Partial P370 — seven source-confirmed grammatical/ordinary/informal forms, five isolated POS changes, all phonetics unchanged; 355→348 remaining leads, 128 line/64 rhyme paired cases per format, P283/P363 exact additions reversible. |
 
-| 265 | 9.9 / 9.3 / 14.9 | Actual documented leading-apostrophe lyric/grammar forms hidden in default SoundSearch by unrelated Names gate: verify exact source-reviewed forms and preserve unreviewed fragments, name/clean filters, complete historical ordered references. |
+| 265 | 9.9 / 9.3 / 14.9 | Partial P371 — four exact leading elisions, 63 added rows in 28 actual paired cases; 27 unchanged, all retained values and independently reconstructed order, strict reversible accent and Singing references. |
+
+| 266 | 9.9 / 9.3 / 17.99 | Source review existing overclock/uninstall and their attested past forms; preserve derived phonetic provenance, exact dictionary readings and posting maps, validate explicit past allomorphs. |
