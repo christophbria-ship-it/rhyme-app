@@ -360,4 +360,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 277 | 17.14 / 7.5 / 10.3 | Rejected P385 — 200 exact ordered response comparisons, 3,069,716 predicate checks, inconsistent first lookup and adverse repeated 360 timing. |
 | 278 | 7.19 / 10.5 / 14.17 | Rejected P386 — four exact icon pixel pairs, all 1,645 ranks, both scroll p95/max adverse; source/site restored. |
 | 279 | 9.3 / 9.9 / 17.99 | Partial P387 — 24 source-verified proper names, 24 default occurrences removed, 318 open leads, exact historical inverse for two optional names, 17 browser/462 core. |
-| 280 | 9.3 / 9.9 / 17.99 | Review distinct surname cohort using official 2020 Census workbook (successfully retrieved, SHA verified), individually exclude ordinary/ambiguous spellings and preserve all exact readings. |
+| 280 | 9.3 / 9.9 / 17.99 | Partial P388 — 112 positively verified surnames, 122 unwanted default occurrences, 318→249 unclassified, full historical exact inverse, 90 browser/466 core. |
+| 281 | 2.1 | Recover and record exact legacy freq.txt and ipa_en_US.txt upstream provenance, matching licenses and repository attribution without adding unused sources to runtime. |

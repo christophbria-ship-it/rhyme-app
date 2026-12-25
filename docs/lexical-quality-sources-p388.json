@@ -1,0 +1,1977 @@
+{
+  "parent": "2899a43207770dfc215c759f47f5ea0355742df2",
+  "entries": {
+    "patel": {
+      "phones": "P AH0 T EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Patel",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "ortiz": {
+      "phones": "AO2 R T IY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ortiz",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "ruiz": {
+      "phones": "R UW0 IY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ruiz",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "delgado": {
+      "phones": "D EH0 L G AA1 D OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Delgado",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "wong": {
+      "phones": "W AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Wong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "barnett": {
+      "phones": "B AA0 R N EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Barnett",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "camacho": {
+      "phones": "K AH0 M AA1 CH OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Camacho",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "lozano": {
+      "phones": "L OW0 Z AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Lozano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "mosley": {
+      "phones": "M OW1 Z L IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Mosley",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "truong": {
+      "phones": "T R AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Truong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "xiong": {
+      "phones": "ZH AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Xiong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "salgado": {
+      "phones": "S AA0 L G AA1 D OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Salgado",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "alfaro": {
+      "phones": "AA0 L F AA1 R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Alfaro",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "barlow": {
+      "phones": "B AA1 R L OW2",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Barlow",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "mobley": {
+      "phones": "M OW1 B L IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Mobley",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "montano": {
+      "phones": "M AO2 N T AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Montano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "machado": {
+      "phones": "M AH0 CH AA1 D OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Machado",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "solano": {
+      "phones": "S OW0 L AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Solano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "burrell": {
+      "phones": "B ER0 EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Burrell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "neff": {
+      "phones": "N EH1 F",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Neff",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "leung": {
+      "phones": "L UW1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Leung",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "waddell": {
+      "phones": "W AA0 D EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Waddell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "cheung": {
+      "phones": "CH Y UW1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Cheung",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "adair": {
+      "phones": "AH0 D EH1 R",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Adair",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "fong": {
+      "phones": "F AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Fong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "akins": {
+      "phones": "AH0 K IH1 N Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Akins",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "alternate_phones": [
+        "EY1 K IH0 N Z"
+      ]
+    },
+    "yoon": {
+      "phones": "Y UW1 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Yoon",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "blum": {
+      "phones": "B L UW1 M",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Blum",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "moseley": {
+      "phones": "M OW1 Z L IY2",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Moseley",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "tamayo": {
+      "phones": "T AA0 M AA1 Y OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Tamayo",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "darnell": {
+      "phones": "D AA0 R N EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Darnell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "mcnair": {
+      "phones": "M AH0 K N EH1 R",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "McNair",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "arnett": {
+      "phones": "AA0 R N EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Arnett",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "rowley": {
+      "phones": "R OW1 L IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Rowley",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "marlow": {
+      "phones": "M AA1 R L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Marlow",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "wendt": {
+      "phones": "W EH1 N T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Wendt",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "amato": {
+      "phones": "AA0 M AA1 T OW2",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Amato",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "dorn": {
+      "phones": "D AO1 R N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Dorn",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "aziz": {
+      "phones": "AH0 Z IY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Aziz",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "yeung": {
+      "phones": "Y UW1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Yeung",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "lovato": {
+      "phones": "L OW0 V AA1 T OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Lovato",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "swope": {
+      "phones": "S W OW1 P",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Swope",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "pagano": {
+      "phones": "P AA0 G AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Pagano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "schenk": {
+      "phones": "SH EH1 NG K",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Schenk",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "henke": {
+      "phones": "HH EH1 NG K",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Henke",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "donato": {
+      "phones": "D AH0 N AA1 T OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Donato",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "kress": {
+      "phones": "K R EH1 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Kress",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "haight": {
+      "phones": "HH EY1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Haight",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "vaccaro": {
+      "phones": "V AH0 K AA1 R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Vaccaro",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "ingalls": {
+      "phones": "IH2 NG G AO1 L Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ingalls",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "coakley": {
+      "phones": "K OW1 K L IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Coakley",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "schenck": {
+      "phones": "SH EH1 NG K",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Schenck",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "kwong": {
+      "phones": "K W AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Kwong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "blume": {
+      "phones": "B L UW1 M",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Blume",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "karp": {
+      "phones": "K AA1 R P",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Karp",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "speight": {
+      "phones": "S P EY1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Speight",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "naik": {
+      "phones": "N EY1 K",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Naik",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "vong": {
+      "phones": "V AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Vong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "mistry": {
+      "phones": "M IH1 S T R IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Mistry",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "alternate_phones": [
+        "M IH0 S T R AY1"
+      ]
+    },
+    "delano": {
+      "phones": "D IH0 L AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Delano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "alternate_phones": [
+        "D EH1 L AH0 N OW0"
+      ]
+    },
+    "muth": {
+      "phones": "M UW1 TH",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Muth",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "garofalo": {
+      "phones": "G AA0 R OW0 F AA1 L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Garofalo",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "aung": {
+      "phones": "AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Aung",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "zorn": {
+      "phones": "Z AO1 R N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Zorn",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "croom": {
+      "phones": "K R UW1 M",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Croom",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "huth": {
+      "phones": "HH UW1 TH",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Huth",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "knuth": {
+      "phones": "K N UW1 TH",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Knuth",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "corrado": {
+      "phones": "K ER0 AA1 D OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Corrado",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "borst": {
+      "phones": "B AO1 R S T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Borst",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "hawn": {
+      "phones": "HH AO1 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Hawn",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "mosely": {
+      "phones": "M OW1 Z L IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Mosely",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "guth": {
+      "phones": "G UW1 TH",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Guth",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "tyus": {
+      "phones": "T Y UW1 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Tyus",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "starke": {
+      "phones": "S T AA1 R K",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Starke",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "daum": {
+      "phones": "D AO1 M",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Daum",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "lemaire": {
+      "phones": "L AH0 M EH1 R",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Lemaire",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "kohli": {
+      "phones": "K OW1 L IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Kohli",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "paik": {
+      "phones": "P EY1 K",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Paik",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "hardt": {
+      "phones": "HH AA1 R T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Hardt",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "warne": {
+      "phones": "W AO1 R N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Warne",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "chappelle": {
+      "phones": "SH AH0 P EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Chappelle",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "forst": {
+      "phones": "F AO1 R S T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Forst",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "venkatesh": {
+      "phones": "V EH2 N K AA0 T EH1 SH",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Venkatesh",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "maung": {
+      "phones": "M AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Maung",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "belair": {
+      "phones": "B IH0 L EH1 R",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Belair",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "alternate_phones": [
+        "B EH0 L EH1 R"
+      ]
+    },
+    "reuss": {
+      "phones": "R UW1 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Reuss",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "gruen": {
+      "phones": "G R UW1 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Gruen",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "ansel": {
+      "phones": "AH0 N S EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ansel",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "stokely": {
+      "phones": "S T OW1 K L IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Stokely",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "quang": {
+      "phones": "K W AO1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Quang",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "imai": {
+      "phones": "IH2 M AY1",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Imai",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "soong": {
+      "phones": "S UW1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Soong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "andries": {
+      "phones": "AH0 N D R IY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Andries",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "carlow": {
+      "phones": "K AA1 R L OW2",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Carlow",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "ellery": {
+      "phones": "EH1 L ER0 IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ellery",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "murano": {
+      "phones": "M UH0 R AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Murano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "thune": {
+      "phones": "TH UW1 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Thune",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "maslow": {
+      "phones": "M AA1 S L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Maslow",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "raitt": {
+      "phones": "R EY1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Raitt",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "solow": {
+      "phones": "S AA1 L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Solow",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "haim": {
+      "phones": "HH AY1 M",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Haim",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "alternate_phones": [
+        "HH EY1 M"
+      ]
+    },
+    "knope": {
+      "phones": "N OW1 P",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Knope",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "dunst": {
+      "phones": "D AH1 N S T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Dunst",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "monro": {
+      "phones": "M AA1 N R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Monro",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "marlo": {
+      "phones": "M AA1 R L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Marlo",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "choong": {
+      "phones": "CH UW1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Choong",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "puth": {
+      "phones": "P UW1 TH",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Puth",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "ainge": {
+      "phones": "EY1 NG",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ainge",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "alternate_phones": [
+        "EY1 N JH"
+      ]
+    },
+    "yamato": {
+      "phones": "Y AA0 M AA1 T OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Yamato",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "conroe": {
+      "phones": "K AA1 N R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Conroe",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "seuss": {
+      "phones": "S UW1 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Seuss",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "vandross": {
+      "phones": "V AE2 N D R AO1 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Vandross",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    }
+  },
+  "source_archive": {
+    "page": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+    "url": "https://www2.census.gov/topics/genealogy/2020surnames/Names2020_LastNames_RaceHispanic.xlsx",
+    "sha256": "2e773c7edd934bb340b09be46e5d991b74a65cd63f547c94f80b6e233db462b3",
+    "scope": "Official April 2026 national aggregated tabulation of surnames from the 2020 Census. Only surname, rank, and published frequency were extracted; no individual or race/ethnicity data used. Counts are published values subject to disclosure avoidance, not independent exact population counts. The workbook does not attest pronunciation."
+  },
+  "surname_attestation": {
+    "patel": {
+      "published_name": "PATEL",
+      "rank": 63,
+      "count": 309327
+    },
+    "ortiz": {
+      "published_name": "ORTIZ",
+      "rank": 68,
+      "count": 288277
+    },
+    "ruiz": {
+      "published_name": "RUIZ",
+      "rank": 92,
+      "count": 237286
+    },
+    "delgado": {
+      "published_name": "DELGADO",
+      "rank": 227,
+      "count": 128967
+    },
+    "wong": {
+      "published_name": "WONG",
+      "rank": 271,
+      "count": 112062
+    },
+    "barnett": {
+      "published_name": "BARNETT",
+      "rank": 337,
+      "count": 91163
+    },
+    "camacho": {
+      "published_name": "CAMACHO",
+      "rank": 484,
+      "count": 67599
+    },
+    "lozano": {
+      "published_name": "LOZANO",
+      "rank": 576,
+      "count": 57179
+    },
+    "mosley": {
+      "published_name": "MOSLEY",
+      "rank": 744,
+      "count": 45562
+    },
+    "truong": {
+      "published_name": "TRUONG",
+      "rank": 748,
+      "count": 45309
+    },
+    "xiong": {
+      "published_name": "XIONG",
+      "rank": 750,
+      "count": 45183
+    },
+    "salgado": {
+      "published_name": "SALGADO",
+      "rank": 771,
+      "count": 43867
+    },
+    "alfaro": {
+      "published_name": "ALFARO",
+      "rank": 943,
+      "count": 36351
+    },
+    "barlow": {
+      "published_name": "BARLOW",
+      "rank": 1062,
+      "count": 32516
+    },
+    "mobley": {
+      "published_name": "MOBLEY",
+      "rank": 1249,
+      "count": 27771
+    },
+    "montano": {
+      "published_name": "MONTANO",
+      "rank": 1295,
+      "count": 26592
+    },
+    "machado": {
+      "published_name": "MACHADO",
+      "rank": 1405,
+      "count": 24651
+    },
+    "solano": {
+      "published_name": "SOLANO",
+      "rank": 1438,
+      "count": 24102
+    },
+    "burrell": {
+      "published_name": "BURRELL",
+      "rank": 1482,
+      "count": 23451
+    },
+    "neff": {
+      "published_name": "NEFF",
+      "rank": 1597,
+      "count": 21891
+    },
+    "leung": {
+      "published_name": "LEUNG",
+      "rank": 1702,
+      "count": 20651
+    },
+    "waddell": {
+      "published_name": "WADDELL",
+      "rank": 1750,
+      "count": 20000
+    },
+    "cheung": {
+      "published_name": "CHEUNG",
+      "rank": 1789,
+      "count": 19577
+    },
+    "adair": {
+      "published_name": "ADAIR",
+      "rank": 1949,
+      "count": 18053
+    },
+    "fong": {
+      "published_name": "FONG",
+      "rank": 1996,
+      "count": 17667
+    },
+    "akins": {
+      "published_name": "AKINS",
+      "rank": 2084,
+      "count": 16889
+    },
+    "yoon": {
+      "published_name": "YOON",
+      "rank": 2104,
+      "count": 16719
+    },
+    "blum": {
+      "published_name": "BLUM",
+      "rank": 2109,
+      "count": 16689
+    },
+    "moseley": {
+      "published_name": "MOSELEY",
+      "rank": 2115,
+      "count": 16633
+    },
+    "tamayo": {
+      "published_name": "TAMAYO",
+      "rank": 2126,
+      "count": 16559
+    },
+    "darnell": {
+      "published_name": "DARNELL",
+      "rank": 2135,
+      "count": 16514
+    },
+    "mcnair": {
+      "published_name": "MCNAIR",
+      "rank": 2223,
+      "count": 15951
+    },
+    "arnett": {
+      "published_name": "ARNETT",
+      "rank": 2276,
+      "count": 15594
+    },
+    "rowley": {
+      "published_name": "ROWLEY",
+      "rank": 2320,
+      "count": 15325
+    },
+    "marlow": {
+      "published_name": "MARLOW",
+      "rank": 2817,
+      "count": 12433
+    },
+    "wendt": {
+      "published_name": "WENDT",
+      "rank": 2881,
+      "count": 12174
+    },
+    "amato": {
+      "published_name": "AMATO",
+      "rank": 2951,
+      "count": 11942
+    },
+    "dorn": {
+      "published_name": "DORN",
+      "rank": 3556,
+      "count": 9791
+    },
+    "aziz": {
+      "published_name": "AZIZ",
+      "rank": 3881,
+      "count": 8888
+    },
+    "yeung": {
+      "published_name": "YEUNG",
+      "rank": 4026,
+      "count": 8552
+    },
+    "lovato": {
+      "published_name": "LOVATO",
+      "rank": 4281,
+      "count": 8012
+    },
+    "swope": {
+      "published_name": "SWOPE",
+      "rank": 4309,
+      "count": 7970
+    },
+    "pagano": {
+      "published_name": "PAGANO",
+      "rank": 4365,
+      "count": 7852
+    },
+    "schenk": {
+      "published_name": "SCHENK",
+      "rank": 4672,
+      "count": 7365
+    },
+    "henke": {
+      "published_name": "HENKE",
+      "rank": 4766,
+      "count": 7195
+    },
+    "donato": {
+      "published_name": "DONATO",
+      "rank": 4771,
+      "count": 7191
+    },
+    "kress": {
+      "published_name": "KRESS",
+      "rank": 4997,
+      "count": 6810
+    },
+    "haight": {
+      "published_name": "HAIGHT",
+      "rank": 5072,
+      "count": 6699
+    },
+    "vaccaro": {
+      "published_name": "VACCARO",
+      "rank": 5426,
+      "count": 6209
+    },
+    "ingalls": {
+      "published_name": "INGALLS",
+      "rank": 5450,
+      "count": 6172
+    },
+    "coakley": {
+      "published_name": "COAKLEY",
+      "rank": 5717,
+      "count": 5840
+    },
+    "schenck": {
+      "published_name": "SCHENCK",
+      "rank": 5782,
+      "count": 5773
+    },
+    "kwong": {
+      "published_name": "KWONG",
+      "rank": 5979,
+      "count": 5543
+    },
+    "blume": {
+      "published_name": "BLUME",
+      "rank": 6056,
+      "count": 5449
+    },
+    "karp": {
+      "published_name": "KARP",
+      "rank": 6293,
+      "count": 5203
+    },
+    "speight": {
+      "published_name": "SPEIGHT",
+      "rank": 6465,
+      "count": 5053
+    },
+    "naik": {
+      "published_name": "NAIK",
+      "rank": 6684,
+      "count": 4857
+    },
+    "vong": {
+      "published_name": "VONG",
+      "rank": 6696,
+      "count": 4846
+    },
+    "mistry": {
+      "published_name": "MISTRY",
+      "rank": 6753,
+      "count": 4799
+    },
+    "delano": {
+      "published_name": "DELANO",
+      "rank": 6762,
+      "count": 4793
+    },
+    "muth": {
+      "published_name": "MUTH",
+      "rank": 6866,
+      "count": 4716
+    },
+    "garofalo": {
+      "published_name": "GAROFALO",
+      "rank": 6934,
+      "count": 4668
+    },
+    "aung": {
+      "published_name": "AUNG",
+      "rank": 7188,
+      "count": 4484
+    },
+    "zorn": {
+      "published_name": "ZORN",
+      "rank": 7558,
+      "count": 4237
+    },
+    "croom": {
+      "published_name": "CROOM",
+      "rank": 7666,
+      "count": 4165
+    },
+    "huth": {
+      "published_name": "HUTH",
+      "rank": 8383,
+      "count": 3782
+    },
+    "knuth": {
+      "published_name": "KNUTH",
+      "rank": 8662,
+      "count": 3634
+    },
+    "corrado": {
+      "published_name": "CORRADO",
+      "rank": 8766,
+      "count": 3591
+    },
+    "borst": {
+      "published_name": "BORST",
+      "rank": 8852,
+      "count": 3551
+    },
+    "hawn": {
+      "published_name": "HAWN",
+      "rank": 9088,
+      "count": 3453
+    },
+    "mosely": {
+      "published_name": "MOSELY",
+      "rank": 9234,
+      "count": 3387
+    },
+    "guth": {
+      "published_name": "GUTH",
+      "rank": 9847,
+      "count": 3134
+    },
+    "tyus": {
+      "published_name": "TYUS",
+      "rank": 10050,
+      "count": 3057
+    },
+    "starke": {
+      "published_name": "STARKE",
+      "rank": 10235,
+      "count": 2996
+    },
+    "daum": {
+      "published_name": "DAUM",
+      "rank": 10559,
+      "count": 2898
+    },
+    "lemaire": {
+      "published_name": "LEMAIRE",
+      "rank": 10695,
+      "count": 2854
+    },
+    "kohli": {
+      "published_name": "KOHLI",
+      "rank": 11003,
+      "count": 2760
+    },
+    "paik": {
+      "published_name": "PAIK",
+      "rank": 11088,
+      "count": 2732
+    },
+    "hardt": {
+      "published_name": "HARDT",
+      "rank": 11896,
+      "count": 2517
+    },
+    "warne": {
+      "published_name": "WARNE",
+      "rank": 12000,
+      "count": 2486
+    },
+    "chappelle": {
+      "published_name": "CHAPPELLE",
+      "rank": 13137,
+      "count": 2232
+    },
+    "forst": {
+      "published_name": "FORST",
+      "rank": 13429,
+      "count": 2168
+    },
+    "venkatesh": {
+      "published_name": "VENKATESH",
+      "rank": 15485,
+      "count": 1822
+    },
+    "maung": {
+      "published_name": "MAUNG",
+      "rank": 17149,
+      "count": 1617
+    },
+    "belair": {
+      "published_name": "BELAIR",
+      "rank": 18249,
+      "count": 1503
+    },
+    "reuss": {
+      "published_name": "REUSS",
+      "rank": 19505,
+      "count": 1386
+    },
+    "gruen": {
+      "published_name": "GRUEN",
+      "rank": 19592,
+      "count": 1378
+    },
+    "ansel": {
+      "published_name": "ANSEL",
+      "rank": 20808,
+      "count": 1287
+    },
+    "stokely": {
+      "published_name": "STOKELY",
+      "rank": 21146,
+      "count": 1263
+    },
+    "quang": {
+      "published_name": "QUANG",
+      "rank": 22906,
+      "count": 1148
+    },
+    "imai": {
+      "published_name": "IMAI",
+      "rank": 26208,
+      "count": 982
+    },
+    "soong": {
+      "published_name": "SOONG",
+      "rank": 27730,
+      "count": 920
+    },
+    "andries": {
+      "published_name": "ANDRIES",
+      "rank": 30035,
+      "count": 835
+    },
+    "carlow": {
+      "published_name": "CARLOW",
+      "rank": 31342,
+      "count": 792
+    },
+    "ellery": {
+      "published_name": "ELLERY",
+      "rank": 33022,
+      "count": 744
+    },
+    "murano": {
+      "published_name": "MURANO",
+      "rank": 34261,
+      "count": 713
+    },
+    "thune": {
+      "published_name": "THUNE",
+      "rank": 46712,
+      "count": 491
+    },
+    "maslow": {
+      "published_name": "MASLOW",
+      "rank": 44979,
+      "count": 513
+    },
+    "raitt": {
+      "published_name": "RAITT",
+      "rank": 45838,
+      "count": 502
+    },
+    "solow": {
+      "published_name": "SOLOW",
+      "rank": 46089,
+      "count": 499
+    },
+    "haim": {
+      "published_name": "HAIM",
+      "rank": 49659,
+      "count": 457
+    },
+    "knope": {
+      "published_name": "KNOPE",
+      "rank": 50251,
+      "count": 450
+    },
+    "dunst": {
+      "published_name": "DUNST",
+      "rank": 52071,
+      "count": 431
+    },
+    "monro": {
+      "published_name": "MONRO",
+      "rank": 57536,
+      "count": 382
+    },
+    "marlo": {
+      "published_name": "MARLO",
+      "rank": 59374,
+      "count": 368
+    },
+    "choong": {
+      "published_name": "CHOONG",
+      "rank": 63405,
+      "count": 340
+    },
+    "puth": {
+      "published_name": "PUTH",
+      "rank": 73555,
+      "count": 284
+    },
+    "ainge": {
+      "published_name": "AINGE",
+      "rank": 77921,
+      "count": 265
+    },
+    "yamato": {
+      "published_name": "YAMATO",
+      "rank": 92936,
+      "count": 212
+    },
+    "conroe": {
+      "published_name": "CONROE",
+      "rank": 95802,
+      "count": 204
+    },
+    "seuss": {
+      "published_name": "SEUSS",
+      "rank": 98501,
+      "count": 197
+    },
+    "vandross": {
+      "published_name": "VANDROSS",
+      "rank": 108965,
+      "count": 173
+    }
+  },
+  "cmudict": {
+    "path": "data/cmudict.dict",
+    "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "exact_name_readings": 112
+  },
+  "leading_cohort": 318,
+  "matched_surname_candidates": 219,
+  "selection": "Conservative individually reviewed high-ranked unclassified surname cohort. Each retained spelling has positive official surname attestation, existing raw CMUdict reading(s), dict confidence, empty POS, no reviewed or informal entry. Never remove entries or change readings, retain under explicit Names. A surname attestation alone does not prove exclusive name usage. Other matched forms were held for ambiguity, including Foley (sound effects), Serrano (pepper), Romano (cheese), Shaikh (title), Tong (ordinary noun), Otto (common lexical sense), Cate (historical noun), Clarke/Sharpe/Broome (possible historical spellings), Coombe (ordinary geographic noun), and Broun (dialect spelling).",
+  "held_explicit": [
+    [
+      "clarke",
+      "historical clerk spelling possible"
+    ],
+    [
+      "sharpe",
+      "historical sharp spelling possible"
+    ],
+    [
+      "broome",
+      "historical broom spelling possible"
+    ],
+    [
+      "coombe",
+      "ordinary geographic noun/variant of combe"
+    ],
+    [
+      "broun",
+      "Scots brown spelling"
+    ],
+    [
+      "kempe",
+      "historical word/surname overlap"
+    ],
+    [
+      "marke",
+      "historical mark spelling possible"
+    ],
+    [
+      "dake",
+      "possible ambiguous dialect form"
+    ]
+  ]
+}
