@@ -14536,3 +14536,40 @@ def test_phone_stress_strip_table_exact_for_all_dictionary_tokens_p308(browser,s
           return [tokens.size,all.size];
         }""")
         assert counts[0]>=69 and counts[1]>=169
+
+
+def test_compact_coda_score_matches_frozen_reference_p315(browser,site_url):
+    from pathlib import Path
+    reference=(Path(__file__).parent/"fixtures/coda-reference-p314.js").read_text()
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+"phone/?w=hello")
+        expect(page.locator("#status strong")).to_have_text("hello",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate('''()=>{
+          const {W,keys,segments,closeCodaScore:actual}=soundData();
+          '''+reference+'''
+          const reference=closeCodaScore;
+          let tested=0,nonzero=0;
+          function compare(a,b){
+            const e=reference(a,b),g=actual(a,b);
+            if(e!==g)throw Error(JSON.stringify({a,b,e,g}));
+            tested++;if(g)nonzero++;
+          }
+          const queries=["forget","time","night","love","heart","fire","orange","nation","pain","blue","wolf","silver","world","song","run","strength","rhythm","give","believe","machine","understand","unbelievable","separation","beautiful","through","one","done","right","pride","breath","shadows","existence"];
+          for(const w of queries)for(const ph of W.info.get(w)?.prons||[]){
+            const a=segments(ph);
+            for(const {sig} of (W.assonsig.get(keys(ph).asson)||new Map()).values())compare(a,sig);
+          }
+          const real=tested;
+          const codas=[[],["R"],["L"],["T"],["D"],["S"],["TH"],["M"],["N"],["NG"],["N","D"],["M","B"],["NG","G"],["R","T"],["R","S"],["T","S"],["L","D"],["SH"],["CH"],["S","T","R"],["T","R"],["DH"],["Z"]];
+          for(const a of codas)for(const b of codas){
+            compare([a],[b]);compare([a,["L"]],[b,["L"]]);
+            compare([["L"],a],[["R"],b]);compare([a,[]],[[],b]);
+          }
+          // Original join equivalence, even for unusual tokens outside the dictionary.
+          compare([["R T"]],[["R","T"]]);compare([[""]],[[]]);
+          return {real,tested,nonzero}
+        }''')
+        assert result["real"]>=13139 and result["tested"]>=15257 and result["nonzero"]>=136

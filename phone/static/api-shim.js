@@ -33,13 +33,26 @@ const STOP_END=new Set(["B","D","G","P","T","K"]), NARROW_END=new Set(["F","V","
 const NASAL_CLUSTERS=new Set(["M B","N D","N JH","NG G"]);
 function closeCodaScore(a,b){
   if(!a.length||a.length!==b.length)return 0;
-  const changes=a.map((x,i)=>x.join(" ")===b[i].join(" ")?-1:i).filter(i=>i>=0);
-  if(changes.length!==1)return 0;
-  const i=changes[0],x=a[i],y=b[i];
+  let i=-1;
+  for(let j=0;j<a.length;j++){
+    const left=a[j],right=b[j];
+    let equal=left.length===right.length;
+    if(equal)for(let k=0;k<left.length;k++)if(left[k]!==right[k]){equal=false;break}
+    // Keep the original join-equivalence fallback for noncanonical inputs.
+    if(equal||left.join(" ")===right.join(" "))continue;
+    if(i>=0)return 0;
+    i=j;
+  }
+  if(i<0)return 0;
+  const x=a[i],y=b[i];
   if(x.length===y.length){
-    const edits=x.flatMap((p,j)=>p===y[j]?[]:[[p,y[j]]]);
-    if(edits.length===1){
-      const [p,q]=edits[0];
+    let edit=-1,multiple=false;
+    for(let j=0;j<x.length;j++)if(j in x&&x[j]!==y[j]){
+      if(edit>=0){multiple=true;break}
+      edit=j;
+    }
+    if(edit>=0&&!multiple){
+      const p=x[edit],q=y[edit];
       if(VOICING_PAIRS.has([p,q].sort().join(" ")))return 1;
       const nasal=PLACE_GROUPS[0].has(p)&&PLACE_GROUPS[0].has(q);
       const pair=[p,q].sort().join(" ");

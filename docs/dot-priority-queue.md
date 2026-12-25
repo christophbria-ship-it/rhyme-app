@@ -245,4 +245,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 206 | 13.8 | Completed P312 — P293 three layout failures retained; P299 root cause corrected without changing the original test blob. 9 current server+4 static passes. Correction process only. |
 | 207 | 13.9 | Completed P313 — three repetitions of paired/adverse evidence and actual current compact normalization browser regression; P307 rejected, P308 retained exactly; speed gate remains open. |
 | 208 | 13.10 | Completed P314 — five actual iterative refinements verified in development ancestry and 24 current enlarged-text and result-detail browser cases passed. Final native/usability gates open. |
-| 209 | 10.3 / 17.14 | Investigate compact close-coda scoring allocations identified in P306 profiles; keep exact behavior and accept optimization only if measured production-like improvement. |
+| 209 | 10.3 / 17.14 | Partial P315 — retained exact lower-allocation coda scorer; offline proxy status median 134.35→105.15ms, engine 63.6→46.45ms, frame p95 422.4→230.9ms; all 81 paired responses identical, 15257 reference cases, 378 test executions passed. |
+| 210 | 10.3 / 17.14 | Test compact rhyme key construction allocations (P306 profile); preserve exact normalization and all output, accept only measured offline improvement. |
