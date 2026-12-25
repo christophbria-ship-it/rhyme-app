@@ -62,3 +62,5 @@ change to the actual phrase selection, rankings, source licenses, data
 assets or model calls. This is a material improvement to the reference trail
 but does not settle original page revisions, category membership or all
 CC BY-SA attribution/distribution obligations. The 2.1 gate remains open.
+
+**Follow-up:** [P406 parent-chain historical revision candidates](wiktionary-ancestors-p406.md) now account for all 3,103 distinct post-cutoff current IDs; this does not recover the original scrape or establish rights.
