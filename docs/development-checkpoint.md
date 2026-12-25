@@ -1,5 +1,13 @@
 # Songwriter acceptance checkpoint
 
+## Current resume pointer (P331)
+
+Development only: `development/songwriter-acceptance-20261214`. As of P331, 434/509 checked; 75 remain. The exact verified parent is P330 `f653627cac0d8fe62ce4718b1a9db7a94b3beaa4`. Use the Git branch head for P331's own published commit after verifying the remote and clean checkout. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` remain protected. Do not publish or alter those surfaces.
+
+Next queue #226: verify the current instructions and repository preflight as a maintained engineering process; then continue independent technical work and remaining acceptance gates. Read the immediately preceding checkpoint entries and the numbered queue; avoid replaying historical experiments with the same mechanism. [Directive/evidence audit](directive-review-p331.json) records distinct accepted and rejected experiments. Remaining actual handset, creative-use, and performance gates remain open. No schedules and no paid services.
+
+## Historical checkpoint entries (not the active resume pointer)
+
 December 24, 2026. Development branch `development/songwriter-acceptance-20261214`. The [master checklist](directive-checklist.md) contains 509 requirements. At P212, 391 are checked and 118 remain (writer-first layout and progressive disclosure; native handset and HTTP tail gates remain open). Based on verified remote P211 (3f0f132cf8faa9ae8668f3881e8737c486fbf768). Main was read at `337dbdcb60e9bf35647c104a1053b53c0a4304b2`. No deployment.
 
 ## Next action
@@ -250,3 +258,5 @@ P328 queue #222 partial accepted 14 reviewed mixed grammatical spellings, no old
 P329 queue #223 completed 16.5 protection process: 19 dev-only commits since P309, exact unchanged main and preview remote refs, clean development/preview package, unchanged workflow paths, 12 live production HTTP observations with old version markers and stable hashes, private Site active owner role/version1 only/current successful publication and single account access. No deployment or access changes; no private content/device re-authentication claim. 6 repeated evidence + 373 core passed. 432/509,77 open once exact published update is confirmed. Next #224 verify checklist inventory and completed evidence integrity without weakening final criteria.
 
 P330 queue #224 completed 16.7 checklist maintenance: every one of 172 historical checklist-changing revisions since first exact 509 inventory retained identical IDs, order and descriptions. Added missing evidence pointers for five existing checked rows from exact historical commits; all 433 checked items now cite resolvable evidence headings/register, 76 remain open. Three repeated evidence + 374 core passed. No criteria or prior check status weakened. Next #225 verify original directive/acceptance review and duplicate-work avoidance through concrete measured engineering decisions without marking final acceptance.
+
+P331 queue #225 completed 16.2 directive/evidence review and duplicate-work avoidance. Six actual ancestry decisions, distinct code hunks and retained measurement artifacts; rejected P307/P325 restored all production source. Current top resume pointer replaces obsolete-looking P212 introduction without deleting history, with exact known parent and next action. 24 repeated evidence + 375 core passed. 434/509,75 open. Next #226 maintain and verify preflight process, then independent technical and final acceptance work.
