@@ -287,6 +287,8 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
         expect(page.get_by_role("main")).to_contain_text("115,071 model estimates")
         expect(page.get_by_role("main")).to_contain_text("51,512 historical vocabulary entries")
         expect(page.get_by_role("main")).to_contain_text("30,003 phrase vector rows")
+        expect(page.get_by_role("main")).to_contain_text("13,085 of 13,121 historical Wiktionary entries")
+        expect(page.get_by_role("link",name="Current Wiktionary page and revision references (optional online index)")).to_have_attribute("href","https://github.com/christophbria-ship-it/rhyme-app/blob/development/songwriter-acceptance-20261214/docs/wiktionary-reference-p291.tsv")
         expect(page.get_by_role("main")).to_contain_text("does not make an estimate a verified dictionary reading")
         expect(page.get_by_role("link",name="g2p_en 2.1.0 release")).to_have_attribute("href","https://pypi.org/project/g2p-en/2.1.0/")
         expect(page.get_by_role("link", name="verified source revision")).to_have_attribute(

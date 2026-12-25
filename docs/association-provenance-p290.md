@@ -34,3 +34,5 @@ OPENBLAS_NUM_THREADS=4 python tools/audit_association_provenance.py \
 ```
 
 Download the official source archives above to the isolated audit environment, place the verified WordNet archive at NLTK_DATA/corpora/wordnet.zip, and install the recorded NumPy/NLTK versions. The tool does not download, modify or replace any app asset; the output is a JSON evidence report. It deliberately reproduces the original full-neighbor matrix blocks (requires several GiB free RAM). Failure retains the exact file-difference report. The deployed app does not require these additional audit dependencies or downloads.
+
+Follow-up [P291](wiktionary-provenance-p291.md) records current page/revision candidates for all historical Wiktionary normalization rows with explicit ambiguity and missing/current-deletion distinctions. It does not recover the original historical revisions or the original generated phrase inputs.

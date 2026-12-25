@@ -88,3 +88,40 @@ def test_association_source_reproduction_p290():
                   b"do not license the application's software", p["source_hashes"]["glove"].encode(),
                   p["source_hashes"]["numberbatch"].encode()):
         assert value in notice
+
+
+def test_wiktionary_reference_reconciliation_p291():
+    import csv
+    import collections
+    p = json.loads((ROOT / "docs/wiktionary-provenance-p291.json").read_text())
+    raw = (ROOT / "data/phrases.txt").read_bytes()
+    wanted = {s for s,tag in (line.split("\t") for line in raw.decode().splitlines()) if tag == "wikt"}
+    assert digest(raw) == p["raw_phrase_sha256"]
+    table = ROOT/"docs/wiktionary-reference-p291.tsv"
+    assert digest(table.read_bytes()) == p["table_sha256"]
+    with table.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f,delimiter="\t"))
+    assert len(rows) == p["candidate_rows_including_unresolved"] == 13145
+    assert len(wanted) == p["historical_wikt_rows"] == 13121
+    groups = collections.defaultdict(list)
+    for row in rows:
+        groups[row["historical_normalized_phrase"]].append(row)
+    assert set(groups) == wanted
+    counts = collections.Counter(row["current_reference_status"] for row in rows)
+    assert counts["category_unique"] == p["unique_category_matches"] == 13085
+    assert sum(g[0]["current_reference_status"]=="category_ambiguous" for g in groups.values()) == p["ambiguous_category_matches"] == 22
+    assert counts["current_title_outside_categories"] == p["direct_title_references"] == 9
+    assert counts["current_search_title_outside_categories"] == p["search_title_references"] == 3
+    assert counts["current_redirect"] == counts["redirect_target"] == p["redirect_references"] == 1
+    assert p["unresolved_current_revision"] == ["room for doubt"]
+    assert len(groups["room for doubt"]) == 1 and groups["room for doubt"][0]["revisionid"] == ""
+    assert groups["room for doubt"][0]["current_reference_status"] == "deleted_title_log"
+    assert int(groups["room for doubt"][0]["pageid"]) == p["historical_deletion_log"]["logpage"] == 4802763
+    assert p["historical_deletion_log"]["logid"] == 57239387
+    for row in rows:
+        if row["current_reference_status"] != "deleted_title_log":
+            assert int(row["pageid"]) > 0 and int(row["revisionid"]) > 0 and row["current_title"]
+    sample = p["verified_revision_sample"]
+    assert sample["total"] == sample["exact"] == 123 and not sample["mismatch"]
+    assert set(sample["verified_ids"]) <= {int(row["revisionid"]) for row in rows if row["revisionid"]}
+    assert "original" in (ROOT/"docs/wiktionary-provenance-p291.md").read_text()

@@ -26,3 +26,5 @@ Now both offline formats include clearer attribution, explicit license links and
 Follow-ups [P288](source-provenance-p288.md) and [P289](pronunciation-provenance-p289.md) independently reproduce every stored raw frequency and extra-word pronunciation row exactly from verified matching releases and provide additional scoped source notices. Original historical installations, association and phrase-source provenance, and broader licensing/coverage review remain unresolved.
 
 Follow-up [P290](association-provenance-p290.md) reproduces all 78 historical association files and 14,555 ConceptNet-tagged raw phrases using verified matching archive inputs, preserving the sole subsequent P262 metadata correction. Original historical installation versions and the independent Wiktionary/generated phrase inputs remain unresolved.
+
+Follow-up [P291](wiktionary-provenance-p291.md) records current page/revision candidates for all historical Wiktionary normalization rows with explicit ambiguity and missing/current-deletion distinctions. It does not recover the original historical revisions or the original generated phrase inputs.
