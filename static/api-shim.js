@@ -353,12 +353,17 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllables-a.matched_syllables||b.score-a.score||b.freq-a.freq||cmp(a.word,b.word),
   freq:(a,b)=>b.freq-a.freq||cmp(a.word,b.word),alpha:(a,b)=>cmp(a.word,b.word),length:(a,b)=>a.len-b.len||cmp(a.word,b.word),
   syllables:(a,b)=>a.syllables-b.syllables||b.freq-a.freq};
-const verifiedResultWord=w=>{
-  const inf=W.info.get(w);
-  const eligible=(inf.pos.length>0&&["dict","derived"].includes(inf.conf))||
-    (inf.conf==="dict"&&(W.lex.lyricSpellings.has(w)||Object.hasOwn(W.lex.contractions.forms,w)||W.lex.reviewedWords.get(w)?.register==="Pronoun"))||(["dict","derived"].includes(inf.conf)&&(W.lex.informalWords.has(w)||W.lex.reviewedWords.has(w)));
-  return eligible&&!W.lex.caseOnly.has(w);
-};
+// A search candidate already carries its exact dictionary record. Avoid
+// looking it up again and allocate no two-string confidence array per row.
+function verifiedResultRecord(w,inf){
+  const dictionary=inf.conf==="dict";
+  if(!dictionary&&inf.conf!=="derived")return false;
+  const lex=W.lex;
+  if(lex.caseOnly.has(w))return false;
+  return inf.pos.length>0||(dictionary&&(lex.lyricSpellings.has(w)||Object.hasOwn(lex.contractions.forms,w)||lex.reviewedWords.get(w)?.register==="Pronoun"))||
+    lex.informalWords.has(w)||lex.reviewedWords.has(w);
+}
+const verifiedResultWord=w=>verifiedResultRecord(w,W.info.get(w));
 function verifiedCloseCandidates(cd,w){
   const seen=new Set([w,...cd.perfect.map(c=>c[0])]),scores=new Map();
   for(const phones of cd.prons){
@@ -391,7 +396,7 @@ function rhymes(q,lineNames=null){const raw=(q.get("word")||"").trim();if(!raw)r
     if(verified&&(tier==="slant"||!["dict","derived"].includes(res.confidence))){res[tier+"_total"]=0;continue}
     const pool=verified&&tier==="near"?verifiedCloseCandidates(cd,w):cd[tier];
     for(const[c,m,sc]of pool){const inf=W.info.get(c);
-      if(verified&&!verifiedResultWord(c))continue;
+      if(verified&&!verifiedResultRecord(c,inf))continue;
       if(lineNames!==null&&(!["dict","derived"].includes(inf.conf)||!/[aeiouy]/.test(c)||(!lineNames&&W.lex.caseOnly.has(c))))continue;
       if(syl&&syl.length&&!syl.includes(inf.syl))continue;if(pos&&!inf.pos.some(p=>pos.includes(p)))continue;
       if(minl&&inf.len<minl)continue;if(maxl&&inf.len>maxl)continue;if(minf!=null&&inf.freq<minf)continue;if(minM&&m<minM)continue;
@@ -1132,5 +1137,5 @@ function chosenSpans(text, readings) {
   }
   return spans;
 }
-window.soundData=()=>({W,phraseTimeout:normal=>transferTimeout(normal,W?manifest.bytes["data/expressions.json"]*3:coreBytes),selectableReadings,caseKey,optionalData,phraseIntegrity:manifest.integrity["data/expressions.json"],chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
+window.soundData=()=>({W,phraseTimeout:normal=>transferTimeout(normal,W?manifest.bytes["data/expressions.json"]*3:coreBytes),selectableReadings,caseKey,optionalData,phraseIntegrity:manifest.integrity["data/expressions.json"],chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,verifiedResultRecord,relatedSet,assocEnsure,relatedCore,tail});
 })();

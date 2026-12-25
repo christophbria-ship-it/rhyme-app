@@ -17000,3 +17000,30 @@ def test_reviewed_ordinary_possessive_p404(browser,site_url,scope):
               throw Error("filter "+word+" "+queries[word]);
           }
         }""",{"entries":entries,"queries":queries})
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_exact_lexical_record_eligibility_p405(browser,site_url,scope):
+    from pathlib import Path
+    p=json.loads((Path(ROOT)/"docs/eligibility-invariant-p405.json").read_text())
+    expected=next(x["eligibility"] for x in p if x["format"]==(scope or "primary") and x["variant"]=="baseline")
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        result=page.evaluate("""async expected=>{
+          const {W,verifiedResultWord,verifiedResultRecord}=soundData();
+          const vals=W.words.map(w=>verifiedResultWord(w));
+          const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(vals)))),v=>v.toString(16).padStart(2,"0")).join("");
+          if(sha!==expected.digest)throw Error("complete eligibility digest");
+          if(verifiedResultRecord){
+            let calls=0;const get=W.info.get;
+            W.info.get=function(...args){calls++;return get.apply(this,args)};
+            try{
+              for(const [i,w] of W.words.entries())if(verifiedResultRecord(w,get.call(W.info,w))!==vals[i])throw Error(w);
+              if(calls)throw Error("unexpected repeated lookup");
+            }finally{W.info.get=get}
+          }
+          return {count:vals.length,eligible:vals.filter(Boolean).length,digest:sha,direct:!!verifiedResultRecord};
+        }""",expected)
+        assert result=={k:expected[k] for k in ("count","eligible","digest")}|{"direct":not bool(scope)}

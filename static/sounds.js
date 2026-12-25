@@ -562,6 +562,7 @@ window.SoundSearch = (() => {
       consSim,
       matched,
       verifiedResultWord,
+      verifiedResultRecord,
       relatedSet,
       assocEnsure,
       relatedCore,
@@ -904,7 +905,7 @@ window.SoundSearch = (() => {
 
         if (
           !phrase &&
-          !verifiedResultWord(word) &&
+          !verifiedResultRecord(word,record) &&
           !(
             record.conf === "dict" &&
             record.freq >= 4.5 &&
