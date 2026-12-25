@@ -321,4 +321,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 257 | 17.14 / 10.3 / 7.5 | Partial P363 — compact Singing expression entries 175210→22743, 102 configurations/634328 ordered rows exact; all three compact warm median/tail pairs improve, aggregate median996.45→683.9ms; 100ms gate remains open. |
 
-| 258 | 14.9 / 12.39 / 7.15 | Correct actual hosted P356 keyboard focus regression (8 failures): reproduce the next-Tab focus loss outside the active Rhymes panel at all three widths, preserve reachable diagnostics, editor-first layout and status visibility; rerun original tests without weakening their functional assertions. |
+| 258 | 14.9 / 12.39 / 7.15 | Partial P364 — P356–P359 same eight hosted keyboard failures reproduced and all corrected locally in 3 repeat suites, focus now search input, 24 actual paired captures preserve diagnostic and status accessibility. |
+
+| 259 | 9.3 / 9.9 / 17.99 | Audit a fresh representative cohort of actual songwriter line/rhyme suggestions for unclassified forms and source-confirmed missed or misclassified words, including the unresolved eastern-west artifact. Do not bulk-classify names or change legitimate slang without independent evidence. |

@@ -15459,7 +15459,9 @@ def test_diagnostics_and_status_reachable_with_long_results_p356(browser, site_u
         page.locator("#t-pad").tap();expect(page.locator("main > #devicePanel:last-child")).to_have_count(1)
         draft="I remember the night\nI still seek the light"
         page.locator("#pad").fill(draft)
-        page.locator("#t-rhymes").tap();expect(page.locator("main > #devicePanel:first-child")).to_have_count(1)
+        page.locator("#t-rhymes").tap();expect(page.locator("#tab-rhymes #rangeHelp + #devicePanel")).to_have_count(1)
+        page.locator("#t-rhymes").focus();page.keyboard.press("Tab")
+        expect(page.locator("#q")).to_be_focused()
         assert page.evaluate("window.__p356Panel===document.querySelector('#devicePanel')")
         page.locator("#q").fill("a");page.locator("#go").tap()
         expect(page.locator("#status strong")).to_have_text("a",timeout=60000)

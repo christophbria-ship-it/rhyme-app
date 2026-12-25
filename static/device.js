@@ -62,7 +62,13 @@
     const tab = document.body.dataset.tab || location.hash.slice(1);
     if (tab === "line" || tab === "pad") {
       if (main.lastElementChild !== panel) main.append(panel);
-    } else if (main.firstElementChild !== panel) main.prepend(panel);
+    } else {
+      // Keep the first Tab after the selected Rhymes tab within its panel,
+      // starting at the actual search form instead of an auxiliary control.
+      const rhymes = document.querySelector("#tab-rhymes");
+      const anchor = rhymes.querySelector("#rangeHelp") || rhymes.querySelector("#f");
+      if (anchor.nextElementSibling !== panel) anchor.after(panel);
+    }
   }
   placePanel();
   new MutationObserver(placePanel).observe(document.body, {
