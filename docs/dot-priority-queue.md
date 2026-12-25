@@ -302,5 +302,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 247 | 12.2 | Completed P353 — visually inspected 48 current screenshots plus 16 supplemental observations, four actual offline contexts, exact export/reload; three concrete open usability/relevance findings queued. Browser review, not A16. |
 
 | 248 | 9.3 / 9.9 / 14.9 | Correct confirmed unclassified proper names leaking into Line helper with names-off; verify independent name-only sources, preserve ordinary words and opt-in retrieval. |
-| 249 | 7.19 / 8.23 / 14.9 | Reproduce compact 320px lyric analysis labels truncation; make full short endings visible and preserve readable structure. |
-| 250 | 7.3 / 7.5 / 14.9 | Investigate diagnostic shortcut and search status visibility when automatic result batches or expanded word bank displace current target. |
+
+Planned next after #248: #249 compact 320px lyric analysis ending labels; #250 diagnostics and status visibility. Promote each into the active numbered table only after the prior checkpoint is complete.
