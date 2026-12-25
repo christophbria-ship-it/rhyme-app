@@ -1,0 +1,41 @@
+{
+  "before": 12516,
+  "after": 12515,
+  "before_sha256": "7679eb7651cb4ea74fb37f36c690f54ec4805c627a8cc4d6d2f78596bcf750bf",
+  "after_sha256": "45e2918e33d3c3188ffe65756a88e227cd53a77b37a9cf001cf6005dcf777c63",
+  "added": {
+    "party like it's nineteen ninety nine": "P AA1 R T IY0 L AY1 K IH0 T S N AY1 N T IY1 N N AY1 N T IY0 N AY1 N"
+  },
+  "removed": {
+    "party like it's": "P AA1 R T IY0 L AY1 K IH0 T S",
+    "plus a change": "P L AH1 S AH0 CH EY1 N JH"
+  },
+  "changed": {},
+  "source": {
+    "party like it's": "https://en.wiktionary.org/w/index.php?oldid=94566267",
+    "plus a change": "https://en.wiktionary.org/w/index.php?oldid=95721126",
+    "downing street": "https://dictionary.cambridge.org/us/dictionary/english/downing-street",
+    "party like it's nineteen ninety nine": "https://en.wiktionary.org/w/index.php?oldid=94566267"
+  },
+  "association": {
+    "before": 15250,
+    "after": 15248,
+    "before_sha256": "914cfb677b6d6bf6b05a8977fcd8c824f874abd26c8442a5008156576a70ecf4",
+    "after_sha256": "7fa1a15031651f6b50cc8dfac443d7c0bd7fc08f1a2ebf3aeb0fc1e82cc6a137",
+    "removed": [
+      [
+        "data/assoc/p-AY.json",
+        "party like it's",
+        "P AA1 R T IY0 L AY1 K IH0 T S",
+        "wikt"
+      ],
+      [
+        "data/assoc/p-EY.json",
+        "plus a change",
+        "P L AH1 S AH0 CH EY1 N JH",
+        "wikt"
+      ]
+    ],
+    "added": []
+  }
+}

@@ -11812,9 +11812,13 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         clipped_delta=json.loads(Path(ROOT,"docs/expression-delta-p287.json").read_text())
         assert clipped_delta["before"]==informal_delta["after"] and clipped_delta["before_sha256"]==informal_delta["after_sha256"]
         assert not clipped_delta["removed"] and clipped_delta["added"]=={"whatcha know good":"W AH1 CH AH0 N OW1 G UH1 D"}
-        result=page.evaluate("""async ([additions,delta,nextDelta,informalDelta,clippedDelta])=>{
+        repair_delta=json.loads(Path(ROOT,"docs/expression-delta-p292.json").read_text())
+        assert repair_delta["before"]==clipped_delta["after"] and repair_delta["before_sha256"]==clipped_delta["after_sha256"]
+        assert set(repair_delta["removed"])=={"party like it's","plus a change"} and set(repair_delta["added"])=={"party like it's nineteen ninety nine"}
+        assert not repair_delta["changed"]
+        result=page.evaluate("""async ([additions,delta,nextDelta,informalDelta,clippedDelta,repairDelta])=>{
           const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
-          const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla'];
+          const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla',...Object.keys(repairDelta.removed)];
           const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
           const genuine=['x marks the spot','e ticket','john q public','f in the chat','on the q t','nudge nudge wink wink','nearly never bulled a cow','a closed mouth gathers no feet','minutes of fame',"there's nowt so queer as folk"];
           const result={count:Object.keys(data).length,missing:restored.concat(genuine).filter(w=>!data[w]),
@@ -11832,9 +11836,12 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
             const hash=await crypto.subtle.digest("SHA-256",bytes);
             return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
           }
-          result.clippedHash=await digest(ordered);
+          result.repairHash=await digest(ordered);
+          result.repairReviewed=Object.fromEntries(Object.keys(repairDelta.added).map(w=>[w,data[w]]));
+          const beforeRepair=ordered.filter(([w])=>!Object.hasOwn(repairDelta.added,w)).concat(Object.entries(repairDelta.removed)).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+          result.clippedHash=await digest(beforeRepair);
           result.clippedReviewed=Object.fromEntries(Object.keys(clippedDelta.added).map(w=>[w,data[w]]));
-          const beforeClipped=ordered.filter(([w])=>!Object.hasOwn(clippedDelta.added,w));
+          const beforeClipped=beforeRepair.filter(([w])=>!Object.hasOwn(clippedDelta.added,w));
           result.latestHash=await digest(beforeClipped);
           result.informalReviewed=Object.fromEntries(Object.keys(informalDelta.added).map(w=>[w,data[w]]));
           const beforeInformal=beforeClipped.filter(([w])=>!Object.hasOwn(informalDelta.added,w));
@@ -11846,7 +11853,8 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
           const up=(await SoundSearch.run("cup",{kind:"Phrases",range:100})).rows;
           result.reviewedAvailable=up.filter(r=>Object.hasOwn(delta.added,r.word)).map(r=>r.word);
           return result;
-        }""",[additions,delta,next_delta,informal_delta,clipped_delta])
+        }""",[additions,delta,next_delta,informal_delta,clipped_delta,repair_delta])
+        assert result["repairReviewed"]==repair_delta["added"] and result["repairHash"]==repair_delta["after_sha256"],result
         assert result["clippedReviewed"]==clipped_delta["added"] and result["clippedHash"]==clipped_delta["after_sha256"],result
         assert result["informalReviewed"]==informal_delta["added"] and result["latestHash"]==informal_delta["after_sha256"],result
         assert result["added"]==additions,result
@@ -11856,8 +11864,9 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         assert not result["missing"] and not result["leaked"] and delta["after"]==delta["before"]+len(delta["added"]),result
         assert next_delta["after"]==next_delta["before"]+len(next_delta["added"]),result
         assert informal_delta["after"]==informal_delta["before"]+len(informal_delta["added"]),result
-        assert result["count"]==clipped_delta["after"]==clipped_delta["before"]+len(clipped_delta["added"]),result
-        assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}
+        assert clipped_delta["after"]==clipped_delta["before"]+len(clipped_delta["added"]),result
+        assert result["count"]==repair_delta["after"]==repair_delta["before"]+len(repair_delta["added"])-len(repair_delta["removed"]),result
+        assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}|set(repair_delta["removed"])
         assert not any(x["leaked"] for x in result["cases"])
         case={x["q"]:x["restored"] for x in result["cases"]}
         for q,phrase in {"sky":"thirteenth reason why","amendment":"eleventh commandment","girls":"twelve ounce curls",
@@ -13649,3 +13658,37 @@ def test_source_reviewed_clipped_words_p287(browser,site_url,scope):
         expect(page.locator("#padSaved")).to_have_text("Saved")
         page.reload()
         expect(page.locator("#pad")).to_have_value(original,timeout=30000)
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_source_normalization_artifacts_withheld_and_complete_numeric_idiom_restored(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=line")
+        expect(page.locator("#status strong")).to_have_text("line",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        observed=page.evaluate("""async ()=>{
+          const phrases=await (await fetch('data/expressions.json')).json();
+          const lex=await (await fetch('data/lex.json')).json();
+          const bad=["party like it's","plus a change"];
+          const restored="party like it's nineteen ninety nine";
+          const cases={};
+          for(const q of ['line','range','hits','street','name']){
+            const rows=(await SoundSearch.run(q,{kind:'Phrases',range:100})).rows;
+            cases[q]=rows.filter(r=>bad.includes(r.word)||[restored,'downing street','minutes of fame'].includes(r.word)).map(r=>r.word);
+          }
+          return {leaked:bad.filter(x=>phrases[x]),withheld:lex.withheld_expressions,
+            restored:phrases[restored]||null,downing:phrases["downing street"]||null,minutes:phrases["minutes of fame"]||null,cases};
+        }""")
+        assert observed["leaked"]==[],observed
+        assert {"party like it's","plus a change"}<=set(observed["withheld"]),observed
+        assert observed["restored"]=="P AA1 R T IY0 L AY1 K IH0 T S N AY1 N T IY1 N N AY1 N T IY0 N AY1 N",observed
+        assert observed["downing"] and observed["minutes"],observed
+        assert "party like it's nineteen ninety nine" in observed["cases"]["line"],observed
+        assert not any({"party like it's","plus a change"}&set(x) for x in observed["cases"].values()),observed
+        page.locator("#t-pad").tap()
+        original="party like it's\nplus a change"
+        page.fill("#pad",original)
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        assert page.locator("#pad").input_value()==original

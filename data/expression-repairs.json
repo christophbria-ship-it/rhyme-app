@@ -4,7 +4,9 @@
     "th commandment": {"source":"https://en.wiktionary.org/wiki/11th_commandment","reason":"The ordinal digits were lost, leaving a standalone letter pair."},
     "th reason why": {"source":"https://en.wiktionary.org/wiki/13th_reason_why","reason":"The ordinal digits were lost. The complete spelled-out expression already exists."},
     "-ounce curls": {"source":"https://en.wiktionary.org/wiki/12-ounce_curls","reason":"The number was lost, leaving a malformed leading hyphen; original raw record retained."},
-    "-pound gorilla": {"source":"https://en.wiktionary.org/wiki/800-pound_gorilla","reason":"The number was lost, leaving a malformed leading hyphen; original raw record retained."}
+    "-pound gorilla": {"source":"https://en.wiktionary.org/wiki/800-pound_gorilla","reason":"The number was lost, leaving a malformed leading hyphen; original raw record retained."},
+    "party like it's": {"source":"https://en.wiktionary.org/w/index.php?oldid=94566267","reason":"The four-digit year was erased by the historical cleaner, leaving an unfinished idiom; source-preserving spoken form is separately verified."},
+    "plus a change": {"source":"https://en.wiktionary.org/w/index.php?oldid=95721126","reason":"The French cedilla was erased, turning plus ça change into unrelated English phonemes. Original raw source stays intact; do not promote an unverified French reading."}
   },
   "spoken": {
     "e equals m c squared": {"source":"https://en.wiktionary.org/wiki/E%3Dmc%C2%B2","reason":"Explicit spoken form of the complete formula, using existing verified dictionary token pronunciations."},
@@ -12,6 +14,7 @@
     "thirteenth reason why": {"source":"https://en.wiktionary.org/wiki/13th_reason_why","reason":"Documented complete form; preserve existing verified expression reading."},
     "twelve ounce curls": {"source":"https://en.wiktionary.org/wiki/12-ounce_curls","reason":"Spoken token representation of the documented twelve-ounce variant."},
     "eight hundred pound gorilla": {"source":"https://en.wiktionary.org/wiki/800-pound_gorilla","reason":"Spoken token representation of the documented numeric idiom."},
-    "fifteen minutes of fame": {"source":"https://en.wiktionary.org/wiki/fifteen_minutes_of_fame","reason":"Documented spelled-out variant; the ordinary meaningful phrase minutes of fame is not withheld."}
+    "fifteen minutes of fame": {"source":"https://en.wiktionary.org/wiki/fifteen_minutes_of_fame","reason":"Documented spelled-out variant; the ordinary meaningful phrase minutes of fame is not withheld."},
+    "party like it's nineteen ninety nine": {"source":"https://en.wiktionary.org/w/index.php?oldid=94566267","reason":"Spoken form of the documented complete numeric idiom, using existing six verified English tokens; no invented association vector."}
   }
 }

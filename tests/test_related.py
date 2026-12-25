@@ -208,6 +208,7 @@ def test_association_candidates_require_current_pronunciation(engine):
     root=Path(__file__).resolve().parents[1]/"data"/"assoc"
     audited=accepted=0
     rejected=set()
+    accepted_rows=[]
     for path in sorted(root.glob("p-*.json")):
         for text,raw,source in json.loads(path.read_text()):
             if source=="cn":
@@ -215,9 +216,16 @@ def test_association_candidates_require_current_pronunciation(engine):
             audited+=1
             if association_phrase_reading(text,raw.split(),engine.info,engine.lookup_aliases):
                 accepted+=1
+                accepted_rows.append(["data/assoc/"+path.name,text,raw,source])
             else:
                 rejected.add(text)
-    assert (audited,accepted)==(15448,15250)
+    import hashlib
+    delta=json.loads((root.parent.parent/"docs/expression-delta-p292.json").read_text())["association"]
+    assert (audited,accepted)==(15448,15248)
+    assert delta["before"]-len(delta["removed"])==delta["after"]==accepted
+    assert not delta["added"] and {row[1] for row in delta["removed"]}=={"party like it's","plus a change"}
+    assert hashlib.sha256(json.dumps(accepted_rows,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()==delta["after_sha256"]
+    assert {"party like it's","plus a change"}<=rejected
     # P286: exactly one established colloquial phrase is restored.
     assert "chillin' like a villain" not in rejected
     assert association_phrase_reading("chillin' like a villain","CH IH1 L IH0 N L AY1 K AH0 V IH1 L AH0 N".split(),engine.info,engine.lookup_aliases)
