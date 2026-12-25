@@ -441,7 +441,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 16. Latest instructions and handoff
 
-- [ ] 16.1 Check current instructions and repository before each change
+- [x] 16.1 Check current instructions and repository before each change · **P332**
 - [x] 16.2 Read the original directive and acceptance evidence and avoid duplicating prior work · **P331**
 - [x] 16.3 Inspect development and main’s separate phone preview without modifying main · **P309**
 - [ ] 16.4 Choose the highest-impact reproducible remaining issue
