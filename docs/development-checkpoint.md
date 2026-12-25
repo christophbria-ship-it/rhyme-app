@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P345)
+## Current resume pointer (P346)
 
-Development only: `development/songwriter-acceptance-20261214`. 442/509 checked; 67 remain. Exact parent P344 `c963d6d016470a03b41f319ea139911b8eb40c29`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 443/509 checked; 66 remain. Exact parent P345 `52b445e42757b833ac02f9bdeaa5b64bb1ddb648`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #240: verify no-purchase/no-third-party-contact work scope without implying usage or costs are known. 5.18 exact authored vocabulary preservation checked; subjective emotion/meaning/personality open. P343 current corrected full hosted pending; 16.8 and 12.39 open. No schedules, paid services or deployments.
+Next queue #241: distinct first-query startup architecture, avoid replaying P271/P272/P273/P278/P317/P333/P341. P346 current no-paid-service/no-third-party-message scope audited; ongoing constraint. 16.8 and 12.39 open, P343 corrected hosted still pending at latest recorded check. Subjective and physical gates separate. No readiness claim, schedules or deployment.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -288,3 +288,5 @@ P343 #237 partial: P339 three hosted exact phone oracle checks failed; actual pa
 P344 #238: reviewed both formats in 52 actual UI states, 71 named controls, 45 dynamic control signatures and all conditional/support families; 0.4 checked as utility review, not human acceptance. 441/509,68 open. Next #239.
 
 P345 #239: 18/18 exact authored vocabulary fixtures across two formats; 6 mocked AI preserve-author cases, 2 punctuation cases, 45 worker tests. 5.18 checked, 442/509,67 open. Next #240.
+
+P346 #240 completed current no-purchase/no-third-party-contact work scope; public repository and 238 commits, unchanged Pages/Worker configs and protected refs, no billing claim. 443/509,66 open. Next #241.

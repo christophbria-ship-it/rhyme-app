@@ -285,4 +285,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 239 | 5.18 | Completed P345 — 18 exact byte-preserving mobile draft cases; six existing mock-AI lexical preservation cases, original punctuation tests, 45 worker repeat passes. Subjective meaning/emotion/personality and actual cloud model unverified. |
 
-| 240 | 16.6 | Verify current project-work scope remained no paid-service purchases or third-party messages; separate platform usage, historical permissions and release scope. |
+| 240 | 16.6 | Completed P346 — current takeover scope audited through 238 first-parent commits, public repo, unchanged protected refs and existing deployment/worker configs, only tests workflow changes; no paid-service purchase or person-directed third-party message for this project. No account billing claim. |
+
+| 241 | 10.3 / 10.4 | Examine new architecture for first query readiness: separate bounded search index boot path from full word metadata without downloading more, review prior failed cache/precomputed approaches; measure or reject in isolated candidate. |

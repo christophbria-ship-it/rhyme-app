@@ -1,0 +1,48 @@
+{
+  "base_before_takeover_commits": "0371514db13a0d8517ab0a801312b1197b6b5408",
+  "head": "52b445e42757b833ac02f9bdeaa5b64bb1ddb648",
+  "scope": "Current requested development work from first post-takeover commit, not account billing or unrelated user activity.",
+  "public_repo": {
+    "full_name": "christophbria-ship-it/rhyme-app",
+    "private": false,
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "first_parent_commits": 238,
+  "deployment_config_diff": [
+    "A\t.github/workflows/pwa-installability.yml",
+    "M\t.github/workflows/test.yml"
+  ],
+  "unchanged_config_blobs": {
+    ".github/workflows/pages.yml": "9480c0ac2525d766e96601f8dae34e756201e08b",
+    "worker/wrangler.toml": "6b120bf6f81b4f95bd666eb493d82ebe88574dcd"
+  },
+  "protected_refs": {
+    "refs/heads/development/songwriter-acceptance-20261214": "52b445e42757b833ac02f9bdeaa5b64bb1ddb648",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  },
+  "observed_workflow_runner": "ubuntu-latest",
+  "workflow_tests": [
+    "local Python/Chromium",
+    "mocked Node worker tests",
+    "standard existing GitHub Actions Tests",
+    "disposable PWA installability Linux runner"
+  ],
+  "user_supplied_services_preserved": "Existing optional Worker API and pages workflow preserved; no new paid hosting/model provider configured or used for project testing.",
+  "no_purchase_or_paid_service_order_by_dot": true,
+  "no_person_directed_third_party_messages_for_project_by_dot": true,
+  "explicit_limitations": "This records execution scope and observed repository configuration, not a claim that subscription usage, plan credits, GitHub billing or historical unrelated account activity are zero. Does not inspect or assert unknown billing records. Existing owner-authorized private preview and public site unchanged in current checkpoint."
+}
