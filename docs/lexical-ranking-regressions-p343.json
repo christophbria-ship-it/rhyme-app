@@ -1,0 +1,72 @@
+{
+  "parent": "ba3543de3383212f8375dd7d364f59d19a7c2053",
+  "baseline_rank_commit": "3f8f6dbe43bfe52435101419c1030dda2fd18667",
+  "corrected_rank_commit": "2d74daa97151994a7fa93fc3f595c803aad14938",
+  "new_hosted_failure": {
+    "run": 51776929501,
+    "job": 160067132834,
+    "lines": [
+      "2026-12-25T11:21:19.6497098Z ============================= 406 passed in 13.87s =============================",
+      "2026-12-25T11:47:36.9222699Z ##[error]2026-12-25T11:47:36.919486+00:00 ERROR call tests/test_static.py::test_echo_optimization_preserves_reference_results",
+      "tests/test_static.py:12472 in test_echo_optimization_preserves_reference_results | AssertionError",
+      "2026-12-25T11:48:48.4672325Z ##[error]2026-12-25T11:48:48.466247+00:00 ERROR call tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283",
+      "2026-12-25T11:50:33.6981239Z ##[error]2026-12-25T11:50:33.697394+00:00 ERROR call tests/test_static.py::test_source_reviewed_five_query_omissions_p318",
+      "2026-12-25T11:51:13.7083055Z E                   AssertionError: assert '8123df39dd08...b2c72cb0da60e' == '40730609ab4a...3f0a7aaa9fad6'",
+      "2026-12-25T11:51:13.7084791Z tests/test_static.py:12472: AssertionError",
+      "2026-12-25T11:51:13.7086541Z tests/test_static.py:12472 in test_echo_optimization_preserves_reference_results | AssertionError",
+      "2026-12-25T11:51:15.6755305Z                 if(!reverse.some(r=>r[0]===\"forget\"))throw Error(\"Missing reverse match \"+word);",
+      "2026-12-25T11:51:15.6774900Z FAILED tests/test_static.py::test_echo_optimization_preserves_reference_results[phone/] - AssertionError: assert '8123df39dd08...b2c72cb0da60e' == '40730609ab4a...3f0a7aaa9fad6'",
+      "2026-12-25T11:51:15.6777192Z FAILED tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283 - playwright._impl._errors.Error: Page.evaluate: Error: Changed accent candidate results pin/PinPen/24",
+      "2026-12-25T11:51:15.6779113Z FAILED tests/test_static.py::test_source_reviewed_five_query_omissions_p318[phone/] - playwright._impl._errors.Error: Page.evaluate: Error: Exact row difference strict:forget",
+      "2026-12-25T11:51:15.6780493Z ================== 3 failed, 719 passed in 1790.88s (0:29:50) ==================",
+      "2026-12-25T11:51:18.9188860Z ##[error]Process completed with exit code 1.",
+      "2026-12-25T11:52:08.2932633Z ============================= 94 passed in 47.37s =============================="
+    ],
+    "length": 212720
+  },
+  "historical_original_family_trials": 3,
+  "historic_static_per_trial": 61,
+  "historic_server_per_trial": 12,
+  "oracle_per_trial": 7,
+  "repeat_pass_total": 240,
+  "actual_source_changed": false,
+  "full_hosted_new_candidate_pending": true,
+  "logs": {
+    "static_1": {
+      "summary": "61 passed, 661 deselected in 361.83s (0:06:01)",
+      "sha256": "a50fe8b04fff0b1acba7c2c4d58352c02cf4acf7e4f0c9e0cfd81d145efc0fd0"
+    },
+    "server_1": {
+      "summary": "12 passed, 82 deselected in 24.71s",
+      "sha256": "3e301abf125140004904e9aa7e647804601de507a97c2a70007333fc3c72bc13"
+    },
+    "oracle_1": {
+      "summary": "7 passed, 715 deselected in 30.74s",
+      "sha256": "a403e7ab31fa1a259c6c565221fb0304fbb5fa7218135d629c928f34f1093a17"
+    },
+    "static_2": {
+      "summary": "61 passed, 661 deselected in 353.57s (0:05:53)",
+      "sha256": "2db22ea1738cfd25d3db473b6d6e812c2fa5cfc0e146fe7a7793a9dcea10aa9d"
+    },
+    "server_2": {
+      "summary": "12 passed, 82 deselected in 22.81s",
+      "sha256": "510458c08f95e19c6faa251e4bf36a8fe05721be86cb19198a4dd21c507b3bb8"
+    },
+    "oracle_2": {
+      "summary": "7 passed, 715 deselected in 25.81s",
+      "sha256": "67016bcb8204f93c52626d4218bfcce358ef0d9dd0fde1c0dcb8cb94d6fc8ad1"
+    },
+    "static_3": {
+      "summary": "61 passed, 661 deselected in 344.20s (0:05:44)",
+      "sha256": "a5554018c185abcb57156b8222483add26de30bb8e3f034f1e3eacd0d1907f55"
+    },
+    "server_3": {
+      "summary": "12 passed, 82 deselected in 22.57s",
+      "sha256": "0445aed163def9a507a501716d1fc45a44de7db8360ddc34863dffd8709d7596"
+    },
+    "oracle_3": {
+      "summary": "7 passed, 715 deselected in 22.20s",
+      "sha256": "b7343660ec05daf832fc3518d5e28445450c79466dae2112754edcbff9f2f200"
+    }
+  }
+}

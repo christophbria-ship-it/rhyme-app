@@ -279,4 +279,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 236 | 12.38 | Completed P342 — 352 unique hosted runs, all 98 failed jobs/logs reviewed, 31 named families currently collected and all 73 selected current tests passed; all 419 current empty defaults investigated P338. Original P203/P324/P328 exact causes remain unknown, 12.39 open. |
 
-| 237 | 16.8 | Audit the actual repeated test and verified evidence policy across current completed checklist requirements; distinguish verified three-pass practice from historical gaps, and ensure no unverified marking. |
+| 237 | 16.8 / 12.39 | Partial P343 — new P339 hosted exact-oracle failures investigated; 52 actual old/new cases, 19,898 rows per version, exactly 211 intended score changes. Preserve original strict assertions via verified reversible deltas. 219 historical family repeats +21 affected-oracle tests passed; full current hosted pending. |
+
+| 238 | 0.4 | Review every current songwriter-facing feature/control family for usefulness using the actual build, existing role research and explicit gaps; no claim of subjective user validation. |

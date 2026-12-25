@@ -12409,6 +12409,7 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
     fmt="phone" if scope else "primary"
     reference=next(r for r in ledger["skip_keys"] if r["format"]==fmt and r["variant"]=="baseline" and r["width"]==320)
     pages=[(r["query"],r["options"]) for r in reference["rows"]]
+    lexical=json.loads((Path(ROOT)/"docs/lexical-ranking-oracle-deltas-p343.json").read_text())["cases"]
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p262-delta.json").read_text()) if r["format"]==fmt}
     assert set(deltas)=={4,5}
     review_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p274-delta.json").read_text()) if r["format"]==fmt}
@@ -12434,6 +12435,21 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
             return out;
         }""",pages)
         for index,(observed,expected) in enumerate(zip(result,reference["rows"],strict=True)):
+            # P339 deliberately aligned the two lexical score terms; invert only
+            # its verified exact delta before replaying all older reference checks.
+            if fmt=="phone":
+                score_delta=lexical[f"echo|{index}"]
+                assert score_delta["query"]==expected["query"] and score_delta["options"]=={"focus":"Vowel echoes",**expected["options"]}
+                if not score_delta.get("unchanged"):
+                    assert len(observed)==score_delta["count"]
+                    assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==score_delta["new_py"]
+                    assert sorted(score_delta["order"])==list(range(len(observed)))
+                    observed=[observed[j][:] for j in score_delta["order"]]
+                    for old_i,new_i,word,old_score,new_score,change in score_delta["scores"]:
+                        assert score_delta["order"][old_i]==new_i and observed[old_i][0]==word and observed[old_i][2]==new_score
+                        assert change in (-10,6) and abs(new_score-old_score-change)<1e-8
+                        observed[old_i][2]=old_score
+                    assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==score_delta["old_py"]
             updated=reviewed_p285.get(index)
             if updated:
                 assert updated["query"]==expected["query"]=="water" and updated["options"]==expected["options"]
@@ -13451,6 +13467,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     evidence=json.loads((Path(ROOT)/"docs/accent-vowel-prefilter-p283.json").read_text())
     expected=next(r["rows"] for r in evidence["paired"] if r["trial"]==1 and r["variant"]=="baseline")
     assert len(expected)==24
+    lexical=json.loads((Path(ROOT)/"docs/lexical-ranking-oracle-deltas-p343.json").read_text())["cases"]
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13494,7 +13511,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13504,6 +13521,24 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const rankDelta=lexical["accent|"+index];
+            if(rankDelta.query!==row.q||rankDelta.options.accent!==row.accent||
+               rankDelta.options.focus!==row.focus||rankDelta.options.range!==row.range||rankDelta.options.kind!=="Words")
+              throw Error("Incorrect lexical reference case "+index);
+            if(!rankDelta.unchanged){
+              if(observed.length!==rankDelta.count||await digest(observed)!==rankDelta.new_js||
+                 rankDelta.order.length!==observed.length||new Set(rankDelta.order).size!==observed.length||
+                 rankDelta.order.some(i=>!Number.isInteger(i)||i<0||i>=observed.length))
+                throw Error("Incorrect current lexical delta "+index);
+              observed=rankDelta.order.map(i=>[...observed[i]]);
+              for(const [i,j,word,prior,current,change] of rankDelta.scores){
+                if(rankDelta.order[i]!==j||observed[i][0]!==word||observed[i][2]!==current||
+                   ![-10,6].includes(change)||Math.abs(current-prior-change)>1e-8)
+                  throw Error("Incorrect score delta "+word);
+                observed[i][2]=prior;
+              }
+              if(await digest(observed)!==rankDelta.old_js)throw Error("Historical lexical digest "+index);
+            }
             const grammar=grammarDeltas[index];
             if(grammar){
               if(observed.length!==grammar.after||await digest(observed)!==grammar.current_digest||
@@ -13540,7 +13575,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -14691,17 +14726,29 @@ def test_fused_compact_decoder_reads_every_packed_record_p317(browser,site_url):
 def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
     from pathlib import Path
     reference=json.loads((Path(ROOT)/"docs/five-query-omissions-after-p318.json").read_text())[scope or "primary"]
+    lexical=json.loads((Path(ROOT)/"docs/lexical-ranking-oracle-deltas-p343.json").read_text())["cases"] if scope else None
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         context.set_offline(True)
-        result=page.evaluate('''async reference=>{
+        result=page.evaluate('''async ([reference,lexical])=>{
           const base={range:0,focus:"End rhyme",mode:"Rhymes only"},show=r=>r.rows.map(x=>[x.word,x.strength,x.type,x.m,x.raw]);
+          const digest=async rows=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows)))),x=>x.toString(16).padStart(2,"0")).join("");
           const added=["unmet","unset","luncheonette","nyet","charrette","charette","vedette","falconet","piquette","rillette","piquet"];
           for(const mode of ["strict","named"])for(const [q,rows] of Object.entries(reference[mode])){
-            const actual=show(await SoundSearch.run(q,{...base,names:mode==="named"}));
+            let actual=show(await SoundSearch.run(q,{...base,names:mode==="named"}));
+            const rankDelta=lexical?.["five|"+mode+":"+q];
+            if(rankDelta&&!rankDelta.unchanged){
+              if(rankDelta.query!==q||rankDelta.options.names!==(mode==="named")||
+                 actual.length!==rankDelta.count||await digest(actual)!==rankDelta.new_five_js||
+                 rankDelta.order.length!==actual.length||new Set(rankDelta.order).size!==actual.length||
+                 rankDelta.order.some(i=>!Number.isInteger(i)||i<0||i>=actual.length))
+                throw Error("Incorrect exact current rank delta "+mode+":"+q);
+              actual=rankDelta.order.map(i=>actual[i]);
+              if(await digest(actual)!==rankDelta.old_five_js)throw Error("Historical exact rank digest "+mode+":"+q);
+            }
             if(JSON.stringify(actual)!==JSON.stringify(rows))throw Error("Exact row difference "+mode+":"+q);
           }
           const {W}=soundData();
@@ -14712,7 +14759,7 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
             if(!reverse.some(r=>r[0]==="forget"))throw Error("Missing reverse match "+word);
           }
           return added.length;
-        }''',reference)
+        }''',[reference,lexical])
         assert result==11
 
 

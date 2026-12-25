@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P342)
+## Current resume pointer (P343)
 
-Development only: `development/songwriter-acceptance-20261214`. 440/509 checked; 69 remain. Exact parent P341 `64a0c271145c77376e077a0985d76db43b1fceb3`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 440/509 checked; 69 remain. Exact parent P342 `ba3543de3383212f8375dd7d364f59d19a7c2053`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #237: actual triple-check evidence policy review (16.8), not blanket claims about historic undocumented repeats. P342 investigated the entire observed 98 failed-run inventory, all 31 original named test families pass 73 focused cases. 12.39 root correction remains open (historical P203/P324/P328 exact causes unknown). All 419 current empty defaults investigated P338. No final readiness claim, schedules, paid services or deployment.
+Next queue #238: complete concrete songwriter-facing feature utility review; scope all live control/feature families, separate subjective writer validation. P343 corrected new P339 hosted reference failures with reversible exact score/order evidence; new full hosted test pending. 16.8 and 12.39 still open. P342 prior 98 failure-run investigation is a snapshot, subsequent P339 failure explicitly retained. No readiness claim, schedules or deployment.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -282,3 +282,5 @@ P340 #234: actual current phone-first design verified with 18 complete offline m
 P341 #235 rejected lazy pronunciation Map: lower retained memory, but index phase regressions in all three widths and a 23.5s cold outlier; restored exact source/site. No checkbox change. 439/509. Next #236.
 
 P342 #236 completed investigation: 352 observed hosted runs, all 98 failures reviewed from actual failed jobs/logs; all 31 named families collect and 73 current targeted tests pass. Exact original P203/P324/P328 roots unknown; 12.39 open. 440/509,69 open. Next #237.
+
+P343 #237 partial: P339 three hosted exact phone oracle checks failed; actual paired 52 cases/19,898 rows confirmed only 211 intended lexical score changes. Retained historical digest chain and exact current delta. 219 historical family repeats and 21 affected oracle cases passed. 440/509;69 open. Next #238.
