@@ -237,4 +237,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 198 | 13.3 | Completed P304 — actual P238 absent phone ranking controls, 84 matched historical output comparisons; current offline ranking and curated lookup checks pass (3 proof+15 static+353 core). Identification only. |
 | 199 | 13.4 | Completed P305 — actual 10 pre-fix punctuation failures, 3 copy and 4 opt-out defects verified; 3 evidence+24 current regressions+354 core. Identification only. |
 | 200 | 13.5 | Completed P306 — 96 paired current profiled searches; actual phone position-capture bottleneck identified in all three trials, storage writes not cause. 3 evidence+355 core, speed gate open. |
-| 201 | 10.3 / 12.38 / 7.36 | Test selective top-of-page changed-query compact persistence without synchronous post-render layout; preserve exact navigation/scroll and reject adverse speed alternatives. |
+| 201 | 10.3 / 12.38 / 7.36 | Partial P307 — selective top-query candidate rejected despite median benefit and exact correctness; actual offline frame p95 materially adverse. Restore exact baseline; retain 162 paired exact responses and both measurement series, 3 evidence+6 regression+356 core. |
+| 202 | 10.3 / 17.14 | Test a bounded known-phoneme stress-stripping table against existing exact regex behavior and real mobile-proxy query timing, including all adverse tails. |
