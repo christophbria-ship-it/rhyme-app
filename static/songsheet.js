@@ -925,12 +925,27 @@ window.songSheet = (() => {
       let list, tier;
       function append(limit = 40) {
         const until = Math.min(rows.length, index + limit);
+        let html = "", pending = [];
+        // Parse one batch per tier rather than one fragment per result.
+        // Restore expanded details only after their actual rows are mounted.
+        function flush() {
+          if (!html) return;
+          const first = list.children.length;
+          list.insertAdjacentHTML("beforeend", html);
+          for (const [offset, row] of pending)
+            restoredDetails.push(open(list.children[first + offset], row, queryExample(row.original), queryCaveats));
+          html = "";
+          pending = [];
+        }
+        let count = 0;
         while (index < until) {
           const x = rows[index],
             w = esc(x.word),
             group =
               x.strength === 100 ? "perfect" : x.strength ? "near" : "related";
           if (tier !== group) {
+            flush();
+            count = 0;
             tier = group;
             const section = document.createElement("section");
             section.className = "tier";
@@ -951,9 +966,8 @@ window.songSheet = (() => {
             results.append(section);
             list = section.lastChild;
           }
-          const li = document.createElement("li");
-          li.className = "rhyme-row";
-          li.value = ++index;
+          ++index;
+
           const rare = x.record.conf === "dict" && lex.rare.has(x.word);
           const contraction = Object.hasOwn(lex.contractions.forms,x.word);
           const register = (lex.informalWords.get(x.word) || lex.reviewedWords.get(x.word))?.register;
@@ -977,10 +991,9 @@ window.songSheet = (() => {
           const displayText=lex.reviewedWords.get(x.word)?.display||x.word;
           // A long uninterrupted spelling gets a full-width word line on
           // very narrow displays, even when a fallback font is wider.
-          if (Array.from(displayText).length >= 11 && !/[\s-]/.test(displayText))
-            li.classList.add("wide-token");
+          const wide = Array.from(displayText).length >= 11 && !/[\s-]/.test(displayText);
           const displayed=esc(displayText);
-          li.innerHTML =
+          html += '<li class="rhyme-row' + (wide ? ' wide-token' : '') + '" value="' + index + '">' +
             '<span class="rhyme-rank" aria-hidden="true">' +
             index +
             '</span><button class="w ' +
@@ -995,10 +1008,11 @@ window.songSheet = (() => {
             '</small></button><button class="duplicate" aria-label="Copy ' +
             displayed +
             '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button>' +
-            starBtn(x.word, x.record.conf === "line" ? "line" : "word");
-          list.append(li);
-          if (expanded.has(x.word)) restoredDetails.push(open(li, x, queryExample(x.original), queryCaveats));
+            starBtn(x.word, x.record.conf === "line" ? "line" : "word") + "</li>";
+          if (expanded.has(x.word)) pending.push([count, x]);
+          count++;
         }
+        flush();
         if (index < rows.length) results.append(more);
         else {
           listener?.disconnect();

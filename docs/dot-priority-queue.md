@@ -291,4 +291,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 242 | 10.3 / 9.9 | Rejected P348 — broad and narrow candidate streaming both preserved all 102 paired ordered response digests, but inconsistent targeted latency and negligible memory benefit; original restored. |
 
-| 243 | 7.19 / 10.5 | Inspect rendered result row overhead for a distinct smooth-scroll optimization without reducing ranks, accessibility or controls. |
+| 243 | 7.19 / 10.5 | Partial P349 — single parse per tier/batch, eight actual automatic 1,634-row scroll passes and exact rank/control/deep restoration tests; direction p95 and script/task improvement across both repeats, adverse maxima retained. Native scroll gate open. |
+
+| 244 | 17.99 / 9.9 | Review remaining five-query unresolved strict omissions with independent lexical and pronunciation evidence; accept only documented eligible cases and retain dialect/rare distinctions. |

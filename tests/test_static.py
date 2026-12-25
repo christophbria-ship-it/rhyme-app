@@ -15209,3 +15209,53 @@ def test_authored_vocabulary_roundtrip_p345(browser, site_url, scope, draft):
         page.reload()
         expect(pad).to_have_value(draft,timeout=60000)
         assert pad.input_value().encode("utf-8")==draft.encode("utf-8")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_batched_result_markup_and_deep_detail_restoration_p349(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as ctx:
+        page=ctx.new_page()
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        ctx.set_offline(True)
+        page.tap("#filters summary")
+        page.select_option("#kind","Words")
+        page.locator("#range").press("End")
+        expect(page.locator("#range")).to_have_value("100")
+        expected=page.evaluate("""async ()=>(await SoundSearch.run('night',{kind:'Words',range:100})).rows.map(r=>[r.word,r.strength===100?'perfect':r.strength?'near':'related'])""")
+        assert len(expected)>1000
+        expect(page.locator("#status")).to_contain_text(f"{len(expected)} results")
+        if page.locator("#filters").evaluate("e=>e.open"): page.tap("#filters summary")
+        page.evaluate("""()=>{while(document.querySelector('#results .next'))document.querySelector('#results .next').click()}""")
+        rows=page.evaluate("""()=>[...document.querySelectorAll('#results .rhyme-row')].map(li=>{
+            const w=li.querySelector('.w'),copy=li.querySelector('.duplicate'),star=li.querySelector('.star');
+            return {word:w.dataset.w,rank:li.value,tier:li.closest('.tier').dataset.tier,
+                display:w.firstElementChild.firstChild.textContent,copy:copy.getAttribute('aria-label'),
+                save:star.dataset.save,rankText:li.querySelector('.rhyme-rank').textContent,
+                expanded:w.getAttribute('aria-expanded'),svg:copy.querySelector('svg').getAttribute('aria-hidden')};
+        })""")
+        assert [[r['word'],r['tier']] for r in rows]==expected
+        for i,r in enumerate(rows,1):
+            assert r['rank']==i and r['rankText']==str(i)
+            assert r['copy']=='Copy '+r['display'] and r['save']==r['word']
+            assert r['expanded']=='false' and r['svg']=='true'
+        transition=next(i for i in range(1,len(rows)) if rows[i]['tier']!=rows[i-1]['tier'])
+        indices=sorted({transition-1,transition,45})
+        words=[rows[i]['word'] for i in indices]
+        for i in indices:
+            trigger=page.locator('#results .w').nth(i)
+            trigger.tap()
+            expect(trigger).to_have_attribute('aria-expanded','true')
+            assert trigger.get_attribute('aria-controls')==f'rhyme-details-{i+1}'
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text("night",timeout=60000)
+        for i,word in zip(indices,words):
+            trigger=page.locator('#results .w').nth(i)
+            expect(trigger).to_have_attribute('data-w',word)
+            expect(trigger).to_have_attribute('aria-expanded','true')
+            assert trigger.get_attribute('aria-controls')==f'rhyme-details-{i+1}'
+            assert page.locator(f'#rhyme-details-{i+1}').count()==1
+        assert not errors
