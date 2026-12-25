@@ -341,4 +341,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 267 | 12.39 / 14.9 / 14.17 | Partial P375 — actual cache status transition retargets touch 4/4 and produces empty report; stable action placement 4/4 fixed with no movement, final 15 browser/449 core. |
 
-| 268 | 7.19 / 10.5 / 14.17 | Measure current real automatic long-list scroll and trial bounded offscreen rendering optimization. Preserve stable ranks, visible controls, focus, scroll restoration and content; reject adverse changes. |
+| 268 | 7.19 / 10.5 / 14.17 | Rejected P376 — 1,643-row exact baseline; rebuilt content visibility trial severely regressed primary layout and frame timings; original source/site retained. |
+
+| 269 | 9.3 / 9.9 / 17.99 | Review source-supported pronunciation alternatives and remaining explicit lexical leads, preserving all previously verified readings and confidence. |
