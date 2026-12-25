@@ -312,3 +312,5 @@ P354 #248 partial: 11 previously unclassified names now require existing opt-in,
 P355 #249 partial: 25/40 baseline analysis labels clipped, final 0/40 across both formats and four width/scale combinations; 48px targets, exact draft preserved, all 121 assets unchanged each. 445/509;64 open. Next #250.
 
 P356 #250 partial: actual diagnostics and hidden status both reproduced and corrected across four paired mobile contexts. Writer-first initial regression fixed; 24 final paired screenshots, 12 rejected initial placements, same disclosure/report, exact retained bank/draft; all 121 assets unchanged each. 445/509;64 open. Next #251 actual service-worker-controlled paced sequential transfer audit.
+
+P357 #251 partial: 12 final worker-controlled contexts; 66 slow body transfers, 24 exact slow/fast response digests, 48 genuinely disconnected offline replays; complete optional-cache SHA and private draft preserved. No product change, physical OS/speech acceptance open. 445/509;64 open. Next #252 non-default phonetic cross-format matrix.

@@ -1,0 +1,3416 @@
+{
+  "scope": "actual controlled Chromium with local server pacing; not physical cellular or spoken acceptance",
+  "baseline_commit": "76b4a0b4d2aecd75297938c69fc88129dd0ac5c8",
+  "link_bytes_per_second": 65536,
+  "profile": {
+    "latency_ms": 250,
+    "download_bytes_per_second": 65536,
+    "upload_bytes_per_second": 32768,
+    "connection_type": "cellular3g"
+  },
+  "script_sha256": "b3e35bb83d9a4774fb31ec1c908199311f5a756b40cf874a0c67ea2eb43f86b1",
+  "exploratory": [
+    {
+      "scope": "primary",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 10,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.566,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.011,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.005,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.008,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.013,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.243,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.009,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.009,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.012,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.012,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.201,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.004,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.0,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.104,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.288,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.131,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.08,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.087,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 10,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.382,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.006,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.001,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.315,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.015,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.147,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.001,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.122,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.153,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.16,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.07,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.063,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0
+    },
+    {
+      "scope": "primary",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.45,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.725,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 7.168,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 7.176,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 10.996,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.29,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 11.125,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 5.407,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 7.078,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 8.593,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 10.487,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.584,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 2.516,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 7.102,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 7.375,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.235,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.224,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.263,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.066,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.07,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.55,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.752,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 7.911,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 10.575,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 10.577,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.242,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 11.063,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 5.056,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 9.609,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 10.367,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 10.506,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.6,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 4.162,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 5.605,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 7.366,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.121,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.233,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.215,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.116,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.097,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0
+    }
+  ],
+  "initial_offline_assertion_failure": {
+    "log_sha256": "2e363b71f586885bdf4b2fada166a570a0b5136648d0153a5b62dfff4a35b453",
+    "failure": "Initial strengthened harness assertion offline_confirmed failed before any completed paired report; it did not distinguish online state from controller. Final harness applies both CDP and context offline, hard server outage, explicit controlling-worker state and uncached fetch failure. No product source changed."
+  },
+  "final": [
+    {
+      "scope": "primary",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 10,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.357,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.0,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.0,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.0,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.001,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.277,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.0,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.01,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.273,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.0,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.098,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.181,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.132,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.092,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.1,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 9.9,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.363,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.001,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.214,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.004,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.002,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.165,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.0,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.244,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.2,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.114,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.069,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.083,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "primary",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.55,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.741,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 4.768,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 9.67,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 11.221,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.389,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 10.68,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 5.016,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 7.04,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 9.23,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 10.501,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.662,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 5.669,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 6.987,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 7.369,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.186,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.188,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.115,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.078,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.081,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.45,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.837,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 6.522,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 8.316,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 8.443,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.356,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 11.288,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 4.314,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 6.339,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 10.249,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 10.52,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.5,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 6.109,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 6.616,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 7.385,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.095,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.18,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.199,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.095,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.078,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "primary",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 10,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.33,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.007,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.007,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.0,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.328,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.002,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.173,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.0,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.0,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.088,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.214,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.21,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.158,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.111,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 10,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.269,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.005,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.006,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.007,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.188,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.008,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.004,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.004,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.117,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.001,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.084,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.17,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.091,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.071,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.071,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "primary",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.5,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.756,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 7.674,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 8.428,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 9.437,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.227,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 11.104,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 9.198,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 9.963,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 10.103,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 10.521,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.51,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 5.154,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 5.548,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 7.369,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.079,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.214,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.153,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.087,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.088,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.5,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.744,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 3.895,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 5.901,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 10.074,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.261,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 11.043,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 9.697,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 9.856,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 10.53,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 10.536,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.55,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 4.691,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 6.337,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 7.402,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.112,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.14,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.115,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.078,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.069,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "primary",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 10,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.319,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.01,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.004,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.003,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.234,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.0,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.007,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.097,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.0,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.076,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.193,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.147,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.095,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.094,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": false,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 9.1,
+        "rtt": 0,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 0.258,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 0.007,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.003,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 0.006,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 0.155,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 0.001,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 0.006,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 0.0,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 0.228,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 0.002,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 0.006,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 0.009,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.231,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.119,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.106,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.085,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.067,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "primary",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.55,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.733,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 6.533,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 8.425,
+              "error": null
+            },
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 14.605,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.258,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 10.624,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 8.031,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 8.052,
+              "error": null
+            },
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 9.949,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 10.495,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.977,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 4.156,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 6.893,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 7.424,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.2,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.119,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.094,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.07,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.066,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    },
+    {
+      "scope": "phone/",
+      "slow": true,
+      "browser": "158.0.8127.0",
+      "controller": "sw.js",
+      "hint": {
+        "downlink": 0.45,
+        "rtt": 250,
+        "type": "4g"
+      },
+      "queries": [
+        {
+          "query": "forget",
+          "seconds": 15.795,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0",
+          "transfers": [
+            {
+              "asset": "p-EH.bin",
+              "bytes": 181952,
+              "expected": 181952,
+              "seconds": 5.061,
+              "error": null
+            },
+            {
+              "asset": "p-EH.json",
+              "bytes": 155754,
+              "expected": 155754,
+              "seconds": 11.086,
+              "error": null
+            },
+            {
+              "asset": "q-02.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 14.35,
+              "error": null
+            },
+            {
+              "asset": "g-EH.bin",
+              "bytes": 476520,
+              "expected": 476520,
+              "seconds": 15.249,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "love",
+          "seconds": 11.054,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9",
+          "transfers": [
+            {
+              "asset": "g-AH.bin",
+              "bytes": 172920,
+              "expected": 172920,
+              "seconds": 7.694,
+              "error": null
+            },
+            {
+              "asset": "q-00.bin",
+              "bytes": 180320,
+              "expected": 180320,
+              "seconds": 9.203,
+              "error": null
+            },
+            {
+              "asset": "p-AH.bin",
+              "bytes": 189760,
+              "expected": 189760,
+              "seconds": 10.233,
+              "error": null
+            },
+            {
+              "asset": "p-AH.json",
+              "bytes": 141996,
+              "expected": 141996,
+              "seconds": 10.529,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "night",
+          "seconds": 7.579,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851",
+          "transfers": [
+            {
+              "asset": "p-AY.json",
+              "bytes": 139585,
+              "expected": 139585,
+              "seconds": 5.03,
+              "error": null
+            },
+            {
+              "asset": "g-AY.bin",
+              "bytes": 173184,
+              "expected": 173184,
+              "seconds": 6.431,
+              "error": null
+            },
+            {
+              "asset": "p-AY.bin",
+              "bytes": 167936,
+              "expected": 167936,
+              "seconds": 7.371,
+              "error": null
+            }
+          ]
+        },
+        {
+          "query": "time",
+          "seconds": 0.106,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4",
+          "transfers": []
+        }
+      ],
+      "offline_queries": [
+        {
+          "query": "forget",
+          "seconds": 0.215,
+          "row_count": 24,
+          "digest": "f617654b2cbe570b4fad414a903921559ea2c73bc14405e114a793e97202c3e0"
+        },
+        {
+          "query": "love",
+          "seconds": 0.16,
+          "row_count": 24,
+          "digest": "a8b796280aee1e8c40d051cc5fae2ce4bc952f57bea68561d3b540851ce043a9"
+        },
+        {
+          "query": "night",
+          "seconds": 0.097,
+          "row_count": 16,
+          "digest": "b13eef2a3ca98a6104b9206c0609a5c48d6e23ecbaf16912347e1ec32605b851"
+        },
+        {
+          "query": "time",
+          "seconds": 0.093,
+          "row_count": 24,
+          "digest": "8190ab09292d0324b55e4179001293b4d751f87eb92cedd91902b8e3e356fea4"
+        }
+      ],
+      "cache": {
+        "g-AH.bin": {
+          "expected": 172920,
+          "bytes": 172920,
+          "verified": true
+        },
+        "g-AY.bin": {
+          "expected": 173184,
+          "bytes": 173184,
+          "verified": true
+        },
+        "g-EH.bin": {
+          "expected": 476520,
+          "bytes": 476520,
+          "verified": true
+        },
+        "p-AH.bin": {
+          "expected": 189760,
+          "bytes": 189760,
+          "verified": true
+        },
+        "p-AH.json": {
+          "expected": 141996,
+          "bytes": 141996,
+          "verified": true
+        },
+        "p-AY.bin": {
+          "expected": 167936,
+          "bytes": 167936,
+          "verified": true
+        },
+        "p-AY.json": {
+          "expected": 139585,
+          "bytes": 139585,
+          "verified": true
+        },
+        "p-EH.bin": {
+          "expected": 181952,
+          "bytes": 181952,
+          "verified": true
+        },
+        "p-EH.json": {
+          "expected": 155754,
+          "bytes": 155754,
+          "verified": true
+        },
+        "q-00.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        },
+        "q-02.bin": {
+          "expected": 180320,
+          "bytes": 180320,
+          "verified": true
+        }
+      },
+      "offline_hint": {
+        "online": false,
+        "controlled": true
+      },
+      "uncached_unavailable": true,
+      "offline_confirmed": true,
+      "external": [],
+      "errors": [],
+      "offline_transfers": 0,
+      "server_denied": 0
+    }
+  ]
+}

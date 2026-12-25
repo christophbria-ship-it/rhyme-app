@@ -307,4 +307,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 250 | 7.15 / 14.9 | Partial P356 — actual diagnostics/header displaced by 72–112 mounted rows and hidden status behind ten saved words; corrected both, preserving writer-first layout and existing panel/state. |
 
-| 251 | 17.94 / 17.96 / 17.99 | Verify serial progressing association transfers with an actual controlling service worker and server-paced link, cached offline replays, exact response membership and no external requests. |
+| 251 | 17.94 / 17.96 / 17.99 | Partial P357 — actual controlling-worker three paired paced repeats; 66 slow transfers, 24 exact fast/slow comparisons, 48 disconnected offline replays; manifest hashes and draft verified. |
+
+| 252 | 9.3 / 9.9 / 14.9 | Audit a fresh cross-format matrix of non-default sound modes, word and phrase inputs, strict/creative and regional settings; isolate and correct genuine differences, preserving exact unaffected evidence. |
