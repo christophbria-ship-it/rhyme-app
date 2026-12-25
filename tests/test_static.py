@@ -16780,3 +16780,81 @@ def test_duel_jewel_documented_variants_p395(browser,site_url,scope):
             }
           }
         }""",entries)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_bounded_ordinary_search_memo_p397(browser,site_url,scope):
+    """Actual UI reuses small deterministic results, never private/dynamic ones."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=hello")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""()=>{document.querySelector('#kind').value='Words';document.querySelector('#range').value='24';
+          window.memoCalls=[];const original=SoundSearch.run;
+          SoundSearch.run=async (word,options)=>{const result=await original(word,options);
+            memoCalls.push({word,kind:options.kind,rows:result.rows.length});return result}
+        }""")
+        def query(word):
+            previous=page.evaluate("memoCalls.length")
+            page.evaluate("""async word=>{
+              const s=document.querySelector('#status'),q=document.querySelector('#q');
+              await new Promise((resolve,reject)=>{
+                const stop=setTimeout(()=>{observer.disconnect();reject(Error('pending search'))},30000);
+                const observer=new MutationObserver(()=>{if(['done','empty','error'].includes(s.dataset.state)){clearTimeout(stop);observer.disconnect();resolve()}});
+                observer.observe(s,{attributes:true,childList:true,subtree:true});
+                q.value=word;q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#f').requestSubmit();
+              });
+            }""",word)
+            state=page.locator("#status").get_attribute("data-state")
+            assert state in ("done","empty")
+            observed=page.evaluate("""()=>({status:document.querySelector('#status').innerText,
+              rows:[...document.querySelectorAll('#results .w')].map(x=>[x.dataset.w,x.innerText,x.closest('li')?.value])})""")
+            return page.evaluate("memoCalls.length")-previous,observed
+        first,rows=query("banjo")
+        assert first==1
+        assert 0<page.evaluate("memoCalls.at(-1).rows")<=512
+        again,repeat=query("banjo")
+        assert again==0 and repeat==rows
+        # The memo stores sound rows, not stale rendered word-bank state.
+        star=page.locator("#results .star").first
+        saved_word=star.get_attribute("data-save")
+        star.tap()
+        expect(star).to_have_attribute("aria-pressed","true")
+        assert query("banjo")[0]==0
+        exact_star=page.locator("#results .star").filter(has_text="★").first
+        assert exact_star.get_attribute("data-save")==saved_word
+        expect(exact_star).to_have_attribute("aria-pressed","true")
+        exact_star.tap()
+        assert query("banjo")[0]==0
+        expect(page.locator("#results .star").first).to_have_attribute("aria-pressed","false")
+        page.evaluate("document.querySelector('#range').value='0'")
+        assert query("banjo")[0]==1
+        page.evaluate("document.querySelector('#range').value='24'")
+        assert query("banjo")== (0,rows)
+        # A cache entry is keyed by every control, bounded to four result sets.
+        for word in ("tickets","motion","fields","light"):
+            assert query(word)[0]==1
+            assert 0<page.evaluate("memoCalls.at(-1).rows")<=512,word
+        assert query("banjo")[0]==1  # evicted, not stale
+        assert query("banjo")[0]==0
+        # Unknown/estimated, large lists, and authored content bypass the cache.
+        assert query("fogret")[0]==query("fogret")[0]==1
+        page.evaluate("document.querySelector('#range').value='100'")
+        assert query("forget")[0]==1
+        assert page.evaluate("memoCalls.at(-1).rows")>512
+        assert query("forget")[0]==1
+        page.evaluate("""()=>{document.querySelector('#kind').value='My lyric lines';
+          document.querySelector('#pad').value='I see the night\\nI want the light';}""")
+        first,old=query("bright");assert first==1
+        page.evaluate("document.querySelector('#pad').value='I lost my sight'")
+        second,new=query("bright");assert second==1 and new!=old
+        assert any("sight" in x[0] for x in new["rows"])
+        page.evaluate("""()=>{document.querySelector('#kind').value='Words';document.querySelector('#range').value='24';}""")
+        query("light")
+        page.evaluate("document.querySelector('#readAs').value='night'")
+        assert query("light")[0]==query("light")[0]==1
+        page.evaluate("""()=>{document.querySelector('#readAs').value='';
+          const select=document.querySelector('#theme');
+          select.value=select.querySelector('optgroup option').value;
+          document.querySelector('#themeToggle').checked=true;}""")
+        assert query("light")[0]==query("light")[0]==1

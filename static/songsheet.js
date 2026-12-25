@@ -568,6 +568,48 @@ window.songSheet = (() => {
     };
     status.append(retry);
   }
+  // Keep a small, page-memory-only cache for known ordinary word-only
+  // searches. Never cache private lyric lines, association/optional-data
+  // results or alternate free-text readings. All controls are part of the key.
+  const ordinarySearchMemo = new Map();
+  let ordinaryMemoDictionary;
+  async function ordinarySearch(word, options, signal) {
+    const eligible = /^[a-z]{2,45}$/i.test(word) &&
+      options.kind === "Words" && options.mode === "Rhymes only" &&
+      !options.theme && !options.emotion && !options.readAs &&
+      !options.connected;
+    if (!eligible) return SoundSearch.run(word, options);
+    await window.ensureDictionary();
+    if (signal.aborted) return null;
+    const dictionary = soundData().W;
+    if (dictionary !== ordinaryMemoDictionary) {
+      ordinarySearchMemo.clear();
+      ordinaryMemoDictionary = dictionary;
+    }
+    const record = dictionary.info.get(word.toLowerCase());
+    if (!record || !["dict", "derived"].includes(record.conf))
+      return SoundSearch.run(word, options);
+    // Lyrics and their performance settings are irrelevant to Words mode
+    // and must never enter the memo key or retained result.
+    const { lyrics, lyricReadings, ...controls } = options;
+    const memoKey = JSON.stringify([word, controls]);
+    if (ordinarySearchMemo.has(memoKey)) {
+      const result = ordinarySearchMemo.get(memoKey);
+      ordinarySearchMemo.delete(memoKey);
+      ordinarySearchMemo.set(memoKey, result);
+      return result;
+    }
+    const result = await SoundSearch.run(word, options);
+    if (!signal.aborted && dictionary === soundData().W &&
+        !result.offline && !result.phraseError && !result.estimated &&
+        !result.missing.length && !result.heldChoices &&
+        result.rows.length > 0 && result.rows.length <= 512) {
+      ordinarySearchMemo.set(memoKey, result);
+      if (ordinarySearchMemo.size > 4)
+        ordinarySearchMemo.delete(ordinarySearchMemo.keys().next().value);
+    }
+    return result;
+  }
   async function find(word, signal, initial = false, targetTab = null) {
     const started = performance.now();
     const resume = returning || (restoreFirst && saved.query === word ? saved : null);
@@ -629,7 +671,7 @@ window.songSheet = (() => {
       // A pad edit or newer search can invalidate the submitted query
       // during dictionary startup. Stop before doing any obsolete scoring.
       if (signal.aborted) return;
-      const data = await SoundSearch.run(word, {
+      const data = await ordinarySearch(word, {
         ...filter,
         kind: rhymeView === "common" ? "Words" : filter.kind,
         lyrics: pad.value,
@@ -637,7 +679,7 @@ window.songSheet = (() => {
         focus: filter.focusSound,
         theme: tToggle.checked ? tSel.value : "",
         only: tOnly.checked,
-      });
+      }, signal);
       if (signal.aborted) return;
       const {
         variants,

@@ -1,0 +1,788 @@
+[
+  {
+    "pair": 1,
+    "variant": "candidate",
+    "heap": {
+      "usedSize": 86143168,
+      "totalSize": 89788416,
+      "embedderHeapUsedSize": 3512944,
+      "backingStorageSize": 369455
+    },
+    "samples": [
+      {
+        "word": "night",
+        "kind": "typical",
+        "state": "done",
+        "ms": 100.4,
+        "visible_rows": 32,
+        "frame_ms": 111.7,
+        "engine": {
+          "word": "night",
+          "ms": 47.5,
+          "rows": 246
+        }
+      },
+      {
+        "word": "forget",
+        "kind": "typical",
+        "state": "done",
+        "ms": 70.2,
+        "visible_rows": 32,
+        "frame_ms": 81.8,
+        "engine": {
+          "word": "forget",
+          "ms": 31,
+          "rows": 180
+        }
+      },
+      {
+        "word": "love",
+        "kind": "typical",
+        "state": "done",
+        "ms": 47.8,
+        "visible_rows": 30,
+        "frame_ms": 58.2,
+        "engine": {
+          "word": "love",
+          "ms": 6,
+          "rows": 30
+        }
+      },
+      {
+        "word": "heart",
+        "kind": "typical",
+        "state": "done",
+        "ms": 54.2,
+        "visible_rows": 32,
+        "frame_ms": 66.1,
+        "engine": {
+          "word": "heart",
+          "ms": 12.199999999254942,
+          "rows": 107
+        }
+      },
+      {
+        "word": "time",
+        "kind": "typical",
+        "state": "done",
+        "ms": 40.9,
+        "visible_rows": 32,
+        "frame_ms": 48.3,
+        "engine": {
+          "word": "time",
+          "ms": 6.699999999254942,
+          "rows": 105
+        }
+      },
+      {
+        "word": "running",
+        "kind": "typical",
+        "state": "done",
+        "ms": 46.2,
+        "visible_rows": 32,
+        "frame_ms": 58.4,
+        "engine": {
+          "word": "running",
+          "ms": 11.300000000745058,
+          "rows": 35
+        }
+      },
+      {
+        "word": "rain",
+        "kind": "typical",
+        "state": "done",
+        "ms": 51.5,
+        "visible_rows": 32,
+        "frame_ms": 62.5,
+        "engine": {
+          "word": "rain",
+          "ms": 20.40000000037253,
+          "rows": 138
+        }
+      },
+      {
+        "word": "light",
+        "kind": "typical",
+        "state": "done",
+        "ms": 52.3,
+        "visible_rows": 32,
+        "frame_ms": 63.4,
+        "engine": {
+          "word": "light",
+          "ms": 14.400000000372529,
+          "rows": 246
+        }
+      },
+      {
+        "word": "break",
+        "kind": "typical",
+        "state": "done",
+        "ms": 45.2,
+        "visible_rows": 32,
+        "frame_ms": 58,
+        "engine": {
+          "word": "break",
+          "ms": 5.700000001117587,
+          "rows": 61
+        }
+      }
+    ],
+    "ui_median": 51.5,
+    "engine_median": 12.199999999254942
+  },
+  {
+    "pair": 1,
+    "variant": "baseline",
+    "heap": {
+      "usedSize": 86107828,
+      "totalSize": 89526272,
+      "embedderHeapUsedSize": 3512344,
+      "backingStorageSize": 367458
+    },
+    "samples": [
+      {
+        "word": "night",
+        "kind": "typical",
+        "state": "done",
+        "ms": 118.9,
+        "visible_rows": 32,
+        "frame_ms": 134,
+        "engine": {
+          "word": "night",
+          "ms": 36.70000000111759,
+          "rows": 246
+        }
+      },
+      {
+        "word": "forget",
+        "kind": "typical",
+        "state": "done",
+        "ms": 111.9,
+        "visible_rows": 32,
+        "frame_ms": 126.2,
+        "engine": {
+          "word": "forget",
+          "ms": 58.5,
+          "rows": 180
+        }
+      },
+      {
+        "word": "love",
+        "kind": "typical",
+        "state": "done",
+        "ms": 42.3,
+        "visible_rows": 30,
+        "frame_ms": 54.5,
+        "engine": {
+          "word": "love",
+          "ms": 4.699999999254942,
+          "rows": 30
+        }
+      },
+      {
+        "word": "heart",
+        "kind": "typical",
+        "state": "done",
+        "ms": 63.1,
+        "visible_rows": 32,
+        "frame_ms": 75.3,
+        "engine": {
+          "word": "heart",
+          "ms": 14.900000000372529,
+          "rows": 107
+        }
+      },
+      {
+        "word": "time",
+        "kind": "typical",
+        "state": "done",
+        "ms": 189,
+        "visible_rows": 32,
+        "frame_ms": 209.3,
+        "engine": {
+          "word": "time",
+          "ms": 17.09999999962747,
+          "rows": 105
+        }
+      },
+      {
+        "word": "running",
+        "kind": "typical",
+        "state": "done",
+        "ms": 70,
+        "visible_rows": 32,
+        "frame_ms": 87,
+        "engine": {
+          "word": "running",
+          "ms": 15.600000001490116,
+          "rows": 35
+        }
+      },
+      {
+        "word": "rain",
+        "kind": "typical",
+        "state": "done",
+        "ms": 60.2,
+        "visible_rows": 32,
+        "frame_ms": 97.5,
+        "engine": {
+          "word": "rain",
+          "ms": 16.800000000745058,
+          "rows": 138
+        }
+      },
+      {
+        "word": "light",
+        "kind": "typical",
+        "state": "done",
+        "ms": 65.1,
+        "visible_rows": 32,
+        "frame_ms": 80.1,
+        "engine": {
+          "word": "light",
+          "ms": 14.300000000745058,
+          "rows": 246
+        }
+      },
+      {
+        "word": "break",
+        "kind": "typical",
+        "state": "done",
+        "ms": 54.2,
+        "visible_rows": 32,
+        "frame_ms": 67.2,
+        "engine": {
+          "word": "break",
+          "ms": 4.599999999627471,
+          "rows": 61
+        }
+      }
+    ],
+    "ui_median": 65.1,
+    "engine_median": 15.600000001490116
+  },
+  {
+    "pair": 2,
+    "variant": "baseline",
+    "heap": {
+      "usedSize": 86109240,
+      "totalSize": 89526272,
+      "embedderHeapUsedSize": 3485216,
+      "backingStorageSize": 367458
+    },
+    "samples": [
+      {
+        "word": "night",
+        "kind": "typical",
+        "state": "done",
+        "ms": 102.7,
+        "visible_rows": 32,
+        "frame_ms": 120.5,
+        "engine": {
+          "word": "night",
+          "ms": 29.800000000745058,
+          "rows": 246
+        }
+      },
+      {
+        "word": "forget",
+        "kind": "typical",
+        "state": "done",
+        "ms": 152.5,
+        "visible_rows": 32,
+        "frame_ms": 172.1,
+        "engine": {
+          "word": "forget",
+          "ms": 45.5,
+          "rows": 180
+        }
+      },
+      {
+        "word": "love",
+        "kind": "typical",
+        "state": "done",
+        "ms": 65.6,
+        "visible_rows": 30,
+        "frame_ms": 89.6,
+        "engine": {
+          "word": "love",
+          "ms": 5.199999999254942,
+          "rows": 30
+        }
+      },
+      {
+        "word": "heart",
+        "kind": "typical",
+        "state": "done",
+        "ms": 103.4,
+        "visible_rows": 32,
+        "frame_ms": 120.3,
+        "engine": {
+          "word": "heart",
+          "ms": 20,
+          "rows": 107
+        }
+      },
+      {
+        "word": "time",
+        "kind": "typical",
+        "state": "done",
+        "ms": 85.3,
+        "visible_rows": 32,
+        "frame_ms": 103.3,
+        "engine": {
+          "word": "time",
+          "ms": 9.399999998509884,
+          "rows": 105
+        }
+      },
+      {
+        "word": "running",
+        "kind": "typical",
+        "state": "done",
+        "ms": 67.9,
+        "visible_rows": 32,
+        "frame_ms": 102.2,
+        "engine": {
+          "word": "running",
+          "ms": 21.700000001117587,
+          "rows": 35
+        }
+      },
+      {
+        "word": "rain",
+        "kind": "typical",
+        "state": "done",
+        "ms": 96,
+        "visible_rows": 32,
+        "frame_ms": 112.6,
+        "engine": {
+          "word": "rain",
+          "ms": 30.699999999254942,
+          "rows": 138
+        }
+      },
+      {
+        "word": "light",
+        "kind": "typical",
+        "state": "done",
+        "ms": 74.9,
+        "visible_rows": 32,
+        "frame_ms": 91.5,
+        "engine": {
+          "word": "light",
+          "ms": 21.59999999962747,
+          "rows": 246
+        }
+      },
+      {
+        "word": "break",
+        "kind": "typical",
+        "state": "done",
+        "ms": 49.6,
+        "visible_rows": 32,
+        "frame_ms": 66.2,
+        "engine": {
+          "word": "break",
+          "ms": 3.899999998509884,
+          "rows": 61
+        }
+      }
+    ],
+    "ui_median": 85.3,
+    "engine_median": 21.59999999962747
+  },
+  {
+    "pair": 2,
+    "variant": "candidate",
+    "heap": {
+      "usedSize": 86161604,
+      "totalSize": 89526272,
+      "embedderHeapUsedSize": 3540744,
+      "backingStorageSize": 369455
+    },
+    "samples": [
+      {
+        "word": "night",
+        "kind": "typical",
+        "state": "done",
+        "ms": 74.5,
+        "visible_rows": 32,
+        "frame_ms": 86.8,
+        "engine": {
+          "word": "night",
+          "ms": 24,
+          "rows": 246
+        }
+      },
+      {
+        "word": "forget",
+        "kind": "typical",
+        "state": "done",
+        "ms": 86.2,
+        "visible_rows": 32,
+        "frame_ms": 111.2,
+        "engine": {
+          "word": "forget",
+          "ms": 40.40000000037253,
+          "rows": 180
+        }
+      },
+      {
+        "word": "love",
+        "kind": "typical",
+        "state": "done",
+        "ms": 44.4,
+        "visible_rows": 30,
+        "frame_ms": 67.3,
+        "engine": {
+          "word": "love",
+          "ms": 4.099999999627471,
+          "rows": 30
+        }
+      },
+      {
+        "word": "heart",
+        "kind": "typical",
+        "state": "done",
+        "ms": 64.2,
+        "visible_rows": 32,
+        "frame_ms": 77.4,
+        "engine": {
+          "word": "heart",
+          "ms": 14,
+          "rows": 107
+        }
+      },
+      {
+        "word": "time",
+        "kind": "typical",
+        "state": "done",
+        "ms": 47.9,
+        "visible_rows": 32,
+        "frame_ms": 68.9,
+        "engine": {
+          "word": "time",
+          "ms": 6.900000000372529,
+          "rows": 105
+        }
+      },
+      {
+        "word": "running",
+        "kind": "typical",
+        "state": "done",
+        "ms": 63.5,
+        "visible_rows": 32,
+        "frame_ms": 81.8,
+        "engine": {
+          "word": "running",
+          "ms": 13.399999998509884,
+          "rows": 35
+        }
+      },
+      {
+        "word": "rain",
+        "kind": "typical",
+        "state": "done",
+        "ms": 45,
+        "visible_rows": 32,
+        "frame_ms": 59.9,
+        "engine": {
+          "word": "rain",
+          "ms": 15.199999999254942,
+          "rows": 138
+        }
+      },
+      {
+        "word": "light",
+        "kind": "typical",
+        "state": "done",
+        "ms": 43.8,
+        "visible_rows": 32,
+        "frame_ms": 59.2,
+        "engine": {
+          "word": "light",
+          "ms": 11,
+          "rows": 246
+        }
+      },
+      {
+        "word": "break",
+        "kind": "typical",
+        "state": "done",
+        "ms": 39.3,
+        "visible_rows": 32,
+        "frame_ms": 52.1,
+        "engine": {
+          "word": "break",
+          "ms": 4.700000001117587,
+          "rows": 61
+        }
+      }
+    ],
+    "ui_median": 47.9,
+    "engine_median": 13.399999998509884
+  },
+  {
+    "pair": 3,
+    "variant": "candidate",
+    "heap": {
+      "usedSize": 86160100,
+      "totalSize": 89788416,
+      "embedderHeapUsedSize": 3532528,
+      "backingStorageSize": 369455
+    },
+    "samples": [
+      {
+        "word": "night",
+        "kind": "typical",
+        "state": "done",
+        "ms": 100.2,
+        "visible_rows": 32,
+        "frame_ms": 121.7,
+        "engine": {
+          "word": "night",
+          "ms": 27.199999999254942,
+          "rows": 246
+        }
+      },
+      {
+        "word": "forget",
+        "kind": "typical",
+        "state": "done",
+        "ms": 106.1,
+        "visible_rows": 32,
+        "frame_ms": 119.1,
+        "engine": {
+          "word": "forget",
+          "ms": 53.5,
+          "rows": 180
+        }
+      },
+      {
+        "word": "love",
+        "kind": "typical",
+        "state": "done",
+        "ms": 62.8,
+        "visible_rows": 30,
+        "frame_ms": 76.7,
+        "engine": {
+          "word": "love",
+          "ms": 6.800000000745058,
+          "rows": 30
+        }
+      },
+      {
+        "word": "heart",
+        "kind": "typical",
+        "state": "done",
+        "ms": 73.6,
+        "visible_rows": 32,
+        "frame_ms": 88.8,
+        "engine": {
+          "word": "heart",
+          "ms": 15.300000000745058,
+          "rows": 107
+        }
+      },
+      {
+        "word": "time",
+        "kind": "typical",
+        "state": "done",
+        "ms": 168.1,
+        "visible_rows": 32,
+        "frame_ms": 176.5,
+        "engine": {
+          "word": "time",
+          "ms": 20.90000000037253,
+          "rows": 105
+        }
+      },
+      {
+        "word": "running",
+        "kind": "typical",
+        "state": "done",
+        "ms": 74.6,
+        "visible_rows": 32,
+        "frame_ms": 90,
+        "engine": {
+          "word": "running",
+          "ms": 20.40000000037253,
+          "rows": 35
+        }
+      },
+      {
+        "word": "rain",
+        "kind": "typical",
+        "state": "done",
+        "ms": 75.7,
+        "visible_rows": 32,
+        "frame_ms": 96.1,
+        "engine": {
+          "word": "rain",
+          "ms": 16.700000001117587,
+          "rows": 138
+        }
+      },
+      {
+        "word": "light",
+        "kind": "typical",
+        "state": "done",
+        "ms": 41.4,
+        "visible_rows": 32,
+        "frame_ms": 59.4,
+        "engine": {
+          "word": "light",
+          "ms": 13,
+          "rows": 246
+        }
+      },
+      {
+        "word": "break",
+        "kind": "typical",
+        "state": "done",
+        "ms": 60.7,
+        "visible_rows": 32,
+        "frame_ms": 73.5,
+        "engine": {
+          "word": "break",
+          "ms": 6.5,
+          "rows": 61
+        }
+      }
+    ],
+    "ui_median": 74.6,
+    "engine_median": 16.700000001117587
+  },
+  {
+    "pair": 3,
+    "variant": "baseline",
+    "heap": {
+      "usedSize": 86096008,
+      "totalSize": 89788416,
+      "embedderHeapUsedSize": 3562488,
+      "backingStorageSize": 367458
+    },
+    "samples": [
+      {
+        "word": "night",
+        "kind": "typical",
+        "state": "done",
+        "ms": 84,
+        "visible_rows": 32,
+        "frame_ms": 100.1,
+        "engine": {
+          "word": "night",
+          "ms": 31.799999998882413,
+          "rows": 246
+        }
+      },
+      {
+        "word": "forget",
+        "kind": "typical",
+        "state": "done",
+        "ms": 72.2,
+        "visible_rows": 32,
+        "frame_ms": 82.5,
+        "engine": {
+          "word": "forget",
+          "ms": 37.09999999962747,
+          "rows": 180
+        }
+      },
+      {
+        "word": "love",
+        "kind": "typical",
+        "state": "done",
+        "ms": 45.2,
+        "visible_rows": 30,
+        "frame_ms": 58.5,
+        "engine": {
+          "word": "love",
+          "ms": 6.299999998882413,
+          "rows": 30
+        }
+      },
+      {
+        "word": "heart",
+        "kind": "typical",
+        "state": "done",
+        "ms": 54.8,
+        "visible_rows": 32,
+        "frame_ms": 68.1,
+        "engine": {
+          "word": "heart",
+          "ms": 11.800000000745058,
+          "rows": 107
+        }
+      },
+      {
+        "word": "time",
+        "kind": "typical",
+        "state": "done",
+        "ms": 52,
+        "visible_rows": 32,
+        "frame_ms": 63.7,
+        "engine": {
+          "word": "time",
+          "ms": 14.5,
+          "rows": 105
+        }
+      },
+      {
+        "word": "running",
+        "kind": "typical",
+        "state": "done",
+        "ms": 46.6,
+        "visible_rows": 32,
+        "frame_ms": 59.3,
+        "engine": {
+          "word": "running",
+          "ms": 13.299999998882413,
+          "rows": 35
+        }
+      },
+      {
+        "word": "rain",
+        "kind": "typical",
+        "state": "done",
+        "ms": 81.1,
+        "visible_rows": 32,
+        "frame_ms": 110.8,
+        "engine": {
+          "word": "rain",
+          "ms": 35.30000000074506,
+          "rows": 138
+        }
+      },
+      {
+        "word": "light",
+        "kind": "typical",
+        "state": "done",
+        "ms": 47.7,
+        "visible_rows": 32,
+        "frame_ms": 58.5,
+        "engine": {
+          "word": "light",
+          "ms": 14,
+          "rows": 246
+        }
+      },
+      {
+        "word": "break",
+        "kind": "typical",
+        "state": "done",
+        "ms": 41.4,
+        "visible_rows": 32,
+        "frame_ms": 54.1,
+        "engine": {
+          "word": "break",
+          "ms": 5.599999999627471,
+          "rows": 61
+        }
+      }
+    ],
+    "ui_median": 52,
+    "engine_median": 14
+  }
+]
