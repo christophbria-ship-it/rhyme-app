@@ -6930,5 +6930,224 @@
     "alternate_phones": [
       "P OW1 S S IY2 Z AH0 N"
     ]
+  },
+  "footballers": {
+    "phones": "F UH1 T B AO2 L ER0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Sport",
+    "meaning": "People who play football.",
+    "source": "Merriam-Webster; footballer reading and voiced plural",
+    "url": "https://www.merriam-webster.com/dictionary/football"
+  },
+  "ebooks": {
+    "phones": "IY1 B UH0 K S",
+    "pos": [
+      "n"
+    ],
+    "register": "Publishing",
+    "meaning": "Books available in an electronic format.",
+    "source": "Cambridge Dictionary; CMUdict ebook and voiceless plural",
+    "url": "https://dictionary.cambridge.org/dictionary/english/e-book"
+  },
+  "gif": {
+    "phones": "G IH1 F",
+    "pos": [
+      "n"
+    ],
+    "register": "Technology · acronym",
+    "meaning": "A digital image format or an image encoded in it.",
+    "source": "Merriam-Webster; both documented acronym readings",
+    "url": "https://www.merriam-webster.com/dictionary/gif",
+    "alternate_phones": [
+      "JH IH1 F"
+    ]
+  },
+  "gifs": {
+    "phones": "G IH1 F S",
+    "pos": [
+      "n"
+    ],
+    "register": "Technology · acronym",
+    "meaning": "Digital images in the GIF format.",
+    "source": "Merriam-Webster; documented plural; voiceless plural",
+    "url": "https://www.merriam-webster.com/dictionary/gif",
+    "alternate_phones": [
+      "JH IH1 F S"
+    ]
+  },
+  "remixes": {
+    "phones": "R IY1 M IH0 K S IH0 Z",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Music term",
+    "meaning": "New mixes of existing recordings, or the act of mixing them again.",
+    "source": "Merriam-Webster; CMUdict noun and verb stress; sibilant plural",
+    "url": "https://www.merriam-webster.com/dictionary/remix",
+    "alternate_phones": [
+      "R IY2 M IH1 K S IH0 Z"
+    ]
+  },
+  "remixed": {
+    "phones": "R IY2 M IH1 K S T",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Music term",
+    "meaning": "Mixed again from existing recorded material.",
+    "source": "Merriam-Webster; CMUdict verb stress; voiceless past tense",
+    "url": "https://www.merriam-webster.com/dictionary/remix"
+  },
+  "shortlist": {
+    "phones": "SH AO1 R T L IH0 S T",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "General English",
+    "meaning": "A final smaller group of candidates; to put someone or something on that list.",
+    "source": "Cambridge Dictionary; recorded American baseline",
+    "url": "https://dictionary.cambridge.org/dictionary/english/shortlist"
+  },
+  "shortlisted": {
+    "phones": "SH AO1 R T L IH0 S T IH0 D",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Selected for a smaller final set of candidates.",
+    "source": "Cambridge Dictionary; regular past ending after T",
+    "url": "https://dictionary.cambridge.org/dictionary/english/shortlist"
+  },
+  "midfielders": {
+    "phones": "M IH2 D F IY1 L D ER0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Sport",
+    "meaning": "Players positioned in the middle portion of the field.",
+    "source": "Cambridge Dictionary; CMUdict both readings; voiced plural",
+    "url": "https://dictionary.cambridge.org/dictionary/english/midfielder",
+    "alternate_phones": [
+      "M IH2 D F IY1 L D AH0 Z"
+    ]
+  },
+  "motorway": {
+    "phones": "M OW1 T ER0 W EY2",
+    "pos": [
+      "n"
+    ],
+    "register": "British English",
+    "meaning": "A high-speed divided road designed for motor traffic.",
+    "source": "Merriam-Webster; recorded American baseline",
+    "url": "https://www.merriam-webster.com/dictionary/motorway"
+  },
+  "motorways": {
+    "phones": "M OW1 T ER0 W EY2 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "British English",
+    "meaning": "High-speed divided roads for motor traffic.",
+    "source": "Merriam-Webster; voiced plural",
+    "url": "https://www.merriam-webster.com/dictionary/motorway"
+  },
+  "tumours": {
+    "phones": "T UW1 M ER0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Abnormal masses of tissue.",
+    "source": "Cambridge Dictionary; verified tumour/CMUdict tumor; voiced plural",
+    "url": "https://dictionary.cambridge.org/dictionary/english/tumour"
+  },
+  "remaster": {
+    "phones": "R IY2 M AE1 S T ER0",
+    "pos": [
+      "v",
+      "n"
+    ],
+    "register": "Music / audio",
+    "meaning": "Make a new master recording from earlier recorded material.",
+    "source": "Cambridge Dictionary; recorded American baseline",
+    "url": "https://dictionary.cambridge.org/dictionary/english/remaster"
+  },
+  "remastering": {
+    "phones": "R IY2 M AE1 S T ER0 IH0 NG",
+    "pos": [
+      "v",
+      "n"
+    ],
+    "register": "Music / audio",
+    "meaning": "Creating a new master from recorded material.",
+    "source": "Cambridge Dictionary; regular -ing ending",
+    "url": "https://dictionary.cambridge.org/dictionary/english/remaster"
+  },
+  "rebrand": {
+    "phones": "R IY2 B R AE1 N D",
+    "pos": [
+      "v"
+    ],
+    "register": "Business",
+    "meaning": "Change the public identity or branding of something.",
+    "source": "Cambridge Dictionary; recorded American baseline",
+    "url": "https://dictionary.cambridge.org/dictionary/english/rebrand"
+  },
+  "rebranding": {
+    "phones": "R IY2 B R AE1 N D IH0 NG",
+    "pos": [
+      "v",
+      "n"
+    ],
+    "register": "Business",
+    "meaning": "Changing the public identity or branding of something.",
+    "source": "Cambridge Dictionary; recorded American baseline",
+    "url": "https://dictionary.cambridge.org/dictionary/english/rebranding"
+  },
+  "artefact": {
+    "phones": "AA1 R T AH0 F AE2 K T",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "A human-made object, or an effect produced by a process.",
+    "source": "Cambridge Dictionary; CMUdict artifact spelling equivalent",
+    "url": "https://dictionary.cambridge.org/dictionary/english/artefact"
+  },
+  "artefacts": {
+    "phones": "AA1 R T AH0 F AE2 K T S",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Human-made objects or effects produced by a process.",
+    "source": "Cambridge Dictionary; CMUdict artifacts spelling equivalent",
+    "url": "https://dictionary.cambridge.org/dictionary/english/artefact"
+  },
+  "organiser": {
+    "phones": "AO1 R G AH0 N AY2 Z ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Someone or something that arranges events or materials.",
+    "source": "Cambridge Dictionary; CMUdict organizer spelling equivalent",
+    "url": "https://dictionary.cambridge.org/dictionary/english/organizer"
+  },
+  "criticising": {
+    "phones": "K R IH1 T IH0 S AY2 Z IH0 NG",
+    "pos": [
+      "v"
+    ],
+    "register": "British spelling · American baseline pronunciation",
+    "meaning": "Expressing disapproval or evaluating critically.",
+    "source": "Cambridge Dictionary; verified criticise/CMUdict criticize; -ing ending",
+    "url": "https://dictionary.cambridge.org/dictionary/english/criticizing"
   }
 }

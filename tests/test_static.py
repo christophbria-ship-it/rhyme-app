@@ -12317,6 +12317,8 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
     assert set(review_deltas)=={6}
     british_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p275-delta.json").read_text()) if r["format"]==fmt}
     assert set(british_deltas)=={5}
+    inflection_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p279-delta.json").read_text()) if r["format"]==fmt}
+    assert set(inflection_deltas)=={0,2,3,5,12}
     with browser.new_context(viewport={"width":320,"height":780},service_workers="block") as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
@@ -12330,6 +12332,19 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
             return out;
         }""",pages)
         for index,(observed,expected) in enumerate(zip(result,reference["rows"],strict=True)):
+            inflection=inflection_deltas.get(index)
+            if inflection:
+                assert inflection["query"]==expected["query"] and inflection["options"]==expected["options"]
+                prior=british_deltas.get(index)
+                assert inflection["before"]==(prior["after"] if prior else expected["count"])
+                assert inflection["original_digest"]==(prior["current_digest"] if prior else expected["sha256"])
+                assert not inflection["prior_rows"]
+                inserted=inflection["current_rows"]
+                assert [r["row"][0] for r in inserted]==["criticising" if index==5 else "remastering"]
+                assert len(observed)==inflection["after"] and all(observed[r["index"]]==r["row"] for r in inserted)
+                assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==inflection["current_digest"]
+                positions={r["index"] for r in inserted}
+                observed=[r for j,r in enumerate(observed) if j not in positions]
             british=british_deltas.get(index)
             if british:
                 assert british["query"]==expected["query"] and british["options"]==expected["options"]
@@ -13164,4 +13179,35 @@ def test_common_source_reviewed_readings_p276(browser,site_url,scope):
             if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
           if((await exact("smoothie")).includes("movie")||(await exact("movie")).includes("smoothie"))throw Error("False smoothie/movie rhyme");
           if(verifiedResultWord("atleast")||verifiedResultWord("lmao"))throw Error("Unverified form admitted");
+        }""",rows)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_regular_inflections_p279(browser,site_url,scope):
+    from pathlib import Path
+    rows=json.loads((Path(ROOT)/"docs/inflections-p279.json").read_text())
+    assert len(rows)==20
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=gif")
+        expect(page.locator("#status strong")).to_have_text("gif",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async rows=>{
+          const {W,verifiedResultWord}=soundData();
+          for(const row of rows){
+            const w=row.word,item=W.info.get(w),source=W.lex.reviewedWords.get(w);
+            if(item.conf!=="dict"||item.freq!==row.freq||!verifiedResultWord(w)||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(row.phones)||
+              source?.url!==row.url||!source?.meaning)throw Error("Missing reviewed reading "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return result.rows.map(r=>r.word);
+          }
+          for(const [a,b] of [["gif","cliff"],["gifs","riffs"],["remixed","fixed"],["remixes","mixes"],
+              ["remaster","master"],["remastering","mastering"],["rebrand","brand"],["rebranding","branding"],
+              ["artefacts","artifacts"],["criticising","criticizing"],["tumours","tumors"]])
+            if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
+          if(verifiedResultWord("atleast"))throw Error("Unverified spelling admitted");
         }""",rows)

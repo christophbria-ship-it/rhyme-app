@@ -1,0 +1,245 @@
+[
+  {
+    "word": "footballers",
+    "prior": [
+      "F UH1 T B AH2 L ER0 Z"
+    ],
+    "phones": [
+      "F UH1 T B AO2 L ER0 Z"
+    ],
+    "freq": 3.45,
+    "url": "https://www.merriam-webster.com/dictionary/football",
+    "method": "footballer reading and voiced plural"
+  },
+  {
+    "word": "ebooks",
+    "prior": [
+      "EH1 B OW0 K S"
+    ],
+    "phones": [
+      "IY1 B UH0 K S"
+    ],
+    "freq": 3.36,
+    "url": "https://dictionary.cambridge.org/dictionary/english/e-book",
+    "method": "CMUdict ebook and voiceless plural"
+  },
+  {
+    "word": "gif",
+    "prior": null,
+    "phones": [
+      "G IH1 F",
+      "JH IH1 F"
+    ],
+    "freq": 3.9,
+    "url": "https://www.merriam-webster.com/dictionary/gif",
+    "method": "both documented acronym readings",
+    "frequency_source": "existing zipf.tsv"
+  },
+  {
+    "word": "gifs",
+    "prior": [
+      "G IH1 F S"
+    ],
+    "phones": [
+      "G IH1 F S",
+      "JH IH1 F S"
+    ],
+    "freq": 3.38,
+    "url": "https://www.merriam-webster.com/dictionary/gif",
+    "method": "documented plural; voiceless plural"
+  },
+  {
+    "word": "remixes",
+    "prior": [
+      "R IY0 M IH1 K S IH0 Z"
+    ],
+    "phones": [
+      "R IY1 M IH0 K S IH0 Z",
+      "R IY2 M IH1 K S IH0 Z"
+    ],
+    "freq": 3.09,
+    "url": "https://www.merriam-webster.com/dictionary/remix",
+    "method": "CMUdict noun and verb stress; sibilant plural"
+  },
+  {
+    "word": "remixed",
+    "prior": [
+      "R IY0 M IH1 K S T"
+    ],
+    "phones": [
+      "R IY2 M IH1 K S T"
+    ],
+    "freq": 2.87,
+    "url": "https://www.merriam-webster.com/dictionary/remix",
+    "method": "CMUdict verb stress; voiceless past tense"
+  },
+  {
+    "word": "shortlist",
+    "prior": [
+      "SH AO1 R T L IH2 S T"
+    ],
+    "phones": [
+      "SH AO1 R T L IH0 S T"
+    ],
+    "freq": 3.07,
+    "url": "https://dictionary.cambridge.org/dictionary/english/shortlist",
+    "method": "recorded American baseline"
+  },
+  {
+    "word": "shortlisted",
+    "prior": [
+      "SH AO1 R T AH0 L S T IH0 D S"
+    ],
+    "phones": [
+      "SH AO1 R T L IH0 S T IH0 D"
+    ],
+    "freq": 3.16,
+    "url": "https://dictionary.cambridge.org/dictionary/english/shortlist",
+    "method": "regular past ending after T"
+  },
+  {
+    "word": "midfielders",
+    "prior": [
+      "M IH1 D F IY2 L ER0 Z"
+    ],
+    "phones": [
+      "M IH2 D F IY1 L D ER0 Z",
+      "M IH2 D F IY1 L D AH0 Z"
+    ],
+    "freq": 3.2,
+    "url": "https://dictionary.cambridge.org/dictionary/english/midfielder",
+    "method": "CMUdict both readings; voiced plural"
+  },
+  {
+    "word": "motorway",
+    "prior": [
+      "M OW2 T ER0 W EY1"
+    ],
+    "phones": [
+      "M OW1 T ER0 W EY2"
+    ],
+    "freq": 3.46,
+    "url": "https://www.merriam-webster.com/dictionary/motorway",
+    "method": "recorded American baseline"
+  },
+  {
+    "word": "motorways",
+    "prior": [
+      "M OW1 T ER0 W EY2 Z"
+    ],
+    "phones": [
+      "M OW1 T ER0 W EY2 Z"
+    ],
+    "freq": 2.85,
+    "url": "https://www.merriam-webster.com/dictionary/motorway",
+    "method": "voiced plural"
+  },
+  {
+    "word": "tumours",
+    "prior": [
+      "T UW1 M ER0 Z"
+    ],
+    "phones": [
+      "T UW1 M ER0 Z"
+    ],
+    "freq": 3.1,
+    "url": "https://dictionary.cambridge.org/dictionary/english/tumour",
+    "method": "verified tumour/CMUdict tumor; voiced plural"
+  },
+  {
+    "word": "remaster",
+    "prior": [
+      "R IY0 M AE1 S T ER0"
+    ],
+    "phones": [
+      "R IY2 M AE1 S T ER0"
+    ],
+    "freq": 2.7,
+    "url": "https://dictionary.cambridge.org/dictionary/english/remaster",
+    "method": "recorded American baseline"
+  },
+  {
+    "word": "remastering",
+    "prior": [
+      "R IY0 M AE1 S T ER0 IH0 NG"
+    ],
+    "phones": [
+      "R IY2 M AE1 S T ER0 IH0 NG"
+    ],
+    "freq": 2.08,
+    "url": "https://dictionary.cambridge.org/dictionary/english/remaster",
+    "method": "regular -ing ending"
+  },
+  {
+    "word": "rebrand",
+    "prior": [
+      "R IY0 B R AE1 N D"
+    ],
+    "phones": [
+      "R IY2 B R AE1 N D"
+    ],
+    "freq": 2.89,
+    "url": "https://dictionary.cambridge.org/dictionary/english/rebrand",
+    "method": "recorded American baseline"
+  },
+  {
+    "word": "rebranding",
+    "prior": [
+      "R IY0 B R EY1 N D IH0 NG"
+    ],
+    "phones": [
+      "R IY2 B R AE1 N D IH0 NG"
+    ],
+    "freq": 2.88,
+    "url": "https://dictionary.cambridge.org/dictionary/english/rebranding",
+    "method": "recorded American baseline"
+  },
+  {
+    "word": "artefact",
+    "prior": [
+      "AA1 R T AH0 F AE2 K T"
+    ],
+    "phones": [
+      "AA1 R T AH0 F AE2 K T"
+    ],
+    "freq": 2.7,
+    "url": "https://dictionary.cambridge.org/dictionary/english/artefact",
+    "method": "CMUdict artifact spelling equivalent"
+  },
+  {
+    "word": "artefacts",
+    "prior": [
+      "AA1 R T AH0 F AA2 K T S"
+    ],
+    "phones": [
+      "AA1 R T AH0 F AE2 K T S"
+    ],
+    "freq": 3.19,
+    "url": "https://dictionary.cambridge.org/dictionary/english/artefact",
+    "method": "CMUdict artifacts spelling equivalent"
+  },
+  {
+    "word": "organiser",
+    "prior": [
+      "AO1 R G AH0 N AY2 Z ER0"
+    ],
+    "phones": [
+      "AO1 R G AH0 N AY2 Z ER0"
+    ],
+    "freq": 3.11,
+    "url": "https://dictionary.cambridge.org/dictionary/english/organizer",
+    "method": "CMUdict organizer spelling equivalent"
+  },
+  {
+    "word": "criticising",
+    "prior": [
+      "K R IH1 T AH0 S AY2 Z IH0 NG"
+    ],
+    "phones": [
+      "K R IH1 T IH0 S AY2 Z IH0 NG"
+    ],
+    "freq": 3.09,
+    "url": "https://dictionary.cambridge.org/dictionary/english/criticizing",
+    "method": "verified criticise/CMUdict criticize; -ing ending"
+  }
+]
