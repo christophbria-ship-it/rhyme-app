@@ -1,0 +1,288 @@
+{
+  "parent": "23c977ad51ada1acf3df3e763b52c398b3779e5f",
+  "scope": "Fresh 12-case P363 complete response oracle, original P363 and P365 reversible evidence preserved. Two source-confirmed English terms added.",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67920,
+      "candidate_rows": 67922,
+      "changed": [
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11605,
+          "after": 11606,
+          "old_digest": "9a6de27d6b8b382a2af1206b61fd95f164e904a771002816d97086e18fcff40e",
+          "new_digest": "e9038797db8f7f91c84cc3f453db4b67cc7227cc28a092271ab5bf71f1fbd660",
+          "added": [
+            {
+              "index": 7992,
+              "row": [
+                "amaro",
+                86,
+                89.24,
+                "Sustained vowel",
+                [
+                  "AA0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "AA0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 97,
+          "q": "read",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "before": 4398,
+          "after": 4399,
+          "old_digest": "1c9ecd70c7cc8129379885a9643a40325dbd65572b363ca4595ed08d9faae4a8",
+          "new_digest": "b72795ec2066c2442bd5180e2a2f0291d5515da034c0d80c69e898c9c3cdfd6a",
+          "added": [
+            {
+              "index": 3471,
+              "row": [
+                "indochinese",
+                86,
+                88.808,
+                "Sustained vowel",
+                [
+                  "IH2",
+                  "N",
+                  "D",
+                  "OW0",
+                  "CH",
+                  "AY2",
+                  "N",
+                  "IY1",
+                  "Z"
+                ],
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                [
+                  "IH2",
+                  "N",
+                  "D",
+                  "OW0",
+                  "CH",
+                  "AY2",
+                  "N",
+                  "IY1",
+                  "Z"
+                ],
+                4,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67920,
+      "candidate_rows": 67922,
+      "changed": [
+        {
+          "index": 88,
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "before": 11605,
+          "after": 11606,
+          "old_digest": "9a6de27d6b8b382a2af1206b61fd95f164e904a771002816d97086e18fcff40e",
+          "new_digest": "e9038797db8f7f91c84cc3f453db4b67cc7227cc28a092271ab5bf71f1fbd660",
+          "added": [
+            {
+              "index": 7992,
+              "row": [
+                "amaro",
+                86,
+                89.24,
+                "Sustained vowel",
+                [
+                  "AA0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "AA0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW0"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "index": 97,
+          "q": "read",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "before": 4398,
+          "after": 4399,
+          "old_digest": "1c9ecd70c7cc8129379885a9643a40325dbd65572b363ca4595ed08d9faae4a8",
+          "new_digest": "b72795ec2066c2442bd5180e2a2f0291d5515da034c0d80c69e898c9c3cdfd6a",
+          "added": [
+            {
+              "index": 3471,
+              "row": [
+                "indochinese",
+                86,
+                88.808,
+                "Sustained vowel",
+                [
+                  "IH2",
+                  "N",
+                  "D",
+                  "OW0",
+                  "CH",
+                  "AY2",
+                  "N",
+                  "IY1",
+                  "Z"
+                ],
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                [
+                  "IH2",
+                  "N",
+                  "D",
+                  "OW0",
+                  "CH",
+                  "AY2",
+                  "N",
+                  "IY1",
+                  "Z"
+                ],
+                4,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ]
+    }
+  }
+}

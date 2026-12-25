@@ -327,4 +327,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 260 | 12.39 / 14.9 / 14.17 | Partial P366 — real clock discrepancy reproduced, exact hosted pattern injected in HTTP and flagged without hiding raw measurements; 63+6000 canonical paired responses exact, all API/server browser tests pass. Full local stress cold p99 remains adverse, narrow pairs retained. |
 
-| 261 | 9.3 / 9.9 / 17.99 | Continue the actual P365 high-rank unclassified lexical lead inventory: verify technical acronyms/proper names separately from legitimate compounds and ordinary words; retain ambiguous forms and real slang, exact data and ranking controls. |
+| 261 | 9.3 / 9.9 / 17.99 | Partial P367 — 15 source-backed names, 25 default occurrences removed, all 15 available opt-in; six legitimate terms; 128 line/64 rhyme paired cases exact both formats, 355 remaining unclassified leads; two legitimate Singing oracle additions strictly reversible. |
+
+| 262 | 9.3 / 9.9 / 14.9 | Reproduce and correct only actual documented space/hyphen self-match equivalence; preserve valid homophones, distinct compounds, exact phonetics, typed lyric text and both format behavior. |

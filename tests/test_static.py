@@ -15655,6 +15655,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p365.json").read_text())["formats"]["phone" if scope else "primary"]
     deltas={d["index"]:d for d in reviewed["changed"]}
     assert set(deltas)=={88}  # the source-confirmed proper names in merged cot
+    reviewed_p367=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p367.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p367={d["index"]:d for d in reviewed_p367["changed"]}
+    assert set(delta_p367)=={88,97}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15666,7 +15669,21 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
               return {metadata:{variants:r.variants,last:r.last,performedLast:r.performedLast,missing:r.missing,estimated:r.estimated,informal:r.informal,openingMissing:r.openingMissing,phraseError:r.phraseError},
                 rows:r.rows.map(x=>[x.word,x.strength,x.score,x.type,x.raw,x.adjustedQuery,x.adjustedWord,x.syl,x.m,x.shared,x.on,x.opening||"",!!x.regional,!!x.variant,!!x.fragment,!!x.abbreviation,!!x.vocalExpression,x.genreWord||"",x.dropped||"",x.original])};
             }""",case)
+            newer=delta_p367.get(case["index"])
             delta=deltas.get(case["index"])
+            if newer:
+                expected_count=delta["after"] if delta else case["count"]
+                expected_digest=delta["new_digest"] if delta else case["digest"]
+                assert (newer["q"],newer["options"],newer["before"],newer["old_digest"])==(case["q"],case["options"],expected_count,expected_digest)
+                assert len(r["rows"])==newer["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newer["new_digest"]
+                assert not newer["modified"] and not newer["removed"]
+                assert {e["row"][0] for e in newer["added"]}==({88:{"amaro"},97:{"indochinese"}}[case["index"]])
+                for entry in sorted(newer["added"],key=lambda x:x["index"],reverse=True):
+                    assert r["rows"][entry["index"]]==entry["row"]
+                    r["rows"].pop(entry["index"])
+                assert len(r["rows"])==newer["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newer["old_digest"]
             if delta:
                 assert (delta["q"],delta["options"],delta["before"],delta["old_digest"])==(case["q"],case["options"],case["count"],case["digest"])
                 assert len(r["rows"])==delta["after"]
@@ -15721,3 +15738,52 @@ def test_source_reviewed_new_name_and_word_quality_p365(browser,site_url,scope):
           }
           if(W.lex.reviewedWords.has('eastern-west')||W.info.get('eastern-west')?.pos.length)throw Error('Promoted uncertain spelling');
         }""")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_source_reviewed_new_name_and_word_quality_p367(browser,site_url,scope):
+    """All 15 reviewed names stay explicit opt-ins; six legitimate terms remain discoverable."""
+    from pathlib import Path
+    source=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p367.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page();page.goto(site_url+scope+"?w=promise")
+        expect(page.locator("#status strong")).to_have_text("promise",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");context.set_offline(True)
+        page.wait_for_function("!navigator.onLine")
+        page.evaluate("""async source=>{
+          const cases=[
+            ['shame','I still',['st-germain'],[]],
+            ['memory','I will never',['jeffery'],[]],
+            ['promise','I will never',['glonass'],[]],
+            ['gone','I still',['gabaldon','mondragon'],[]],
+            ['deceive','I will never',['rajiv'],[]],
+            ['breath','I will never',['sheth'],[]],
+            ['regret','I will never',['bo-shek','vanek'],[]],
+            ['truth','I will never',['bluth'],[]],
+            ['illusion','I still',['newsom'],[]],
+            ['tomorrow','I will never',['barbaro','cesaro','ferraro','shintaro'],['amaro']],
+            ['deceive','I still',[],['indochinese']],
+            ['breath','I still',[],['uss']],
+            ['farewell','I still',[],['adsl']],
+            ['west','I still',[],['reinvest','self-professed']]
+          ];
+          const names=new Set(Object.keys(source).filter(w=>source[w].names_only));
+          for(const [q,line,needed,plain] of cases){
+            const get=async on=>{const r=await fetch('api/line?'+new URLSearchParams({prev:'I remember '+q,line,names:on?'1':'0',limit:'40'}));if(!r.ok)throw Error(r.status);return r.json()};
+            const a=await get(false),b=await get(true);
+            const aw=Object.values(a.suggestions).flat().map(x=>x.word),bw=Object.values(b.suggestions).flat().map(x=>x.word);
+            if(aw.some(w=>names.has(w))||needed.some(w=>!bw.includes(w))||plain.some(w=>!aw.includes(w)))throw Error(q+' explicit names/terms');
+            if(q==='promise'&&(a.fits_count!==false||b.fits_count!==true||!a.suggestions.near.length))throw Error('Named-only fit fallback');
+          }
+          const W=soundData().W;
+          for(const [w,e] of Object.entries(source)){
+            const meta=W.lex.reviewedWords.get(w),inf=W.info.get(w);
+            if(!meta||!inf||meta.register!==e.register||meta.display!==e.display||
+               JSON.stringify([...inf.pos].sort())!==JSON.stringify([...e.pos].sort())||
+               !!meta.names_only!==!!e.names_only||W.lex.caseOnly.has(w)!==!!e.names_only||
+               ![e.phones,...(e.alternate_phones||[])].every(p=>inf.prons.some(r=>r.join(' ')===p)))throw Error('Reviewed metadata '+w);
+          }
+          for(const w of ['eastern-west','st-germaine','question-mark','gift-horse','alcohol-drenched']){
+            if(W.lex.reviewedWords.has(w)||W.info.get(w)?.pos.length)throw Error('Unverified promotion '+w);
+          }
+        }""",source["entries"])

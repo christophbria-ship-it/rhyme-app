@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P347)
+## Current resume pointer (P367)
 
-Development only: `development/songwriter-acceptance-20261214`. 443/509 checked; 66 remain. Exact parent P346 `bc59ef7e9a87d4743ef8ee098105a497095860e7`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 445/509 checked; 64 remain. Exact parent P366 `23c977ad51ada1acf3df3e763b52c398b3779e5f`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #242: current warm phone candidate gathering, distinguish prior primary/phone accent/phrase prefilters from new scoped mechanism. P347 deferred family map rejected due cold/related query regressions, restore exact source. P342 same known pre-P343 ranking oracle failures; corrected hosted P343 still pending at latest observation. No readiness claim, schedules or deployment.
+Next queue #262: actual two-form query self-match issue reproduced in both formats (space/hyphen question mark and gift horse); determine explicit, source-backed equivalence without broad punctuation collapse or hiding genuine homophones. Compare complete ordered unaffected rows and classifications before/after. P364 full hosted 1,299 tests and stress successful; P365/P366 hosted pending at last check. No readiness claim, schedules or deployment.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -332,3 +332,5 @@ P364 #258 partial: reproduced all eight inherited hosted focus failures on curre
 P365 #259 partial: 16 source-backed proper names only opt-in and 2 legit POS records, raw phones/frequency/postings unchanged, 27 default name occurrences removed each format; 128 paired line/64 rhyme cases exact cross-format, 64 default Python line parity; 376 remaining unclassified leads (not proved invalid). Actual intended P363 merged-cot two-name omission reflected in reversible strict historical delta. 57 focused browser,432 core. 445/509,64 open. Next #260 separate P362 hosted CPU vs wall timing measurement anomaly.
 
 P366 #260 partial: P362 distinct hosted CPU563.96 vs wall563.81 measurement inconsistency reproduced as small real independent-clock discrepancies and exact injected HTTP cases; raw values preserved with explicit header/structured warning, optional raw clock context. 63 real HTTP bodies and 6000 paired cold canonical bodies unchanged. Full stress cold p99242.29 FAIL (unchanged gate), all 3 candidate narrow pairs below200, one adverse relative pair. 123 focused,436 core,94 server-browser. 445/509,64 open. Next #261 verified remaining high-rank lexical leads (actual P365 cohort).
+
+P367 #261 partial: 15 source-confirmed proper-name forms/25 default line occurrences now explicit Names opt-in, all 15 accessible. Six documented ordinary/technical forms, no invented USS POS. Actual 128 line/64 rhyme paired cases each format exact, 64 default Python parity, 376→355 unclassified distinct. 20 isolated POS records, all 251515 pronunciations/frequencies/posting maps unchanged. P363 12-case Singing exact reversible ledger adds only amaro and Indochinese. P364 1299 full hosted tests and stress pass. 445/509,64 open. Next #262 actual source-backed spelling-equivalence self-match.
