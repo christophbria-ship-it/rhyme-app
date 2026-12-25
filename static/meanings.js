@@ -122,13 +122,23 @@
       clearTimeout(timeout); if (active === job) active = null;
     }
   }
-  function addResultLookup(box, raw) {
-    const word = headword(raw);
+  function addResultLookup(box, raw, reviewed = false) {
+    // An explicitly selected attested spelling may be a clipped word or
+    // dotted initialism. Do not relax the automatic query/lyrics validator.
+    const spelling = raw.trim().normalize('NFC').replace(/[’ʼ]/g, "'");
+    const reviewedTitle = spelling.length <= 60 &&
+      (/^'\p{L}[\p{L}\p{M}]*$/u.test(spelling) ||
+       /^\p{L}[\p{L}\p{M}]*'$/u.test(spelling) ||
+       /^(?:[a-z]\.){2,6}$/i.test(spelling));
+    const word = headword(raw) || (reviewed && reviewedTitle ? spelling : '');
     if (!word) return;
     const button = el('button', 'Look up on Wiktionary');
     button.type = 'button';
     button.className = 'ghost';
-    button.style.minHeight = '44px';
+    button.style.minHeight = '48px';
+    button.setAttribute('aria-description', 'Sends only this word to Wiktionary when activated.');
+    const notice = el('p', 'Only this word is sent to Wiktionary if you choose to look it up.');
+    notice.className = 'hint';
     const output = el('div');
     button.onclick = async () => {
       button.disabled = true;
@@ -141,14 +151,14 @@
       } catch (error) {
         window.deviceHealth?.log('Online meaning', error);
         const message = job.signal.aborted ? 'Dictionary lookup timed out.' : 'Online dictionary unavailable.';
-        output.textContent = message + ' Try again when connected.';
+        output.replaceChildren(message + ' Try again when connected, or open ', source(word), '.');
         button.textContent = 'Retry Wiktionary lookup';
       } finally {
         clearTimeout(timeout);
         button.disabled = false;
       }
     };
-    box.append(button, output);
+    box.append(button, notice, output);
   }
   try { toggle.checked = localStorage.getItem(KEY) === '1'; } catch (_) {}
   toggle.addEventListener('change', () => {

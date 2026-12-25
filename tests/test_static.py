@@ -14230,3 +14230,97 @@ def test_curated_additional_sense_inventory_matches_pack_p300(site_url):
         assert not {"meds","curple"} & set(lex["additional_senses"])
         inventories.append(lex["additional_senses"])
     assert inventories[0]==inventories[1]
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_curated_word_optional_lookup_privacy_and_retry_p301(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        requests=[]
+        def dictionary(route):
+            requests.append((route.request.url,route.request.method,route.request.post_data,route.request.headers.get("referer")))
+            headers={"access-control-allow-origin":"*"}
+            if len(requests)==1:
+                route.fulfill(status=503,headers=headers)
+            else:
+                route.fulfill(status=200,headers=headers,json={"en":[{
+                    "language":"English","partOfSpeech":"Noun",
+                    "definitions":[{"definition":"An additional public dictionary meaning.<script>DO NOT DISPLAY</script>"}],
+                }]})
+        page.route("https://en.wiktionary.org/api/rest_v1/page/definition/**",dictionary)
+        page.goto(site_url+scope+"?w=fresh")
+        expect(page.locator("#status strong")).to_have_text("fresh",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.locator("#t-pad").tap()
+        private="this private lyric must remain only here"
+        page.fill("#pad",private)
+        page.locator("#t-rhymes").tap()
+        row=page.locator('#results [data-w="sesh"]')
+        expect(row).to_be_visible()
+        page.fill("#q","unsent private search")
+        row.tap()
+        box=row.locator("..").locator(".senses")
+        expect(box).to_contain_text("time spent practicing")
+        control=box.get_by_role("button",name="Look up on Wiktionary")
+        expect(control).to_be_visible()
+        assert control.bounding_box()["height"]>=48
+        expect(box).to_contain_text("Only this word is sent to Wiktionary if you choose to look it up.")
+        assert not requests
+        control.tap()
+        expect(box).to_contain_text("Online dictionary unavailable")
+        expect(box).to_contain_text("time spent practicing")
+        expect(box.get_by_role("link",name="Wiktionary")).to_have_attribute("href","https://en.wiktionary.org/wiki/sesh")
+        box.get_by_role("button",name="Retry Wiktionary lookup").tap()
+        expect(box).to_contain_text("An additional public dictionary meaning.")
+        expect(box).not_to_contain_text("DO NOT DISPLAY")
+        expect(box).to_contain_text("time spent practicing")
+        assert requests==[("https://en.wiktionary.org/api/rest_v1/page/definition/sesh","GET",None,None)]*2
+        expect(page.locator("#q")).to_have_value("unsent private search")
+        page.locator("#t-pad").tap()
+        expect(page.locator("#pad")).to_have_value(private)
+        assert len(requests)==2
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        # Check every existing curated entry without local extra senses.
+        # Detached controls cannot initiate a request; actual activation
+        # remains an explicit selection in the visible result below.
+        count=page.evaluate("""()=>{
+          const {lex}=soundData().W;
+          const words=new Set([...lex.rare.keys(),...lex.informalWords.keys(),...lex.reviewedWords.keys()]);
+          let count=0;
+          for(const word of words){
+            if(lex.additionalSenses.has(word))continue;
+            const box=document.createElement('div');
+            RhymerMeanings.addResultLookup(box,word,true);
+            if(!box.querySelector('button'))throw Error('Missing curated lookup: '+word);
+            count++;
+          }
+          for(const raw of ["a private lyric","a/b","http://example.com","<script>","foo.bar","a i"]){
+            const box=document.createElement('div');
+            RhymerMeanings.addResultLookup(box,raw,true);
+            if(box.querySelector('button'))throw Error('Unsafe lookup: '+raw);
+          }
+          for(const raw of ["'cause","sippin'","a.i."]){
+            if(RhymerMeanings.headword(raw))throw Error('Automatic validator broadened: '+raw);
+            const box=document.createElement('div');
+            RhymerMeanings.addResultLookup(box,raw);
+            if(box.querySelector('button'))throw Error('Unreviewed title accepted: '+raw);
+          }
+          return count;
+        }""")
+        assert count>=408
+        assert len(requests)==2
+        page.locator("#t-rhymes").tap()
+        page.fill("#q","trippin'")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("trippin'")
+        row=page.locator("#results [data-w=\"sippin'\"]")
+        row.tap()
+        box=row.locator("..").locator(".senses")
+        expect(box.get_by_role("button",name="Look up on Wiktionary")).to_be_visible()
+        assert len(requests)==2
+        box.get_by_role("button",name="Look up on Wiktionary").tap()
+        expect(box).to_contain_text("An additional public dictionary meaning.")
+        assert len(requests)==3 and requests[-1][0] in (
+            "https://en.wiktionary.org/api/rest_v1/page/definition/sippin'",
+            "https://en.wiktionary.org/api/rest_v1/page/definition/sippin%27")
+        assert requests[-1][1:]==("GET",None,None)

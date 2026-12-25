@@ -1354,7 +1354,13 @@ window.songSheet = (() => {
     await showSenses(box, x.word);
   }
   async function appendAdditionalSenses(box, word) {
-    if (!soundData().W.lex.additionalSenses.has(word)) return;
+    if (!soundData().W.lex.additionalSenses.has(word)) {
+      // The local reviewed meaning remains even if the optional online
+      // provider is unavailable. The provider sees only a chosen headword,
+      // and only after the writer explicitly activates the lookup.
+      window.RhymerMeanings?.addResultLookup(box, word, true);
+      return;
+    }
     const section = document.createElement("section");
     section.className = "additional-senses";
     const heading = document.createElement("h3");
