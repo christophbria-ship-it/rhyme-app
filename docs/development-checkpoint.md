@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P343)
+## Current resume pointer (P344)
 
-Development only: `development/songwriter-acceptance-20261214`. 440/509 checked; 69 remain. Exact parent P342 `ba3543de3383212f8375dd7d364f59d19a7c2053`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 441/509 checked; 68 remain. Exact parent P343 `98d3d1c865a7ec32edd3e677f3c51c6180c4f3cb`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #238: complete concrete songwriter-facing feature utility review; scope all live control/feature families, separate subjective writer validation. P343 corrected new P339 hosted reference failures with reversible exact score/order evidence; new full hosted test pending. 16.8 and 12.39 still open. P342 prior 98 failure-run investigation is a snapshot, subsequent P339 failure explicitly retained. No readiness claim, schedules or deployment.
+Next queue #239: actual preservation of user vocabulary (5.18), separate from human intent/emotion/personality and no autonomous rewriting. P344 complete feature utility review. P343 exact corrected hosted pending; 16.8 and 12.39 remain open. No final readiness claim, schedules, paid services or deployment.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -284,3 +284,5 @@ P341 #235 rejected lazy pronunciation Map: lower retained memory, but index phas
 P342 #236 completed investigation: 352 observed hosted runs, all 98 failures reviewed from actual failed jobs/logs; all 31 named families collect and 73 current targeted tests pass. Exact original P203/P324/P328 roots unknown; 12.39 open. 440/509,69 open. Next #237.
 
 P343 #237 partial: P339 three hosted exact phone oracle checks failed; actual paired 52 cases/19,898 rows confirmed only 211 intended lexical score changes. Retained historical digest chain and exact current delta. 219 historical family repeats and 21 affected oracle cases passed. 440/509;69 open. Next #238.
+
+P344 #238: reviewed both formats in 52 actual UI states, 71 named controls, 45 dynamic control signatures and all conditional/support families; 0.4 checked as utility review, not human acceptance. 441/509,68 open. Next #239.

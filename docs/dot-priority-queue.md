@@ -281,4 +281,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 237 | 16.8 / 12.39 | Partial P343 — new P339 hosted exact-oracle failures investigated; 52 actual old/new cases, 19,898 rows per version, exactly 211 intended score changes. Preserve original strict assertions via verified reversible deltas. 219 historical family repeats +21 affected-oracle tests passed; full current hosted pending. |
 
-| 238 | 0.4 | Review every current songwriter-facing feature/control family for usefulness using the actual build, existing role research and explicit gaps; no claim of subjective user validation. |
+| 238 | 0.4 | Completed P344 — 52 actual UI states across both formats; reviewed every 71 named control and 45 dynamic signatures, 11 songwriter utility families, conditional and technical support features, explicit limitations and prior role evidence. Review only, not human acceptance. |
+
+| 239 | 5.18 | Review actual vocabulary preservation during optional suggestion, draft, import/export and occurrence-reading workflows. Preserve original text exactly unless explicit selection; distinguish author vocabulary from subjective meaning/emotion. |
