@@ -389,7 +389,7 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
       const buckets=new Map();
       for(const [length,count] of d.rhyme_length_distribution||[]){const key=Math.min(length,4);buckets.set(key,(buckets.get(key)||0)+count)}
       const distribution=[...buckets].sort((a,b)=>a[0]-b[0]).map(([length,count])=>`${length===4?"4+":length}: ${count}`).join(" · ");
-      return `<span id="rhymeCoverage" class="pnote">Vowel coverage (verified readings) <b>${esc(coverageText)}</b>${exclusions?` · ${esc(exclusions)}`:""}</span><span id="rhymeLengths" class="pnote">Match lengths (vowels: words) <b>${esc(distribution||"No comparisons yet")}</b></span>`;
+      return `<span id="rhymeCoverage" class="rhyme-metric">Vowel coverage (verified readings) <b>${esc(coverageText)}</b>${exclusions?` · ${esc(exclusions)}`:""}</span><span id="rhymeLengths" class="rhyme-metric">Match lengths (vowels: words) <b>${esc(distribution||"No comparisons yet")}</b></span>`;
     })():"";
 
     $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Unknown readings count as zero and break vowel runs.">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${metrics}${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');

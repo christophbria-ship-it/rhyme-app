@@ -503,6 +503,7 @@ summary {
     .sub,
     .saved,
     .pnote,
+    .rhyme-metric,
     footer
   ) {
   color: var(--muted);

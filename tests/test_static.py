@@ -13748,6 +13748,21 @@ def test_rhyme_length_and_verified_vowel_coverage_offline_p293(browser,site_url,
         page.fill("#pad","hm")
         expect(page.locator("#rhymeCoverage")).to_contain_text("Unavailable")
         expect(page.locator("#rhymeCoverage")).to_contain_text("1 word without a verified vowel")
+        # Metrics are not scheme warnings; keep both the metrics and the
+        # original independently detectable correction feedback.
+        page.fill("#pad","the cat\nthe dog\nthe hat\nthe log")
+        page.fill("#padPlan","AABB")
+        expect(page.locator(".pnote").filter(has_text="should rhyme").first).to_be_visible()
+        expect(page.locator(".plan-miss").first).to_be_visible()
+        expect(page.locator(".rhyme-metric")).to_have_count(2)
+        page.fill("#padPlan","ABAB")
+        expect(page.locator(".plan-hit").first).to_be_visible()
+        expect(page.locator(".pnote").filter(has_text="should rhyme")).to_have_count(0)
+        expect(page.locator(".pnote").filter(has_text="Scheme may use alternative dictionary readings")).to_be_visible()
+        expect(page.locator(".rhyme-metric")).to_have_count(2)
+        page.fill("#padPlan","nope")
+        expect(page.locator(".pnote").filter(has_text="A through H")).to_be_visible()
+        expect(page.locator(".rhyme-metric")).to_have_count(2)
         page.locator("#padGuide summary").tap()
         expect(page.locator("#padGuide")).to_contain_text("not ratings of rhyme quality or an actual vocal performance")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -14087,3 +14102,46 @@ def test_stale_dictionary_retry_does_not_analyze_replaced_pad_p298(browser,site_
         assert page.evaluate("analysisRequests")==[latest],page.evaluate("analysisRequests")
         expect(page.locator("#pad")).to_have_value(latest)
         assert page.evaluate("deviceStore.getItem(padKey)")==latest
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_vowel_echo_details_show_exact_evidence_not_exact_rhyme_p299(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=warmongering")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        expect(page.locator("#status strong")).to_have_text("warmongering",timeout=60000)
+        context.set_offline(True)
+        page.locator("#filters summary").tap()
+        page.select_option("#kind","Words")
+        page.select_option("#focusSound","Vowel echoes")
+        for query,accent in [("warmongering",""),("warmongering","Nonrhotic"),("unwaveringly","")]:
+            page.fill("#q",query)
+            page.press("#q","Enter")
+            expect(page.locator("#status strong")).to_have_text(query)
+            if not page.locator("#filters").evaluate("e=>e.open"):page.locator("#filters summary").tap()
+            page.select_option("#accent",accent)
+            expected=page.evaluate("""async ([q,accent])=>{
+              const {isV,strip}=soundData();
+              const rows=(await SoundSearch.run(q,{kind:"Words",focus:"Vowel echoes",accent})).rows;
+              const x=rows.find(r=>r.word==="lingering")||rows[0];
+              if(!x||x.type!=="Vowel echo"||x.strength>=100)throw Error("Missing verified echo");
+              const ph=x.adjustedWord, vowels=ph.filter(isV).slice(-2).map(strip).join(" ");
+              const coda=ph.slice(ph.findLastIndex(isV)+1).map(strip).join(" ");
+              return {word:x.word,vowels,coda,strength:x.strength};
+            }""",[query,accent])
+            trigger=page.locator('#results .w[data-w="'+expected["word"]+'"]')
+            expect(trigger).to_be_visible(timeout=30000)
+            if trigger.get_attribute("aria-expanded")!="true":trigger.tap()
+            details=trigger.locator("..").locator(".info strong").first
+            expect(details).to_contain_text("Last two matching ending vowels · "+expected["vowels"])
+            expect(details).to_contain_text("final consonants · "+expected["coda"] if expected["coda"] else "open ending (no final consonants)")
+            expect(details).to_contain_text("stress can differ · not exact rhyme")
+            expect(details).to_contain_text(str(expected["strength"])+"/100")
+        page.fill("#q","hm")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("hm")
+        page.select_option("#focusSound","Assonance")
+        expect(page.locator("#status")).to_contain_text("Assonance needs a vowel")
+        assert page.locator("#status").inner_text().count("No vowel in this reading")==1
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

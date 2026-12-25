@@ -148,7 +148,7 @@ button.aibtn:hover{background:#B99572}
 .tagrow{margin:0 0 10px}.tagrow button{padding:4px 10px;font-size:.8rem}
 .planlab{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;margin:0 0 10px;max-width:100%}
 .planlab input{width:8rem;max-width:100%;text-transform:uppercase}
-.pnote{display:block;color:var(--copper);margin-top:4px}
+.pnote,.rhyme-metric{display:block;color:var(--copper);margin-top:4px}
 .let.plan-hit{box-shadow:0 0 0 2px #2F6B5E}
 .let.plan-miss{box-shadow:0 0 0 2px #C45C4A}
 .let.plan-need{box-shadow:0 0 0 2px var(--copper2)}

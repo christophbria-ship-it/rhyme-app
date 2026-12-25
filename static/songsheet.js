@@ -1132,6 +1132,14 @@ window.songSheet = (() => {
     }
   }
   function matchSounds(x, tail, strip, isV) {
+    if (x.type === "Vowel echo") {
+      const ph = x.adjustedWord;
+      const vowels = ph.filter(isV).slice(-2).map(strip).join(" ");
+      const coda = ph.slice(ph.findLastIndex(isV) + 1).map(strip).join(" ");
+      return "Last two matching ending vowels · " + vowels + " · " +
+        (coda ? "final consonants · " + coda : "open ending (no final consonants)") +
+        " · stress can differ · not exact rhyme";
+    }
     if (x.opening)
       return x.opening + (x.type === "First syllable" ? " · estimated boundary" : "");
     if (x.type === "Pararhyme")

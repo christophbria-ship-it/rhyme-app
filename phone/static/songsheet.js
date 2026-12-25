@@ -665,9 +665,6 @@ window.songSheet = (() => {
           : data.reading
             ? "Read as " + data.reading
             : "",
-        readings.length && readings.every(p => !SoundSearch.stress(p))
-          ? "No vowel in this reading"
-          : "",
         filter.focusSound === "Vowel echoes" && filter.mode !== "Related words only"
           ? "Vowel echoes share the last two vowels and any sounds after them. Stress can differ." : "",
         estimated ? "Estimated pronunciation" : "",
@@ -1109,9 +1106,14 @@ window.songSheet = (() => {
       ? "Supplemental reading" : "CMUdict";
   }
   function matchSounds(x, tail, strip, isV) {
-    if (x.type === "Vowel echo")
-      return "Last two matching ending vowels · " +
-        x.adjustedWord.filter(isV).slice(-2).map(strip).join(" ") + " · stress can differ";
+    if (x.type === "Vowel echo") {
+      const ph = x.adjustedWord;
+      const vowels = ph.filter(isV).slice(-2).map(strip).join(" ");
+      const coda = ph.slice(ph.findLastIndex(isV) + 1).map(strip).join(" ");
+      return "Last two matching ending vowels · " + vowels + " · " +
+        (coda ? "final consonants · " + coda : "open ending (no final consonants)") +
+        " · stress can differ · not exact rhyme";
+    }
     if (x.opening)
       return x.opening + (x.type === "First syllable" ? " · estimated boundary" : "");
     if (x.type === "Pararhyme")
