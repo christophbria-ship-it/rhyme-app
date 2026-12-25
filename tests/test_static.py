@@ -14827,18 +14827,30 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
     lexical=json.loads((Path(ROOT)/"docs/lexical-ranking-oracle-deltas-p343.json").read_text())["cases"] if scope else None
     vocabulary350=json.loads((Path(ROOT)/"docs/vocabulary-oracle-deltas-p350.json").read_text())["cases"][scope or "primary"]
     names354=json.loads((Path(ROOT)/"docs/name-only-review-p354.json").read_text())["cases"][scope or "primary"]
+    names384=json.loads((Path(ROOT)/"docs/name-only-review-p384.json").read_text())["cases"][scope or "primary"]
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         context.set_offline(True)
-        result=page.evaluate('''async ([reference,lexical,vocabulary350,names354])=>{
+        result=page.evaluate('''async ([reference,lexical,vocabulary350,names354,names384])=>{
           const base={range:0,focus:"End rhyme",mode:"Rhymes only"},show=r=>r.rows.map(x=>[x.word,x.strength,x.type,x.m,x.raw]);
           const digest=async rows=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows)))),x=>x.toString(16).padStart(2,"0")).join("");
           const added=["unmet","unset","luncheonette","nyet","charrette","charette","vedette","falconet","piquette","rillette","piquet"];
           for(const mode of ["strict","named"])for(const [q,rows] of Object.entries(reference[mode])){
             let actual=show(await SoundSearch.run(q,{...base,names:mode==="named"}));
+            const delta384=names384["five|"+mode+":"+q];
+            if(delta384){
+              if(mode!=="named"||actual.length!==delta384.after||await digest(actual)!==delta384.new_five_js||
+                 delta384.order.length!==delta384.before||new Set(delta384.order).size!==delta384.before||
+                 delta384.order.some(i=>!Number.isInteger(i)||i<0||i>=actual.length)||
+                 delta384.added.some(x=>JSON.stringify(actual[x.index])!==JSON.stringify(x.five)||
+                   !soundData().W.lex.reviewedWords.get(x.five[0])?.names_only))
+                throw Error("P384 exact reviewed name delta "+mode+":"+q);
+              actual=delta384.order.map(i=>actual[i]);
+              if(await digest(actual)!==delta384.old_five_js)throw Error("P384 historical strict digest "+mode+":"+q);
+            }
             const delta354=names354["five|"+mode+":"+q];
             if(delta354){
               if(actual.length!==delta354.after||await digest(actual)!==delta354.new_five_js||
@@ -14879,7 +14891,7 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
             if(!reverse.some(r=>r[0]==="forget"))throw Error("Missing reverse match "+word);
           }
           return added.length;
-        }''',[reference,lexical,vocabulary350,names354])
+        }''',[reference,lexical,vocabulary350,names354,names384])
         assert result==11
 
 
@@ -16361,3 +16373,73 @@ def test_unsaved_pad_warning_survives_copy_and_suno_feedback_p382(browser,site_u
         stale.locator("#padSuno").tap()
         expect(saved).to_have_text("Suno copy")
         expect(transfer).to_be_hidden()
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+@pytest.mark.parametrize("width",[320,360])
+def test_conflicting_draft_recovery_saves_version_without_overwrite_p383(browser,site_url,scope,width):
+    """One explicit recovery action keeps both drafts; failures never replace the editor."""
+    with browser.new_context(viewport={"width":width,"height":800},has_touch=True) as ctx:
+        writer=ctx.new_page();writer.goto(site_url+scope+"#pad")
+        writer.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        writer.locator("#pad").fill("Shared synthetic draft")
+        expect(writer.locator("#padSaved")).to_have_text("Saved")
+        ctx.set_offline(True);stale=ctx.new_page();stale.goto(site_url+scope+"#pad")
+        expect(stale.locator("#pad")).to_have_value("Shared synthetic draft")
+        key=("phone-" if scope else "")+"rhymer-pad"
+        history=("phone-" if scope else "")+"rhymer-snapshots-v1"
+        external="Newer synthetic draft\nWith another line"
+        local="My unsaved synthetic edit\nWith a different line"
+        writer.locator("#pad").fill(external);expect(writer.locator("#padSaved")).to_have_text("Saved")
+        stale.locator("#pad").fill(local);expect(stale.locator("#padSaved")).to_contain_text("different draft is saved")
+        recovery=stale.locator("#padRecoverDraft")
+        expect(recovery).to_be_visible()
+        box=recovery.bounding_box();assert box["width"]>=48 and box["height"]>=48
+        assert stale.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+        # Snapshot quota failure: neither text nor stored draft may change.
+        stale.evaluate("""({key,history})=>{
+          const set=Storage.prototype.setItem,get=Storage.prototype.getItem;
+          window.__padWrites=[];window.__historyFault=true;window.__readFault=false;
+          Storage.prototype.setItem=function(k,v){
+            if(k===key)__padWrites.push(v);
+            if(k===history&&window.__historyFault)throw new DOMException('Full','QuotaExceededError');
+            return set.call(this,k,v);
+          };
+          Storage.prototype.getItem=function(k){
+            if(k===key&&window.__readFault)throw new DOMException('Denied','SecurityError');
+            return get.call(this,k);
+          };
+        }""",{"key":key,"history":history})
+        recovery.tap()
+        expect(stale.locator("#padSaved")).to_contain_text("Could not save")
+        expect(stale.locator("#pad")).to_have_value(local)
+        expect(recovery).to_be_visible()
+        assert stale.evaluate("k=>localStorage.getItem(k)",key)==external
+
+        # History succeeds but actual latest-draft read fails. Do not replace.
+        stale.evaluate("()=>{window.__historyFault=false;window.__readFault=true}")
+        recovery.tap()
+        expect(stale.locator("#padSaved")).to_contain_text("Could not load")
+        expect(stale.locator("#pad")).to_have_value(local)
+        expect(recovery).to_be_visible()
+        assert stale.evaluate("k=>JSON.parse(localStorage.getItem(k)).some(v=>v.text===document.querySelector('#pad').value&&v.manual)",history)
+
+        # The successful explicit recovery performs no pad storage write.
+        stale.evaluate("()=>{window.__readFault=false}")
+        recovery.tap()
+        expect(stale.locator("#pad")).to_have_value(external)
+        expect(stale.locator("#padSaved")).to_contain_text("other edit is in draft history")
+        expect(recovery).to_be_hidden()
+        expect(stale.locator("#pad")).to_be_focused()
+        assert stale.evaluate("window.__padWrites")==[]
+        assert stale.evaluate("k=>localStorage.getItem(k)",key)==external
+        assert stale.evaluate("([k,t])=>JSON.parse(localStorage.getItem(k)).some(v=>v.text===t&&v.manual)",[history,local])
+        next_draft=external+"\nNew deliberate continuation"
+        stale.locator("#pad").fill(next_draft)
+        expect(stale.locator("#padSaved")).to_have_text("Saved")
+        writes=stale.evaluate("window.__padWrites")
+        assert writes and all(value==next_draft for value in writes)
+        stale.reload();expect(stale.locator("#pad")).to_have_value(next_draft)
+        stale.locator("#versions summary").tap()
+        expect(stale.locator("#versions pre").filter(has_text=local.split("\n")[0])).to_have_text(local)

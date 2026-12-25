@@ -43,6 +43,22 @@ const deviceStore = (() => {
         return null;
       }
     },
+    // Called only after the current editor text has been backed up.
+    // Adopt the current durable value without writing it or stale pending text.
+    adoptLatest(key) {
+      try {
+        const value=localStorage.getItem(key);
+        pending.delete(key);
+        unreadable.delete(key);
+        failed.delete(key);
+        warning.hidden=failed.size===0;
+        return {ok:true,value};
+      } catch(error) {
+        unreadable.add(key);
+        report(key,error);
+        return {ok:false};
+      }
+    },
     setItem: write,
     removeItem: (key, expected) => write(key, null, expected)
   };
@@ -316,7 +332,37 @@ padTransferStatus.className='saved';
 padTransferStatus.setAttribute('role','status');
 padTransferStatus.hidden=true;
 $('#padSaved').after(padTransferStatus);
+const padRecover=document.createElement('button');
+padRecover.id='padRecoverDraft';
+padRecover.type='button';
+padRecover.className='ghost';
+padRecover.textContent='Save version & load newer draft';
+padRecover.hidden=true;
+padTransferStatus.after(padRecover);
 let padSaveUnresolved=false,padCopyRequest=0;
+padRecover.onclick=()=>{
+  // The explicit choice saves the local edit as a manual version before
+  // loading the latest durable text. If either step fails, keep the editor.
+  const hadText=!!pad.value.trim(),guard={saved:false};
+  if(!pad.dispatchEvent(new CustomEvent('beforedraftadopt',{cancelable:true,detail:guard}))||!guard.saved){
+    $('#padSaved').textContent='Not saved. Could not save a draft-history version. Both lyrics kept; download this edit.';
+    return;
+  }
+  const result=deviceStore.adoptLatest(padKey);
+  if(!result.ok){
+    $('#padSaved').textContent=hadText?'Not saved. Could not load the newer draft. This edit is in draft history.':'Could not load the newer draft. Current pad kept.';
+    return;
+  }
+  persistedPad=result.value;
+  padSaveUnresolved=false;
+  padRecover.hidden=true;
+  clearPadTransferFeedback();
+  pad.value=result.value||'';
+  pad.focus();
+  // Notify analysis/undo/history, but never write the adopted external draft.
+  pad.dispatchEvent(new CustomEvent('input',{bubbles:true,detail:{adoptedSavedDraft:true}}));
+  $('#padSaved').textContent=hadText?'Loaded saved draft. Your other edit is in draft history.':'Loaded saved draft.';
+};
 function clearPadTransferFeedback(){
   padTransferStatus.textContent='';
   padTransferStatus.hidden=true;
@@ -338,6 +384,7 @@ function persistPadDraft(value) {
     : deviceStore.setItem(padKey, value, persistedPad);
   clearPadTransferFeedback();
   padSaveUnresolved=saved!==true;
+  padRecover.hidden=saved!=='conflict';
   if (saved === 'conflict') {
     status.textContent = 'Not saved. A different draft is saved on this device. Download these lyrics before reopening.';
     return false;
@@ -347,7 +394,7 @@ function persistPadDraft(value) {
   else status.textContent = saved ? 'Saved' : 'Not saved. Download your lyrics.';
   return true;
 }
-pad.addEventListener('input',()=>{persistPadDraft(pad.value);scheduleAnalysis()});
+pad.addEventListener('input',event=>{if(!event.detail?.adoptedSavedDraft)persistPadDraft(pad.value);scheduleAnalysis()});
 const LCOL=['#7A3E1D','#2F6B5E','#6B4C9A','#9A3B52','#3E6A9A','#8A6A1F','#4F7A2E','#A0522D'];
 function padPlanValue(){const raw=($('#padPlan').value||'').trim();if(!raw||raw.toLowerCase()==='free')return{plan:'',note:''};
   const plan=raw.toUpperCase();if(!/^[A-H]{2,8}$/.test(plan))return{plan:'',note:'Target scheme should be 2–8 letters, A through H.'};return{plan,note:''}}

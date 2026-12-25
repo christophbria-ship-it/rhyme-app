@@ -355,4 +355,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 274 | 12.39 / 14.9 / 14.17 | Partial P382 — two-tab unsaved warning masked by Suno copy in both formats; separate transfer feedback and stale request guard, 22 browser/457 core. |
 
-| 275 | 12.39 / 14.9 / 14.17 | Examine adjacent editor and draft interactions with realistic offline and multiple-tab use, reproduce and fix only independently evidenced defects. |
+| 275 | 12.39 / 14.9 / 14.17 | Partial P383 — explicit manual-backup then durable draft adoption, failure-safe, 48px target, zero adoption writes, 26 browser tests. |
+| 276 | 12.39 / 9.9 / 17.99 | Partial P384 — repair stale exact historical five-query test after P378: 3 source-reviewed opt-in additions, 18 other cohorts exact, prior digests preserved, 10 browser and 458 core combined. |
+| 277 | 17.14 / 7.5 / 10.3 | Trial low-allocation exact echo-key comparison, keeping actual adjusted readings, full ordered responses and mobile proxy timings. |

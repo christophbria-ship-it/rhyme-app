@@ -186,6 +186,10 @@
   area.addEventListener("beforelyricsclear", event => {
     if (!save(area.value)) event.preventDefault();
   });
+  area.addEventListener("beforedraftadopt",event=>{
+    if(!save(area.value,true))event.preventDefault();
+    else if(event.detail)event.detail.saved=true;
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { rememberDisclosure(); save(area.value); }
   });
