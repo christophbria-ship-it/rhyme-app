@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "info": {
+      "count": 251515,
+      "sha256": "bc0f904d9b61249ee0aaacb9c9a13f78e1b6708346cbe225bfb99a98a0c7d06b"
+    },
+    "idx": {
+      "perfect": {
+        "count": 93506,
+        "sha256": "d696de2ec326245a32fb0940a8a6d80dcfb41ccb3c3abdaffcbcdc33a6e24d3a"
+      },
+      "family": {
+        "count": 72672,
+        "sha256": "d3a0226ce3ca0e705eb3e6b4d55d039436a27de56352fb681169d3da7142a1cc"
+      },
+      "asson": {
+        "count": 4304,
+        "sha256": "cb45674621c02aa92d7740d904046ab615b90b66ae89f30d8c13cb5ea55e443a"
+      },
+      "conson": {
+        "count": 39182,
+        "sha256": "45bf54ed2430b63e5863fe16d6ec68f548007b2e01756a1e22bbc8bde5af2617"
+      },
+      "echo": {
+        "count": 225,
+        "sha256": "8ab695040695d3b7899df611c1bd7f25e04702d1957ecd792f0139ce8bbb0247"
+      }
+    },
+    "codas": {
+      "count": 4304,
+      "sha256": "b6bff79d0aa1b7b22f070e65b4d95912bbd720d967c444b8e7bf434569de4abc"
+    },
+    "words": {
+      "count": 251515,
+      "sha256": "4632c9cb281033a0ded2f3402b9d2eabf3bbf3e17f3f3ed7cff21c8a7d8c1a68"
+    },
+    "sorted": {
+      "count": 251515,
+      "sha256": "28007814b1c6315bd533fe425d96ead21481812c4846ef30c6107ac613c42741"
+    },
+    "alternate": {
+      "count": 2121,
+      "sha256": "1167ca463cc0b1e740abdc6daed613a018e33b06241ef137740677114f286723"
+    },
+    "maxWordLength": 34
+  },
+  "candidate": {
+    "info": {
+      "count": 251515,
+      "sha256": "bc0f904d9b61249ee0aaacb9c9a13f78e1b6708346cbe225bfb99a98a0c7d06b"
+    },
+    "idx": {
+      "perfect": {
+        "count": 93506,
+        "sha256": "d696de2ec326245a32fb0940a8a6d80dcfb41ccb3c3abdaffcbcdc33a6e24d3a"
+      },
+      "family": {
+        "count": 72672,
+        "sha256": "d3a0226ce3ca0e705eb3e6b4d55d039436a27de56352fb681169d3da7142a1cc"
+      },
+      "asson": {
+        "count": 4304,
+        "sha256": "cb45674621c02aa92d7740d904046ab615b90b66ae89f30d8c13cb5ea55e443a"
+      },
+      "conson": {
+        "count": 39182,
+        "sha256": "45bf54ed2430b63e5863fe16d6ec68f548007b2e01756a1e22bbc8bde5af2617"
+      },
+      "echo": {
+        "count": 225,
+        "sha256": "8ab695040695d3b7899df611c1bd7f25e04702d1957ecd792f0139ce8bbb0247"
+      }
+    },
+    "codas": {
+      "count": 4304,
+      "sha256": "b6bff79d0aa1b7b22f070e65b4d95912bbd720d967c444b8e7bf434569de4abc"
+    },
+    "words": {
+      "count": 251515,
+      "sha256": "4632c9cb281033a0ded2f3402b9d2eabf3bbf3e17f3f3ed7cff21c8a7d8c1a68"
+    },
+    "sorted": {
+      "count": 251515,
+      "sha256": "28007814b1c6315bd533fe425d96ead21481812c4846ef30c6107ac613c42741"
+    },
+    "alternate": {
+      "count": 2121,
+      "sha256": "1167ca463cc0b1e740abdc6daed613a018e33b06241ef137740677114f286723"
+    },
+    "maxWordLength": 34
+  }
+}

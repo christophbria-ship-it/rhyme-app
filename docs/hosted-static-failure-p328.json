@@ -1,0 +1,15 @@
+{
+  "revision": "P328",
+  "commit": "d02e2e62093e13b84259c385ff0e3dba03b1efa8",
+  "run": 51763444466,
+  "job": 160023763432,
+  "first_setup_error": "2026-12-25T09:32:38.7594411Z ##[error]2026-12-25T09:32:38.757052+00:00 ERROR setup tests/test_static.py::test_parity_with_python_engine",
+  "subprocess_error": "2026-12-25T09:36:32.3848034Z ERROR tests/test_static.py::test_parity_with_python_engine - subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/rhyme-app/rhyme-app/build_static.py']' returned non-zero exit status 1.",
+  "browser_summary": "2026-12-25T09:36:33.7640397Z ================== 1 failed, 717 errors in 240.19s (0:04:00) ===================",
+  "other_test_summaries": [
+    "2026-12-25T09:32:27.7624236Z ============================= 372 passed in 15.25s =============================",
+    "2026-12-25T09:37:26.0915700Z ============================= 94 passed in 46.77s =============================="
+  ],
+  "root_stderr_visible": false,
+  "conclusion": "Offline browser static build exited nonzero; primary stderr was not emitted by existing capture_output fixture. Exact underlying cause unknown; missing sw.js cascades, 717 setup errors. Improve first failure diagnostics before inferring a root cause."
+}

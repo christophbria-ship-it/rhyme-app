@@ -444,7 +444,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 16.1 Check current instructions and repository before each change · **P332**
 - [x] 16.2 Read the original directive and acceptance evidence and avoid duplicating prior work · **P331**
 - [x] 16.3 Inspect development and main’s separate phone preview without modifying main · **P309**
-- [ ] 16.4 Choose the highest-impact reproducible remaining issue
+- [x] 16.4 Choose the highest-impact reproducible remaining issue · **P333**
 - [x] 16.5 Protect other work and the active published app and phone preview · **P329**
 - [ ] 16.6 Use no paid services and send no messages to other people
 - [x] 16.7 Maintain this numbered checklist and record evidence for each completed item · **P330**
