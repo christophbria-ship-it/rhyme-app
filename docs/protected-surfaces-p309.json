@@ -1,0 +1,51 @@
+{
+  "method": "Read-only inspection of exact Git refs, actual public production HTTP and GitHub deployment logs, actual private Site version and access metadata, original pinned source/archive and packaging commit. No access/deployment changes.",
+  "development": {
+    "ref": "development/songwriter-acceptance-20261214",
+    "commit": "f5453a4ddfdea0f5fb9c6be80448688e66b9f738",
+    "tree": "037126a15200970e782b5175aaa21ac00ac124ce",
+    "primary_build": "8d83fbfca729",
+    "phone_build": "3e92f56bd696",
+    "title": "Words That Kind of Sound Similar . Com",
+    "working_tree_clean": true
+  },
+  "main": {
+    "commit": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "pages_workflow_run": 49990510293,
+    "workflow_succeeded": true,
+    "primary_http": 200,
+    "phone_http": 200,
+    "primary_worker_http": 200,
+    "phone_worker_http": 200,
+    "primary_version_deployed_and_observed": "78a1848e0e27",
+    "phone_version_deployed_and_observed": "fbaa98febdc5"
+  },
+  "preview": {
+    "ref": "preview/chris-p199-20261224",
+    "commit": "23d3c6f89ed4a6ef804c14033df16d912b19ae16",
+    "source_blob_matches": 329,
+    "source_blob_missing": 0,
+    "source_blob_changed": 0,
+    "app_assets_match_original_snapshot": 282,
+    "app_assets_match_local_site_source": 282,
+    "local_archive_files": 283,
+    "site_reported_archive_files": 283,
+    "extra_packaging_manifest": 1,
+    "local_packaging_commit_matches_site_saved_source": true,
+    "archive_byte_hash_directly_comparable": false,
+    "primary_version": "8edb23ab0c40",
+    "phone_version": "5baa4804a7db",
+    "site_active": true,
+    "saved_version_number": 1,
+    "saved_versions": 1,
+    "publication_succeeded": true,
+    "allowed_owner_matches_authenticated_user": true,
+    "allowed_users": 1,
+    "allowed_groups": 0,
+    "allowed_editors": 0,
+    "external_visitors": 0,
+    "enabled_schedules": 0,
+    "site_metadata_unchanged": true,
+    "live_private_app_content_reauthenticated": false
+  }
+}

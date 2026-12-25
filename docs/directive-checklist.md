@@ -443,7 +443,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 - [ ] 16.1 Check current instructions and repository before each change
 - [ ] 16.2 Read the original directive and acceptance evidence and avoid duplicating prior work
-- [ ] 16.3 Inspect development and main’s separate phone preview without modifying main
+- [x] 16.3 Inspect development and main’s separate phone preview without modifying main · **P309**
 - [ ] 16.4 Choose the highest-impact reproducible remaining issue
 - [ ] 16.5 Protect other work and the active published app and phone preview
 - [ ] 16.6 Use no paid services and send no messages to other people
