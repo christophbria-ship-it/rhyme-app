@@ -1,0 +1,3230 @@
+{
+  "profile": [
+    {
+      "trial": 1,
+      "scope": "primary",
+      "queries": [
+        {
+          "q": "warmongering",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 25.200000002980232,
+          "count": 526
+        },
+        {
+          "q": "funny",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "Rap"
+          },
+          "ms": 89.70000000298023,
+          "count": 1968
+        },
+        {
+          "q": "timing",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 34,
+          "count": 585
+        },
+        {
+          "q": "running",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 44.599999994039536,
+          "count": 347
+        },
+        {
+          "q": "happened",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 102.59999999403954,
+          "count": 27
+        },
+        {
+          "q": "never met",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 26.200000002980232,
+          "count": 6
+        },
+        {
+          "q": "light",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words"
+          },
+          "ms": 46.79999999701977,
+          "count": 1006
+        },
+        {
+          "q": "night",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words",
+            "accent": "Merged"
+          },
+          "ms": 126.90000000596046,
+          "count": 1006
+        }
+      ],
+      "samples": 782,
+      "top": [
+        {
+          "name": "run",
+          "file": "sounds.js",
+          "line": 748,
+          "count": 213
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "line": 0,
+          "count": 93
+        },
+        {
+          "name": "collectEchoes",
+          "file": "sounds.js",
+          "line": 614,
+          "count": 89
+        },
+        {
+          "name": "verifiedResultWord",
+          "file": "api-shim.js",
+          "line": 356,
+          "count": 51
+        },
+        {
+          "name": "collect",
+          "file": "sounds.js",
+          "line": 945,
+          "count": 36
+        },
+        {
+          "name": "keys",
+          "file": "api-shim.js",
+          "line": 9,
+          "count": 28
+        },
+        {
+          "name": "echoKey",
+          "file": "sounds.js",
+          "line": 581,
+          "count": 27
+        },
+        {
+          "name": "stress",
+          "file": "sounds.js",
+          "line": 390,
+          "count": 24
+        },
+        {
+          "name": "expressionEchoes",
+          "file": "sounds.js",
+          "line": 595,
+          "count": 23
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "line": 0,
+          "count": 17
+        },
+        {
+          "name": "isV",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 14
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 1396,
+          "count": 14
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 13
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 421,
+          "count": 12
+        },
+        {
+          "name": "pattern",
+          "file": "sounds.js",
+          "line": 395,
+          "count": 11
+        },
+        {
+          "name": "add",
+          "file": "sounds.js",
+          "line": 280,
+          "count": 9
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 421,
+          "count": 9
+        },
+        {
+          "name": "Sung",
+          "file": "sounds.js",
+          "line": 422,
+          "count": 8
+        },
+        {
+          "name": "tail",
+          "file": "api-shim.js",
+          "line": 7,
+          "count": 7
+        },
+        {
+          "name": "(idle)",
+          "file": "",
+          "line": 0,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 11,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 10,
+          "count": 6
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 6
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 5
+        },
+        {
+          "name": "PinPen",
+          "file": "sounds.js",
+          "line": 408,
+          "count": 5
+        },
+        {
+          "name": "North",
+          "file": "sounds.js",
+          "line": 403,
+          "count": 5
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 4
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 403,
+          "count": 4
+        },
+        {
+          "name": "matched",
+          "file": "api-shim.js",
+          "line": 60,
+          "count": 3
+        },
+        {
+          "name": "",
+          "file": "",
+          "line": 1,
+          "count": 3
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 409,
+          "count": 3
+        },
+        {
+          "name": "expressionEntries",
+          "file": "sounds.js",
+          "line": 592,
+          "count": 3
+        },
+        {
+          "name": "get Temporal",
+          "file": "",
+          "line": 0,
+          "count": 2
+        },
+        {
+          "name": "sameEnding",
+          "file": "sounds.js",
+          "line": 805,
+          "count": 2
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 11,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "scope": "phone/",
+      "queries": [
+        {
+          "q": "warmongering",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 31.600000008940697,
+          "count": 526
+        },
+        {
+          "q": "funny",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "Rap"
+          },
+          "ms": 106.8999999910593,
+          "count": 1968
+        },
+        {
+          "q": "timing",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 29.400000005960464,
+          "count": 585
+        },
+        {
+          "q": "running",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 76.70000000298023,
+          "count": 347
+        },
+        {
+          "q": "happened",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 23.299999997019768,
+          "count": 27
+        },
+        {
+          "q": "never met",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 21.299999997019768,
+          "count": 6
+        },
+        {
+          "q": "light",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words"
+          },
+          "ms": 61.400000005960464,
+          "count": 1006
+        },
+        {
+          "q": "night",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words",
+            "accent": "Merged"
+          },
+          "ms": 699.2000000029802,
+          "count": 1006
+        }
+      ],
+      "samples": 1635,
+      "top": [
+        {
+          "name": "collectPhonePostings",
+          "file": "sounds.js",
+          "line": 399,
+          "count": 306
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 196
+        },
+        {
+          "name": "run",
+          "file": "sounds.js",
+          "line": 685,
+          "count": 183
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 148
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "line": 0,
+          "count": 111
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 88
+        },
+        {
+          "name": "verifiedResultWord",
+          "file": "api-shim.js",
+          "line": 307,
+          "count": 70
+        },
+        {
+          "name": "collectEchoes",
+          "file": "sounds.js",
+          "line": 448,
+          "count": 49
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "line": 0,
+          "count": 47
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 43
+        },
+        {
+          "name": "pattern",
+          "file": "sounds.js",
+          "line": 584,
+          "count": 37
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 34
+        },
+        {
+          "name": "keys",
+          "file": "api-shim.js",
+          "line": 9,
+          "count": 30
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 26
+        },
+        {
+          "name": "collectAccentPostings",
+          "file": "sounds.js",
+          "line": 425,
+          "count": 17
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 1250,
+          "count": 15
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 581,
+          "count": 13
+        },
+        {
+          "name": "expressionEchoes",
+          "file": "sounds.js",
+          "line": 370,
+          "count": 13
+        },
+        {
+          "name": "collect",
+          "file": "sounds.js",
+          "line": 847,
+          "count": 13
+        },
+        {
+          "name": "isV",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 12
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 12
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 12
+        },
+        {
+          "name": "matched",
+          "file": "api-shim.js",
+          "line": 59,
+          "count": 11
+        },
+        {
+          "name": "North",
+          "file": "sounds.js",
+          "line": 592,
+          "count": 10
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 10
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 10,
+          "count": 9
+        },
+        {
+          "name": "(idle)",
+          "file": "",
+          "line": 0,
+          "count": 8
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 8
+        },
+        {
+          "name": "add",
+          "file": "sounds.js",
+          "line": 266,
+          "count": 7
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 7
+        },
+        {
+          "name": "echoKey",
+          "file": "sounds.js",
+          "line": 355,
+          "count": 6
+        },
+        {
+          "name": "Cluster",
+          "file": "sounds.js",
+          "line": 601,
+          "count": 6
+        },
+        {
+          "name": "Sung",
+          "file": "sounds.js",
+          "line": 611,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 6
+        },
+        {
+          "name": "tail",
+          "file": "api-shim.js",
+          "line": 7,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "scope": "primary",
+      "queries": [
+        {
+          "q": "warmongering",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 32.3999999910593,
+          "count": 526
+        },
+        {
+          "q": "funny",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "Rap"
+          },
+          "ms": 109.5,
+          "count": 1968
+        },
+        {
+          "q": "timing",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 50.80000001192093,
+          "count": 585
+        },
+        {
+          "q": "running",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 60.69999998807907,
+          "count": 347
+        },
+        {
+          "q": "happened",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 19.799999997019768,
+          "count": 27
+        },
+        {
+          "q": "never met",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 21.099999994039536,
+          "count": 6
+        },
+        {
+          "q": "light",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words"
+          },
+          "ms": 46.70000000298023,
+          "count": 1006
+        },
+        {
+          "q": "night",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words",
+            "accent": "Merged"
+          },
+          "ms": 64,
+          "count": 1006
+        }
+      ],
+      "samples": 569,
+      "top": [
+        {
+          "name": "run",
+          "file": "sounds.js",
+          "line": 748,
+          "count": 136
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "line": 0,
+          "count": 50
+        },
+        {
+          "name": "verifiedResultWord",
+          "file": "api-shim.js",
+          "line": 356,
+          "count": 46
+        },
+        {
+          "name": "collect",
+          "file": "sounds.js",
+          "line": 945,
+          "count": 45
+        },
+        {
+          "name": "keys",
+          "file": "api-shim.js",
+          "line": 9,
+          "count": 27
+        },
+        {
+          "name": "collectEchoes",
+          "file": "sounds.js",
+          "line": 614,
+          "count": 25
+        },
+        {
+          "name": "expressionEchoes",
+          "file": "sounds.js",
+          "line": 595,
+          "count": 21
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 1396,
+          "count": 20
+        },
+        {
+          "name": "echoKey",
+          "file": "sounds.js",
+          "line": 581,
+          "count": 16
+        },
+        {
+          "name": "stress",
+          "file": "sounds.js",
+          "line": 390,
+          "count": 14
+        },
+        {
+          "name": "(idle)",
+          "file": "",
+          "line": 0,
+          "count": 11
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 11
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 11
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "line": 0,
+          "count": 10
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 9
+        },
+        {
+          "name": "tail",
+          "file": "api-shim.js",
+          "line": 7,
+          "count": 8
+        },
+        {
+          "name": "pattern",
+          "file": "sounds.js",
+          "line": 395,
+          "count": 8
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 10,
+          "count": 8
+        },
+        {
+          "name": "isV",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 6
+        },
+        {
+          "name": "Sung",
+          "file": "sounds.js",
+          "line": 422,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 409,
+          "count": 6
+        },
+        {
+          "name": "North",
+          "file": "sounds.js",
+          "line": 403,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 485,
+          "count": 6
+        },
+        {
+          "name": "rankScore",
+          "file": "sounds.js",
+          "line": 628,
+          "count": 5
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 11,
+          "count": 5
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 403,
+          "count": 5
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 5
+        },
+        {
+          "name": "add",
+          "file": "sounds.js",
+          "line": 280,
+          "count": 5
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 421,
+          "count": 5
+        },
+        {
+          "name": "commonFunctionWord",
+          "file": "sounds.js",
+          "line": 627,
+          "count": 4
+        },
+        {
+          "name": "expressionEntries",
+          "file": "sounds.js",
+          "line": 592,
+          "count": 4
+        },
+        {
+          "name": "matched",
+          "file": "api-shim.js",
+          "line": 60,
+          "count": 3
+        },
+        {
+          "name": "root",
+          "file": "sounds.js",
+          "line": 1335,
+          "count": 3
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 11,
+          "count": 3
+        },
+        {
+          "name": "",
+          "file": "",
+          "line": 1,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "scope": "phone/",
+      "queries": [
+        {
+          "q": "warmongering",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 32,
+          "count": 526
+        },
+        {
+          "q": "funny",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "Rap"
+          },
+          "ms": 93,
+          "count": 1968
+        },
+        {
+          "q": "timing",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 28.799999997019768,
+          "count": 585
+        },
+        {
+          "q": "running",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 32.70000000298023,
+          "count": 347
+        },
+        {
+          "q": "happened",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 16.700000002980232,
+          "count": 27
+        },
+        {
+          "q": "never met",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 34.599999994039536,
+          "count": 6
+        },
+        {
+          "q": "light",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words"
+          },
+          "ms": 56.20000000298023,
+          "count": 1006
+        },
+        {
+          "q": "night",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words",
+            "accent": "Merged"
+          },
+          "ms": 486.8999999910593,
+          "count": 1006
+        }
+      ],
+      "samples": 1242,
+      "top": [
+        {
+          "name": "collectPhonePostings",
+          "file": "sounds.js",
+          "line": 399,
+          "count": 216
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 152
+        },
+        {
+          "name": "run",
+          "file": "sounds.js",
+          "line": 685,
+          "count": 148
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 100
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "line": 0,
+          "count": 87
+        },
+        {
+          "name": "verifiedResultWord",
+          "file": "api-shim.js",
+          "line": 307,
+          "count": 63
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 53
+        },
+        {
+          "name": "collectEchoes",
+          "file": "sounds.js",
+          "line": 448,
+          "count": 44
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "line": 0,
+          "count": 37
+        },
+        {
+          "name": "keys",
+          "file": "api-shim.js",
+          "line": 9,
+          "count": 32
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 22
+        },
+        {
+          "name": "pattern",
+          "file": "sounds.js",
+          "line": 584,
+          "count": 19
+        },
+        {
+          "name": "expressionEchoes",
+          "file": "sounds.js",
+          "line": 370,
+          "count": 17
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 1250,
+          "count": 16
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 16
+        },
+        {
+          "name": "(idle)",
+          "file": "",
+          "line": 0,
+          "count": 15
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 15
+        },
+        {
+          "name": "matched",
+          "file": "api-shim.js",
+          "line": 59,
+          "count": 12
+        },
+        {
+          "name": "collect",
+          "file": "sounds.js",
+          "line": 847,
+          "count": 12
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 11
+        },
+        {
+          "name": "echoKey",
+          "file": "sounds.js",
+          "line": 355,
+          "count": 10
+        },
+        {
+          "name": "stress",
+          "file": "sounds.js",
+          "line": 579,
+          "count": 9
+        },
+        {
+          "name": "collectAccentPostings",
+          "file": "sounds.js",
+          "line": 425,
+          "count": 9
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 8
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 8
+        },
+        {
+          "name": "isV",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 7
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 581,
+          "count": 7
+        },
+        {
+          "name": "North",
+          "file": "sounds.js",
+          "line": 592,
+          "count": 7
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 10,
+          "count": 7
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 592,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 6
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 5
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 11,
+          "count": 5
+        },
+        {
+          "name": "PinPen",
+          "file": "sounds.js",
+          "line": 597,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "scope": "primary",
+      "queries": [
+        {
+          "q": "warmongering",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 28.400000005960464,
+          "count": 526
+        },
+        {
+          "q": "funny",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "Rap"
+          },
+          "ms": 138.79999999701977,
+          "count": 1968
+        },
+        {
+          "q": "timing",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 36.099999994039536,
+          "count": 585
+        },
+        {
+          "q": "running",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 48.8999999910593,
+          "count": 347
+        },
+        {
+          "q": "happened",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 13.600000008940697,
+          "count": 27
+        },
+        {
+          "q": "never met",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 19,
+          "count": 6
+        },
+        {
+          "q": "light",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words"
+          },
+          "ms": 51.599999994039536,
+          "count": 1006
+        },
+        {
+          "q": "night",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words",
+            "accent": "Merged"
+          },
+          "ms": 81.59999999403954,
+          "count": 1006
+        }
+      ],
+      "samples": 692,
+      "top": [
+        {
+          "name": "run",
+          "file": "sounds.js",
+          "line": 748,
+          "count": 169
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "line": 0,
+          "count": 91
+        },
+        {
+          "name": "verifiedResultWord",
+          "file": "api-shim.js",
+          "line": 356,
+          "count": 60
+        },
+        {
+          "name": "collect",
+          "file": "sounds.js",
+          "line": 945,
+          "count": 58
+        },
+        {
+          "name": "collectEchoes",
+          "file": "sounds.js",
+          "line": 614,
+          "count": 34
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 1396,
+          "count": 28
+        },
+        {
+          "name": "keys",
+          "file": "api-shim.js",
+          "line": 9,
+          "count": 24
+        },
+        {
+          "name": "echoKey",
+          "file": "sounds.js",
+          "line": 581,
+          "count": 21
+        },
+        {
+          "name": "expressionEchoes",
+          "file": "sounds.js",
+          "line": 595,
+          "count": 20
+        },
+        {
+          "name": "(idle)",
+          "file": "",
+          "line": 0,
+          "count": 16
+        },
+        {
+          "name": "isV",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 13
+        },
+        {
+          "name": "stress",
+          "file": "sounds.js",
+          "line": 390,
+          "count": 12
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 11
+        },
+        {
+          "name": "Sung",
+          "file": "sounds.js",
+          "line": 422,
+          "count": 10
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "line": 0,
+          "count": 10
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 8
+        },
+        {
+          "name": "North",
+          "file": "sounds.js",
+          "line": 403,
+          "count": 8
+        },
+        {
+          "name": "pattern",
+          "file": "sounds.js",
+          "line": 395,
+          "count": 7
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 421,
+          "count": 7
+        },
+        {
+          "name": "matched",
+          "file": "api-shim.js",
+          "line": 60,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 10,
+          "count": 5
+        },
+        {
+          "name": "commonFunctionWord",
+          "file": "sounds.js",
+          "line": 627,
+          "count": 5
+        },
+        {
+          "name": "PinPen",
+          "file": "sounds.js",
+          "line": 408,
+          "count": 5
+        },
+        {
+          "name": "add",
+          "file": "sounds.js",
+          "line": 280,
+          "count": 5
+        },
+        {
+          "name": "tail",
+          "file": "api-shim.js",
+          "line": 7,
+          "count": 4
+        },
+        {
+          "name": "sameEnding",
+          "file": "sounds.js",
+          "line": 805,
+          "count": 4
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 4
+        },
+        {
+          "name": "Cluster",
+          "file": "sounds.js",
+          "line": 412,
+          "count": 4
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 4
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 409,
+          "count": 4
+        },
+        {
+          "name": "get Temporal",
+          "file": "",
+          "line": 0,
+          "count": 3
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 9,
+          "count": 3
+        },
+        {
+          "name": "root",
+          "file": "sounds.js",
+          "line": 1335,
+          "count": 2
+        },
+        {
+          "name": "",
+          "file": "api-shim.js",
+          "line": 11,
+          "count": 2
+        },
+        {
+          "name": "Rap",
+          "file": "sounds.js",
+          "line": 426,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "scope": "phone/",
+      "queries": [
+        {
+          "q": "warmongering",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 28.299999997019768,
+          "count": 526
+        },
+        {
+          "q": "funny",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "Rap"
+          },
+          "ms": 85.40000000596046,
+          "count": 1968
+        },
+        {
+          "q": "timing",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "PinPen"
+          },
+          "ms": 30.5,
+          "count": 585
+        },
+        {
+          "q": "running",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words",
+            "accent": "North"
+          },
+          "ms": 22.299999997019768,
+          "count": 347
+        },
+        {
+          "q": "happened",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Words"
+          },
+          "ms": 13.799999997019768,
+          "count": 27
+        },
+        {
+          "q": "never met",
+          "o": {
+            "focus": "Vowel echoes",
+            "kind": "Phrases"
+          },
+          "ms": 35.80000001192093,
+          "count": 6
+        },
+        {
+          "q": "light",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words"
+          },
+          "ms": 43.29999999701977,
+          "count": 1006
+        },
+        {
+          "q": "night",
+          "o": {
+            "focus": "Assonance",
+            "kind": "Words",
+            "accent": "Merged"
+          },
+          "ms": 623,
+          "count": 1006
+        }
+      ],
+      "samples": 1387,
+      "top": [
+        {
+          "name": "collectPhonePostings",
+          "file": "sounds.js",
+          "line": 399,
+          "count": 247
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 169
+        },
+        {
+          "name": "run",
+          "file": "sounds.js",
+          "line": 685,
+          "count": 154
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 135
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "line": 0,
+          "count": 112
+        },
+        {
+          "name": "verifiedResultWord",
+          "file": "api-shim.js",
+          "line": 307,
+          "count": 58
+        },
+        {
+          "name": "keys",
+          "file": "api-shim.js",
+          "line": 9,
+          "count": 48
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 48
+        },
+        {
+          "name": "expressionEchoes",
+          "file": "sounds.js",
+          "line": 370,
+          "count": 44
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 34
+        },
+        {
+          "name": "collectEchoes",
+          "file": "sounds.js",
+          "line": 448,
+          "count": 32
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 26
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 22
+        },
+        {
+          "name": "pattern",
+          "file": "sounds.js",
+          "line": 584,
+          "count": 20
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "line": 0,
+          "count": 19
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 1250,
+          "count": 18
+        },
+        {
+          "name": "collectAccentPostings",
+          "file": "sounds.js",
+          "line": 425,
+          "count": 17
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 581,
+          "count": 15
+        },
+        {
+          "name": "matched",
+          "file": "api-shim.js",
+          "line": 59,
+          "count": 14
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 12
+        },
+        {
+          "name": "collect",
+          "file": "sounds.js",
+          "line": 847,
+          "count": 12
+        },
+        {
+          "name": "isV",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 11
+        },
+        {
+          "name": "echoKey",
+          "file": "sounds.js",
+          "line": 355,
+          "count": 9
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 9
+        },
+        {
+          "name": "tail",
+          "file": "api-shim.js",
+          "line": 7,
+          "count": 9
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 9
+        },
+        {
+          "name": "(idle)",
+          "file": "",
+          "line": 0,
+          "count": 6
+        },
+        {
+          "name": "Sung",
+          "file": "sounds.js",
+          "line": 611,
+          "count": 6
+        },
+        {
+          "name": "strip",
+          "file": "api-shim.js",
+          "line": 6,
+          "count": 6
+        },
+        {
+          "name": "Merged",
+          "file": "sounds.js",
+          "line": 610,
+          "count": 6
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 598,
+          "count": 5
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 592,
+          "count": 5
+        },
+        {
+          "name": "tail",
+          "file": "api-shim.js",
+          "line": 7,
+          "count": 5
+        },
+        {
+          "name": "",
+          "file": "sounds.js",
+          "line": 430,
+          "count": 5
+        },
+        {
+          "name": "PinPen",
+          "file": "sounds.js",
+          "line": 597,
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "trial": 1,
+      "variant": "baseline",
+      "before": {
+        "usedSize": 84696464,
+        "totalSize": 88145920,
+        "embedderHeapUsedSize": 3328424,
+        "backingStorageSize": 337005
+      },
+      "after": {
+        "usedSize": 85057160,
+        "totalSize": 88408064,
+        "embedderHeapUsedSize": 2913040,
+        "backingStorageSize": 1840689
+      },
+      "rows": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 878.9000000059605,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 575.2999999970198,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 555.9000000059605,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 134.19999998807907,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 1073.2999999970198,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 351.5,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1467.7000000029802,
+          "count": 403,
+          "hash": "a3faee4caffd854c38ac6bc2838e421bf409d7b1bafbdd13c77da30d86369a65"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 490.19999998807907,
+          "count": 101,
+          "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 571.4000000059605,
+          "count": 246,
+          "hash": "db33a37d70246fbf70ca230c7a2c764d08e7ae14852519f5bf3c73ff93ad185d"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 186,
+          "count": 63,
+          "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 838.5999999940395,
+          "count": 30,
+          "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 716.4000000059605,
+          "count": 6,
+          "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 937.2000000029802,
+          "count": 197,
+          "hash": "e7fab9863fd028993c6616b2da8fffdf2f8160092533ea6c6cddb237ac0169dd"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 511.29999999701977,
+          "count": 77,
+          "hash": "9af8633653120bcec5a6aac9a7cbd3dad727829d7da245ae0d70476a69cfae30"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 564.0999999940395,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 246.79999999701977,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 24,
+          "ms": 2352.4000000059605,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 0,
+          "ms": 1753.7999999970198,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1061.5,
+          "count": 80,
+          "hash": "e2da235435e9a09776b478d7b1180c05194a40580a41842f7bf804e87c3da15b"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 368.70000000298023,
+          "count": 31,
+          "hash": "8338ed87ce5037333c18c926c3c46205e10eb367ac214775ff510e7c8cb1f85d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 965.5999999940395,
+          "count": 132,
+          "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 454.79999999701977,
+          "count": 52,
+          "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 475.40000000596046,
+          "count": 106,
+          "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 93,
+          "count": 49,
+          "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "variant": "candidate",
+      "before": {
+        "usedSize": 84696148,
+        "totalSize": 87883776,
+        "embedderHeapUsedSize": 3339976,
+        "backingStorageSize": 337945
+      },
+      "after": {
+        "usedSize": 85064632,
+        "totalSize": 89194496,
+        "embedderHeapUsedSize": 2913840,
+        "backingStorageSize": 1841629
+      },
+      "rows": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 780.7000000029802,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 520.2000000029802,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 296.40000000596046,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 116.70000000298023,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 627.5,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 511.20000000298023,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 871.7999999970198,
+          "count": 403,
+          "hash": "a3faee4caffd854c38ac6bc2838e421bf409d7b1bafbdd13c77da30d86369a65"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 644.0999999940395,
+          "count": 101,
+          "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 259.59999999403954,
+          "count": 246,
+          "hash": "db33a37d70246fbf70ca230c7a2c764d08e7ae14852519f5bf3c73ff93ad185d"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 123.09999999403954,
+          "count": 63,
+          "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 640.5,
+          "count": 30,
+          "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 536.5,
+          "count": 6,
+          "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 634.9000000059605,
+          "count": 197,
+          "hash": "e7fab9863fd028993c6616b2da8fffdf2f8160092533ea6c6cddb237ac0169dd"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 498.29999999701977,
+          "count": 77,
+          "hash": "9af8633653120bcec5a6aac9a7cbd3dad727829d7da245ae0d70476a69cfae30"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 402.19999998807907,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 307,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 24,
+          "ms": 2487.9000000059605,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 0,
+          "ms": 2080.2999999970198,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 825.7999999970198,
+          "count": 80,
+          "hash": "e2da235435e9a09776b478d7b1180c05194a40580a41842f7bf804e87c3da15b"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 370.70000000298023,
+          "count": 31,
+          "hash": "8338ed87ce5037333c18c926c3c46205e10eb367ac214775ff510e7c8cb1f85d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 778.5999999940395,
+          "count": 132,
+          "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 453,
+          "count": 52,
+          "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 328.20000000298023,
+          "count": 106,
+          "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 105,
+          "count": 49,
+          "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "variant": "candidate",
+      "before": {
+        "usedSize": 84700532,
+        "totalSize": 87621632,
+        "embedderHeapUsedSize": 3278536,
+        "backingStorageSize": 337950
+      },
+      "after": {
+        "usedSize": 85062720,
+        "totalSize": 88408064,
+        "embedderHeapUsedSize": 2943864,
+        "backingStorageSize": 1841634
+      },
+      "rows": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 781.0999999940395,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 555.6000000089407,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 306,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 110.79999999701977,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 480.5,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 340.5,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 965.7999999970198,
+          "count": 403,
+          "hash": "a3faee4caffd854c38ac6bc2838e421bf409d7b1bafbdd13c77da30d86369a65"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 443.79999999701977,
+          "count": 101,
+          "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 327,
+          "count": 246,
+          "hash": "db33a37d70246fbf70ca230c7a2c764d08e7ae14852519f5bf3c73ff93ad185d"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 127.29999999701977,
+          "count": 63,
+          "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 651.5,
+          "count": 30,
+          "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 427.40000000596046,
+          "count": 6,
+          "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 624,
+          "count": 197,
+          "hash": "e7fab9863fd028993c6616b2da8fffdf2f8160092533ea6c6cddb237ac0169dd"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 500.6000000089407,
+          "count": 77,
+          "hash": "9af8633653120bcec5a6aac9a7cbd3dad727829d7da245ae0d70476a69cfae30"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 418.30000001192093,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 243,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 24,
+          "ms": 2180.199999988079,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 0,
+          "ms": 1711.300000011921,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 671.6000000089407,
+          "count": 80,
+          "hash": "e2da235435e9a09776b478d7b1180c05194a40580a41842f7bf804e87c3da15b"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 340.09999999403954,
+          "count": 31,
+          "hash": "8338ed87ce5037333c18c926c3c46205e10eb367ac214775ff510e7c8cb1f85d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1050,
+          "count": 132,
+          "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 439.20000000298023,
+          "count": 52,
+          "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 272.29999999701977,
+          "count": 106,
+          "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 101.59999999403954,
+          "count": 49,
+          "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "variant": "baseline",
+      "before": {
+        "usedSize": 84698004,
+        "totalSize": 87621632,
+        "embedderHeapUsedSize": 3330328,
+        "backingStorageSize": 337010
+      },
+      "after": {
+        "usedSize": 85059476,
+        "totalSize": 88408064,
+        "embedderHeapUsedSize": 2913256,
+        "backingStorageSize": 1840694
+      },
+      "rows": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 959.6999999880791,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 692.1000000089407,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 591.2000000029802,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 180.5,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 916.2000000029802,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 248,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1349.4000000059605,
+          "count": 403,
+          "hash": "a3faee4caffd854c38ac6bc2838e421bf409d7b1bafbdd13c77da30d86369a65"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 504.90000000596046,
+          "count": 101,
+          "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 530.8999999910593,
+          "count": 246,
+          "hash": "db33a37d70246fbf70ca230c7a2c764d08e7ae14852519f5bf3c73ff93ad185d"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 190.1000000089407,
+          "count": 63,
+          "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 806.8000000119209,
+          "count": 30,
+          "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 457.29999999701977,
+          "count": 6,
+          "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1225.6000000089407,
+          "count": 197,
+          "hash": "e7fab9863fd028993c6616b2da8fffdf2f8160092533ea6c6cddb237ac0169dd"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 613.2999999970198,
+          "count": 77,
+          "hash": "9af8633653120bcec5a6aac9a7cbd3dad727829d7da245ae0d70476a69cfae30"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 619,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 194.80000001192093,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 24,
+          "ms": 2164.4000000059605,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 0,
+          "ms": 2183.7000000029802,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1152.7999999970198,
+          "count": 80,
+          "hash": "e2da235435e9a09776b478d7b1180c05194a40580a41842f7bf804e87c3da15b"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 317.59999999403954,
+          "count": 31,
+          "hash": "8338ed87ce5037333c18c926c3c46205e10eb367ac214775ff510e7c8cb1f85d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 762.5,
+          "count": 132,
+          "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 450.20000000298023,
+          "count": 52,
+          "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 517.1000000089407,
+          "count": 106,
+          "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 82.5,
+          "count": 49,
+          "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "variant": "baseline",
+      "before": {
+        "usedSize": 84699480,
+        "totalSize": 88408064,
+        "embedderHeapUsedSize": 3332856,
+        "backingStorageSize": 337005
+      },
+      "after": {
+        "usedSize": 85060912,
+        "totalSize": 88932352,
+        "embedderHeapUsedSize": 2911880,
+        "backingStorageSize": 1840689
+      },
+      "rows": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 1063.4000000059605,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 631.5,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 564.9000000059605,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 134.09999999403954,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 698.8000000119209,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 219.5,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1186.0999999940395,
+          "count": 403,
+          "hash": "a3faee4caffd854c38ac6bc2838e421bf409d7b1bafbdd13c77da30d86369a65"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 604.5999999940395,
+          "count": 101,
+          "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 485.8999999910593,
+          "count": 246,
+          "hash": "db33a37d70246fbf70ca230c7a2c764d08e7ae14852519f5bf3c73ff93ad185d"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 125.8999999910593,
+          "count": 63,
+          "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 736.5,
+          "count": 30,
+          "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 480.5,
+          "count": 6,
+          "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 845.5999999940395,
+          "count": 197,
+          "hash": "e7fab9863fd028993c6616b2da8fffdf2f8160092533ea6c6cddb237ac0169dd"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 488.90000000596046,
+          "count": 77,
+          "hash": "9af8633653120bcec5a6aac9a7cbd3dad727829d7da245ae0d70476a69cfae30"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 507.40000000596046,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 144.5,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 24,
+          "ms": 2310.5,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 0,
+          "ms": 2243.4000000059605,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1266.1000000089407,
+          "count": 80,
+          "hash": "e2da235435e9a09776b478d7b1180c05194a40580a41842f7bf804e87c3da15b"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 340.8999999910593,
+          "count": 31,
+          "hash": "8338ed87ce5037333c18c926c3c46205e10eb367ac214775ff510e7c8cb1f85d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 702.4000000059605,
+          "count": 132,
+          "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 372.1000000089407,
+          "count": 52,
+          "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 387.80000001192093,
+          "count": 106,
+          "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 80.20000000298023,
+          "count": 49,
+          "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "variant": "candidate",
+      "before": {
+        "usedSize": 84694504,
+        "totalSize": 88145920,
+        "embedderHeapUsedSize": 3336712,
+        "backingStorageSize": 337950
+      },
+      "after": {
+        "usedSize": 85057400,
+        "totalSize": 88670208,
+        "embedderHeapUsedSize": 2916000,
+        "backingStorageSize": 1841634
+      },
+      "rows": [
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 936,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 568.0999999940395,
+          "count": 1727,
+          "hash": "43cccc2a97264fdc1cd3e0ee2d5bc2105504923a2d6c7ca3ee35205e1d1a8253"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 352.30000001192093,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 135.30000001192093,
+          "count": 1079,
+          "hash": "631e6af3335cd4d7ae07cb8904901c730c78ffc4b55bcdd905a994f03532e4e7"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 467.5,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "cot",
+          "accent": "Merged",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 513.3999999910593,
+          "count": 1963,
+          "hash": "535dd98db67c7713ddc645e921f3afef6d561de92b36318d273b6af574241de5"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 1103.2999999970198,
+          "count": 403,
+          "hash": "a3faee4caffd854c38ac6bc2838e421bf409d7b1bafbdd13c77da30d86369a65"
+        },
+        {
+          "q": "read",
+          "accent": "Flap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 618.3000000119209,
+          "count": 101,
+          "hash": "9c4b8eac694fc92b27fda634fec50899f5bf1afc487801425d1e026dc84ef322"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 429.09999999403954,
+          "count": 246,
+          "hash": "db33a37d70246fbf70ca230c7a2c764d08e7ae14852519f5bf3c73ff93ad185d"
+        },
+        {
+          "q": "night",
+          "accent": "Rap",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 129,
+          "count": 63,
+          "hash": "3ff0d9adf48433fed056ce82b7e909b61afb4f47fdaf5ab2a51bfd4007e0b265"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 715.5,
+          "count": 30,
+          "hash": "b069258799274ad4b5dbcb29f1c196a622d30de5a8339681a9cf879db878d732"
+        },
+        {
+          "q": "love",
+          "accent": "Sung",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 491.59999999403954,
+          "count": 6,
+          "hash": "9d2509209bc57dc51ad9debec2492d77ae481f8fb9566e8d532ad9cc7fd896ea"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 854,
+          "count": 197,
+          "hash": "e7fab9863fd028993c6616b2da8fffdf2f8160092533ea6c6cddb237ac0169dd"
+        },
+        {
+          "q": "forget",
+          "accent": "Nonrhotic",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 654.5,
+          "count": 77,
+          "hash": "9af8633653120bcec5a6aac9a7cbd3dad727829d7da245ae0d70476a69cfae30"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 24,
+          "ms": 396.40000000596046,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "cat",
+          "accent": "Cluster",
+          "focus": "Assonance",
+          "range": 0,
+          "ms": 309.40000000596046,
+          "count": 1218,
+          "hash": "5ac43c216458e75b03215d6a0b29059a4fe8e35953ae8911ab66d8b9384f2b6a"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 24,
+          "ms": 2386.5,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "hmm",
+          "accent": "Merged",
+          "focus": "Consonance",
+          "range": 0,
+          "ms": 2062.5,
+          "count": 244,
+          "hash": "2a3ead1e8844eb86b83ee82f1b06c8f80e3e11f4250aebe2d7c421601609a54c"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 683.1000000089407,
+          "count": 80,
+          "hash": "e2da235435e9a09776b478d7b1180c05194a40580a41842f7bf804e87c3da15b"
+        },
+        {
+          "q": "combat",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 438.90000000596046,
+          "count": 31,
+          "hash": "8338ed87ce5037333c18c926c3c46205e10eb367ac214775ff510e7c8cb1f85d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 648.2999999970198,
+          "count": 132,
+          "hash": "6a893c11197fdb7fe3583c6518571150b48dec010d54151be4a4c5939e190f1d"
+        },
+        {
+          "q": "pin",
+          "accent": "PinPen",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 383.20000000298023,
+          "count": 52,
+          "hash": "24be41eb530048deea739e4220a95570cf01275e91c60619ba76316db53d5821"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 24,
+          "ms": 251.20000000298023,
+          "count": 106,
+          "hash": "2c3a502d27a33f9dfc675521b09c7df26491e82360383e84da4bb70dbcc3e3d1"
+        },
+        {
+          "q": "book",
+          "accent": "North",
+          "focus": "End rhyme",
+          "range": 0,
+          "ms": 83.5,
+          "count": 49,
+          "hash": "0f758f68271d976af1b43b755fbaebe2340fa6bb7c843c0aa51489efb3bec5fa"
+        }
+      ]
+    }
+  ],
+  "oracle": [
+    {
+      "accent": "Nonrhotic",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    },
+    {
+      "accent": "North",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    },
+    {
+      "accent": "Flap",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    },
+    {
+      "accent": "PinPen",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    },
+    {
+      "accent": "Cluster",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    },
+    {
+      "accent": "Merged",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    },
+    {
+      "accent": "Sung",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    },
+    {
+      "accent": "Rap",
+      "readings": 260806,
+      "comparisons": 3912090,
+      "pairs": 50625
+    }
+  ]
+}

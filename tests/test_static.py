@@ -13356,3 +13356,27 @@ def test_source_reviewed_vocabulary_p282(browser,site_url,scope):
             if(!raw.rows.some(r=>r.word===w)||clean.rows.some(r=>r.word===w))throw Error("Incorrect clean filter "+w);
           }
         }""",rows)
+
+
+def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
+    from pathlib import Path
+    evidence=json.loads((Path(ROOT)/"docs/accent-vowel-prefilter-p283.json").read_text())
+    expected=next(r["rows"] for r in evidence["paired"] if r["trial"]==1 and r["variant"]=="baseline")
+    assert len(expected)==24
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page()
+        page.goto(site_url+"phone/?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        ctx.set_offline(True)
+        page.evaluate("""async cases=>{
+          for(const row of cases){
+            const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
+            const r=await SoundSearch.run(row.q,opts);
+            const bytes=new TextEncoder().encode(JSON.stringify(r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type])));
+            const h=await crypto.subtle.digest("SHA-256",bytes);
+            const hash=Array.from(new Uint8Array(h),x=>x.toString(16).padStart(2,"0")).join("");
+            if(r.rows.length!==row.count||hash!==row.hash)
+              throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
+          }
+        }""",expected)

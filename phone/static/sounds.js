@@ -226,15 +226,40 @@ window.SoundSearch = (() => {
     const key=JSON.stringify(["embedded",...[...sourcePhones].sort()]);
     collectPhonePostings(W,key,r=>r.prons.some(p=>p.some(x=>sourcePhones.has(x))),pool);
   }
+  // Accent candidate filtering only needs to know whether an adjusted
+  // vowel is present. Derive the raw-code membership using the actual
+  // adjustment function, with and without following nasal context.
+  // All eight supported rules retain vowels; PinPen is the contextual
+  // vowel merger. Nonvowel anchors retain the full adjustment comparison.
+  const sourceVowelCodes="AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW".split(" ").flatMap(v=>["0","1","2"].map(s=>v+s));
+  const sourceVowelBases=new Set(sourceVowelCodes.map(v=>v.slice(0,2)));
+  function accentVowelMatcher(first,last,adapt,strip){
+    if(!sourceVowelBases.has(first)||(last&&!sourceVowelBases.has(last)))return null;
+    const plain=new Set(),nasal=new Set();
+    for(const raw of sourceVowelCodes){
+      const ordinary=strip(adapt([raw])[0]),followed=strip(adapt([raw,"N"])[0]);
+      if(ordinary===first||ordinary===last)plain.add(raw);
+      if(followed===first||followed===last)nasal.add(raw);
+    }
+    return p=>{
+      for(let i=0;i<p.length;i++){
+        const next=p[i+1],set=next==="M"||next==="N"||next==="NG"?nasal:plain;
+        if(set.has(p[i]))return true;
+      }
+      return false;
+    };
+  }
   function collectAccentPostings(W,pool,accent,broad,first,last,adapt,strip){
     // A broad accent scan admits all non-estimated readings; a narrow
     // scan depends on the exact accent and the two query vowel anchors.
     // Sharing the same eviction budget avoids stacking up multiple caches.
     const key=broad?"accent-wide":JSON.stringify(["accent",accent,first,last]);
-    collectPhonePostings(W,key,r=>r.prons.some(p=>broad||adapt(p).some(x=>{
-      const sound=strip(x);
-      return sound===first||(last&&sound===last);
-    })),pool);
+    const match=broad?null:accentVowelMatcher(first,last,adapt,strip);
+    collectPhonePostings(W,key,r=>r.prons.some(p=>broad||
+      (match?match(p):adapt(p).some(x=>{
+        const sound=strip(x);
+        return sound===first||(last&&sound===last);
+      }))),pool);
   }
   function embeddedSourcePhones(phone, accent, strip, isV) {
     const key=strip(phone), possible=new Set();
