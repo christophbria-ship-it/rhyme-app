@@ -32,7 +32,11 @@ def instrument(source, dest, phone):
         patch("  const words=[],info=new Map()","  performance.mark('shards-decoded');const words=[],info=new Map()")
     else:
         patch("function dictionaryFile(name,expected){","function dictionaryFile(name,expected){performance.mark('file-start:'+name);")
-        patch("          const data=await response.json();","          performance.mark('file-headers:'+name);const data=await response.json();performance.mark('file-json:'+name);")
+        if "          const data=await response.json();" in s:
+            patch("          const data=await response.json();","          performance.mark('file-headers:'+name);const data=await response.json();performance.mark('file-json:'+name);")
+        else:
+            patch("          const data=/^words-","          performance.mark('file-headers:'+name);const data=/^words-")
+            patch("            : await response.json();","            : await response.json();performance.mark('file-json:'+name);")
         patch("async function buildDictionary(){","async function buildDictionary(){performance.mark('dictionary-start');")
         patch("  for(const name of pendingFiles.keys())if(name!==","  performance.mark('shards-decoded');for(const name of pendingFiles.keys())if(name!==")
     patch("  const assonsig=new Map();","  performance.mark('index-built');const assonsig=new Map();")

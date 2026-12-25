@@ -208,4 +208,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 169 | 9.3 / 9.9 | Partial P275 — 18 frequent British spellings in American baseline, 13 corrections, 5 confirmations, only documented records changed; two explicit P250 timing deltas. 24 static +336 core. |
 | 170 | 9.3 / 9.9 | Partial P276 — 18 source-backed contemporary/music/colloquial readings, 11 corrected and seven confirmed; one documented existing scrum up association restored, P202/P250 unchanged. 30 static +3 focused +337 core. |
 | 171 | 17.6 | Completed P277 — specific variability investigation; three full original production stress passes, cold p99 124.45/138.29/176.81ms, phase evidence retained with older failures. |
-| 172 | 10.4 / 10.1 | Identify remaining cold startup work; test deterministic index-construction improvement without extra transfer or lost correctness. |
+| 172 | 10.4 / 10.1 | Partial P278 — immutable short homophone sharing keeps full indexes/207 query results exact and saves ~0.8MB retained JS heap, but phone latency and repeat primary regressions; reject both production variants. 337 core. |
+| 173 | 9.3 / 9.9 | Review frequent inflections/legitimate written forms, verify base readings and meanings; withhold unsupported spellings. |
