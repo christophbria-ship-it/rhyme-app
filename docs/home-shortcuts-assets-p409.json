@@ -1,0 +1,32 @@
+{
+  "assets": 286,
+  "unchanged": 280,
+  "changed": {
+    "index.html": {
+      "before": "0ede15aa6209e88ef518b3e924fa77bf0cfcdd3fe6488abc023e4d38e0a0e046",
+      "after": "012ae138de202c63f3bfe81ffe7eca834ff08bc4425feed0c9c62d22f5321589"
+    },
+    "sw.js": {
+      "before": "4d2192fcc683186dd5110fa122537001beea228f68a68f6bb249dd5c8f67ef0f",
+      "after": "9e09041cd14af95b49c47a03e68e7e014a62215ad98e4a35b667adc4470be55e"
+    },
+    "manifest.webmanifest": {
+      "before": "594c40b0b59226add1344858c92e53882ef686f3623bc23371109cf362a492d4",
+      "after": "64fc2cc072e2d691eb814735693f77b1251556177c48af49b6528e541a37add7"
+    },
+    "phone/index.html": {
+      "before": "1efdcf99f7552fc537c7bffa3411b1268b488f793dea5ba0b1b2d7c1ca56f967",
+      "after": "4a4416ab29199d005e47823f01440f4f63076ba05fc9ede0fef19a5e5f80ca2d"
+    },
+    "phone/sw.js": {
+      "before": "8bdc4c491633c36ad917f00491776d35f3983c1e0ebd768766db2aa2496426ab",
+      "after": "a3932244e358892518534b7d116f2b568c3d4f9104db49583e61a05c91c3eeb5"
+    },
+    "phone/manifest.webmanifest": {
+      "before": "d5353083d6a83935c10539ec67da59426e775a65d5128f84e75b0ec2801a51fa",
+      "after": "00454795db3636c70a49bb19be095188c57c88b403e1d96c8eb383458d8d4407"
+    }
+  },
+  "manifest_identity_exact": true,
+  "all_data_exact": true
+}

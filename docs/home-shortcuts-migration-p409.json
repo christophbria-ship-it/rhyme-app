@@ -1,0 +1,190 @@
+[
+  {
+    "scope": "root",
+    "trial": 1,
+    "old_version": "8c11231fc49a",
+    "new_version": "558664c2d8c2",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "manifest.webmanifest": "594c40b0b59226add1344858c92e53882ef686f3623bc23371109cf362a492d4"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-558664c2d8c2"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "manifest.webmanifest": "64fc2cc072e2d691eb814735693f77b1251556177c48af49b6528e541a37add7"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "phone/",
+    "trial": 1,
+    "old_version": "a525224cd369",
+    "new_version": "59ba239facb3",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "manifest.webmanifest": "d5353083d6a83935c10539ec67da59426e775a65d5128f84e75b0ec2801a51fa"
+    },
+    "waiting_worker_observed": {
+      "waiting": "installed",
+      "installing": null,
+      "keys": [
+        "phone-rhymer-a525224cd369",
+        "phone-rhymer-59ba239facb3"
+      ]
+    },
+    "activation_path": "normal tab close and reopen",
+    "activation": {
+      "keys": [
+        "phone-rhymer-59ba239facb3"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "manifest.webmanifest": "00454795db3636c70a49bb19be095188c57c88b403e1d96c8eb383458d8d4407"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "root",
+    "trial": 2,
+    "old_version": "8c11231fc49a",
+    "new_version": "558664c2d8c2",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "manifest.webmanifest": "594c40b0b59226add1344858c92e53882ef686f3623bc23371109cf362a492d4"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-558664c2d8c2"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "manifest.webmanifest": "64fc2cc072e2d691eb814735693f77b1251556177c48af49b6528e541a37add7"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "phone/",
+    "trial": 2,
+    "old_version": "a525224cd369",
+    "new_version": "59ba239facb3",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "manifest.webmanifest": "d5353083d6a83935c10539ec67da59426e775a65d5128f84e75b0ec2801a51fa"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "phone-rhymer-59ba239facb3"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "manifest.webmanifest": "00454795db3636c70a49bb19be095188c57c88b403e1d96c8eb383458d8d4407"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  }
+]

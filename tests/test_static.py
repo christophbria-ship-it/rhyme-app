@@ -17089,3 +17089,49 @@ def test_reviewed_vernacular_and_ordinary_pos_p408(browser,site_url,scope):
             }
           }
         }""",{"entries":entries,"queries":queries})
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_home_launcher_shortcut_routes_preserve_work_p409(browser,site_url,scope):
+    """Check app manifest and actual deep links, not a physical launcher claim."""
+    from urllib.parse import urljoin
+    base=site_url+scope
+    with browser.new_context(viewport={"width":360,"height":800},is_mobile=True,has_touch=True) as ctx:
+        page=ctx.new_page()
+        page.goto(base+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        manifest=page.evaluate("async()=>await (await fetch('manifest.webmanifest')).json()")
+        assert manifest["id"]==("/words-that-kind-of-sound-similar-test" if scope else "./")
+        assert manifest["scope"]==manifest["start_url"]=="./"
+        assert manifest["display"]=="standalone"
+        paths={x["name"]:urljoin(base,x["url"]) for x in manifest["shortcuts"]}
+        assert paths=={"Find rhymes":base+"#rhymes","Lyrics pad":base+"#pad"}
+        report=ctx.new_cdp_session(page).send("Page.getAppManifest")
+        assert report["errors"]==[]
+        assert report["manifest"]["startUrl"]==base
+        assert {x["name"]:x["url"] for x in report["manifest"]["shortcuts"]}==paths
+        assert len(manifest["shortcuts"])==2
+        for shortcut in manifest["shortcuts"]:
+            assert shortcut["short_name"]
+            for icon in shortcut["icons"]:
+                assert page.evaluate("async src=>{const r=await fetch(src);if(!r.ok)return false;const image=await createImageBitmap(await r.blob());const ok=image.width===192&&image.height===192;image.close();return ok}",icon["src"])
+        page.locator('#results .star[data-save="regret"]').tap()
+        expect(page.locator("#bankCount")).to_have_text("1")
+        page.goto(paths["Lyrics pad"])
+        expect(page.locator("#t-pad")).to_have_attribute("aria-selected","true")
+        page.locator("#pad").fill("Keep the night\nKeep the light")
+        expect(page.locator("#padSaved")).to_contain_text("Saved")
+        page.close()
+        ctx.set_offline(True)
+        page=ctx.new_page()
+        page.goto(paths["Find rhymes"])
+        expect(page.locator("#t-rhymes")).to_have_attribute("aria-selected","true")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        expect(page.locator("#bankCount")).to_have_text("1")
+        page.close()
+        page=ctx.new_page()
+        page.goto(paths["Lyrics pad"])
+        expect(page.locator("#t-pad")).to_have_attribute("aria-selected","true")
+        expect(page.locator("#pad")).to_have_value("Keep the night\nKeep the light")
+        expect(page.locator("#bankCount")).to_have_text("1")
+        assert page.evaluate("!!navigator.serviceWorker.controller && !navigator.onLine")
