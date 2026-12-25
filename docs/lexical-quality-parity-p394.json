@@ -1,0 +1,40 @@
+{
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "83bd46d2229be169a993be7e1bfa5de6fe4f8084b2b1bdf1ce5f1741dcf955d2"
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "83bd46d2229be169a993be7e1bfa5de6fe4f8084b2b1bdf1ce5f1741dcf955d2"
+    }
+  },
+  "python_default_lines_exact": 64,
+  "data_assets": {
+    "primary": {
+      "unchanged": 115,
+      "changed": [
+        "definitions/b.json",
+        "lex.json",
+        "manifest.json",
+        "words-1.json",
+        "words-4.json",
+        "words-5.json"
+      ]
+    },
+    "phone/": {
+      "unchanged": 115,
+      "changed": [
+        "definitions/b.json",
+        "lex.json",
+        "manifest.json",
+        "words-1.json",
+        "words-4.json",
+        "words-5.json"
+      ]
+    }
+  },
+  "unchanged_leads": 244
+}

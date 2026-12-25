@@ -366,4 +366,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 283 | Owner-private preview update | Complete P391 — exact fully green P384 pin, 1,357 hosted tests, 20 final migration steps, private Site v4, AI unchanged. |
 | 284 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P392 — 14 source-confirmed wrong-base verb readings repaired, both formats and full historical inverse tested; five ambiguous forms held. |
 | 285 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P393 — both pal/pall verb senses verified, 2 genuine readings added to each of two words, original retained; other three held. |
-| 286 | 9.3 / 9.9 / 12.39 / 17.99 | Correct independently reproduced missing dolled POS and erroneous baled/paling/unrivalled readings using direct dictionary sources, without broad heuristic changes. |
+| 286 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P394 — three documented readings corrected, three dictionary phrasal forms tagged, exact six-word index and historical inverse verified. |
+| 287 | 9.3 / 9.9 / 12.39 / 17.99 | Finish source-reviewed remaining duel/jewel derived forms, retaining attested pronunciation alternatives and verifying both spellings. |

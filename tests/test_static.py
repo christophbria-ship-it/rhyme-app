@@ -13497,6 +13497,8 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
     assert {r["index"] for r in reviewed392}=={0,1,4,5}
     reviewed393=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p393.json").read_text())["formats"]["phone"]["changed"]
     assert {r["index"] for r in reviewed393}=={14,15}
+    reviewed394=json.loads((Path(ROOT)/"docs/accent-oracle-delta-p394.json").read_text())["formats"]["phone"]["changed"]
+    assert {r["index"] for r in reviewed394}=={4,5,14,15}
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p285-delta.json").read_text())}
     assert set(deltas)=={4,5,14,15}
     for i,delta in deltas.items():
@@ -13540,7 +13542,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393,reviewed394])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13550,6 +13552,22 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const delta394=reviewed394.find(x=>x.index===index);
+            if(delta394){
+              if(observed.length!==delta394.after||await digest(observed)!==delta394.new_js||delta394.modified.length)
+                throw Error("P394 exact current accent delta "+index);
+              if(index<10){
+                if(delta394.removed.length||delta394.added.length!==1||delta394.added[0].row[0]!=="dolled")throw Error("P394 added accent row "+index);
+                const e=delta394.added[0];
+                if(JSON.stringify(observed[e.index])!==JSON.stringify(e.row))throw Error("P394 accent row "+index);
+                observed.splice(e.index,1);
+              }else{
+                if(delta394.added.length||delta394.removed.length!==1||delta394.removed[0].row[0]!=="baled")throw Error("P394 removed accent row "+index);
+                const e=delta394.removed[0];observed.splice(e.index,0,e.row);
+              }
+              if(observed.length!==delta394.before||await digest(observed)!==delta394.old_js)
+                throw Error("P394 prior accent digest "+index);
+            }
             const delta393=reviewed393.find(x=>x.index===index);
             if(delta393){
               if(observed.length!==delta393.after||await digest(observed)!==delta393.new_js||
@@ -13699,7 +13717,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas,lexical,vocabulary350,reviewed370,reviewed371,reviewed374,reviewed377,reviewed378,reviewed392,reviewed393,reviewed394])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -15831,6 +15849,9 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
     reviewed_p392=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p392.json").read_text())["formats"]["phone" if scope else "primary"]
     delta_p392={d["index"]:d for d in reviewed_p392["changed"]}
     assert set(delta_p392)=={2,25,84,85,88,93,100}
+    reviewed_p394=json.loads((Path(ROOT)/"docs/singing-oracle-delta-p394.json").read_text())["formats"]["phone" if scope else "primary"]
+    delta_p394={d["index"]:d for d in reviewed_p394["changed"]}
+    assert set(delta_p394)=={2,88,93,100}
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
@@ -15848,6 +15869,17 @@ def test_singing_expression_prefilter_preserves_complete_rows_p363(browser, site
             delta=deltas.get(case["index"])
             current=delta_p371.get(case["index"])
             newest_review=delta_p374.get(case["index"])
+            newest394=delta_p394.get(case["index"])
+            if newest394:
+                assert (newest394["q"],newest394["options"])==(case["q"],case["options"])
+                assert len(r["rows"])==newest394["after"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest394["new_digest"]
+                assert not newest394["modified"] and not newest394["removed"]
+                assert {e["row"][0] for e in newest394["added"]}==({"dolled","dolling"} if case["index"]==88 else {"unrivalled"})
+                for entry in sorted(newest394["added"],key=lambda x:x["index"],reverse=True):
+                    assert r["rows"].pop(entry["index"])==entry["row"]
+                assert len(r["rows"])==newest394["before"]
+                assert hashlib.sha256(json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode()).hexdigest()==newest394["old_digest"]
             newest392=delta_p392.get(case["index"])
             if newest392:
                 assert (newest392["q"],newest392["options"])==(case["q"],case["options"])
@@ -16686,3 +16718,34 @@ def test_multiple_verb_bases_pal_pall_p393(browser,site_url,scope):
             }
           }
         }""")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_direct_reading_and_phrasal_corrections_p394(browser,site_url,scope):
+    """False near/exact matches caused by wrong vowel/stress and missing phrasal POS."""
+    from pathlib import Path
+    entries=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p394.json").read_text())["entries"]
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=baled")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W}=soundData(),strict={kind:"Words",focus:"End rhyme",range:0};
+          for(const [word,e] of Object.entries(entries)){
+            const rec=W.info.get(word);
+            if(JSON.stringify(rec.prons)!==JSON.stringify([e.phones.split(" ")])||
+               !e.pos.every(p=>rec.pos.includes(p))||
+               rec.conf!==(["doll","dolled"].includes(word)?"dict":"derived"))
+               throw Error("corrected lexical record "+word);
+          }
+          for(const [a,b] of [["baled","failed"],["paling","sailing"],["unrivalled","unrivaled"],["palled","dolled"],["palling","dolling"]]){
+            for(const [q,w] of [[a,b],[b,a]]){
+              const r=await SoundSearch.run(q,strict);
+              if(!r.rows.some(x=>x.word===w&&x.strength===100))throw Error("corrected strict rhyme "+q+" -> "+w);
+            }
+          }
+          for(const [q,w] of [["corralled","baled"],["corralling","paling"],["lolled","unrivalled"]]){
+            const r=await SoundSearch.run(q,strict);
+            if(r.rows.some(x=>x.word===w))throw Error("obsolete false rhyme "+q+" -> "+w);
+          }
+        }""",entries)

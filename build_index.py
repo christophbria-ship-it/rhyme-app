@@ -349,8 +349,15 @@ def build():
         past = entry.get("past_of")
         progressive = entry.get("progressive_of")
         base = past or progressive
-        if (bool(past) == bool(progressive) or not base
-                or base not in verb_exceptions.get(word, ())
+        # Directly documented silent-e forms and phrasal verb inflections
+        # also have a validated regular spelling relation, even when WordNet
+        # does not list them as exceptions.
+        regular = entry.get("regular_spelling")
+        spelling_ok = (base in verb_exceptions.get(word, ()) or
+                       (regular == "silent-e" and base and base.endswith("e") and
+                        word == (base + "d" if past else base[:-1] + "ing")) or
+                       (regular == "phrasal" and base and progressive and word == base + "ing"))
+        if (bool(past) == bool(progressive) or not base or not spelling_ok
                 or not word.endswith("ed" if past else "ing")
                 or conf.get(base) != "dict" or conf.get(word) != "derived"
                 or prons[base] != [p.split() for p in entry["base_readings"]]
@@ -375,7 +382,16 @@ def build():
             continue
         if conf.get(base) != "dict":
             raise ValueError(f"Unverified base {base} for {word}")
-        if base in DOCUMENTED_WORDS:
+        if ("spelling_of" in entry and entry.get("base_phones")
+                and entry.get("previous_phones") and entry.get("previous_conf")):
+            reading = entry["base_phones"].split()
+            # Exact doubled-l spelling variant, directly documented in the
+            # dictionary. Retain original raw generated file for provenance.
+            if (not base.endswith("led") or word != base[:-2] + "led"
+                    or prons[base] != [reading] or conf.get(word) != entry["previous_conf"]
+                    or prons[word] != [entry["previous_phones"].split()]):
+                raise ValueError(f"Review source-backed spelling correction for {word}")
+        elif base in DOCUMENTED_WORDS:
             reading = DOCUMENTED_WORDS[base]["phones"].split()
         elif "plural_of" in entry and entry.get("base_phones") and entry.get("previous_phones"):
             # A documented plural may correct a specific historical derivation

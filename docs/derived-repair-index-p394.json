@@ -1,0 +1,280 @@
+{
+  "words": 251515,
+  "suffix_exact": true,
+  "non_target_posting_ids_exact": true,
+  "records": {
+    "baled": {
+      "before": {
+        "syl": 1,
+        "freq": 1.79,
+        "conf": "derived",
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "pos_inferred": true,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "B AE1 L D"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 1.79,
+        "conf": "derived",
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "B EY1 L D"
+        ]
+      }
+    },
+    "doll": {
+      "before": {
+        "syl": 1,
+        "freq": 4.06,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "D AA1 L"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 4.06,
+        "conf": "dict",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "D AA1 L"
+        ]
+      }
+    },
+    "dolled": {
+      "before": {
+        "syl": 1,
+        "freq": 2.44,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "D AA1 L D"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 2.44,
+        "conf": "dict",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "D AA1 L D"
+        ]
+      }
+    },
+    "dolling": {
+      "before": {
+        "syl": 2,
+        "freq": 1.7,
+        "conf": "derived",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "D AA1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.7,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "D AA1 L IH0 NG"
+        ]
+      }
+    },
+    "paling": {
+      "before": {
+        "syl": 2,
+        "freq": 2.18,
+        "conf": "derived",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "P AE1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.18,
+        "conf": "derived",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "P EY1 L IH0 NG"
+        ]
+      }
+    },
+    "unrivalled": {
+      "before": {
+        "syl": 3,
+        "freq": 2.8,
+        "conf": "g2p",
+        "pos": [
+          "adj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "AH0 N R IH0 V AA1 L D"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 2.8,
+        "conf": "derived",
+        "pos": [
+          "adj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "V"
+            ],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "AH0 N R AY1 V AH0 L D"
+        ]
+      }
+    }
+  }
+}

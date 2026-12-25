@@ -1,0 +1,267 @@
+{
+  "parent": "02401a2ede6fab388b90896b0896b37d8dac1a0a",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14127,
+      "candidate_rows": 14127,
+      "changed": [
+        {
+          "index": 4,
+          "before": 1972,
+          "after": 1973,
+          "added": [
+            {
+              "index": 1006,
+              "row": [
+                "dolled",
+                70,
+                76.294,
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110",
+          "new_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd"
+        },
+        {
+          "index": 5,
+          "before": 1972,
+          "after": 1973,
+          "added": [
+            {
+              "index": 1006,
+              "row": [
+                "dolled",
+                70,
+                76.294,
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110",
+          "new_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd"
+        },
+        {
+          "index": 14,
+          "before": 1220,
+          "after": 1219,
+          "added": [],
+          "removed": [
+            {
+              "index": 961,
+              "row": [
+                "baled",
+                70,
+                74.4165,
+                [
+                  "B",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4",
+          "new_js": "603a3605749cdf0fbd425b90b1cfe606eeabc8f20b0663fde9d002963d6ce320"
+        },
+        {
+          "index": 15,
+          "before": 1220,
+          "after": 1219,
+          "added": [],
+          "removed": [
+            {
+              "index": 961,
+              "row": [
+                "baled",
+                70,
+                74.4165,
+                [
+                  "B",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4",
+          "new_js": "603a3605749cdf0fbd425b90b1cfe606eeabc8f20b0663fde9d002963d6ce320"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 24,
+      "baseline_rows": 14127,
+      "candidate_rows": 14127,
+      "changed": [
+        {
+          "index": 4,
+          "before": 1972,
+          "after": 1973,
+          "added": [
+            {
+              "index": 1006,
+              "row": [
+                "dolled",
+                70,
+                76.294,
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110",
+          "new_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd"
+        },
+        {
+          "index": 5,
+          "before": 1972,
+          "after": 1973,
+          "added": [
+            {
+              "index": 1006,
+              "row": [
+                "dolled",
+                70,
+                76.294,
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "9e2f63941b657f5f2dd39728d07363f6c3cb3afccbb47f2eff5cf0b3f4473110",
+          "new_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd"
+        },
+        {
+          "index": 14,
+          "before": 1220,
+          "after": 1219,
+          "added": [],
+          "removed": [
+            {
+              "index": 961,
+              "row": [
+                "baled",
+                70,
+                74.4165,
+                [
+                  "B",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4",
+          "new_js": "603a3605749cdf0fbd425b90b1cfe606eeabc8f20b0663fde9d002963d6ce320"
+        },
+        {
+          "index": 15,
+          "before": 1220,
+          "after": 1219,
+          "added": [],
+          "removed": [
+            {
+              "index": 961,
+              "row": [
+                "baled",
+                70,
+                74.4165,
+                [
+                  "B",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "modified": [],
+          "old_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4",
+          "new_js": "603a3605749cdf0fbd425b90b1cfe606eeabc8f20b0663fde9d002963d6ce320"
+        }
+      ]
+    }
+  }
+}
