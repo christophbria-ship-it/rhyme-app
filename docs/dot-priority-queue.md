@@ -277,4 +277,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 235 | 10.3 / 10.4 | Rejected P341 — exact 251,515-record fingerprint and 69 response comparisons, lower retained heap, but all three index phases slower, accent queries regressed, one cold result 23.5s. Exact original restored. |
 
-| 236 | 12.38 | Inventory available historical hosted failures and actual investigation evidence, including current 419 empty defaults and P328 unknown root; distinguish investigation from confirmed correction. |
+| 236 | 12.38 | Completed P342 — 352 unique hosted runs, all 98 failed jobs/logs reviewed, 31 named families currently collected and all 73 selected current tests passed; all 419 current empty defaults investigated P338. Original P203/P324/P328 exact causes remain unknown, 12.39 open. |
+
+| 237 | 16.8 | Audit the actual repeated test and verified evidence policy across current completed checklist requirements; distinguish verified three-pass practice from historical gaps, and ensure no unverified marking. |

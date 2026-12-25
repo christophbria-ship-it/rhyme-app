@@ -374,7 +374,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 12.35 Measure mobile usability · **P224**
 - [x] 12.36 Compare actual results with leading competitors using identical search terms · **P74**
 - [x] 12.37 Apply identical evaluation criteria to all competitors · **P179**
-- [ ] 12.38 Investigate each failure including empty searches
+- [x] 12.38 Investigate each failure including empty searches · **P342**
 - [ ] 12.39 Correct root causes
 - [x] 12.40 Repeat corrected tests and regressions three times · **P337**
 - [x] 12.41 Keep scoring impartial and publish adverse results · **P174**
