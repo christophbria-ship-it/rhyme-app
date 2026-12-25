@@ -14910,3 +14910,42 @@ def test_obsolete_initial_personal_search_stops_before_engine_work_p324(browser,
         expect(page.locator("#status strong")).to_have_text("night",timeout=10000)
         expect(page.locator("#results")).to_contain_text("new light")
         assert page.evaluate("personalCalls")==[{"word":"night","lyrics":"new light"}]
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reviewed_function_word_pos_and_name_filter_p326(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=love")
+        expect(page.locator("#status strong")).to_have_text("love",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        assert page.locator("#pos option[value=prep]").text_content()=="Preposition"
+        assert page.locator("#pos option[value=conj]").text_content()=="Conjunction"
+        result=page.evaluate('''async ()=>{
+          const {W,verifiedResultWord}=soundData(),base={kind:"Words",range:100,focus:"End rhyme",mode:"Rhymes only"};
+          const tags={into:"prep",of:"prep",although:"conj","non-fat":"adj","great-circle":"adj","number-one":"adj"};
+          for(const [w,pos] of Object.entries(tags)){
+            const entry=W.info.get(w),review=W.lex.reviewedWords.get(w);
+            if(!verifiedResultWord(w)||entry.pos.join()!==pos||!review?.url||!review.meaning)throw Error(w);
+          }
+          for(const [q,pos,w] of [["love","prep","of"],["go","conj","although"]]){
+            const filtered=await SoundSearch.run(q,{...base,pos});
+            if(!filtered.rows.some(x=>x.word===w)||filtered.rows.some(x=>!x.record.pos.includes(pos)))throw Error(q+" filter");
+            const res=await fetch("api/rhymes?word="+q+"&pos="+pos);
+            if(!res.ok)throw Error("shim "+res.status);
+          }
+          for(const names of [false,true]){
+            const r=await SoundSearch.run("didgeridoo",{...base,names});
+            if(r.rows.some(x=>x.word==="true-view")!==names)throw Error("name opt-in");
+          }
+          return true;
+        }''')
+        assert result
+        # Exercise the real filter UI and expandable offline definition, not just engine options.
+        page.locator("#filters summary").tap()
+        page.locator("#pos").select_option("prep")
+        expect(page.locator("#results .w[data-w=of]")).to_be_visible(timeout=30000)
+        page.locator("#results .w[data-w=of]").tap()
+        expect(page.locator(".info")).to_contain_text("preposition",timeout=10000)
+        expect(page.locator(".info")).to_contain_text("Connects a noun",timeout=10000)

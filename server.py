@@ -8,7 +8,7 @@ from engine import Engine
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ENGINE = Engine()
 SORTS = {"score", "freq", "alpha", "length", "syllables"}
-POS = {"n", "v", "adj", "adv", "interj"}
+POS = {"n", "v", "adj", "adv", "interj", "prep", "conj"}
 # Optional, local benchmark instrumentation only; normal serving is unchanged.
 _DIAGNOSTIC_SWITCHES = os.environ.get("RHYME_DIAG_SWITCHES") == "1"
 try:

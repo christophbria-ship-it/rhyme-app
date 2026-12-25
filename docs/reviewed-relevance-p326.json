@@ -1,0 +1,1010 @@
+{
+  "primary": {
+    "before_records": {
+      "into": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "of": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "although": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "non-fat": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "great-circle": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "number-one": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "true-view": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      }
+    },
+    "after_records": {
+      "into": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "prep"
+        ],
+        "review": {
+          "phones": "IH1 N T UW0",
+          "pos": [
+            "prep"
+          ],
+          "register": "Preposition",
+          "meaning": "Indicates entry, a direction toward something, or a transition to a new state.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/into"
+        }
+      },
+      "of": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "prep"
+        ],
+        "review": {
+          "phones": "AH1 V",
+          "pos": [
+            "prep"
+          ],
+          "register": "Preposition",
+          "meaning": "Connects a noun to its origin, association, contents, quantity or other relationship.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/of/"
+        }
+      },
+      "although": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "conj"
+        ],
+        "review": {
+          "phones": "AO2 L DH OW1",
+          "pos": [
+            "conj"
+          ],
+          "register": "Subordinating conjunction",
+          "meaning": "Introduces a concession or contrast with the main statement.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/although"
+        }
+      },
+      "non-fat": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "adj"
+        ],
+        "review": {
+          "phones": "N AA1 N F AE1 T",
+          "pos": [
+            "adj"
+          ],
+          "register": "General English",
+          "meaning": "Describes food or another substance containing no fat.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/non-fat"
+        }
+      },
+      "great-circle": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "adj"
+        ],
+        "review": {
+          "phones": "G R EY1 T S ER1 K AH0 L",
+          "pos": [
+            "adj"
+          ],
+          "register": "Geometric and navigation term",
+          "meaning": "Relating to a circular section through the center of a sphere, as in a navigation route.",
+          "source": "CMUdict; Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/great-circle"
+        }
+      },
+      "number-one": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "adj"
+        ],
+        "review": {
+          "phones": "N AH2 M B ER0 W AH1 N",
+          "pos": [
+            "adj"
+          ],
+          "register": "Attributive compound",
+          "meaning": "Describes the first-ranked, highest-priority or leading choice.",
+          "source": "CMUdict; Oxford Advanced Learner’s Dictionary; North Dakota DOT",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/number-one_1"
+        }
+      },
+      "true-view": {
+        "verified": false,
+        "case_only": true,
+        "pos": [
+          "n"
+        ],
+        "review": {
+          "phones": "T R UW1 V Y UW1",
+          "pos": [
+            "n"
+          ],
+          "register": "Documented product name",
+          "meaning": "A product name used for software that standardizes clinical photographs; distinct from the ordinary two-word phrase.",
+          "source": "CMUdict; USPTO registration 5627703 public record reproduced by Justia",
+          "url": "https://trademarks.justia.com/879/01/true-87901691.html",
+          "names_only": true,
+          "display": "TRUE-VIEW"
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "didgeridoo:false:0",
+        "before_count": 112,
+        "after_count": 111,
+        "before_sha256": "657a86c1e17390de4f8161ca004eeab038dbbaae5e7997fd31a693d9fcfee1dd",
+        "after_sha256": "8d333438967f7397327d37482f3c242395af2e1b8fd53c69777275282539e6d0",
+        "removed": [
+          [
+            "true-view",
+            100,
+            "Perfect",
+            1,
+            [
+              "T",
+              "R",
+              "UW1",
+              "V",
+              "Y",
+              "UW1"
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "didgeridoo:false:24",
+        "before_count": 166,
+        "after_count": 165,
+        "before_sha256": "e155094027488170e517c54265fef6582019b8186c39eacb545a8cb2b5785f20",
+        "after_sha256": "92b6ef833f3fc0a92dd389bcd7b8e046a86fabbed65dd04d17900fe1bf363c2f",
+        "removed": [
+          [
+            "true-view",
+            100,
+            "Perfect",
+            1,
+            [
+              "T",
+              "R",
+              "UW1",
+              "V",
+              "Y",
+              "UW1"
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "didgeridoo:false:100",
+        "before_count": 985,
+        "after_count": 984,
+        "before_sha256": "47129fff668fb15556290d3b221812ebb96077a165d3e6107658863d852ce7c5",
+        "after_sha256": "afb4b175b3652a94dc458d9a1279ef21f037aaf2ce906a2fec7e4511d882813c",
+        "removed": [
+          [
+            "true-view",
+            100,
+            "Perfect",
+            1,
+            [
+              "T",
+              "R",
+              "UW1",
+              "V",
+              "Y",
+              "UW1"
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "didgeridoo:true:0",
+        "before_count": 138,
+        "after_count": 138,
+        "before_sha256": "22b0f64220cc0c9e9e02a8555177ae14920af4292e64489890f138c56635441e",
+        "after_sha256": "22b0f64220cc0c9e9e02a8555177ae14920af4292e64489890f138c56635441e",
+        "removed": []
+      },
+      {
+        "case": "didgeridoo:true:24",
+        "before_count": 204,
+        "after_count": 204,
+        "before_sha256": "476809f7610830aa875875a6f9fe0806d75e757a11f534355523d957e70d84c0",
+        "after_sha256": "476809f7610830aa875875a6f9fe0806d75e757a11f534355523d957e70d84c0",
+        "removed": []
+      },
+      {
+        "case": "didgeridoo:true:100",
+        "before_count": 1063,
+        "after_count": 1063,
+        "before_sha256": "c9285e74bbdf9f2225f5c837819d1a3b086a3f902c56903ad4742dd61803d1d6",
+        "after_sha256": "c9285e74bbdf9f2225f5c837819d1a3b086a3f902c56903ad4742dd61803d1d6",
+        "removed": []
+      },
+      {
+        "case": "cat:false:0",
+        "before_count": 31,
+        "after_count": 31,
+        "before_sha256": "86afba3055772c28c34f05843af264773f66aa96a5edb81e7cd4818ad8f0427a",
+        "after_sha256": "86afba3055772c28c34f05843af264773f66aa96a5edb81e7cd4818ad8f0427a",
+        "removed": []
+      },
+      {
+        "case": "cat:false:24",
+        "before_count": 79,
+        "after_count": 79,
+        "before_sha256": "88c7c5318daf4e88298dfc3ebdaa47aff5729718262ddf97dd81b9946412e109",
+        "after_sha256": "88c7c5318daf4e88298dfc3ebdaa47aff5729718262ddf97dd81b9946412e109",
+        "removed": []
+      },
+      {
+        "case": "cat:false:100",
+        "before_count": 1801,
+        "after_count": 1801,
+        "before_sha256": "8984ac6db3bf9f3a1c8d55e662065f796331324a91b99c57cde5ff5b0c03b4d9",
+        "after_sha256": "8984ac6db3bf9f3a1c8d55e662065f796331324a91b99c57cde5ff5b0c03b4d9",
+        "removed": []
+      },
+      {
+        "case": "cat:true:0",
+        "before_count": 37,
+        "after_count": 37,
+        "before_sha256": "9f6ed3bb3310536e01e6e84879eb08d09112fab247512ea479cc7d6d7597f3fa",
+        "after_sha256": "9f6ed3bb3310536e01e6e84879eb08d09112fab247512ea479cc7d6d7597f3fa",
+        "removed": []
+      },
+      {
+        "case": "cat:true:24",
+        "before_count": 89,
+        "after_count": 89,
+        "before_sha256": "a674d38565783a29781037acc345cd71e83c828f2cca47a6ee73b2ad63963bed",
+        "after_sha256": "a674d38565783a29781037acc345cd71e83c828f2cca47a6ee73b2ad63963bed",
+        "removed": []
+      },
+      {
+        "case": "cat:true:100",
+        "before_count": 1921,
+        "after_count": 1921,
+        "before_sha256": "44563a850184c2ea7fb293c3aac86c26fccdd681d9ae7d999d1b760732c744e5",
+        "after_sha256": "44563a850184c2ea7fb293c3aac86c26fccdd681d9ae7d999d1b760732c744e5",
+        "removed": []
+      },
+      {
+        "case": "love:false:0",
+        "before_count": 6,
+        "after_count": 6,
+        "before_sha256": "d8b7412db5373dec7441dc9589a5189a7138b4c4a245a8c874bfca23012ba580",
+        "after_sha256": "d8b7412db5373dec7441dc9589a5189a7138b4c4a245a8c874bfca23012ba580",
+        "removed": []
+      },
+      {
+        "case": "love:false:24",
+        "before_count": 30,
+        "after_count": 30,
+        "before_sha256": "9d9115878a66b0b98047b8b9cad7ab1507643184675589127d5ba94b19ea71b6",
+        "after_sha256": "9d9115878a66b0b98047b8b9cad7ab1507643184675589127d5ba94b19ea71b6",
+        "removed": []
+      },
+      {
+        "case": "love:false:100",
+        "before_count": 1017,
+        "after_count": 1017,
+        "before_sha256": "0ef986358168201f417da586cc167801ece72ccf2ac7d68883c9748cfac857cf",
+        "after_sha256": "0ef986358168201f417da586cc167801ece72ccf2ac7d68883c9748cfac857cf",
+        "removed": []
+      },
+      {
+        "case": "love:true:0",
+        "before_count": 6,
+        "after_count": 6,
+        "before_sha256": "d8b7412db5373dec7441dc9589a5189a7138b4c4a245a8c874bfca23012ba580",
+        "after_sha256": "d8b7412db5373dec7441dc9589a5189a7138b4c4a245a8c874bfca23012ba580",
+        "removed": []
+      },
+      {
+        "case": "love:true:24",
+        "before_count": 31,
+        "after_count": 31,
+        "before_sha256": "d0ab71fa49f603aa0f0c745a167a4d96b143212e099e690d57a3572d7b3fc442",
+        "after_sha256": "d0ab71fa49f603aa0f0c745a167a4d96b143212e099e690d57a3572d7b3fc442",
+        "removed": []
+      },
+      {
+        "case": "love:true:100",
+        "before_count": 1050,
+        "after_count": 1050,
+        "before_sha256": "4cd504e088bb9a0de6837ad096e66db9e6d7b0898d986e16e16f6ce67838a894",
+        "after_sha256": "4cd504e088bb9a0de6837ad096e66db9e6d7b0898d986e16e16f6ce67838a894",
+        "removed": []
+      },
+      {
+        "case": "purple:false:0",
+        "before_count": 5,
+        "after_count": 5,
+        "before_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "after_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "removed": []
+      },
+      {
+        "case": "purple:false:24",
+        "before_count": 18,
+        "after_count": 18,
+        "before_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "after_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "removed": []
+      },
+      {
+        "case": "purple:false:100",
+        "before_count": 359,
+        "after_count": 359,
+        "before_sha256": "0d50a0707858a37ee33053e31d4d40169d07fc132274c0d71a00e86432305d9a",
+        "after_sha256": "0d50a0707858a37ee33053e31d4d40169d07fc132274c0d71a00e86432305d9a",
+        "removed": []
+      },
+      {
+        "case": "purple:true:0",
+        "before_count": 5,
+        "after_count": 5,
+        "before_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "after_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "removed": []
+      },
+      {
+        "case": "purple:true:24",
+        "before_count": 18,
+        "after_count": 18,
+        "before_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "after_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "removed": []
+      },
+      {
+        "case": "purple:true:100",
+        "before_count": 393,
+        "after_count": 393,
+        "before_sha256": "0867413911c784340c94e4a2ce34a6cdb89d17d86ff56a97e747ab4ba72f6de6",
+        "after_sha256": "0867413911c784340c94e4a2ce34a6cdb89d17d86ff56a97e747ab4ba72f6de6",
+        "removed": []
+      },
+      {
+        "case": "month:false:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "month:false:24",
+        "before_count": 2,
+        "after_count": 2,
+        "before_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "after_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "removed": []
+      },
+      {
+        "case": "month:false:100",
+        "before_count": 905,
+        "after_count": 905,
+        "before_sha256": "8f03ed7f9e1809f78c1bc3eebe270788937f1e50981f289c01be4bd8b244dfe1",
+        "after_sha256": "8f03ed7f9e1809f78c1bc3eebe270788937f1e50981f289c01be4bd8b244dfe1",
+        "removed": []
+      },
+      {
+        "case": "month:true:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "month:true:24",
+        "before_count": 2,
+        "after_count": 2,
+        "before_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "after_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "removed": []
+      },
+      {
+        "case": "month:true:100",
+        "before_count": 930,
+        "after_count": 930,
+        "before_sha256": "1aad30fcfdc5c09cbebc1edcba5d34935f0fac38b19983d864c8da2cc40a1bc1",
+        "after_sha256": "1aad30fcfdc5c09cbebc1edcba5d34935f0fac38b19983d864c8da2cc40a1bc1",
+        "removed": []
+      },
+      {
+        "case": "banjo:false:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "banjo:false:24",
+        "before_count": 217,
+        "after_count": 217,
+        "before_sha256": "4ce6d1074f8613511ce87a59a21556e38d7660f0969d9cf979741d02bc29556d",
+        "after_sha256": "4ce6d1074f8613511ce87a59a21556e38d7660f0969d9cf979741d02bc29556d",
+        "removed": []
+      },
+      {
+        "case": "banjo:false:100",
+        "before_count": 362,
+        "after_count": 362,
+        "before_sha256": "3b6bd5aed4ef6ad5349fe6299d8b5a3069362b07f2b028a357647d520b975f7f",
+        "after_sha256": "3b6bd5aed4ef6ad5349fe6299d8b5a3069362b07f2b028a357647d520b975f7f",
+        "removed": []
+      },
+      {
+        "case": "banjo:true:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "banjo:true:24",
+        "before_count": 283,
+        "after_count": 283,
+        "before_sha256": "a65cc6ecd028245e85954c76d18610643ae5d46762a7a3654bb4446a74aceb8f",
+        "after_sha256": "a65cc6ecd028245e85954c76d18610643ae5d46762a7a3654bb4446a74aceb8f",
+        "removed": []
+      },
+      {
+        "case": "banjo:true:100",
+        "before_count": 442,
+        "after_count": 442,
+        "before_sha256": "f1023c6d01a7c72d9cee521b018ca78ab4a9dde881e01d1a57faa41fac721dcc",
+        "after_sha256": "f1023c6d01a7c72d9cee521b018ca78ab4a9dde881e01d1a57faa41fac721dcc",
+        "removed": []
+      }
+    ]
+  },
+  "phone/": {
+    "before_records": {
+      "into": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "of": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "although": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "non-fat": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "great-circle": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "number-one": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      },
+      "true-view": {
+        "verified": false,
+        "case_only": false,
+        "pos": [],
+        "review": null
+      }
+    },
+    "after_records": {
+      "into": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "prep"
+        ],
+        "review": {
+          "phones": "IH1 N T UW0",
+          "pos": [
+            "prep"
+          ],
+          "register": "Preposition",
+          "meaning": "Indicates entry, a direction toward something, or a transition to a new state.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/into"
+        }
+      },
+      "of": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "prep"
+        ],
+        "review": {
+          "phones": "AH1 V",
+          "pos": [
+            "prep"
+          ],
+          "register": "Preposition",
+          "meaning": "Connects a noun to its origin, association, contents, quantity or other relationship.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/of/"
+        }
+      },
+      "although": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "conj"
+        ],
+        "review": {
+          "phones": "AO2 L DH OW1",
+          "pos": [
+            "conj"
+          ],
+          "register": "Subordinating conjunction",
+          "meaning": "Introduces a concession or contrast with the main statement.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/although"
+        }
+      },
+      "non-fat": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "adj"
+        ],
+        "review": {
+          "phones": "N AA1 N F AE1 T",
+          "pos": [
+            "adj"
+          ],
+          "register": "General English",
+          "meaning": "Describes food or another substance containing no fat.",
+          "source": "CMUdict; Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/non-fat"
+        }
+      },
+      "great-circle": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "adj"
+        ],
+        "review": {
+          "phones": "G R EY1 T S ER1 K AH0 L",
+          "pos": [
+            "adj"
+          ],
+          "register": "Geometric and navigation term",
+          "meaning": "Relating to a circular section through the center of a sphere, as in a navigation route.",
+          "source": "CMUdict; Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/great-circle"
+        }
+      },
+      "number-one": {
+        "verified": true,
+        "case_only": false,
+        "pos": [
+          "adj"
+        ],
+        "review": {
+          "phones": "N AH2 M B ER0 W AH1 N",
+          "pos": [
+            "adj"
+          ],
+          "register": "Attributive compound",
+          "meaning": "Describes the first-ranked, highest-priority or leading choice.",
+          "source": "CMUdict; Oxford Advanced Learner’s Dictionary; North Dakota DOT",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/number-one_1"
+        }
+      },
+      "true-view": {
+        "verified": false,
+        "case_only": true,
+        "pos": [
+          "n"
+        ],
+        "review": {
+          "phones": "T R UW1 V Y UW1",
+          "pos": [
+            "n"
+          ],
+          "register": "Documented product name",
+          "meaning": "A product name used for software that standardizes clinical photographs; distinct from the ordinary two-word phrase.",
+          "source": "CMUdict; USPTO registration 5627703 public record reproduced by Justia",
+          "url": "https://trademarks.justia.com/879/01/true-87901691.html",
+          "names_only": true,
+          "display": "TRUE-VIEW"
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "didgeridoo:false:0",
+        "before_count": 112,
+        "after_count": 111,
+        "before_sha256": "842c462ca63a867739ae9acb8221d56145ca8e62b1280e9206f1ffbbb60cc3fe",
+        "after_sha256": "37a04fe6358f7a513abfd74192f16da09fc6e8d9c16cc8dc97b4f14b3af88990",
+        "removed": [
+          [
+            "true-view",
+            100,
+            "Perfect",
+            1,
+            [
+              "T",
+              "R",
+              "UW1",
+              "V",
+              "Y",
+              "UW1"
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "didgeridoo:false:24",
+        "before_count": 166,
+        "after_count": 165,
+        "before_sha256": "9c5bfc0ae81c3f42df49df2a5a41c24dd1d9e10b9c1c5a4ce4fd05975ad15fec",
+        "after_sha256": "336110f15d86997164b5978cff59c2e0b10d80d7f0cd2bf067da1bc39aa299f8",
+        "removed": [
+          [
+            "true-view",
+            100,
+            "Perfect",
+            1,
+            [
+              "T",
+              "R",
+              "UW1",
+              "V",
+              "Y",
+              "UW1"
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "didgeridoo:false:100",
+        "before_count": 985,
+        "after_count": 984,
+        "before_sha256": "47199349c236f20afee019967c2ecb6195a3b0634fd2c35387db9f11b93ce310",
+        "after_sha256": "4ba97e85ea1e632caa6497fbf1b8759a78b9d594439023ad139c3263c72f7c01",
+        "removed": [
+          [
+            "true-view",
+            100,
+            "Perfect",
+            1,
+            [
+              "T",
+              "R",
+              "UW1",
+              "V",
+              "Y",
+              "UW1"
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "didgeridoo:true:0",
+        "before_count": 138,
+        "after_count": 138,
+        "before_sha256": "532a8295b3a8809ed82f915a8dfce5c97e5122785f5fdf8078b2dd82432117c2",
+        "after_sha256": "532a8295b3a8809ed82f915a8dfce5c97e5122785f5fdf8078b2dd82432117c2",
+        "removed": []
+      },
+      {
+        "case": "didgeridoo:true:24",
+        "before_count": 204,
+        "after_count": 204,
+        "before_sha256": "80f13e16660b430b458d13f627c8dd68a5322b4693da5a0bff930b890779e994",
+        "after_sha256": "80f13e16660b430b458d13f627c8dd68a5322b4693da5a0bff930b890779e994",
+        "removed": []
+      },
+      {
+        "case": "didgeridoo:true:100",
+        "before_count": 1063,
+        "after_count": 1063,
+        "before_sha256": "fce9ad0627aeb16d1b518b12f7540ec73bef385920e5cf376b8a3cac7e6873d2",
+        "after_sha256": "fce9ad0627aeb16d1b518b12f7540ec73bef385920e5cf376b8a3cac7e6873d2",
+        "removed": []
+      },
+      {
+        "case": "cat:false:0",
+        "before_count": 31,
+        "after_count": 31,
+        "before_sha256": "86afba3055772c28c34f05843af264773f66aa96a5edb81e7cd4818ad8f0427a",
+        "after_sha256": "86afba3055772c28c34f05843af264773f66aa96a5edb81e7cd4818ad8f0427a",
+        "removed": []
+      },
+      {
+        "case": "cat:false:24",
+        "before_count": 79,
+        "after_count": 79,
+        "before_sha256": "88c7c5318daf4e88298dfc3ebdaa47aff5729718262ddf97dd81b9946412e109",
+        "after_sha256": "88c7c5318daf4e88298dfc3ebdaa47aff5729718262ddf97dd81b9946412e109",
+        "removed": []
+      },
+      {
+        "case": "cat:false:100",
+        "before_count": 1801,
+        "after_count": 1801,
+        "before_sha256": "54ca9da2b479d972fb53c083804ad963e3e8037e9b8bd31a2dfcbabaa098c6c4",
+        "after_sha256": "54ca9da2b479d972fb53c083804ad963e3e8037e9b8bd31a2dfcbabaa098c6c4",
+        "removed": []
+      },
+      {
+        "case": "cat:true:0",
+        "before_count": 37,
+        "after_count": 37,
+        "before_sha256": "9f6ed3bb3310536e01e6e84879eb08d09112fab247512ea479cc7d6d7597f3fa",
+        "after_sha256": "9f6ed3bb3310536e01e6e84879eb08d09112fab247512ea479cc7d6d7597f3fa",
+        "removed": []
+      },
+      {
+        "case": "cat:true:24",
+        "before_count": 89,
+        "after_count": 89,
+        "before_sha256": "a674d38565783a29781037acc345cd71e83c828f2cca47a6ee73b2ad63963bed",
+        "after_sha256": "a674d38565783a29781037acc345cd71e83c828f2cca47a6ee73b2ad63963bed",
+        "removed": []
+      },
+      {
+        "case": "cat:true:100",
+        "before_count": 1921,
+        "after_count": 1921,
+        "before_sha256": "cdc7940c16d20e9fd6193708d237e349d67008d83eac0b090c64e4a840a40973",
+        "after_sha256": "cdc7940c16d20e9fd6193708d237e349d67008d83eac0b090c64e4a840a40973",
+        "removed": []
+      },
+      {
+        "case": "love:false:0",
+        "before_count": 6,
+        "after_count": 6,
+        "before_sha256": "0bfe828863a4c79eae37ede4ba420f3b5015f588db854b562f1087bdf8ef046f",
+        "after_sha256": "0bfe828863a4c79eae37ede4ba420f3b5015f588db854b562f1087bdf8ef046f",
+        "removed": []
+      },
+      {
+        "case": "love:false:24",
+        "before_count": 30,
+        "after_count": 30,
+        "before_sha256": "67f301edd7b56aef23822666867b61b40fc40389a2c3cedd6a99c64959dcd963",
+        "after_sha256": "67f301edd7b56aef23822666867b61b40fc40389a2c3cedd6a99c64959dcd963",
+        "removed": []
+      },
+      {
+        "case": "love:false:100",
+        "before_count": 1017,
+        "after_count": 1017,
+        "before_sha256": "7f223f2c0529085f16483a9147cc767be34874e5b9fa0d8f17db62edc508e2cf",
+        "after_sha256": "7f223f2c0529085f16483a9147cc767be34874e5b9fa0d8f17db62edc508e2cf",
+        "removed": []
+      },
+      {
+        "case": "love:true:0",
+        "before_count": 6,
+        "after_count": 6,
+        "before_sha256": "0bfe828863a4c79eae37ede4ba420f3b5015f588db854b562f1087bdf8ef046f",
+        "after_sha256": "0bfe828863a4c79eae37ede4ba420f3b5015f588db854b562f1087bdf8ef046f",
+        "removed": []
+      },
+      {
+        "case": "love:true:24",
+        "before_count": 31,
+        "after_count": 31,
+        "before_sha256": "51fb0eefd73ac3849ac8a921400691bd21c8d646393b114f712e0a7269ff4bf3",
+        "after_sha256": "51fb0eefd73ac3849ac8a921400691bd21c8d646393b114f712e0a7269ff4bf3",
+        "removed": []
+      },
+      {
+        "case": "love:true:100",
+        "before_count": 1050,
+        "after_count": 1050,
+        "before_sha256": "4386b4110a5941aafc68c4ebc2f2b1eea48464eaa41e726b3957f2f22b3788cf",
+        "after_sha256": "4386b4110a5941aafc68c4ebc2f2b1eea48464eaa41e726b3957f2f22b3788cf",
+        "removed": []
+      },
+      {
+        "case": "purple:false:0",
+        "before_count": 5,
+        "after_count": 5,
+        "before_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "after_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "removed": []
+      },
+      {
+        "case": "purple:false:24",
+        "before_count": 18,
+        "after_count": 18,
+        "before_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "after_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "removed": []
+      },
+      {
+        "case": "purple:false:100",
+        "before_count": 359,
+        "after_count": 359,
+        "before_sha256": "0d50a0707858a37ee33053e31d4d40169d07fc132274c0d71a00e86432305d9a",
+        "after_sha256": "0d50a0707858a37ee33053e31d4d40169d07fc132274c0d71a00e86432305d9a",
+        "removed": []
+      },
+      {
+        "case": "purple:true:0",
+        "before_count": 5,
+        "after_count": 5,
+        "before_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "after_sha256": "3fde99e6bef5cbb206768d0a75776b73995cbf6e14c8c3940de886c6fa58cc16",
+        "removed": []
+      },
+      {
+        "case": "purple:true:24",
+        "before_count": 18,
+        "after_count": 18,
+        "before_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "after_sha256": "4e2d178d222ed3ff9b93187483d02f3de00f16994192dc204b320a9b2704734b",
+        "removed": []
+      },
+      {
+        "case": "purple:true:100",
+        "before_count": 393,
+        "after_count": 393,
+        "before_sha256": "0867413911c784340c94e4a2ce34a6cdb89d17d86ff56a97e747ab4ba72f6de6",
+        "after_sha256": "0867413911c784340c94e4a2ce34a6cdb89d17d86ff56a97e747ab4ba72f6de6",
+        "removed": []
+      },
+      {
+        "case": "month:false:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "month:false:24",
+        "before_count": 2,
+        "after_count": 2,
+        "before_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "after_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "removed": []
+      },
+      {
+        "case": "month:false:100",
+        "before_count": 905,
+        "after_count": 905,
+        "before_sha256": "07eb9c74d008e376ec3dab1043c70b47c91aabd6ad665d2ffd2f3428fee34e2e",
+        "after_sha256": "07eb9c74d008e376ec3dab1043c70b47c91aabd6ad665d2ffd2f3428fee34e2e",
+        "removed": []
+      },
+      {
+        "case": "month:true:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "month:true:24",
+        "before_count": 2,
+        "after_count": 2,
+        "before_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "after_sha256": "de50a129109ebdc27805394aa49ebafcb627343b0e9d076e500c252c7e224f9a",
+        "removed": []
+      },
+      {
+        "case": "month:true:100",
+        "before_count": 930,
+        "after_count": 930,
+        "before_sha256": "b1748bb6313bb0a02f4d1952abd859503f758cd4aee5fc0a843e989aaaac8639",
+        "after_sha256": "b1748bb6313bb0a02f4d1952abd859503f758cd4aee5fc0a843e989aaaac8639",
+        "removed": []
+      },
+      {
+        "case": "banjo:false:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "banjo:false:24",
+        "before_count": 217,
+        "after_count": 217,
+        "before_sha256": "8226b871df462de3d70c3cc1550b4804b6e6c23e6b0c23c95f7d577d7622bc08",
+        "after_sha256": "8226b871df462de3d70c3cc1550b4804b6e6c23e6b0c23c95f7d577d7622bc08",
+        "removed": []
+      },
+      {
+        "case": "banjo:false:100",
+        "before_count": 362,
+        "after_count": 362,
+        "before_sha256": "27e29a0a1cff33119af93a9d8ee3d3de3431faa295eaf57c273e773c2a3ea788",
+        "after_sha256": "27e29a0a1cff33119af93a9d8ee3d3de3431faa295eaf57c273e773c2a3ea788",
+        "removed": []
+      },
+      {
+        "case": "banjo:true:0",
+        "before_count": 0,
+        "after_count": 0,
+        "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "removed": []
+      },
+      {
+        "case": "banjo:true:24",
+        "before_count": 283,
+        "after_count": 283,
+        "before_sha256": "cc184a3b5d7ad3380845787f93be4e859e22e017d778ec8e2bc520cdf1854fca",
+        "after_sha256": "cc184a3b5d7ad3380845787f93be4e859e22e017d778ec8e2bc520cdf1854fca",
+        "removed": []
+      },
+      {
+        "case": "banjo:true:100",
+        "before_count": 442,
+        "after_count": 442,
+        "before_sha256": "1955dbd4c835866ccdaff1ef711544132ba96db948bc675f4f7c38f26783e77e",
+        "after_sha256": "1955dbd4c835866ccdaff1ef711544132ba96db948bc675f4f7c38f26783e77e",
+        "removed": []
+      }
+    ]
+  }
+}

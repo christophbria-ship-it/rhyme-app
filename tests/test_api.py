@@ -198,3 +198,12 @@ def test_line_helper_proper_name_api_parity(base_url,engine,names):
     status,body,_=get(base_url,"/api/line?"+urllib.parse.urlencode({"prev":prev,"line":cur,"names":names}))
     assert status==200
     assert json.loads(body)==engine.line_help(prev,cur,include_names=names=="1")
+
+
+@pytest.mark.parametrize("word,pos,target",[("love","prep","of"),("go","conj","although")])
+def test_reviewed_function_word_pos_filter_p326(base_url,word,pos,target):
+    c,b,_=get(base_url,f"/api/rhymes?word={word}&pos={pos}&limit=200")
+    assert c==200
+    d=json.loads(b);rows=d["perfect"]+d["near"]+d["slant"]
+    assert target in {r["word"] for r in rows}
+    assert all(pos in r["pos"] for r in rows)

@@ -7697,5 +7697,77 @@
     "meaning": "A traditional two-player trick-taking game using a shortened deck of 32 cards.",
     "source": "Merriam-Webster; Collins American English",
     "url": "https://www.merriam-webster.com/dictionary/piquet"
+  },
+  "into": {
+    "phones": "IH1 N T UW0",
+    "pos": [
+      "prep"
+    ],
+    "register": "Preposition",
+    "meaning": "Indicates entry, a direction toward something, or a transition to a new state.",
+    "source": "CMUdict; Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/into"
+  },
+  "of": {
+    "phones": "AH1 V",
+    "pos": [
+      "prep"
+    ],
+    "register": "Preposition",
+    "meaning": "Connects a noun to its origin, association, contents, quantity or other relationship.",
+    "source": "CMUdict; Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/of/"
+  },
+  "although": {
+    "phones": "AO2 L DH OW1",
+    "pos": [
+      "conj"
+    ],
+    "register": "Subordinating conjunction",
+    "meaning": "Introduces a concession or contrast with the main statement.",
+    "source": "CMUdict; Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/although"
+  },
+  "non-fat": {
+    "phones": "N AA1 N F AE1 T",
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Describes food or another substance containing no fat.",
+    "source": "CMUdict; Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/non-fat"
+  },
+  "great-circle": {
+    "phones": "G R EY1 T S ER1 K AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "Geometric and navigation term",
+    "meaning": "Relating to a circular section through the center of a sphere, as in a navigation route.",
+    "source": "CMUdict; Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/great-circle"
+  },
+  "number-one": {
+    "phones": "N AH2 M B ER0 W AH1 N",
+    "pos": [
+      "adj"
+    ],
+    "register": "Attributive compound",
+    "meaning": "Describes the first-ranked, highest-priority or leading choice.",
+    "source": "CMUdict; Oxford Advanced Learner’s Dictionary; North Dakota DOT",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/number-one_1"
+  },
+  "true-view": {
+    "phones": "T R UW1 V Y UW1",
+    "pos": [
+      "n"
+    ],
+    "register": "Documented product name",
+    "meaning": "A product name used for software that standardizes clinical photographs; distinct from the ordinary two-word phrase.",
+    "source": "CMUdict; USPTO registration 5627703 public record reproduced by Justia",
+    "url": "https://trademarks.justia.com/879/01/true-87901691.html",
+    "names_only": true,
+    "display": "TRUE-VIEW"
   }
 }

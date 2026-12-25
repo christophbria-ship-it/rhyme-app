@@ -1309,3 +1309,15 @@ def test_source_reviewed_clipped_words_p287(engine):
         assert chosen["word"]==w and chosen["norm"]==target and chosen["known"]
     assert "HH EH2 L UW1 V AH0" not in engine.info["helluva"]["prons"]
     assert "cuz" in words(engine.rhymes("buzz",verified_words=True,limit=5000),"perfect")
+
+
+def test_reviewed_function_and_compound_words_p326(engine):
+    from build_index import REVIEWED_WORDS
+    expected={"into":"prep","of":"prep","although":"conj","non-fat":"adj","great-circle":"adj","number-one":"adj"}
+    for w,pos in expected.items():
+        assert engine.info[w]["pos"]==[pos]
+        assert engine.verified_result_word(w)
+        assert REVIEWED_WORDS[w]["url"].startswith("https://")
+        assert REVIEWED_WORDS[w]["meaning"]
+    assert engine.info["into"]["prons"]==["IH1 N T UW0","IH0 N T UW1","IH0 N T AH0"]
+    assert "true-view" in engine.case_only and not engine.verified_result_word("true-view")

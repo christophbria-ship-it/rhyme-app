@@ -348,7 +348,7 @@ function verifiedCloseCandidates(cd,w){
 }
 function rhymes(q,lineNames=null){const raw=(q.get("word")||"").trim();if(!raw)return[400,{error:"missing 'word' parameter"}];
   const sort=q.get("sort")||"score";if(!SORTS[sort])return[400,{error:"invalid sort"}];
-  const pos=q.get("pos")?q.get("pos").split(","):null;if(pos&&!pos.every(p=>["n","v","adj","adv","interj"].includes(p)))return[400,{error:"invalid pos"}];
+  const pos=q.get("pos")?q.get("pos").split(","):null;if(pos&&!pos.every(p=>["n","v","adj","adv","interj","prep","conj"].includes(p)))return[400,{error:"invalid pos"}];
   const num=k=>{const v=q.get(k);if(!v)return null;const n=Number(v);if(isNaN(n))throw 0;return n};
   let syl,minl,maxl,minf;try{syl=q.get("syllables")?q.get("syllables").split(",").filter(x=>x.trim()).map(x=>{const n=parseInt(x,10);if(isNaN(n)||!/^\s*-?\d+\s*$/.test(x))throw 0;return n}):null;
     minl=num("min_len");maxl=num("max_len");minf=num("min_freq")}catch(e){return[400,{error:"invalid number"}]}

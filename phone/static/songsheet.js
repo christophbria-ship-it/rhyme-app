@@ -1067,7 +1067,7 @@ window.songSheet = (() => {
     const entries = await definitionEntries(word);
     return Object.hasOwn(entries, word) ? entries[word] : [];
   }
-  const partNames = { n: "noun", v: "verb", adj: "adjective", adv: "adverb", interj: "interjection" };
+  const partNames = { n: "noun", v: "verb", adj: "adjective", adv: "adverb", interj: "interjection", prep: "preposition", conj: "conjunction" };
   function offerLookupRetry(box, label, lookup) {
     const retry = document.createElement("button");
     retry.type = "button";
