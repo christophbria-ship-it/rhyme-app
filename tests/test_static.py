@@ -12997,3 +12997,42 @@ def test_draft_history_tap_stable_during_late_cold_analysis_p270(browser,site_ur
         assert page.evaluate("analysisTapTrace.some(x=>x[0]==='click'&&x[1]==='SUMMARY')")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         expect(page.locator("#pad")).to_have_value(draft)
+
+
+def test_primary_parse_queue_yields_before_index_and_survives_rejected_task_p273(browser,site_url):
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.add_init_script("""
+          const originalScheduler=window.scheduler;
+          window.parseProbe={count:0,active:0,max:0,early:0,missingSignal:0};
+          const gate=new Promise(resolve=>{window.releaseFirstParse=resolve});
+          Object.defineProperty(window,"scheduler",{configurable:true,value:{
+            yield:()=>originalScheduler?.yield ? originalScheduler.yield() : new Promise(r=>setTimeout(r,0)),
+            postTask(fn,options){
+              const n=++parseProbe.count;
+              parseProbe.active++;parseProbe.max=Math.max(parseProbe.max,parseProbe.active);
+              if(!performance.getEntriesByName("dictionary-shell-ready").length)parseProbe.early++;
+              if(!(options?.signal instanceof AbortSignal)||options.priority!=="background")parseProbe.missingSignal++;
+              const work=n===1 ? gate.then(()=>{throw new DOMException("Test queued task rejected","AbortError")}) :
+                Promise.resolve().then(fn);
+              return work.finally(()=>{parseProbe.active--});
+            }
+          }});
+        """)
+        page.goto(site_url+"?w=forget",wait_until="domcontentloaded")
+        page.wait_for_function("parseProbe.count===1",timeout=30000)
+        assert page.evaluate("soundData().W===null")
+        field=page.locator("#q")
+        field.fill("morning")
+        field.press("Enter")
+        field.fill("still writing")
+        assert page.evaluate("parseProbe.count===1 && parseProbe.max===1")
+        page.evaluate("releaseFirstParse()")
+        expect(page.locator("#status strong")).to_have_text("morning",timeout=60000)
+        expect(field).to_have_value("still writing")
+        probe=page.evaluate("parseProbe")
+        assert probe["early"]==0 and probe["missingSignal"]==0 and probe["max"]==1
+        assert probe["count"]>=9 and probe["active"]==0
+        assert page.evaluate("soundData().W.words.length===soundData().W.info.size")
+        result=page.evaluate("""async()=>await SoundSearch.run("morning",{kind:"Words",range:0})""")
+        assert any(r["word"]=="warning" for r in result["rows"])

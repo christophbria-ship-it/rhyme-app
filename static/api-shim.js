@@ -69,12 +69,49 @@ function matched(a,b){
 let W=null,ready,failed=false;
 const manifest=__DICTIONARY_MANIFEST__;
 const pendingFiles=new Map();
+// Let the existing downloads start immediately, but allow
+// the app shell to reach its first paint before parsing dictionary JSON.
+const dictionaryShellReady=new Promise(resolve=>{
+  let settled=false,timer,frame;
+  const finish=()=>{
+    if(settled)return;
+    settled=true;
+    clearTimeout(timer);
+    if(frame!==undefined)cancelAnimationFrame(frame);
+    performance.mark("dictionary-shell-ready");
+    resolve();
+  };
+  function afterDOM(){
+    if(document.hidden){finish();return}
+    timer=setTimeout(finish,150);
+    frame=requestAnimationFrame(()=>setTimeout(finish,0));
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",afterDOM,{once:true});
+  else afterDOM();
+});
+
 const coreBytes=Object.entries(manifest.bytes).reduce((total,[path,bytes])=>
   total+(/^data\/(words-\d+|lex|themes|expressions)\.json$/.test(path)?bytes:0),0);
 const transferTimeout=(normal,bytes)=>window.deviceHealth?.transferTimeout?.(normal,bytes)??normal;
 
 // Keep intact files across interrupted attempts. Concurrent retries share
 // the same downloads until the complete dataset can be consumed.
+// Read response bodies concurrently, but serialize JSON parsing in yielding
+// tasks so ordinary interaction can run between completed word shards.
+let wordParseQueue=Promise.resolve();
+function parseWordShard(buffer,signal){
+  const task=wordParseQueue.then(async()=>{
+    await dictionaryShellReady;
+    const parse=()=>{
+      if(signal.aborted)throw new DOMException("Dictionary request aborted","AbortError");
+      return JSON.parse(new TextDecoder().decode(buffer));
+    };
+    if(window.scheduler?.postTask)return scheduler.postTask(parse,{priority:"background",signal});
+    return new Promise((resolve,reject)=>setTimeout(()=>{try{resolve(parse())}catch(error){reject(error)}},0));
+  });
+  wordParseQueue=task.then(()=>undefined,()=>undefined);
+  return task;
+}
 function dictionaryFile(name,expected){
   if(pendingFiles.has(name))return pendingFiles.get(name);
   const url=new URL("data/"+name,document.baseURI);
@@ -89,7 +126,9 @@ function dictionaryFile(name,expected){
         try{
           const response=await fetch(url,{cache,integrity,signal:controller.signal});
           if(!response.ok)throw new Error("HTTP "+response.status);
-          const data=await response.json();
+          const data=/^words-\d+\.json$/.test(name)
+            ? await parseWordShard(await response.arrayBuffer(),controller.signal)
+            : await response.json();
           if(expected!==undefined && (!Array.isArray(data)||data.length!==expected))
             throw new Error("Incomplete dictionary");
           return data;
