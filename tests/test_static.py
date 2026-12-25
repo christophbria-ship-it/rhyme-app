@@ -1,5 +1,5 @@
 """Static (GitHub Pages) build: served under a sub-path, engine runs in-browser. Checks parity with the Python engine."""
-import os, re, json, subprocess, sys, tempfile, threading, functools, pytest
+import os, re, json, tempfile, threading, functools, pytest
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright, expect
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHOTS = os.path.join(ROOT, "screenshots")
@@ -7,8 +7,8 @@ SIZES = {"mobile": (375, 812), "tablet": (768, 1024), "desktop": (1366, 900)}
 
 @pytest.fixture(scope="module")
 def site_url():
-    subprocess.run([sys.executable, os.path.join(ROOT, "build_static.py")], check=True, capture_output=True,
-                   env={**os.environ, "RHYMER_AI_URL": "https://rhymer-ai.mock.invalid"})
+    from tools.static_test_build import require_static_build
+    require_static_build(ROOT)
     tmp = tempfile.mkdtemp(); os.symlink(os.path.join(ROOT, "site"), os.path.join(tmp, "rhyme-app"))
     class Q(SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
