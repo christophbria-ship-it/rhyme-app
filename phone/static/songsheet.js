@@ -1302,16 +1302,34 @@ window.songSheet = (() => {
       credit.rel="noopener noreferrer";
       credit.textContent=documented.source;
       box.append(explanation,credit);
+      await appendAdditionalSenses(box, x.word);
       return;
     }
     const rare = W.lex.rare.get(x.word);
     if (rare) {
       box.textContent = rare.meaning;
+      await appendAdditionalSenses(box, x.word);
       return;
     }
     await showSenses(box, x.word);
   }
-  async function showSenses(box, word) {
+  async function appendAdditionalSenses(box, word) {
+    if (!soundData().W.lex.additionalSenses.has(word)) return;
+    const section = document.createElement("section");
+    section.className = "additional-senses";
+    const heading = document.createElement("h3");
+    heading.textContent = "Additional dictionary senses and synonyms";
+    const note = document.createElement("p");
+    note.className = "hint";
+    note.textContent = "These may describe another use or pronunciation of this spelling. Synonyms belong to their listed sense.";
+    const content = document.createElement("div");
+    section.append(heading, note, content);
+    box.append(section);
+    // Keep the independently verified curated meaning visible even when
+    // optional dictionary files are unavailable or fail integrity checks.
+    await showSenses(content, word, false);
+  }
+  async function showSenses(box, word, includeReferences = true) {
     box.textContent = "Looking up senses…";
     try {
       const entries = await definitionEntries(word);
@@ -1333,8 +1351,9 @@ window.songSheet = (() => {
       if (!blocks) window.RhymerMeanings?.addResultLookup(box, word);
     } catch (err) {
       console.warn("Definition", err);
-      offerLookupRetry(box, "Retry definition", () => showSenses(box, word));
+      offerLookupRetry(box, "Retry definition", () => showSenses(box, word, includeReferences));
     }
+    if (!includeReferences) return;
     addContractionDetails(box, word);
     const contextRef = soundData().W.lex.contextual[word];
     if (contextRef) {

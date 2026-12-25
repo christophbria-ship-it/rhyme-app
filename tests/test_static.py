@@ -14145,3 +14145,88 @@ def test_vowel_echo_details_show_exact_evidence_not_exact_rhyme_p299(browser,sit
         expect(page.locator("#status")).to_contain_text("Assonance needs a vowel")
         assert page.locator("#status").inner_text().count("No vowel in this reading")==1
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_curated_details_keep_meaning_and_existing_wordnet_senses_p300(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=purple")
+        expect(page.locator("#status strong")).to_have_text("purple",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        # Curated meanings must remain usable on a fresh offline shell.
+        context.set_offline(True)
+        row=page.locator('#results [data-w="empurple"]')
+        row.tap()
+        senses=row.locator("..").locator(".senses")
+        expect(senses).to_contain_text("To give something a purple hue or to turn purple.")
+        expect(senses.get_by_role("button",name="Retry definition")).to_be_visible()
+        expect(senses).to_contain_text("WordNet unavailable")
+        context.set_offline(False)
+        senses.get_by_role("button",name="Retry definition").press("Enter")
+        expect(senses).to_contain_text("color purple")
+        expect(senses).to_contain_text("purpurate")
+        expect(senses).to_contain_text("To give something a purple hue or to turn purple.")
+        expect(senses.get_by_role("link",name="WordNet 3.0 · Princeton University")).to_be_visible()
+        # Curated spelling/meaning and complete existing WordNet entries remain separate.
+        for query,word,curated,meaning,syn in [
+          ("think","kink","A sharp bend or twist","a painful muscle spasm","crick"),
+          ("sing","bling","Flashy jewelry","flashy, ostentatious jewelry","bling bling"),
+          ("criticized","criticised","UK spelling of criticized","criticise · base verb","criticize"),
+        ]:
+            page.fill("#q",query)
+            page.press("#q","Enter")
+            expect(page.locator("#status strong")).to_have_text(query)
+            row=page.locator('#results [data-w="'+word+'"]')
+            expect(row).to_be_visible(timeout=30000)
+            row.tap()
+            senses=row.locator("..").locator(".senses")
+            expect(senses).to_contain_text(curated)
+            expect(senses).to_contain_text(meaning)
+            expect(senses).to_contain_text(syn)
+            expect(senses).to_contain_text("Synonyms belong to their listed sense.")
+            expect(senses.get_by_role("link",name="WordNet 3.0 · Princeton University")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        # A curated entry with no additional dictionary data is not offered
+        # a misleading optional lookup or network retry.
+        page.fill("#q","purple")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("purple")
+        row=page.locator('#results [data-w="curple"]')
+        row.tap()
+        senses=row.locator("..").locator(".senses")
+        expect(senses).to_contain_text("The rear of a horse")
+        expect(senses.locator(".additional-senses")).to_have_count(0)
+        page.fill("#q","beds")
+        page.press("#q","Enter")
+        expect(page.locator("#status strong")).to_have_text("beds")
+        row=page.locator('#results [data-w="meds"]')
+        row.tap()
+        senses=row.locator("..").locator(".senses")
+        expect(senses).to_contain_text("Medications.")
+        expect(senses.locator(".additional-senses")).to_have_count(0)
+        expect(senses).not_to_contain_text("degree in education")
+
+
+def test_curated_additional_sense_inventory_matches_pack_p300(site_url):
+    from pathlib import Path
+    root=Path(ROOT)/"site"
+    inventories=[]
+    for scope in ("","phone/"):
+        data=root/scope/"data"
+        lex=json.loads((data/"lex.json").read_text())
+        candidates=set(lex["rare"])|set(lex["informal_words"])|set(lex["reviewed_words"])
+        direct=set()
+        references=set()
+        for shard in (data/"definitions").glob("*.json"):
+            entries=json.loads(shard.read_text())
+            direct.update(w for w in candidates if entries.get(w))
+            references.update(w for w in candidates if entries.get("_forms",{}).get(w))
+            if shard.name=="m.json":
+                assert "meds" not in entries.get("_forms",{})
+                assert "degree in education" in entries["med"][0][1]
+        assert lex["additional_senses"]==sorted(direct|references)
+        assert {"wordplay","empurple","kink","bling","criticised"}<=set(lex["additional_senses"])
+        assert not {"meds","curple"} & set(lex["additional_senses"])
+        inventories.append(lex["additional_senses"])
+    assert inventories[0]==inventories[1]

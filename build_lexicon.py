@@ -20,6 +20,10 @@ _REGULAR = {
              ('ing', '', _ING), ('ing', 'e', _ING)],
 }
 _TAGS = {'noun': 'n', 'verb': 'v', 'adj': 'adj', 'adv': 'adv'}
+# A verified pronunciation and regular plural ending can still connect
+# unrelated senses. WordNet's "med" here is an education degree, not
+# the abbreviation for medications confirmed by the reviewed entry.
+_WITHHELD_FORM_REFERENCES = {('meds', 'noun', 'med')}
 
 
 def split_gloss(gloss):
@@ -56,7 +60,8 @@ def inflection_references(shards, info, exceptions):
             listed = [root for root in exceptions[part].get(word, ()) if root_exists(root, part)]
             if not listed and tag in row['pos']:
                 listed = list(regular_roots(word, part))
-            roots.extend((part, root) for root in dict.fromkeys(listed))
+            roots.extend((part, root) for root in dict.fromkeys(listed)
+                         if (word, part, root) not in _WITHHELD_FORM_REFERENCES)
         if roots:
             aliases[word[0]][word] = roots
     return aliases
@@ -107,7 +112,7 @@ def reviewed_expression(text, raw, info):
     return result
 
 
-def build(out, info):
+def build(out, info, curated_words=()):
     out = Path(out) / 'data'
     from engine import EXPRESSION_REPAIRS, WITHHELD_EXPRESSIONS
     phrases = {}
@@ -228,3 +233,9 @@ def build(out, info):
                     terms.update(t.lower() for t in synonyms if t.lower() in info)
         index[mood] = sorted(terms)
     (out / 'feelings.json').write_text(json.dumps(index))
+
+    # Only offer additional WordNet detail for curated entries with actual
+    # packaged direct senses or a verified inflection reference.
+    return sorted(word for word in curated_words
+                  if word and re.fullmatch("[a-z]", word[0]) and
+                  (shards[word[0]].get(word) or shards[word[0]].get("_forms", {}).get(word)))

@@ -42,13 +42,13 @@ shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "
 # word lists + tuning constants shared with engine.py, so the in-browser port can't drift from the Python engine
 rare = {word: {"meaning": gloss, "source": source}
         for word, (_, _, gloss, source) in RARE_ENTRIES.items()}
-json.dump({"rare": rare, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS, "reading_examples": reading_examples, "supplements": ADDITIONAL_READINGS, "contextual_readings": CONTEXTUAL_READINGS, "performance_readings": PERFORMANCE_READINGS, "informal_spelling_choices": INFORMAL_SPELLING_CHOICES,
+import build_lexicon
+additional_senses = build_lexicon.build(OUT, d["info"], set(rare) | set(INFORMAL_WORDS) | set(REVIEWED_WORDS))
+json.dump({"rare": rare, "additional_senses": additional_senses, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS, "reading_examples": reading_examples, "supplements": ADDITIONAL_READINGS, "contextual_readings": CONTEXTUAL_READINGS, "performance_readings": PERFORMANCE_READINGS, "informal_spelling_choices": INFORMAL_SPELLING_CHOICES,
            "withheld_expressions": sorted(E.WITHHELD_EXPRESSIONS), "lyric_spellings": sorted(E.LYRIC_SPELLINGS), "lyric_aliases": E.all_query_aliases(d["info"]), "query_spelling_aliases": E.REVIEWED_QUERY_ALIASES, "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
-import build_lexicon
-build_lexicon.build(OUT, d["info"])
 # Bind optional filters and related vocabulary to the same build. A valid
 # JSON object or a full-length vector can still contain the wrong data.
 associations = sorted(os.listdir(os.path.join(OUT, "data", "assoc")))

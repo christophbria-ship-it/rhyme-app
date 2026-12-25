@@ -34,7 +34,9 @@ shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "
 # word lists + tuning constants shared with engine.py, so the in-browser port can't drift from the Python engine
 rare = {word: {"meaning": gloss, "source": source}
         for word, (_, _, gloss, source) in RARE_ENTRIES.items()}
-json.dump({"rare": rare, "supplements": ADDITIONAL_READINGS, "reading_examples": reading_examples, "contextual_readings": CONTEXTUAL_READINGS, "performance_readings": PERFORMANCE_READINGS, "informal_spelling_choices": INFORMAL_SPELLING_CHOICES, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS,
+import build_lexicon
+additional_senses = build_lexicon.build(OUT, d["info"], set(rare) | set(INFORMAL_WORDS) | set(REVIEWED_WORDS))
+json.dump({"rare": rare, "additional_senses": additional_senses, "supplements": ADDITIONAL_READINGS, "reading_examples": reading_examples, "contextual_readings": CONTEXTUAL_READINGS, "performance_readings": PERFORMANCE_READINGS, "informal_spelling_choices": INFORMAL_SPELLING_CHOICES, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS,
            "withheld_expressions": sorted(E.WITHHELD_EXPRESSIONS), "lyric_spellings": sorted(E.LYRIC_SPELLINGS),
            "lyric_aliases": E.all_query_aliases(d["info"]), "query_spelling_aliases": E.REVIEWED_QUERY_ALIASES, "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
@@ -73,8 +75,6 @@ html = html.replace('<script src="api-shim.js"></script>', '<script src="config.
 html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script></body>')
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-import build_lexicon
-build_lexicon.build(OUT, d["info"])
 # Hash the actual produced lexical and definition files. Embed the expected
 # values in the built JS, rather than trusting a mutable cached manifest.
 integrity = {}
