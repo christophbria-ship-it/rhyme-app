@@ -2261,3 +2261,21 @@ Prior P265 hosted narrow-phone cold offline workflow left the closed history pan
 Move the shared history panel into its editor-control group, above late-populated line analysis on narrow layouts while leaving the editor first. Keep native disclosure, saved state, history/backup behavior and focus unchanged. [Paired exact geometry and event trace](draft-tap-p270.json): same four cases now all open on the first touch, summary position changes zero pixels, click targets the actual summary, intact original draft. The permanent regression releases the real analysis between touchStart and touchEnd and requires exact successful open, stable position, click target and original draft. No forced readiness wait or extra tap in the original test.
 
 Initial four-case candidate pass; final three focused 16-case suites passed (69.68/64.12/73.48s), including all four controlled failure cases, the unmodified original four disclosure tests, successful autosave and 320/360/412px touch/large text and desktop layout regressions. Final 334 nonbrowser passed. 7.15 physical handset acceptance and 12.38 overall final acceptance remain open; P270 exact hosted workflow not yet run. No protected branch changes.
+
+
+### P271 — Precomputed phonetic-index experiment (10.4/10.1, partial)
+
+Two isolated candidate formats precompute exact rhyme, family, assonance, consonance, vowel echo, alternate-stress, coda groups and (primary) embedded posting maps from the current 251,501-record source index; ordinary browser startup still reconstructs full word metadata. The raw candidate transfers exact JSON posting arrays; compact candidate deduplicates lists into a table of delta-varint base64 strings (122,374 primary, 120,946 phone), fully materializes independent arrays and restores word-string posting semantics where needed. No production asset or service worker changed. [Measured evidence](prebuilt-index-p271.json), reproduce experimental files with tools/build_prebuilt_audit.py and compare with existing tools/audit_compact_phone_startup.py; fresh service-worker-blocked contexts only. Reproduced the exact four posting artifact hashes and loader content differing only in line indentation. The initial compact phone generator failed on an overly specific source anchor (different Error spelling); corrected before full fingerprint and timing checks.
+
+Both raw/compact variants have exactly identical ordered full word/info/maps/alternate/coda fingerprints in each format and 276 exact paired query responses (69 per format/variant). Three 4× CPU loopback pairs each. Median ms/retained heap bytes:
+
+| Variant | Format | First input | First result frame | Index phase | Retained heap |
+|---|---|---:|---:|---:|---:|
+| Raw | Primary | 2,165→4,683 | 11,168→7,046 | 8,563→2,435 | 87,215,008→81,754,200 |
+| Raw | Phone | 2,164→3,662 | 9,280→6,175 | 6,602→1,946 | 85,250,912→79,464,872 |
+| Compact | Primary | 2,251→5,890 | 10,559→8,536 | 7,975→4,574 | 87,217,676→96,952,628 |
+| Compact | Phone | 2,971→7,872 | 15,089→11,314 | 10,894→5,153 | 85,251,008→94,439,624 |
+
+Raw materially improves local index construction and median first results, but both formats delay interaction and remain far above the two-second target. Compact phone first result regresses in two individual pairs and median memory increases in both formats. The existing word shards gzip to 2,625,153 bytes unchanged; additional raw posting files alone gzip to 6,721,387 primary/5,652,347 phone, compact 4,397,665/4,003,035. That is unacceptable added mobile transfer with the existing first-input delays. These are measured artifact gzip sizes and loopback timing, not a real 4G download test. Reject both shipped candidates. Investigate a locally derived, version-pinned cache for repeat/offline startup to avoid adding downloads; don't claim first-visit target met. Final 334 nonbrowser checks passed; no production code/timing changes.
+
+Hosted P266 [51693237361](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51693237361), P267 [51693979015](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51693979015), P268 [51694733188](https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51694733188) passed 1,045/1,048/1,050 app tests respectively, 15 worker each, and unchanged cold p99 122.63/138.28/57.69ms stress.
