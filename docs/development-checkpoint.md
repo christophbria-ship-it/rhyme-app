@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P339)
+## Current resume pointer (P340)
 
-Development only: `development/songwriter-acceptance-20261214`. 438/509 checked; 71 remain. Exact parent P338 `3f8f6dbe43bfe52435101419c1030dda2fd18667`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 439/509 checked; 70 remain. Exact parent P339 `2d74daa97151994a7fa93fc3f595c803aad14938`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #234: current smartphone-first design evidence (7.1), separate from actual native usability, keyboard and final physical A16 gates. P339 fixed all 65 affected ranking cases. Original P328 root unknown, 12.38/39 and 9.9 remain open. No readiness claim. No schedules or paid services.
+Next queue #235: distinct lazy compact pronunciation materialization (not earlier singleton-wrapper, fused decode, prebuilt transfer or cache experiments). Compare actual cold paired timings, first/warm requests, and full record/posting fingerprints, reject unreliable or adverse candidate. Original P328 cause unknown. Physical and subjective gates open. No schedules or paid services.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -276,3 +276,5 @@ P337 #231: three identical runs of 25 corrected browser regressions and 13 build
 P338 #232 partial: both formats 5k defaults, 419 empty, all recoverable at least one opt-in setting, 800 actual phone phrases restored, 5000 count parity, 12 repeated static+240 controls. No check changed, 438/509. Next #233 review 46 equal-count opt-in differences.
 
 P339 #233 partial: 65 cases and 21,165 rows exact ordered cross-format ranking parity after two lexical score policy corrections; 203 controls, 154,062 rows, zero changed sound, membership, unexpected scores or exact-first violation. 33 repeated browser passes. 438/509. Next #234.
+
+P340 #234: actual current phone-first design verified with 18 complete offline mobile contexts and 162/162 workflows; 7.1 checked only as design, not physical device test. 439/509,70 open. Next #235 distinct compact startup optimization.

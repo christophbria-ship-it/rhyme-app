@@ -273,4 +273,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 233 | 9.9 / 9.3 | Partial P339 — all 65 affected opt-in cases / 21,165 rows now exact rank/sound/score parity, corrected two lexical policies; 203 independent phone controls / 154,062 rows and 33 repeat browser cases pass. |
 
-| 234 | 7.1 | Verify current smartphone-first design intent, geometry, workflow and physical-device distinction. Check design requirement only if actual evidence supports it; native handset acceptance remains separate. |
+| 234 | 7.1 | Completed P340 — current exact development, 18 offline touch contexts across both formats and three phone widths, 162 workflows, every target ≥44px, no overflow/hidden focus/errors. Phone-first design only; real handset, keyboard, startup, scrolling and ergonomics remain open. |
+
+| 235 | 10.3 / 10.4 | Investigate distinct lazy compact pronunciation materialization mechanism from the current cold bottleneck; compare paired real startup, exact full fingerprint and first/warm query performance without weakening gates. |

@@ -211,7 +211,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 ## 7. Mobile experience and continuity
 
-- [ ] 7.1 Design primarily for smartphones including Samsung Galaxy A16
+- [x] 7.1 Design primarily for smartphones including Samsung Galaxy A16 · **P340**
 - [x] 7.2 Verify mobile-first layout in portrait and landscape · **P70**
 - [ ] 7.3 Effortless one-handed operation
 - [x] 7.4 Large comfortable touch targets throughout · **P79**, **P84**, **P141** coordinate precision correction

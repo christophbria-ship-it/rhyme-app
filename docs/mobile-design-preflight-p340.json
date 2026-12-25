@@ -1,0 +1,65 @@
+{
+  "origin": "https://github.com/christophbria-ship-it/rhyme-app.git",
+  "branch": "development/songwriter-acceptance-20261214",
+  "dirty": "",
+  "head": "2d74daa97151994a7fa93fc3f595c803aad14938",
+  "tree": "a46229e8fa9f0af656fc4ab6faa6f09d34fb3398",
+  "remote": {
+    "refs/heads/development/songwriter-acceptance-20261214": "2d74daa97151994a7fa93fc3f595c803aad14938",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "checked": 438,
+  "open": 71,
+  "queue": 234,
+  "requirement": "7.1",
+  "queue_action": "Verify current smartphone-first design intent, geometry, workflow and physical-device distinction. Check design requirement only if actual evidence supports it; native handset acceptance remains separate.",
+  "open_target_ids": [
+    "7.1"
+  ],
+  "inspected": [
+    {
+      "path": "tools/audit_mobile_usability.py",
+      "tracked": true,
+      "bytes": 9605,
+      "sha256": "86814fd143ce354124e143f30d0039e3681974c7b30292c5f1af02666473d07e"
+    },
+    {
+      "path": "docs/mobile-usability-p224.json",
+      "tracked": true,
+      "bytes": 107372,
+      "sha256": "d205d41168ef8caf27b5de7ba304a3f4ea3da0e2fe2d98cdf07fe76f56c7f8c0"
+    },
+    {
+      "path": "static/index.html",
+      "tracked": true,
+      "bytes": 11396,
+      "sha256": "9b4d59078e0cae1a369041405a95bb81a6789517a02d619ef37d8fc47f30d177"
+    },
+    {
+      "path": "phone/static/songsheet.css",
+      "tracked": true,
+      "bytes": 13903,
+      "sha256": "ba66bfcd80a15b801d00f42f3cbdfcc3b5aa7b36810a7a1e99e24f66ed0b4742"
+    },
+    {
+      "path": "build_phone.py",
+      "tracked": true,
+      "bytes": 2012,
+      "sha256": "767eef40b14cafad0819688c5bd6ee0ad287955e3bf538fc44b4c1444477c876"
+    }
+  ],
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  }
+}
