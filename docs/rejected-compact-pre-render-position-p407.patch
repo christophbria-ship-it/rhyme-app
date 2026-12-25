@@ -1,0 +1,111 @@
+diff --git a/phone/static/songsheet.js b/phone/static/songsheet.js
+index 948f44c..eca8e8e 100644
+--- a/phone/static/songsheet.js
++++ b/phone/static/songsheet.js
+@@ -229,6 +229,7 @@ window.songSheet = (() => {
+     listener;
+   let resultScroll = saved.query === prior && Number.isFinite(saved.y) ? saved.y : 0;
+   let pendingPosition = null, lastVisibleY = 0, departurePosition = null;
++  let pendingRenderedPosition = null;
+   function cancelPosition() {
+     pendingPosition = null;
+   }
+@@ -246,7 +247,21 @@ window.songSheet = (() => {
+   }
+   addEventListener("scroll", () => {
+     if (departurePosition === null && !document.hidden && document.body.dataset.tab === "rhymes" &&
+-        status.dataset.state === "done") lastVisibleY = scrollY;
++        status.dataset.state === "done") {
++      lastVisibleY = scrollY;
++      // Native scroll events are delivered after actual position changes.
++      // If row insertion changed the pre-render position, save the observed
++      // offset once without a second layout read. Teardown still captures
++      // the real position independently.
++      const request = pendingRenderedPosition;
++      if (request && !request.aborted) {
++        pendingRenderedPosition = null;
++        if (resultScroll !== lastVisibleY) {
++          resultScroll = lastVisibleY;
++          persist(false, false);
++        }
++      }
++    }
+   }, { passive: true });
+   function resumePosition(y, details, signal) {
+     resultScroll = y;
+@@ -285,8 +300,8 @@ window.songSheet = (() => {
+     input.addEventListener("input", () => persist());
+   }
+   let returning = null;
+-  function snapshot(leaving = false) {
+-    if (document.body.dataset.tab === "rhymes" && status.dataset.state === "done")
++  function snapshot(leaving = false, capture = true) {
++    if (capture && document.body.dataset.tab === "rhymes" && status.dataset.state === "done")
+       capturePosition(leaving);
+     return {
+       query: prior, filters: prefs(), view: rhymeView,
+@@ -313,9 +328,9 @@ window.songSheet = (() => {
+     for (const el of document.querySelectorAll(".drawer > details"))
+       el.open = state.open.includes(el.id);
+   }
+-  function persist(leaving = false) {
++  function persist(leaving = false, capture = true) {
+     save(key, {
+-      ...snapshot(leaving === true),
++      ...snapshot(leaving === true, capture),
+       draft: q.value !== prior ? q.value : null,
+       lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
+       tab: location.hash,
+@@ -323,7 +338,10 @@ window.songSheet = (() => {
+   }
+   function beforeTabChange(previous, next) {
+     if (previous === next) return;
+-    if (previous === "rhymes" && status.dataset.state === "done") capturePosition();
++    if (previous === "rhymes" && status.dataset.state === "done") {
++      pendingRenderedPosition = null;
++      capturePosition();
++    }
+     if (next !== "rhymes") return;
+     const request = ctrl;
+     requestAnimationFrame(() => {
+@@ -597,6 +615,7 @@ window.songSheet = (() => {
+     const restoring = !!resume;
+     const directTabChange = targetTab === "rhymes" && document.body.dataset.tab !== "rhymes";
+     if (word !== prior || directTabChange) rememberVisit();
++    pendingRenderedPosition = null;
+     cancelPosition();
+     lastVisibleY = 0;
+     if (!restoring) draft = null;
+@@ -1052,6 +1071,16 @@ window.songSheet = (() => {
+         { rootMargin: "400px" },
+       );
+       more.onclick = () => append();
++      // Capture the actual offset while the result list is still empty.
++      // Unlike deferring a post-insertion layout read to an animation frame,
++      // this directly measures the pre-render position. Any later anchoring
++      // movement is reconciled by its native scroll event.
++      const preRenderedPosition = !restoring &&
++        document.body.dataset.tab === "rhymes" && status.dataset.state === "done";
++      if (preRenderedPosition) {
++        if (changed) resultScroll = 0;
++        capturePosition();
++      }
+       append(restoring ? Math.max(32, resume.index || 0) : 32);
+       if (explore) results.append(explore);
+       if (canEcho) {
+@@ -1074,8 +1103,13 @@ window.songSheet = (() => {
+         resumePosition(resume.y || 0, restoredDetails, signal);
+       }
+       if (!restoring) {
+-        if (changed) resultScroll = 0;
+-        persist();
++        if (preRenderedPosition) {
++          pendingRenderedPosition = signal;
++          persist(false, false);
++        } else {
++          if (changed) resultScroll = 0;
++          persist();
++        }
+       }
+     } catch (e) {
+       if (!signal.aborted) {
