@@ -11863,5 +11863,236 @@
     "meaning": "An enjoyable piece of music, especially a recorded track.",
     "source": "Collins English Dictionary noun; CMUdict existing reading",
     "url": "https://www.collinsdictionary.com/us/dictionary/english/choon"
+  },
+  "rangel": {
+    "phones": "R AE1 N JH EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Rangel",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "medrano": {
+    "phones": "M EH0 D R AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Medrano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "zambrano": {
+    "phones": "Z AA0 M B R AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Zambrano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+    "alternate_phones": [
+      "Z AE2 M B R AE1 N OW0"
+    ]
+  },
+  "morrell": {
+    "phones": "M AO0 R EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Morrell",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "tyrrell": {
+    "phones": "T AY2 R EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Tyrrell",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "collette": {
+    "phones": "K AH0 L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Collette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "gargano": {
+    "phones": "G AA0 R G AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Gargano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "nakano": {
+    "phones": "N AA0 K AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Nakano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "hirano": {
+    "phones": "HH IH0 R AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Hirano",
+    "names_only": true,
+    "meaning": "A recorded surname.",
+    "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+    "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+  },
+  "odette": {
+    "phones": "OW2 D EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Odette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "paulette": {
+    "phones": "P AO0 L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Paulette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "noelle": {
+    "phones": "N OW0 EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Noelle",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "giselle": {
+    "phones": "ZH IH0 S EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Giselle",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "ayako": {
+    "phones": "AH0 Y AA1 K OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Ayako",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "masako": {
+    "phones": "M AH0 S AA1 K OW2",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Masako",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "gaetano": {
+    "phones": "G AY0 T AA1 N OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Gaetano",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "daniele": {
+    "phones": "D AE0 N Y EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Daniele",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "fayette": {
+    "phones": "F EY1 EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Fayette",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "cordell": {
+    "phones": "K AO2 R D EH1 L",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Cordell",
+    "names_only": true,
+    "meaning": "A recorded personal name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
   }
 }

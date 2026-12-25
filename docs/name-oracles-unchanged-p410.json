@@ -1,0 +1,27 @@
+{
+  "primary-accent": {
+    "identical": true,
+    "sha256": "1f43c05f60b6a6fc0b91f2c9ac88820dc1e21cb96b2dc4d80b3a96135c4cec66",
+    "bytes": 1045229
+  },
+  "phone-accent": {
+    "identical": true,
+    "sha256": "1f43c05f60b6a6fc0b91f2c9ac88820dc1e21cb96b2dc4d80b3a96135c4cec66",
+    "bytes": 1045229
+  },
+  "primary-singing": {
+    "identical": true,
+    "sha256": "6be26943ebfd0b1d8e35915ad27d4e1b646527c050e2969d404c38fd27426165",
+    "bytes": 14174876
+  },
+  "phone-singing": {
+    "identical": true,
+    "sha256": "6be26943ebfd0b1d8e35915ad27d4e1b646527c050e2969d404c38fd27426165",
+    "bytes": 14174876
+  },
+  "echo": {
+    "identical": true,
+    "sha256": "c0bd2aa6a264ac613237e396e8c70c2100eddea99df802523969ac802b1ffc31",
+    "bytes": 1303021
+  }
+}
