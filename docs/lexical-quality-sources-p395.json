@@ -1,0 +1,126 @@
+{
+  "parent": "3c6008c2b9ed99ce3388d7efcdfdfdfc95bed9bd",
+  "entries": {
+    "duel": {
+      "phones": "D UW1 AH0 L",
+      "alternate_phones": [
+        "D Y UW1 AH0 L",
+        "JH UW1 AH0 L"
+      ],
+      "pos": [
+        "n",
+        "v"
+      ],
+      "register": "Documented US and UK readings",
+      "meaning": "A contest between two opponents, or to take part in one.",
+      "source": "CMUdict US; Collins UK /djuːəl/; Cambridge UK coalesced /dʒuːəl/",
+      "url": "https://dictionary.cambridge.org/pronunciation/english/duel"
+    },
+    "duelled": {
+      "phones": "D UW1 AH0 L D",
+      "alternate_phones": [
+        "D Y UW1 AH0 L D",
+        "JH UW1 AH0 L D"
+      ],
+      "pos": [
+        "v"
+      ],
+      "register": "British spelling with documented regional readings",
+      "meaning": "Past tense of duel.",
+      "source": "Collins duelled and duel UK; Cambridge duel UK; exact CMUdict US dueled; regular inflection",
+      "url": "https://www.collinsdictionary.com/dictionary/english/duelled",
+      "past_of": "duel",
+      "base_readings": [
+        "D UW1 AH0 L",
+        "D Y UW1 AH0 L",
+        "JH UW1 AH0 L"
+      ],
+      "previous_phones": "JH UW1 L D"
+    },
+    "duelling": {
+      "phones": "D UW1 AH0 L IH0 NG",
+      "alternate_phones": [
+        "D Y UW1 AH0 L IH0 NG",
+        "JH UW1 AH0 L IH0 NG",
+        "D UW1 L IH0 NG"
+      ],
+      "pos": [
+        "v"
+      ],
+      "register": "British spelling with documented regional readings",
+      "meaning": "Present participle of duel.",
+      "source": "Cambridge direct UK/US duelling; Collins and Cambridge duel variants; CMUdict US dueling reduced reading",
+      "url": "https://dictionary.cambridge.org/pronunciation/english/duelling",
+      "progressive_of": "duel",
+      "base_readings": [
+        "D UW1 AH0 L",
+        "D Y UW1 AH0 L",
+        "JH UW1 AH0 L"
+      ],
+      "previous_phones": "JH UW1 L IH0 NG",
+      "inflection_counterpart": "dueling",
+      "counterpart_readings": [
+        "D UW1 L IH0 NG"
+      ]
+    },
+    "jewelled": {
+      "phones": "JH UW1 AH0 L D",
+      "alternate_phones": [
+        "JH UW1 L D"
+      ],
+      "pos": [
+        "adj",
+        "v"
+      ],
+      "register": "British spelling",
+      "meaning": "Adorned with jewels.",
+      "source": "Cambridge UK and US jewelled pronunciation; Collins jewel inflections; both CMUdict jewel base readings",
+      "url": "https://dictionary.cambridge.org/pronunciation/english/jewelled",
+      "past_of": "jewel",
+      "base_readings": [
+        "JH UW1 AH0 L",
+        "JH UW1 L"
+      ],
+      "previous_phones": "JH UW1 IH0 L D"
+    },
+    "jeweled": {
+      "phones": "JH UW1 AH0 L D",
+      "alternate_phones": [
+        "JH UW1 L D"
+      ],
+      "pos": [
+        "adj",
+        "v"
+      ],
+      "register": "American spelling",
+      "meaning": "Adorned with jewels.",
+      "source": "Cambridge US jeweled pronunciation; Collins jewel inflections; both CMUdict jewel base readings",
+      "url": "https://dictionary.cambridge.org/us/pronunciation/english/jeweled",
+      "past_of": "jewel",
+      "base_readings": [
+        "JH UW1 AH0 L",
+        "JH UW1 L"
+      ],
+      "previous_phones": "JH UW1 AH0 L D",
+      "regular_spelling": "single-l"
+    }
+  },
+  "sources": {
+    "duel": [
+      "https://dictionary.cambridge.org/pronunciation/english/duel",
+      "https://www.collinsdictionary.com/dictionary/english/duelled",
+      "https://dictionary.cambridge.org/pronunciation/english/duelling"
+    ],
+    "jewel": [
+      "https://dictionary.cambridge.org/pronunciation/english/jewelled",
+      "https://dictionary.cambridge.org/us/pronunciation/english/jeweled",
+      "https://www.collinsdictionary.com/us/dictionary/english/jewel"
+    ],
+    "source_sha256": {
+      "data/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+      "data/extra_words.tsv": "8bb5a5aafd62e1f0a2efb6408867b35f07dd03bc46e683c6633142b930d97c09",
+      "data/wordnet/verb.exc": "dbbcf9a601b2d77e934e413b91d90e88ec7f933a8b77cfc00602a923b891b42c"
+    }
+  },
+  "held_legacy_readings": "The old surname-derived reduced JH UW1 L and JH UW1 IH0 L readings are preserved in raw source/provenance, not claimed impossible in informal performance. Active readings supported by actual lexical sources and exact regular inflections."
+}

@@ -28,8 +28,13 @@ def test_p392_verb_exception_source_and_exact_readings(engine):
         assert rec["prons"] == [entry["phones"], *entry.get("alternate_phones", [])]
         assert rec["conf"] == "derived" and "v" in rec["pos"]
     resolved = json.loads((ROOT / "docs/lexical-quality-sources-p393.json").read_text())["entries"]
+    later = json.loads((ROOT / "docs/lexical-quality-sources-p395.json").read_text())["entries"]
     for word, hold in proof["held"].items():
-        if word in resolved:
+        if word in later:
+            assert data[word] == later[word]
+            assert later[word]["previous_phones"] == hold["lead"]["old"]
+            assert engine.info[word]["prons"] == [later[word]["phones"], *later[word].get("alternate_phones", [])]
+        elif word in resolved:
             assert data[word] == resolved[word]
             assert engine.info[word]["prons"][0] == hold["lead"]["old"]
         else:

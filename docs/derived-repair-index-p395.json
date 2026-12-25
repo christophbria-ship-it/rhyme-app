@@ -1,0 +1,315 @@
+{
+  "words": 251515,
+  "suffix_exact": true,
+  "non_target_posting_ids_exact": true,
+  "records": {
+    "duel": {
+      "before": {
+        "syl": 2,
+        "freq": 3.65,
+        "conf": "dict",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "D UW1 AH0 L"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.65,
+        "conf": "dict",
+        "pos": [
+          "n",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L"
+            ]
+          ],
+          [
+            [],
+            [
+              "L"
+            ]
+          ],
+          [
+            [],
+            [
+              "L"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "D UW1 AH0 L",
+          "D Y UW1 AH0 L",
+          "JH UW1 AH0 L"
+        ]
+      }
+    },
+    "duelled": {
+      "before": {
+        "syl": 1,
+        "freq": 1.4,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "JH UW1 L D"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.4,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L",
+              "D"
+            ]
+          ],
+          [
+            [],
+            [
+              "L",
+              "D"
+            ]
+          ],
+          [
+            [],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "D UW1 AH0 L D",
+          "D Y UW1 AH0 L D",
+          "JH UW1 AH0 L D"
+        ]
+      }
+    },
+    "duelling": {
+      "before": {
+        "syl": 2,
+        "freq": 2.42,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "JH UW1 L IH0 NG"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.42,
+        "conf": "derived",
+        "pos": [
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ],
+          [
+            [],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ],
+          [
+            [],
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ],
+          [
+            [
+              "L"
+            ],
+            [
+              "NG"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "D UW1 AH0 L IH0 NG",
+          "D Y UW1 AH0 L IH0 NG",
+          "JH UW1 AH0 L IH0 NG",
+          "D UW1 L IH0 NG"
+        ]
+      }
+    },
+    "jeweled": {
+      "before": {
+        "syl": 2,
+        "freq": 2.47,
+        "conf": "derived",
+        "pos": [
+          "adj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "JH UW1 AH0 L D"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 2.47,
+        "conf": "derived",
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L",
+              "D"
+            ]
+          ],
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "JH UW1 AH0 L D",
+          "JH UW1 L D"
+        ]
+      }
+    },
+    "jewelled": {
+      "before": {
+        "syl": 2,
+        "freq": 2.27,
+        "conf": "derived",
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "JH UW1 IH0 L D"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 2.27,
+        "conf": "derived",
+        "pos": [
+          "adj",
+          "v"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [],
+            [
+              "L",
+              "D"
+            ]
+          ],
+          [
+            [
+              "L",
+              "D"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "JH UW1 AH0 L D",
+          "JH UW1 L D"
+        ]
+      }
+    }
+  }
+}

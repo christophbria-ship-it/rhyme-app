@@ -367,4 +367,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 284 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P392 — 14 source-confirmed wrong-base verb readings repaired, both formats and full historical inverse tested; five ambiguous forms held. |
 | 285 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P393 — both pal/pall verb senses verified, 2 genuine readings added to each of two words, original retained; other three held. |
 | 286 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P394 — three documented readings corrected, three dictionary phrasal forms tagged, exact six-word index and historical inverse verified. |
-| 287 | 9.3 / 9.9 / 12.39 / 17.99 | Finish source-reviewed remaining duel/jewel derived forms, retaining attested pronunciation alternatives and verifying both spellings. |
+| 287 | 9.3 / 9.9 / 12.39 / 17.99 | Partial P395 — three held forms resolved with direct dictionary and source-backed alternatives; five records, all historical cohorts exact. |
+| 288 | Owner-private preview update | P388 fully green; update same private origin, preserving all user state and AI configuration. |
+| 289 | 7.5 / 10.3 / 14.17 | Bounded ordinary-word repeat-query cache trial in UI only, no persistent storage, exact controls and repeated 360px warm timing; reject if actual measured improvement is inconsistent. |

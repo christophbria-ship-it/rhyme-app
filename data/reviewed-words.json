@@ -11484,5 +11484,108 @@
     ],
     "previous_phones": "D AA1 L IH0 NG",
     "regular_spelling": "phrasal"
+  },
+  "duel": {
+    "phones": "D UW1 AH0 L",
+    "alternate_phones": [
+      "D Y UW1 AH0 L",
+      "JH UW1 AH0 L"
+    ],
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Documented US and UK readings",
+    "meaning": "A contest between two opponents, or to take part in one.",
+    "source": "CMUdict US; Collins UK /djuːəl/; Cambridge UK coalesced /dʒuːəl/",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/duel"
+  },
+  "duelled": {
+    "phones": "D UW1 AH0 L D",
+    "alternate_phones": [
+      "D Y UW1 AH0 L D",
+      "JH UW1 AH0 L D"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "British spelling with documented regional readings",
+    "meaning": "Past tense of duel.",
+    "source": "Collins duelled and duel UK; Cambridge duel UK; exact CMUdict US dueled; regular inflection",
+    "url": "https://www.collinsdictionary.com/dictionary/english/duelled",
+    "past_of": "duel",
+    "base_readings": [
+      "D UW1 AH0 L",
+      "D Y UW1 AH0 L",
+      "JH UW1 AH0 L"
+    ],
+    "previous_phones": "JH UW1 L D"
+  },
+  "duelling": {
+    "phones": "D UW1 AH0 L IH0 NG",
+    "alternate_phones": [
+      "D Y UW1 AH0 L IH0 NG",
+      "JH UW1 AH0 L IH0 NG",
+      "D UW1 L IH0 NG"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "British spelling with documented regional readings",
+    "meaning": "Present participle of duel.",
+    "source": "Cambridge direct UK/US duelling; Collins and Cambridge duel variants; CMUdict US dueling reduced reading",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/duelling",
+    "progressive_of": "duel",
+    "base_readings": [
+      "D UW1 AH0 L",
+      "D Y UW1 AH0 L",
+      "JH UW1 AH0 L"
+    ],
+    "previous_phones": "JH UW1 L IH0 NG",
+    "inflection_counterpart": "dueling",
+    "counterpart_readings": [
+      "D UW1 L IH0 NG"
+    ]
+  },
+  "jewelled": {
+    "phones": "JH UW1 AH0 L D",
+    "alternate_phones": [
+      "JH UW1 L D"
+    ],
+    "pos": [
+      "adj",
+      "v"
+    ],
+    "register": "British spelling",
+    "meaning": "Adorned with jewels.",
+    "source": "Cambridge UK and US jewelled pronunciation; Collins jewel inflections; both CMUdict jewel base readings",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/jewelled",
+    "past_of": "jewel",
+    "base_readings": [
+      "JH UW1 AH0 L",
+      "JH UW1 L"
+    ],
+    "previous_phones": "JH UW1 IH0 L D"
+  },
+  "jeweled": {
+    "phones": "JH UW1 AH0 L D",
+    "alternate_phones": [
+      "JH UW1 L D"
+    ],
+    "pos": [
+      "adj",
+      "v"
+    ],
+    "register": "American spelling",
+    "meaning": "Adorned with jewels.",
+    "source": "Cambridge US jeweled pronunciation; Collins jewel inflections; both CMUdict jewel base readings",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/jeweled",
+    "past_of": "jewel",
+    "base_readings": [
+      "JH UW1 AH0 L",
+      "JH UW1 L"
+    ],
+    "previous_phones": "JH UW1 AH0 L D",
+    "regular_spelling": "single-l"
   }
 }

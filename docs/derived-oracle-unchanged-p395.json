@@ -1,0 +1,30 @@
+{
+  "primary-accent": {
+    "identical": true,
+    "cases": 24,
+    "canonical_digest": "45051f96e158d3d149211d4863fce11f9345fe95e15af68ab1338c08beca0dec"
+  },
+  "phone-accent": {
+    "identical": true,
+    "cases": 24,
+    "canonical_digest": "45051f96e158d3d149211d4863fce11f9345fe95e15af68ab1338c08beca0dec"
+  },
+  "primary-singing": {
+    "identical": true,
+    "cases": 12,
+    "canonical_digest": "876eca4cd92c6f46f53f0e006e0eb062f10b33054b08feb6b212959489ced195"
+  },
+  "phone-singing": {
+    "identical": true,
+    "cases": 12,
+    "canonical_digest": "876eca4cd92c6f46f53f0e006e0eb062f10b33054b08feb6b212959489ced195"
+  },
+  "echo": {
+    "identical": true,
+    "canonical_digest": "1d6e4c0c5912cc26ba555161983169fb1961be6d7b3f74cb8dafe701027a1b80"
+  },
+  "five": {
+    "identical": true,
+    "canonical_digest": "3818bbec93055ec4da6c56559a4c606e71848ced4d636e35400f4003cbe119fd"
+  }
+}

@@ -356,7 +356,8 @@ def build():
         spelling_ok = (base in verb_exceptions.get(word, ()) or
                        (regular == "silent-e" and base and base.endswith("e") and
                         word == (base + "d" if past else base[:-1] + "ing")) or
-                       (regular == "phrasal" and base and progressive and word == base + "ing"))
+                       (regular == "phrasal" and base and progressive and word == base + "ing") or
+                       (regular == "single-l" and base and base.endswith("l") and past and word == base + "ed"))
         if (bool(past) == bool(progressive) or not base or not spelling_ok
                 or not word.endswith("ed" if past else "ing")
                 or conf.get(base) != "dict" or conf.get(word) != "derived"
@@ -371,6 +372,19 @@ def build():
                 readings.append(phones + ["D"])
             else:
                 raise ValueError(f"Review explicit past allomorph for {word}")
+        counterpart = entry.get("inflection_counterpart")
+        if counterpart:
+            # A separately attested American single-l form may have a
+            # reduced syllable. Preserve its exact dictionary pronunciation.
+            if (not progressive or not counterpart.endswith("ling")
+                    or word != counterpart[:-3] + "ling"
+                    or conf.get(counterpart) != "dict"
+                    or prons[counterpart] != [p.split() for p in entry["counterpart_readings"]]
+                    or any(p[-2:] != ["IH0", "NG"] for p in prons[counterpart])):
+                raise ValueError(f"Review inflection counterpart for {word}")
+            for reading in prons[counterpart]:
+                if reading not in readings:
+                    readings.append(reading)
         if readings != [p.split() for p in [entry["phones"], *entry.get("alternate_phones", ())]]:
             raise ValueError(f"Review verb-exception derived reading for {word}")
         prons[word] = readings

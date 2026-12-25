@@ -16664,6 +16664,7 @@ def test_reviewed_verb_exception_derivations_p392(browser,site_url,scope):
     """Check actual offline results, base readings and both spelling directions."""
     from pathlib import Path
     source=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p392.json").read_text())
+    source["subsequent"]=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p395.json").read_text())["entries"]
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page();page.goto(site_url+scope+"?w=modelled")
         expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
@@ -16686,8 +16687,11 @@ def test_reviewed_verb_exception_derivations_p392(browser,site_url,scope):
             }
           }
           for(const [word,h] of Object.entries(source.held)){
-            const rec=W.info.get(word);
-            if(JSON.stringify(rec.prons[0])!==JSON.stringify(h.lead.old.split(" "))||
+            const rec=W.info.get(word),later=source.subsequent[word];
+            if(later){
+              if(later.previous_phones!==h.lead.old||JSON.stringify(rec.prons)!==JSON.stringify([later.phones,...(later.alternate_phones||[])].map(p=>p.split(" "))))
+                throw Error("subsequent verified reading "+word);
+            }else if(JSON.stringify(rec.prons[0])!==JSON.stringify(h.lead.old.split(" "))||
                (!["palled","palling"].includes(word)&&rec.prons.length!==1))
               throw Error("ambiguous reading changed "+word);
           }
@@ -16747,5 +16751,32 @@ def test_direct_reading_and_phrasal_corrections_p394(browser,site_url,scope):
           for(const [q,w] of [["corralled","baled"],["corralling","paling"],["lolled","unrivalled"]]){
             const r=await SoundSearch.run(q,strict);
             if(r.rows.some(x=>x.word===w))throw Error("obsolete false rhyme "+q+" -> "+w);
+          }
+        }""",entries)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_duel_jewel_documented_variants_p395(browser,site_url,scope):
+    from pathlib import Path
+    entries=json.loads((Path(ROOT)/"docs/lexical-quality-sources-p395.json").read_text())["entries"]
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=duelling")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.evaluate("""async entries=>{
+          const {W}=soundData(),strict={kind:"Words",focus:"End rhyme",range:0};
+          for(const [word,e] of Object.entries(entries)){
+            const expected=[e.phones,...(e.alternate_phones||[])].map(p=>p.split(" "));
+            const rec=W.info.get(word),result=await SoundSearch.run(word,strict);
+            if(JSON.stringify(rec.prons)!==JSON.stringify(expected)||
+               JSON.stringify(result.variants)!==JSON.stringify(expected)||
+               rec.conf!==(word==="duel"?"dict":"derived"))
+              throw Error("documented variant "+word);
+          }
+          for(const [a,b] of [["duelled","dueled"],["duelling","dueling"],["jewelled","jeweled"]]){
+            for(const [q,w] of [[a,b],[b,a]]){
+              const r=await SoundSearch.run(q,strict);
+              if(!r.rows.some(x=>x.word===w&&x.strength===100))throw Error("spelling counterpart "+q+" -> "+w);
+            }
           }
         }""",entries)
