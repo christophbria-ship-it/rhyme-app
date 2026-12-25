@@ -8188,5 +8188,144 @@
     "meaning": "Variant of ratchet; a mechanism that advances in steps, or the act of adjusting incrementally.",
     "source": "Merriam-Webster; Cambridge (ratchet)",
     "url": "https://www.merriam-webster.com/dictionary/rachet"
+  },
+  "bernadette": {
+    "phones": "B ER0 N AH0 D EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Bernadette",
+    "names_only": true,
+    "meaning": "A recorded personal given name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "juliette": {
+    "phones": "JH UW0 L IY0 EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Juliette",
+    "names_only": true,
+    "meaning": "A recorded personal given name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "antoinette": {
+    "phones": "AE2 N T W AH0 N EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Antoinette",
+    "names_only": true,
+    "meaning": "A recorded personal given name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "henriette": {
+    "phones": "HH EH2 N R IY0 EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Henriette",
+    "names_only": true,
+    "meaning": "A recorded personal given name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "nicolette": {
+    "phones": "N IH2 K AH0 L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Nicolette",
+    "names_only": true,
+    "meaning": "A recorded personal given name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "violette": {
+    "phones": "V IY2 OW0 L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Violette",
+    "names_only": true,
+    "meaning": "A recorded personal given name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "mariette": {
+    "phones": "M EH2 R IY0 EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Mariette",
+    "names_only": true,
+    "meaning": "A recorded personal given name.",
+    "source": "CMUdict; U.S. Social Security Administration national names data",
+    "url": "https://www.ssa.gov/oact/babynames/limits.html"
+  },
+  "deseret": {
+    "phones": "D EH2 S ER0 EH1 T",
+    "alternate_phones": [
+      "D EH2 Z ER0 EY1"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Deseret",
+    "names_only": true,
+    "meaning": "The name of a proposed western U.S. state organized in 1849.",
+    "source": "CMUdict; Merriam-Webster; Utah State Archives",
+    "url": "https://www.merriam-webster.com/dictionary/Deseret"
+  },
+  "pinochet": {
+    "phones": "P IH2 N AH0 SH EY1",
+    "alternate_phones": [
+      "P IY2 N AO0 CH EH1 T",
+      "P IY2 N OW0 SH EY1"
+    ],
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Pinochet",
+    "names_only": true,
+    "meaning": "A surname, including that of former Chilean leader Augusto Pinochet.",
+    "source": "CMUdict; U.S. Department of State Office of the Historian",
+    "url": "https://history.state.gov/historicaldocuments/frus1977-80v15/persons"
+  },
+  "nicolet": {
+    "phones": "N IH2 K AH0 L EH1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Nicolet",
+    "names_only": true,
+    "meaning": "A surname and recorded given name, including the explorer Jean Nicolet.",
+    "source": "CMUdict; U.S. SSA national names data; Nottawaseppi Huron Band of the Potawatomi",
+    "url": "https://nhbp-nsn.gov/timeline/1634/"
+  },
+  "hilton-head": {
+    "phones": "HH IH1 L T AH0 N HH EH1 D",
+    "pos": [
+      "n"
+    ],
+    "register": "Proper name",
+    "display": "Hilton Head",
+    "names_only": true,
+    "meaning": "A place name for Hilton Head Island, South Carolina.",
+    "source": "CMUdict; Town of Hilton Head Island",
+    "url": "https://hiltonheadislandsc.gov/"
   }
 }

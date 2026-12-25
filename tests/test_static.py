@@ -14739,18 +14739,29 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
     reference=json.loads((Path(ROOT)/"docs/five-query-omissions-after-p318.json").read_text())[scope or "primary"]
     lexical=json.loads((Path(ROOT)/"docs/lexical-ranking-oracle-deltas-p343.json").read_text())["cases"] if scope else None
     vocabulary350=json.loads((Path(ROOT)/"docs/vocabulary-oracle-deltas-p350.json").read_text())["cases"][scope or "primary"]
+    names354=json.loads((Path(ROOT)/"docs/name-only-review-p354.json").read_text())["cases"][scope or "primary"]
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         context.set_offline(True)
-        result=page.evaluate('''async ([reference,lexical,vocabulary350])=>{
+        result=page.evaluate('''async ([reference,lexical,vocabulary350,names354])=>{
           const base={range:0,focus:"End rhyme",mode:"Rhymes only"},show=r=>r.rows.map(x=>[x.word,x.strength,x.type,x.m,x.raw]);
           const digest=async rows=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows)))),x=>x.toString(16).padStart(2,"0")).join("");
           const added=["unmet","unset","luncheonette","nyet","charrette","charette","vedette","falconet","piquette","rillette","piquet"];
           for(const mode of ["strict","named"])for(const [q,rows] of Object.entries(reference[mode])){
             let actual=show(await SoundSearch.run(q,{...base,names:mode==="named"}));
+            const delta354=names354["five|"+mode+":"+q];
+            if(delta354){
+              if(actual.length!==delta354.after||await digest(actual)!==delta354.new_five_js||
+                 delta354.order.length!==delta354.before||new Set(delta354.order).size!==delta354.before||
+                 delta354.order.some(i=>!Number.isInteger(i)||i<0||i>=actual.length)||
+                 delta354.added.some(x=>JSON.stringify(actual[x.index])!==JSON.stringify(x.five)))
+                throw Error("P354 exact named current delta "+mode+":"+q);
+              actual=delta354.order.map(i=>actual[i]);
+              if(await digest(actual)!==delta354.old_five_js)throw Error("P354 historical strict digest "+mode+":"+q);
+            }
             const delta350=vocabulary350["five|"+mode+":"+q];
             if(delta350){
               if(actual.length!==delta350.after||await digest(actual)!==delta350.new_five_js||
@@ -14781,7 +14792,7 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
             if(!reverse.some(r=>r[0]==="forget"))throw Error("Missing reverse match "+word);
           }
           return added.length;
-        }''',[reference,lexical,vocabulary350])
+        }''',[reference,lexical,vocabulary350,names354])
         assert result==11
 
 
@@ -15361,3 +15372,43 @@ def test_explicit_meaning_retry_keeps_keyboard_focus_p352(browser,site_url,scope
         expect(page.locator("#q")).to_be_focused()
         expect(box.get_by_role("button",name="Look up on Wiktionary")).to_be_visible()
         assert len(held)==2 and all(r.request.url.endswith("/sesh") for r in held)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_manual_review_name_only_leaks_p354(browser,site_url,engine,scope):
+    names={"bernadette","juliette","antoinette","pinochet","deseret","henriette","nicolette","violette","mariette","nicolet","hilton-head"}
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.locator("#t-line").tap()
+        page.locator("#prevLine").fill("I cannot forget")
+        page.locator("#curLine").fill("I still")
+        page.locator("#lineGo").tap()
+        expect(page.locator("#lineOut [data-w]")).not_to_have_count(0,timeout=60000)
+        def words():return set(page.locator("#lineOut [data-w]").evaluate_all("els=>els.map(e=>e.dataset.w)"))
+        assert not page.locator("#lineNames").is_checked()
+        assert not names&words(),names&words()
+        assert {"cigarette","silhouette","clarinet","minaret"}<=words()
+        page.locator("#lineNames").check()
+        expect(page.locator('#lineOut [data-w="bernadette"]')).to_be_visible(timeout=60000)
+        assert names<=words(),names-words()
+        page.locator("#lineNames").uncheck()
+        expect(page.locator('#lineOut [data-w="bernadette"]')).to_have_count(0,timeout=60000)
+        assert not names&words()
+        assert page.locator("#prevLine").input_value()=="I cannot forget"
+        assert page.locator("#curLine").input_value()=="I still"
+        for enabled in (False,True):
+            result=page.evaluate("""async enabled=>{
+                const r=await fetch('api/line?'+new URLSearchParams({prev:"I cannot forget",line:"I still",names:enabled?'1':'0',limit:'60'}));
+                if(!r.ok)throw Error("HTTP "+r.status);
+                return r.json();
+            }""",enabled)
+            assert result==engine.line_help("I cannot forget","I still",include_names=enabled,limit=60)
+        assert page.evaluate("""async names=>{
+            const {W}=soundData();
+            if(!names.every(w=>W.lex.caseOnly.has(w)))return false;
+            const base={range:0,kind:"Words"};
+            const a=await SoundSearch.run("forget",base),b=await SoundSearch.run("forget",{...base,names:true});
+            return !a.rows.some(r=>names.includes(r.word))&&names.filter(w=>w!=="hilton-head").every(w=>b.rows.some(r=>r.word===w&&r.strength===100));
+        }""",sorted(names))

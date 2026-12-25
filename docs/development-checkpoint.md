@@ -306,3 +306,5 @@ P352 #246 partial: corrected explicit lookup keyboard focus loss in both formats
 P353 #247 completed 12.2 current manual browser review: 48 +16 supplemental visual observations, four offline contexts, no overflow/errors/external; real names, narrow labels and diagnostic visibility findings open. 445/509;64 open. Next #248.
 
 P353a queue-only correction: preflight correctly rejected queue 248 while future planned rows 249/250 appeared as active final entries. Preserve the two planned tasks as prose until each becomes active; no product/checklist change.
+
+P354 #248 partial: 11 previously unclassified names now require existing opt-in, all raw pronunciations/frequencies preserved; 104 paired rhyme and 20 line cases with isolated intended delta. 445/509;64 open. Next #249.
