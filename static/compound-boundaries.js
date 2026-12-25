@@ -32,5 +32,21 @@ window.CompoundBoundaryReview = (() => {
       partialMosaic:partial&&acrossResult, partialCrossWord:partial&&acrossQuery,
       uncertainBoundary:!!(phrase && m>=2 && candidate.uncertain)};
   }
-  return {compare,expressionFinal,recordedFinal};
+  // Source-reviewed alternate orthography of these exact expressions.
+  // The dictionary has hyphenated records while English reference
+  // headwords use spaces. Never collapse hyphens generically: different
+  // lexical forms and real homophones must remain independent matches.
+  const spellingEquivalents=new Map([
+    ["question mark","question-mark"],["question-mark","question mark"],
+    ["gift horse","gift-horse"],["gift-horse","gift horse"],
+  ]);
+  function equivalentQueryForms(...tokenLists) {
+    const forms=new Set();
+    for(const tokens of tokenLists){
+      const equivalent=tokens && spellingEquivalents.get(tokens.join(" "));
+      if(equivalent)forms.add(equivalent);
+    }
+    return forms;
+  }
+  return {compare,expressionFinal,recordedFinal,equivalentQueryForms};
 })();

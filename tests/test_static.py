@@ -15787,3 +15787,35 @@ def test_source_reviewed_new_name_and_word_quality_p367(browser,site_url,scope):
             if(W.lex.reviewedWords.has(w)||W.info.get(w)?.pos.length)throw Error('Unverified promotion '+w);
           }
         }""",source["entries"])
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_expression_self_spelling_equivalence_p368(browser,site_url,scope):
+    """Reviewed spelling pairs are not their own rhymes; real homophones stay."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.wait_for_function("!navigator.onLine")
+        page.evaluate("""async()=>{
+          const run=async(q,opt={})=>SoundSearch.run(q,{focus:'End rhyme',kind:'All',range:100,...opt});
+          for(const [q,other] of [
+            ['question mark','question-mark'],['question-mark','question mark'],
+            ['gift horse','gift-horse'],['gift-horse','gift horse'],
+            ['QUESTION MARK','question-mark'],['gift‐horse','gift horse']]){
+            const a=await run(q);
+            if(a.rows.some(x=>x.word===other)||!a.variants.length||a.missing.length)throw Error('Self matching '+q);
+            const canonical=await run(q.toLowerCase().replace(/[‐-]/g,' '));
+            if(JSON.stringify(a.variants)!==JSON.stringify(canonical.variants))throw Error('Changed reading '+q);
+          }
+          const heart=await run('heart'),remorse=await run('remorse');
+          if(!heart.rows.some(x=>x.word==='question-mark')||!remorse.rows.some(x=>x.word==='gift horse'&&x.strength===100))throw Error('Lost genuine independent rhyme');
+          const homophone=await run('there');
+          if(!homophone.rows.some(x=>x.word==='their'&&x.strength===100))throw Error('Lost homophone');
+          const readAs=await run('qxzqzq',{readAs:'gift-horse'});
+          if(readAs.rows.some(x=>x.word==='gift horse'))throw Error('Performed self match');
+          const forms=CompoundBoundaryReview.equivalentQueryForms(['well-being'],['well','being']);
+          if(forms.size)throw Error('Unreviewed blanket collapse');
+          const data=soundData().W;
+          if(!data.info.has('question-mark')||!data.info.has('gift-horse'))throw Error('Deleted dictionary entry');
+        }""")

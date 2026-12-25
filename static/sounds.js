@@ -609,6 +609,7 @@ window.SoundSearch = (() => {
     const sameEnding = word => word?.endsWith("s'") ? word.slice(0,-1) : word;
     const selfEndings = new Set([query.last,writtenEnd,alt?.last].filter(Boolean).map(sameEnding));
     const selfEnding = word => selfEndings.has(sameEnding(word));
+    const selfExpressionForms = CompoundBoundaryReview.equivalentQueryForms(query.tokens, alt?.tokens);
     const { variants, last } = query,
       rows = new Map(),
       mode = o.mode || "Rhymes only",
@@ -915,6 +916,9 @@ window.SoundSearch = (() => {
             !["a", "i"].includes(word)) ||
           (word.startsWith("'") && !o.names) ||
           word === queryText ||
+          // Only suppress the alternate spelling of the exact submitted or
+          // performed expression, not independently authored lyric lines.
+          (record.conf !== "line" && selfExpressionForms.has(word)) ||
           selfEnding(parts.at(-1)) ||
           (o.clean && hasProfanity(word))
         )

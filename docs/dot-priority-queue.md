@@ -329,4 +329,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 261 | 9.3 / 9.9 / 17.99 | Partial P367 — 15 source-backed names, 25 default occurrences removed, all 15 available opt-in; six legitimate terms; 128 line/64 rhyme paired cases exact both formats, 355 remaining unclassified leads; two legitimate Singing oracle additions strictly reversible. |
 
-| 262 | 9.3 / 9.9 / 14.9 | Reproduce and correct only actual documented space/hyphen self-match equivalence; preserve valid homophones, distinct compounds, exact phonetics, typed lyric text and both format behavior. |
+| 262 | 9.3 / 9.9 / 14.9 | Partial P368 — two explicit spelling-equivalence groups, 19 real self-match removals in 62 paired cases per format, 71,039→71,020 complete rows; unchanged retained values and independently reconstructed ranking, genuine homophones and personal lines retained. |
+
+| 263 | 9.9 / 9.3 / 17.99 | Independently verify canonical question mark expression missing from curated bank; preserve actual hyphen source representation and genuine sound/classification behavior; explicitly prevent duplicate only where both same-expression forms qualify. |
