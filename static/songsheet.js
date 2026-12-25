@@ -277,8 +277,8 @@ window.songSheet = (() => {
     if (history.state?.visit !== visit)
       history.replaceState({ visit }, "");
   }
-  function snapshot(leaving = false) {
-    if (document.body.dataset.tab === "rhymes" && status.dataset.state === "done")
+  function snapshot(leaving = false, capture = true) {
+    if (capture && document.body.dataset.tab === "rhymes" && status.dataset.state === "done")
       capturePosition(leaving);
     return {
       query: prior,
@@ -312,9 +312,9 @@ window.songSheet = (() => {
     for (const el of document.querySelectorAll(".drawer > details"))
       el.open = state.open.includes(el.id);
   }
-  function persist(leaving = false) {
+  function persist(leaving = false, capture = true) {
     save(key, {
-      ...snapshot(leaving === true),
+      ...snapshot(leaving === true, capture),
       draft: q.value !== prior ? q.value : null,
       lines: Object.fromEntries(lineFields.map((id) => [id, value(id)])),
       tab: location.hash,
@@ -1037,7 +1037,17 @@ window.songSheet = (() => {
       }
       if (!restoring) {
         if (changed) resultScroll = 0;
-        persist();
+        const savedPosition = resultScroll;
+        // Persist the submitted query and drafts immediately, without forcing
+        // layout of freshly inserted results. Navigation/teardown still capture
+        // synchronously; only the active, visible search can refresh after paint.
+        persist(false, false);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (signal.aborted || document.hidden || document.body.dataset.tab !== "rhymes" ||
+              status.dataset.state !== "done") return;
+          capturePosition();
+          if (resultScroll !== savedPosition) persist(false, false);
+        }));
       }
     } catch (e) {
       if (!signal.aborted) {

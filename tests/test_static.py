@@ -13380,3 +13380,58 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
         }""",expected)
+
+
+def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
+    """Delay only the new post-render position callbacks, not search rendering."""
+    with browser.new_context(viewport={"width": 412, "height": 860}, has_touch=True) as context:
+        page = context.new_page()
+        page.goto(site_url + "?w=forget")
+        expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=30000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        page.evaluate("""() => {
+            const original = window.requestAnimationFrame.bind(window);
+            window.heldPositions = [];
+            window.holdPositions = true;
+            window.requestAnimationFrame = callback => {
+                if (window.holdPositions && callback.toString().includes("savedPosition")) {
+                    window.heldPositions.push(callback);
+                    return 0;
+                }
+                return original(callback);
+            };
+            window.getSaved = () => JSON.parse(localStorage.getItem("sound-sheet-1"));
+        }""")
+        page.fill("#q", "night")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("night", timeout=30000)
+        page.wait_for_function("heldPositions.length === 1")
+        assert page.evaluate("getSaved().query") == "night"
+        # A second submission aborts the first deferred capture.
+        page.fill("#q", "light")
+        page.press("#q", "Enter")
+        expect(page.locator("#status strong")).to_have_text("light", timeout=30000)
+        page.wait_for_function("heldPositions.length === 2")
+        assert page.evaluate("getSaved().query") == "light"
+        page.fill("#q", "unfinished search")
+        page.evaluate("""() => {
+            document.querySelector('#results .next')?.click();
+            scrollTo(0, 1800);
+        }""")
+        page.wait_for_function("Math.abs(scrollY - 1800) < 4")
+        page.evaluate("""() => dispatchEvent(new PageTransitionEvent('pagehide'))""")
+        saved = page.evaluate("getSaved()")
+        assert saved["query"] == "light" and saved["draft"] == "unfinished search"
+        assert abs(saved["y"] - 1800) < 4
+        page.evaluate("""() => {
+            window.holdPositions = false;
+            for (const callback of heldPositions.splice(0)) callback(performance.now());
+        }""")
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        assert page.evaluate("getSaved()") == saved
+        context.set_offline(True)
+        page.reload()
+        expect(page.locator("#status strong")).to_have_text("light", timeout=30000)
+        expect(page.locator("#q")).to_have_value("unfinished search")
+        page.wait_for_function("Math.abs(scrollY - 1800) < 4")
