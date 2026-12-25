@@ -199,4 +199,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 160 | 17.6 | Partial P266 — paired 5/2/1ms scheduler audit, 24,000 canonical ordered results identical; 2ms full stress p99 278.34ms fails unchanged gate, reject production tuning; 333 core. |
 | 161 | 9.9 / 2.1 | Partial P267 — all two non-case-only missing alphabetic WordNet terms with positive historic counts reviewed and added as documented loanwords, exact quran delta only, 24 static +334 core. |
 | 162 | 6.3 / 17.56 | Partial P268 — native local-English voice picker with session selection, late enumeration and safe unavailable handling; private lines never sent to nonlocal voice. 27 final static +334 core; actual local voice absent in cloud Chromium. |
-| 163 | 10.6 | Measure idle and post-activity CPU/task/network proxies in both phone formats; address any reproducible unnecessary background work without claiming hardware battery results. |
+| 163 | 10.6 | Partial P269 — removed duplicate 12s draft timer after successful save, retained failure retry; 12 paired proxy contexts, no extra timer/read after fix, 48 static +334 core; no hardware battery claim. |
+| 164 | 12.38 / 7.15 | Investigate P265 hosted cold 320px phone draft-history first-tap failure, preserve the actual test and reproduce/correct a layout or event root cause. |

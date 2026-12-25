@@ -12,6 +12,10 @@
   const openKey = "rhymer-snapshots-open";
   let versions = [];
   let timer;
+  function cancelAutosave() {
+    if (timer !== undefined) clearTimeout(timer);
+    timer = undefined;
+  }
   function readHistory() {
     const stored = JSON.parse(localStorage.getItem(key) || "[]");
     if (
@@ -40,6 +44,7 @@
         status.textContent = text.trim()
           ? "Already saved."
           : "Write some lyrics first.";
+      cancelAutosave();
       return true;
     }
     const next = [{ at: Date.now(), text, manual }, ...versions.slice(same ? 1 : 0)];
@@ -53,6 +58,9 @@
       return false;
     }
     versions = kept;
+    // A successful manual/lifecycle/automatic save supersedes the pending
+    // timer. Keep it armed on failure so a transient storage error can retry.
+    cancelAutosave();
     if (manual) status.textContent = "Version saved.";
     if (panel.open) render();
     return true;
@@ -162,8 +170,11 @@
     }
   };
   area.addEventListener("input", () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => save(area.value), 12000);
+    cancelAutosave();
+    timer = setTimeout(() => {
+      timer = undefined;
+      save(area.value);
+    }, 12000);
   });
   area.addEventListener("beforeinput", () => {
     if (area.selectionStart === 0 && area.selectionEnd === area.value.length)

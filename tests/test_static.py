@@ -12868,3 +12868,71 @@ def test_explicit_local_playback_voice_p268(browser,site_url,scope):
             assert voice.evaluate("el=>el.getBoundingClientRect().height>=44")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_successful_snapshot_cancels_redundant_timer_p269(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":780},has_touch=True) as context:
+        page=context.new_page()
+        page.add_init_script("""
+          window.snapshotTimers=new Map();
+          const originalSet=window.setTimeout.bind(window),originalClear=window.clearTimeout.bind(window);
+          window.setTimeout=(fn,delay,...args)=>{
+            if(delay!==12000)return originalSet(fn,delay,...args);
+            let id;
+            const fire=()=>{snapshotTimers.delete(id);fn(...args);};
+            id=originalSet(fire,delay);
+            snapshotTimers.set(id,()=>{originalClear(id);fire();});
+            return id;
+          };
+          window.clearTimeout=id=>{snapshotTimers.delete(id);originalClear(id);};
+          window.snapshotFail=false;
+          const write=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(key,value){
+            if(snapshotFail&&key.endsWith("rhymer-snapshots-v1"))throw new DOMException("Full","QuotaExceededError");
+            return write.call(this,key,value);
+          };
+        """)
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status strong")).to_have_text("night",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("#t-pad")
+        first="I see the light"
+        page.fill("#pad",first)
+        assert page.evaluate("snapshotTimers.size")==1
+        page.evaluate("""Object.defineProperty(document,"hidden",{configurable:true,value:true});
+                         document.dispatchEvent(new Event("visibilitychange"));""")
+        assert page.evaluate("snapshotTimers.size")==0
+        key=("phone-" if scope else "")+"rhymer-snapshots-v1"
+        assert page.evaluate("key=>JSON.parse(localStorage.getItem(key))[0].text",key)==first
+        page.evaluate("""Object.defineProperty(document,"hidden",{configurable:true,value:false});
+                         document.dispatchEvent(new Event("visibilitychange"));""")
+        second="I remember the night"
+        page.fill("#pad",second)
+        assert page.evaluate("snapshotTimers.size")==1
+        page.evaluate("""snapshotFail=true;
+                         Object.defineProperty(document,"hidden",{configurable:true,value:true});
+                         document.dispatchEvent(new Event("visibilitychange"));""")
+        assert page.evaluate("snapshotTimers.size")==1
+        expect(page.locator("#versions [role=status]")).to_contain_text("Version not saved")
+        assert page.evaluate("key=>JSON.parse(localStorage.getItem(key))[0].text",key)==first
+        page.evaluate("snapshotFail=false;[...snapshotTimers.values()][0]()")
+        assert page.evaluate("snapshotTimers.size")==0
+        assert page.evaluate("key=>JSON.parse(localStorage.getItem(key))[0].text",key)==second
+        page.evaluate("""Object.defineProperty(document,"hidden",{configurable:true,value:false});
+                         document.dispatchEvent(new Event("visibilitychange"));""")
+        third="I follow the glow"
+        page.fill("#pad",third)
+        assert page.evaluate("snapshotTimers.size")==1
+        page.tap("#versions summary")
+        page.tap("#snapshot")
+        assert page.evaluate("snapshotTimers.size")==0
+        assert page.evaluate("key=>JSON.parse(localStorage.getItem(key))[0]",key)["manual"] is True
+        assert page.evaluate("key=>JSON.parse(localStorage.getItem(key))[0].text",key)==third
+        page.fill("#pad","I keep the song")
+        assert page.evaluate("snapshotTimers.size")==1
+        page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+        assert page.evaluate("snapshotTimers.size")==0
+        assert page.evaluate("key=>JSON.parse(localStorage.getItem(key))[0].text",key)=="I keep the song"
+        expect(page.locator("#pad")).to_have_value("I keep the song")
