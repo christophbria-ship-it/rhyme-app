@@ -1379,6 +1379,10 @@ window.songSheet = (() => {
     box.textContent = "Looking up senses…";
     try {
       const entries = await definitionEntries(word);
+      // A collapsed/replaced detail no longer needs subsequent dictionary
+      // files. Do not abort the shared first-letter request: another open
+      // result or a reopened detail may still be using it.
+      if (!box.isConnected) return;
       let blocks = formatSenses(Object.hasOwn(entries, word) ? entries[word] : []);
       if (!blocks && Object.hasOwn(entries._forms || {}, word)) {
         const references = await Promise.all(entries._forms[word].map(async ([part, root]) => {
@@ -1386,6 +1390,7 @@ window.songSheet = (() => {
           const type = partNames[part] || part;
           return senses.length ? `<h3>${esc(root)} · base ${esc(type)}</h3>${formatSenses(senses)}` : "";
         }));
+        if (!box.isConnected) return;
         blocks = references.join("");
       }
       const spelling = entries._spellings?.[word];
@@ -1397,6 +1402,7 @@ window.songSheet = (() => {
       if (!blocks) window.RhymerMeanings?.addResultLookup(box, word);
     } catch (err) {
       console.warn("Definition", err);
+      if (!box.isConnected) return;
       offerLookupRetry(box, "Retry definition", () => showSenses(box, word, includeReferences));
     }
     if (!includeReferences) return;

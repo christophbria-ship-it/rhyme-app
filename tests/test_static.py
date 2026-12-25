@@ -14686,3 +14686,71 @@ def test_source_reviewed_five_query_omissions_p318(browser,site_url,scope):
           return added.length;
         }''',reference)
         assert result==11
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_closed_definition_does_not_start_obsolete_base_lookup_p319(browser,site_url,scope):
+    """Closing a result while its definition is pending must not fetch a second letter."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,service_workers="block") as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=his")
+        expect(page.locator("#status strong")).to_have_text("his",timeout=60000)
+        word=page.locator('#results .w[data-w="is"]')
+        expect(word).to_be_visible()
+        held=[];bases=[]
+        page.route("**/data/definitions/i.json",lambda route: held.append(route))
+        def record_base(route):
+            bases.append(route.request.url)
+            route.continue_()
+        page.route("**/data/definitions/b.json",record_base)
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","true")
+        page.wait_for_function("document.querySelector('.senses')?.textContent.includes('Looking up')")
+        for _ in range(20):
+            if held:break
+            page.wait_for_timeout(50)
+        assert len(held)==1
+        # Observe actual resolution of the held first letter, not an arbitrary
+        # delay. A definition request was in flight when the user closed it.
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","false")
+        with page.expect_response("**/data/definitions/i.json") as response:
+            held.pop().continue_()
+        assert response.value.ok
+        page.wait_for_timeout(500)
+        assert not bases,"Closed result fetched an obsolete base definition"
+        # Reopening still completes the legitimate lookup, sharing the existing
+        # first-letter cache and requesting the base once.
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","true")
+        expect(page.locator(".senses")).to_contain_text("base verb",timeout=10000)
+        assert len(bases)==1
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_reopened_definition_shares_pending_letter_and_finishes_p319(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,service_workers="block") as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=his")
+        expect(page.locator("#status strong")).to_have_text("his",timeout=60000)
+        held=[];bases=[]
+        page.route("**/data/definitions/i.json",lambda route:held.append(route))
+        def record_base(route):
+            bases.append(route.request.url);route.continue_()
+        page.route("**/data/definitions/b.json",record_base)
+        word=page.locator('#results .w[data-w="is"]')
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","true")
+        for _ in range(20):
+            if held:break
+            page.wait_for_timeout(50)
+        assert len(held)==1
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","false")
+        word.tap()
+        expect(word).to_have_attribute("aria-expanded","true")
+        assert len(held)==1
+        held[0].continue_()
+        expect(page.locator(".senses")).to_have_count(1)
+        expect(page.locator(".senses")).to_contain_text("base verb")
+        assert len(held)==1 and len(bases)==1
