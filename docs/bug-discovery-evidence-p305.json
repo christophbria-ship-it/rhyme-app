@@ -1,0 +1,56 @@
+{
+  "source": "Actual local error output from pre-fix browser runs; invented sample text only. Historical punctuation evidence retained separately in frustration-review-p243.json.",
+  "rows": [
+    {
+      "revision": "P294",
+      "original_log_sha256": "352a4877ce4b8b0728cad3def2d94066b87acc36c8502183f9d81d33372d6ab2",
+      "failures": [
+        "FAILED tests/test_static.py::test_offline_copy_retries_and_denial[phone/] - A..."
+      ],
+      "observations": [
+        "E       AssertionError: Locator expected to have attribute 'status'",
+        "E       Actual value: None"
+      ]
+    },
+    {
+      "revision": "P294",
+      "original_log_sha256": "f7a1c6ef5395f96fa59cdae8076b60dec0015ae5108539edc10f2ae5dfcb3fae",
+      "failures": [
+        "FAILED tests/test_static.py::test_copy_never_changes_rhyme_text_or_announces_stale_success_p294[phone/]"
+      ],
+      "observations": [
+        "E           AssertionError: {'text': 'regret', 'message': '', 'selected': '', 'fakeSuccess': False}"
+      ]
+    },
+    {
+      "revision": "P294",
+      "original_log_sha256": "191d6f350b76acc89926f83b38ee9312909ffbbb017b6ed659ca314ae27472ec",
+      "failures": [
+        "FAILED tests/test_static.py::test_ai_line_copy_reports_actual_denial_and_exact_fallback_p294[phone/]"
+      ],
+      "observations": [
+        "E           AssertionError: {'notice': '', 'button': 'Copied \u2713', 'selected': '', 'attempt': 'Our footprints fading as we go'}"
+      ]
+    },
+    {
+      "revision": "P302",
+      "original_log_sha256": "d154a9f746a91b73bb29462563ef1f845c80d8c41fb8504d482ea514da79e703",
+      "failures": [
+        "FAILED tests/test_static.py::test_online_meaning_opt_out_survives_storage_denial_and_reload_p302[]",
+        "FAILED tests/test_static.py::test_online_meaning_opt_out_survives_storage_denial_and_reload_p302[phone/]",
+        "FAILED tests/test_static.py::test_online_meaning_opt_out_disables_stale_tabs_p302[]",
+        "FAILED tests/test_static.py::test_online_meaning_opt_out_disables_stale_tabs_p302[phone/]"
+      ],
+      "observations": [
+        "E           AssertionError: Locator expected not to be checked",
+        "E           Actual value: checked",
+        "E           AssertionError: Locator expected not to be checked",
+        "E           Actual value: checked",
+        "E           AssertionError: Locator expected not to be checked",
+        "E           Actual value: checked",
+        "E           AssertionError: Locator expected not to be checked",
+        "E           Actual value: checked"
+      ]
+    }
+  ]
+}

@@ -235,4 +235,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 196 | 17.94 / 17.96 | Partial P302 — four actual privacy failures corrected; guarded opt-out/reload and same-origin stale-tab cancellation, fail-closed unreadable preference and explicit both-storage-denied warning. 8 extended+30 triple+7 dictionary+6 navigation+351 core. |
 | 197 | 13.2 | Completed P303 — fresh 96 warm and six cold proxy outcomes across three paired trials; actual adverse latency retained, three evidence checks+352 core. Identification only, correction gates remain open. |
 | 198 | 13.3 | Completed P304 — actual P238 absent phone ranking controls, 84 matched historical output comparisons; current offline ranking and curated lookup checks pass (3 proof+15 static+353 core). Identification only. |
-| 199 | 13.4 | Verify independent concrete bug discovery using retained before/after punctuation, copy and opt-out evidence; distinguish from correcting all defects. |
+| 199 | 13.4 | Completed P305 — actual 10 pre-fix punctuation failures, 3 copy and 4 opt-out defects verified; 3 evidence+24 current regressions+354 core. Identification only. |
+| 200 | 13.5 | Identify independently measurable current phone latency improvement opportunity with real engine/UI phase profile; no claim speed target achieved. |
