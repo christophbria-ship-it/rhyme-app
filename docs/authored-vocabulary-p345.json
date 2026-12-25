@@ -1,0 +1,116 @@
+{
+  "parent": "c963d6d016470a03b41f319ea139911b8eb40c29",
+  "scope": "Exact authored token and UTF-8 text preservation, not semantic or creative opinion. Three synthetic original drafts containing slang, profanity, curly/straight apostrophes, accented and combining-mark characters, hyphenation and author-specific unfamiliar terms, both formats.",
+  "new_fixtures": 6,
+  "new_fixture_repeats": 3,
+  "mock_ai_p261_repeated_cases": 6,
+  "punctuation_existing_cases": 2,
+  "worker_repeats": 3,
+  "worker_pass_per_run": 15,
+  "initial_fixture_failure": "Six personal-search states were correctly empty rather than done; explicitly require completed empty status for the synthetic nonmatching query. Existing four tests passed. Product source unchanged.",
+  "verified_actions": [
+    "draft entry",
+    "target pattern",
+    "explicit alternate reading",
+    "version save",
+    "clean-language filter",
+    "Rap adjustment",
+    "personal lyric search",
+    "local line helper",
+    "plain text export exact bytes",
+    "Suno text export exact bytes",
+    "offline reload exact bytes",
+    "explicit mock AI suggestion preserves source and inserts only after tap"
+  ],
+  "logs": {
+    "p345-browser-1.log": {
+      "sha256": "44515229c2cc27c58c8b44b266e4943672371f03b1ad95256f0a51ccfc9122b4",
+      "last_lines": [
+        "FAILED tests/test_static.py::test_authored_vocabulary_roundtrip_p345[[Bridge]\\nI read and wait; spoken names stay true\\ncafe\\u0301, yo-yo, O\\u2019Neill, unmeasured qzvxn too-phone/]",
+        "6 failed, 4 passed, 718 deselected in 417.05s (0:06:57)"
+      ]
+    },
+    "p345-focused.log": {
+      "sha256": "ecb7956ff8ca45424625db4e09065b5e5dcfb50a846d54cdc4565438b38aa3a6",
+      "last_lines": [
+        "......                                                                   [100%]",
+        "6 passed, 722 deselected in 28.92s"
+      ]
+    },
+    "p345-browser-2.log": {
+      "sha256": "7a5fe62733f82b07960f0b61bf9a0c573837fc7e1d182f5b15721cd8177c61ac",
+      "last_lines": [
+        "........                                                                 [100%]",
+        "8 passed, 720 deselected in 31.81s"
+      ]
+    },
+    "p345-browser-3.log": {
+      "sha256": "e8511c4b4a66acaa7b528063d6486fdccfd1664fc8ec9d7159b849aa8823c700",
+      "last_lines": [
+        "........                                                                 [100%]",
+        "8 passed, 720 deselected in 30.56s"
+      ]
+    },
+    "p345-worker-1.log": {
+      "sha256": "8d84a662e0c01d55355623c76d7ea50fa4b9d316900bced0913720b438e6ecc1",
+      "last_lines": [
+        "ℹ todo 0",
+        "ℹ duration_ms 316.732873"
+      ]
+    },
+    "p345-worker-2.log": {
+      "sha256": "04c7fba3a54d318e5420a6b78619cfcd316c5d8db44ba7c5aa93de51db3ec686",
+      "last_lines": [
+        "ℹ todo 0",
+        "ℹ duration_ms 273.2756"
+      ]
+    },
+    "p345-worker-3.log": {
+      "sha256": "5f3025a0ea4adf0a2c02bb1629e671b789d07dece2e79b1a631a9788863ea80c",
+      "last_lines": [
+        "ℹ todo 0",
+        "ℹ duration_ms 211.21542"
+      ]
+    }
+  },
+  "later_hosted_same_known_oracles": [
+    [
+      {
+        "run": 51777983144,
+        "job": 160070559275,
+        "lines": [
+          "2026-12-25T11:30:19.2122980Z ============================= 407 passed in 18.62s =============================",
+          "2026-12-25T12:02:56.9240611Z ##[error]2026-12-25T12:02:56.920062+00:00 ERROR call tests/test_static.py::test_echo_optimization_preserves_reference_results",
+          "2026-12-25T12:04:30.8740550Z ##[error]2026-12-25T12:04:30.872560+00:00 ERROR call tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283",
+          "2026-12-25T12:06:42.8514983Z ##[error]2026-12-25T12:06:42.850113+00:00 ERROR call tests/test_static.py::test_source_reviewed_five_query_omissions_p318",
+          "2026-12-25T12:07:34.0375072Z FAILED tests/test_static.py::test_echo_optimization_preserves_reference_results[phone/] - AssertionError: assert '8123df39dd08...b2c72cb0da60e' == '40730609ab4a...3f0a7aaa9fad6'",
+          "2026-12-25T12:07:34.0377932Z FAILED tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283 - playwright._impl._errors.Error: Page.evaluate: Error: Changed accent candidate results pin/PinPen/24",
+          "2026-12-25T12:07:34.0380016Z FAILED tests/test_static.py::test_source_reviewed_five_query_omissions_p318[phone/] - playwright._impl._errors.Error: Page.evaluate: Error: Exact row difference strict:forget",
+          "2026-12-25T12:07:34.0381609Z ================== 3 failed, 719 passed in 2230.55s (0:37:10) ==================",
+          "2026-12-25T12:07:36.5402358Z ##[error]Process completed with exit code 1.",
+          "2026-12-25T12:08:31.0137068Z ============================= 94 passed in 52.91s =============================="
+        ]
+      }
+    ],
+    [
+      {
+        "run": 51779028313,
+        "job": 160073851032,
+        "lines": [
+          "2026-12-25T11:38:36.9290009Z ============================= 408 passed in 12.97s =============================",
+          "2026-12-25T12:05:37.6847856Z ##[error]2026-12-25T12:05:37.681547+00:00 ERROR call tests/test_static.py::test_echo_optimization_preserves_reference_results",
+          "2026-12-25T12:06:49.3478444Z ##[error]2026-12-25T12:06:49.346739+00:00 ERROR call tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283",
+          "2026-12-25T12:08:32.6066331Z ##[error]2026-12-25T12:08:32.605509+00:00 ERROR call tests/test_static.py::test_source_reviewed_five_query_omissions_p318",
+          "2026-12-25T12:09:13.1528429Z FAILED tests/test_static.py::test_echo_optimization_preserves_reference_results[phone/] - AssertionError: assert '8123df39dd08...b2c72cb0da60e' == '40730609ab4a...3f0a7aaa9fad6'",
+          "2026-12-25T12:09:13.1530635Z FAILED tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283 - playwright._impl._errors.Error: Page.evaluate: Error: Changed accent candidate results pin/PinPen/24",
+          "2026-12-25T12:09:13.1532449Z FAILED tests/test_static.py::test_source_reviewed_five_query_omissions_p318[phone/] - playwright._impl._errors.Error: Page.evaluate: Error: Exact row difference strict:forget",
+          "2026-12-25T12:09:13.1533867Z ================== 3 failed, 719 passed in 1832.83s (0:30:32) ==================",
+          "2026-12-25T12:09:15.0611570Z ##[error]Process completed with exit code 1.",
+          "2026-12-25T12:10:03.5889680Z ============================= 94 passed in 46.90s =============================="
+        ]
+      }
+    ]
+  ],
+  "actual_ai_generation": false,
+  "physical_or_subjective_validation": false
+}

@@ -183,7 +183,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 5.15 Keep intelligent suggestions optional · **P122**
 - [ ] 5.16 Preserve intended meaning
 - [ ] 5.17 Preserve intended emotion
-- [ ] 5.18 Preserve vocabulary
+- [x] 5.18 Preserve vocabulary · **P345**
 - [ ] 5.19 Preserve individual personality
 - [x] 5.20 Never rewrite original lyrics without permission across all tools · **P122**
 

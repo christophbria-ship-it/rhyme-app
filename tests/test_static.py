@@ -15155,3 +15155,57 @@ def test_reviewed_lexical_rank_policy_p339(browser, site_url, scope):
           }
           return true;
         }""")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+@pytest.mark.parametrize("draft", [
+    "[Verse]\nI read the night, I ain't letting go\nXylovance—café, ain't no easy flow",
+    "[Chorus]\nI’m still readin’ what the hell I wrote\nKept my damn slang—don't clean my quote",
+    "[Bridge]\nI read and wait; spoken names stay true\ncafé, yo-yo, O’Neill, unmeasured qzvxn too",
+])
+def test_authored_vocabulary_roundtrip_p345(browser, site_url, scope, draft):
+    """Opt-in phonetic/suggestion settings cannot silently normalize authored words."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True,accept_downloads=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        page.locator("#t-pad").tap()
+        pad=page.locator("#pad")
+        pad.fill(draft)
+        expect(page.locator("#padLines")).not_to_be_empty(timeout=30000)
+        page.locator("#padPlan").fill("AABB")
+        page.locator("#padReadings summary").tap()
+        expect(page.locator("#readingSound option").first).to_be_attached(timeout=30000)
+        options=page.locator("#readingSound option").count()
+        assert options>=2
+        page.locator("#readingSound").select_option(index=1)
+        expect(pad).to_have_value(draft)
+        page.locator("#versions summary").tap()
+        page.locator("#snapshot").tap()
+        expect(page.locator("#versions [role=status]")).to_have_text("Version saved.")
+        page.locator("#t-rhymes").tap()
+        page.locator("#filters summary").tap()
+        page.locator("#clean").check()
+        page.select_option("#accent","Rap")
+        page.select_option("#kind","My lyric lines")
+        # The synthetic draft has no forget-ending personal line. A completed
+        # empty search is intentional; verify the actual settled state and
+        # query instead of mistaking absence of a rhyme for a failed action.
+        expect(page.locator("#status")).to_have_attribute("data-state","empty",timeout=20000)
+        expect(page.locator("#status strong")).to_have_text("forget")
+        page.locator("#t-line").tap()
+        page.locator("#prevLine").fill(draft.split("\n")[1])
+        page.locator("#curLine").fill("Still writing my own")
+        page.locator("#lineGo").tap()
+        expect(page.locator("#lineOut")).not_to_be_empty(timeout=60000)
+        page.locator("#t-pad").tap()
+        expect(pad).to_have_value(draft)
+        for button in ("#padDownload","#padSunoDl"):
+            with page.expect_download() as dl:
+                page.locator(button).tap()
+            assert dl.value.path().read_bytes()==draft.encode("utf-8")
+        page.reload()
+        expect(pad).to_have_value(draft,timeout=60000)
+        assert pad.input_value().encode("utf-8")==draft.encode("utf-8")

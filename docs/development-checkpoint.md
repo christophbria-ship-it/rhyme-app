@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P344)
+## Current resume pointer (P345)
 
-Development only: `development/songwriter-acceptance-20261214`. 441/509 checked; 68 remain. Exact parent P343 `98d3d1c865a7ec32edd3e677f3c51c6180c4f3cb`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 442/509 checked; 67 remain. Exact parent P344 `c963d6d016470a03b41f319ea139911b8eb40c29`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #239: actual preservation of user vocabulary (5.18), separate from human intent/emotion/personality and no autonomous rewriting. P344 complete feature utility review. P343 exact corrected hosted pending; 16.8 and 12.39 remain open. No final readiness claim, schedules, paid services or deployment.
+Next queue #240: verify no-purchase/no-third-party-contact work scope without implying usage or costs are known. 5.18 exact authored vocabulary preservation checked; subjective emotion/meaning/personality open. P343 current corrected full hosted pending; 16.8 and 12.39 open. No schedules, paid services or deployments.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -286,3 +286,5 @@ P342 #236 completed investigation: 352 observed hosted runs, all 98 failures rev
 P343 #237 partial: P339 three hosted exact phone oracle checks failed; actual paired 52 cases/19,898 rows confirmed only 211 intended lexical score changes. Retained historical digest chain and exact current delta. 219 historical family repeats and 21 affected oracle cases passed. 440/509;69 open. Next #238.
 
 P344 #238: reviewed both formats in 52 actual UI states, 71 named controls, 45 dynamic control signatures and all conditional/support families; 0.4 checked as utility review, not human acceptance. 441/509,68 open. Next #239.
+
+P345 #239: 18/18 exact authored vocabulary fixtures across two formats; 6 mocked AI preserve-author cases, 2 punctuation cases, 45 worker tests. 5.18 checked, 442/509,67 open. Next #240.

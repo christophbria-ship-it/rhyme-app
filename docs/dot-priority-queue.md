@@ -283,4 +283,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 238 | 0.4 | Completed P344 — 52 actual UI states across both formats; reviewed every 71 named control and 45 dynamic signatures, 11 songwriter utility families, conditional and technical support features, explicit limitations and prior role evidence. Review only, not human acceptance. |
 
-| 239 | 5.18 | Review actual vocabulary preservation during optional suggestion, draft, import/export and occurrence-reading workflows. Preserve original text exactly unless explicit selection; distinguish author vocabulary from subjective meaning/emotion. |
+| 239 | 5.18 | Completed P345 — 18 exact byte-preserving mobile draft cases; six existing mock-AI lexical preservation cases, original punctuation tests, 45 worker repeat passes. Subjective meaning/emotion/personality and actual cloud model unverified. |
+
+| 240 | 16.6 | Verify current project-work scope remained no paid-service purchases or third-party messages; separate platform usage, historical permissions and release scope. |
