@@ -52,3 +52,17 @@ def test_canonical_expression_exact_historical_oracle():
         assert not c["modified"]
         assert [x["row"][0] for x in c["added"]]==["question mark"]
         assert [x["row"][0] for x in c["removed"]]==["question-mark"]
+
+
+def test_canonical_expression_inventory_inverse_p373():
+    d=json.loads((ROOT/"docs/expression-delta-p369-inventory-p373.json").read_text())["formats"]
+    previous=json.loads((ROOT/"docs/expression-delta-p292.json").read_text())
+    source=json.loads((ROOT/"docs/canonical-expression-admission-p369.json").read_text())
+    assert d["primary"]==d["phone/"]
+    for x in d.values():
+        assert x["before"]==previous["after"]==source["inventory"]["expressions_before"]
+        assert x["before_sha256"]==previous["after_sha256"]
+        assert x["after"]==source["inventory"]["expressions_after"]==x["before"]+1
+        assert x["added"]=={"question mark":source["source"]["local_reading"]}
+        assert not x["removed"] and not x["changed"]
+        assert len(x["after_sha256"])==64 and x["after_sha256"]!=x["before_sha256"]

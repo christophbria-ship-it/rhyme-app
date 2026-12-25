@@ -11848,7 +11848,12 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         assert repair_delta["before"]==clipped_delta["after"] and repair_delta["before_sha256"]==clipped_delta["after_sha256"]
         assert set(repair_delta["removed"])=={"party like it's","plus a change"} and set(repair_delta["added"])=={"party like it's nineteen ninety nine"}
         assert not repair_delta["changed"]
-        result=page.evaluate("""async ([additions,delta,nextDelta,informalDelta,clippedDelta,repairDelta])=>{
+        canonical=json.loads(Path(ROOT,"docs/expression-delta-p369-inventory-p373.json").read_text())["formats"][scope or "primary"]
+        assert canonical["before"]==repair_delta["after"] and canonical["before_sha256"]==repair_delta["after_sha256"]
+        assert canonical["added"]=={"question mark":"K W EH1 S CH AH0 N M AA1 R K"}
+        assert not canonical["removed"] and not canonical["changed"]
+        assert canonical["after"]==canonical["before"]+len(canonical["added"])
+        result=page.evaluate("""async ([additions,delta,nextDelta,informalDelta,clippedDelta,repairDelta,canonical])=>{
           const lex=await (await fetch('data/lex.json')).json(),data=await (await fetch('data/expressions.json')).json();
           const bad=['e mc','th commandment','th reason why','-ounce curls','-pound gorilla',...Object.keys(repairDelta.removed)];
           const restored=['e equals m c squared','eleventh commandment','thirteenth reason why','twelve ounce curls','eight hundred pound gorilla','fifteen minutes of fame'];
@@ -11868,9 +11873,12 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
             const hash=await crypto.subtle.digest("SHA-256",bytes);
             return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
           }
-          result.repairHash=await digest(ordered);
+          result.canonicalHash=await digest(ordered);
+          result.canonicalReviewed=Object.fromEntries(Object.keys(canonical.added).map(w=>[w,data[w]]));
+          const beforeCanonical=ordered.filter(([w])=>!Object.hasOwn(canonical.added,w));
+          result.repairHash=await digest(beforeCanonical);
           result.repairReviewed=Object.fromEntries(Object.keys(repairDelta.added).map(w=>[w,data[w]]));
-          const beforeRepair=ordered.filter(([w])=>!Object.hasOwn(repairDelta.added,w)).concat(Object.entries(repairDelta.removed)).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+          const beforeRepair=beforeCanonical.filter(([w])=>!Object.hasOwn(repairDelta.added,w)).concat(Object.entries(repairDelta.removed)).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
           result.clippedHash=await digest(beforeRepair);
           result.clippedReviewed=Object.fromEntries(Object.keys(clippedDelta.added).map(w=>[w,data[w]]));
           const beforeClipped=beforeRepair.filter(([w])=>!Object.hasOwn(clippedDelta.added,w));
@@ -11885,7 +11893,9 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
           const up=(await SoundSearch.run("cup",{kind:"Phrases",range:100})).rows;
           result.reviewedAvailable=up.filter(r=>Object.hasOwn(delta.added,r.word)).map(r=>r.word);
           return result;
-        }""",[additions,delta,next_delta,informal_delta,clipped_delta,repair_delta])
+        }""",[additions,delta,next_delta,informal_delta,clipped_delta,repair_delta,canonical])
+        assert result["canonicalReviewed"]==canonical["added"] and result["canonicalHash"]==canonical["after_sha256"],result
+        assert result["count"]==canonical["after"],result
         assert result["repairReviewed"]==repair_delta["added"] and result["repairHash"]==repair_delta["after_sha256"],result
         assert result["clippedReviewed"]==clipped_delta["added"] and result["clippedHash"]==clipped_delta["after_sha256"],result
         assert result["informalReviewed"]==informal_delta["added"] and result["latestHash"]==informal_delta["after_sha256"],result
@@ -11897,7 +11907,7 @@ def test_reviewed_import_artifacts_not_returned_and_spoken_idioms_preserved(brow
         assert next_delta["after"]==next_delta["before"]+len(next_delta["added"]),result
         assert informal_delta["after"]==informal_delta["before"]+len(informal_delta["added"]),result
         assert clipped_delta["after"]==clipped_delta["before"]+len(clipped_delta["added"]),result
-        assert result["count"]==repair_delta["after"]==repair_delta["before"]+len(repair_delta["added"])-len(repair_delta["removed"]),result
+        assert result["count"]-len(canonical["added"])==repair_delta["after"]==repair_delta["before"]+len(repair_delta["added"])-len(repair_delta["removed"]),result
         assert set(result["withheld"])=={"e mc","th commandment","th reason why","-ounce curls","-pound gorilla"}|set(repair_delta["removed"])
         assert not any(x["leaked"] for x in result["cases"])
         case={x["q"]:x["restored"] for x in result["cases"]}
