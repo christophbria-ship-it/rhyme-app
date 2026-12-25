@@ -368,9 +368,21 @@ async function padAnalyze(retry=false){clearTimeout(padTimer);const seq=++padSeq
     const readingNote=restored.size?"Read with apostrophes: "+[...restored].join(", ")+".":"";
     const ambiguous=d.lines.some(line=>line.words.some(w=>w.known&&w.selected==null&&
       window.soundData?.()?.W?.info.get(w.norm)?.prons.length>1));
-    const readingBasis=ambiguous?"Scheme may use alternative dictionary readings; cadence and density use the first reading unless a reading is chosen.":"";
+    const readingBasis=ambiguous?"Scheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.":"";
     const notes=[estimateNote,readingNote,readingBasis,note,...(d.plan_notes||[])].filter(Boolean).map(n=>`<span class="pnote">${esc(n)}</span>`).join('');
-    $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Typical pop lyrics ≈ 0.7–0.9; dense rap 1.1+">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
+    const coverage=d.rhyme_coverage;
+    const metrics=coverage?(()=>{
+      const {matched_syllables:m,verified_syllables:v,unverified_words:u,no_vowel_words:empty}=coverage;
+      const coverageText=v?`${m}/${v} (${Math.round(100*m/v)}%)`:"Unavailable";
+      const exclusions=[u?`${u} unverified word${u===1?"":"s"} excluded`:"",empty?`${empty} word${empty===1?"":"s"} without a verified vowel`:""].filter(Boolean).join("; ");
+      const buckets=new Map();
+      for(const [length,count] of d.rhyme_length_distribution||[]){const key=Math.min(length,4);buckets.set(key,(buckets.get(key)||0)+count)}
+      const distribution=[...buckets].sort((a,b)=>a[0]-b[0]).map(([length,count])=>`${length===4?"4+":length}: ${count}`).join(" · ");
+      return `<span id="rhymeCoverage" class="pnote">Vowel coverage (verified readings) <b>${esc(coverageText)}</b>${exclusions?` · ${esc(exclusions)}`:""}</span><span id="rhymeLengths" class="pnote">Match lengths (vowels: words) <b>${esc(distribution||"No comparisons yet")}</b></span>`;
+    })():"";
+
+
+    $('#padStats').innerHTML=d.total_lines?`<span id="scheme">Scheme <b>${esc(d.scheme)}</b></span>${d.plan?` · Plan <b>${esc(d.plan)}</b>`:''} · ${d.total_lines} line${d.total_lines==1?'':'s'} · ${words} words · ${d.total_syllables} syllables · <span id="density" title="Rhyme density: average length (in vowels) of the longest rhyme each word makes with the 15 words before it. Unknown readings count as zero and break vowel runs.">Rhyme density <b>${d.rhyme_density.toFixed(2)}</b></span>${metrics}${notes}`:(note?`<span class="pnote">${esc(note)}</span>`:'Your verse analysis will appear here.');
   }catch(e){
     if(seq!==padSeq)return;
     renderCombinations([]);

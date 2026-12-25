@@ -668,7 +668,8 @@ class Engine:
                           "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
         if stanza: scheme_parts.append(format_scheme(stanza))
         if endings: ending_stanzas.append(endings)
-        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text), lines=lines if readings is not None else None),
+        metrics = self.rhyme_metrics(_without_sections(text), lines=lines if readings is not None else None)
+        out = {"lines": lines, "scheme": " ".join(scheme_parts), **metrics,
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}
         if combinations:
             out["rhyme_combinations"] = rhyme_combinations(ending_stanzas)
@@ -1398,34 +1399,77 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
 Engine.rank_lines = _rank_lines
 
 # ---------------- rhyme density (Malmi et al. 2016: mean longest vowel-sequence match per word vs the previous 15 words) ----------------
-def rhyme_density(self, text, lines=None):
-    seq, ends = [], []  # vowel stream (stress-less) and, per word, (index of its last vowel, word)
+def rhyme_metrics(self, text, lines=None):
+    """Separate longest-match distribution and union coverage of verified vowels.
+
+    Preserve the historical density stream and exact previous-15-word matching
+    rules. Coverage counts each verified vowel position once, on either side of
+    any accepted nonoverlapping match, not a sum of possibly overlapping lengths.
+    It is a dictionary-reading vowel-pattern measure, not audio or performance.
+    """
+    seq, ends = [], []
+    unverified = no_vowel = 0
     words = [word for line in lines for word in line["words"]] if lines is not None else self.lookup_tokens(text or "")
     for raw in words:
         w = raw["norm"] if lines is not None else self.lyric_key(raw)
         if w not in self.info or self.info[w]["conf"] == "g2p":
-            # Preserve the word position, but never match across a gap.
+            # Unknown words occupy a position but cannot join two vowel runs.
             seq.append(None)
-            ends.append((len(seq) - 1, w))
+            ends.append((len(seq)-1, w))
+            unverified += 1
             continue
         prons = self.pronunciations(w)[0] if lines is None else []
         ph = self.selected_phones(raw) if lines is not None else (prons[0] if prons else [])
         vs = [strip(p).replace("AO", "AA") for p in ph if strip(p) in VOWELS] if ph else []
-        if not vs: continue
-        seq.extend(vs); ends.append((len(seq) - 1, w))
-    if len(ends) < 2: return 0.0
+        if not vs:
+            no_vowel += 1
+            continue
+        seq.extend(vs)
+        ends.append((len(seq)-1, w))
+    # All matched spans ending at one endpoint are nested. Keep the longest
+    # covering span for each endpoint, then union those intervals in one sweep.
+    endpoint_cover = [0] * len(ends)
+    distribution = {}
     tot = 0
     for k in range(1, len(ends)):
-        pi, wi = ends[k]; best = 0
-        for j in range(max(0, k - 15), k):
+        pi, wi = ends[k]
+        best = 0
+        for j in range(max(0, k-15), k):
             pj, wj = ends[j]
-            if wj == wi: continue
+            if wj == wi:
+                continue
             n = 0
-            while pj - n >= 0 and pi - n > pj and seq[pi - n] is not None and seq[pi - n] == seq[pj - n]: n += 1
+            while pj-n >= 0 and pi-n > pj and seq[pi-n] is not None and seq[pi-n] == seq[pj-n]:
+                n += 1
+            if n > endpoint_cover[j]:
+                endpoint_cover[j] = n
             best = max(best, n)
+        endpoint_cover[k] = max(endpoint_cover[k], best)
         tot += best
-    return round(tot / (len(ends) - 1), 3)
+        distribution[best] = distribution.get(best, 0) + 1
+    covered = [0] * (len(seq)+1)
+    for (end, _), length in zip(ends, endpoint_cover):
+        if length:
+            covered[end-length+1] += 1
+            covered[end+1] -= 1
+    active = matched = verified = 0
+    for i, vowel in enumerate(seq):
+        active += covered[i]
+        if vowel is not None:
+            verified += 1
+            matched += active > 0
+    density = round(tot/(len(ends)-1), 3) if len(ends)>1 else 0.0
+    return {"rhyme_density": density,
+            "rhyme_length_distribution": [[length,count] for length,count in sorted(distribution.items())],
+            "rhyme_coverage": {"matched_syllables": matched, "verified_syllables": verified,
+                               "unverified_words": unverified, "no_vowel_words": no_vowel}}
 
+
+def rhyme_density(self, text, lines=None):
+    return self.rhyme_metrics(text, lines)["rhyme_density"]
+
+
+Engine.rhyme_metrics = rhyme_metrics
 Engine.rhyme_density = rhyme_density
 
 # ---------------- vowel "echo" words for multi-syllable rhymes: same vowels from the stressed syllable on ----------------

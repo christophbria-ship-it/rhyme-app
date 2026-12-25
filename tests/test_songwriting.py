@@ -342,3 +342,72 @@ def test_line_helper_proper_names_opt_in_and_lexical_priority(engine):
         assert all(row["syllables"]==3 for rows in result["suggestions"].values() for row in rows)
     # Normal searches must not inherit this separate helper preference.
     assert "mozambique" in {x["word"] for x in engine.rhymes("feet",syllables=[3],limit=500)["near"]}
+
+
+def test_separate_rhyme_length_and_verified_syllable_coverage_p293(engine):
+    from pathlib import Path
+    import json
+    cases=json.loads((Path(__file__).resolve().parents[1]/"docs/rhyme-metrics-p293-fixtures.json").read_text())
+    for c in cases:
+        r=engine.analyze(c["text"],readings=c.get("readings"))
+        assert r["rhyme_density"]==c["density"],c
+        assert r["rhyme_length_distribution"]==c["distribution"],c
+        coverage=r["rhyme_coverage"]
+        assert coverage["verified_syllables"]==c["verified"] and coverage["matched_syllables"]==c["matched"] and coverage["unverified_words"]==c["unverified"] and coverage["no_vowel_words"]==c.get("no_vowel",0),c
+
+
+def test_rhyme_metrics_preserve_legacy_analysis_p293(engine):
+    from pathlib import Path
+    import hashlib,json
+    for c in json.loads((Path(__file__).resolve().parents[1]/"docs/rhyme-metrics-p293-legacy.json").read_text()):
+        r=engine.analyze(**{k:v for k,v in c.items() if k not in ("density","legacy_sha256")})
+        assert r["rhyme_density"]==c["density"]
+        cov=r.pop("rhyme_coverage")
+        dist=r.pop("rhyme_length_distribution")
+        assert 0<=cov["matched_syllables"]<=cov["verified_syllables"]
+        assert all(count>0 for _,count in dist)
+        assert hashlib.sha256(json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()==c["legacy_sha256"],c
+
+
+def test_rhyme_metrics_overlap_oracle_p293(engine):
+    import random, collections
+    from build_index import VOWELS, strip
+    randomizer=random.Random(293)
+    vocabulary=["cat","hat","bat","rat","dog","log","walking","talking","night","light","read","red","seed",
+                "a","the","fall","call","forget","regret","qzxvunknown","hm","ninety","nine","should've"]
+    for trial in range(240):
+        words=randomizer.choices(vocabulary,k=trial%39+1)
+        seq=[];ends=[]
+        unverified=no_vowels=0
+        for word in words:
+            info=engine.info.get(word)
+            if not info or info["conf"]=="g2p":
+                seq.append(None);ends.append((len(seq)-1,word));unverified+=1
+                continue
+            ph=engine.pronunciations(word)[0][0]
+            vowels=[strip(p).replace("AO","AA") for p in ph if strip(p) in VOWELS]
+            if not vowels:
+                no_vowels+=1;continue
+            seq.extend(vowels);ends.append((len(seq)-1,word))
+        # Deliberately independent, explicit set/slice oracle; no interval or
+        # longest-per-end reduction used by the production calculation.
+        covered=set();lengths=collections.Counter()
+        for k,(current,word) in enumerate(ends):
+            if k==0:continue
+            best=0
+            for prior,other in ends[max(0,k-15):k]:
+                if word==other:continue
+                for n in range(1,min(prior+1,current-prior)+1):
+                    current_run=seq[current-n+1:current+1]
+                    prior_run=seq[prior-n+1:prior+1]
+                    if None in current_run or current_run!=prior_run:break
+                    best=max(best,n)
+                    covered.update(range(prior-n+1,prior+1))
+                    covered.update(range(current-n+1,current+1))
+            lengths[best]+=1
+        actual=engine.rhyme_metrics(" ".join(words))
+        assert actual["rhyme_length_distribution"]==[[k,v] for k,v in sorted(lengths.items())],words
+        assert actual["rhyme_coverage"]=={"matched_syllables":len(covered),"verified_syllables":sum(x is not None for x in seq),
+            "unverified_words":unverified,"no_vowel_words":no_vowels},words
+        expected=round(sum(k*v for k,v in lengths.items())/(len(ends)-1),3) if len(ends)>1 else 0
+        assert actual["rhyme_density"]==expected,words

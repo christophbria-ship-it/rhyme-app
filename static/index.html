@@ -86,6 +86,7 @@
       <p>Matching letters group line endings that rhyme, nearly rhyme or repeat. A blank line restarts the letters. A target like ABAB checks whether lines 1 and 3 go together, and lines 2 and 4 share a different sound.</p>
       <p>Rhyme density measures vowel echoes. After the first word, each word scores its longest matching run of vowel sounds against the previous 15 words. The average can exceed 1 when several vowels match. For example, “night light” scores 1.00 and “walking talking” scores 2.00.</p>
       <p>Repeating the same word earns no match with itself. Unknown readings score zero and break a run. Unless you choose a pronunciation, density uses the first dictionary reading, so a word like “read” can sound different in your rhyme scheme.</p>
+      <p>Vowel coverage counts how many verified syllable-vowel positions participate in a matching run, on either side of the match, once per position. Unknown words are excluded from the coverage denominator; no verified vowels means coverage is unavailable. Match lengths count the longest matching run for each word after the first (0 means no match, 4+ means at least four vowels). These are text-based vowel-pattern measures, not ratings of rhyme quality or an actual vocal performance.</p>
     </details>
     <details id="internalBox"><summary>Inside the line <span id="internalCount">0</span></summary>
       <p class="hint">Perfect and near rhymes within a line. Matches across words share two or three syllables. Repeats and uncertain readings are skipped.</p>

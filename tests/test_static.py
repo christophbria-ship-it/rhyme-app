@@ -9509,11 +9509,12 @@ def test_long_plan_notes_and_density_through_2000_lines(browser, site_url, engin
               if(!response.ok)throw Error(await response.text());
               const data=await response.json();
               return {scheme:data.scheme,plan_notes:data.plan_notes,rhyme_density:data.rhyme_density,
+                rhyme_length_distribution:data.rhyme_length_distribution,rhyme_coverage:data.rhyme_coverage,
                 total_lines:data.total_lines,total_syllables:data.total_syllables,
                 marks:data.lines.map(x=>x.plan)};
             }""",[text,plan])
             wanted=engine.analyze(text,plan=plan)
-            assert actual=={k:wanted[k] for k in ("scheme","plan_notes","rhyme_density","total_lines","total_syllables")}|{"marks":[r["plan"] for r in wanted["lines"]]}
+            assert actual=={k:wanted[k] for k in ("scheme","plan_notes","rhyme_density","rhyme_length_distribution","rhyme_coverage","total_lines","total_syllables")}|{"marks":[r["plan"] for r in wanted["lines"]]}
         assert p.evaluate("""async text=>(await fetch("api/analyze",{
           method:"POST",body:JSON.stringify({text,plan:"A1"})})).status""",text)==400
 
@@ -13692,3 +13693,53 @@ def test_source_normalization_artifacts_withheld_and_complete_numeric_idiom_rest
         page.fill("#pad",original)
         expect(page.locator("#padSaved")).to_have_text("Saved")
         assert page.locator("#pad").input_value()==original
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_rhyme_length_and_verified_vowel_coverage_offline_p293(browser,site_url,scope,engine):
+    from pathlib import Path
+    cases=json.loads((Path(ROOT)/"docs/rhyme-metrics-p293-fixtures.json").read_text())
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        observed=page.evaluate("""async cases=>{
+          const out=[];
+          for(const c of cases){
+            const res=await fetch("api/analyze",{method:"POST",body:JSON.stringify({text:c.text,readings:c.readings})});
+            if(!res.ok)throw Error("Analysis HTTP "+res.status);
+            const data=await res.json();
+            out.push({rhyme_density:data.rhyme_density,rhyme_length_distribution:data.rhyme_length_distribution,rhyme_coverage:data.rhyme_coverage})
+          }
+          return out;
+        }""",cases)
+        for c,actual in zip(cases,observed):
+            r=engine.analyze(c["text"],readings=c.get("readings"))
+            assert actual=={k:r[k] for k in actual},(c,actual)
+            assert actual["rhyme_length_distribution"]==c["distribution"]
+            assert actual["rhyme_coverage"]["verified_syllables"]==c["verified"] and actual["rhyme_coverage"]["matched_syllables"]==c["matched"]
+        page.locator("#t-pad").tap()
+        page.fill("#pad","cat hat bat rat")
+        expect(page.locator("#density")).to_contain_text("1.33")
+        expect(page.locator("#rhymeCoverage")).to_contain_text("4/4 (100%)")
+        expect(page.locator("#rhymeLengths")).to_contain_text("1: 2 · 2: 1")
+        page.fill("#pad","cat hat bat rat mat sat pat vat fat flat chat splat")
+        expect(page.locator("#rhymeLengths")).to_contain_text("1: 2 · 2: 2 · 3: 2 · 4+: 5")
+        expect(page.locator("#rhymeCoverage")).to_contain_text("12/12 (100%)")
+        page.fill("#pad","cat qzxvunknown bat dog")
+        expect(page.locator("#rhymeCoverage")).to_contain_text("2/3 (67%)")
+        expect(page.locator("#rhymeCoverage")).to_contain_text("1 unverified word excluded")
+        expect(page.locator("#rhymeLengths")).to_contain_text("0: 2 · 1: 1")
+        page.fill("#pad","qzxvunknown")
+        expect(page.locator("#rhymeCoverage")).to_contain_text("Unavailable")
+        expect(page.locator("#rhymeLengths")).to_contain_text("No comparisons yet")
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        assert page.locator("#pad").input_value()=="qzxvunknown"
+        page.fill("#pad","hm")
+        expect(page.locator("#rhymeCoverage")).to_contain_text("Unavailable")
+        expect(page.locator("#rhymeCoverage")).to_contain_text("1 word without a verified vowel")
+        page.locator("#padGuide summary").tap()
+        expect(page.locator("#padGuide")).to_contain_text("not ratings of rhyme quality or an actual vocal performance")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

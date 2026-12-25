@@ -718,7 +718,7 @@ function analyzeText(text,plan,readings,combinations=false){if(text==null)throw 
     lines.push({text:raw,words:ws.map(({keys,fkeys,...x})=>x),syllables:ws.reduce((a,x)=>a+x.syllables,0),stress:ws.map(x=>x.stress).join(" "),end:end.norm,letter:let_,match,internal:internalPairs(ws)})}
   if(stanza.length)parts.push(formatScheme(stanza));
   const lyric=text.split("\n").map(raw=>SECTION.test(raw)?"":raw).join("\n");
-  const out={lines,scheme:parts.join(" "),rhyme_density:rhymeDensity(lyric,readings ? lines : null),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
+  const out={lines,scheme:parts.join(" "),...rhymeMetrics(lyric,readings ? lines : null),total_lines:lines.filter(l=>l.words.length).length,total_syllables:lines.reduce((a,l)=>a+l.syllables,0)};
   if(combinations){if(endings.length)endingStanzas.push(endings);out.rhyme_combinations=rhymeCombinations(endingStanzas)}
   if(plan){const[notes,marks]=planMarks(lines,plan);out.plan=plan;out.plan_notes=notes;marks.forEach((mark,i)=>{lines[i].plan=mark})}
   return out}
@@ -1031,22 +1031,44 @@ function rankLines(line,lines,keep=8,sense=null){if(typeof line!=="string"||!lin
   out.sort((a,b)=>b.score-a.score||RANK_ORDER[a.tier]-RANK_ORDER[b.tier]||a.syllable_diff-b.syllable_diff||a._i-b._i);
   out.forEach((x,k)=>{x.keep=k<keep&&x.score>=40&&x.tier!=="none"&&!x.forced;delete x._i});
   return{line:line.trim(),end,syllables:src.syllables,lines:out}}
-// ---- rhyme density (port of Engine.rhyme_density) ----
-function rhymeDensity(text,lines){
+// ---- vowel match density, length distribution, and unique verified syllable coverage ----
+function rhymeMetrics(text,lines){
   const seq=[],ends=[];
+  let unverified=0,noVowel=0;
   const words=lines ? lines.flatMap(line=>line.words) : lookupTokens(text||"");
   for(const raw of words){
     const w=lines ? raw.norm : lyricKey(raw);
     const entry=W.info.get(w);
-    // Unknown words occupy a position but cannot join two vowel runs.
-    if(!entry || entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);continue}
+    if(!entry||entry.conf==="g2p"){seq.push(null);ends.push([seq.length-1,w]);unverified++;continue}
     const pl=entry.prons;
     const chosen=pl[raw.selected??0]||selectableReadings(w)[raw.selected??0];
-    const vs=chosen?.length?chosen.filter(isV).map(p=>strip(p).replace("AO","AA")):[];if(!vs.length)continue;seq.push(...vs);ends.push([seq.length-1,w])}
-  if(ends.length<2)return 0;let tot=0;
-  for(let k=1;k<ends.length;k++){const[pi,wi]=ends[k];let best=0;for(let j=Math.max(0,k-15);j<k;j++){const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
-      while(pj-n>=0&&pi-n>pj&&seq[pi-n]!==null&&seq[pi-n]===seq[pj-n])n++;if(n>best)best=n}tot+=best}
-  return Math.round(tot/(ends.length-1)*1000)/1000}
+    const vs=chosen?.length?chosen.filter(isV).map(p=>strip(p).replace("AO","AA")):[];
+    if(!vs.length){noVowel++;continue}
+    seq.push(...vs);ends.push([seq.length-1,w]);
+  }
+  // All spans ending at an endpoint are nested; retain only the longest
+  // covering span for each endpoint before taking their union.
+  const endpointCover=new Uint32Array(ends.length),distribution=new Map();
+  let tot=0;
+  for(let k=1;k<ends.length;k++){
+    const[pi,wi]=ends[k];let best=0;
+    for(let j=Math.max(0,k-15);j<k;j++){
+      const[pj,wj]=ends[j];if(wj===wi)continue;let n=0;
+      while(pj-n>=0&&pi-n>pj&&seq[pi-n]!==null&&seq[pi-n]===seq[pj-n])n++;
+      if(n>endpointCover[j])endpointCover[j]=n;
+      if(n>best)best=n;
+    }
+    if(best>endpointCover[k])endpointCover[k]=best;
+    tot+=best;distribution.set(best,(distribution.get(best)||0)+1);
+  }
+  const covered=new Int32Array(seq.length+1);
+  for(let k=0;k<ends.length;k++){const length=endpointCover[k];if(length){const end=ends[k][0];covered[end-length+1]++;covered[end+1]--}}
+  let active=0,matched=0,verified=0;
+  for(let i=0;i<seq.length;i++){active+=covered[i];if(seq[i]!==null){verified++;if(active>0)matched++}}
+  return {rhyme_density:ends.length>1?Math.round(tot/(ends.length-1)*1000)/1000:0,
+    rhyme_length_distribution:[...distribution].sort((a,b)=>a[0]-b[0]),
+    rhyme_coverage:{matched_syllables:matched,verified_syllables:verified,unverified_words:unverified,no_vowel_words:noVowel}};
+}
 const realFetch=window.fetch.bind(window);
 window.fetch=async(input,init)=>{const url=new URL(typeof input==="string"?input:input.url,location.href);
   const p=url.pathname.replace(/.*\/api\//,"/api/");if(url.origin!==location.origin||!url.pathname.includes("/api/"))return realFetch(input,init);
