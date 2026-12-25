@@ -1107,3 +1107,34 @@ def test_reviewed_nonhyphenated_wordnet_omissions_p267(engine):
         return {r["word"] for r in engine.rhymes(word,verified_words=True,limit=5000)["perfect"]}
     assert "balagan" in exact("con") and "con" in exact("balagan")
     assert "oyabun" not in exact("bun") and "bun" not in exact("oyabun")
+
+
+def test_common_source_reviewed_readings_p274(engine):
+    from build_index import REVIEWED_WORDS
+    expected={
+        "webcam":["W EH1 B K AE2 M"], "cosplay":["K AA1 Z P L EY2","K AA1 S P L EY2"],
+        "hoodie":["HH UH1 D IY0"], "synth":["S IH1 N TH"],
+        "mixtape":["M IH1 K S T EY2 P"], "ramen":["R AA1 M AH0 N"],
+        "opioid":["OW1 P IY0 OY2 D"], "relatable":["R IH0 L EY1 T AH0 B AH0 L"],
+        "cybersecurity":["S AY2 B ER0 S AH0 K Y UH1 R AH0 T IY0"],
+        "cryptocurrency":["K R IH1 P T OW0 K ER2 AH0 N S IY0"],
+        "crowdfunding":["K R AW1 D F AH0 N D IH0 NG"],
+        "fracking":["F R AE1 K IH0 NG"], "skincare":["S K IH1 N K EH2 R"],
+        "playable":["P L EY1 AH0 B AH0 L"], "centric":["S EH1 N T R IH0 K"],
+        "positivity":["P AA2 Z AH0 T IH1 V AH0 T IY0"],
+    }
+    for w,phones in expected.items():
+        item=engine.info[w]
+        assert item["prons"]==phones and item["conf"]=="dict"
+        assert engine.verified_result_word(w)
+        assert item["freq"]>=3.3 and REVIEWED_WORDS[w]["meaning"]
+        assert REVIEWED_WORDS[w]["url"].startswith("https://")
+    def exact(w):
+        return words(engine.rhymes(w,verified_words=True,limit=5000),"perfect")
+    for a,b in [("hoodie","woody"),("fracking","packing"),("centric","eccentric"),
+                ("positivity","activity"),("relatable","debatable"),("synth","plinth"),
+                ("cybersecurity","security")]:
+        assert a in exact(b) and b in exact(a),(a,b)
+    for a,b in [("hoodie","foodie"),("ramen","amen"),("mixtape","tape"),("fracking","faking")]:
+        assert a not in exact(b) and b not in exact(a),(a,b)
+    assert not engine.verified_result_word("lmao")

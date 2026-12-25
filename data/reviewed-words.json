@@ -6387,5 +6387,170 @@
     "meaning": "A Japanese leader or superior, notably in organized crime groups.",
     "source": "Upton & Kretzschmar, Routledge Dictionary of Pronunciation for Current English, 2nd ed. (2017), US readings, entry oyabun",
     "url": "https://www.routledge.com/The-Routledge-Dictionary-of-Pronunciation-for-Current-English-2nd-Edition/Upton-Kretzschmar-Jr/p/book/9781138125667"
+  },
+  "webcam": {
+    "phones": "W EH1 B K AE2 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Technology",
+    "meaning": "A small video camera used with a computer or internet service.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/webcam"
+  },
+  "cosplay": {
+    "phones": "K AA1 Z P L EY2",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Popular culture",
+    "meaning": "Dressing and performing as a fictional character.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/cosplay",
+    "alternate_phones": [
+      "K AA1 S P L EY2"
+    ]
+  },
+  "hoodie": {
+    "phones": "HH UH1 D IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Clothing",
+    "meaning": "A sweatshirt with an attached hood.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/hoodie"
+  },
+  "synth": {
+    "phones": "S IH1 N TH",
+    "pos": [
+      "n"
+    ],
+    "register": "Music term",
+    "meaning": "An electronic synthesizer, especially a musical instrument.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/synth"
+  },
+  "mixtape": {
+    "phones": "M IH1 K S T EY2 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Music term",
+    "meaning": "A selected collection of recorded tracks, often distributed as a single release.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/mixtape"
+  },
+  "ramen": {
+    "phones": "R AA1 M AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Food",
+    "meaning": "Japanese-style noodles, typically served in broth.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/ramen"
+  },
+  "opioid": {
+    "phones": "OW1 P IY0 OY2 D",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Medical term",
+    "meaning": "A substance acting on opioid receptors, or relating to such substances.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/opioid"
+  },
+  "relatable": {
+    "phones": "R IH0 L EY1 T AH0 B AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Easy to identify with or understand from personal experience.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/relatable"
+  },
+  "cybersecurity": {
+    "phones": "S AY2 B ER0 S AH0 K Y UH1 R AH0 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Technology",
+    "meaning": "Protection of computers, networks and digital information against threats.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/cybersecurity"
+  },
+  "cryptocurrency": {
+    "phones": "K R IH1 P T OW0 K ER2 AH0 N S IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Technology / finance",
+    "meaning": "Digital currency that relies on cryptography to secure transactions.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/cryptocurrency"
+  },
+  "crowdfunding": {
+    "phones": "K R AW1 D F AH0 N D IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Finance",
+    "meaning": "Raising funds through contributions from many people.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/crowdfunding"
+  },
+  "fracking": {
+    "phones": "F R AE1 K IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Industrial term",
+    "meaning": "Extracting oil or gas by fracturing underground rock with pressurized fluid.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/fracking"
+  },
+  "skincare": {
+    "phones": "S K IH1 N K EH2 R",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "Practices or products for caring for the skin.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/skincare"
+  },
+  "playable": {
+    "phones": "P L EY1 AH0 B AH0 L",
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Capable of being played, whether music, a game or a recording.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/playable"
+  },
+  "centric": {
+    "phones": "S EH1 N T R IH0 K",
+    "pos": [
+      "adj"
+    ],
+    "register": "General English",
+    "meaning": "Centered on a particular thing or subject.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/centric"
+  },
+  "positivity": {
+    "phones": "P AA2 Z AH0 T IH1 V AH0 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "A tendency toward favorable or constructive attitudes.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/pronunciation/english/positivity"
   }
 }

@@ -12313,6 +12313,8 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
     pages=[(r["query"],r["options"]) for r in reference["rows"]]
     deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p262-delta.json").read_text()) if r["format"]==fmt}
     assert set(deltas)=={4,5}
+    review_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/echo-p274-delta.json").read_text()) if r["format"]==fmt}
+    assert set(review_deltas)=={6}
     with browser.new_context(viewport={"width":320,"height":780},service_workers="block") as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=forget")
@@ -12326,6 +12328,18 @@ def test_echo_optimization_preserves_reference_results(browser,site_url,scope):
             return out;
         }""",pages)
         for index,(observed,expected) in enumerate(zip(result,reference["rows"],strict=True)):
+            review=review_deltas.get(index)
+            if review:
+                assert review["query"]==expected["query"] and review["options"]==expected["options"]
+                assert review["before"]==expected["count"] and review["original_digest"]==expected["sha256"]
+                assert not review["prior_rows"]
+                inserted=review["current_rows"]
+                assert [r["row"][0] for r in inserted]==["cybersecurity","positivity","cryptocurrency"]
+                assert len(observed)==review["after"]
+                assert all(observed[r["index"]]==r["row"] for r in inserted)
+                assert hashlib.sha256(json.dumps(observed,ensure_ascii=False).encode()).hexdigest()==review["current_digest"]
+                positions={r["index"] for r in inserted}
+                observed=[r for j,r in enumerate(observed) if j not in positions]
             delta=deltas.get(index)
             if delta:
                 assert delta["query"]==expected["query"] and delta["options"]==expected["options"]
@@ -13036,3 +13050,41 @@ def test_primary_parse_queue_yields_before_index_and_survives_rejected_task_p273
         assert page.evaluate("soundData().W.words.length===soundData().W.info.size")
         result=page.evaluate("""async()=>await SoundSearch.run("morning",{kind:"Words",range:0})""")
         assert any(r["word"]=="warning" for r in result["rows"])
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_common_source_reviewed_readings_p274(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=hoodie")
+        expect(page.locator("#status strong")).to_have_text("hoodie",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.evaluate("""async ()=>{
+          const {W,verifiedResultWord}=soundData();
+          const expected={
+            webcam:["W EH1 B K AE2 M"], cosplay:["K AA1 Z P L EY2","K AA1 S P L EY2"],
+            hoodie:["HH UH1 D IY0"], synth:["S IH1 N TH"], mixtape:["M IH1 K S T EY2 P"],
+            ramen:["R AA1 M AH0 N"], opioid:["OW1 P IY0 OY2 D"],
+            relatable:["R IH0 L EY1 T AH0 B AH0 L"], cybersecurity:["S AY2 B ER0 S AH0 K Y UH1 R AH0 T IY0"],
+            cryptocurrency:["K R IH1 P T OW0 K ER2 AH0 N S IY0"], crowdfunding:["K R AW1 D F AH0 N D IH0 NG"],
+            fracking:["F R AE1 K IH0 NG"], skincare:["S K IH1 N K EH2 R"], playable:["P L EY1 AH0 B AH0 L"],
+            centric:["S EH1 N T R IH0 K"], positivity:["P AA2 Z AH0 T IH1 V AH0 T IY0"]
+          };
+          for(const [w,phones] of Object.entries(expected)){
+            const item=W.info.get(w),source=W.lex.reviewedWords.get(w);
+            if(!item||item.conf!=="dict"||item.freq<3.3||!verifiedResultWord(w)||
+              JSON.stringify(item.prons.map(p=>p.join(" ")))!==JSON.stringify(phones)||
+              !source?.url||!source?.meaning)throw Error("Invalid reviewed reading "+w);
+          }
+          async function exact(w){
+            const result=await SoundSearch.run(w,{kind:"Words",range:0,mode:"Rhymes only"});
+            return result.rows.map(r=>r.word);
+          }
+          for(const [a,b] of [["hoodie","woody"],["fracking","packing"],["centric","eccentric"],
+              ["positivity","activity"],["relatable","debatable"],["synth","plinth"],["cybersecurity","security"]])
+            if(!(await exact(a)).includes(b)||!(await exact(b)).includes(a))throw Error("Lost strict rhyme "+a+"/"+b);
+          for(const [a,b] of [["hoodie","foodie"],["ramen","amen"],["mixtape","tape"],["fracking","faking"]])
+            if((await exact(a)).includes(b)||(await exact(b)).includes(a))throw Error("False strict rhyme "+a+"/"+b);
+          if(verifiedResultWord("lmao"))throw Error("Unverified abbreviation admitted");
+        }""")

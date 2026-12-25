@@ -204,4 +204,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 165 | 10.4 / 10.1 | Partial P271 — raw and compact precomputed maps exact 251,501 records and 276 query comparisons; local result improved but first input, extra transfer and compact memory adverse; reject shipped variants. 334 core. |
 | 166 | 10.4 / 10.1 | Partial P272 — locally derived gzip cache, no additional download; 207 exact comparisons, full fingerprints, four tamper fallbacks. Eager and chunked delay first input; reject both production variants. 334 core. |
 | 167 | 10.4 / 10.1 | Partial P273 — retain abort-safe yielded word-shard parsing primary only: 6 pairs input 2125→1115ms median, result 11065→9863ms mixed; phone alternatives rejected. 417 exact comparisons, 39 static +334 core; real slow transfer/retry passes. |
-| 168 | 9.3 / 9.9 | Review highest-frequency still estimated non-name entries; correct individually sourced useful English readings without promoting misspellings. |
+| 168 | 9.3 / 9.9 | Partial P274 — individually verified 16 useful existing English words, 10 corrected and six confirmed; only those records changed, P202 unchanged, two explicit P250 echo deltas. 18 final static +335 core. |
+| 169 | 9.3 / 9.9 | Review frequent British spelling estimates and legitimate inflections, preserving documented spelling and reading distinctions. |

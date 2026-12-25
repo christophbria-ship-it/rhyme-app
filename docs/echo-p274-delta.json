@@ -1,0 +1,206 @@
+[
+  {
+    "format": "primary",
+    "index": 6,
+    "query": "funny",
+    "options": {
+      "kind": "Words",
+      "accent": "Rap"
+    },
+    "before": 1964,
+    "after": 1967,
+    "original_digest": "5dc177eb022a2ffea5ce77a9795475b75136518cec1b939966595715185fc70e",
+    "current_digest": "53acb51f3e463310142365ee56b9435f6ade9015daea38d44556f5ea60474685",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 655,
+        "row": [
+          "cybersecurity",
+          40,
+          46.8225,
+          [
+            "S",
+            "AY2",
+            "B",
+            "ER0",
+            "S",
+            "AH0",
+            "K",
+            "Y",
+            "UH1",
+            "R",
+            "AH0",
+            "T",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      },
+      {
+        "index": 672,
+        "row": [
+          "positivity",
+          40,
+          46.7955,
+          [
+            "P",
+            "AA2",
+            "Z",
+            "AH0",
+            "T",
+            "IH1",
+            "V",
+            "AH0",
+            "T",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      },
+      {
+        "index": 681,
+        "row": [
+          "cryptocurrency",
+          40,
+          46.754999999999995,
+          [
+            "K",
+            "R",
+            "IH1",
+            "P",
+            "T",
+            "OW0",
+            "K",
+            "ER2",
+            "AH0",
+            "N",
+            "S",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 6,
+    "query": "funny",
+    "options": {
+      "kind": "Words",
+      "accent": "Rap"
+    },
+    "before": 1964,
+    "after": 1967,
+    "original_digest": "5dc177eb022a2ffea5ce77a9795475b75136518cec1b939966595715185fc70e",
+    "current_digest": "53acb51f3e463310142365ee56b9435f6ade9015daea38d44556f5ea60474685",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 655,
+        "row": [
+          "cybersecurity",
+          40,
+          46.8225,
+          [
+            "S",
+            "AY2",
+            "B",
+            "ER0",
+            "S",
+            "AH0",
+            "K",
+            "Y",
+            "UH1",
+            "R",
+            "AH0",
+            "T",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      },
+      {
+        "index": 672,
+        "row": [
+          "positivity",
+          40,
+          46.7955,
+          [
+            "P",
+            "AA2",
+            "Z",
+            "AH0",
+            "T",
+            "IH1",
+            "V",
+            "AH0",
+            "T",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      },
+      {
+        "index": 681,
+        "row": [
+          "cryptocurrency",
+          40,
+          46.754999999999995,
+          [
+            "K",
+            "R",
+            "IH1",
+            "P",
+            "T",
+            "OW0",
+            "K",
+            "ER2",
+            "AH0",
+            "N",
+            "S",
+            "IY0"
+          ],
+          [
+            "F",
+            "AH1",
+            "N",
+            "IY0"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  }
+]
