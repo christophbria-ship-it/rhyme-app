@@ -476,10 +476,12 @@ window.SoundSearch = (() => {
     return !!frame && frame===paraFrame(b) && stress(a)===stress(b) && a.join(" ")!==b.join(" ");
   }
   // One arithmetic path serves ranking and its user-facing explanation.
-  // Preserve the phone engine's existing score, including its stop-word
-  // and variant policies; the details array is built only when requested.
-  function rankScore(strength, abbreviation, vocalExpression, variant, shared, type,
+  // Match the reviewed primary lexical ranking policy; do not penalize
+  // ordinary lexical words just because they are on a broad stop list.
+  const commonFunctionWord = (word, lex) => lex.func.has(word) && lex.stop.has(word);
+  function rankScore(strength, fragment, abbreviation, vocalExpression, variant, shared, type,
                      commonWord, record, m, sameMeter, on, genreWord, phrase, details) {
+    const fragmentCost = fragment ? 10 : 0;
     const abbreviationCost = abbreviation ? 10 : 0;
     const vocalCost = vocalExpression ? 6 : 0;
     const variantCost = variant ? 16 : 0;
@@ -493,20 +495,21 @@ window.SoundSearch = (() => {
     const genre = genreWord ? 3 : 0;
     const phraseCost = phrase ? 1 : 0;
     if (details) details.push(
-      ["Sound strength", strength], ["Written abbreviation", -abbreviationCost],
+      ["Sound strength", strength], ["Short or clipped form", -fragmentCost],
+      ["Written abbreviation", -abbreviationCost],
       ["Vocal expression", -vocalCost], ["Similar spelling", -variantCost],
-      ["Extra matching vowels", vowels], ["Common stop-list word", -stopCost],
+      ["Extra matching vowels", vowels], ["Common function word", -stopCost],
       ["Derived reading", -derivedCost], ["Matching syllables", syllables],
       ["Frequency", popularity], ["Same stress pattern", cadence],
       ["Theme", theme], ["Favored vocabulary", genre], ["Phrase or line", -phraseCost],
     );
-    return strength - abbreviationCost - vocalCost - variantCost + vowels - stopCost -
+    return strength - fragmentCost - abbreviationCost - vocalCost - variantCost + vowels - stopCost -
       derivedCost + syllables + popularity + cadence + theme + genre - phraseCost;
   }
   function ranking(x) {
     const details=[];
-    rankScore(x.strength, x.abbreviation, x.vocalExpression, x.variant, x.shared, x.type,
-      window.soundData().W.lex.stop.has(x.word), x.record, x.m,
+    rankScore(x.strength, x.fragment, x.abbreviation, x.vocalExpression, x.variant, x.shared, x.type,
+      commonFunctionWord(x.word, window.soundData().W.lex), x.record, x.m,
       pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.genreWord,
       x.record.conf === "phrase" || x.record.conf === "line", details);
     return details.filter(([,points])=>points!==0);
@@ -1039,8 +1042,12 @@ window.SoundSearch = (() => {
           const genreWord = genreWords.match(o.genre, parts);
           const abbreviation = !phrase && W.lex.reviewedWords.get(word)?.register === "Written abbreviation";
           const vocalExpression = !phrase && W.lex.reviewedWords.get(word)?.register === "Vocal expression" && W.lex.reviewedWords.get(last)?.register !== "Vocal expression";
-          const score = rankScore(strength, abbreviation, vocalExpression, variant, shared, type,
-            W.lex.stop.has(word), record, m, beat === meter, on, genreWord, phrase);
+          const shortForm = !phrase && word.length <= 2 && !record.pos.length &&
+            !W.lex.stop.has(word) && !word.includes("'");
+          const fragment = !abbreviation && (shortForm ||
+            (!phrase && word.endsWith("'") && !word.endsWith("in'")));
+          const score = rankScore(strength, fragment, abbreviation, vocalExpression, variant, shared, type,
+            commonFunctionWord(word, W.lex), record, m, beat === meter, on, genreWord, phrase);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||
@@ -1065,6 +1072,7 @@ window.SoundSearch = (() => {
               score,
               genreWord,
               variant,
+              fragment,
               abbreviation,
               vocalExpression,
               adjustedQuery: target,

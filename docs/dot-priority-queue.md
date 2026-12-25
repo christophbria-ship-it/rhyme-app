@@ -271,4 +271,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 232 | 12.38 / 9.9 | Partial P338 — both formats audited 5,000 defaults and each of 419 empty queries; every empty recoverable via opt-in settings. Fixed actual phone omission of 800 valid weak-vowel-shift phrase rows in 267 searches, 5,000/5,000 count parity, 240 controls. Historical and ranking questions remain open. |
 
-| 233 | 9.9 / 9.3 | Inspect 46 actual same-count opt-in list differences; distinguish genuine ranking / duplicate issues from valid variations, fix only evidence-backed defects. |
+| 233 | 9.9 / 9.3 | Partial P339 — all 65 affected opt-in cases / 21,165 rows now exact rank/sound/score parity, corrected two lexical policies; 203 independent phone controls / 154,062 rows and 33 repeat browser cases pass. |
+
+| 234 | 7.1 | Verify current smartphone-first design intent, geometry, workflow and physical-device distinction. Check design requirement only if actual evidence supports it; native handset acceptance remains separate. |

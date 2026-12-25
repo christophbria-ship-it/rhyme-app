@@ -15077,3 +15077,34 @@ def test_phrase_weak_final_vowel_bucket_p338(browser, site_url, scope):
             return true;
         }""")
         assert result
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_reviewed_lexical_rank_policy_p339(browser, site_url, scope):
+    """Phone and primary retain clipped forms but apply the same transparent score costs."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=megabits")
+        expect(page.locator("#status strong")).to_have_text("megabits",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        assert page.evaluate("""async ()=>{
+          const checks=[
+            ["megabits","Assonance","texas'",70,"Short or clipped form",-10],
+            ["davises","Consonance","services'",64,"Short or clipped form",-10],
+            ["uplifts","Assonance","nothing",70,"Common function word",0],
+            ["uplifts","Assonance","something",70,"Common function word",0],
+            ["tribune","Assonance","into",70,"Common function word",0],
+            ["thundershower","Vowel echoes","our",48,"Common function word",-6]
+          ];
+          for(const [q,focus,w,strength,label,cost] of checks){
+            const result=await SoundSearch.run(q,{range:100,focus});
+            const row=result.rows.find(x=>x.word===w);
+            if(!row||row.strength!==strength)throw Error(q+" missing/misclassified "+w);
+            const terms=SoundSearch.ranking(row);
+            const value=terms.find(x=>x[0]===label)?.[1]||0;
+            if(value!==cost||Math.abs(terms.reduce((s,x)=>s+x[1],0)-row.score)>1e-8)
+              throw Error(q+" score "+w+" "+JSON.stringify(terms));
+          }
+          return true;
+        }""")

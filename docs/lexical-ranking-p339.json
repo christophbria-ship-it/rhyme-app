@@ -1,0 +1,1912 @@
+{
+  "parent": "3f8f6dbe43bfe52435101419c1030dda2fd18667",
+  "baseline_affected_cases": 65,
+  "rows_per_format": 21165,
+  "score_differences": {
+    "fragment": 99,
+    "lexical-stop": 41
+  },
+  "corrected_full_order_score_and_sound_equal_cases": 65,
+  "primary_unchanged": true,
+  "cases": [
+    {
+      "case": "megabits|assonance",
+      "rows": 222,
+      "changed_scores": [
+        [
+          "texas'",
+          "fragment",
+          80.2015,
+          70.2015
+        ],
+        [
+          "representatives'",
+          "fragment",
+          76.702,
+          66.702
+        ]
+      ],
+      "old_top3": [
+        "benefits",
+        "texas'",
+        "benefit"
+      ],
+      "corrected_top3": [
+        "benefits",
+        "benefit",
+        "negative"
+      ]
+    },
+    {
+      "case": "davises|consonance",
+      "rows": 6,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          75.75,
+          65.75
+        ]
+      ],
+      "old_top3": [
+        "services",
+        "services'",
+        "novices"
+      ],
+      "corrected_top3": [
+        "services",
+        "novices",
+        "crevices"
+      ]
+    },
+    {
+      "case": "uplifts|assonance",
+      "rows": 641,
+      "changed_scores": [
+        [
+          "nothing",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "something",
+          "lexical-stop",
+          74.05,
+          80.05
+        ]
+      ],
+      "old_top3": [
+        "coming",
+        "fucking",
+        "public"
+      ],
+      "corrected_top3": [
+        "coming",
+        "fucking",
+        "nothing"
+      ]
+    },
+    {
+      "case": "thespians|assonance",
+      "rows": 165,
+      "changed_scores": [
+        [
+          "anyone",
+          "lexical-stop",
+          74.35,
+          80.35
+        ],
+        [
+          "everyone",
+          "lexical-stop",
+          71.35,
+          77.35
+        ]
+      ],
+      "old_top3": [
+        "lesbians",
+        "area",
+        "areas"
+      ],
+      "corrected_top3": [
+        "lesbians",
+        "anyone",
+        "area"
+      ]
+    },
+    {
+      "case": "tribune|assonance",
+      "rows": 46,
+      "changed_scores": [
+        [
+          "into",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "issues'",
+          "fragment",
+          80.05,
+          70.05
+        ]
+      ],
+      "old_top3": [
+        "issue",
+        "issues",
+        "issues'"
+      ],
+      "corrected_top3": [
+        "into",
+        "issue",
+        "issues"
+      ]
+    },
+    {
+      "case": "servicing|wide100",
+      "rows": 27,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          60.35,
+          50.35
+        ]
+      ],
+      "old_top3": [
+        "furnishing",
+        "services",
+        "services'"
+      ],
+      "corrected_top3": [
+        "furnishing",
+        "services",
+        "flourishing"
+      ]
+    },
+    {
+      "case": "servicing|wide100names",
+      "rows": 27,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          60.35,
+          50.35
+        ]
+      ],
+      "old_top3": [
+        "furnishing",
+        "services",
+        "services'"
+      ],
+      "corrected_top3": [
+        "furnishing",
+        "services",
+        "flourishing"
+      ]
+    },
+    {
+      "case": "servicing|assonance",
+      "rows": 27,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          80.35,
+          70.35
+        ]
+      ],
+      "old_top3": [
+        "services",
+        "services'",
+        "flourishing"
+      ],
+      "corrected_top3": [
+        "services",
+        "flourishing",
+        "furnishing"
+      ]
+    },
+    {
+      "case": "rulings|assonance",
+      "rows": 475,
+      "changed_scores": [
+        [
+          "doing",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "louis'",
+          "fragment",
+          79.807,
+          69.807
+        ],
+        [
+          "units'",
+          "fragment",
+          79.73949999999999,
+          69.73949999999999
+        ]
+      ],
+      "old_top3": [
+        "shootings",
+        "moving",
+        "music"
+      ],
+      "corrected_top3": [
+        "shootings",
+        "doing",
+        "moving"
+      ]
+    },
+    {
+      "case": "thundershower|echo",
+      "rows": 109,
+      "changed_scores": [
+        [
+          "mph",
+          "lexical-stop",
+          53.0405,
+          59.0405
+        ]
+      ],
+      "old_top3": [
+        "come to power",
+        "pulling power",
+        "take a powder"
+      ],
+      "corrected_top3": [
+        "come to power",
+        "mph",
+        "pulling power"
+      ]
+    },
+    {
+      "case": "toolboxes|echo",
+      "rows": 45,
+      "changed_scores": [
+        [
+          "forces'",
+          "fragment",
+          67.023,
+          57.022999999999996
+        ],
+        [
+          "resources'",
+          "fragment",
+          58.9285,
+          48.9285
+        ]
+      ],
+      "old_top3": [
+        "join forces",
+        "forces",
+        "forces'"
+      ],
+      "corrected_top3": [
+        "join forces",
+        "forces",
+        "racehorses"
+      ]
+    },
+    {
+      "case": "coiffed|assonance",
+      "rows": 221,
+      "changed_scores": [
+        [
+          "boys'",
+          "fragment",
+          79.75,
+          69.75
+        ]
+      ],
+      "old_top3": [
+        "boy",
+        "boys",
+        "boys'"
+      ],
+      "corrected_top3": [
+        "boy",
+        "boys",
+        "choice"
+      ]
+    },
+    {
+      "case": "personals|wide100",
+      "rows": 27,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          55.35,
+          45.35
+        ]
+      ],
+      "old_top3": [
+        "services",
+        "services'",
+        "pertinent"
+      ],
+      "corrected_top3": [
+        "services",
+        "pertinent",
+        "furnishings"
+      ]
+    },
+    {
+      "case": "personals|wide100names",
+      "rows": 27,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          55.35,
+          45.35
+        ]
+      ],
+      "old_top3": [
+        "services",
+        "services'",
+        "pertinent"
+      ],
+      "corrected_top3": [
+        "services",
+        "pertinent",
+        "furnishings"
+      ]
+    },
+    {
+      "case": "personals|assonance",
+      "rows": 27,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          80.35,
+          70.35
+        ]
+      ],
+      "old_top3": [
+        "services",
+        "services'",
+        "servicing"
+      ],
+      "corrected_top3": [
+        "services",
+        "servicing",
+        "pertinent"
+      ]
+    },
+    {
+      "case": "homeward|assonance",
+      "rows": 436,
+      "changed_scores": [
+        [
+          "over",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "soldiers'",
+          "fragment",
+          79.645,
+          69.645
+        ],
+        [
+          "owners'",
+          "fragment",
+          79.5775,
+          69.5775
+        ]
+      ],
+      "old_top3": [
+        "lowered",
+        "lower",
+        "older"
+      ],
+      "corrected_top3": [
+        "lowered",
+        "lower",
+        "over"
+      ]
+    },
+    {
+      "case": "catnip|assonance",
+      "rows": 1114,
+      "changed_scores": [
+        [
+          "having",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "paris'",
+          "fragment",
+          79.807,
+          69.807
+        ],
+        [
+          "taxes'",
+          "fragment",
+          79.5775,
+          69.5775
+        ]
+      ],
+      "old_top3": [
+        "added",
+        "average",
+        "language"
+      ],
+      "corrected_top3": [
+        "added",
+        "average",
+        "having"
+      ]
+    },
+    {
+      "case": "argues|assonance",
+      "rows": 35,
+      "changed_scores": [
+        [
+          "onto",
+          "lexical-stop",
+          73.73949999999999,
+          79.73949999999999
+        ]
+      ],
+      "old_top3": [
+        "volume",
+        "argue",
+        "argued"
+      ],
+      "corrected_top3": [
+        "onto",
+        "volume",
+        "argue"
+      ]
+    },
+    {
+      "case": "bustiers|assonance",
+      "rows": 558,
+      "changed_scores": [
+        [
+          "other",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "under",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "another",
+          "lexical-stop",
+          71.05,
+          77.05
+        ],
+        [
+          "others'",
+          "fragment",
+          82.05,
+          72.05
+        ],
+        [
+          "brothers'",
+          "fragment",
+          81.6315,
+          71.6315
+        ]
+      ],
+      "old_top3": [
+        "others",
+        "others'",
+        "numbers"
+      ],
+      "corrected_top3": [
+        "others",
+        "numbers",
+        "brothers"
+      ]
+    },
+    {
+      "case": "bustiers|echo",
+      "rows": 381,
+      "changed_scores": [
+        [
+          "others'",
+          "fragment",
+          65.05,
+          55.05
+        ],
+        [
+          "brothers'",
+          "fragment",
+          64.63149999999999,
+          54.631499999999996
+        ],
+        [
+          "characters'",
+          "fragment",
+          53.888,
+          43.888
+        ],
+        [
+          "customers'",
+          "fragment",
+          53.753,
+          43.753
+        ]
+      ],
+      "old_top3": [
+        "others",
+        "others'",
+        "numbers"
+      ],
+      "corrected_top3": [
+        "others",
+        "numbers",
+        "brothers"
+      ]
+    },
+    {
+      "case": "hamiltons|wide100",
+      "rows": 267,
+      "changed_scores": [
+        [
+          "animals'",
+          "fragment",
+          58.134,
+          48.134
+        ]
+      ],
+      "old_top3": [
+        "africans",
+        "animals",
+        "animals'"
+      ],
+      "corrected_top3": [
+        "africans",
+        "animals",
+        "cannibals"
+      ]
+    },
+    {
+      "case": "hermitage|assonance",
+      "rows": 71,
+      "changed_scores": [
+        [
+          "services'",
+          "fragment",
+          80.35,
+          70.35
+        ]
+      ],
+      "old_top3": [
+        "services",
+        "services'",
+        "permanent"
+      ],
+      "corrected_top3": [
+        "services",
+        "permanent",
+        "purposes"
+      ]
+    },
+    {
+      "case": "impromptus|assonance",
+      "rows": 35,
+      "changed_scores": [
+        [
+          "onto",
+          "lexical-stop",
+          70.73949999999999,
+          76.73949999999999
+        ]
+      ],
+      "old_top3": [
+        "argues",
+        "volume",
+        "argue"
+      ],
+      "corrected_top3": [
+        "argues",
+        "onto",
+        "volume"
+      ]
+    },
+    {
+      "case": "mandrill|assonance",
+      "rows": 1114,
+      "changed_scores": [
+        [
+          "having",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "paris'",
+          "fragment",
+          79.807,
+          69.807
+        ],
+        [
+          "taxes'",
+          "fragment",
+          79.5775,
+          69.5775
+        ]
+      ],
+      "old_top3": [
+        "added",
+        "average",
+        "language"
+      ],
+      "corrected_top3": [
+        "added",
+        "average",
+        "having"
+      ]
+    },
+    {
+      "case": "tumblers|assonance",
+      "rows": 558,
+      "changed_scores": [
+        [
+          "other",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "under",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "another",
+          "lexical-stop",
+          71.05,
+          77.05
+        ],
+        [
+          "others'",
+          "fragment",
+          82.05,
+          72.05
+        ],
+        [
+          "brothers'",
+          "fragment",
+          81.6315,
+          71.6315
+        ]
+      ],
+      "old_top3": [
+        "others",
+        "others'",
+        "numbers"
+      ],
+      "corrected_top3": [
+        "others",
+        "numbers",
+        "brothers"
+      ]
+    },
+    {
+      "case": "megahertz|assonance",
+      "rows": 88,
+      "changed_scores": [
+        [
+          "characters'",
+          "fragment",
+          80.18799999999999,
+          70.188
+        ]
+      ],
+      "old_top3": [
+        "regular",
+        "characters",
+        "characters'"
+      ],
+      "corrected_top3": [
+        "regular",
+        "characters",
+        "temperature"
+      ]
+    },
+    {
+      "case": "rollings|assonance",
+      "rows": 446,
+      "changed_scores": [
+        [
+          "going",
+          "lexical-stop",
+          74.05,
+          80.05
+        ]
+      ],
+      "old_top3": [
+        "holdings",
+        "focus",
+        "posted"
+      ],
+      "corrected_top3": [
+        "holdings",
+        "focus",
+        "going"
+      ]
+    },
+    {
+      "case": "instinct|assonance",
+      "rows": 1072,
+      "changed_scores": [
+        [
+          "getting",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "business'",
+          "fragment",
+          80.05,
+          70.05
+        ],
+        [
+          "victims'",
+          "fragment",
+          79.456,
+          69.456
+        ],
+        [
+          "statistics'",
+          "fragment",
+          76.50999999999999,
+          66.50999999999999
+        ]
+      ],
+      "old_top3": [
+        "building",
+        "business",
+        "business'"
+      ],
+      "corrected_top3": [
+        "building",
+        "business",
+        "district"
+      ]
+    },
+    {
+      "case": "edict|assonance",
+      "rows": 554,
+      "changed_scores": [
+        [
+          "being",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "even",
+          "lexical-stop",
+          74.05,
+          80.05
+        ]
+      ],
+      "old_top3": [
+        "feeling",
+        "leading",
+        "meeting"
+      ],
+      "corrected_top3": [
+        "being",
+        "even",
+        "feeling"
+      ]
+    },
+    {
+      "case": "fiendish|assonance",
+      "rows": 554,
+      "changed_scores": [
+        [
+          "being",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "even",
+          "lexical-stop",
+          74.05,
+          80.05
+        ]
+      ],
+      "old_top3": [
+        "feeling",
+        "leading",
+        "meeting"
+      ],
+      "corrected_top3": [
+        "being",
+        "even",
+        "feeling"
+      ]
+    },
+    {
+      "case": "follicles|echo",
+      "rows": 139,
+      "changed_scores": [
+        [
+          "vehicles'",
+          "fragment",
+          81.53699999999999,
+          71.53699999999999
+        ],
+        [
+          "officials'",
+          "fragment",
+          58.617999999999995,
+          48.617999999999995
+        ]
+      ],
+      "old_top3": [
+        "articles",
+        "vehicles",
+        "vehicles'"
+      ],
+      "corrected_top3": [
+        "articles",
+        "vehicles",
+        "particles"
+      ]
+    },
+    {
+      "case": "porphyry|echo",
+      "rows": 417,
+      "changed_scores": [
+        [
+          "every",
+          "lexical-stop",
+          61.05,
+          67.05
+        ]
+      ],
+      "old_top3": [
+        "puffery",
+        "century",
+        "history"
+      ],
+      "corrected_top3": [
+        "puffery",
+        "century",
+        "every"
+      ]
+    },
+    {
+      "case": "soldiered|assonance",
+      "rows": 436,
+      "changed_scores": [
+        [
+          "over",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "soldiers'",
+          "fragment",
+          79.645,
+          69.645
+        ],
+        [
+          "owners'",
+          "fragment",
+          79.5775,
+          69.5775
+        ]
+      ],
+      "old_top3": [
+        "lowered",
+        "lower",
+        "older"
+      ],
+      "corrected_top3": [
+        "lowered",
+        "lower",
+        "over"
+      ]
+    },
+    {
+      "case": "indexes|wide100",
+      "rows": 9,
+      "changed_scores": [
+        [
+          "businesses'",
+          "fragment",
+          59.891000000000005,
+          49.891000000000005
+        ]
+      ],
+      "old_top3": [
+        "princesses",
+        "businesses'",
+        "indexing"
+      ],
+      "corrected_top3": [
+        "princesses",
+        "indexing",
+        "appendixes"
+      ]
+    },
+    {
+      "case": "indexes|wide100names",
+      "rows": 9,
+      "changed_scores": [
+        [
+          "businesses'",
+          "fragment",
+          59.891000000000005,
+          49.891000000000005
+        ]
+      ],
+      "old_top3": [
+        "princesses",
+        "businesses'",
+        "indexing"
+      ],
+      "corrected_top3": [
+        "princesses",
+        "indexing",
+        "appendixes"
+      ]
+    },
+    {
+      "case": "indexes|assonance",
+      "rows": 7,
+      "changed_scores": [
+        [
+          "businesses'",
+          "fragment",
+          78.89099999999999,
+          68.891
+        ]
+      ],
+      "old_top3": [
+        "princesses",
+        "businesses'",
+        "indexing"
+      ],
+      "corrected_top3": [
+        "princesses",
+        "indexing",
+        "spearheaded"
+      ]
+    },
+    {
+      "case": "selfless|assonance",
+      "rows": 1349,
+      "changed_scores": [
+        [
+          "seven",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "texas'",
+          "fragment",
+          81.9015,
+          71.9015
+        ],
+        [
+          "parents'",
+          "fragment",
+          80.05,
+          70.05
+        ],
+        [
+          "questions'",
+          "fragment",
+          80.05,
+          70.05
+        ],
+        [
+          "weapons'",
+          "fragment",
+          79.71249999999999,
+          69.71249999999999
+        ]
+      ],
+      "old_top3": [
+        "texas'",
+        "tennis",
+        "precious"
+      ],
+      "corrected_top3": [
+        "tennis",
+        "precious",
+        "jealous"
+      ]
+    },
+    {
+      "case": "prefix|assonance",
+      "rows": 554,
+      "changed_scores": [
+        [
+          "being",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "even",
+          "lexical-stop",
+          74.05,
+          80.05
+        ]
+      ],
+      "old_top3": [
+        "phoenix",
+        "remix",
+        "feeling"
+      ],
+      "corrected_top3": [
+        "phoenix",
+        "remix",
+        "being"
+      ]
+    },
+    {
+      "case": "temperatures|assonance",
+      "rows": 88,
+      "changed_scores": [
+        [
+          "characters'",
+          "fragment",
+          82.18799999999999,
+          72.188
+        ]
+      ],
+      "old_top3": [
+        "characters",
+        "characters'",
+        "senators"
+      ],
+      "corrected_top3": [
+        "characters",
+        "senators",
+        "settlers"
+      ]
+    },
+    {
+      "case": "peripherals|assonance",
+      "rows": 1485,
+      "changed_scores": [
+        [
+          "officials'",
+          "fragment",
+          81.618,
+          71.618
+        ],
+        [
+          "business'",
+          "fragment",
+          77.05,
+          67.05
+        ],
+        [
+          "minutes'",
+          "fragment",
+          77.05,
+          67.05
+        ],
+        [
+          "systems'",
+          "fragment",
+          77.05,
+          67.05
+        ],
+        [
+          "christmas'",
+          "fragment",
+          76.9285,
+          66.9285
+        ],
+        [
+          "williams'",
+          "fragment",
+          76.6045,
+          66.6045
+        ],
+        [
+          "politicians'",
+          "fragment",
+          76.429,
+          66.429
+        ],
+        [
+          "witness'",
+          "fragment",
+          76.402,
+          66.402
+        ]
+      ],
+      "old_top3": [
+        "officials",
+        "officials'",
+        "liberals"
+      ],
+      "corrected_top3": [
+        "officials",
+        "liberals",
+        "addition"
+      ]
+    },
+    {
+      "case": "duress|wide100",
+      "rows": 44,
+      "changed_scores": [
+        [
+          "paris'",
+          "fragment",
+          57.507,
+          47.507
+        ]
+      ],
+      "old_top3": [
+        "paris'",
+        "virus",
+        "soares"
+      ],
+      "corrected_top3": [
+        "virus",
+        "soares",
+        "chorus"
+      ]
+    },
+    {
+      "case": "duress|consonance",
+      "rows": 30,
+      "changed_scores": [
+        [
+          "paris'",
+          "fragment",
+          73.507,
+          63.507
+        ]
+      ],
+      "old_top3": [
+        "paris'",
+        "virus",
+        "soares"
+      ],
+      "corrected_top3": [
+        "virus",
+        "soares",
+        "chorus"
+      ]
+    },
+    {
+      "case": "mischiefs|assonance",
+      "rows": 1416,
+      "changed_scores": [
+        [
+          "business'",
+          "fragment",
+          80.05,
+          70.05
+        ],
+        [
+          "minutes'",
+          "fragment",
+          80.05,
+          70.05
+        ],
+        [
+          "systems'",
+          "fragment",
+          80.05,
+          70.05
+        ],
+        [
+          "christmas'",
+          "fragment",
+          79.9285,
+          69.9285
+        ],
+        [
+          "williams'",
+          "fragment",
+          79.6045,
+          69.6045
+        ],
+        [
+          "witness'",
+          "fragment",
+          79.402,
+          69.402
+        ],
+        [
+          "officials'",
+          "fragment",
+          76.618,
+          66.618
+        ],
+        [
+          "politicians'",
+          "fragment",
+          76.429,
+          66.429
+        ]
+      ],
+      "old_top3": [
+        "business",
+        "business'",
+        "children"
+      ],
+      "corrected_top3": [
+        "business",
+        "children",
+        "didn't"
+      ]
+    },
+    {
+      "case": "andrewes|wide100",
+      "rows": 49,
+      "changed_scores": [
+        [
+          "values'",
+          "fragment",
+          62.604499999999994,
+          52.604499999999994
+        ]
+      ],
+      "old_top3": [
+        "values",
+        "values'",
+        "matthews"
+      ],
+      "corrected_top3": [
+        "values",
+        "matthews",
+        "statues"
+      ]
+    },
+    {
+      "case": "andrewes|wide100names",
+      "rows": 59,
+      "changed_scores": [
+        [
+          "values'",
+          "fragment",
+          62.604499999999994,
+          52.604499999999994
+        ]
+      ],
+      "old_top3": [
+        "andrews",
+        "values",
+        "values'"
+      ],
+      "corrected_top3": [
+        "andrews",
+        "values",
+        "andrew"
+      ]
+    },
+    {
+      "case": "andrewes|assonance",
+      "rows": 44,
+      "changed_scores": [
+        [
+          "values'",
+          "fragment",
+          81.6045,
+          71.6045
+        ]
+      ],
+      "old_top3": [
+        "values",
+        "values'",
+        "matthews"
+      ],
+      "corrected_top3": [
+        "values",
+        "matthews",
+        "value"
+      ]
+    },
+    {
+      "case": "andrewes|echo",
+      "rows": 17,
+      "changed_scores": [
+        [
+          "values'",
+          "fragment",
+          64.6045,
+          54.604499999999994
+        ]
+      ],
+      "old_top3": [
+        "values",
+        "values'",
+        "matthews"
+      ],
+      "corrected_top3": [
+        "values",
+        "matthews",
+        "manchus"
+      ]
+    },
+    {
+      "case": "conspirators|consonance",
+      "rows": 38,
+      "changed_scores": [
+        [
+          "authorities'",
+          "fragment",
+          73.2505,
+          63.2505
+        ]
+      ],
+      "old_top3": [
+        "authorities",
+        "authorities'",
+        "securities"
+      ],
+      "corrected_top3": [
+        "authorities",
+        "securities",
+        "priorities"
+      ]
+    },
+    {
+      "case": "sequin|assonance",
+      "rows": 1126,
+      "changed_scores": [
+        [
+          "even",
+          "lexical-stop",
+          76.05,
+          82.05
+        ],
+        [
+          "being",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "via",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "jesus'",
+          "fragment",
+          80.0365,
+          70.0365
+        ]
+      ],
+      "old_top3": [
+        "reason",
+        "region",
+        "season"
+      ],
+      "corrected_top3": [
+        "even",
+        "reason",
+        "region"
+      ]
+    },
+    {
+      "case": "sequin|echo",
+      "rows": 190,
+      "changed_scores": [
+        [
+          "even",
+          "lexical-stop",
+          59.05,
+          65.05
+        ],
+        [
+          "anyone",
+          "lexical-stop",
+          53.05,
+          59.05
+        ],
+        [
+          "everyone",
+          "lexical-stop",
+          53.05,
+          59.05
+        ]
+      ],
+      "old_top3": [
+        "reason",
+        "region",
+        "season"
+      ],
+      "corrected_top3": [
+        "even",
+        "reason",
+        "region"
+      ]
+    },
+    {
+      "case": "franklins|assonance",
+      "rows": 1114,
+      "changed_scores": [
+        [
+          "having",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "paris'",
+          "fragment",
+          79.807,
+          69.807
+        ],
+        [
+          "taxes'",
+          "fragment",
+          79.5775,
+          69.5775
+        ]
+      ],
+      "old_top3": [
+        "added",
+        "average",
+        "language"
+      ],
+      "corrected_top3": [
+        "added",
+        "average",
+        "having"
+      ]
+    },
+    {
+      "case": "swastikas|echo",
+      "rows": 76,
+      "changed_scores": [
+        [
+          "because",
+          "lexical-stop",
+          68.05,
+          74.05
+        ]
+      ],
+      "old_top3": [
+        "americas",
+        "corsicas",
+        "veronicas"
+      ],
+      "corrected_top3": [
+        "because",
+        "americas",
+        "corsicas"
+      ]
+    },
+    {
+      "case": "seamstress|assonance",
+      "rows": 554,
+      "changed_scores": [
+        [
+          "being",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "even",
+          "lexical-stop",
+          74.05,
+          80.05
+        ]
+      ],
+      "old_top3": [
+        "penis",
+        "feeling",
+        "leading"
+      ],
+      "corrected_top3": [
+        "penis",
+        "being",
+        "even"
+      ]
+    },
+    {
+      "case": "mexicans|wide100",
+      "rows": 150,
+      "changed_scores": [
+        [
+          "americans'",
+          "fragment",
+          65.1205,
+          55.1205
+        ],
+        [
+          "vehicles'",
+          "fragment",
+          62.837,
+          52.837
+        ],
+        [
+          "residents'",
+          "fragment",
+          53.864000000000004,
+          43.864000000000004
+        ]
+      ],
+      "old_top3": [
+        "pelicans",
+        "americans",
+        "americans'"
+      ],
+      "corrected_top3": [
+        "pelicans",
+        "americans",
+        "african-americans"
+      ]
+    },
+    {
+      "case": "mexicans|wide100names",
+      "rows": 166,
+      "changed_scores": [
+        [
+          "americans'",
+          "fragment",
+          65.1205,
+          55.1205
+        ],
+        [
+          "vehicles'",
+          "fragment",
+          62.837,
+          52.837
+        ],
+        [
+          "residents'",
+          "fragment",
+          53.864000000000004,
+          43.864000000000004
+        ]
+      ],
+      "old_top3": [
+        "pelicans",
+        "americans",
+        "americans'"
+      ],
+      "corrected_top3": [
+        "pelicans",
+        "americans",
+        "african-americans"
+      ]
+    },
+    {
+      "case": "mexicans|assonance",
+      "rows": 149,
+      "changed_scores": [
+        [
+          "americans'",
+          "fragment",
+          81.12049999999999,
+          71.12049999999999
+        ],
+        [
+          "residents'",
+          "fragment",
+          79.86399999999999,
+          69.864
+        ],
+        [
+          "vehicles'",
+          "fragment",
+          79.83699999999999,
+          69.837
+        ]
+      ],
+      "old_top3": [
+        "pelicans",
+        "americans",
+        "americans'"
+      ],
+      "corrected_top3": [
+        "pelicans",
+        "americans",
+        "african-americans"
+      ]
+    },
+    {
+      "case": "megabit|assonance",
+      "rows": 222,
+      "changed_scores": [
+        [
+          "texas'",
+          "fragment",
+          80.2015,
+          70.2015
+        ],
+        [
+          "representatives'",
+          "fragment",
+          76.702,
+          66.702
+        ]
+      ],
+      "old_top3": [
+        "benefit",
+        "texas'",
+        "benefits"
+      ],
+      "corrected_top3": [
+        "benefit",
+        "benefits",
+        "negative"
+      ]
+    },
+    {
+      "case": "sensitives|wide46",
+      "rows": 16,
+      "changed_scores": [
+        [
+          "representatives'",
+          "fragment",
+          79.702,
+          69.702
+        ]
+      ],
+      "old_top3": [
+        "representatives",
+        "representatives'",
+        "sensitive"
+      ],
+      "corrected_top3": [
+        "representatives",
+        "sensitive",
+        "insensitive"
+      ]
+    },
+    {
+      "case": "sensitives|wide100",
+      "rows": 222,
+      "changed_scores": [
+        [
+          "representatives'",
+          "fragment",
+          79.702,
+          69.702
+        ],
+        [
+          "texas'",
+          "fragment",
+          58.2015,
+          48.2015
+        ]
+      ],
+      "old_top3": [
+        "representatives",
+        "representatives'",
+        "sensitive"
+      ],
+      "corrected_top3": [
+        "representatives",
+        "sensitive",
+        "insensitive"
+      ]
+    },
+    {
+      "case": "sensitives|wide100names",
+      "rows": 227,
+      "changed_scores": [
+        [
+          "representatives'",
+          "fragment",
+          79.702,
+          69.702
+        ],
+        [
+          "texas'",
+          "fragment",
+          58.2015,
+          48.2015
+        ]
+      ],
+      "old_top3": [
+        "representatives",
+        "representatives'",
+        "sensitive"
+      ],
+      "corrected_top3": [
+        "representatives",
+        "sensitive",
+        "insensitive"
+      ]
+    },
+    {
+      "case": "pharmacists|wide100",
+      "rows": 204,
+      "changed_scores": [
+        [
+          "thomas'",
+          "fragment",
+          60.134,
+          50.134
+        ],
+        [
+          "congress'",
+          "fragment",
+          55.215,
+          45.215
+        ],
+        [
+          "politics'",
+          "fragment",
+          48.1745,
+          38.1745
+        ]
+      ],
+      "old_top3": [
+        "pharmacist",
+        "thomas'",
+        "dramatists"
+      ],
+      "corrected_top3": [
+        "pharmacist",
+        "dramatists",
+        "archivists"
+      ]
+    },
+    {
+      "case": "pharmacists|wide100names",
+      "rows": 208,
+      "changed_scores": [
+        [
+          "thomas'",
+          "fragment",
+          60.134,
+          50.134
+        ],
+        [
+          "congress'",
+          "fragment",
+          55.215,
+          45.215
+        ],
+        [
+          "politics'",
+          "fragment",
+          48.1745,
+          38.1745
+        ]
+      ],
+      "old_top3": [
+        "pharmacist",
+        "thomas'",
+        "dramatists"
+      ],
+      "corrected_top3": [
+        "pharmacist",
+        "dramatists",
+        "archivists"
+      ]
+    },
+    {
+      "case": "pharmacists|assonance",
+      "rows": 204,
+      "changed_scores": [
+        [
+          "congress'",
+          "fragment",
+          80.21499999999999,
+          70.215
+        ],
+        [
+          "thomas'",
+          "fragment",
+          80.134,
+          70.134
+        ],
+        [
+          "politics'",
+          "fragment",
+          77.1745,
+          67.1745
+        ]
+      ],
+      "old_top3": [
+        "positive",
+        "congress'",
+        "thomas'"
+      ],
+      "corrected_top3": [
+        "positive",
+        "colonists",
+        "marketing"
+      ]
+    },
+    {
+      "case": "cultists|assonance",
+      "rows": 641,
+      "changed_scores": [
+        [
+          "nothing",
+          "lexical-stop",
+          74.05,
+          80.05
+        ],
+        [
+          "something",
+          "lexical-stop",
+          74.05,
+          80.05
+        ]
+      ],
+      "old_top3": [
+        "coming",
+        "fucking",
+        "public"
+      ],
+      "corrected_top3": [
+        "coming",
+        "fucking",
+        "nothing"
+      ]
+    },
+    {
+      "case": "cultists|echo",
+      "rows": 131,
+      "changed_scores": [
+        [
+          "scientists'",
+          "fragment",
+          68.375,
+          58.375
+        ]
+      ],
+      "old_top3": [
+        "druggists",
+        "scientists",
+        "scientists'"
+      ],
+      "corrected_top3": [
+        "druggists",
+        "scientists",
+        "separatists"
+      ]
+    }
+  ],
+  "controls": {
+    "cases": 203,
+    "rows": 154062,
+    "membership_differences": [],
+    "sound_differences": [],
+    "score_increases": 844,
+    "score_decreases": 341,
+    "unexpected_score_changes": [],
+    "top_ten_changes": 66,
+    "exact_first_violations": 0
+  },
+  "raw_sha256": {
+    "p339-ranking.json": "165943d74cc2f0e19b5395e829afbf29d21d8f6322c45707bef0d7633044c2cb",
+    "p339-candidate-ranking.json": "4c3cdcd985d810b24c73584bcf5d0f474059bfcfb41ee54379d7869edc2888ef",
+    "p339-controls.json": "a1f554aeae708ee90ec31500c45bb11f9b95874bff52a79b1c9481a06cce9474",
+    "p339-browser-1.log": "f541779f6e281826c3bccf6320a1e60bf90227c19a1b30592bb2e6b8270df64b",
+    "p339-browser-2.log": "75d9a724b7420209b3cdd1abd30b04fa2239785d74a1ed70adfcfd230a95d90c",
+    "p339-browser-3.log": "1e7de7366a95d39e4777553ad9c50dc5391cbd3a3f81d33c19f5e1cfb1797492"
+  }
+}

@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P338)
+## Current resume pointer (P339)
 
-Development only: `development/songwriter-acceptance-20261214`. 438/509 checked; 71 remain. Exact parent P337 `894752c1e04d473320283a98b2aa910c0a90f60b`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 438/509 checked; 71 remain. Exact parent P338 `3f8f6dbe43bfe52435101419c1030dda2fd18667`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #233: preflight, investigate 46 actual opt-in list differences (counts equal) from P338. Default phone phrase omission corrected, 800 restored. Original P328 root unknown, 12.38/39 and 9.9 remain open. Do not claim final readiness. No schedules or paid services.
+Next queue #234: current smartphone-first design evidence (7.1), separate from actual native usability, keyboard and final physical A16 gates. P339 fixed all 65 affected ranking cases. Original P328 root unknown, 12.38/39 and 9.9 remain open. No readiness claim. No schedules or paid services.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -274,3 +274,5 @@ P336 queue #230 completed 12.1 comprehensive exact P335 automated checks: matchi
 P337 #231: three identical runs of 25 corrected browser regressions and 13 build/acquisition cases (114 passes), exact node IDs and log digests. 12.40 checked; 438/509,71 open. P328 original root unknown, 12.38/39 open; next #232.
 
 P338 #232 partial: both formats 5k defaults, 419 empty, all recoverable at least one opt-in setting, 800 actual phone phrases restored, 5000 count parity, 12 repeated static+240 controls. No check changed, 438/509. Next #233 review 46 equal-count opt-in differences.
+
+P339 #233 partial: 65 cases and 21,165 rows exact ordered cross-format ranking parity after two lexical score policy corrections; 203 controls, 154,062 rows, zero changed sound, membership, unexpected scores or exact-first violation. 33 repeated browser passes. 438/509. Next #234.
