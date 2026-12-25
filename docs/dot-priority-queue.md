@@ -317,4 +317,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 255 | 16.9 / 14.17 / 14.23 | Partial P361 — exact all-64 dependency review (14 technical/28 human-native/21 final/1 authorization), current warm and cold benchmark still misses strict gates; next compact warm optimization. |
 
-| 256 | 10.3 / 7.5 / 14.9 | Profile compact warm search engine vs UI; trial bounded primary-equivalent unaccented End-rhyme phrase candidate filtering, compare exact full response and actual paired warm measurements before retaining. |
+| 256 | 10.3 / 7.5 / 14.9 | Partial P362 — compact phrase candidates 23353→2721, all 159 exact matrix cases/49662 rows, median160→98.35ms/p95 276.7→158.3; adverse individual tail retained, strict gate open. |
+
+| 257 | 17.14 / 10.3 / 7.5 | Measure current phonetic engine/GUI phase costs after retained P362 change and test a distinct, bounded sustained-vowel expression prefilter for compact Singing mode; preserve full result evidence and paired measurements. |

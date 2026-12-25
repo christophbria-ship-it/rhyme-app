@@ -15621,3 +15621,24 @@ def test_vowelless_and_single_vowel_modes_avoid_phrase_retry_p360(browser, site_
         page.unroute("**/data/expressions.json")
         recovered=page.evaluate("""async()=>{const r=await SoundSearch.run("fire",{focus:"Vowel echoes",kind:"All",range:46});return {phraseError:r.phraseError,rows:r.rows.length}}""")
         assert not recovered["phraseError"] and recovered["rows"]>=eligible["echo"]
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_narrow_phrase_prefilter_preserves_complete_rows_p362(browser, site_url, scope):
+    """The smaller candidate pool must not change any real result or evidence."""
+    import hashlib
+    from pathlib import Path
+    cases=json.loads((Path(ROOT)/"docs/phrase-prefilter-cases-p362.json").read_text())
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        for case in cases:
+            r=page.evaluate("""async c=>{
+              const r=await SoundSearch.run(c.q,c.options);
+              return {metadata:{variants:r.variants,last:r.last,performedLast:r.performedLast,missing:r.missing,estimated:r.estimated,informal:r.informal,openingMissing:r.openingMissing,phraseError:r.phraseError},
+                rows:r.rows.map(x=>[x.word,x.strength,x.score,x.type,x.raw,x.adjustedQuery,x.adjustedWord,x.syl,x.m,x.shared,x.on,x.opening||"",!!x.regional,!!x.variant,!!x.fragment,!!x.abbreviation,!!x.vocalExpression,x.genreWord||"",x.dropped||"",x.original])};
+            }""",case)
+            assert len(r["rows"])==case["count"]
+            data=json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True)
+            assert hashlib.sha256(data.encode()).hexdigest()==case["digest"],case

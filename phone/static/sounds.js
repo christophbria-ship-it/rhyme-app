@@ -475,6 +475,32 @@ window.SoundSearch = (() => {
     const frame=paraFrame(a);
     return !!frame && frame===paraFrame(b) && stress(a)===stress(b) && a.join(" ")!==b.join(" ");
   }
+  // Unaccented, narrow End-rhyme phrase candidates use the same
+  // sound-bucket and final-coda prefilter as the primary format. The
+  // existing per-reading scorer still decides actual membership.
+  function phraseVowelCandidates(first, secondary, final, size) {
+    return key => {
+      const vowels = key.startsWith("u:") ? key.slice(2) : key;
+      if (size > 1 && vowels.length === size * 3 - 1 &&
+          vowels.slice(0, 2) === first) return true;
+      if (vowels.slice(-2) !== final) return false;
+      if (vowels.length < size * 3 - 1) return true;
+      return vowels.includes(first) || (secondary && vowels.includes(secondary));
+    };
+  }
+  function phraseFinalCandidates(sig, closeCodaScore) {
+    const last = sig.at(-1).at(-1), allowed = new Set([last]);
+    if (last) {
+      for (const c of "B P D T G K V F DH TH Z S ZH SH JH CH M N NG".split(" "))
+        if (closeCodaScore([[last]], [[c]])) allowed.add(c);
+      if (last === "S") allowed.add("TH");
+      if (last === "TH") allowed.add("S");
+    }
+    return raw => {
+      const phone = raw.at(-1);
+      return /[012]$/.test(phone) ? !last : allowed.has(phone);
+    };
+  }
   // One arithmetic path serves ranking and its user-facing explanation.
   // Match the reviewed primary lexical ranking policy; do not penalize
   // ordinary lexical words just because they are on a broad stop list.
@@ -787,6 +813,16 @@ window.SoundSearch = (() => {
         }
         if (phrases && echo) {
           if (echoTarget) collectEchoes(W, pool, backing, o.accent, phrases);
+        } else if (phrases && focus === "End rhyme" && !o.accent && minimum > HALF) {
+          const possible = beat && (emphasize || minimum <= WEAK_VOWEL)
+            ? phraseVowelCandidates(strip(end[0]), landing && strip(end[secondary]), k.asson.slice(-2), sig.length)
+            : v => v === k.asson;
+          const final = beat && wide < 27 ? phraseFinalCandidates(sig, closeCodaScore) : null;
+          for (const [v, items] of phrases) {
+            if (!possible(v)) continue;
+            for (const [w, inf] of items)
+              if (!final || final(inf.prons[0])) pool.set(w, inf);
+          }
         } else if (phrases)
           for (const [v, items] of phrases)
             if (

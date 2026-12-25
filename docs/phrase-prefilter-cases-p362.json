@@ -1,0 +1,112 @@
+[
+  {
+    "index": 1,
+    "q": "reader",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 16
+    },
+    "count": 55,
+    "digest": "e2892d7a42c2479d4903320b55701b47b5c8a902875670c942bbbd158a756c01"
+  },
+  {
+    "index": 12,
+    "q": "diner",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 26
+    },
+    "count": 47,
+    "digest": "8f413de57c3331f7b21e659c0f052aa5fc41c28c89006f6c9129306050089dfe"
+  },
+  {
+    "index": 19,
+    "q": "forget",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 24
+    },
+    "count": 311,
+    "digest": "d0f92071d2a36deed749f27b5c86d5e5412747c1d26747598e0166f564d35005"
+  },
+  {
+    "index": 27,
+    "q": "night",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 24
+    },
+    "count": 363,
+    "digest": "928726b2e2e9cb62b82e4fa803cde6e7fca141ad8262cb4d79dff9675d7327d3"
+  },
+  {
+    "index": 43,
+    "q": "orange",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 24
+    },
+    "count": 6,
+    "digest": "b303e8d69628682650fe8bfd454b18694ddb147c5b1b31efa55cf4cbbb7839bf"
+  },
+  {
+    "index": 152,
+    "q": "tickets",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 24
+    },
+    "count": 17,
+    "digest": "e579663bdf29cfa1ccff03ff3a3120d7a5f0b27220841fafc6f59b41d35eb2b7"
+  },
+  {
+    "index": 115,
+    "q": "hm",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 24
+    },
+    "count": 1,
+    "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+  },
+  {
+    "index": 88,
+    "q": "fire",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "All",
+      "range": 0
+    },
+    "count": 69,
+    "digest": "601aaa62f68bcd64101375781fc7b7b672928ffc686b96520c3b4b6cd9dc2dd0"
+  },
+  {
+    "index": 128,
+    "q": "reader",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Phrases",
+      "range": 24
+    },
+    "count": 3,
+    "digest": "31fb5ae8a4b8af97abafd19e7a798e9823d9653a0944745ea1f8e20683712774"
+  },
+  {
+    "index": 129,
+    "q": "diner",
+    "options": {
+      "focus": "End rhyme",
+      "kind": "Phrases",
+      "range": 24
+    },
+    "count": 7,
+    "digest": "0dbeb4954fdd12ba70f835842e03463cf8d579b8fa6b666ad1939c22a8923f57"
+  }
+]

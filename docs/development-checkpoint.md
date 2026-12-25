@@ -322,3 +322,5 @@ P359 #253 partial: actual two compact widths false phrase retry/9 requests reduc
 P360 #254 partial: both formats actual no-vowel/one-vowel false phrase dependency, seven requests→one background; exact combined 24 and recovered 284 rows, all 152 matrix cases/208365 rows each unchanged. 445/509;64 open. Next #255 remaining-gate dependency review and next technical fix.
 
 P361 #255 partial: all 64 open IDs disposition, 14 technical/28 human-native/21 final/1 authorization. Current 96 warm searches all completed; primary typical median52.8/p95 120.1ms, compact138.35/263.8ms; six cold result frames10.178–13.087s. Unmet gates retained;445/509. Next #256 compact warm phase/profile and bounded phrase prefilter.
+
+P362 #256 partial retained: actual phrase pool23353→2721, all 159 paired configurations/49662 rows exact; compact warm median160→98.35, p95 276.7→158.3, frame p95 296.8→200.5, over100 35→17/36. Control variation and adverse pair retained; strict gate open. 445/509,64 open. Next #257 current phase costs and distinct Singing expression filter.

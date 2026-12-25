@@ -1,0 +1,1774 @@
+{
+  "scope": "actual local 4x CPU offline Chromium, not physical phone acceptance",
+  "baseline_commit": "6101b894b1af238b26b56acd1b686509830ea467",
+  "candidate_sound_sha256": "b56c5311093e8373895226c1dae86298f933d72ddcab5bc8fa50490ec7b23008",
+  "primary_generated_files_unchanged": true,
+  "data_assets_unchanged": {
+    "primary": 121,
+    "phone": 121
+  },
+  "total_cases": 159,
+  "exact_cases": 159,
+  "rows_each": 49662,
+  "prior_sha256": "7941e98f80d250f24da34f246d28d9d09d29ed43b7a8996df907fcb9e6bc673a",
+  "candidate_sha256": "7941e98f80d250f24da34f246d28d9d09d29ed43b7a8996df907fcb9e6bc673a",
+  "cases": [
+    {
+      "index": 0,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 13,
+      "digest": "b3f0e98608cd3dafd6866b927ac83aa0b6ca1e6b3e5ad9cbd294ef7691b03d37"
+    },
+    {
+      "index": 1,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 55,
+      "digest": "e2892d7a42c2479d4903320b55701b47b5c8a902875670c942bbbd158a756c01"
+    },
+    {
+      "index": 2,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 59,
+      "digest": "1f3af31b1af64b8b7f24b4e34d67a269822306424d2bda6b7157e073a1852855"
+    },
+    {
+      "index": 3,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 59,
+      "digest": "1f3af31b1af64b8b7f24b4e34d67a269822306424d2bda6b7157e073a1852855"
+    },
+    {
+      "index": 4,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 59,
+      "digest": "1f3af31b1af64b8b7f24b4e34d67a269822306424d2bda6b7157e073a1852855"
+    },
+    {
+      "index": 5,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 59,
+      "digest": "1f3af31b1af64b8b7f24b4e34d67a269822306424d2bda6b7157e073a1852855"
+    },
+    {
+      "index": 6,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 105,
+      "digest": "dbfd92d99fcdfc6658bc1a6dd30a2aefc21003e8d9162751facb95b0e343f697"
+    },
+    {
+      "index": 7,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 417,
+      "digest": "f2b3cfb15be0b7b892a33d38ec205d1a0deaeef36c313bf0293f9b7ad3887fc1"
+    },
+    {
+      "index": 8,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 15,
+      "digest": "cee72439e24d924d1cb888482182ae7d9390fc7b2a38af322224769a4d5ee35a"
+    },
+    {
+      "index": 9,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 40,
+      "digest": "f75dbed7f48d4162b9980b19a74b140c2a2aa3ff2434886e4a8abbd193b59627"
+    },
+    {
+      "index": 10,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 47,
+      "digest": "8f413de57c3331f7b21e659c0f052aa5fc41c28c89006f6c9129306050089dfe"
+    },
+    {
+      "index": 11,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 47,
+      "digest": "8f413de57c3331f7b21e659c0f052aa5fc41c28c89006f6c9129306050089dfe"
+    },
+    {
+      "index": 12,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 47,
+      "digest": "8f413de57c3331f7b21e659c0f052aa5fc41c28c89006f6c9129306050089dfe"
+    },
+    {
+      "index": 13,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 47,
+      "digest": "8f413de57c3331f7b21e659c0f052aa5fc41c28c89006f6c9129306050089dfe"
+    },
+    {
+      "index": 14,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 158,
+      "digest": "2f5ff3923b639b06fbbab5a29c530019d5522479827888fb196775a99c53e709"
+    },
+    {
+      "index": 15,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 606,
+      "digest": "7c5b9602a8d0712f707ece57229d8606df9b2a3188ba8ad5689ac3583e55b0c6"
+    },
+    {
+      "index": 16,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 130,
+      "digest": "1d90c87a3062d8444faf5d13782980954820d68198748649a8053c86706b37c9"
+    },
+    {
+      "index": 17,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 277,
+      "digest": "f32da8f8676aaa62b6124eb4c1f040cc7b530136ab4be7264196aa2d9ea91a21"
+    },
+    {
+      "index": 18,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 311,
+      "digest": "d0f92071d2a36deed749f27b5c86d5e5412747c1d26747598e0166f564d35005"
+    },
+    {
+      "index": 19,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 311,
+      "digest": "d0f92071d2a36deed749f27b5c86d5e5412747c1d26747598e0166f564d35005"
+    },
+    {
+      "index": 20,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 311,
+      "digest": "d0f92071d2a36deed749f27b5c86d5e5412747c1d26747598e0166f564d35005"
+    },
+    {
+      "index": 21,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 355,
+      "digest": "a537790b6e31a5052ccae633774996f88eec225844ac0fd9964e8ae51c52f463"
+    },
+    {
+      "index": 22,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 686,
+      "digest": "1bf7c42617c6616c57161cfa938ebf077b9547241faa7d047f05f99fc96ee09d"
+    },
+    {
+      "index": 23,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 2633,
+      "digest": "101acff7a272e3f60cac3fb57fb13a6eb2e9568d023510bf52c588f1536ce834"
+    },
+    {
+      "index": 24,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 127,
+      "digest": "c650ae9ce9b30c922007b56b3c0289250ddd9da39dd02729c1527e8b0043746a"
+    },
+    {
+      "index": 25,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 256,
+      "digest": "e875e90eba699e845b9449f20cbd29db3e95efc56258cced8d2b8e973539bbee"
+    },
+    {
+      "index": 26,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 363,
+      "digest": "928726b2e2e9cb62b82e4fa803cde6e7fca141ad8262cb4d79dff9675d7327d3"
+    },
+    {
+      "index": 27,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 363,
+      "digest": "928726b2e2e9cb62b82e4fa803cde6e7fca141ad8262cb4d79dff9675d7327d3"
+    },
+    {
+      "index": 28,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 363,
+      "digest": "928726b2e2e9cb62b82e4fa803cde6e7fca141ad8262cb4d79dff9675d7327d3"
+    },
+    {
+      "index": 29,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 404,
+      "digest": "bdb66df1fe6776e9475bcc547883a3fcf4d4d3afb9b6eb903543941641b67f61"
+    },
+    {
+      "index": 30,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 671,
+      "digest": "fff0aa74f25d8c577c55724ea2427cb963ecab273a1aea036dac88baa4e8b98a"
+    },
+    {
+      "index": 31,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 2539,
+      "digest": "0ccf8949528fb93a15156ddd8e56ec1d32c237ab3adea048f1af483e368c24d3"
+    },
+    {
+      "index": 32,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 8,
+      "digest": "af6ec9fc45304c59d08c38e9961c521a87a2da0ef1dfaf468e87430c00bc5c19"
+    },
+    {
+      "index": 33,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 77,
+      "digest": "c837acf61036d5442eb10474a371dd9017a1516a84d342ca9d463a8c16baa99e"
+    },
+    {
+      "index": 34,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 81,
+      "digest": "714578a658bfe4806e77bcfeef1455462bb070a3d7505ed540e46945a2ef15e1"
+    },
+    {
+      "index": 35,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 81,
+      "digest": "714578a658bfe4806e77bcfeef1455462bb070a3d7505ed540e46945a2ef15e1"
+    },
+    {
+      "index": 36,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 81,
+      "digest": "714578a658bfe4806e77bcfeef1455462bb070a3d7505ed540e46945a2ef15e1"
+    },
+    {
+      "index": 37,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 81,
+      "digest": "714578a658bfe4806e77bcfeef1455462bb070a3d7505ed540e46945a2ef15e1"
+    },
+    {
+      "index": 38,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 169,
+      "digest": "c11f32f18d7fb93621a4720d339914fee8bf7c57be2d9e3d4fa3f86ceb84b799"
+    },
+    {
+      "index": 39,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 481,
+      "digest": "26952e0aea4f689a26f010cd2f5f1f9fa62cc7148146207f5a9e26c9a7dde3ea"
+    },
+    {
+      "index": 40,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 1,
+      "digest": "9e545fce7d9d1cbb104c26de4bbe159118ca3a494b14a01c789b619bae1bca4c"
+    },
+    {
+      "index": 41,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 6,
+      "digest": "b303e8d69628682650fe8bfd454b18694ddb147c5b1b31efa55cf4cbbb7839bf"
+    },
+    {
+      "index": 42,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 6,
+      "digest": "b303e8d69628682650fe8bfd454b18694ddb147c5b1b31efa55cf4cbbb7839bf"
+    },
+    {
+      "index": 43,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 6,
+      "digest": "b303e8d69628682650fe8bfd454b18694ddb147c5b1b31efa55cf4cbbb7839bf"
+    },
+    {
+      "index": 44,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 6,
+      "digest": "b303e8d69628682650fe8bfd454b18694ddb147c5b1b31efa55cf4cbbb7839bf"
+    },
+    {
+      "index": 45,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 6,
+      "digest": "b303e8d69628682650fe8bfd454b18694ddb147c5b1b31efa55cf4cbbb7839bf"
+    },
+    {
+      "index": 46,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 14,
+      "digest": "567e6e4b8a70f525df9b99cd7ad7a7332b5aebc0543bce23abc5f434b461f431"
+    },
+    {
+      "index": 47,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 26,
+      "digest": "c10e8e5f407e7d5aa3360d7a9d6802ff55fa0eb7d054ad5ffc5ecdeca152402f"
+    },
+    {
+      "index": 48,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 0,
+      "digest": "be77c3c335ffc525f2688e8c1b0b1ba134c31beab3da9b64d73371ed92b37db3"
+    },
+    {
+      "index": 49,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 5,
+      "digest": "acfc51cec13031e7fa2e725578f39bb2be4ed8dfca8b2dcb2cee2978c2b0cd0d"
+    },
+    {
+      "index": 50,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 315,
+      "digest": "8b079d0f342be146aa528948eb8a40b219600e8cdc4b004b3c1753818df54e90"
+    },
+    {
+      "index": 51,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 315,
+      "digest": "8b079d0f342be146aa528948eb8a40b219600e8cdc4b004b3c1753818df54e90"
+    },
+    {
+      "index": 52,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 315,
+      "digest": "8b079d0f342be146aa528948eb8a40b219600e8cdc4b004b3c1753818df54e90"
+    },
+    {
+      "index": 53,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 315,
+      "digest": "8b079d0f342be146aa528948eb8a40b219600e8cdc4b004b3c1753818df54e90"
+    },
+    {
+      "index": 54,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 318,
+      "digest": "8d26fbed78a271e80828ebfa387cd9751ea15c7682471ef77d75f22d1eee992c"
+    },
+    {
+      "index": 55,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 377,
+      "digest": "1c719b5ae80cd820ca5d059f3c19e710a90288edd372833a1be1d3e7cd81a003"
+    },
+    {
+      "index": 56,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 129,
+      "digest": "42c87f6dec012358057bf0913ebbf78398dc30b00250db785e855c7d35e7867c"
+    },
+    {
+      "index": 57,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 276,
+      "digest": "a2a5c3c5fae0bd5b23b4a32fd4f4fe0f6574f7c6ea3a0b867f952a80b57aeaed"
+    },
+    {
+      "index": 58,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 310,
+      "digest": "840a8a252260f5ca8823ea3bb5208b69b234be2e48e6d68540ae27a18523d13a"
+    },
+    {
+      "index": 59,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 310,
+      "digest": "840a8a252260f5ca8823ea3bb5208b69b234be2e48e6d68540ae27a18523d13a"
+    },
+    {
+      "index": 60,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 310,
+      "digest": "840a8a252260f5ca8823ea3bb5208b69b234be2e48e6d68540ae27a18523d13a"
+    },
+    {
+      "index": 61,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 354,
+      "digest": "7b411e68ddc792d8ca931d637647a61e49887968d2604c4428c0911abd9e7f5a"
+    },
+    {
+      "index": 62,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 685,
+      "digest": "22eb4e7904cb3c6c362134d20335ada36dbaac795b72743ae9be99ae8bf216d2"
+    },
+    {
+      "index": 63,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 2632,
+      "digest": "f653f7c8d4f49c6b2e4f14b60f090d7d91785101a39e1499c1d60c1ebacc74c6"
+    },
+    {
+      "index": 64,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 137,
+      "digest": "cc4c6203fb127a886ab0ee1ebd0e99ad638ec8d004bc567e8e967e0401d4ff8d"
+    },
+    {
+      "index": 65,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 153,
+      "digest": "9155544e2953cd936702193f7bbb6cd02e7e6441602c86f9d5705793dd6a9934"
+    },
+    {
+      "index": 66,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 202,
+      "digest": "0110ecda6b1097452f7242383ebf4d268d2492a3fba9ec633c1d3fdfa8745743"
+    },
+    {
+      "index": 67,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 202,
+      "digest": "0110ecda6b1097452f7242383ebf4d268d2492a3fba9ec633c1d3fdfa8745743"
+    },
+    {
+      "index": 68,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 202,
+      "digest": "0110ecda6b1097452f7242383ebf4d268d2492a3fba9ec633c1d3fdfa8745743"
+    },
+    {
+      "index": 69,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 335,
+      "digest": "2710b511e8614614db9d7d86d093ecfe7af6ca51f131e00858ea8ae846d2d555"
+    },
+    {
+      "index": 70,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 783,
+      "digest": "d4c0dbb06370b20999ab0af4c9f8c31efa73398a10be66551ed4dba766f4446c"
+    },
+    {
+      "index": 71,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 1870,
+      "digest": "5cfb50499fcf700dc7e65104a956cd1b09b4d8a78a52dcbb942d15ccb306b573"
+    },
+    {
+      "index": 72,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 51,
+      "digest": "a16248560eeca38f45ebfa1b3b8c2601c93fb42f6498c57faa29a226b8e33bd4"
+    },
+    {
+      "index": 73,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 145,
+      "digest": "c23baa3243ed3d0d7d9ebdb28ff849f47af9e946f1d66901b4d0860f9ecfbba0"
+    },
+    {
+      "index": 74,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 170,
+      "digest": "ece777c087bfcd64a77eb4ef1ec94a3b6d10c5d7e3358bff09d35b1c4ba90fbe"
+    },
+    {
+      "index": 75,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 170,
+      "digest": "ece777c087bfcd64a77eb4ef1ec94a3b6d10c5d7e3358bff09d35b1c4ba90fbe"
+    },
+    {
+      "index": 76,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 170,
+      "digest": "ece777c087bfcd64a77eb4ef1ec94a3b6d10c5d7e3358bff09d35b1c4ba90fbe"
+    },
+    {
+      "index": 77,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 249,
+      "digest": "c3ed3fa85beef300f42840db079ba421790ca4c8deca336265b3288ae5efa40a"
+    },
+    {
+      "index": 78,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 592,
+      "digest": "959aff4406b8c389eb2c56198dd349dc4e1e3c4ee665c8a857426cee72354dd6"
+    },
+    {
+      "index": 79,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 1446,
+      "digest": "a3b9edc6796b481f78811a8130a0028483e303d6d5c671ca85637f49f80fd6ed"
+    },
+    {
+      "index": 80,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 76,
+      "digest": "e73c64ff0733bd7041448b725aa9a046088cd9a26e1df4eea86bd981d7c10621"
+    },
+    {
+      "index": 81,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 152,
+      "digest": "74b8582ebdffa6ad78957b67c5544ca5b38e8e864e1f22a2586e927ee2edbbf0"
+    },
+    {
+      "index": 82,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 180,
+      "digest": "794fa93470d96be9a3af8219a60b235e1bfaccd94ab53212489db90ede3ca5eb"
+    },
+    {
+      "index": 83,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 180,
+      "digest": "794fa93470d96be9a3af8219a60b235e1bfaccd94ab53212489db90ede3ca5eb"
+    },
+    {
+      "index": 84,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 180,
+      "digest": "794fa93470d96be9a3af8219a60b235e1bfaccd94ab53212489db90ede3ca5eb"
+    },
+    {
+      "index": 85,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 180,
+      "digest": "794fa93470d96be9a3af8219a60b235e1bfaccd94ab53212489db90ede3ca5eb"
+    },
+    {
+      "index": 86,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 334,
+      "digest": "710d22375880a950ef8bd7cecb789943c9bf94e97843dd6c202d1539e8e28c06"
+    },
+    {
+      "index": 87,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 594,
+      "digest": "f1e90d022e7153fbd954e09034bc810dc0f2044a048a8db56bb92b203a4d1804"
+    },
+    {
+      "index": 88,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 69,
+      "digest": "601aaa62f68bcd64101375781fc7b7b672928ffc686b96520c3b4b6cd9dc2dd0"
+    },
+    {
+      "index": 89,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 69,
+      "digest": "601aaa62f68bcd64101375781fc7b7b672928ffc686b96520c3b4b6cd9dc2dd0"
+    },
+    {
+      "index": 90,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 95,
+      "digest": "6b3f1833141cc9d9c2d8415ed2779169de37f1607ccc6bd02c5787233bd24e58"
+    },
+    {
+      "index": 91,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 95,
+      "digest": "6b3f1833141cc9d9c2d8415ed2779169de37f1607ccc6bd02c5787233bd24e58"
+    },
+    {
+      "index": 92,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 95,
+      "digest": "6b3f1833141cc9d9c2d8415ed2779169de37f1607ccc6bd02c5787233bd24e58"
+    },
+    {
+      "index": 93,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 141,
+      "digest": "dd03682d3c90eeea511e7a694391d3cfcfdb14bd98962b6e76cdb72006ee536b"
+    },
+    {
+      "index": 94,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 531,
+      "digest": "144e6a20561e4235af3a8c174f9b63485c1a02a9eb8603613418fab3116ffe74"
+    },
+    {
+      "index": 95,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 1032,
+      "digest": "b0eaf5307ab3855c422e567e3791c164a32c3a491aac010ade09c997082067fa"
+    },
+    {
+      "index": 96,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 142,
+      "digest": "c72931b7d5cca3e61326036ce2d83fb2b585b5d749553fabfecf6743791a9be1"
+    },
+    {
+      "index": 97,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 177,
+      "digest": "9a96b3b29b6295c1bff3e127b0857e46afaffa1fdda716d103964f9e707911a3"
+    },
+    {
+      "index": 98,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 301,
+      "digest": "bf86b8ba5b24138bb80585f9bf1a13f0dfd49db044b7066cc038b9a5105fd18d"
+    },
+    {
+      "index": 99,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 301,
+      "digest": "bf86b8ba5b24138bb80585f9bf1a13f0dfd49db044b7066cc038b9a5105fd18d"
+    },
+    {
+      "index": 100,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 301,
+      "digest": "bf86b8ba5b24138bb80585f9bf1a13f0dfd49db044b7066cc038b9a5105fd18d"
+    },
+    {
+      "index": 101,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 340,
+      "digest": "be30663cc2de0980427ca8521b65781bc6f83d78d68abb9b4eb01535bd2918f7"
+    },
+    {
+      "index": 102,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 910,
+      "digest": "a66d25a72e7170237838447b258fa8fdfe1d7321a061130d8b9be605140d83ee"
+    },
+    {
+      "index": 103,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 1742,
+      "digest": "f8a0743290cd13b16f6a4cffe0e7e4e96a6af41a300bc5fca51a23b78139acd9"
+    },
+    {
+      "index": 104,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 186,
+      "digest": "9b8f032d1f1bfe2756cf6bfcff858e49e9cce1d324dee82c41a4c51c46aef3a7"
+    },
+    {
+      "index": 105,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 186,
+      "digest": "9b8f032d1f1bfe2756cf6bfcff858e49e9cce1d324dee82c41a4c51c46aef3a7"
+    },
+    {
+      "index": 106,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 357,
+      "digest": "46a6b8453c6388cf8fe3f2a4364fd01cc5a7a34be4e06bf4d051df8ece3d26eb"
+    },
+    {
+      "index": 107,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 357,
+      "digest": "46a6b8453c6388cf8fe3f2a4364fd01cc5a7a34be4e06bf4d051df8ece3d26eb"
+    },
+    {
+      "index": 108,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 357,
+      "digest": "46a6b8453c6388cf8fe3f2a4364fd01cc5a7a34be4e06bf4d051df8ece3d26eb"
+    },
+    {
+      "index": 109,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 357,
+      "digest": "46a6b8453c6388cf8fe3f2a4364fd01cc5a7a34be4e06bf4d051df8ece3d26eb"
+    },
+    {
+      "index": 110,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 2521,
+      "digest": "bd3c80e91270a8cf15dc10d05b580ac3458e0626fe37fb322fcf4d3991f91c45"
+    },
+    {
+      "index": 111,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 2521,
+      "digest": "bd3c80e91270a8cf15dc10d05b580ac3458e0626fe37fb322fcf4d3991f91c45"
+    },
+    {
+      "index": 112,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 0,
+      "digest": "adfcb516b74805719ce639a4af7b8b5fc40e5082f9e6545621689431bee0e08b"
+    },
+    {
+      "index": 113,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 1,
+      "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+    },
+    {
+      "index": 114,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 1,
+      "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+    },
+    {
+      "index": 115,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 1,
+      "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+    },
+    {
+      "index": 116,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 1,
+      "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+    },
+    {
+      "index": 117,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 1,
+      "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+    },
+    {
+      "index": 118,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 1,
+      "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+    },
+    {
+      "index": 119,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 1,
+      "digest": "9dc8362fe4e0247aff2ddc641ed71e258d232cccaa4f315739a6f855acaccb61"
+    },
+    {
+      "index": 120,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 0
+      },
+      "count": 123,
+      "digest": "5f4f18409c58a49cb8f8b64e573fc864ef16ead438c245e801d1512563cb27e6"
+    },
+    {
+      "index": 121,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 16
+      },
+      "count": 252,
+      "digest": "bb34dfda76ed89a9550c0e8be1f47f00b3b9578afa4aa17829ba9de927ba78fa"
+    },
+    {
+      "index": 122,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 18
+      },
+      "count": 359,
+      "digest": "6441c62c48cfb757546060599afc5ba278bf7dd16cc64ec71c5c7e26fd19097b"
+    },
+    {
+      "index": 123,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 359,
+      "digest": "6441c62c48cfb757546060599afc5ba278bf7dd16cc64ec71c5c7e26fd19097b"
+    },
+    {
+      "index": 124,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 26
+      },
+      "count": 359,
+      "digest": "6441c62c48cfb757546060599afc5ba278bf7dd16cc64ec71c5c7e26fd19097b"
+    },
+    {
+      "index": 125,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 27
+      },
+      "count": 400,
+      "digest": "f3b762b3067f61fc745b712987ecd1dfafb4d5e9eec2e4ae48a7ff2cc72574cf"
+    },
+    {
+      "index": 126,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 46
+      },
+      "count": 667,
+      "digest": "c9f626cfbfdbb273628e91354c77256df225061e72d464841a88c28da165742f"
+    },
+    {
+      "index": 127,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 52
+      },
+      "count": 2535,
+      "digest": "a73d295490c13dea2c9baed4563cb49af8f85c23235fd86226588d38b7ba8475"
+    },
+    {
+      "index": 128,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 3,
+      "digest": "31fb5ae8a4b8af97abafd19e7a798e9823d9653a0944745ea1f8e20683712774"
+    },
+    {
+      "index": 129,
+      "q": "diner",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 7,
+      "digest": "0dbeb4954fdd12ba70f835842e03463cf8d579b8fa6b666ad1939c22a8923f57"
+    },
+    {
+      "index": 130,
+      "q": "forget",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 131,
+      "digest": "6273a7d55ba6f574d516634ad876b71745e90fcc9cb22156cbf554523cb01c2c"
+    },
+    {
+      "index": 131,
+      "q": "night",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 117,
+      "digest": "ef69ec037dcf8449d3d84266e8f1a54700d55bc104df1c0f5521691bc25958ab"
+    },
+    {
+      "index": 132,
+      "q": "world",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 27,
+      "digest": "fccc9d2ae0251d29854c3d5c554b097d44d60c7f502f457ad231610b67decfe5"
+    },
+    {
+      "index": 133,
+      "q": "orange",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 2,
+      "digest": "7499792ae2c8bc53419e58277d5ea68ebaff11cd269148473095fb785bc23c17"
+    },
+    {
+      "index": 134,
+      "q": "banjo",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 98,
+      "digest": "d4c3c6e0eb57e7beb7f95bc84fa789643850a0492b321aa9142114d76d49760c"
+    },
+    {
+      "index": 135,
+      "q": "better yet",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 130,
+      "digest": "a7bcc3295ddaf6a1b4aa4cef9ef96b69840bb4b5af94a6099c40110db30cbf96"
+    },
+    {
+      "index": 136,
+      "q": "last",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 77,
+      "digest": "6d1a130ba6dd819d5451059af1c99f29b5877c10da01ad4aac4d27487474ab80"
+    },
+    {
+      "index": 137,
+      "q": "next",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 11,
+      "digest": "27607c49f8c1f1cbdbeb40c68aa53cc590b634f5deaa33d747af5947d179008b"
+    },
+    {
+      "index": 138,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 46,
+      "digest": "c66876477dd88b854424a96545ce6e86b74912786cad6387e89b6c77b040dc69"
+    },
+    {
+      "index": 139,
+      "q": "fire",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 13,
+      "digest": "a04cf61602cd617c65639e87337e28eab50046d3a04f807c70f3f31bc4af12cd"
+    },
+    {
+      "index": 140,
+      "q": "does",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 42,
+      "digest": "ea7ff6b5502296667c16737df8db5453bfe7f4632a7f166405034bdea5fc067c"
+    },
+    {
+      "index": 141,
+      "q": "row",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 110,
+      "digest": "368b35fec121b9cc829aef9b8155beb73b2ce9fe51ce2efa9bf1a520f2431beb"
+    },
+    {
+      "index": 142,
+      "q": "hm",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 0,
+      "digest": "adfcb516b74805719ce639a4af7b8b5fc40e5082f9e6545621689431bee0e08b"
+    },
+    {
+      "index": 143,
+      "q": "light",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "Phrases",
+        "range": 24
+      },
+      "count": 113,
+      "digest": "80afcab2d444d4fffcff8c327f8179d590c366fa072006529ca75dc9ff632316"
+    },
+    {
+      "index": 144,
+      "q": "love",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 58,
+      "digest": "ef291117e2f36a650a4ae673304afede61d794726f41cb3233924398fe5f45c2"
+    },
+    {
+      "index": 145,
+      "q": "heart",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 196,
+      "digest": "5d94217b9d8ccb85e338a1fd8982cfcc81f2b34bbba9425f1b3721fc0379f17f"
+    },
+    {
+      "index": 146,
+      "q": "time",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 161,
+      "digest": "39baf5da21994fb9a92d33b7127241540d82df3f628d71ed10971764e83cc1a6"
+    },
+    {
+      "index": 147,
+      "q": "running",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 41,
+      "digest": "fa8475948552321287ea652e8aef06a2408190b041c246b3fcb87f4293401d1e"
+    },
+    {
+      "index": 148,
+      "q": "rain",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 211,
+      "digest": "d0b90256694f714125ab69411b82d87c7a9ca9b6c345fde18733ce6a5b727c63"
+    },
+    {
+      "index": 149,
+      "q": "motion",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 18,
+      "digest": "3c72f1bef64c761aceecf608439833f39c856ec65da8991a63f1e96335a3b617"
+    },
+    {
+      "index": 150,
+      "q": "break",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 98,
+      "digest": "40c966153918757b6d7c203b366b97d669522bf2fb8d819e5b79e14c80f31308"
+    },
+    {
+      "index": 151,
+      "q": "fields",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 58,
+      "digest": "068f45ab123b85f938352fc2d86d556ea15667edb0fa1ff54d535349f5b63431"
+    },
+    {
+      "index": 152,
+      "q": "tickets",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24
+      },
+      "count": 17,
+      "digest": "e579663bdf29cfa1ccff03ff3a3120d7a5f0b27220841fafc6f59b41d35eb2b7"
+    },
+    {
+      "index": 153,
+      "q": "pin",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24,
+        "accent": "PinPen"
+      },
+      "count": 207,
+      "digest": "807f9c9301c6ce7551edc502002751ee67e2ca4e57a8e14e74118e75c348149e"
+    },
+    {
+      "index": 154,
+      "q": "book",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24,
+        "accent": "North"
+      },
+      "count": 159,
+      "digest": "18daaff198db86b8f91bb8454f6a8de8bb627697a3cf8408034619bdd634008c"
+    },
+    {
+      "index": 155,
+      "q": "cold",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24,
+        "accent": "Cluster"
+      },
+      "count": 221,
+      "digest": "ade059ac560064960af93d661cb4a1d790fc425d7278a884cbb1b1ac366575bc"
+    },
+    {
+      "index": 156,
+      "q": "reader",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24,
+        "accent": "Flap"
+      },
+      "count": 86,
+      "digest": "72c9c49868dc4c05b953919a2f5911eb902abaae16fe1797a09c55950e19c83d"
+    },
+    {
+      "index": 157,
+      "q": "car",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24,
+        "accent": "Nonrhotic"
+      },
+      "count": 123,
+      "digest": "0528645c89f44989140acfa8664dc5c87666b15695468521712fbd7c99790fcf"
+    },
+    {
+      "index": 158,
+      "q": "singing",
+      "options": {
+        "focus": "End rhyme",
+        "kind": "All",
+        "range": 24,
+        "accent": "Sung"
+      },
+      "count": 55,
+      "digest": "aadeede3857289ab036dd480355c27e623feef1b98de7afc6f29750e2bb92c9b"
+    }
+  ],
+  "instrumented_pools_source_sha256": "8f40849c1104b85b729ade5874059598b552fa3a30e89df89758d457694a6323",
+  "paired_warm_source_sha256": "54350500867b0da11806e060f97e4248434e85eaf09a21df7431e9f5680a50a4"
+}
