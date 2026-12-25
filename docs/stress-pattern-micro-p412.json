@@ -1,0 +1,166 @@
+{
+  "primary": {
+    "pronunciations": 260863,
+    "synthetic": 8,
+    "hashes": {
+      "baseline": "a07408a5409ab548f28c555de751e4a56de524dc6ed6cb312cc368bc60ab6f99",
+      "candidate": "a07408a5409ab548f28c555de751e4a56de524dc6ed6cb312cc368bc60ab6f99"
+    },
+    "results": [
+      {
+        "trial": 1,
+        "variant": "baseline",
+        "elapsed_ms": 253.32761800000003,
+        "checksum": 1981140
+      },
+      {
+        "trial": 1,
+        "variant": "candidate",
+        "elapsed_ms": 311.2482480000001,
+        "checksum": 1981140
+      },
+      {
+        "trial": 2,
+        "variant": "candidate",
+        "elapsed_ms": 198.82270300000005,
+        "checksum": 1981140
+      },
+      {
+        "trial": 2,
+        "variant": "baseline",
+        "elapsed_ms": 222.694072,
+        "checksum": 1981140
+      },
+      {
+        "trial": 3,
+        "variant": "baseline",
+        "elapsed_ms": 231.141386,
+        "checksum": 1981140
+      },
+      {
+        "trial": 3,
+        "variant": "candidate",
+        "elapsed_ms": 187.89851299999987,
+        "checksum": 1981140
+      },
+      {
+        "trial": 4,
+        "variant": "candidate",
+        "elapsed_ms": 176.90873999999985,
+        "checksum": 1981140
+      },
+      {
+        "trial": 4,
+        "variant": "baseline",
+        "elapsed_ms": 227.38984200000004,
+        "checksum": 1981140
+      },
+      {
+        "trial": 5,
+        "variant": "baseline",
+        "elapsed_ms": 228.94488699999965,
+        "checksum": 1981140
+      },
+      {
+        "trial": 5,
+        "variant": "candidate",
+        "elapsed_ms": 184.33945600000015,
+        "checksum": 1981140
+      },
+      {
+        "trial": 6,
+        "variant": "candidate",
+        "elapsed_ms": 168.2875839999997,
+        "checksum": 1981140
+      },
+      {
+        "trial": 6,
+        "variant": "baseline",
+        "elapsed_ms": 377.8779609999997,
+        "checksum": 1981140
+      }
+    ]
+  },
+  "compact": {
+    "pronunciations": 260863,
+    "synthetic": 8,
+    "hashes": {
+      "baseline": "a07408a5409ab548f28c555de751e4a56de524dc6ed6cb312cc368bc60ab6f99",
+      "candidate": "a07408a5409ab548f28c555de751e4a56de524dc6ed6cb312cc368bc60ab6f99"
+    },
+    "results": [
+      {
+        "trial": 1,
+        "variant": "baseline",
+        "elapsed_ms": 401.65914299999986,
+        "checksum": 1981140
+      },
+      {
+        "trial": 1,
+        "variant": "candidate",
+        "elapsed_ms": 191.4362289999999,
+        "checksum": 1981140
+      },
+      {
+        "trial": 2,
+        "variant": "candidate",
+        "elapsed_ms": 185.24270999999953,
+        "checksum": 1981140
+      },
+      {
+        "trial": 2,
+        "variant": "baseline",
+        "elapsed_ms": 399.06931299999997,
+        "checksum": 1981140
+      },
+      {
+        "trial": 3,
+        "variant": "baseline",
+        "elapsed_ms": 650.0669800000005,
+        "checksum": 1981140
+      },
+      {
+        "trial": 3,
+        "variant": "candidate",
+        "elapsed_ms": 178.06138699999974,
+        "checksum": 1981140
+      },
+      {
+        "trial": 4,
+        "variant": "candidate",
+        "elapsed_ms": 184.05827200000022,
+        "checksum": 1981140
+      },
+      {
+        "trial": 4,
+        "variant": "baseline",
+        "elapsed_ms": 351.42353100000037,
+        "checksum": 1981140
+      },
+      {
+        "trial": 5,
+        "variant": "baseline",
+        "elapsed_ms": 339.2997230000001,
+        "checksum": 1981140
+      },
+      {
+        "trial": 5,
+        "variant": "candidate",
+        "elapsed_ms": 157.21576900000036,
+        "checksum": 1981140
+      },
+      {
+        "trial": 6,
+        "variant": "candidate",
+        "elapsed_ms": 166.9760550000001,
+        "checksum": 1981140
+      },
+      {
+        "trial": 6,
+        "variant": "baseline",
+        "elapsed_ms": 346.0326960000002,
+        "checksum": 1981140
+      }
+    ]
+  }
+}
