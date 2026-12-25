@@ -1,11 +1,56 @@
 """Prepare static phrase and definition data. Definitions are loaded by prefix on demand."""
 from collections import defaultdict
 from pathlib import Path
-import hashlib, json, re, urllib.request, zipfile
+import hashlib, http.client, json, os, re, tempfile, time, urllib.error, urllib.request, zipfile
 
 ROOT = Path(__file__).parent
 DIGEST = 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59'
 URL = 'https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip'
+
+# The exact pinned upstream archive is 10,775,600 bytes. Bound each read
+# and retry only transport/transient server failures, never a bad digest.
+ARCHIVE_BYTES = 10775600
+ARCHIVE_ATTEMPTS = 3
+ARCHIVE_TIMEOUT = 20
+
+
+def wordnet_archive(archive):
+    """Return the checksum-verified cached or freshly acquired archive."""
+    if archive.exists():
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != DIGEST:
+            raise ValueError('WordNet checksum mismatch')
+        return archive
+    for attempt in range(1, ARCHIVE_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(URL, timeout=ARCHIVE_TIMEOUT) as response:
+                data = response.read(ARCHIVE_BYTES + 1)
+        except urllib.error.HTTPError as error:
+            if error.code not in (408, 429) and not 500 <= error.code <= 599:
+                raise RuntimeError(f'WordNet source returned HTTP {error.code}; archive not cached') from error
+            reason = f'HTTP {error.code}'
+            cause = error
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as error:
+            reason = type(error).__name__
+            cause = error
+        else:
+            if len(data) != ARCHIVE_BYTES or hashlib.sha256(data).hexdigest() != DIGEST:
+                raise ValueError('Unexpected WordNet archive size or checksum; archive not cached')
+            # A terminated build cannot leave a partially written archive at
+            # the final path. Publish only the verified bytes atomically.
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(dir=archive.parent, prefix='.wordnet-', suffix='.tmp', delete=False) as f:
+                    temporary = Path(f.name)
+                    f.write(data)
+                os.replace(temporary, archive)
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
+            return archive
+        if attempt == ARCHIVE_ATTEMPTS:
+            raise RuntimeError(f'WordNet source unavailable after {attempt} attempts ({reason}); archive not cached') from cause
+        print(f'WordNet acquisition attempt {attempt} failed ({reason}); retrying', flush=True)
+        time.sleep(attempt)
 
 # Regular forms require a dictionary base and a matching spoken suffix.
 # WordNet's exception tables provide the irregular cases directly.
@@ -139,15 +184,7 @@ def build(out, info, curated_words=()):
             raise ValueError(f"Reviewed spoken expression lost a verified token: {text}")
         phrases[text] = verified
     (out / 'expressions.json').write_text(json.dumps(phrases, separators=(',', ':')))
-    archive = ROOT / 'data/wordnet.zip'
-    if not archive.exists():
-        with urllib.request.urlopen(URL, timeout=60) as response:
-            data = response.read()
-        if hashlib.sha256(data).hexdigest() != DIGEST:
-            raise ValueError('Unexpected WordNet archive')
-        archive.write_bytes(data)
-    if hashlib.sha256(archive.read_bytes()).hexdigest() != DIGEST:
-        raise ValueError('WordNet checksum mismatch')
+    archive = wordnet_archive(ROOT / 'data/wordnet.zip')
     dest = out / 'definitions'
     dest.mkdir()
     shards = defaultdict(dict)
