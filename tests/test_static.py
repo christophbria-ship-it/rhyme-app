@@ -15412,3 +15412,33 @@ def test_manual_review_name_only_leaks_p354(browser,site_url,engine,scope):
             const a=await SoundSearch.run("forget",base),b=await SoundSearch.run("forget",{...base,names:true});
             return !a.rows.some(r=>names.includes(r.word))&&names.filter(w=>w!=="hilton-head").every(w=>b.rows.some(r=>r.word===w&&r.strength===100));
         }""",sorted(names))
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+@pytest.mark.parametrize("width,scale",[(320,100),(320,130),(360,130),(412,100)])
+def test_narrow_pad_full_ending_labels_p355(browser,site_url,scope,width,scale):
+    with browser.new_context(viewport={"width":width,"height":800},has_touch=True) as ctx:
+        page=ctx.new_page();page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller");ctx.set_offline(True)
+        page.locator("#t-pad").tap()
+        page.eval_on_selector("html","(el,scale)=>el.style.fontSize=scale+'%'",scale)
+        draft="[Verse]\nI remember the night\nI live with regret\nI still seek the light\nI cannot forget\nI answer uncharacteristically"
+        page.locator("#pad").fill(draft)
+        expect(page.locator("#padLines .endw")).to_have_text(["night","regret","light","forget","uncharacteristically"],timeout=60000)
+        measured=page.evaluate("""()=>{
+          const p=document.querySelector('#padLines'),row=p.getBoundingClientRect();
+          return {overflow:document.documentElement.scrollWidth>innerWidth,
+            rows:[...p.querySelectorAll('li:has(.endw)')].map(li=>{
+              const b=li.querySelector('.endw'),r=b.getBoundingClientRect(),l=li.getBoundingClientRect();
+              const range=document.createRange();range.selectNodeContents(b);
+              const fits=[...range.getClientRects()].every(t=>t.left>=r.left-1&&t.right<=r.right+1&&t.top>=l.top-1&&t.bottom<=l.bottom+1);
+              return {word:b.textContent,width:r.width,height:r.height,full:fits&&b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1,within:r.left>=row.left-1&&r.right<=row.right+1};
+            })};
+        }""")
+        assert not measured['overflow']
+        assert all(r['full'] and r['within'] and r['height']>=48-1/1024 and r['width']>=48-1/1024 for r in measured['rows']),measured
+        page.locator('#padLines .endw[data-w="regret"]').tap()
+        expect(page.locator("#status strong")).to_have_text("regret",timeout=60000)
+        page.locator("#t-pad").tap()
+        expect(page.locator("#pad")).to_have_value(draft)

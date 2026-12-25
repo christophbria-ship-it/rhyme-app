@@ -1,0 +1,1024 @@
+{
+  "scope": "actual offline Chromium geometry and screenshots; not physical A16 or eye-fatigue acceptance",
+  "baseline_commit": "743865827baec8b813faf489bfe6d3b088e96bf0",
+  "candidate_css_sha256": "5562aa16c84d7658f8ec4286a812d459fc257dc8dafe63e5736d570ccae2ee39",
+  "data_assets_unchanged": {
+    "primary": 121,
+    "phone": 121
+  },
+  "captures": [
+    {
+      "variant": "baseline",
+      "scope": "primary",
+      "width": 320,
+      "scale": 100,
+      "sha256": "7e467ba3e65c1679b6136e492c721e4c416d44c291776c743ec7987fd3d55212",
+      "file": "baseline-primary-320-100.png",
+      "columns": "114px 114px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        },
+        {
+          "word": "light",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 48.765625,
+          "height": 48,
+          "scrollWidth": 138,
+          "clientWidth": 47,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "scope": "primary",
+      "width": 320,
+      "scale": 130,
+      "sha256": "a634fb20099d6dfe9efc3f42d6cd5856649702051143f19dd4135f1c5b902856",
+      "file": "baseline-primary-320-130.png",
+      "columns": "114px 114px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 53,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        },
+        {
+          "word": "regret",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 61,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        },
+        {
+          "word": "light",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 47,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 61,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 177,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "scope": "primary",
+      "width": 360,
+      "scale": 130,
+      "sha256": "b5cbda5873c9d46afff10132274b5851170ac642c558cdc68cfc094e9022fcae",
+      "file": "baseline-primary-360-130.png",
+      "columns": "134px 134px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 54.6875,
+          "height": 48,
+          "scrollWidth": 53,
+          "clientWidth": 53,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 58.109375,
+          "height": 48,
+          "scrollWidth": 61,
+          "clientWidth": 56,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        },
+        {
+          "word": "light",
+          "width": 48.515625,
+          "height": 48,
+          "scrollWidth": 47,
+          "clientWidth": 47,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 58.09375,
+          "height": 48,
+          "scrollWidth": 61,
+          "clientWidth": 56,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 66,
+          "height": 48,
+          "scrollWidth": 177,
+          "clientWidth": 64,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "scope": "primary",
+      "width": 412,
+      "scale": 100,
+      "sha256": "7997882c7198afed477daa64d8627edb939ed1c2ce138fc044cfdecd8bea9d58",
+      "file": "baseline-primary-412-100.png",
+      "columns": "160px 160px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 51.234375,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 51.203125,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 90.53125,
+          "height": 48,
+          "scrollWidth": 138,
+          "clientWidth": 89,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "scope": "phone/",
+      "width": 320,
+      "scale": 100,
+      "sha256": "9b7b1a936c697de8684c61146542667ed3f083972d0e9f042918c7dbc351b909",
+      "file": "baseline-phone-320-100.png",
+      "columns": "114px 114px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 39.546875,
+          "height": 23.0625,
+          "scrollWidth": 43,
+          "clientWidth": 38,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": false
+        },
+        {
+          "word": "regret",
+          "width": 41.46875,
+          "height": 23.0625,
+          "scrollWidth": 49,
+          "clientWidth": 39,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": false
+        },
+        {
+          "word": "light",
+          "width": 37.796875,
+          "height": 23.0625,
+          "scrollWidth": 38,
+          "clientWidth": 36,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": false
+        },
+        {
+          "word": "forget",
+          "width": 41.46875,
+          "height": 23.0625,
+          "scrollWidth": 49,
+          "clientWidth": 39,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": false
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 48.765625,
+          "height": 23.0625,
+          "scrollWidth": 138,
+          "clientWidth": 47,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "scope": "phone/",
+      "width": 320,
+      "scale": 130,
+      "sha256": "0842e378707ab9e5f83b852779033da70e5c478650501020384cec26ae044ef5",
+      "file": "baseline-phone-320-130.png",
+      "columns": "114px 114px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 42.359375,
+          "height": 29.40625,
+          "scrollWidth": 53,
+          "clientWidth": 40,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        },
+        {
+          "word": "regret",
+          "width": 44.140625,
+          "height": 29.40625,
+          "scrollWidth": 61,
+          "clientWidth": 42,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        },
+        {
+          "word": "light",
+          "width": 40.703125,
+          "height": 29.40625,
+          "scrollWidth": 47,
+          "clientWidth": 39,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        },
+        {
+          "word": "forget",
+          "width": 44.125,
+          "height": 29.40625,
+          "scrollWidth": 61,
+          "clientWidth": 42,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 46,
+          "height": 29.40625,
+          "scrollWidth": 177,
+          "clientWidth": 44,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "scope": "phone/",
+      "width": 360,
+      "scale": 130,
+      "sha256": "71c1ba536b5be819d486f31b3e515542e37b5969e60ef925964703736edcf687",
+      "file": "baseline-phone-360-130.png",
+      "columns": "134px 134px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 54.6875,
+          "height": 29.40625,
+          "scrollWidth": 53,
+          "clientWidth": 53,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 58.109375,
+          "height": 29.40625,
+          "scrollWidth": 61,
+          "clientWidth": 56,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        },
+        {
+          "word": "light",
+          "width": 48.515625,
+          "height": 29.40625,
+          "scrollWidth": 47,
+          "clientWidth": 47,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 58.09375,
+          "height": 29.40625,
+          "scrollWidth": 61,
+          "clientWidth": 56,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 66,
+          "height": 29.40625,
+          "scrollWidth": 177,
+          "clientWidth": 64,
+          "scrollHeight": 27,
+          "clientHeight": 27,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "scope": "phone/",
+      "width": 412,
+      "scale": 100,
+      "sha256": "a20841d38709e43f72dfd2049ae2ba545f5ae25e8f72156e18592fd5d0ef6244",
+      "file": "baseline-phone-412-100.png",
+      "columns": "160px 160px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 44.828125,
+          "height": 23.0625,
+          "scrollWidth": 43,
+          "clientWidth": 43,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 51.234375,
+          "height": 23.0625,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 40.09375,
+          "height": 23.0625,
+          "scrollWidth": 38,
+          "clientWidth": 38,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 51.203125,
+          "height": 23.0625,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 90.53125,
+          "height": 23.0625,
+          "scrollWidth": 138,
+          "clientWidth": 89,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "fits": false
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "primary",
+      "width": 320,
+      "scale": 100,
+      "sha256": "b098ba7443327cefb91fc2dafbfd839139d671447f2580d943909a5dd2da0cdf",
+      "file": "candidate-primary-320-100.png",
+      "columns": "238px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 53.234375,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 53.203125,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 142.265625,
+          "height": 48,
+          "scrollWidth": 140,
+          "clientWidth": 140,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "primary",
+      "width": 320,
+      "scale": 130,
+      "sha256": "a14c501eff63eaa47ff7be6febba14452c3d74e2baf51c4c781d67ca359c6ef5",
+      "file": "candidate-primary-320-130.png",
+      "columns": "238px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 56.6875,
+          "height": 48,
+          "scrollWidth": 55,
+          "clientWidth": 55,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 65.015625,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 50.515625,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 64.96875,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 160,
+          "height": 64.8125,
+          "scrollWidth": 158,
+          "clientWidth": 158,
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "primary",
+      "width": 360,
+      "scale": 130,
+      "sha256": "c448d9316ec401acd2d221b0f7d61deb0dc9f4d9a02cc0fc0bd6f9de1af08d43",
+      "file": "candidate-primary-360-130.png",
+      "columns": "278px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 56.6875,
+          "height": 48,
+          "scrollWidth": 55,
+          "clientWidth": 55,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 65.015625,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 50.515625,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 64.96875,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 180.75,
+          "height": 48,
+          "scrollWidth": 179,
+          "clientWidth": 179,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "primary",
+      "width": 412,
+      "scale": 100,
+      "sha256": "0fff6e315206c1d8fa20a188ed1c6adb89c3ae9106fca8805b11504ac40c1c4a",
+      "file": "candidate-primary-412-100.png",
+      "columns": "160px 160px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 53.234375,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 53.203125,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 82,
+          "height": 52.125,
+          "scrollWidth": 80,
+          "clientWidth": 80,
+          "scrollHeight": 50,
+          "clientHeight": 50,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "phone/",
+      "width": 320,
+      "scale": 100,
+      "sha256": "f8e26316a8eb895181c88bcc53010e4b0584b0e1ce7f36f4766012a41b99b71b",
+      "file": "candidate-phone-320-100.png",
+      "columns": "238px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 53.234375,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 53.203125,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 142.265625,
+          "height": 48,
+          "scrollWidth": 140,
+          "clientWidth": 140,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "phone/",
+      "width": 320,
+      "scale": 130,
+      "sha256": "5f096e116c4ac1e7680c347f30fb65ff9b55693c05e6981c85e2127bf0fade7b",
+      "file": "candidate-phone-320-130.png",
+      "columns": "238px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 56.6875,
+          "height": 48,
+          "scrollWidth": 55,
+          "clientWidth": 55,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 65.015625,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 50.515625,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 64.96875,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 160,
+          "height": 64.8125,
+          "scrollWidth": 158,
+          "clientWidth": 158,
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "phone/",
+      "width": 360,
+      "scale": 130,
+      "sha256": "781dc728b51dac511d24e7c83851759c1fbc42720e8b9a0306ee5a5735608de8",
+      "file": "candidate-phone-360-130.png",
+      "columns": "278px",
+      "rootFont": "20.8px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 56.6875,
+          "height": 48,
+          "scrollWidth": 55,
+          "clientWidth": 55,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 65.015625,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 50.515625,
+          "height": 48,
+          "scrollWidth": 49,
+          "clientWidth": 49,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 64.96875,
+          "height": 48,
+          "scrollWidth": 63,
+          "clientWidth": 63,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 180.75,
+          "height": 48,
+          "scrollWidth": 179,
+          "clientWidth": 179,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scope": "phone/",
+      "width": 412,
+      "scale": 100,
+      "sha256": "0aec8ddd370efb5971ca7b50523450a1ddf05dd8ae848d7a0acd8d6276c7201f",
+      "file": "candidate-phone-412-100.png",
+      "columns": "160px 160px",
+      "rootFont": "16px",
+      "overflow": false,
+      "rows": [
+        {
+          "word": "night",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "regret",
+          "width": 53.234375,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "light",
+          "width": 48,
+          "height": 48,
+          "scrollWidth": 46,
+          "clientWidth": 46,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "forget",
+          "width": 53.203125,
+          "height": 48,
+          "scrollWidth": 51,
+          "clientWidth": 51,
+          "scrollHeight": 46,
+          "clientHeight": 46,
+          "fits": true
+        },
+        {
+          "word": "uncharacteristically",
+          "width": 82,
+          "height": 52.125,
+          "scrollWidth": 80,
+          "clientWidth": 80,
+          "scrollHeight": 50,
+          "clientHeight": 50,
+          "fits": true
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "At 320 compact the old two-column layout clipped ordinary words, both normal and enlarged. The corrected layout displays every word, including the long synthetic ending wrapping within its button.",
+    "At 412 primary the corrected layout retains two columns and the long word wraps, preserving section heading and rhyme scheme.",
+    "Initial candidate used a 44px minimum and failed three existing 48px enlarged-text tests; corrected to 48px before final measurements."
+  ]
+}

@@ -308,3 +308,5 @@ P353 #247 completed 12.2 current manual browser review: 48 +16 supplemental visu
 P353a queue-only correction: preflight correctly rejected queue 248 while future planned rows 249/250 appeared as active final entries. Preserve the two planned tasks as prose until each becomes active; no product/checklist change.
 
 P354 #248 partial: 11 previously unclassified names now require existing opt-in, all raw pronunciations/frequencies preserved; 104 paired rhyme and 20 line cases with isolated intended delta. 445/509;64 open. Next #249.
+
+P355 #249 partial: 25/40 baseline analysis labels clipped, final 0/40 across both formats and four width/scale combinations; 48px targets, exact draft preserved, all 121 assets unchanged each. 445/509;64 open. Next #250.

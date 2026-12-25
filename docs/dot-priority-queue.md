@@ -303,6 +303,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 248 | 9.3 / 9.9 / 14.9 | Partial P354 — 11 source-confirmed name-only entries now excluded by default, opt-in preserved; 104 exact paired rhyme oracles and 20 line requests. |
 
-Planned next after #249: #250 diagnostics and status visibility. Promote into the active numbered table only after prior checkpoint complete.
+| 249 | 7.19 / 8.23 / 14.9 | Partial P355 — actual 25/40 baseline labels clipped, final 0/40, 48px minimum and verified draft/search navigation; all data unchanged. |
 
-| 249 | 7.19 / 8.23 / 14.9 | Reproduce compact 320px lyric analysis labels truncation; make full short endings visible and preserve readable structure. |
+| 250 | 7.15 / 14.9 | Reproduce long-results diagnostics access displacement and retained bank hiding search status; correct actual navigation without losing saved words, draft or results. |
