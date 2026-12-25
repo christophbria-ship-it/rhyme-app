@@ -148,14 +148,21 @@
     const notice = el('p', 'Only this word is sent to Wiktionary if you choose to look it up.');
     notice.className = 'hint';
     const output = el('div');
+    output.setAttribute('aria-live', 'polite');
+    let pending = false;
     button.onclick = async () => {
-      button.disabled = true;
+      // Native disabled removes focus mid-request. Preserve keyboard
+      // position while explicitly blocking duplicate activations.
+      if (pending) return;
+      pending = true;
+      button.setAttribute('aria-disabled', 'true');
       output.textContent = 'Looking up the meaning…';
       const job = new AbortController();
       const timeout = setTimeout(() => job.abort(), 7500);
       try {
         const entry = await fetchEntry(word, job.signal);
         render(output, word, entry.data, entry.used);
+        button.textContent = 'Look up on Wiktionary';
       } catch (error) {
         window.deviceHealth?.log('Online meaning', error);
         const message = job.signal.aborted ? 'Dictionary lookup timed out.' : 'Online dictionary unavailable.';
@@ -163,7 +170,8 @@
         button.textContent = 'Retry Wiktionary lookup';
       } finally {
         clearTimeout(timeout);
-        button.disabled = false;
+        pending = false;
+        button.removeAttribute('aria-disabled');
       }
     };
     box.append(button, notice, output);

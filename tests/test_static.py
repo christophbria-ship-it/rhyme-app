@@ -15308,3 +15308,56 @@ def test_reviewed_strict_omissions_and_nonrhymes_p350(browser,site_url,scope):
           }
           return true;
         }""",evidence["reviewed_records"])
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_explicit_meaning_retry_keeps_keyboard_focus_p352(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True,service_workers="block") as context:
+        page=context.new_page()
+        held=[]
+        page.route("https://en.wiktionary.org/api/rest_v1/page/definition/**",lambda route:held.append(route))
+        page.goto(site_url+scope+"?w=fresh")
+        expect(page.locator("#status strong")).to_have_text("fresh",timeout=60000)
+        trigger=page.locator('#results [data-w="sesh"]')
+        expect(trigger).to_be_visible()
+        trigger.press("Enter")
+        box=trigger.locator("..").locator(".senses")
+        button=box.get_by_role("button",name="Look up on Wiktionary")
+        expect(button).to_be_visible()
+        button.focus()
+        button.press("Enter")
+        expect(box).to_contain_text("Looking up the meaning")
+        page.wait_for_timeout(150)
+        assert len(held)==1
+        # A request still progressing must not throw away the user's focus.
+        expect(button).to_be_focused(timeout=1000)
+        expect(button).to_have_attribute("aria-disabled","true")
+        button.press("Enter")
+        page.wait_for_timeout(100)
+        assert len(held)==1
+        held[0].fulfill(status=503,headers={"access-control-allow-origin":"*"})
+        retry=box.get_by_role("button",name="Retry Wiktionary lookup")
+        expect(retry).to_be_focused()
+        expect(retry).not_to_have_attribute("aria-disabled","true")
+        live=box.locator('[aria-live="polite"]').last
+        expect(live).to_contain_text("Online dictionary unavailable")
+        # Inspect Chromium's actual accessibility tree, not only DOM attributes.
+        ax=context.new_cdp_session(page)
+        ax.send("Accessibility.enable")
+        root=ax.send("DOM.getDocument")["root"]["nodeId"]
+        node=ax.send("DOM.querySelector",{"nodeId":root,"selector":'#results .senses [aria-live="polite"]'})["nodeId"]
+        ax_nodes=ax.send("Accessibility.getPartialAXTree",{"nodeId":node,"fetchRelatives":False})["nodes"]
+        assert any(prop["name"]=="live" and prop["value"]["value"]=="polite" for n in ax_nodes for prop in n.get("properties",[]))
+        ax.detach()
+        retry.press("Enter")
+        expect(live).to_contain_text("Looking up the meaning")
+        expect(retry).to_be_focused()
+        page.wait_for_timeout(150)
+        assert len(held)==2
+        # User intentionally leaves the control; success must not steal focus.
+        page.locator("#q").focus()
+        held[1].fulfill(status=200,headers={"access-control-allow-origin":"*"},json={"en":[{"language":"English","partOfSpeech":"Noun","definitions":[{"definition":"A mocked public meaning."}]}]})
+        expect(live).to_contain_text("A mocked public meaning.")
+        expect(page.locator("#q")).to_be_focused()
+        expect(box.get_by_role("button",name="Look up on Wiktionary")).to_be_visible()
+        assert len(held)==2 and all(r.request.url.endswith("/sesh") for r in held)
