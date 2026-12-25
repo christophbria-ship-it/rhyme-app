@@ -2333,3 +2333,15 @@ All 57 historical P202 query sets and all 36 historical P250 echo comparisons un
 Initial core association inventory test correctly detected one extra validated existing phrase. Compared all 15,448 non-ConceptNet rows against the P275 index: only `scrum up`, already in the Wiktionary-derived association data, changed from rejected estimated reading to accepted with verified S K R AH1 M AH1 P. Existing vector and phrase unchanged; the rugby phrasal verb is independently documented in [Wiktionary's inflection entry](https://en.wiktionary.org/wiki/scrumming_up). Updated the exact inventory assertion and added an explicit phrase-reading assertion, not a relaxation of the gate.
 
 Three final 10-case offline suites passed (30 checks), three focused association recounts passed, final full 337 core passed. Only the prior fixture's stale expected count failed before correction; no production association changes required.
+
+### P277 — Close the specific cold HTTP variability investigation (17.6)
+
+Ran the **unmodified** complete production stress harness sequentially three times on exact P276 commit (see [complete logs and hashes](production-stress-p277.json)). No concurrent local benchmarks, no scheduler tuning, no thresholds changed. Each fresh run exited 0 and printed STRESS PASS. Each run included 20,000 engine lookups, 4,000 HTTP lookups (cold and warm, 16 concurrent), and 292 related lookups. Existing gates and results:
+
+| Run | Engine cold p95 (<50ms) | Cold HTTP p99 (<200ms) | Warm HTTP p99 (diagnostic) | Related p95 (<2000ms) |
+|---|---:|---:|---:|---:|
+| 1 | 8.45 | 124.45 | 87.73 | 1281.56 |
+| 2 | 9.07 | 138.29 | 82.97 | 1194.66 |
+| 3 | 9.15 | 176.81 | 74.41 | 1099.03 |
+
+Cold engine-wall p99 varied 80.02/101.16/127.50ms, CPU p99 35.67/38.72/47.57ms, outside-before-headers p99 52.96/52.36/57.20ms. These separately ranked quantities cannot simply be added as if from the same request. Worst-request engine wall versus same-request thread CPU was 272.02 vs 118.72ms (planned), 403.37 vs 96.99ms (arbitration), 289.52 vs 77.14ms (cottman). The excess of wall over CPU identifies substantial off-CPU/wait time in the slowest requests, not proof of a specific OS scheduling/lock/GC cause. Multiple distinct words experienced tails. P266 scheduler experiments (including 278.34ms failure with 2ms) and older adverse results remain in the ledger; neither candidate shipped. Recent separate hosted stresses on the default configuration also passed. Mark only the specifically requested **investigation** and unchanged gate retested as complete; individual maxima still exceed 200ms, and the measured p99 varies. This does not establish universal latency, phone 100ms results, or the initial two-second interface goal. No production code change or changed gate.

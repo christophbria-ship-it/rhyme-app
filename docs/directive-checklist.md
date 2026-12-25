@@ -489,7 +489,7 @@ December 15, 2026, Pacific time. Tested the static development engine at `ab7c56
 
 Three local Chromium passes on the changes based on `35f2eda` ran 16 focused cases each, including `test_held_notes_and_alternate_words_offline` and `test_multisyllable_phrase_vowels_offline`. Three additional passes reran the phrase case with `test_multisyllable_personal_lines_offline`. The fixtures cover 12 phrases, two misspelled endings, an optional nasal merger, held vowels with alternate readings, strict cutoffs, and offline reload. The 5,000-query comparison also ran three times. See [acceptance evidence](acceptance.md). These checks cover the tested spellings and pronunciations. They do not assess musical taste or a physical handset.
 
-- [ ] 17.6 Investigate variable cold HTTP p99 under 16 concurrent requests. See the two attempts on 4935592 in the acceptance evidence. Keep the existing 200 ms gate.
+- [x] 17.6 Investigate variable cold HTTP p99 under 16 concurrent requests. See the two attempts on 4935592 in the acceptance evidence. Keep the existing 200 ms gate. · **P277**
 
 - [x] 17.7 Reject empty vowel sequences in assonance and distinguish the selected reading from alternatives. · **P29**
 - [x] 17.8 Evaluate stress labels for secondary accents and words stressed differently in performance. · **P204**
