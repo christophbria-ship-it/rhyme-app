@@ -411,3 +411,19 @@ def test_rhyme_metrics_overlap_oracle_p293(engine):
             "unverified_words":unverified,"no_vowel_words":no_vowels},words
         expected=round(sum(k*v for k,v in lengths.items())/(len(ends)-1),3) if len(ends)>1 else 0
         assert actual["rhyme_density"]==expected,words
+
+
+def test_phone_and_primary_truthful_copy_handlers_match_p294():
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    def read(path):
+        text=path.read_text()
+        return text.split("// Keep the button intact across rapid taps.",1)[1].split("// ---------------- AI line writer",1)[0]
+    assert read(root/"static/app.js")==read(root/"phone/static/app.js")
+    phone=(root/"phone/static/app.js").read_text()
+    assert "copyText(b.dataset.copy,b.closest('.bankitem')?.querySelector('.banktxt'),b)" in phone
+    assert "copyText(c.dataset.copy,c.classList.contains('cp')?c.parentElement.querySelector('.txt'):c,c.classList.contains('cp')?c:null)" in phone
+    assert "navigator.clipboard.writeText(b.dataset.copy).then" not in phone
+    for path in ["static/songsheet.js","phone/static/songsheet.js"]:
+        script=(root/path).read_text()
+        assert 'if (copy) await copyText(soundData().W.lex.reviewedWords.get(x.word)?.display||x.word, li.querySelector(".w span"));' in script

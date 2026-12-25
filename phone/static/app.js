@@ -505,7 +505,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bank-searc
   q.value=window.songSheet?text:(text.match(/[a-zà-öø-ÿ][a-zà-öø-ÿ'.-]*/gi)?.at(-1)||"");
   search({targetTab:"rhymes"});$('#bankBox').open=false;scrollTo(0,0)});
 document.addEventListener('click',e=>{const b=e.target.closest('.bcopy');if(!b)return;e.preventDefault();
-  navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied'}).catch(()=>{});setTimeout(()=>{b.textContent='Copy'},900)});
+  copyText(b.dataset.copy,b.closest('.bankitem')?.querySelector('.banktxt'),b)});
 renderBank();
 // restore theme toggle + initial tab
 addEventListener('DOMContentLoaded',async()=>{
@@ -530,8 +530,58 @@ async function aiGet(kind,body,timeout=30000){
     let d;try{d=await r.json()}catch(e){d={}}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d
   }catch(e){throw e.name==='AbortError'?new Error('timed out'):e}finally{clearTimeout(to)}
 }
-async function copyText(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
-  if(btn){const o=btn.textContent;btn.classList.add('copied');btn.dataset.label=o;btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('copied')},1200)}}
+// Keep the button intact across rapid taps. Only the latest request
+// may change selection or announce its outcome.
+const copyStatus = document.createElement('div');
+copyStatus.id = 'copyStatus';
+copyStatus.setAttribute('role', 'status');
+document.body.append(copyStatus);
+let copyRequest = 0, copyTimer;
+let confirmedButton = null;
+function resetCopyFeedback() {
+  if (confirmedButton) {
+    confirmedButton.textContent = 'Copy';
+    confirmedButton.classList.remove('copied');
+    confirmedButton = null;
+  }
+  copyStatus.textContent = '';
+}
+async function copyText(text, source, button) {
+  const request = ++copyRequest;
+  clearTimeout(copyTimer);
+  resetCopyFeedback();
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch (error) {
+    if (request !== copyRequest || !source?.isConnected) return;
+    try {
+      // Select just the word or line, excluding syllable counts and badges.
+      const node = source.firstChild;
+      if (node?.nodeType !== Node.TEXT_NODE || node.data !== text) throw error;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      if (selection.toString() !== text) throw error;
+      copied = document.execCommand('copy');
+      if (copied) selection.removeAllRanges();
+      else window.deviceHealth?.log('Copy text', error);
+    } catch (failure) {
+      window.deviceHealth?.log('Copy text', failure);
+    }
+  }
+  if (request !== copyRequest) return;
+  copyStatus.textContent = copied ? 'Copied' : 'Copy blocked. Touch and hold the text to copy it.';
+  if (copied && button) {
+    confirmedButton = button;
+    button.classList.add('copied');
+    button.textContent = button.classList.contains('cp') ? 'Copied ✓' : 'Copied';
+  }
+  copyTimer = setTimeout(resetCopyFeedback, copied ? 1400 : 5000);
+}
 
 // ---------------- AI line writer (Cloudflare Worker): many candidates, scored by the rhyme engine, best 8 shown ----------------
 const MOODS=[['any','Any mood'],['related','Related to the line'],['hopeful','Hopeful'],['dark','Dark'],['nostalgic','Nostalgic'],['angry','Angry'],['dreamy','Dreamy']];
@@ -598,7 +648,7 @@ function makeAI(box,{getInput,onInsert}){
     const hidden=pool.filter(x=>eligible(x)&&!allowSuggestion(x.text)).length;
     st.innerHTML=`<span class="meta">Showing ${s.length} from ${stats.cands} returned AI candidates${s.length?' · average ranking score '+avg+'/100':' · no visible ranking scores'}${stats.model?' · '+esc(stats.model.split('/').pop()):''}${hidden?' · '+hidden+' hidden by word filter':''}${esc(extra)}</span>`;more.hidden=false}
   more.addEventListener('click',()=>run(true));mood.addEventListener('change',()=>{if(cur)run(false)});
-  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
+  box.addEventListener('click',e=>{const c=e.target.closest('.cp,.fbw');if(c)copyText(c.dataset.copy,c.classList.contains('cp')?c.parentElement.querySelector('.txt'):c,c.classList.contains('cp')?c:null);const i=e.target.closest('.ins');if(i&&onInsert)onInsert(i.dataset.t)});
   function refreshClean(){
     for(const row of list.querySelectorAll('.ail'))row.hidden=!allowSuggestion(row.querySelector('.txt').textContent);
     for(const button of st.querySelectorAll('.fbw'))button.hidden=!allowSuggestion(button.dataset.copy);

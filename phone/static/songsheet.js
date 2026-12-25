@@ -972,17 +972,7 @@ window.songSheet = (() => {
           persist();
         }
         const copy = e.target.closest(".duplicate");
-        if (copy) {
-          const icon = copy.innerHTML;
-          try {
-            await navigator.clipboard.writeText(soundData().W.lex.reviewedWords.get(x.word)?.display||x.word);
-            copy.textContent = "✓";
-          } catch (err) {
-            console.warn(err);
-            copy.textContent = "Error";
-          }
-          setTimeout(() => (copy.innerHTML = icon), 1200);
-        }
+        if (copy) await copyText(soundData().W.lex.reviewedWords.get(x.word)?.display||x.word, li.querySelector(".w span"));
       };
       listener = new IntersectionObserver(
         (entries) => {

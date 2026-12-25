@@ -1800,11 +1800,12 @@ def test_repeated_endings_beyond_first_window(browser, site_url):
     page.close()
 
 
-def test_offline_copy_retries_and_denial(browser, site_url):
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_offline_copy_retries_and_denial(browser, site_url, scope):
     page = browser.new_page(viewport={"width": 360, "height": 800}, has_touch=True)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
-    page.goto(site_url + "?w=forget")
+    page.goto(site_url + scope + "?w=forget")
     button = page.locator('#results .w[data-w="regret"] + .duplicate')
     expect(button).to_be_visible(timeout=30000)
     page.context.set_offline(True)
@@ -13743,3 +13744,105 @@ def test_rhyme_length_and_verified_vowel_coverage_offline_p293(browser,site_url,
         page.locator("#padGuide summary").tap()
         expect(page.locator("#padGuide")).to_contain_text("not ratings of rhyme quality or an actual vocal performance")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_copy_never_changes_rhyme_text_or_announces_stale_success_p294(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        errors=[]
+        page.on("pageerror",lambda exc:errors.append(str(exc)))
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        expect(page.locator('#results .w[data-w="regret"] + .duplicate')).to_be_visible()
+        context.set_offline(True)
+        first=page.locator('#results .w[data-w="regret"] + .duplicate')
+        word=page.locator('#results .w[data-w="regret"] span').first
+        original=word.inner_text()
+        page.evaluate("""()=>{
+          window.copyCalls=[];
+          Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{copyCalls.push(t);throw new DOMException('denied','NotAllowedError')}}});
+          document.execCommand=cmd=>false;
+        }""")
+        first.tap()
+        page.wait_for_function("window.copyCalls.length===1")
+        observed=page.evaluate("""()=>({text:document.querySelector('#results .w[data-w="regret"] span').textContent,
+          message:document.querySelector('#copyStatus')?.textContent||'',selected:getSelection().toString(),
+          fakeSuccess:document.querySelector('#results .w[data-w="regret"] span').classList.contains('copied')})""")
+        assert observed=={"text":original,"message":"Copy blocked. Touch and hold the text to copy it.","selected":"regret","fakeSuccess":False},observed
+        # Two native writes remain pending. Older success must not override
+        # newer denied selection/status, nor modify either rhyme label.
+        second=page.locator('#results .w[data-w="debt"] + .duplicate')
+        expect(second).to_be_visible()
+        page.evaluate("""()=>{
+          window.pendingCopies=[];
+          navigator.clipboard.writeText=t=>new Promise((resolve,reject)=>pendingCopies.push({t,resolve,reject}));
+        }""")
+        first.tap();second.tap()
+        page.wait_for_function("pendingCopies.length===2")
+        assert page.evaluate("pendingCopies.map(x=>x.t)")==["regret","debt"]
+        page.evaluate("pendingCopies[1].reject(new DOMException('denied','NotAllowedError'))")
+        notice=page.locator("#copyStatus")
+        expect(notice).to_contain_text("Copy blocked")
+        assert page.evaluate("getSelection().toString()")=="debt"
+        page.evaluate("pendingCopies[0].resolve()")
+        expect(notice).to_contain_text("Copy blocked")
+        assert page.evaluate("getSelection().toString()")=="debt"
+        assert word.inner_text()==original
+        expect(page.locator('#results .w[data-w="debt"] span').first).to_have_text("debt")
+        assert not errors
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_ai_line_copy_reports_actual_denial_and_exact_fallback_p294(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":740},has_touch=True) as context:
+        page=context.new_page()
+        def mock(route):
+            headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Content-Type"}
+            if route.request.method=="OPTIONS":return route.fulfill(status=204,headers=headers)
+            return route.fulfill(status=200,content_type="application/json",headers=headers,body=json.dumps({
+                "lines":["Our footprints fading as we go","The night is cold","The city sleeps in frozen light"],"model":"synthetic-fixture"}))
+        page.route("https://rhymer-ai.mock.invalid/**",mock)
+        page.goto(site_url+scope+"#line")
+        page.fill("#prevLine","walking through the falling snow")
+        page.tap("#aiGo")
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","done",timeout=30000)
+        row=page.locator("#aiLine .ail").first
+        source=row.locator(".txt")
+        button=row.locator(".cp")
+        line=source.inner_text()
+        assert line and button.get_attribute("data-copy")==line
+        page.evaluate("""()=>{
+          window.copyAttempts=[];
+          Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new DOMException('denied','NotAllowedError')}}});
+          document.execCommand=cmd=>{copyAttempts.push(getSelection().toString());return false};
+        }""")
+        button.tap()
+        page.wait_for_function("copyAttempts.length===1")
+        result=page.evaluate("""()=>({notice:document.querySelector('#copyStatus')?.textContent||'',
+          button:document.querySelector('#aiLine .cp').textContent,
+          selected:getSelection().toString(),attempt:copyAttempts[0]})""")
+        assert result=={"notice":"Copy blocked. Touch and hold the text to copy it.","button":"Copy","selected":line,"attempt":line},result
+        page.evaluate("document.execCommand=cmd=>{copyAttempts.push(getSelection().toString());return true}")
+        button.tap()
+        expect(page.locator("#copyStatus")).to_have_text("Copied")
+        expect(button).to_have_text("Copied ✓")
+        assert page.evaluate("copyAttempts[1]")==line
+        assert page.evaluate("getSelection().toString()")==""
+        expect(button).to_have_text("Copy",timeout=5000)
+        expect(source).to_have_text(line)
+        expect(page.locator("#prevLine")).to_have_value("walking through the falling snow")
+        page.unroute("https://rhymer-ai.mock.invalid/**")
+        page.route("https://rhymer-ai.mock.invalid/**",lambda route:route.abort())
+        page.select_option("#aiLine .aimood","dark")
+        expect(page.locator("#aiLine")).to_have_attribute("data-state","fallback",timeout=30000)
+        word=page.locator("#aiLine .fbw").first
+        expect(word).to_be_visible()
+        exact=word.get_attribute("data-copy")
+        before=word.inner_text()
+        page.evaluate("document.execCommand=cmd=>{copyAttempts.push(getSelection().toString());return false}")
+        word.tap()
+        expect(page.locator("#copyStatus")).to_contain_text("Copy blocked")
+        assert page.evaluate("copyAttempts.at(-1)")==exact
+        assert page.evaluate("getSelection().toString()")==exact
+        assert word.inner_text()==before
