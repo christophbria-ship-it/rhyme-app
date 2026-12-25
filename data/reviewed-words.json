@@ -7769,5 +7769,167 @@
     "url": "https://trademarks.justia.com/879/01/true-87901691.html",
     "names_only": true,
     "display": "TRUE-VIEW"
+  },
+  "and": {
+    "phones": "AH0 N D",
+    "pos": [
+      "conj"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Joins ideas or items by addition.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/conjunctions-and-linking-words"
+  },
+  "because": {
+    "phones": "B IH0 K AO1 Z",
+    "pos": [
+      "conj"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Introduces the reason for an event or statement.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/conjunctions-and-linking-words"
+  },
+  "if": {
+    "phones": "IH1 F",
+    "pos": [
+      "conj"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Introduces a condition or an uncertain possibility.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/conjunctions-and-linking-words"
+  },
+  "unless": {
+    "phones": "AH0 N L EH1 S",
+    "pos": [
+      "conj"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Introduces an exception to a stated condition.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/conjunctions-and-linking-words"
+  },
+  "whether": {
+    "phones": "W EH1 DH ER0",
+    "pos": [
+      "conj"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Introduces alternatives or an unresolved yes-or-no question.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/whether"
+  },
+  "nor": {
+    "phones": "N AO1 R",
+    "pos": [
+      "conj"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Adds another negative alternative, sometimes paired with neither.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/conjunctions"
+  },
+  "whereas": {
+    "phones": "W EH0 R AE1 Z",
+    "pos": [
+      "conj"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Introduces a contrast between two facts or circumstances.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/conjunctions-and-linking-words"
+  },
+  "since": {
+    "phones": "S IH1 N S",
+    "pos": [
+      "conj",
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Marks a starting point in time or introduces a reason.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "until": {
+    "phones": "AH0 N T IH1 L",
+    "pos": [
+      "conj",
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Marks the time when an ongoing action or state ends.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "with": {
+    "phones": "W IH1 DH",
+    "pos": [
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Indicates accompaniment, means, possession or association.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "without": {
+    "phones": "W IH0 TH AW1 T",
+    "pos": [
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Indicates the absence of something or someone.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "from": {
+    "phones": "F R AH1 M",
+    "pos": [
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Marks a starting point, origin, source or separation.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "during": {
+    "phones": "D UH1 R IH0 NG",
+    "pos": [
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Locates an event within a particular period.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/during"
+  },
+  "against": {
+    "phones": "AH0 G EH1 N S T",
+    "pos": [
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Expresses opposition, contact or a comparison.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/prepositions_2"
+  },
+  "among": {
+    "phones": "AH0 M AH1 NG",
+    "pos": [
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "Indicates inclusion or position within a group.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/among"
+  },
+  "upon": {
+    "phones": "AH0 P AA1 N",
+    "pos": [
+      "prep"
+    ],
+    "register": "Grammatical word",
+    "meaning": "A formal form of on; can also indicate an immediate consequence.",
+    "source": "CMUdict; Cambridge English Grammar Today / Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/upon"
   }
 }

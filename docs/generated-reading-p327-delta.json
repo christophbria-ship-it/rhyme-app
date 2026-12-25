@@ -1,0 +1,13 @@
+[
+  {
+    "word": "quran",
+    "before": 64,
+    "after": 65,
+    "added": [
+      "upon"
+    ],
+    "removed": [],
+    "before_order_sha256": "237f8334d2c9616f23e94f76c3c379d5b95d77b89ea5bfc4212e4941ed4408d6",
+    "after_order_sha256": "cbf20ae1941b24335233717d5ff526453c24aaaeffcf4924a96ce444248fcc3f"
+  }
+]

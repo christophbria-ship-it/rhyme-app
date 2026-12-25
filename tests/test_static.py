@@ -10465,19 +10465,22 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
     assert [r["word"] for r in loanword_deltas]==["quran"]
     omission_deltas=json.loads((Path(ROOT)/"docs/generated-reading-p318-delta.json").read_text())
     assert {r["word"] for r in omission_deltas}=={"ncaa","ucla"}
+    grammar_deltas=json.loads((Path(ROOT)/"docs/generated-reading-p327-delta.json").read_text())
+    assert [r["word"] for r in grammar_deltas]==["quran"]
     with browser.new_context(viewport={"width":320,"height":780},has_touch=True) as context:
         page=context.new_page()
         page.goto(site_url+scope+"?w=mix")
         expect(page.locator("#status strong")).to_have_text("mix",timeout=30000)
         page.wait_for_function("!!navigator.serviceWorker.controller")
         context.set_offline(True)
-        outcome=page.evaluate("""async ([cohort,audit,deltas,compoundDeltas,loanwordDeltas,omissionDeltas])=>{
+        outcome=page.evaluate("""async ([cohort,audit,deltas,compoundDeltas,loanwordDeltas,omissionDeltas,grammarDeltas])=>{
           const {W,verifiedResultWord}=soundData();
           const byWord=new Map(audit.map(row=>[row.word,row]));
           const byDelta=new Map(deltas.map(row=>[row.word,row]));
           const byCompoundDelta=new Map(compoundDeltas.map(row=>[row.word,row]));
           const byLoanwordDelta=new Map(loanwordDeltas.map(row=>[row.word,row]));
           const byOmissionDelta=new Map(omissionDeltas.map(row=>[row.word,row]));
+          const byGrammarDelta=new Map(grammarDeltas.map(row=>[row.word,row]));
           let admitted=0,alias=0,withheld=0,receiver=0;
           for(const row of cohort){
             const w=row.word,record=byWord.get(w),info=W.info.get(w);
@@ -10515,6 +10518,13 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
               const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
               if(!all.perfect.some(row=>row.word==="piquet"))throw Error("Missing reviewed piquet "+w);
             }
+            const gd=byGrammarDelta.get(w);
+            if(gd){
+              if(gd.before!==expected||gd.added.join()!=="upon"||gd.removed.length)throw Error("Unexpected P327 delta "+w);
+              expected=gd.after;
+              const all=await(await fetch("api/rhymes?"+new URLSearchParams({word:w,verified_words:"1",limit:"5000"}))).json();
+              if(!all.perfect.some(row=>row.word==="upon"))throw Error("Missing reviewed upon "+w);
+            }
             if(exact.perfect_total!==expected)throw Error("Verified query differs "+w);
             if(row.decision==="admit_source_reviewed"){
               const q=await SoundSearch.run(w,{kind:"Words",range:0});
@@ -10549,7 +10559,7 @@ def test_common_generated_review_cohort_offline(browser,site_url,scope):
           const analysis=await(await fetch("api/analyze",{method:"POST",body:JSON.stringify({text})})).json();
           if(analysis.lines.map(line=>line.text).join("\\n")!==text)throw Error("Changed original lyrics");
           return {admitted,alias,withheld,receiver};
-        }""",[cohort,audit,deltas,compound_deltas,loanword_deltas,omission_deltas])
+        }""",[cohort,audit,deltas,compound_deltas,loanword_deltas,omission_deltas,grammar_deltas])
         assert outcome=={"admitted":36,"alias":13,"withheld":8,"receiver":25}
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -13470,13 +13480,21 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
         assert delta["original_digest"]==row["hash"] and delta["before"]==row["count"]
         assert not delta["prior_rows"] and delta["after"]==delta["before"]+11
         assert {r["row"][0] for r in delta["current_rows"]}==reviewed
+    grammar_deltas={r["index"]:r for r in json.loads((Path(ROOT)/"docs/accent-p327-delta.json").read_text())}
+    assert set(grammar_deltas)=={14,15}
+    for i,delta in grammar_deltas.items():
+        row=expected[i];prior=deltas[i]
+        assert all(delta[k]==row[k] for k in ("q","focus","range","accent"))
+        assert delta["original_digest"]==prior["current_digest"] and delta["before"]==prior["after"]
+        assert not delta["prior_rows"] and delta["after"]==delta["before"]+1
+        assert [r["row"][0] for r in delta["current_rows"]]==["whereas"]
     with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as ctx:
         page=ctx.new_page()
         page.goto(site_url+"phone/?w=forget")
         expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
         ctx.set_offline(True)
-        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas])=>{
+        page.evaluate("""async ([cases,deltas,clippedDeltas,omissionDeltas,grammarDeltas])=>{
           async function digest(rows){
             const bytes=new TextEncoder().encode(JSON.stringify(rows));
             const h=await crypto.subtle.digest("SHA-256",bytes);
@@ -13486,6 +13504,14 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             const opts={focus:row.focus,kind:"Words",range:row.range,accent:row.accent};
             const r=await SoundSearch.run(row.q,opts);
             let observed=r.rows.map(x=>[x.word,x.strength,x.score,x.raw,x.adjustedQuery,x.type]);
+            const grammar=grammarDeltas[index];
+            if(grammar){
+              if(observed.length!==grammar.after||await digest(observed)!==grammar.current_digest||
+                grammar.current_rows.some(x=>JSON.stringify(observed[x.index])!==JSON.stringify(x.row)))
+                throw Error("Incorrect P327 accent delta "+index);
+              const positions=new Set(grammar.current_rows.map(x=>x.index));
+              observed=observed.filter((_,i)=>!positions.has(i));
+            }
             const omission=omissionDeltas[index];
             if(omission){
               if(observed.length!==omission.after||await digest(observed)!==omission.current_digest||
@@ -13514,7 +13540,7 @@ def test_phone_accent_vowel_prefilter_reference_p283(browser,site_url):
             if(observed.length!==row.count||await digest(observed)!==row.hash)
               throw Error("Changed accent candidate results "+row.q+"/"+row.accent+"/"+row.range);
           }
-        }""",[expected,deltas,clipped_deltas,omission_deltas])
+        }""",[expected,deltas,clipped_deltas,omission_deltas,grammar_deltas])
 
 
 def test_primary_post_search_snapshot_is_immediate_and_stale_frame_is_safe(browser, site_url):
@@ -14949,3 +14975,33 @@ def test_reviewed_function_word_pos_and_name_filter_p326(browser,site_url,scope)
         page.locator("#results .w[data-w=of]").tap()
         expect(page.locator(".info")).to_contain_text("preposition",timeout=10000)
         expect(page.locator(".info")).to_contain_text("Connects a noun",timeout=10000)
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_grammatical_filter_coverage_and_disclosure_p327(browser,site_url,scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=hand")
+        expect(page.locator("#status strong")).to_have_text("hand",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        page.locator("#filters summary").tap()
+        expect(page.locator("#posCoverage")).to_be_visible()
+        expect(page.locator("#posCoverage")).to_contain_text("not every possible word or sense")
+        expect(page.locator("#pos")).to_have_attribute("aria-describedby","posCoverage")
+        page.locator("#pos").select_option("conj")
+        expect(page.locator("#results .w[data-w=and]")).to_be_visible(timeout=30000)
+        assert page.evaluate('''async ()=>{
+          const {W,verifiedResultWord}=soundData();
+          const prep=["with","without","from","during","against","among","upon","since","until"];
+          const conj=["and","because","if","unless","whether","nor","whereas","since","until"];
+          for(const [tag,words] of [["prep",prep],["conj",conj]])for(const word of words){
+            if(!W.info.get(word).pos.includes(tag)||!verifiedResultWord(word))throw Error(word);
+          }
+          const base={kind:"Words",range:100,focus:"End rhyme",mode:"Rhymes only"};
+          for(const [q,pos,w] of [["drum","prep","from"],["doubt","prep","without"],["weather","conj","whether"],["door","conj","nor"]]){
+            const r=await SoundSearch.run(q,{...base,pos});
+            if(!r.rows.some(x=>x.word===w)||r.rows.some(x=>!x.record.pos.includes(pos)))throw Error(q);
+          }
+          return true;
+        }''')

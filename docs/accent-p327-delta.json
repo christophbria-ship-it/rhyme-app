@@ -1,0 +1,72 @@
+[
+  {
+    "index": 14,
+    "q": "cat",
+    "focus": "Assonance",
+    "range": 24,
+    "accent": "Cluster",
+    "before": 1218,
+    "after": 1219,
+    "original_digest": "406889ed7ebb35143304b37ad06a03b13530ec4e27aa50ba8a57f5ba5f528e3e",
+    "current_digest": "d04bc2c8a2787c1075660355a76e5486bf48f61ef77ff662dede5a6a27dc79f6",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 761,
+        "row": [
+          "whereas",
+          70,
+          75.9535,
+          [
+            "W",
+            "EH0",
+            "R",
+            "AE1",
+            "Z"
+          ],
+          [
+            "K",
+            "AE1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "q": "cat",
+    "focus": "Assonance",
+    "range": 0,
+    "accent": "Cluster",
+    "before": 1218,
+    "after": 1219,
+    "original_digest": "406889ed7ebb35143304b37ad06a03b13530ec4e27aa50ba8a57f5ba5f528e3e",
+    "current_digest": "d04bc2c8a2787c1075660355a76e5486bf48f61ef77ff662dede5a6a27dc79f6",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 761,
+        "row": [
+          "whereas",
+          70,
+          75.9535,
+          [
+            "W",
+            "EH0",
+            "R",
+            "AE1",
+            "Z"
+          ],
+          [
+            "K",
+            "AE1",
+            "T"
+          ],
+          "Assonance"
+        ]
+      }
+    ]
+  }
+]

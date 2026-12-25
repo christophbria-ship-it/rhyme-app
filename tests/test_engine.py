@@ -970,6 +970,17 @@ def test_common_generated_reading_cohort_p202(engine):
             assert "piquet" in ordered
             assert hashlib.sha256(json.dumps(ordered).encode()).hexdigest()==change["after_order_sha256"]
             assert hashlib.sha256(json.dumps([x for x in ordered if x!="piquet"]).encode()).hexdigest()==change["before_order_sha256"]
+        grammar_deltas={r["word"]:r for r in json.loads((root/"docs/generated-reading-p327-delta.json").read_text())}
+        assert set(grammar_deltas)=={"quran"}
+        if w in grammar_deltas:
+            import hashlib
+            change=grammar_deltas[w]
+            assert change["before"]==expected and change["added"]==["upon"] and not change["removed"]
+            expected=change["after"]
+            ordered=[x["word"] for x in engine.rhymes(w,verified_words=True,limit=5000)["perfect"]]
+            assert "upon" in ordered
+            assert hashlib.sha256(json.dumps(ordered).encode()).hexdigest()==change["after_order_sha256"]
+            assert hashlib.sha256(json.dumps([x for x in ordered if x!="upon"]).encode()).hexdigest()==change["before_order_sha256"]
         assert query["perfect_total"]==expected
         if row["decision"]=="admit_source_reviewed":
             assert w in REVIEWED_WORDS and REVIEWED_WORDS[w]["url"]==row["source"]
@@ -1321,3 +1332,14 @@ def test_reviewed_function_and_compound_words_p326(engine):
         assert REVIEWED_WORDS[w]["meaning"]
     assert engine.info["into"]["prons"]==["IH1 N T UW0","IH0 N T UW1","IH0 N T AH0"]
     assert "true-view" in engine.case_only and not engine.verified_result_word("true-view")
+
+
+def test_source_reviewed_grammatical_coverage_p327(engine):
+    from build_index import REVIEWED_WORDS
+    prep={"with","without","from","during","against","among","upon","since","until"}
+    conj={"and","because","if","unless","whether","nor","whereas","since","until"}
+    for w in prep|conj:
+        assert engine.info[w]["pos"]==sorted(({"prep"} if w in prep else set())|({"conj"} if w in conj else set()))
+        assert engine.verified_result_word(w)
+        assert REVIEWED_WORDS[w]["url"].startswith("https://dictionary.cambridge.org/")
+        assert REVIEWED_WORDS[w]["meaning"]
