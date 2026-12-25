@@ -269,4 +269,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 230 | 12.1 | Completed P336 — exact P335 full hosted and separate full local suites each pass 1229 automated tests plus stress; all stages complete and protected refs unchanged. Local cold HTTP p99 198.57ms, original P328 root unknown. |
 | 231 | 12.38 / 12.40 | Completed P337 (12.40) — three independent runs of the same 25 corrected browser and 13 build/acquisition regressions, 114 passes, exact node IDs and log digests; 12.38 remains open. |
 
-| 232 | 12.38 | Audit current reproducible empty searches and historical failure ledger against the current candidate; preserve unknown causes and investigate independently. |
+| 232 | 12.38 / 9.9 | Partial P338 — both formats audited 5,000 defaults and each of 419 empty queries; every empty recoverable via opt-in settings. Fixed actual phone omission of 800 valid weak-vowel-shift phrase rows in 267 searches, 5,000/5,000 count parity, 240 controls. Historical and ranking questions remain open. |
+
+| 233 | 9.9 / 9.3 | Inspect 46 actual same-count opt-in list differences; distinguish genuine ranking / duplicate issues from valid variations, fix only evidence-backed defects. |

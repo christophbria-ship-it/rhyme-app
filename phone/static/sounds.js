@@ -775,7 +775,11 @@ window.SoundSearch = (() => {
             if (
               v === k.asson ||
               ((emphasize || minimum <= WEAK_VOWEL) && (v === strip(end[secondary] || "") ||
-                (beat && v.slice(-2) === k.asson.slice(-2)))) ||
+                (beat && v.slice(-2) === k.asson.slice(-2)) ||
+                // A weak-vowel shift can change the final unstressed vowel.
+                // Admit matching first-vowel/length buckets for exact scoring.
+                (sig.length > 1 && v.replace(/^u:/,"").length === sig.length * 3 - 1 &&
+                  v.replace(/^u:/,"").slice(0,2) === strip(end[0])))) ||
               o.accent ||
               focus !== "End rhyme" ||
               minimum <= HALF

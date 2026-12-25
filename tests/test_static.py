@@ -15044,3 +15044,36 @@ def test_mixed_grammatical_senses_preserved_p328(browser,site_url,scope):
           }
           return true;
         }''')
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_phrase_weak_final_vowel_bucket_p338(browser, site_url, scope):
+    """Weak final vowel change needs first-vowel/cadence retrieval, not just the last vowel."""
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=reader")
+        expect(page.locator("#status strong")).to_have_text("reader",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        context.set_offline(True)
+        result=page.evaluate("""async ()=>{
+            const cases=[
+              ["reader","be fearful when others are greedy"],
+              ["diner","all the tea in china"],
+              ["greener","tell it to sweeney"],
+              ["doesn't","buzz in"],
+              ["cabana","crescent spanner"],
+              ["pearler","bright and early"]
+            ];
+            for(const [q,phrase] of cases){
+              for(const range of [0,15,16,24]){
+                const r=await SoundSearch.run(q,{range,kind:"Phrases"});
+                const found=r.rows.find(x=>x.word===phrase);
+                if(range<16?!!found:(!found||found.strength!==84||found.type!=="Weak vowel shift"))
+                  throw Error(q+" / "+phrase+" / flexibility "+range);
+              }
+              const words=await SoundSearch.run(q,{range:24,kind:"Words"});
+              if(words.rows.some(x=>x.word===phrase))throw Error("Phrase leaked into words");
+            }
+            return true;
+        }""")
+        assert result

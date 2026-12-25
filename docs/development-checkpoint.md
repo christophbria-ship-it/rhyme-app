@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P337)
+## Current resume pointer (P338)
 
-Development only: `development/songwriter-acceptance-20261214`. 438/509 checked; 71 remain. Exact parent P336 `29be04c9a20fda4c6a436ec5c071dc5d9d6f6670`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify the published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 438/509 checked; 71 remain. Exact parent P337 `894752c1e04d473320283a98b2aa910c0a90f60b`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #232: preflight, then audit actual empty searches and documented historical failure causes. P328 original root unknown. Keep 12.38/12.39 open unless actual evidence satisfies the requirement; no readiness claim. Remaining physical and subjective gates separate. No schedules or paid services.
+Next queue #233: preflight, investigate 46 actual opt-in list differences (counts equal) from P338. Default phone phrase omission corrected, 800 restored. Original P328 root unknown, 12.38/39 and 9.9 remain open. Do not claim final readiness. No schedules or paid services.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -272,3 +272,5 @@ P335 queue #229 partial: actual fresh P334 exact archive build from no index/sit
 P336 queue #230 completed 12.1 comprehensive exact P335 automated checks: matching hosted full success run51766846512 and independent local full success all 402 core+718 offline+94 server+15 worker=1229 each, original stress criteria passed (cold HTTP p99 hosted121.57/local198.57ms, local margin only1.43ms). Exact partition, clean pre/post ref checks, 46 generated screenshot changes restored; recent P326–P334 full runs except known P328 build incident all confirmed success. Original P328 root unknown, other final/manual/device gates remain open. 437/509,72 open. Next #231 review historical/current failure investigations and repeat corrected regressions; preserve original adverse evidence, leave any unresolved actual root-cause or final gate open.
 
 P337 #231: three identical runs of 25 corrected browser regressions and 13 build/acquisition cases (114 passes), exact node IDs and log digests. 12.40 checked; 438/509,71 open. P328 original root unknown, 12.38/39 open; next #232.
+
+P338 #232 partial: both formats 5k defaults, 419 empty, all recoverable at least one opt-in setting, 800 actual phone phrases restored, 5000 count parity, 12 repeated static+240 controls. No check changed, 438/509. Next #233 review 46 equal-count opt-in differences.
