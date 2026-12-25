@@ -1,0 +1,576 @@
+{
+  "baseline": "a1215a103295d5c58ffda8545a93e27dbd7f27c6",
+  "protocol": "Offline 320x780 Chromium touch contexts, two and 30 synthetic lines. Hold actual app analyze response on cold reload, release only between CDP touchStart and touchEnd, record summary and document coordinates plus event targeting. Not proof of the exact sequence of the hosted intermittent failure, but reproduces its observed symptom.",
+  "baseline_events": [
+    {
+      "scope": "primary",
+      "lines": 2,
+      "before": {
+        "x": 47,
+        "y": 366.1875,
+        "width": 226,
+        "height": 48
+      },
+      "after": {
+        "x": 47,
+        "y": 414.1875,
+        "width": 226,
+        "height": 48
+      },
+      "docbefore": {
+        "scrollY": 766,
+        "position": 1132.1875
+      },
+      "docafter": {
+        "scrollY": 766,
+        "position": 1180.1875
+      },
+      "opened": false,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "click",
+          "OL",
+          "padLines",
+          "[Verse]7Aline\u2605",
+          false,
+          766
+        ]
+      ]
+    },
+    {
+      "scope": "primary",
+      "lines": 30,
+      "before": {
+        "x": 47,
+        "y": 366.1875,
+        "width": 226,
+        "height": 48
+      },
+      "after": {
+        "x": 47,
+        "y": 1086.1875,
+        "width": 226,
+        "height": 48
+      },
+      "docbefore": {
+        "scrollY": 766,
+        "position": 1132.1875
+      },
+      "docafter": {
+        "scrollY": 766,
+        "position": 1852.1875
+      },
+      "opened": false,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          766
+        ],
+        [
+          "click",
+          "OL",
+          "padLines",
+          "4Alight\u26054Alight\u26054Alight\u26054Alight\u26054Alight\u26054A",
+          false,
+          766
+        ]
+      ]
+    },
+    {
+      "scope": "phone/",
+      "lines": 2,
+      "before": {
+        "x": 47,
+        "y": 368.078125,
+        "width": 226,
+        "height": 44.796875
+      },
+      "after": {
+        "x": 47,
+        "y": 395.265625,
+        "width": 226,
+        "height": 44.796875
+      },
+      "docbefore": {
+        "scrollY": 787,
+        "position": 1155.078125
+      },
+      "docafter": {
+        "scrollY": 787,
+        "position": 1182.265625
+      },
+      "opened": false,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "click",
+          "DETAILS",
+          "versions",
+          "Draft history & importSave a versionImport",
+          false,
+          787
+        ]
+      ]
+    },
+    {
+      "scope": "phone/",
+      "lines": 30,
+      "before": {
+        "x": 47,
+        "y": 368.078125,
+        "width": 226,
+        "height": 44.796875
+      },
+      "after": {
+        "x": 47,
+        "y": 775.890625,
+        "width": 226,
+        "height": 44.796875
+      },
+      "docbefore": {
+        "scrollY": 787,
+        "position": 1155.078125
+      },
+      "docafter": {
+        "scrollY": 787,
+        "position": 1562.890625
+      },
+      "opened": false,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          787
+        ],
+        [
+          "click",
+          "OL",
+          "padLines",
+          "4Alight\u26054Alight\u26054Alight\u26054Alight\u26054Alight\u26054A",
+          false,
+          787
+        ]
+      ]
+    }
+  ],
+  "candidate_events": [
+    {
+      "scope": "primary",
+      "lines": 2,
+      "before": {
+        "x": 58,
+        "y": 366.1875,
+        "width": 204,
+        "height": 48
+      },
+      "after": {
+        "x": 58,
+        "y": 366.1875,
+        "width": 204,
+        "height": 48
+      },
+      "docbefore": {
+        "scrollY": 730,
+        "position": 1096.1875
+      },
+      "docafter": {
+        "scrollY": 730,
+        "position": 1096.1875
+      },
+      "opened": true,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "click",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "toggle",
+          "DETAILS",
+          "versions",
+          "Draft history & importSave a versionImport",
+          true,
+          730
+        ]
+      ]
+    },
+    {
+      "scope": "primary",
+      "lines": 30,
+      "before": {
+        "x": 58,
+        "y": 366.1875,
+        "width": 204,
+        "height": 48
+      },
+      "after": {
+        "x": 58,
+        "y": 366.1875,
+        "width": 204,
+        "height": 48
+      },
+      "docbefore": {
+        "scrollY": 730,
+        "position": 1096.1875
+      },
+      "docafter": {
+        "scrollY": 730,
+        "position": 1096.1875
+      },
+      "opened": true,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "click",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          730
+        ],
+        [
+          "toggle",
+          "DETAILS",
+          "versions",
+          "Draft history & importSave a versionImport",
+          true,
+          730
+        ]
+      ]
+    },
+    {
+      "scope": "phone/",
+      "lines": 2,
+      "before": {
+        "x": 58,
+        "y": 368.078125,
+        "width": 204,
+        "height": 44.796875
+      },
+      "after": {
+        "x": 58,
+        "y": 368.078125,
+        "width": 204,
+        "height": 44.796875
+      },
+      "docbefore": {
+        "scrollY": 751,
+        "position": 1119.078125
+      },
+      "docafter": {
+        "scrollY": 751,
+        "position": 1119.078125
+      },
+      "opened": true,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "click",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "toggle",
+          "DETAILS",
+          "versions",
+          "Draft history & importSave a versionImport",
+          true,
+          751
+        ]
+      ]
+    },
+    {
+      "scope": "phone/",
+      "lines": 30,
+      "before": {
+        "x": 58,
+        "y": 368.078125,
+        "width": 204,
+        "height": 44.796875
+      },
+      "after": {
+        "x": 58,
+        "y": 368.078125,
+        "width": 204,
+        "height": 44.796875
+      },
+      "docbefore": {
+        "scrollY": 751,
+        "position": 1119.078125
+      },
+      "docafter": {
+        "scrollY": 751,
+        "position": 1119.078125
+      },
+      "opened": true,
+      "events": [
+        [
+          "pointerdown",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "touchstart",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "pointerup",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "touchend",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "click",
+          "SUMMARY",
+          "",
+          "Draft history & import",
+          false,
+          751
+        ],
+        [
+          "toggle",
+          "DETAILS",
+          "versions",
+          "Draft history & importSave a versionImport",
+          true,
+          751
+        ]
+      ]
+    }
+  ]
+}

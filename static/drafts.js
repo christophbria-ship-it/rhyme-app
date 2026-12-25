@@ -5,7 +5,10 @@
   panel.id = "versions";
   panel.innerHTML =
     '<summary>Draft history &amp; import</summary><button type="button" class="ghost" id="snapshot">Save a version</button><p><label>Import a text file <input type="file" accept=".txt,text/plain" id="importLyrics"></label></p><p role="status"></p><div></div>';
-  area.closest(".padgrid").after(panel);
+  // Keep history with the editor controls, above asynchronously populated
+  // line analysis on narrow screens. Otherwise a late analysis can move the
+  // summary between touchstart and click and send the first tap elsewhere.
+  area.closest(".padgrid").querySelector(".pad-editor-tools").append(panel);
   const status = panel.querySelector("p[role]");
   const list = panel.querySelector("div");
   const key = "rhymer-snapshots-v1";

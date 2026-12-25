@@ -12936,3 +12936,64 @@ def test_successful_snapshot_cancels_redundant_timer_p269(browser,site_url,scope
         assert page.evaluate("snapshotTimers.size")==0
         assert page.evaluate("key=>JSON.parse(localStorage.getItem(key))[0].text",key)=="I keep the song"
         expect(page.locator("#pad")).to_have_value("I keep the song")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+@pytest.mark.parametrize("count",[2,30])
+def test_draft_history_tap_stable_during_late_cold_analysis_p270(browser,site_url,scope,count):
+    """Release the real analysis response between touchStart and touchEnd."""
+    draft="[Verse]\nA synthetic private line" if count==2 else "\n".join("I see the light" for _ in range(count))
+    with browser.new_context(viewport={"width":320,"height":780},has_touch=True,is_mobile=True) as context:
+        page=context.new_page()
+        page.add_init_script("""(()=>{
+          let raw=window.fetch,release;
+          window.heldAnalysis=0;
+          const gate=new Promise(r=>release=r);
+          window.releaseAnalysis=release;
+          Object.defineProperty(window,"fetch",{configurable:true,get:()=>raw,set:fn=>{
+            raw=async function(...args){
+              const result=await fn.apply(this,args);
+              const url=String(args[0]?.url||args[0]);
+              if(sessionStorage.getItem("testHoldAnalysis")==="yes"&&url.includes("api/analyze")){
+                heldAnalysis++;await gate;
+              }
+              return result;
+            };
+          }});
+          window.analysisTapTrace=[];
+          for(const kind of ["pointerdown","click","toggle"]){
+            document.addEventListener(kind,e=>analysisTapTrace.push([kind,e.target.tagName,e.target.id,
+              document.querySelector("#versions")?.open,scrollY]),true);
+          }
+        })()""")
+        cdp=context.new_cdp_session(page)
+        page.goto(site_url+scope+"#pad")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        page.evaluate("window.RHYME_READY")
+        page.fill("#pad",draft)
+        expect(page.locator("#padLines li")).to_have_count(count,timeout=30000)
+        page.evaluate("sessionStorage.setItem('testHoldAnalysis','yes')")
+        context.set_offline(True)
+        page.reload()
+        expect(page.locator("#pad")).to_have_value(draft)
+        page.wait_for_function("heldAnalysis>0",timeout=60000)
+        assert page.locator("#padLines li").count()==0
+        summary=page.locator("#versions>summary")
+        summary.scroll_into_view_if_needed()
+        before=summary.bounding_box()
+        x=before["x"]+before["width"]/2
+        y=before["y"]+before["height"]/2
+        cdp.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
+        page.evaluate("releaseAnalysis()")
+        expect(page.locator("#padLines li")).to_have_count(count,timeout=30000)
+        after=summary.bounding_box()
+        cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+        try:
+            expect(page.locator("#versions")).to_have_attribute("open","")
+        except AssertionError:
+            print("Late-analysis tap trace",scope,count,before,after,page.evaluate("analysisTapTrace"))
+            raise
+        assert abs(before["y"]-after["y"])<2,(scope,count,before,after)
+        assert page.evaluate("analysisTapTrace.some(x=>x[0]==='click'&&x[1]==='SUMMARY')")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        expect(page.locator("#pad")).to_have_value(draft)
