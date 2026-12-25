@@ -392,7 +392,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 13.9 Continue through optimization · **P313**
 - [x] 13.10 Continue through refinement · **P314**
 - [ ] 13.11 Deliver the working product beyond plans, mockups, prototypes and partial implementations
-- [ ] 13.12 Handle routine technical decisions without repeated interruptions
+- [x] 13.12 Handle routine technical decisions without repeated interruptions · **P321**
 - [x] 13.13 Commit meaningful verified improvements to the connected development branch · **P75**
 - [ ] 13.14 Deploy to the live application only if later authorized
 - [x] 13.15 Maintain version history · **P172**
