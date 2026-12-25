@@ -1,0 +1,86 @@
+{
+  "parent": "6037aff859c09b06b7312b4c0f4cc53b78f8c5cf",
+  "scope": "current repeated verification process, not a retroactive claim that every historical checkbox had three runs",
+  "identical_non_test_non_doc_tree": "e6cb09de63b663cdfbb53ad149954aca551d601e85286d44d27b8d04c158b172",
+  "non_test_non_doc_paths": 346,
+  "hosted": [
+    {
+      "run": 51782642190,
+      "id": 160085396004,
+      "lines": [
+        "2026-12-25T12:08:35.8617666Z # tests 15",
+        "2026-12-25T12:08:35.8618537Z # pass 15",
+        "2026-12-25T12:08:35.8618974Z # fail 0",
+        "2026-12-25T12:09:20.7469403Z ============================= 410 passed in 16.07s =============================",
+        "2026-12-25T12:42:44.9065011Z ======================= 722 passed in 1999.19s (0:33:19) =======================",
+        "2026-12-25T12:43:38.7312166Z ============================= 94 passed in 48.89s ==============================",
+        "2026-12-25T12:44:47.7344185Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=27.56ms p50=23.40 p90=47.08 p95=58.60 p99=102.24 max=207.99",
+        "2026-12-25T12:44:47.7358214Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ],
+      "commit": "98d3d1c865a7ec32edd3e677f3c51c6180c4f3cb",
+      "counts": {
+        "worker": 15,
+        "core": 410,
+        "offline": 722,
+        "server": 94
+      },
+      "job_conclusion": "success"
+    },
+    {
+      "run": 51783266227,
+      "id": 160087421039,
+      "lines": [
+        "2026-12-25T12:13:48.6104028Z # tests 15",
+        "2026-12-25T12:13:48.6105146Z # pass 15",
+        "2026-12-25T12:13:48.6105666Z # fail 0",
+        "2026-12-25T12:14:41.8113930Z ============================= 411 passed in 18.13s =============================",
+        "2026-12-25T12:52:20.5136267Z ======================= 722 passed in 2254.34s (0:37:34) =======================",
+        "2026-12-25T12:53:17.7745787Z ============================= 94 passed in 52.92s ==============================",
+        "2026-12-25T12:54:38.1262093Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=35.80ms p50=30.33 p90=61.38 p95=79.95 p99=126.85 max=291.99",
+        "2026-12-25T12:54:38.1281265Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ],
+      "commit": "c963d6d016470a03b41f319ea139911b8eb40c29",
+      "counts": {
+        "worker": 15,
+        "core": 411,
+        "offline": 722,
+        "server": 94
+      },
+      "job_conclusion": "success"
+    },
+    {
+      "run": 51784679078,
+      "id": 160091969128,
+      "lines": [
+        "2026-12-25T12:25:16.9317417Z # tests 15",
+        "2026-12-25T12:25:16.9318082Z # pass 15",
+        "2026-12-25T12:25:16.9318571Z # fail 0",
+        "2026-12-25T12:25:55.8675495Z ============================= 412 passed in 14.32s =============================",
+        "2026-12-25T12:56:16.3137755Z ======================= 728 passed in 1814.87s (0:30:14) =======================",
+        "2026-12-25T12:57:08.9839216Z ============================= 94 passed in 47.41s ==============================",
+        "2026-12-25T12:58:04.7023737Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=23.18ms p50=19.54 p90=39.55 p95=50.83 p99=88.70 max=150.57",
+        "2026-12-25T12:58:04.7192586Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ],
+      "commit": "52b445e42757b833ac02f9bdeaa5b64bb1ddb648",
+      "counts": {
+        "worker": 15,
+        "core": 412,
+        "offline": 728,
+        "server": 94
+      },
+      "job_conclusion": "success"
+    }
+  ],
+  "local_p343": 240,
+  "local_p349": [
+    "7 passed, 721 deselected in 44.47s",
+    "3 passed, 727 deselected in 25.79s",
+    "10 passed, 720 deselected in 57.27s",
+    "10 passed, 720 deselected in 70.87s (0:01:10)"
+  ],
+  "local_p350": [
+    "11 passed, 721 deselected in 36.77s",
+    "11 passed, 721 deselected in 35.15s",
+    "11 passed, 721 deselected in 32.95s"
+  ]
+}

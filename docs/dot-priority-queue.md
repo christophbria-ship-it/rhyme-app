@@ -295,4 +295,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 244 | 17.99 / 9.9 | Partial P350 — eight verified strict omissions, two corrected nonmatching phonetic estimates; 104 paired source-oracle cases, exact retained scores and sound evidence, ten isolated records. Native feedback and full discovery open. |
 
-| 245 | 16.8 | Verify three complete hosted regression runs on identical app code/data and the actual repeated focused change checks; process criterion only, no retroactive certainty claim. |
+| 245 | 16.8 | Completed P351 — three separate successful hosted full regressions on identical 346 non-test/doc tracked paths, 1,241/1,242/1,249 tests, all stress passed; current change verification triple repeats. |
+
+| 246 | 17.96 / 17.99 | Audit latest optional definition slow-success sequential file and stale keyboard feedback behavior; improve independent reproducible issues without claiming native spoken acceptance. |

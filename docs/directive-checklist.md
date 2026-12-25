@@ -448,7 +448,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 16.5 Protect other work and the active published app and phone preview · **P329**
 - [x] 16.6 Use no paid services and send no messages to other people · **P346**
 - [x] 16.7 Maintain this numbered checklist and record evidence for each completed item · **P330**
-- [ ] 16.8 Triple-check changes and regressions before checking them off
+- [x] 16.8 Triple-check changes and regressions before checking them off · **P351**
 - [ ] 16.9 Resolve all independently achievable work before requesting a phone test
 - [x] 16.10 Reconcile preview-only features including protected draft versions on development · **P71**
 - [ ] 16.11 Verify the exact candidate and a phone-accessible path without changing protected deployments

@@ -298,3 +298,5 @@ P348 #242 rejected broad/narrow accent postings streaming: 102 exact paired comp
 P349 #243 partial: batch parse per tier, all eight automatic scroll passes reached exact 1,634 ranks, all direction p95 improved in two paired series, adverse maxima retained; data unchanged, full scroll gate open. P343 full hosted corrected run now passed 1,241 automated tests and stress. 443/509;66 open. Next #244.
 
 P350 #244 partial: eight verified strict forget matches, terete/rachet false phonetic estimates corrected. 104 paired historical cases, all retained scores/phonetics exact. 10 isolated records, 251505 unchanged; 443/509,66 open. Next #245.
+
+P351 #245 completed 16.8 as current verification process. Three full hosted regressions on identical non-test/doc tree, 1241/1242/1249 checks and stress passed; P343 240 repeated and P349/350 30/33. 444/509;65 open. Next #246.
