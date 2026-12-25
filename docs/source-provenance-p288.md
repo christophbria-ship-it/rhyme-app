@@ -25,3 +25,5 @@ Verify the wheel hash against the PyPI JSON before installing it in an isolated 
 ## Follow-up P289
 
 [Full pronunciation reconstruction](pronunciation-provenance-p289.md) matches all raw stored extra-word pronunciations and inferred selection order using a verified matching release. The original historical environment remains uniquely unrecorded; neural inference provenance is now reproducible, not a guarantee of linguistic accuracy. Association and phrase-source concerns remain open.
+
+Follow-up [P290](association-provenance-p290.md) reproduces all 78 historical association files and 14,555 ConceptNet-tagged raw phrases using verified matching archive inputs, preserving the sole subsequent P262 metadata correction. Original historical installation versions and the independent Wiktionary/generated phrase inputs remain unresolved.

@@ -96,6 +96,7 @@ html = html.replace('<script src="api-shim.js"></script>', '<script src="config.
 html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script><script src="drafts.js"></script></body>')
 shutil.copy(os.path.join(ROOT, "data", "CMUdict-LICENSE.txt"), os.path.join(OUT, "data"))
 shutil.copy(os.path.join(ROOT, "data", "WORDFREQ-NOTICE.txt"), os.path.join(OUT, "data"))
+shutil.copy(os.path.join(ROOT, "data", "ASSOCIATION-NOTICE.txt"), os.path.join(OUT, "data"))
 html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE.txt">CMU Pronouncing Dictionary license</a>')
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()

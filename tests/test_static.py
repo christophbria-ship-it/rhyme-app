@@ -285,6 +285,8 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
         expect(page.get_by_role("main")).to_contain_text("235,851 stored frequency rows")
         expect(page.get_by_role("main")).to_contain_text("wordfreq 3.1.1")
         expect(page.get_by_role("main")).to_contain_text("115,071 model estimates")
+        expect(page.get_by_role("main")).to_contain_text("51,512 historical vocabulary entries")
+        expect(page.get_by_role("main")).to_contain_text("30,003 phrase vector rows")
         expect(page.get_by_role("main")).to_contain_text("does not make an estimate a verified dictionary reading")
         expect(page.get_by_role("link",name="g2p_en 2.1.0 release")).to_have_attribute("href","https://pypi.org/project/g2p-en/2.1.0/")
         expect(page.get_by_role("link", name="verified source revision")).to_have_attribute(
@@ -293,6 +295,7 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
             ("Packaged CMUdict notice", "CMUdict-LICENSE.txt", "Carnegie Mellon University"),
             ("Packaged WordNet notice", "WordNet-LICENSE.txt", "Princeton University"),
             ("Packaged wordfreq notice", "WORDFREQ-NOTICE.txt", "Copyright 2022 Robyn Speer"),
+            ("Packaged association notice", "ASSOCIATION-NOTICE.txt", "Luminoso Technologies, Inc."),
         ):
             page.get_by_role("link", name=name).tap()
             expect(page).to_have_url(base + "data/" + filename)
@@ -303,6 +306,8 @@ def test_source_notices_open_offline_as_documents(browser, site_url, scope):
         from pathlib import Path
         expected=(Path(ROOT)/"data/WORDFREQ-NOTICE.txt").read_text()
         assert page.evaluate("async ()=>(await fetch('data/WORDFREQ-NOTICE.txt')).text()")==expected
+        expected=(Path(ROOT)/"data/ASSOCIATION-NOTICE.txt").read_text()
+        assert page.evaluate("async ()=>(await fetch('data/ASSOCIATION-NOTICE.txt')).text()")==expected
         expect(page.get_by_role("link",name="Oxford Learner’s Dictionaries")).to_have_attribute("href","https://www.oxfordlearnersdictionaries.com/")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.get_by_role("link", name="Back to rhymes").tap()

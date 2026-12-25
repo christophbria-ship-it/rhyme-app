@@ -57,3 +57,34 @@ def test_raw_pronunciation_supplement_reproduction_p289():
     source_page = (ROOT / "static/data-sources.html").read_text()
     assert "does not make an estimate a verified dictionary reading" in source_page
     assert "model weights and initialization corpora are not distributed" in source_page
+
+
+def test_association_source_reproduction_p290():
+    p = json.loads((ROOT / "docs/association-provenance-p290.json").read_text())
+    original = p["all_artifact_hashes"]
+    current = ROOT / "data/assoc"
+    assert len(original) == p["exact_artifacts"] == 78
+    assert not p["mismatched_artifacts"]
+    assert p["vocabulary"] == p["query_rows"] == 51512
+    assert p["group_rows"] == 49928 and p["group_unique_words"] == 48728
+    assert p["phrase_rows"] == 30003
+    assert p["cn_old_count"] == p["cn_reproduced_count"] == 14555
+    assert p["raw_phrase_exact_given_original_non_cn_rows"] and not p["cn_missing"] and not p["cn_added"]
+    assert digest((ROOT / "data/phrases.txt").read_bytes()) == p["raw_phrase_sha256"]
+    assert all(p["wordnet_verified_members"].values()) and len(p["wordnet_verified_members"]) == 11
+    assert len(p["current_assoc_delta"]) == 1 and "p-AH.json" in p["current_assoc_delta"]
+    assert set(original) == {f.name for f in current.iterdir() if f.is_file()}
+    for name, hashes in original.items():
+        assert hashes["original"] == hashes["reproduced"]
+        assert digest((current / name).read_bytes()) == p["current_assoc_delta"].get(name, {}).get("current", hashes["original"])
+    phrase = [row for row in json.loads((current/"p-AH.json").read_text()) if row[0] == "good-for-nothing"]
+    assert phrase == [["good-for-nothing", "G UH2 D F ER0 N AH1 TH IH0 NG", "wikt"]]
+    notice = (ROOT / "data/ASSOCIATION-NOTICE.txt").read_bytes()
+    assert digest(notice) == "372c65d75e53f47964ac701a8676331d3d9d24fbab8ed6b4adb6883603152f9a"
+    upstream = notice.split(b"===== BEGIN UPSTREAM NUMBERBATCH LICENSE =====\n", 1)[1].split(
+        b"\n===== END UPSTREAM NUMBERBATCH LICENSE =====", 1)[0]
+    assert digest(upstream) == "80fe44b88a5d698f179e8928c5af9f94b59026170ca7ac0419ee415a65466508"
+    for value in (b"Luminoso Technologies, Inc.", b"Creative\nCommons Attribution-ShareAlike 4.0",
+                  b"do not license the application's software", p["source_hashes"]["glove"].encode(),
+                  p["source_hashes"]["numberbatch"].encode()):
+        assert value in notice

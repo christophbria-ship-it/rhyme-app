@@ -22,3 +22,5 @@ Install the two SHA-verified wheels and their dependencies in an isolated audit 
 `tools/audit_pronunciation_provenance.py --wordfreq-wheel PATH_TO_WHEEL --g2p-wheel PATH_TO_WHEEL --nltk-data PATH_TO_NLTK_DATA --output REPORT.json`
 
 The tool reuses the original pure rule function, not the original script's import-time writing/generation behavior; it calls the released model directly to recreate every raw row in memory and only writes an evidence report. No data file, product dependency or app model is changed. It checks source/model hashes, installed release member bytes, exact raw output bytes, omissions and mismatches. P251/P288's residual association, phrase-source and broader data-licensing concerns remain open.
+
+Follow-up [P290](association-provenance-p290.md) reproduces all 78 historical association files and 14,555 ConceptNet-tagged raw phrases using verified matching archive inputs, preserving the sole subsequent P262 metadata correction. Original historical installation versions and the independent Wiktionary/generated phrase inputs remain unresolved.

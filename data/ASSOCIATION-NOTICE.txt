@@ -1,0 +1,54 @@
+Related-word association dataset attribution and license
+
+The distributed blended association data contains semantic vectors from
+ConceptNet Numberbatch 19.08, developed at Luminoso Technologies, Inc.
+It also uses Stanford GloVe 6B 100-dimensional vectors, as distributed by
+Gensim. The combined vector dataset has been selected, normalized, blended
+with weights 0.4/0.6, projected to 64 dimensions, quantized to signed
+8-bit values, regrouped by rhyme vowel, and augmented with neighbor IDs
+and phrase vectors. We distribute the transformed Numberbatch-containing
+association vector data and Numberbatch-derived term subset under Creative
+Commons Attribution-ShareAlike 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+The GloVe input is offered under PDDL 1.0:
+https://opendatacommons.org/licenses/pddl/1-0/
+These data terms do not license the application's software or independently
+sourced Wiktionary and generated phrase content.
+
+Sources: https://nlp.stanford.edu/projects/glove/
+https://github.com/piskvorky/gensim-data/blob/bd93f51f7536dbf84f194cd8a81c0644b7b95b41/list.json
+https://github.com/commonsense/conceptnet-numberbatch/blob/5559f04ccc9f6ff54684901f6ce99efede3fedfd/README.md
+https://conceptnet.s3.amazonaws.com/downloads/2019/numberbatch/numberbatch-en-19.08.txt.gz
+Matching compressed source SHA-256:
+GloVe 4934d4708bf3d65f28fc984dbbfa18af9cbd2505d166a7258a1a957808559b43
+Numberbatch 90e57611eb71077ada9fd0b011fd0206de8ec13d035aced40b81b1a4d549c6a2
+Citation: Robyn Speer, Joshua Chin, Catherine Havasi (2017),
+ConceptNet 5.5: An Open Multilingual Graph of General Knowledge, AAAI.
+https://arxiv.org/abs/1612.03975
+
+===== BEGIN UPSTREAM NUMBERBATCH LICENSE =====
+Copyright (C) 2016 Robyn Speer (rspeer@luminoso.com) and Joshua Chin (joshuarchin@gmail.com)
+
+The data included here is released under the Creative Commons Attribution-ShareAlike
+4.0 license. See README.md for more details.
+
+The code is released under the MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===== END UPSTREAM NUMBERBATCH LICENSE =====

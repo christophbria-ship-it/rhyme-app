@@ -52,6 +52,7 @@ shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
 html = open(os.path.join(ROOT, "static", "index.html")).read()
 shutil.copy(os.path.join(ROOT, "data", "CMUdict-LICENSE.txt"), os.path.join(OUT, "data"))
 shutil.copy(os.path.join(ROOT, "data", "WORDFREQ-NOTICE.txt"), os.path.join(OUT, "data"))
+shutil.copy(os.path.join(ROOT, "data", "ASSOCIATION-NOTICE.txt"), os.path.join(OUT, "data"))
 html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE.txt">CMU Pronouncing Dictionary license</a>')
 install_slot = "<!-- static-install-metadata -->"
 if html.count(install_slot) != 1:
