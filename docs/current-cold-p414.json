@@ -1,0 +1,74 @@
+{
+  "browser": "158.0.8127.18",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "protocol": "Fresh Chromium 360 CSS px, 4x host CPU emulation, loopback server with no network throttle; elapsed navigation-to-verified input and first result two-frame paint opportunity, not physical A16 measurements.",
+  "rows": [
+    {
+      "trial": 1,
+      "format": "static",
+      "page_errors": [],
+      "input_ms": 1180.8,
+      "outcome": "done",
+      "result_frame_ms": 9877,
+      "rows": 32,
+      "viewport": 360,
+      "scroll_width": 360
+    },
+    {
+      "trial": 1,
+      "format": "phone/",
+      "page_errors": [],
+      "input_ms": 1902,
+      "outcome": "done",
+      "result_frame_ms": 9118.7,
+      "rows": 32,
+      "viewport": 360,
+      "scroll_width": 360
+    },
+    {
+      "trial": 2,
+      "format": "static",
+      "page_errors": [],
+      "input_ms": 945.3,
+      "outcome": "done",
+      "result_frame_ms": 9099.7,
+      "rows": 32,
+      "viewport": 360,
+      "scroll_width": 360
+    },
+    {
+      "trial": 2,
+      "format": "phone/",
+      "page_errors": [],
+      "input_ms": 1599.6,
+      "outcome": "done",
+      "result_frame_ms": 7605.7,
+      "rows": 32,
+      "viewport": 360,
+      "scroll_width": 360
+    },
+    {
+      "trial": 3,
+      "format": "static",
+      "page_errors": [],
+      "input_ms": 922.4,
+      "outcome": "done",
+      "result_frame_ms": 8051.6,
+      "rows": 32,
+      "viewport": 360,
+      "scroll_width": 360
+    },
+    {
+      "trial": 3,
+      "format": "phone/",
+      "page_errors": [],
+      "input_ms": 1680.4,
+      "outcome": "done",
+      "result_frame_ms": 8362.2,
+      "rows": 32,
+      "viewport": 360,
+      "scroll_width": 360
+    }
+  ]
+}
