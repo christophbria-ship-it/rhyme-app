@@ -1,0 +1,1842 @@
+{
+  "parent": "bc59ef7e9a87d4743ef8ee098105a497095860e7",
+  "decision": "rejected, original production source and generated site exactly restored",
+  "mechanism": "Defer legacy family posting map, derive exact grouped union from existing exact anchor posting lists on first family access. No new transfer and no changed search semantics.",
+  "fingerprint": {
+    "baseline": {
+      "info": {
+        "count": 251515,
+        "sha256": "bc0f904d9b61249ee0aaacb9c9a13f78e1b6708346cbe225bfb99a98a0c7d06b"
+      },
+      "idx": {
+        "perfect": {
+          "count": 93506,
+          "sha256": "d696de2ec326245a32fb0940a8a6d80dcfb41ccb3c3abdaffcbcdc33a6e24d3a"
+        },
+        "family": {
+          "count": 72672,
+          "sha256": "d3a0226ce3ca0e705eb3e6b4d55d039436a27de56352fb681169d3da7142a1cc"
+        },
+        "asson": {
+          "count": 4304,
+          "sha256": "cb45674621c02aa92d7740d904046ab615b90b66ae89f30d8c13cb5ea55e443a"
+        },
+        "conson": {
+          "count": 39182,
+          "sha256": "45bf54ed2430b63e5863fe16d6ec68f548007b2e01756a1e22bbc8bde5af2617"
+        },
+        "echo": {
+          "count": 225,
+          "sha256": "8ab695040695d3b7899df611c1bd7f25e04702d1957ecd792f0139ce8bbb0247"
+        }
+      },
+      "codas": {
+        "count": 4304,
+        "sha256": "b6bff79d0aa1b7b22f070e65b4d95912bbd720d967c444b8e7bf434569de4abc"
+      },
+      "words": {
+        "count": 251515,
+        "sha256": "4632c9cb281033a0ded2f3402b9d2eabf3bbf3e17f3f3ed7cff21c8a7d8c1a68"
+      },
+      "sorted": {
+        "count": 251515,
+        "sha256": "28007814b1c6315bd533fe425d96ead21481812c4846ef30c6107ac613c42741"
+      },
+      "alternate": {
+        "count": 2121,
+        "sha256": "1167ca463cc0b1e740abdc6daed613a018e33b06241ef137740677114f286723"
+      },
+      "maxWordLength": 34
+    },
+    "candidate": {
+      "info": {
+        "count": 251515,
+        "sha256": "bc0f904d9b61249ee0aaacb9c9a13f78e1b6708346cbe225bfb99a98a0c7d06b"
+      },
+      "idx": {
+        "perfect": {
+          "count": 93506,
+          "sha256": "d696de2ec326245a32fb0940a8a6d80dcfb41ccb3c3abdaffcbcdc33a6e24d3a"
+        },
+        "family": {
+          "count": 72672,
+          "sha256": "d3a0226ce3ca0e705eb3e6b4d55d039436a27de56352fb681169d3da7142a1cc"
+        },
+        "asson": {
+          "count": 4304,
+          "sha256": "cb45674621c02aa92d7740d904046ab615b90b66ae89f30d8c13cb5ea55e443a"
+        },
+        "conson": {
+          "count": 39182,
+          "sha256": "45bf54ed2430b63e5863fe16d6ec68f548007b2e01756a1e22bbc8bde5af2617"
+        },
+        "echo": {
+          "count": 225,
+          "sha256": "8ab695040695d3b7899df611c1bd7f25e04702d1957ecd792f0139ce8bbb0247"
+        }
+      },
+      "codas": {
+        "count": 4304,
+        "sha256": "b6bff79d0aa1b7b22f070e65b4d95912bbd720d967c444b8e7bf434569de4abc"
+      },
+      "words": {
+        "count": 251515,
+        "sha256": "4632c9cb281033a0ded2f3402b9d2eabf3bbf3e17f3f3ed7cff21c8a7d8c1a68"
+      },
+      "sorted": {
+        "count": 251515,
+        "sha256": "28007814b1c6315bd533fe425d96ead21481812c4846ef30c6107ac613c42741"
+      },
+      "alternate": {
+        "count": 2121,
+        "sha256": "1167ca463cc0b1e740abdc6daed613a018e33b06241ef137740677114f286723"
+      },
+      "maxWordLength": 34
+    }
+  },
+  "phases": {
+    "protocol": "Cold loopback 4x CPU proxy, three paired widths, no service worker or network throttle; GC-forced JS heap, not handset RAM.",
+    "cpu_rate": 4,
+    "word_shard_bytes": {
+      "before": {
+        "raw": 8725221,
+        "gzip": 2625694
+      },
+      "after": {
+        "raw": 8725221,
+        "gzip": 2625694
+      }
+    },
+    "rows": [
+      {
+        "width": 320,
+        "version": "before",
+        "input_ms": 1951.7000000029802,
+        "frame_ms": 7928.300000011921,
+        "used_heap": 145919660,
+        "retained_heap": 85045116,
+        "phase_metrics": {
+          "marks": {
+            "dictionary-start": 93.30000001192093,
+            "file-start:words-0.json": 93.80000001192093,
+            "file-start:words-1.json": 101,
+            "file-start:words-2.json": 102.80000001192093,
+            "file-start:words-3.json": 104.5,
+            "file-start:words-4.json": 105.6000000089407,
+            "file-start:words-5.json": 107.30000001192093,
+            "file-start:words-6.json": 108.70000000298023,
+            "file-start:words-7.json": 109.80000001192093,
+            "file-start:themes.json": 110.80000001192093,
+            "file-start:lex.json": 111.90000000596046,
+            "file-headers:words-0.json": 305.90000000596046,
+            "file-headers:words-1.json": 449.70000000298023,
+            "file-headers:words-2.json": 544.1000000089407,
+            "file-headers:words-3.json": 654.4000000059605,
+            "file-headers:words-6.json": 756.7000000029802,
+            "file-headers:words-5.json": 847.2000000029802,
+            "file-headers:words-4.json": 952.2000000029802,
+            "file-headers:words-7.json": 1100.800000011921,
+            "file-headers:themes.json": 1221.4000000059605,
+            "file-headers:lex.json": 1242.7000000029802,
+            "file-json:words-0.json": 1259.800000011921,
+            "file-json:words-1.json": 1299.800000011921,
+            "file-json:words-2.json": 1299.9000000059605,
+            "file-json:words-3.json": 1300.4000000059605,
+            "file-json:words-6.json": 1300.4000000059605,
+            "file-json:words-5.json": 1300.4000000059605,
+            "file-json:words-4.json": 1300.4000000059605,
+            "file-json:words-7.json": 1302.2000000029802,
+            "file-json:themes.json": 1302.2000000029802,
+            "file-json:lex.json": 1314.4000000059605,
+            "shards-decoded": 1314.4000000059605,
+            "index-built": 7161.70000000298,
+            "sort-start": 7161.70000000298,
+            "sort-end": 7353.5,
+            "dictionary-ready": 7367.70000000298
+          },
+          "longTasks": [
+            {
+              "start": 114.20000000298023,
+              "duration": 94
+            },
+            {
+              "start": 283.30000001192093,
+              "duration": 91
+            },
+            {
+              "start": 427.20000000298023,
+              "duration": 91
+            },
+            {
+              "start": 519,
+              "duration": 112
+            },
+            {
+              "start": 633.5,
+              "duration": 100
+            },
+            {
+              "start": 734.4000000059605,
+              "duration": 91
+            },
+            {
+              "start": 825.8000000119209,
+              "duration": 101
+            },
+            {
+              "start": 927.9000000059605,
+              "duration": 143
+            },
+            {
+              "start": 1071.300000011921,
+              "duration": 142
+            },
+            {
+              "start": 1645,
+              "duration": 91
+            },
+            {
+              "start": 2029.5,
+              "duration": 86
+            },
+            {
+              "start": 3697.5,
+              "duration": 132
+            },
+            {
+              "start": 5761.20000000298,
+              "duration": 147
+            },
+            {
+              "start": 6360.100000008941,
+              "duration": 78
+            },
+            {
+              "start": 6504.20000000298,
+              "duration": 119
+            },
+            {
+              "start": 7160.70000000298,
+              "duration": 649
+            }
+          ],
+          "rows": 32
+        },
+        "checks": [
+          {
+            "query": "forget",
+            "count": 122,
+            "digest": "536900168d5ebc6e2749e12ba327a5eb92342f5dd1de2fa5a25affa1b7f225b2"
+          },
+          {
+            "query": "does",
+            "count": 142,
+            "digest": "328cb9c404a507034203816f7fc7ae28f6e478ad8ac08fc70ec83d316385edd2"
+          },
+          {
+            "query": "row",
+            "count": 43,
+            "digest": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+          },
+          {
+            "query": "orange",
+            "count": 1638,
+            "digest": "869771c98032c084d4073d02fb42e4378c038aadee79dbb14ceb3e9a62004883"
+          },
+          {
+            "query": "warmongering",
+            "count": 535,
+            "digest": "aa19bb1d80c11d1ec3022abc323d0ea8958517a86a3f4ea5fdd1a95398a5a517"
+          },
+          {
+            "query": "pin",
+            "count": 6899,
+            "digest": "8bf9194d128d5bbabd47bc4b984f4175950b4e628fe49d18a23cfdfe07f0e5b1"
+          },
+          {
+            "query": "book",
+            "count": 740,
+            "digest": "c288a8d469b8cf2342d25d2678b4e24da885b4dafa6929ec552e2cba3d4f9b25"
+          },
+          {
+            "query": "never met",
+            "count": 1964,
+            "digest": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+          },
+          {
+            "query": "cat",
+            "count": 678,
+            "digest": "b435faa721dcb4b6455b3c3e1f9bd86906d0554f9afe4a36581a4f1a55c51786"
+          },
+          {
+            "query": "night",
+            "count": 23,
+            "digest": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+          },
+          {
+            "query": "love",
+            "count": 24,
+            "digest": "83d95f2ad1641276761d09b60ec64829a4d2cb67faf3d16aa7be4fc59aa32672"
+          },
+          {
+            "query": "forget",
+            "count": null,
+            "digest": "2d1a8d000a6874a28129b3bdfa1d4c5303593adc52246ef9d57ba2bdf11e6c84"
+          },
+          {
+            "query": "forget&verified_words=1",
+            "count": null,
+            "digest": "260adb2bb8db9a27f5f56e5f9ffb3d3e9734a8e3d14805e049894a0179f3524b"
+          },
+          {
+            "query": "orange",
+            "count": null,
+            "digest": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+          },
+          {
+            "query": "orange&verified_words=1",
+            "count": null,
+            "digest": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+          },
+          {
+            "query": "does",
+            "count": null,
+            "digest": "a49e04b373e351509fe583558d12a0f0112b79f3707931d60d9aee53ebcfc9f3"
+          },
+          {
+            "query": "does&verified_words=1",
+            "count": null,
+            "digest": "87fec033b602258ec49ff18da5da827afa42c6d87632f2fa100702a1d8495346"
+          },
+          {
+            "query": "row",
+            "count": null,
+            "digest": "0c68a30a1b9e8c5dc8e0b19fe033e10cd2971c9a8e0999243be362b501c8ec59"
+          },
+          {
+            "query": "row&verified_words=1",
+            "count": null,
+            "digest": "336fb7ea44a2595ca8636be4a7742fd4265af96fed253ffc545fb6d43f1959f5"
+          },
+          {
+            "query": "zzqxnight",
+            "count": null,
+            "digest": "18861c8d161c46cc6a8cfd24b0388554b8f8506566dc67351fd08c7d99662622"
+          },
+          {
+            "query": "zzqxnight&verified_words=1",
+            "count": null,
+            "digest": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+          },
+          {
+            "query": "love",
+            "count": null,
+            "digest": "a07682e58c372e8e9f80cf1fba4115945c355a80f9f13f4fb9927373d0e312cb"
+          },
+          {
+            "query": "love&verified_words=1",
+            "count": null,
+            "digest": "1c851d19deef7a7be53b5dcfbbd1db2d22b9189346c0f599f6bd7c867a8aa1df"
+          }
+        ],
+        "query_timings": [
+          {
+            "query": "forget",
+            "ms": 89.09999999403954
+          },
+          {
+            "query": "does",
+            "ms": 81
+          },
+          {
+            "query": "row",
+            "ms": 45.599999994039536
+          },
+          {
+            "query": "orange",
+            "ms": 989.8000000119209
+          },
+          {
+            "query": "warmongering",
+            "ms": 69.80000001192093
+          },
+          {
+            "query": "pin",
+            "ms": 1933.6000000089407
+          },
+          {
+            "query": "book",
+            "ms": 1448.5999999940395
+          },
+          {
+            "query": "never met",
+            "ms": 263.5
+          },
+          {
+            "query": "cat",
+            "ms": 590.5999999940395
+          },
+          {
+            "query": "night",
+            "ms": 216.1000000089407
+          },
+          {
+            "query": "love",
+            "ms": 428.59999999403954
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "version": "after",
+        "input_ms": 2048.9000000059605,
+        "frame_ms": 8201.90000000596,
+        "used_heap": 115837968,
+        "retained_heap": 76105484,
+        "phase_metrics": {
+          "marks": {
+            "dictionary-start": 347.40000000596046,
+            "file-start:words-0.json": 347.59999999403954,
+            "file-start:words-1.json": 354.79999999701977,
+            "file-start:words-2.json": 355.90000000596046,
+            "file-start:words-3.json": 356.79999999701977,
+            "file-start:words-4.json": 357.29999999701977,
+            "file-start:words-5.json": 357.40000000596046,
+            "file-start:words-6.json": 358.20000000298023,
+            "file-start:words-7.json": 358.29999999701977,
+            "file-start:themes.json": 360.40000000596046,
+            "file-start:lex.json": 361.70000000298023,
+            "file-headers:words-0.json": 433.20000000298023,
+            "file-headers:words-1.json": 599.4000000059605,
+            "file-headers:words-2.json": 747.0999999940395,
+            "file-headers:words-3.json": 892.7000000029802,
+            "file-headers:words-4.json": 997.2000000029802,
+            "file-headers:words-5.json": 1095,
+            "file-headers:words-6.json": 1199.9000000059605,
+            "file-json:words-0.json": 1334.7999999970198,
+            "file-headers:lex.json": 1343.7000000029802,
+            "file-headers:words-7.json": 1391.0999999940395,
+            "file-headers:themes.json": 1500.5,
+            "file-json:words-1.json": 1517.5,
+            "file-json:words-2.json": 1562.2999999970198,
+            "file-json:words-3.json": 1563.0999999940395,
+            "file-json:words-4.json": 1563.2000000029802,
+            "file-json:words-5.json": 1563.9000000059605,
+            "file-json:words-6.json": 1563.9000000059605,
+            "file-json:lex.json": 1604.2999999970198,
+            "file-json:words-7.json": 1604.4000000059605,
+            "shards-decoded": 1604.4000000059605,
+            "file-json:themes.json": 1651.9000000059605,
+            "index-built": 7437.20000000298,
+            "sort-start": 7437.20000000298,
+            "sort-end": 7673.9000000059605,
+            "dictionary-ready": 7693.20000000298
+          },
+          "longTasks": [
+            {
+              "start": 231.5,
+              "duration": 77
+            },
+            {
+              "start": 406.79999999701977,
+              "duration": 104
+            },
+            {
+              "start": 518.7000000029802,
+              "duration": 51
+            },
+            {
+              "start": 569.9000000059605,
+              "duration": 112
+            },
+            {
+              "start": 689.7999999970198,
+              "duration": 174
+            },
+            {
+              "start": 865.9000000059605,
+              "duration": 104
+            },
+            {
+              "start": 970.2999999970198,
+              "duration": 94
+            },
+            {
+              "start": 1065.7999999970198,
+              "duration": 103
+            },
+            {
+              "start": 1170,
+              "duration": 162
+            },
+            {
+              "start": 1361.0999999940395,
+              "duration": 133
+            },
+            {
+              "start": 2349.2999999970198,
+              "duration": 78
+            },
+            {
+              "start": 4651.0999999940395,
+              "duration": 120
+            },
+            {
+              "start": 4780.70000000298,
+              "duration": 87
+            },
+            {
+              "start": 4933.20000000298,
+              "duration": 138
+            },
+            {
+              "start": 5384,
+              "duration": 70
+            },
+            {
+              "start": 5962.20000000298,
+              "duration": 87
+            },
+            {
+              "start": 6158.0999999940395,
+              "duration": 211
+            },
+            {
+              "start": 6397.70000000298,
+              "duration": 52
+            },
+            {
+              "start": 7238.70000000298,
+              "duration": 70
+            },
+            {
+              "start": 7437.20000000298,
+              "duration": 683
+            }
+          ],
+          "rows": 32
+        },
+        "checks": [
+          {
+            "query": "forget",
+            "count": 122,
+            "digest": "536900168d5ebc6e2749e12ba327a5eb92342f5dd1de2fa5a25affa1b7f225b2"
+          },
+          {
+            "query": "does",
+            "count": 142,
+            "digest": "328cb9c404a507034203816f7fc7ae28f6e478ad8ac08fc70ec83d316385edd2"
+          },
+          {
+            "query": "row",
+            "count": 43,
+            "digest": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+          },
+          {
+            "query": "orange",
+            "count": 1638,
+            "digest": "869771c98032c084d4073d02fb42e4378c038aadee79dbb14ceb3e9a62004883"
+          },
+          {
+            "query": "warmongering",
+            "count": 535,
+            "digest": "aa19bb1d80c11d1ec3022abc323d0ea8958517a86a3f4ea5fdd1a95398a5a517"
+          },
+          {
+            "query": "pin",
+            "count": 6899,
+            "digest": "8bf9194d128d5bbabd47bc4b984f4175950b4e628fe49d18a23cfdfe07f0e5b1"
+          },
+          {
+            "query": "book",
+            "count": 740,
+            "digest": "c288a8d469b8cf2342d25d2678b4e24da885b4dafa6929ec552e2cba3d4f9b25"
+          },
+          {
+            "query": "never met",
+            "count": 1964,
+            "digest": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+          },
+          {
+            "query": "cat",
+            "count": 678,
+            "digest": "b435faa721dcb4b6455b3c3e1f9bd86906d0554f9afe4a36581a4f1a55c51786"
+          },
+          {
+            "query": "night",
+            "count": 23,
+            "digest": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+          },
+          {
+            "query": "love",
+            "count": 24,
+            "digest": "83d95f2ad1641276761d09b60ec64829a4d2cb67faf3d16aa7be4fc59aa32672"
+          },
+          {
+            "query": "forget",
+            "count": null,
+            "digest": "2d1a8d000a6874a28129b3bdfa1d4c5303593adc52246ef9d57ba2bdf11e6c84"
+          },
+          {
+            "query": "forget&verified_words=1",
+            "count": null,
+            "digest": "260adb2bb8db9a27f5f56e5f9ffb3d3e9734a8e3d14805e049894a0179f3524b"
+          },
+          {
+            "query": "orange",
+            "count": null,
+            "digest": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+          },
+          {
+            "query": "orange&verified_words=1",
+            "count": null,
+            "digest": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+          },
+          {
+            "query": "does",
+            "count": null,
+            "digest": "a49e04b373e351509fe583558d12a0f0112b79f3707931d60d9aee53ebcfc9f3"
+          },
+          {
+            "query": "does&verified_words=1",
+            "count": null,
+            "digest": "87fec033b602258ec49ff18da5da827afa42c6d87632f2fa100702a1d8495346"
+          },
+          {
+            "query": "row",
+            "count": null,
+            "digest": "0c68a30a1b9e8c5dc8e0b19fe033e10cd2971c9a8e0999243be362b501c8ec59"
+          },
+          {
+            "query": "row&verified_words=1",
+            "count": null,
+            "digest": "336fb7ea44a2595ca8636be4a7742fd4265af96fed253ffc545fb6d43f1959f5"
+          },
+          {
+            "query": "zzqxnight",
+            "count": null,
+            "digest": "18861c8d161c46cc6a8cfd24b0388554b8f8506566dc67351fd08c7d99662622"
+          },
+          {
+            "query": "zzqxnight&verified_words=1",
+            "count": null,
+            "digest": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+          },
+          {
+            "query": "love",
+            "count": null,
+            "digest": "a07682e58c372e8e9f80cf1fba4115945c355a80f9f13f4fb9927373d0e312cb"
+          },
+          {
+            "query": "love&verified_words=1",
+            "count": null,
+            "digest": "1c851d19deef7a7be53b5dcfbbd1db2d22b9189346c0f599f6bd7c867a8aa1df"
+          }
+        ],
+        "query_timings": [
+          {
+            "query": "forget",
+            "ms": 79.1000000089407
+          },
+          {
+            "query": "does",
+            "ms": 66.40000000596046
+          },
+          {
+            "query": "row",
+            "ms": 22.099999994039536
+          },
+          {
+            "query": "orange",
+            "ms": 863.2999999970198
+          },
+          {
+            "query": "warmongering",
+            "ms": 75.29999999701977
+          },
+          {
+            "query": "pin",
+            "ms": 1825.4000000059605
+          },
+          {
+            "query": "book",
+            "ms": 2544.7999999970198
+          },
+          {
+            "query": "never met",
+            "ms": 516.5999999940395
+          },
+          {
+            "query": "cat",
+            "ms": 488.3999999910593
+          },
+          {
+            "query": "night",
+            "ms": 218.8999999910593
+          },
+          {
+            "query": "love",
+            "ms": 1465.1000000089407
+          }
+        ]
+      },
+      {
+        "width": 360,
+        "version": "after",
+        "input_ms": 1995.5,
+        "frame_ms": 9015.60000000894,
+        "used_heap": 118355828,
+        "retained_heap": 76114292,
+        "phase_metrics": {
+          "marks": {
+            "dictionary-start": 216.70000000298023,
+            "file-start:words-0.json": 217.79999999701977,
+            "file-start:words-1.json": 223.6000000089407,
+            "file-start:words-2.json": 225.5,
+            "file-start:words-3.json": 226.29999999701977,
+            "file-start:words-4.json": 227.5,
+            "file-start:words-5.json": 227.70000000298023,
+            "file-start:words-6.json": 228.6000000089407,
+            "file-start:words-7.json": 229.79999999701977,
+            "file-start:themes.json": 231.40000000596046,
+            "file-start:lex.json": 232.70000000298023,
+            "file-headers:words-0.json": 301.20000000298023,
+            "file-headers:words-1.json": 401.5,
+            "file-headers:words-3.json": 550.1000000089407,
+            "file-headers:words-5.json": 665.6000000089407,
+            "file-headers:words-2.json": 793.6000000089407,
+            "file-headers:words-4.json": 904.2999999970198,
+            "file-headers:words-6.json": 1011.2999999970198,
+            "file-json:words-0.json": 1292.9000000059605,
+            "file-json:words-1.json": 1293.9000000059605,
+            "file-headers:words-7.json": 1317.7999999970198,
+            "file-headers:themes.json": 1441.5,
+            "file-headers:lex.json": 1464.9000000059605,
+            "file-json:words-3.json": 1489.1000000089407,
+            "file-json:words-5.json": 1523.9000000059605,
+            "file-json:words-2.json": 1524,
+            "file-json:words-4.json": 1524,
+            "file-json:words-6.json": 1525.5,
+            "file-json:words-7.json": 1528.1000000089407,
+            "file-json:themes.json": 1528.2000000029802,
+            "file-json:lex.json": 1586.7000000029802,
+            "shards-decoded": 1586.7000000029802,
+            "index-built": 8156.600000008941,
+            "sort-start": 8156.600000008941,
+            "sort-end": 8390,
+            "dictionary-ready": 8406.10000000894
+          },
+          "longTasks": [
+            {
+              "start": 86,
+              "duration": 68
+            },
+            {
+              "start": 280.20000000298023,
+              "duration": 92
+            },
+            {
+              "start": 378.90000000596046,
+              "duration": 95
+            },
+            {
+              "start": 527.6000000089407,
+              "duration": 105
+            },
+            {
+              "start": 643.9000000059605,
+              "duration": 118
+            },
+            {
+              "start": 764.1000000089407,
+              "duration": 116
+            },
+            {
+              "start": 881.4000000059605,
+              "duration": 107
+            },
+            {
+              "start": 988.9000000059605,
+              "duration": 300
+            },
+            {
+              "start": 1293.9000000059605,
+              "duration": 138
+            },
+            {
+              "start": 2102.2999999970198,
+              "duration": 384
+            },
+            {
+              "start": 3192.6000000089407,
+              "duration": 59
+            },
+            {
+              "start": 5927.600000008941,
+              "duration": 51
+            },
+            {
+              "start": 5979,
+              "duration": 68
+            },
+            {
+              "start": 6067.20000000298,
+              "duration": 124
+            },
+            {
+              "start": 7174.4000000059605,
+              "duration": 103
+            },
+            {
+              "start": 7278,
+              "duration": 79
+            },
+            {
+              "start": 7810.100000008941,
+              "duration": 155
+            },
+            {
+              "start": 8148.9000000059605,
+              "duration": 779
+            }
+          ],
+          "rows": 32
+        },
+        "checks": [
+          {
+            "query": "forget",
+            "count": 122,
+            "digest": "536900168d5ebc6e2749e12ba327a5eb92342f5dd1de2fa5a25affa1b7f225b2"
+          },
+          {
+            "query": "does",
+            "count": 142,
+            "digest": "328cb9c404a507034203816f7fc7ae28f6e478ad8ac08fc70ec83d316385edd2"
+          },
+          {
+            "query": "row",
+            "count": 43,
+            "digest": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+          },
+          {
+            "query": "orange",
+            "count": 1638,
+            "digest": "869771c98032c084d4073d02fb42e4378c038aadee79dbb14ceb3e9a62004883"
+          },
+          {
+            "query": "warmongering",
+            "count": 535,
+            "digest": "aa19bb1d80c11d1ec3022abc323d0ea8958517a86a3f4ea5fdd1a95398a5a517"
+          },
+          {
+            "query": "pin",
+            "count": 6899,
+            "digest": "8bf9194d128d5bbabd47bc4b984f4175950b4e628fe49d18a23cfdfe07f0e5b1"
+          },
+          {
+            "query": "book",
+            "count": 740,
+            "digest": "c288a8d469b8cf2342d25d2678b4e24da885b4dafa6929ec552e2cba3d4f9b25"
+          },
+          {
+            "query": "never met",
+            "count": 1964,
+            "digest": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+          },
+          {
+            "query": "cat",
+            "count": 678,
+            "digest": "b435faa721dcb4b6455b3c3e1f9bd86906d0554f9afe4a36581a4f1a55c51786"
+          },
+          {
+            "query": "night",
+            "count": 23,
+            "digest": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+          },
+          {
+            "query": "love",
+            "count": 24,
+            "digest": "83d95f2ad1641276761d09b60ec64829a4d2cb67faf3d16aa7be4fc59aa32672"
+          },
+          {
+            "query": "forget",
+            "count": null,
+            "digest": "2d1a8d000a6874a28129b3bdfa1d4c5303593adc52246ef9d57ba2bdf11e6c84"
+          },
+          {
+            "query": "forget&verified_words=1",
+            "count": null,
+            "digest": "260adb2bb8db9a27f5f56e5f9ffb3d3e9734a8e3d14805e049894a0179f3524b"
+          },
+          {
+            "query": "orange",
+            "count": null,
+            "digest": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+          },
+          {
+            "query": "orange&verified_words=1",
+            "count": null,
+            "digest": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+          },
+          {
+            "query": "does",
+            "count": null,
+            "digest": "a49e04b373e351509fe583558d12a0f0112b79f3707931d60d9aee53ebcfc9f3"
+          },
+          {
+            "query": "does&verified_words=1",
+            "count": null,
+            "digest": "87fec033b602258ec49ff18da5da827afa42c6d87632f2fa100702a1d8495346"
+          },
+          {
+            "query": "row",
+            "count": null,
+            "digest": "0c68a30a1b9e8c5dc8e0b19fe033e10cd2971c9a8e0999243be362b501c8ec59"
+          },
+          {
+            "query": "row&verified_words=1",
+            "count": null,
+            "digest": "336fb7ea44a2595ca8636be4a7742fd4265af96fed253ffc545fb6d43f1959f5"
+          },
+          {
+            "query": "zzqxnight",
+            "count": null,
+            "digest": "18861c8d161c46cc6a8cfd24b0388554b8f8506566dc67351fd08c7d99662622"
+          },
+          {
+            "query": "zzqxnight&verified_words=1",
+            "count": null,
+            "digest": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+          },
+          {
+            "query": "love",
+            "count": null,
+            "digest": "a07682e58c372e8e9f80cf1fba4115945c355a80f9f13f4fb9927373d0e312cb"
+          },
+          {
+            "query": "love&verified_words=1",
+            "count": null,
+            "digest": "1c851d19deef7a7be53b5dcfbbd1db2d22b9189346c0f599f6bd7c867a8aa1df"
+          }
+        ],
+        "query_timings": [
+          {
+            "query": "forget",
+            "ms": 75.19999998807907
+          },
+          {
+            "query": "does",
+            "ms": 81.20000000298023
+          },
+          {
+            "query": "row",
+            "ms": 41.1000000089407
+          },
+          {
+            "query": "orange",
+            "ms": 1011.0999999940395
+          },
+          {
+            "query": "warmongering",
+            "ms": 75.80000001192093
+          },
+          {
+            "query": "pin",
+            "ms": 1476.0999999940395
+          },
+          {
+            "query": "book",
+            "ms": 1593.2999999970198
+          },
+          {
+            "query": "never met",
+            "ms": 272.20000000298023
+          },
+          {
+            "query": "cat",
+            "ms": 469.09999999403954
+          },
+          {
+            "query": "night",
+            "ms": 194
+          },
+          {
+            "query": "love",
+            "ms": 1613.5999999940395
+          }
+        ]
+      },
+      {
+        "width": 360,
+        "version": "before",
+        "input_ms": 1852.7999999970198,
+        "frame_ms": 7639.5999999940395,
+        "used_heap": 128134536,
+        "retained_heap": 85041648,
+        "phase_metrics": {
+          "marks": {
+            "dictionary-start": 204.69999998807907,
+            "file-start:words-0.json": 204.8999999910593,
+            "file-start:words-1.json": 206.19999998807907,
+            "file-start:words-2.json": 206.3999999910593,
+            "file-start:words-3.json": 206.5,
+            "file-start:words-4.json": 206.5,
+            "file-start:words-5.json": 206.69999998807907,
+            "file-start:words-6.json": 206.8999999910593,
+            "file-start:words-7.json": 207,
+            "file-start:themes.json": 207.09999999403954,
+            "file-start:lex.json": 207.3999999910593,
+            "file-headers:words-0.json": 279.19999998807907,
+            "file-headers:words-1.json": 416.09999999403954,
+            "file-headers:words-2.json": 519.2999999970198,
+            "file-headers:words-3.json": 611.8999999910593,
+            "file-headers:words-4.json": 714.1999999880791,
+            "file-headers:words-5.json": 804.5999999940395,
+            "file-json:words-0.json": 891.6999999880791,
+            "file-headers:words-6.json": 943.6999999880791,
+            "file-json:words-1.json": 1048.8999999910593,
+            "file-json:words-2.json": 1048.8999999910593,
+            "file-json:words-3.json": 1048.8999999910593,
+            "file-json:words-4.json": 1049,
+            "file-json:words-5.json": 1049,
+            "file-headers:words-7.json": 1081.199999988079,
+            "file-headers:themes.json": 1181.699999988079,
+            "file-headers:lex.json": 1238.699999988079,
+            "file-json:words-6.json": 1255.199999988079,
+            "file-json:words-7.json": 1338.5999999940395,
+            "file-json:themes.json": 1338.5999999940395,
+            "file-json:lex.json": 1353,
+            "shards-decoded": 1353,
+            "index-built": 7014.0999999940395,
+            "sort-start": 7015.199999988079,
+            "sort-end": 7171.5999999940395,
+            "dictionary-ready": 7185.899999991059
+          },
+          "longTasks": [
+            {
+              "start": 95.19999998807907,
+              "duration": 64
+            },
+            {
+              "start": 240.09999999403954,
+              "duration": 92
+            },
+            {
+              "start": 385.8999999910593,
+              "duration": 101
+            },
+            {
+              "start": 492.09999999403954,
+              "duration": 98
+            },
+            {
+              "start": 591,
+              "duration": 102
+            },
+            {
+              "start": 693.5,
+              "duration": 79
+            },
+            {
+              "start": 772.7999999970198,
+              "duration": 110
+            },
+            {
+              "start": 892.3999999910593,
+              "duration": 153
+            },
+            {
+              "start": 1049,
+              "duration": 127
+            },
+            {
+              "start": 1549.3999999910593,
+              "duration": 97
+            },
+            {
+              "start": 2083.8999999910593,
+              "duration": 69
+            },
+            {
+              "start": 3562.2999999970198,
+              "duration": 143
+            },
+            {
+              "start": 3705.2999999970198,
+              "duration": 60
+            },
+            {
+              "start": 5628.5999999940395,
+              "duration": 115
+            },
+            {
+              "start": 6440,
+              "duration": 109
+            },
+            {
+              "start": 7009.5999999940395,
+              "duration": 552
+            }
+          ],
+          "rows": 32
+        },
+        "checks": [
+          {
+            "query": "forget",
+            "count": 122,
+            "digest": "536900168d5ebc6e2749e12ba327a5eb92342f5dd1de2fa5a25affa1b7f225b2"
+          },
+          {
+            "query": "does",
+            "count": 142,
+            "digest": "328cb9c404a507034203816f7fc7ae28f6e478ad8ac08fc70ec83d316385edd2"
+          },
+          {
+            "query": "row",
+            "count": 43,
+            "digest": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+          },
+          {
+            "query": "orange",
+            "count": 1638,
+            "digest": "869771c98032c084d4073d02fb42e4378c038aadee79dbb14ceb3e9a62004883"
+          },
+          {
+            "query": "warmongering",
+            "count": 535,
+            "digest": "aa19bb1d80c11d1ec3022abc323d0ea8958517a86a3f4ea5fdd1a95398a5a517"
+          },
+          {
+            "query": "pin",
+            "count": 6899,
+            "digest": "8bf9194d128d5bbabd47bc4b984f4175950b4e628fe49d18a23cfdfe07f0e5b1"
+          },
+          {
+            "query": "book",
+            "count": 740,
+            "digest": "c288a8d469b8cf2342d25d2678b4e24da885b4dafa6929ec552e2cba3d4f9b25"
+          },
+          {
+            "query": "never met",
+            "count": 1964,
+            "digest": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+          },
+          {
+            "query": "cat",
+            "count": 678,
+            "digest": "b435faa721dcb4b6455b3c3e1f9bd86906d0554f9afe4a36581a4f1a55c51786"
+          },
+          {
+            "query": "night",
+            "count": 23,
+            "digest": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+          },
+          {
+            "query": "love",
+            "count": 24,
+            "digest": "83d95f2ad1641276761d09b60ec64829a4d2cb67faf3d16aa7be4fc59aa32672"
+          },
+          {
+            "query": "forget",
+            "count": null,
+            "digest": "2d1a8d000a6874a28129b3bdfa1d4c5303593adc52246ef9d57ba2bdf11e6c84"
+          },
+          {
+            "query": "forget&verified_words=1",
+            "count": null,
+            "digest": "260adb2bb8db9a27f5f56e5f9ffb3d3e9734a8e3d14805e049894a0179f3524b"
+          },
+          {
+            "query": "orange",
+            "count": null,
+            "digest": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+          },
+          {
+            "query": "orange&verified_words=1",
+            "count": null,
+            "digest": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+          },
+          {
+            "query": "does",
+            "count": null,
+            "digest": "a49e04b373e351509fe583558d12a0f0112b79f3707931d60d9aee53ebcfc9f3"
+          },
+          {
+            "query": "does&verified_words=1",
+            "count": null,
+            "digest": "87fec033b602258ec49ff18da5da827afa42c6d87632f2fa100702a1d8495346"
+          },
+          {
+            "query": "row",
+            "count": null,
+            "digest": "0c68a30a1b9e8c5dc8e0b19fe033e10cd2971c9a8e0999243be362b501c8ec59"
+          },
+          {
+            "query": "row&verified_words=1",
+            "count": null,
+            "digest": "336fb7ea44a2595ca8636be4a7742fd4265af96fed253ffc545fb6d43f1959f5"
+          },
+          {
+            "query": "zzqxnight",
+            "count": null,
+            "digest": "18861c8d161c46cc6a8cfd24b0388554b8f8506566dc67351fd08c7d99662622"
+          },
+          {
+            "query": "zzqxnight&verified_words=1",
+            "count": null,
+            "digest": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+          },
+          {
+            "query": "love",
+            "count": null,
+            "digest": "a07682e58c372e8e9f80cf1fba4115945c355a80f9f13f4fb9927373d0e312cb"
+          },
+          {
+            "query": "love&verified_words=1",
+            "count": null,
+            "digest": "1c851d19deef7a7be53b5dcfbbd1db2d22b9189346c0f599f6bd7c867a8aa1df"
+          }
+        ],
+        "query_timings": [
+          {
+            "query": "forget",
+            "ms": 64.29999999701977
+          },
+          {
+            "query": "does",
+            "ms": 77
+          },
+          {
+            "query": "row",
+            "ms": 44.20000000298023
+          },
+          {
+            "query": "orange",
+            "ms": 988.0999999940395
+          },
+          {
+            "query": "warmongering",
+            "ms": 72.3999999910593
+          },
+          {
+            "query": "pin",
+            "ms": 1801.7999999970198
+          },
+          {
+            "query": "book",
+            "ms": 1496.5
+          },
+          {
+            "query": "never met",
+            "ms": 275.90000000596046
+          },
+          {
+            "query": "cat",
+            "ms": 533.5
+          },
+          {
+            "query": "night",
+            "ms": 254.70000000298023
+          },
+          {
+            "query": "love",
+            "ms": 441.8999999910593
+          }
+        ]
+      },
+      {
+        "width": 412,
+        "version": "before",
+        "input_ms": 2127,
+        "frame_ms": 10563.10000000894,
+        "used_heap": 140968656,
+        "retained_heap": 85054536,
+        "phase_metrics": {
+          "marks": {
+            "dictionary-start": 227.70000000298023,
+            "file-start:words-0.json": 228.5,
+            "file-start:words-1.json": 234.79999999701977,
+            "file-start:words-2.json": 235.70000000298023,
+            "file-start:words-3.json": 236.6000000089407,
+            "file-start:words-4.json": 238.1000000089407,
+            "file-start:words-5.json": 240.20000000298023,
+            "file-start:words-6.json": 242.20000000298023,
+            "file-start:words-7.json": 243.5,
+            "file-start:themes.json": 244.6000000089407,
+            "file-start:lex.json": 245.90000000596046,
+            "file-headers:words-0.json": 313.79999999701977,
+            "file-headers:words-1.json": 508.6000000089407,
+            "file-headers:words-2.json": 650,
+            "file-headers:words-3.json": 790.4000000059605,
+            "file-json:words-0.json": 892.2000000029802,
+            "file-json:words-1.json": 892.5,
+            "file-headers:words-6.json": 924.2000000029802,
+            "file-headers:words-7.json": 1032.9000000059605,
+            "file-headers:words-5.json": 1154.2999999970198,
+            "file-headers:words-4.json": 1308.7999999970198,
+            "file-json:words-2.json": 1488.6000000089407,
+            "file-json:words-3.json": 1488.7000000029802,
+            "file-headers:themes.json": 1496.9000000059605,
+            "file-headers:lex.json": 1525.7999999970198,
+            "file-json:words-6.json": 1602.6000000089407,
+            "file-json:words-7.json": 1603.5,
+            "file-json:words-5.json": 1605.9000000059605,
+            "file-json:words-4.json": 1605.9000000059605,
+            "file-json:themes.json": 1606.7999999970198,
+            "file-json:lex.json": 1623.2999999970198,
+            "shards-decoded": 1623.2999999970198,
+            "index-built": 9526.29999999702,
+            "sort-start": 9526.29999999702,
+            "sort-end": 9874.20000000298,
+            "dictionary-ready": 9887.5
+          },
+          "longTasks": [
+            {
+              "start": 100.70000000298023,
+              "duration": 64
+            },
+            {
+              "start": 283,
+              "duration": 183
+            },
+            {
+              "start": 473,
+              "duration": 121
+            },
+            {
+              "start": 616.7000000029802,
+              "duration": 137
+            },
+            {
+              "start": 763.2000000029802,
+              "duration": 126
+            },
+            {
+              "start": 892.5,
+              "duration": 111
+            },
+            {
+              "start": 1006.2000000029802,
+              "duration": 119
+            },
+            {
+              "start": 1128.4000000059605,
+              "duration": 157
+            },
+            {
+              "start": 1286.6000000089407,
+              "duration": 157
+            },
+            {
+              "start": 2443.9000000059605,
+              "duration": 70
+            },
+            {
+              "start": 2622.9000000059605,
+              "duration": 92
+            },
+            {
+              "start": 2989.6000000089407,
+              "duration": 89
+            },
+            {
+              "start": 4416.5,
+              "duration": 70
+            },
+            {
+              "start": 5185.79999999702,
+              "duration": 129
+            },
+            {
+              "start": 5319.70000000298,
+              "duration": 53
+            },
+            {
+              "start": 5663.600000008941,
+              "duration": 54
+            },
+            {
+              "start": 6431.4000000059605,
+              "duration": 223
+            },
+            {
+              "start": 8011.79999999702,
+              "duration": 68
+            },
+            {
+              "start": 8218.29999999702,
+              "duration": 172
+            },
+            {
+              "start": 8529.5,
+              "duration": 160
+            },
+            {
+              "start": 8689.70000000298,
+              "duration": 63
+            },
+            {
+              "start": 8826.10000000894,
+              "duration": 51
+            },
+            {
+              "start": 9526.10000000894,
+              "duration": 902
+            }
+          ],
+          "rows": 32
+        },
+        "checks": [
+          {
+            "query": "forget",
+            "count": 122,
+            "digest": "536900168d5ebc6e2749e12ba327a5eb92342f5dd1de2fa5a25affa1b7f225b2"
+          },
+          {
+            "query": "does",
+            "count": 142,
+            "digest": "328cb9c404a507034203816f7fc7ae28f6e478ad8ac08fc70ec83d316385edd2"
+          },
+          {
+            "query": "row",
+            "count": 43,
+            "digest": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+          },
+          {
+            "query": "orange",
+            "count": 1638,
+            "digest": "869771c98032c084d4073d02fb42e4378c038aadee79dbb14ceb3e9a62004883"
+          },
+          {
+            "query": "warmongering",
+            "count": 535,
+            "digest": "aa19bb1d80c11d1ec3022abc323d0ea8958517a86a3f4ea5fdd1a95398a5a517"
+          },
+          {
+            "query": "pin",
+            "count": 6899,
+            "digest": "8bf9194d128d5bbabd47bc4b984f4175950b4e628fe49d18a23cfdfe07f0e5b1"
+          },
+          {
+            "query": "book",
+            "count": 740,
+            "digest": "c288a8d469b8cf2342d25d2678b4e24da885b4dafa6929ec552e2cba3d4f9b25"
+          },
+          {
+            "query": "never met",
+            "count": 1964,
+            "digest": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+          },
+          {
+            "query": "cat",
+            "count": 678,
+            "digest": "b435faa721dcb4b6455b3c3e1f9bd86906d0554f9afe4a36581a4f1a55c51786"
+          },
+          {
+            "query": "night",
+            "count": 23,
+            "digest": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+          },
+          {
+            "query": "love",
+            "count": 24,
+            "digest": "83d95f2ad1641276761d09b60ec64829a4d2cb67faf3d16aa7be4fc59aa32672"
+          },
+          {
+            "query": "forget",
+            "count": null,
+            "digest": "2d1a8d000a6874a28129b3bdfa1d4c5303593adc52246ef9d57ba2bdf11e6c84"
+          },
+          {
+            "query": "forget&verified_words=1",
+            "count": null,
+            "digest": "260adb2bb8db9a27f5f56e5f9ffb3d3e9734a8e3d14805e049894a0179f3524b"
+          },
+          {
+            "query": "orange",
+            "count": null,
+            "digest": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+          },
+          {
+            "query": "orange&verified_words=1",
+            "count": null,
+            "digest": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+          },
+          {
+            "query": "does",
+            "count": null,
+            "digest": "a49e04b373e351509fe583558d12a0f0112b79f3707931d60d9aee53ebcfc9f3"
+          },
+          {
+            "query": "does&verified_words=1",
+            "count": null,
+            "digest": "87fec033b602258ec49ff18da5da827afa42c6d87632f2fa100702a1d8495346"
+          },
+          {
+            "query": "row",
+            "count": null,
+            "digest": "0c68a30a1b9e8c5dc8e0b19fe033e10cd2971c9a8e0999243be362b501c8ec59"
+          },
+          {
+            "query": "row&verified_words=1",
+            "count": null,
+            "digest": "336fb7ea44a2595ca8636be4a7742fd4265af96fed253ffc545fb6d43f1959f5"
+          },
+          {
+            "query": "zzqxnight",
+            "count": null,
+            "digest": "18861c8d161c46cc6a8cfd24b0388554b8f8506566dc67351fd08c7d99662622"
+          },
+          {
+            "query": "zzqxnight&verified_words=1",
+            "count": null,
+            "digest": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+          },
+          {
+            "query": "love",
+            "count": null,
+            "digest": "a07682e58c372e8e9f80cf1fba4115945c355a80f9f13f4fb9927373d0e312cb"
+          },
+          {
+            "query": "love&verified_words=1",
+            "count": null,
+            "digest": "1c851d19deef7a7be53b5dcfbbd1db2d22b9189346c0f599f6bd7c867a8aa1df"
+          }
+        ],
+        "query_timings": [
+          {
+            "query": "forget",
+            "ms": 97
+          },
+          {
+            "query": "does",
+            "ms": 62.400000005960464
+          },
+          {
+            "query": "row",
+            "ms": 43.29999999701977
+          },
+          {
+            "query": "orange",
+            "ms": 938.2000000029802
+          },
+          {
+            "query": "warmongering",
+            "ms": 70.19999998807907
+          },
+          {
+            "query": "pin",
+            "ms": 1976.2000000029802
+          },
+          {
+            "query": "book",
+            "ms": 1827.7999999970198
+          },
+          {
+            "query": "never met",
+            "ms": 281.90000000596046
+          },
+          {
+            "query": "cat",
+            "ms": 586.4000000059605
+          },
+          {
+            "query": "night",
+            "ms": 207.5
+          },
+          {
+            "query": "love",
+            "ms": 482.09999999403954
+          }
+        ]
+      },
+      {
+        "width": 412,
+        "version": "after",
+        "input_ms": 2390.1000000089407,
+        "frame_ms": 8611.90000000596,
+        "used_heap": 129694744,
+        "retained_heap": 76107404,
+        "phase_metrics": {
+          "marks": {
+            "dictionary-start": 231.29999999701977,
+            "file-start:words-0.json": 232.20000000298023,
+            "file-start:words-1.json": 238.70000000298023,
+            "file-start:words-2.json": 239.6000000089407,
+            "file-start:words-3.json": 240.5,
+            "file-start:words-4.json": 241.6000000089407,
+            "file-start:words-5.json": 243.6000000089407,
+            "file-start:words-6.json": 246.20000000298023,
+            "file-start:words-7.json": 249,
+            "file-start:themes.json": 250.90000000596046,
+            "file-start:lex.json": 252.29999999701977,
+            "file-headers:words-0.json": 311.6000000089407,
+            "file-headers:words-1.json": 464.79999999701977,
+            "file-headers:words-2.json": 589.1000000089407,
+            "file-headers:words-3.json": 712.2999999970198,
+            "file-json:words-0.json": 838.2999999970198,
+            "file-json:words-1.json": 839.2999999970198,
+            "file-json:words-2.json": 839.2999999970198,
+            "file-json:words-3.json": 839.2999999970198,
+            "file-headers:words-5.json": 882.2000000029802,
+            "file-headers:words-7.json": 1007.5,
+            "file-headers:words-6.json": 1134.2999999970198,
+            "file-headers:words-4.json": 1354.6000000089407,
+            "file-headers:lex.json": 1588.6000000089407,
+            "file-headers:themes.json": 1745.7000000029802,
+            "file-json:words-5.json": 1810.2000000029802,
+            "file-json:words-7.json": 1811.5,
+            "file-json:words-6.json": 1816.2000000029802,
+            "file-json:words-4.json": 1816.2000000029802,
+            "file-json:lex.json": 1839.5,
+            "shards-decoded": 1840,
+            "file-json:themes.json": 1953.7999999970198,
+            "index-built": 7610.5,
+            "sort-start": 7610.600000008941,
+            "sort-end": 7960.5,
+            "dictionary-ready": 7996
+          },
+          "longTasks": [
+            {
+              "start": 98.40000000596046,
+              "duration": 68
+            },
+            {
+              "start": 279.29999999701977,
+              "duration": 144
+            },
+            {
+              "start": 426.1000000089407,
+              "duration": 132
+            },
+            {
+              "start": 560.2999999970198,
+              "duration": 116
+            },
+            {
+              "start": 676.7999999970198,
+              "duration": 136
+            },
+            {
+              "start": 840.4000000059605,
+              "duration": 127
+            },
+            {
+              "start": 975.5,
+              "duration": 120
+            },
+            {
+              "start": 1098.6000000089407,
+              "duration": 213
+            },
+            {
+              "start": 1313.7999999970198,
+              "duration": 170
+            },
+            {
+              "start": 1533.1000000089407,
+              "duration": 175
+            },
+            {
+              "start": 3059.9000000059605,
+              "duration": 78
+            },
+            {
+              "start": 5048.29999999702,
+              "duration": 55
+            },
+            {
+              "start": 6634.600000008941,
+              "duration": 132
+            },
+            {
+              "start": 7605.29999999702,
+              "duration": 934
+            }
+          ],
+          "rows": 32
+        },
+        "checks": [
+          {
+            "query": "forget",
+            "count": 122,
+            "digest": "536900168d5ebc6e2749e12ba327a5eb92342f5dd1de2fa5a25affa1b7f225b2"
+          },
+          {
+            "query": "does",
+            "count": 142,
+            "digest": "328cb9c404a507034203816f7fc7ae28f6e478ad8ac08fc70ec83d316385edd2"
+          },
+          {
+            "query": "row",
+            "count": 43,
+            "digest": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+          },
+          {
+            "query": "orange",
+            "count": 1638,
+            "digest": "869771c98032c084d4073d02fb42e4378c038aadee79dbb14ceb3e9a62004883"
+          },
+          {
+            "query": "warmongering",
+            "count": 535,
+            "digest": "aa19bb1d80c11d1ec3022abc323d0ea8958517a86a3f4ea5fdd1a95398a5a517"
+          },
+          {
+            "query": "pin",
+            "count": 6899,
+            "digest": "8bf9194d128d5bbabd47bc4b984f4175950b4e628fe49d18a23cfdfe07f0e5b1"
+          },
+          {
+            "query": "book",
+            "count": 740,
+            "digest": "c288a8d469b8cf2342d25d2678b4e24da885b4dafa6929ec552e2cba3d4f9b25"
+          },
+          {
+            "query": "never met",
+            "count": 1964,
+            "digest": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+          },
+          {
+            "query": "cat",
+            "count": 678,
+            "digest": "b435faa721dcb4b6455b3c3e1f9bd86906d0554f9afe4a36581a4f1a55c51786"
+          },
+          {
+            "query": "night",
+            "count": 23,
+            "digest": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+          },
+          {
+            "query": "love",
+            "count": 24,
+            "digest": "83d95f2ad1641276761d09b60ec64829a4d2cb67faf3d16aa7be4fc59aa32672"
+          },
+          {
+            "query": "forget",
+            "count": null,
+            "digest": "2d1a8d000a6874a28129b3bdfa1d4c5303593adc52246ef9d57ba2bdf11e6c84"
+          },
+          {
+            "query": "forget&verified_words=1",
+            "count": null,
+            "digest": "260adb2bb8db9a27f5f56e5f9ffb3d3e9734a8e3d14805e049894a0179f3524b"
+          },
+          {
+            "query": "orange",
+            "count": null,
+            "digest": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+          },
+          {
+            "query": "orange&verified_words=1",
+            "count": null,
+            "digest": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+          },
+          {
+            "query": "does",
+            "count": null,
+            "digest": "a49e04b373e351509fe583558d12a0f0112b79f3707931d60d9aee53ebcfc9f3"
+          },
+          {
+            "query": "does&verified_words=1",
+            "count": null,
+            "digest": "87fec033b602258ec49ff18da5da827afa42c6d87632f2fa100702a1d8495346"
+          },
+          {
+            "query": "row",
+            "count": null,
+            "digest": "0c68a30a1b9e8c5dc8e0b19fe033e10cd2971c9a8e0999243be362b501c8ec59"
+          },
+          {
+            "query": "row&verified_words=1",
+            "count": null,
+            "digest": "336fb7ea44a2595ca8636be4a7742fd4265af96fed253ffc545fb6d43f1959f5"
+          },
+          {
+            "query": "zzqxnight",
+            "count": null,
+            "digest": "18861c8d161c46cc6a8cfd24b0388554b8f8506566dc67351fd08c7d99662622"
+          },
+          {
+            "query": "zzqxnight&verified_words=1",
+            "count": null,
+            "digest": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+          },
+          {
+            "query": "love",
+            "count": null,
+            "digest": "a07682e58c372e8e9f80cf1fba4115945c355a80f9f13f4fb9927373d0e312cb"
+          },
+          {
+            "query": "love&verified_words=1",
+            "count": null,
+            "digest": "1c851d19deef7a7be53b5dcfbbd1db2d22b9189346c0f599f6bd7c867a8aa1df"
+          }
+        ],
+        "query_timings": [
+          {
+            "query": "forget",
+            "ms": 75.70000000298023
+          },
+          {
+            "query": "does",
+            "ms": 97.29999999701977
+          },
+          {
+            "query": "row",
+            "ms": 33.20000000298023
+          },
+          {
+            "query": "orange",
+            "ms": 1043.2000000029802
+          },
+          {
+            "query": "warmongering",
+            "ms": 73.29999999701977
+          },
+          {
+            "query": "pin",
+            "ms": 1881
+          },
+          {
+            "query": "book",
+            "ms": 1430.7000000029802
+          },
+          {
+            "query": "never met",
+            "ms": 269.6000000089407
+          },
+          {
+            "query": "cat",
+            "ms": 587.7000000029802
+          },
+          {
+            "query": "night",
+            "ms": 204.20000000298023
+          },
+          {
+            "query": "love",
+            "ms": 1272.7000000029802
+          }
+        ]
+      }
+    ]
+  },
+  "restored_source_sha256": "a5151d51100a4f41b8f560d0f34fa233f3b7f7e770c729b0ad6721a518060069",
+  "candidate_sha256": "0635b43e5eaea45c322993fda22e67449950393c1ce88bdceec7e8691e510976",
+  "p342_hosted_failure": {
+    "job": 160078700360,
+    "lines": [
+      "2026-12-25T11:53:52.1191494Z ============================= 409 passed in 12.79s =============================",
+      "2026-12-25T12:19:32.6825170Z ##[error]2026-12-25T12:19:32.679359+00:00 ERROR call tests/test_static.py::test_echo_optimization_preserves_reference_results",
+      "2026-12-25T12:20:41.3741006Z ##[error]2026-12-25T12:20:41.373093+00:00 ERROR call tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283",
+      "2026-12-25T12:22:22.6798340Z ##[error]2026-12-25T12:22:22.678647+00:00 ERROR call tests/test_static.py::test_source_reviewed_five_query_omissions_p318",
+      "2026-12-25T12:23:01.2676593Z FAILED tests/test_static.py::test_echo_optimization_preserves_reference_results[phone/] - AssertionError: assert '8123df39dd08...b2c72cb0da60e' == '40730609ab4a...3f0a7aaa9fad6'",
+      "2026-12-25T12:23:01.2678451Z FAILED tests/test_static.py::test_phone_accent_vowel_prefilter_reference_p283 - playwright._impl._errors.Error: Page.evaluate: Error: Changed accent candidate results pin/PinPen/24",
+      "2026-12-25T12:23:01.2679894Z FAILED tests/test_static.py::test_source_reviewed_five_query_omissions_p318[phone/] - playwright._impl._errors.Error: Page.evaluate: Error: Exact row difference strict:forget",
+      "2026-12-25T12:23:01.2681035Z ================== 3 failed, 719 passed in 1746.39s (0:29:06) ==================",
+      "2026-12-25T12:23:02.8535233Z ##[error]Process completed with exit code 1.",
+      "2026-12-25T12:23:49.4704106Z ============================= 94 passed in 45.50s =============================="
+    ]
+  }
+}

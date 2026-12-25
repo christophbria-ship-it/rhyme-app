@@ -287,4 +287,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 240 | 16.6 | Completed P346 — current takeover scope audited through 238 first-parent commits, public repo, unchanged protected refs and existing deployment/worker configs, only tests workflow changes; no paid-service purchase or person-directed third-party message for this project. No account billing claim. |
 
-| 241 | 10.3 / 10.4 | Examine new architecture for first query readiness: separate bounded search index boot path from full word metadata without downloading more, review prior failed cache/precomputed approaches; measure or reject in isolated candidate. |
+| 241 | 10.3 / 10.4 | Rejected P347 — defer legacy family map and reconstruct from exact postings; full fingerprints and 69 query comparisons exact, 9MB heap reduction, but two cold frame regressions and first related query 2.6–3.7× slower. Restored exact source/site. |
+
+| 242 | 10.3 / 9.9 | Profile current phone phrase/word candidate gathering for actual warm query bottlenecks; test a sound-safe bounded prefilter distinct from prior startup work, preserving all exact rank/classification and valid weak-vowel shifts. |

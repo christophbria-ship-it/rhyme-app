@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P346)
+## Current resume pointer (P347)
 
-Development only: `development/songwriter-acceptance-20261214`. 443/509 checked; 66 remain. Exact parent P345 `52b445e42757b833ac02f9bdeaa5b64bb1ddb648`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 443/509 checked; 66 remain. Exact parent P346 `bc59ef7e9a87d4743ef8ee098105a497095860e7`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #241: distinct first-query startup architecture, avoid replaying P271/P272/P273/P278/P317/P333/P341. P346 current no-paid-service/no-third-party-message scope audited; ongoing constraint. 16.8 and 12.39 open, P343 corrected hosted still pending at latest recorded check. Subjective and physical gates separate. No readiness claim, schedules or deployment.
+Next queue #242: current warm phone candidate gathering, distinguish prior primary/phone accent/phrase prefilters from new scoped mechanism. P347 deferred family map rejected due cold/related query regressions, restore exact source. P342 same known pre-P343 ranking oracle failures; corrected hosted P343 still pending at latest observation. No readiness claim, schedules or deployment.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -290,3 +290,5 @@ P344 #238: reviewed both formats in 52 actual UI states, 71 named controls, 45 d
 P345 #239: 18/18 exact authored vocabulary fixtures across two formats; 6 mocked AI preserve-author cases, 2 punctuation cases, 45 worker tests. 5.18 checked, 442/509,67 open. Next #240.
 
 P346 #240 completed current no-purchase/no-third-party-contact work scope; public repository and 238 commits, unchanged Pages/Worker configs and protected refs, no billing claim. 443/509,66 open. Next #241.
+
+P347 #241 rejected deferred family postings: exact full record/map fingerprint and 69 response checks; memory lower but two cold frame regressions and large related-query penalty. Exact original restored. No check changed;443/509. Next #242.
