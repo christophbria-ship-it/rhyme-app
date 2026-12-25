@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P340)
+## Current resume pointer (P341)
 
-Development only: `development/songwriter-acceptance-20261214`. 439/509 checked; 70 remain. Exact parent P339 `2d74daa97151994a7fa93fc3f595c803aad14938`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 439/509 checked; 70 remain. Exact parent P340 `79575aebfe7c728ced16e89f43ca6cd0f9310b9a`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #235: distinct lazy compact pronunciation materialization (not earlier singleton-wrapper, fused decode, prebuilt transfer or cache experiments). Compare actual cold paired timings, first/warm requests, and full record/posting fingerprints, reject unreliable or adverse candidate. Original P328 cause unknown. Physical and subjective gates open. No schedules or paid services.
+Next queue #236: actual hosted failure inventory and investigations. Original P328 root unknown despite correction of separate diagnostic/retry defects; 12.38 investigation is distinct from 12.39 correction. P341 lazy reading candidate rejected due adverse index and cold/first accent performance. Do not replay mechanism; no final readiness claim. No schedules or paid services.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -278,3 +278,5 @@ P338 #232 partial: both formats 5k defaults, 419 empty, all recoverable at least
 P339 #233 partial: 65 cases and 21,165 rows exact ordered cross-format ranking parity after two lexical score policy corrections; 203 controls, 154,062 rows, zero changed sound, membership, unexpected scores or exact-first violation. 33 repeated browser passes. 438/509. Next #234.
 
 P340 #234: actual current phone-first design verified with 18 complete offline mobile contexts and 162/162 workflows; 7.1 checked only as design, not physical device test. 439/509,70 open. Next #235 distinct compact startup optimization.
+
+P341 #235 rejected lazy pronunciation Map: lower retained memory, but index phase regressions in all three widths and a 23.5s cold outlier; restored exact source/site. No checkbox change. 439/509. Next #236.

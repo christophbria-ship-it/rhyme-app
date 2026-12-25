@@ -275,4 +275,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 234 | 7.1 | Completed P340 — current exact development, 18 offline touch contexts across both formats and three phone widths, 162 workflows, every target ≥44px, no overflow/hidden focus/errors. Phone-first design only; real handset, keyboard, startup, scrolling and ergonomics remain open. |
 
-| 235 | 10.3 / 10.4 | Investigate distinct lazy compact pronunciation materialization mechanism from the current cold bottleneck; compare paired real startup, exact full fingerprint and first/warm query performance without weakening gates. |
+| 235 | 10.3 / 10.4 | Rejected P341 — exact 251,515-record fingerprint and 69 response comparisons, lower retained heap, but all three index phases slower, accent queries regressed, one cold result 23.5s. Exact original restored. |
+
+| 236 | 12.38 | Inventory available historical hosted failures and actual investigation evidence, including current 419 empty defaults and P328 unknown root; distinguish investigation from confirmed correction. |
