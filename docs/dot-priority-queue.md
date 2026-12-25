@@ -198,4 +198,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 159 | 9.3 / 9.9 | Partial P265 — 26,317 unmeasured frequency records distinguished from measured rarity; no ranking changes; 31 static +6 server UI +330 core. |
 | 160 | 17.6 | Partial P266 — paired 5/2/1ms scheduler audit, 24,000 canonical ordered results identical; 2ms full stress p99 278.34ms fails unchanged gate, reject production tuning; 333 core. |
 | 161 | 9.9 / 2.1 | Partial P267 — all two non-case-only missing alphabetic WordNet terms with positive historic counts reviewed and added as documented loanwords, exact quran delta only, 24 static +334 core. |
-| 162 | 6.3 / 17.56 | Review explicit device local voice selection, late voice availability and personal lyric privacy; test native controls in both formats without claiming physical playback. |
+| 162 | 6.3 / 17.56 | Partial P268 — native local-English voice picker with session selection, late enumeration and safe unavailable handling; private lines never sent to nonlocal voice. 27 final static +334 core; actual local voice absent in cloud Chromium. |
+| 163 | 10.6 | Measure idle and post-activity CPU/task/network proxies in both phone formats; address any reproducible unnecessary background work without claiming hardware battery results. |

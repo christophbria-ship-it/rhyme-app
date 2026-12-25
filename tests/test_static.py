@@ -12786,3 +12786,85 @@ def test_reviewed_nonhyphenated_wordnet_omissions_p267(browser,site_url,scope):
             throw Error("False AH rhyme with UH ending");
         }""")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("scope",["","phone/"])
+def test_explicit_local_playback_voice_p268(browser,site_url,scope):
+    with browser.new_context(viewport={"width":320,"height":760},has_touch=True) as context:
+        page=context.new_page()
+        page.add_init_script("""
+          window.spoken=[]; window.voiceCatalog=[
+            {voiceURI:"network",name:"Network English",lang:"en-US",localService:false},
+            {voiceURI:"french",name:"French local",lang:"fr-FR",localService:true},
+            {voiceURI:"us",name:"US local",lang:"en-US",localService:true},
+            {voiceURI:"uk",name:"UK local",lang:"en-GB",localService:true}
+          ];
+          const synth=new EventTarget();
+          synth.getVoices=()=>voiceCatalog;
+          synth.cancel=()=>{};
+          synth.speak=u=>{window.lastUtterance=u;spoken.push([u.text,u.voice?.voiceURI,u.lang]);};
+          Object.defineProperty(window,"speechSynthesis",{value:synth});
+          window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};
+        """)
+        page.goto(site_url+scope+"?w=night")
+        expect(page.locator("#status")).to_have_attribute("data-state","done",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller")
+        context.set_offline(True)
+        page.tap("[data-w='light']")
+        details=page.locator(".info")
+        voice=details.get_by_role("combobox",name="Playback voice")
+        expect(voice).to_be_visible(timeout=3000)
+        expect(voice).to_contain_text("US local")
+        expect(voice).to_contain_text("UK local")
+        expect(voice).not_to_contain_text("Network English")
+        expect(voice).not_to_contain_text("French local")
+        assert voice.evaluate("el=>el.getBoundingClientRect().height>=44")
+        voice.focus()
+        expect(voice).to_be_focused()
+        voice.press("End")
+        expect(voice.locator("option:checked")).to_have_text("UK local · en-GB")
+        details.get_by_role("button",name="Hear word").tap()
+        assert page.evaluate("spoken")==[["light","uk","en-GB"]]
+        page.tap("[data-w='light']")
+        page.tap("[data-w='right']")
+        voice=page.locator(".info").get_by_label("Playback voice")
+        expect(voice.locator("option:checked")).to_have_text("UK local · en-GB")
+        page.tap("#t-pad")
+        page.fill("#pad","my light")
+        page.tap("#t-rhymes")
+        page.tap("#filters summary")
+        page.select_option("#kind","My lyric lines")
+        page.tap("#filters summary")
+        page.tap("[data-w='my light']")
+        details=page.locator(".info")
+        voice=details.get_by_label("Playback voice")
+        expect(voice.locator("option:checked")).to_have_text("UK local · en-GB")
+        details.get_by_role("button",name="Hear line").tap()
+        assert page.evaluate("spoken")[-1]==["my light","uk","en-GB"]
+        page.evaluate("voiceCatalog=voiceCatalog.filter(v=>v.voiceURI!=='uk');speechSynthesis.dispatchEvent(new Event('voiceschanged'))")
+        expect(voice.locator("option:checked")).to_have_text("Selected local voice unavailable")
+        details.get_by_role("button",name="Hear line").tap()
+        assert len(page.evaluate("spoken"))==2
+        expect(details.locator("[role=status]")).to_contain_text("Selected local voice unavailable")
+        voice.select_option(label="Automatic (local preferred)")
+        details.get_by_role("button",name="Hear line").tap()
+        assert page.evaluate("spoken")[-1]==["my light","us","en-US"]
+        page.evaluate("voiceCatalog=voiceCatalog.filter(v=>!v.localService||v.lang==='fr-FR');speechSynthesis.dispatchEvent(new Event('voiceschanged'))")
+        details.get_by_role("button",name="Hear line").tap()
+        assert len(page.evaluate("spoken"))==3
+        expect(details.locator("[role=status]")).to_contain_text("local English voice")
+        page.evaluate("voiceCatalog.push({voiceURI:'au',name:'Australian local',lang:'en-AU',localService:true});speechSynthesis.dispatchEvent(new Event('voiceschanged'))")
+        expect(voice).to_contain_text("Australian local")
+        details.get_by_role("button",name="Hear line").tap()
+        assert page.evaluate("spoken")[-1]==["my light","au","en-AU"]
+        page.evaluate("lastUtterance.onerror({error:'voice-unavailable'})")
+        expect(details.locator("[role=status]")).to_have_text("Voice unavailable. Try again.")
+        page.evaluate("window.previousUtterance=lastUtterance")
+        details.get_by_role("button",name="Hear line").tap()
+        page.evaluate("previousUtterance.onerror({error:'voice-unavailable'});lastUtterance.onerror({error:'canceled'})")
+        expect(details.locator("[role=status]")).to_be_empty()
+        for width in (320,360,412):
+            page.set_viewport_size({"width":width,"height":760})
+            assert voice.evaluate("el=>el.getBoundingClientRect().height>=44")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

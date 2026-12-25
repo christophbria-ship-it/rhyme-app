@@ -1302,40 +1302,8 @@ window.songSheet = (() => {
       info.querySelector(".actions").before(ranking);
     }
     if ("speechSynthesis" in window) {
-      const audio = document.createElement("button");
-      audio.className = "ghost";
       const personal = x.record.conf === "line";
-      audio.textContent = personal ? "Hear line" : "Hear word";
-      const feedback = document.createElement("small");
-      feedback.setAttribute("role", "status");
-      let attempt = 0;
-      audio.onclick = () => {
-        const id = ++attempt;
-        feedback.textContent = "";
-        try {
-          // Recheck on every tap because mobile voice lists can load late.
-          const local = speechSynthesis.getVoices().filter(v =>
-            v.localService && /^en(?:[-_]|$)/i.test(v.lang));
-          const voice = local.find(v => /^en-US$/i.test(v.lang)) || local[0];
-          if (personal && !voice) {
-            feedback.textContent = "Your lyrics need a local English voice. Try again when one is available.";
-            return;
-          }
-          const u = new SpeechSynthesisUtterance(x.word);
-          if (voice) u.voice = voice;
-          u.lang = voice?.lang || "en-US";
-          u.onerror = event => {
-            if (id === attempt && !["interrupted", "canceled"].includes(event.error))
-              feedback.textContent = "Voice unavailable. Try again.";
-          };
-          speechSynthesis.cancel();
-          speechSynthesis.speak(u);
-        } catch (error) {
-          feedback.textContent = "Voice unavailable. Try again.";
-          console.warn("Speech playback failed", error.name);
-        }
-      };
-      info.querySelector(".actions").append(audio, feedback);
+      const audio = DeviceVoice.mount(info.querySelector(".actions"), x.word, personal);
       if (alternatives.length || x.record.conf === "line") {
         const note = document.createElement("small");
         note.textContent = "Your device may pronounce this differently.";
