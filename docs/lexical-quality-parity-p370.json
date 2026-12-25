@@ -1,0 +1,1482 @@
+{
+  "names": [],
+  "terms": [
+    "'course",
+    "'tis",
+    "bake-off",
+    "commish",
+    "photoshopped",
+    "vape",
+    "whom"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_line_sha256": "3a971de8b8269cd8be80ac1b83f5e664617caaa6eac6dbc593ab59cbee2e95c4",
+      "candidate_line_sha256": "63bca63dd8f918f6ba368330483fb29f1a0f5cb4c771fafd15de6f1388b382f7",
+      "baseline_rhyme_sha256": "1231a1db31fb272f70359c69992946cb11d92f5b6adb28d1f306a5adbb44561c",
+      "candidate_rhyme_sha256": "f36c0042b5fb096dbc086709af44eb15342dece08f0dd687b5432e9ad0d45c75",
+      "line_deltas": [
+        {
+          "q": "heart",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 14,
+          "after_count": 14,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [
+                "v"
+              ],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 13
+        },
+        {
+          "q": "heart",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 15,
+          "after_count": 15,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [
+                "v"
+              ],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 14
+        },
+        {
+          "q": "break",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "plait"
+          ],
+          "added": [
+            "vape"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "break",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "fete"
+          ],
+          "added": [
+            "vape"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "remorse",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 16,
+          "after_count": 16,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [
+                "adv"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 15
+        },
+        {
+          "q": "remorse",
+          "current": "I still",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 20,
+          "after_count": 20,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [
+                "adv"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 19
+        },
+        {
+          "q": "remorse",
+          "current": "I will never",
+          "names": false,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [
+                "n"
+              ],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "remorse",
+          "current": "I will never",
+          "names": true,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [
+                "n"
+              ],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "forgive",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 18,
+          "after_count": 18,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 17
+        },
+        {
+          "q": "forgive",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 18,
+          "after_count": 18,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 17
+        },
+        {
+          "q": "forgive",
+          "current": "I will never",
+          "names": false,
+          "tier": "slant",
+          "before_count": 38,
+          "after_count": 38,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 37
+        },
+        {
+          "q": "forgive",
+          "current": "I will never",
+          "names": true,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "doom",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 20,
+          "after_count": 20,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 19
+        },
+        {
+          "q": "doom",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 21,
+          "after_count": 21,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 20
+        },
+        {
+          "q": "fate",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "fate",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        }
+      ],
+      "line_fallback_changes": [],
+      "rhyme_deltas": [
+        {
+          "q": "remorse",
+          "names": true,
+          "before_count": 126,
+          "after_count": 126,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "'course",
+              100,
+              108.75,
+              "Perfect",
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              1,
+              1,
+              [],
+              5.44,
+              "dict",
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "'course",
+              100,
+              108.75,
+              "Perfect",
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              1,
+              1,
+              [
+                "adv"
+              ],
+              5.44,
+              "dict",
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ]
+            ]
+          ]
+        }
+      ],
+      "line_default_names_removed": {},
+      "line_optin_names": {},
+      "baseline_default_names": {},
+      "baseline_default_ambiguous": 3,
+      "candidate_default_ambiguous": 3,
+      "line_changed_count": 16,
+      "rhyme_changed_cases": 1
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_line_sha256": "3a971de8b8269cd8be80ac1b83f5e664617caaa6eac6dbc593ab59cbee2e95c4",
+      "candidate_line_sha256": "63bca63dd8f918f6ba368330483fb29f1a0f5cb4c771fafd15de6f1388b382f7",
+      "baseline_rhyme_sha256": "1231a1db31fb272f70359c69992946cb11d92f5b6adb28d1f306a5adbb44561c",
+      "candidate_rhyme_sha256": "f36c0042b5fb096dbc086709af44eb15342dece08f0dd687b5432e9ad0d45c75",
+      "line_deltas": [
+        {
+          "q": "heart",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 14,
+          "after_count": 14,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [
+                "v"
+              ],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 13
+        },
+        {
+          "q": "heart",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 15,
+          "after_count": 15,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "photoshopped",
+              "syllables": 3,
+              "freq": 3.16,
+              "pos": [
+                "v"
+              ],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 14
+        },
+        {
+          "q": "break",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "plait"
+          ],
+          "added": [
+            "vape"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "break",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "fete"
+          ],
+          "added": [
+            "vape"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "remorse",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 16,
+          "after_count": 16,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [
+                "adv"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 15
+        },
+        {
+          "q": "remorse",
+          "current": "I still",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 20,
+          "after_count": 20,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'course",
+              "syllables": 1,
+              "freq": 5.44,
+              "pos": [
+                "adv"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 19
+        },
+        {
+          "q": "remorse",
+          "current": "I will never",
+          "names": false,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [
+                "n"
+              ],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "remorse",
+          "current": "I will never",
+          "names": true,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "bake-off",
+              "syllables": 2,
+              "freq": 3.91,
+              "pos": [
+                "n"
+              ],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "forgive",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 18,
+          "after_count": 18,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 17
+        },
+        {
+          "q": "forgive",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 18,
+          "after_count": 18,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "'tis",
+              "syllables": 1,
+              "freq": 3.6,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 17
+        },
+        {
+          "q": "forgive",
+          "current": "I will never",
+          "names": false,
+          "tier": "slant",
+          "before_count": 38,
+          "after_count": 38,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 37
+        },
+        {
+          "q": "forgive",
+          "current": "I will never",
+          "names": true,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "commish",
+              "syllables": 2,
+              "freq": 2.2,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "doom",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 20,
+          "after_count": 20,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 19
+        },
+        {
+          "q": "doom",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 21,
+          "after_count": 21,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "whom",
+              "syllables": 1,
+              "freq": 4.85,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 20
+        },
+        {
+          "q": "fate",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "fate",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "vape",
+              "syllables": 1,
+              "freq": 3.23,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        }
+      ],
+      "line_fallback_changes": [],
+      "rhyme_deltas": [
+        {
+          "q": "remorse",
+          "names": true,
+          "before_count": 126,
+          "after_count": 126,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "'course",
+              100,
+              108.75,
+              "Perfect",
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              1,
+              1,
+              [],
+              5.44,
+              "dict",
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "'course",
+              100,
+              108.75,
+              "Perfect",
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ],
+              [
+                "K",
+                "AO1",
+                "R",
+                "S"
+              ],
+              1,
+              1,
+              [
+                "adv"
+              ],
+              5.44,
+              "dict",
+              [
+                "R",
+                "IH0",
+                "M",
+                "AO1",
+                "R",
+                "S"
+              ]
+            ]
+          ]
+        }
+      ],
+      "line_default_names_removed": {},
+      "line_optin_names": {},
+      "baseline_default_names": {},
+      "baseline_default_ambiguous": 3,
+      "candidate_default_ambiguous": 3,
+      "line_changed_count": 16,
+      "rhyme_changed_cases": 1
+    }
+  },
+  "source_inventory": {
+    "words": 251515,
+    "changed_pos_only": 5,
+    "unchanged_records": 251510,
+    "pronunciations_frequencies_and_all_posting_maps_unchanged": true,
+    "unchanged_generated_data_assets": {
+      "primary": 116,
+      "phone": 116
+    }
+  },
+  "server_default_line_parity": {
+    "both_formats_exact_server_default_suggestions": true,
+    "cases_each": 64,
+    "baseline_unclassified_distinct": 355,
+    "candidate_unclassified_distinct": 348,
+    "baseline_suggestions": 3241,
+    "candidate_suggestions": 3241
+  },
+  "cross_format_parity": {
+    "baseline_exact_line_cases": 128,
+    "candidate_exact_line_cases": 128,
+    "baseline_exact_rhyme_cases": 64,
+    "candidate_exact_rhyme_cases": 64,
+    "baseline_rhyme_rows_each": 6794,
+    "candidate_rhyme_rows_each": 6794
+  },
+  "cap_displacement": {
+    "query": "break",
+    "current": "I will never",
+    "near_limit": 40,
+    "default_removed_last": "plait",
+    "default_added_rank": 29,
+    "optin_removed_last": "fete",
+    "optin_added_rank": 31,
+    "both_new": "vape"
+  }
+}

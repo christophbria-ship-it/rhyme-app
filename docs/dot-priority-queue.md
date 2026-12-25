@@ -333,4 +333,6 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 
 | 263 | 9.9 / 9.3 / 17.99 | Partial P369 — canonical phrase and licensed existing WordNet sense admitted, duplicate observed and coalesced only on equal evidence; 62 three-way cases each, 71020→71021→71020 ordered rows; exact P363 row substitution reversible. |
 
-| 264 | 9.9 / 9.3 / 17.99 | Fresh actual default line-helper unclassified lead inventory: review legitimate grammatical, contemporary informal and technical terms independently; preserve original sound/frequency and uncertain cases, no blanket name or morphology inference. |
+| 264 | 9.9 / 9.3 / 17.99 | Partial P370 — seven source-confirmed grammatical/ordinary/informal forms, five isolated POS changes, all phonetics unchanged; 355→348 remaining leads, 128 line/64 rhyme paired cases per format, P283/P363 exact additions reversible. |
+
+| 265 | 9.9 / 9.3 / 14.9 | Actual documented leading-apostrophe lyric/grammar forms hidden in default SoundSearch by unrelated Names gate: verify exact source-reviewed forms and preserve unreviewed fragments, name/clean filters, complete historical ordered references. |

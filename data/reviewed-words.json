@@ -8794,5 +8794,72 @@
     "meaning": "To put resources or returns from an investment into further investment.",
     "source": "CMUdict; Cambridge Dictionary",
     "url": "https://dictionary.cambridge.org/dictionary/english/reinvest"
+  },
+  "whom": {
+    "phones": "HH UW1 M",
+    "pos": [],
+    "register": "Pronoun",
+    "meaning": "Object form of who, used for a person in questions or relative clauses.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/whom"
+  },
+  "vape": {
+    "phones": "V EY1 P",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "General English",
+    "meaning": "An electronic vapor-producing device, or the act of drawing vapor from one.",
+    "source": "Cambridge Dictionary; Merriam-Webster; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/vape"
+  },
+  "commish": {
+    "phones": "K AH0 M IH1 SH",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "An informal American shortened form of commissioner.",
+    "source": "Collins (Webster’s New World); CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/commish"
+  },
+  "photoshopped": {
+    "phones": "F OW2 T OW0 SH AA1 P T",
+    "pos": [
+      "v"
+    ],
+    "register": "Trademark-derived verb",
+    "meaning": "Past form of photoshop: digitally edited an image, sometimes to change its apparent reality.",
+    "source": "Merriam-Webster (also attests lowercase inflection); CMUdict",
+    "url": "https://www.merriam-webster.com/dictionary/photoshop"
+  },
+  "bake-off": {
+    "phones": "B EY1 K AO1 F",
+    "pos": [
+      "n"
+    ],
+    "register": "General English",
+    "meaning": "A contest in which baked entries are compared and judged.",
+    "source": "Cambridge Dictionary (generic bakeoff and hyphenated variant); CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/bakeoff"
+  },
+  "'tis": {
+    "phones": "T IH1 Z",
+    "pos": [],
+    "register": "Poetic contraction",
+    "meaning": "An older shortened form of it is, still used in verse and imitation of historical speech.",
+    "source": "Collins Dictionary; Dictionary.com; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/tis"
+  },
+  "'course": {
+    "phones": "K AO1 R S",
+    "pos": [
+      "adv"
+    ],
+    "register": "Informal ellipsis",
+    "meaning": "A colloquial written shortening of of course; the initial apostrophe represents the omitted word.",
+    "source": "Wiktionary (exact form, historical attestation); CMUdict",
+    "url": "https://en.wiktionary.org/w/index.php?title=%27course&oldid=85201372"
   }
 }

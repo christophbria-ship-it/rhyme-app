@@ -1,10 +1,10 @@
 # Songwriter acceptance checkpoint
 
-## Current resume pointer (P369)
+## Current resume pointer (P370)
 
-Development only: `development/songwriter-acceptance-20261214`. 445/509 checked; 64 remain. Exact parent P368 `284680da229f3f12d3a190dcb9a9eba3465b1648`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
+Development only: `development/songwriter-acceptance-20261214`. 445/509 checked; 64 remain. Exact parent P369 `a1273491542dbbabd80e7472dd1d212854ff4546`. Main `337dbdcb60e9bf35647c104a1053b53c0a4304b2` and pinned private preview `23d3c6f89ed4a6ef804c14033df16d912b19ae16` protected. Verify published development head before resuming.
 
-Next queue #264: fresh actual default line-helper unclassified lead review, prioritize legitimate grammatical and contemporary informal/technical terms that should remain discoverable rather than only filtering names. Verify each exact spelling/reading independently, retain uncertainty, preserve actual ordered results. P364 and P365 full hosted success; P366/P367/P368 pending at last check. No readiness claim, schedules or deployment.
+Next queue #265: actual leading-apostrophe source-reviewed grammar/lyric forms incorrectly confined to Names option in ordinary SoundSearch. Reproduce both formats, allow only independently documented real elisions while retaining other apostrophe fragments and names opt-in; compare exact outputs and all affected historical reference cases. P364/P365/P366 full hosted success; P367/P368/P369 in progress at last check. No readiness claim, schedules or deployment.
 
 ## Historical checkpoint entries (not the active resume pointer)
 
@@ -338,3 +338,5 @@ P367 #261 partial: 15 source-confirmed proper-name forms/25 default line occurre
 P368 #262 partial: actual source-reviewed space/hyphen self-matches corrected, 62 paired cases each format, 71039→71020 rows, 19 isolated self-match omissions and all retained full values/metadata exact, 11 orders independently recomputed with unchanged ranker. Genuine homophones and personal lyric lines preserved;121 data files each unchanged. 445/509;64 open. Next #263 canonical question mark phrase omission and exact duplicate presentation.
 
 P369 #263 partial: independently verified canonical question mark expression and existing WordNet definition, expressions12515→12516/q definitions243→244, 118/121 data assets unchanged each. Actual admission-only duplicate 1906→1907 then correct All1906 canonical once; Words source spelling, Phrases canonical +1. 62 full three-way cases per format, 71020→71021→71020, one isolated change; all rank orders reconstructed. Another exact P363 oracle row substitution reversible. 445/509;64 open. Next #264 legitimate standard/informal/technical forms in actual unclassified cohort.
+
+P370 #264 partial: seven legitimate documented ordinary, grammatical and informal source forms; five isolated POS records, all 251515 phones/frequencies/posting maps exact, 116/121 data each unchanged. 128 line/64 rhyme paired cases exact each, 64 default Python parity, 355→348 unclassified. Two capped near displacement cases retain broad legitimate results. P283 four exact cases +6 rows and P363 three exact cases +4 rows, reversible source-based delta chains. 445/509;64 open. Next #265 actual documented leading-apostrophe false Names restriction.

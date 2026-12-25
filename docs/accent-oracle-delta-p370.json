@@ -1,0 +1,355 @@
+{
+  "parent": "a1273491542dbbabd80e7472dd1d212854ff4546",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14101,
+      "candidate_rows": 14107,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1727,
+          "after": 1728,
+          "old_js": "ec6ac82401419fb58b8968146457fcb08e8619a10f368b0d203fbe57b8c052a7",
+          "new_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "added": [
+            {
+              "index": 1588,
+              "row": [
+                "commish",
+                70,
+                72.97,
+                [
+                  "K",
+                  "AH0",
+                  "M",
+                  "IH1",
+                  "SH"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "before": 1727,
+          "after": 1728,
+          "old_js": "ec6ac82401419fb58b8968146457fcb08e8619a10f368b0d203fbe57b8c052a7",
+          "new_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "added": [
+            {
+              "index": 1588,
+              "row": [
+                "commish",
+                70,
+                72.97,
+                [
+                  "K",
+                  "AH0",
+                  "M",
+                  "IH1",
+                  "SH"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "before": 1964,
+          "after": 1966,
+          "old_js": "49f611f54bac748f15bd2afed7a216f41832a307a228c7a35127709cbd6734ce",
+          "new_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "added": [
+            {
+              "index": 1259,
+              "row": [
+                "bake-off",
+                70,
+                75.2785,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1523,
+              "row": [
+                "photoshopped",
+                70,
+                74.266,
+                [
+                  "F",
+                  "OW2",
+                  "T",
+                  "OW0",
+                  "SH",
+                  "AA1",
+                  "P",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "before": 1964,
+          "after": 1966,
+          "old_js": "49f611f54bac748f15bd2afed7a216f41832a307a228c7a35127709cbd6734ce",
+          "new_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "added": [
+            {
+              "index": 1259,
+              "row": [
+                "bake-off",
+                70,
+                75.2785,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1523,
+              "row": [
+                "photoshopped",
+                70,
+                74.266,
+                [
+                  "F",
+                  "OW2",
+                  "T",
+                  "OW0",
+                  "SH",
+                  "AA1",
+                  "P",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "phone/": {
+      "cases": 24,
+      "baseline_rows": 14101,
+      "candidate_rows": 14107,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1727,
+          "after": 1728,
+          "old_js": "ec6ac82401419fb58b8968146457fcb08e8619a10f368b0d203fbe57b8c052a7",
+          "new_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "added": [
+            {
+              "index": 1588,
+              "row": [
+                "commish",
+                70,
+                72.97,
+                [
+                  "K",
+                  "AH0",
+                  "M",
+                  "IH1",
+                  "SH"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "before": 1727,
+          "after": 1728,
+          "old_js": "ec6ac82401419fb58b8968146457fcb08e8619a10f368b0d203fbe57b8c052a7",
+          "new_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "added": [
+            {
+              "index": 1588,
+              "row": [
+                "commish",
+                70,
+                72.97,
+                [
+                  "K",
+                  "AH0",
+                  "M",
+                  "IH1",
+                  "SH"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "before": 1964,
+          "after": 1966,
+          "old_js": "49f611f54bac748f15bd2afed7a216f41832a307a228c7a35127709cbd6734ce",
+          "new_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "added": [
+            {
+              "index": 1259,
+              "row": [
+                "bake-off",
+                70,
+                75.2785,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1523,
+              "row": [
+                "photoshopped",
+                70,
+                74.266,
+                [
+                  "F",
+                  "OW2",
+                  "T",
+                  "OW0",
+                  "SH",
+                  "AA1",
+                  "P",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "before": 1964,
+          "after": 1966,
+          "old_js": "49f611f54bac748f15bd2afed7a216f41832a307a228c7a35127709cbd6734ce",
+          "new_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "added": [
+            {
+              "index": 1259,
+              "row": [
+                "bake-off",
+                70,
+                75.2785,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1523,
+              "row": [
+                "photoshopped",
+                70,
+                74.266,
+                [
+                  "F",
+                  "OW2",
+                  "T",
+                  "OW0",
+                  "SH",
+                  "AA1",
+                  "P",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
