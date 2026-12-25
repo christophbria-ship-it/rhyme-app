@@ -243,4 +243,5 @@ Next: confirm P129 hosted CI stage split; ✅ P126/P130 corrected 7.33/7.37 and 
 | 204 | 13.6 | Completed P310 — exact before/after/current source and ancestry for four concrete implemented features; 3 proof+18 current repeated static+359 core. Process demonstrated, final implementation open. |
 | 205 | 13.7 | Completed P311 — six full hosted successes, retained adverse P293, 21 repeated partition/evidence checks, 4 current browser and 360 core passes. Testing process demonstrated, final acceptance open. |
 | 206 | 13.8 | Completed P312 — P293 three layout failures retained; P299 root cause corrected without changing the original test blob. 9 current server+4 static passes. Correction process only. |
-| 207 | 13.9 | Verify optimization process using P307 rejected and P308 accepted measured experiments; distinguish from final speed gate. |
+| 207 | 13.9 | Completed P313 — three repetitions of paired/adverse evidence and actual current compact normalization browser regression; P307 rejected, P308 retained exactly; speed gate remains open. |
+| 208 | 13.10 | Verify actual iterative refinement of usability and evidence presentation, repeat current mobile-first regression checks. |

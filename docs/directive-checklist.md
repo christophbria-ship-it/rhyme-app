@@ -389,7 +389,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 13.6 Continue through implementation · **P310**
 - [x] 13.7 Continue through testing · **P311**
 - [x] 13.8 Continue through correction · **P312**
-- [ ] 13.9 Continue through optimization
+- [x] 13.9 Continue through optimization · **P313**
 - [ ] 13.10 Continue through refinement
 - [ ] 13.11 Deliver the working product beyond plans, mockups, prototypes and partial implementations
 - [ ] 13.12 Handle routine technical decisions without repeated interruptions
