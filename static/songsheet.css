@@ -213,7 +213,10 @@ summary {
   max-width: 100%;
   min-width: 0;
 }
-#themebar .chk {
+/* All shared theme controls need a reliable target on both tabs.
+   Native select font metrics vary by browser and host fonts. */
+#themebar :where(#theme, .chk),
+#themebar:where(:has(#themeToggle:checked)) .switch {
   min-height: 44px;
 }
 #tab-rhymes .themebar:not(:has(#themeToggle:checked)) :is(#theme, .chk) {

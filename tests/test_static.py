@@ -17372,33 +17372,40 @@ def test_theme_select_keeps_full_selected_label_on_phone_p420(browser, site_url,
         page.locator("#theme").select_option("night")
         page.locator("#themeOnly").check()
         context.set_offline(True)
-        for large in (False,True):
-            page.evaluate("v=>{const e=document.getElementById('large');if(e.checked!==v)e.click()}",large)
-            for width in (320,360,384,393,412,480,600,768):
-                page.set_viewport_size({"width":width,"height":820})
-                metrics=page.evaluate("""()=>{
-                  const select=document.querySelector('#theme'),bar=document.querySelector('#themebar');
-                  const cs=getComputedStyle(select),r=select.getBoundingClientRect();
-                  const clone=select.cloneNode(true);clone.removeAttribute('id');
-                  clone.style.cssText=`position:absolute;visibility:hidden;flex:none;width:max-content;min-width:0;max-width:none;font:${cs.font};padding:${cs.padding};border:${cs.border};appearance:${cs.appearance};`;
-                  document.body.append(clone);const intrinsic=clone.getBoundingClientRect().width;clone.remove();
-                  const canvas=document.createElement('canvas').getContext('2d');canvas.font=cs.font;
-                  const labels=[...select.options].map(o=>o.text);
-                  const required=Math.max(...labels.map(text=>canvas.measureText(text).width))+
-                    parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+
-                    parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth)+16;
-                  const controls=[...bar.querySelectorAll(':scope > .switch,:scope > select,:scope > .chk')].map(e=>e.getBoundingClientRect());
-                  const overlap=controls.some((a,i)=>controls.slice(i+1).some(b=>
-                    Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&
-                    Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1));
-                  return {width:r.width,intrinsic,required,bar:bar.clientWidth,overlap,labels,
-                    targets:controls.every(c=>c.height>=44),
-                    overflow:document.documentElement.scrollWidth>innerWidth};
-                }""")
-                assert "Night & dreams" in metrics["labels"] and "Freedom & escape" in metrics["labels"]
-                assert metrics["width"]+1>=metrics["required"],(scope,width,large,metrics)
-                assert metrics["width"]+1>=min(metrics["intrinsic"],metrics["bar"]),metrics
-                assert not metrics["overlap"] and not metrics["overflow"] and metrics["targets"],metrics
+        for tab in ("rhymes","line"):
+            page.locator("#t-"+tab).tap()
+            expect(page.locator("#t-"+tab)).to_have_attribute("aria-selected","true")
+            expect(page.locator("#theme")).to_have_value("night")
+            expect(page.locator("#themeOnly")).to_be_checked()
+            for large in (False,True):
+                page.evaluate("v=>{const e=document.getElementById('large');if(e.checked!==v)e.click()}",large)
+                for width in (320,360,384,393,412,480,600,768):
+                    page.set_viewport_size({"width":width,"height":820})
+                    metrics=page.evaluate("""()=>{
+                      const select=document.querySelector('#theme'),bar=document.querySelector('#themebar');
+                      const cs=getComputedStyle(select),r=select.getBoundingClientRect();
+                      const clone=select.cloneNode(true);clone.removeAttribute('id');
+                      clone.style.cssText=`position:absolute;visibility:hidden;flex:none;width:max-content;min-width:0;max-width:none;font:${cs.font};padding:${cs.padding};border:${cs.border};appearance:${cs.appearance};`;
+                      document.body.append(clone);const intrinsic=clone.getBoundingClientRect().width;clone.remove();
+                      const canvas=document.createElement('canvas').getContext('2d');canvas.font=cs.font;
+                      const labels=[...select.options].map(o=>o.text);
+                      const required=Math.max(...labels.map(text=>canvas.measureText(text).width))+
+                        parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+
+                        parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth)+16;
+                      const controls=[...bar.querySelectorAll(':scope > .switch,:scope > select,:scope > .chk')].map(e=>e.getBoundingClientRect());
+                      const overlap=controls.some((a,i)=>controls.slice(i+1).some(b=>
+                        Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&
+                        Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1));
+                      return {width:r.width,intrinsic,required,bar:bar.clientWidth,overlap,labels,
+                        targets:controls.map(c=>({width:c.width,height:c.height})),
+                        overflow:document.documentElement.scrollWidth>innerWidth};
+                    }""")
+                    assert "Night & dreams" in metrics["labels"] and "Freedom & escape" in metrics["labels"]
+                    assert metrics["width"]+1>=metrics["required"],(scope,width,large,metrics)
+                    assert metrics["width"]+1>=min(metrics["intrinsic"],metrics["bar"]),metrics
+                    assert not metrics["overlap"] and not metrics["overflow"],(tab,width,large,metrics)
+                    assert len(metrics["targets"])==3 and all(c["height"]>=44 for c in metrics["targets"]),(scope,tab,width,large,metrics)
+        page.locator("#t-rhymes").tap()
         expect(page.locator("#theme")).to_have_value("night")
         expect(page.locator("#themeOnly")).to_be_checked()
         page.set_viewport_size({"width":412,"height":820})
