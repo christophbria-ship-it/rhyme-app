@@ -1,0 +1,38 @@
+[
+  {
+    "prior": "private v11",
+    "scope": "root",
+    "before": "73d55362d040",
+    "after": "ded620de6a1e",
+    "status": "Update installed successfully. Version ded620de6a1e.",
+    "geometry": {
+      "width": 263.953125,
+      "required": 158.2265625
+    },
+    "draft_preserved": true,
+    "bank_preserved": true,
+    "theme_preserved": true,
+    "offline_search": true,
+    "private_diagnostic_codes": true,
+    "offline_source_notice": true,
+    "page_errors": []
+  },
+  {
+    "prior": "private v11",
+    "scope": "phone/",
+    "before": "aaedcd982298",
+    "after": "c154634a4f2a",
+    "status": "Update installed successfully. Version c154634a4f2a.",
+    "geometry": {
+      "width": 263.953125,
+      "required": 158.2265625
+    },
+    "draft_preserved": true,
+    "bank_preserved": true,
+    "theme_preserved": true,
+    "offline_search": true,
+    "private_diagnostic_codes": true,
+    "offline_source_notice": true,
+    "page_errors": []
+  }
+]
