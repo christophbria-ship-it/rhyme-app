@@ -1,0 +1,213 @@
+{
+  "parent": "5582bde091b3b31a6887ae11870a455a187e80cc",
+  "entries": {
+    "arlette": {
+      "phones": "AA2 R L EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Arlette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "atwell": {
+      "phones": "AH0 T W EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Atwell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "bracknell": {
+      "phones": "B R AE0 K N EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Bracknell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "caetano": {
+      "phones": "K AH0 T AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Caetano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "follette": {
+      "phones": "F AA2 L EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Follette",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "lisette": {
+      "phones": "L IH0 S EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Lisette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "marano": {
+      "phones": "M AA0 R AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Marano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "rachelle": {
+      "phones": "R AH0 SH EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Rachelle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "schiano": {
+      "phones": "S K IY0 AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Schiano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    }
+  },
+  "official_attestations": {
+    "arlette": {
+      "ssa": {
+        "F": 8109
+      }
+    },
+    "atwell": {
+      "census": {
+        "row": [
+          "ATWELL",
+          4206,
+          8157,
+          2.7290225079987174
+        ],
+        "name_column": 0
+      },
+      "ssa": {
+        "M": 128
+      }
+    },
+    "bracknell": {
+      "census": {
+        "row": [
+          "BRACKNELL",
+          54736,
+          406,
+          0.13583218563779323
+        ],
+        "name_column": 0
+      }
+    },
+    "caetano": {
+      "census": {
+        "row": [
+          "CAETANO",
+          21526,
+          1237,
+          0.41385323555160153
+        ],
+        "name_column": 0
+      },
+      "ssa": {
+        "M": 150
+      }
+    },
+    "follette": {
+      "census": {
+        "row": [
+          "FOLLETTE",
+          43428,
+          536,
+          0.1793252500045743
+        ],
+        "name_column": 0
+      }
+    },
+    "lisette": {
+      "ssa": {
+        "F": 9581
+      }
+    },
+    "marano": {
+      "census": {
+        "row": [
+          "MARANO",
+          10701,
+          2853,
+          0.9545054818340494
+        ],
+        "name_column": 0
+      }
+    },
+    "rachelle": {
+      "ssa": {
+        "F": 33933,
+        "M": 37
+      }
+    },
+    "schiano": {
+      "census": {
+        "row": [
+          "SCHIANO",
+          25954,
+          993,
+          0.3322200993554893
+        ],
+        "name_column": 0
+      }
+    }
+  },
+  "source_sha256": {
+    "cmudict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "census": "2e773c7edd934bb340b09be46e5d991b74a65cd63f547c94f80b6e233db462b3",
+    "ssa": "cd78e975ed7bb358e018dd62fbe14ced89295e9581c49172ca4eedcb011b3724"
+  },
+  "source_urls": {
+    "census": "https://www2.census.gov/topics/genealogy/2020surnames/Names2020_LastNames_RaceHispanic.xlsx",
+    "ssa": "https://www.ssa.gov/oact/babynames/names.zip"
+  },
+  "notes": "Nine source-attested personal/surnames among P416 newly exposed unclassified result leads. Existing pronunciation, spelling and frequency unchanged. Hold accel (potential abbreviation), lago/sato/urbano (potential lexical senses), and renamo (organization acronym requiring separate evidence). No absence of POS is treated as proof of invalidity."
+}
