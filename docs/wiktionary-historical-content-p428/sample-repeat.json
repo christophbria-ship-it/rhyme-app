@@ -1,0 +1,152 @@
+{
+  "at": "2026-12-26T02:54:25.234144+00:00",
+  "response_sha256": "3af8157e6a5e372dfcacd22d94b4d30cacbeffe64da3ba6995d678e509620bdf",
+  "count": 24,
+  "method": "first three candidate revisions in each current category-code cohort; content hashes and lexical markers only, no historical source text retained",
+  "repeat": [
+    {
+      "candidate_revisionid": "92443955",
+      "pageid": "52121",
+      "candidate_timestamp": "2026-09-02T20:36:47Z",
+      "content_sha256": "5d0075543a193a70fb8589ae8e84b98ce45878ecfe602c8ad6d5898a75b77530"
+    },
+    {
+      "candidate_revisionid": "92414738",
+      "pageid": "63544",
+      "candidate_timestamp": "2026-08-31T03:22:09Z",
+      "content_sha256": "32578c1653c3e48fba6c2c5c00bf7390c1c60293c67cd04700d3964a7432a132"
+    },
+    {
+      "candidate_revisionid": "93533067",
+      "pageid": "95446",
+      "candidate_timestamp": "2026-10-12T19:31:08Z",
+      "content_sha256": "83fd9e1a909bf1ea4d0702f34dd53042c0e7a8f5bfa511bfc6b5a237868c65f1"
+    },
+    {
+      "candidate_revisionid": "89311495",
+      "pageid": "228564",
+      "candidate_timestamp": "2026-01-22T12:54:56Z",
+      "content_sha256": "6dd2d05d7de3b631604b3f5f80602c934c532b800466898b36b0039fc9e6d3b3"
+    },
+    {
+      "candidate_revisionid": "91535233",
+      "pageid": "246699",
+      "candidate_timestamp": "2026-07-08T19:12:17Z",
+      "content_sha256": "874474d4eb2ed1d715e7cb8a57a12afc186066c4e61efc3c9472ea0533f58695"
+    },
+    {
+      "candidate_revisionid": "92158029",
+      "pageid": "497977",
+      "candidate_timestamp": "2026-08-23T22:40:44Z",
+      "content_sha256": "a6b4aa2bd9b4bf25a12d3400f88d3547c60548ed44689de0c211c571256643ae"
+    },
+    {
+      "candidate_revisionid": "93608582",
+      "pageid": "503135",
+      "candidate_timestamp": "2026-10-16T11:48:51Z",
+      "content_sha256": "9966921c0bc9cdda23bedfa0292dab3dd50055979ccbddef04acf77285ed645e"
+    },
+    {
+      "candidate_revisionid": "77813700",
+      "pageid": "520736",
+      "candidate_timestamp": "2024-02-02T03:32:00Z",
+      "content_sha256": "bbb6688090954974f2dcfaabb0fca78ae3c5f27cba54d1a1284a0f7cd4345847"
+    },
+    {
+      "candidate_revisionid": "93705296",
+      "pageid": "852896",
+      "candidate_timestamp": "2026-10-19T10:26:19Z",
+      "content_sha256": "769300f2456af83de655bb13cb34ec1d2575dfce3c5abf4927510ec4249cdea9"
+    },
+    {
+      "candidate_revisionid": "93517035",
+      "pageid": "927227",
+      "candidate_timestamp": "2026-10-11T22:31:57Z",
+      "content_sha256": "52cdfda970046fc6ab5125a5d07a4a1d9f1c87063b708ae70204b83518786953"
+    },
+    {
+      "candidate_revisionid": "88032347",
+      "pageid": "1121419",
+      "candidate_timestamp": "2025-11-01T12:28:46Z",
+      "content_sha256": "e1c6f68e85a12f41df4ca5d1d364bdeac0388bfd11123d25a706e0700fea0713"
+    },
+    {
+      "candidate_revisionid": "91326250",
+      "pageid": "1580207",
+      "candidate_timestamp": "2026-06-19T00:07:58Z",
+      "content_sha256": "ca50a1b1479669e9c0f9102ab64c52f3b5910c9cea752b9bd4cb382317ffb1f6"
+    },
+    {
+      "candidate_revisionid": "93677853",
+      "pageid": "1735368",
+      "candidate_timestamp": "2026-10-19T09:23:29Z",
+      "content_sha256": "f4f1af0d3e46db150ceef1fa6a94281a4446489fca11208240a9d011888de96a"
+    },
+    {
+      "candidate_revisionid": "89895265",
+      "pageid": "1988200",
+      "candidate_timestamp": "2026-03-19T11:34:29Z",
+      "content_sha256": "d1d14f80d495b5a80b03e65b768a217d58bdf16c9dc7c15641d7ded4bd86b99a"
+    },
+    {
+      "candidate_revisionid": "93729346",
+      "pageid": "2012059",
+      "candidate_timestamp": "2026-10-19T11:21:54Z",
+      "content_sha256": "dad9f5522643e7c674d353a957e41d92fc0e1d2d96d06d16348180096adec0e6"
+    },
+    {
+      "candidate_revisionid": "93501141",
+      "pageid": "2602799",
+      "candidate_timestamp": "2026-10-11T05:55:46Z",
+      "content_sha256": "4726d24c0532f3049109b3655f7e8bfbd3c18ec45f6f4ea6839051ca6159e8f5"
+    },
+    {
+      "candidate_revisionid": "88119840",
+      "pageid": "3549147",
+      "candidate_timestamp": "2025-11-09T21:28:04Z",
+      "content_sha256": "227cea54eff6b7f23ceed1c9c1b4675e3eaf35e19008e85770eb16b63148bb87"
+    },
+    {
+      "candidate_revisionid": "93746199",
+      "pageid": "3753665",
+      "candidate_timestamp": "2026-10-19T19:11:38Z",
+      "content_sha256": "afb6a80c6ce2f8ab0001348ac91b6039823a6fb65851cd2b44f4686485b7c207"
+    },
+    {
+      "candidate_revisionid": "83162554",
+      "pageid": "8218333",
+      "candidate_timestamp": "2024-12-28T21:38:34Z",
+      "content_sha256": "6031f42324f91f2818be042c9c1e8a7b17d9174d6f9edf1aa89a7ef2e57a371c"
+    },
+    {
+      "candidate_revisionid": "93702556",
+      "pageid": "8249661",
+      "candidate_timestamp": "2026-10-19T10:19:55Z",
+      "content_sha256": "34667f94836d0bf871b96729f9d56b6f017cdf81fd5aeed9307740ca9c9cb158"
+    },
+    {
+      "candidate_revisionid": "93755898",
+      "pageid": "8756235",
+      "candidate_timestamp": "2026-10-20T17:16:46Z",
+      "content_sha256": "263c55cbe5212e4526afc2509fd1a02641412615d8a335e652f370b2ad0114e7"
+    },
+    {
+      "candidate_revisionid": "88120681",
+      "pageid": "9968449",
+      "candidate_timestamp": "2025-11-09T23:22:49Z",
+      "content_sha256": "0c44791ddea8e15e424d1265ad38899de5e0106b9f616c80b7abdff0c106f4d8"
+    },
+    {
+      "candidate_revisionid": "88143567",
+      "pageid": "10931121",
+      "candidate_timestamp": "2025-11-12T20:01:08Z",
+      "content_sha256": "ddd93ada9cbc82ae646d88466dfb423339a1283e71bcdc334ec6cf6cabdabfe1"
+    },
+    {
+      "candidate_revisionid": "92308643",
+      "pageid": "11891355",
+      "candidate_timestamp": "2026-08-25T15:02:07Z",
+      "content_sha256": "affdd0a731bb6df2bceb8667c6a4c627fcc0f1eccd3fd352572c575c7d488453"
+    }
+  ]
+}

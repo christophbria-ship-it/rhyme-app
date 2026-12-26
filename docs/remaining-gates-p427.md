@@ -54,3 +54,10 @@ they use Suno. Do not ask for more handset tests during that session.
 No live public release is authorized. Keep private preview version pinning
 separate from ongoing development. Do not delete or mark requirements to
 make the completion percentage look better.
+
+P428 update: the separate read-only historical revision-content audit retrieved
+all 3,103 pre-cutoff candidates and identified English sections in every one.
+Twenty-four duplicate sample retrievals matched content hashes exactly.
+The new source notice links the factual evidence and aggregate name-frequency
+sources. This closes the independent candidate-content retrieval step, not
+the original extraction or licensing question in 2.1.
