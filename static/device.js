@@ -21,28 +21,101 @@
     document.addEventListener("DOMContentLoaded", startupReady, { once: true });
   else startupReady();
   const {build,packIntegrity} = document.currentScript.dataset;
-  function log(component, error) {
-    const frames = String(error?.stack || "")
-      .split("\n")
-      .slice(1)
-      .map((line) => {
-        const match = line.match(/([A-Za-z-]+\.js:\d+:\d+)/);
-        if (!match) return null;
-        const fn = line.match(/at ([a-zA-Z0-9_.$]+) \(/)?.[1];
-        return [fn, match[1]].filter(Boolean).join(" ");
-      })
-      .filter(Boolean);
+  // Codes and descriptions are fixed diagnostic vocabulary, never raw error
+  // messages, query strings, draft text or storage values. Unknown causes
+  // remain unknown rather than guessing at a network or browser failure.
+  const componentGroups = {
+    DICT: ["Dictionary startup", "Mood themes"],
+    DATA: ["Phrase download", "Phrase index", "Association data", "Offline manifest", "Offline data"],
+    STORAGE: ["Device storage", "Offline storage", "Private search history read", "Private search history write",
+      "Search settings write", "Search settings read", "Online meaning preference", "Online meaning privacy sync",
+      "Saved collections read", "Saved collections parse", "Collection load", "Saved collections write",
+      "Saved collections lock", "Draft history read", "Draft history write", "Draft history disclosure save",
+      "Draft history disclosure restore", "Draft import", "Word bank read", "Word bank parse",
+      "Word bank write", "Word bank lock", "Word bank reload recovery"],
+    SEARCH: ["Search", "Line helper", "Static /api/rhymes", "Static /api/line", "Static /api/suggest",
+      "Static /api/related", "Static /api/analyze", "Static /api/themes", "Static /api/verify",
+      "Static /api/rank_lines", "Static /api/health"],
+    AI: ["AI rhyme hints"],
+    COPY: ["Copy lyrics", "Copy text"],
+    DEFINITION: ["Online meaning"],
+    PAGE: ["Page", "Async operation"],
+  };
+  const componentCodes = new Map(Object.entries(componentGroups).flatMap(([group, names]) =>
+    names.map(name => [name, group])));
+  const safeFiles = new Set(["app.js", "songsheet.js", "device.js", "api-shim.js", "meanings.js",
+    "drafts.js", "sounds.js", "config.js", "search-history.js", "word-bank.js", "collections.js",
+    "device-voice.js", "stanza-readings.js", "stress-review.js", "compound-boundaries.js",
+    "rank-diversity.js", "genre-words.js", "suggestion-language.js", "index.html", "sw.js", "update.html"]);
+  const errorDescriptions = {
+    Error: ["UNKNOWN", "An application operation failed; the cause is not yet known."],
+    TypeError: ["TYPE", "The browser reported a type error or a rejected fetch; the exact cause is not established."],
+    SyntaxError: ["PARSE", "Data or code could not be parsed."],
+    RangeError: ["RANGE", "A value was outside the supported range."],
+    ReferenceError: ["REFERENCE", "Code attempted to access a missing or undefined reference."],
+    AbortError: ["ABORT", "An operation was cancelled or exceeded its permitted wait."],
+    TimeoutError: ["TIMEOUT", "An operation exceeded its permitted wait."],
+    QuotaExceededError: ["QUOTA", "The browser reported that a storage quota was exceeded."],
+    SecurityError: ["SECURITY", "The browser reported that a security restriction blocked the operation."],
+    NotAllowedError: ["PERMISSION", "The browser did not allow the operation."],
+    NotSupportedError: ["UNSUPPORTED", "The browser reported this operation is unsupported."],
+    NetworkError: ["NETWORK", "The browser reported a network error."],
+    InvalidStateError: ["STATE", "The browser reported that the operation was invalid in its current state."],
+    DataError: ["DATA", "The browser rejected the data supplied to an operation."],
+    ConstraintError: ["CONSTRAINT", "The browser rejected a data constraint."],
+    UnknownError: ["UNKNOWN", "The browser reported an unspecified error."],
+  };
+  const fixedMessages = new Map([
+    ["Incomplete dictionary", ["INCOMPLETE", "The dictionary file had an unexpected record count."]],
+    ["Offline manifest missing", ["MANIFEST-MISSING", "The offline file list was missing."]],
+    ["Offline manifest mismatch", ["MANIFEST-INTEGRITY", "The offline file list failed its integrity check."]],
+    ["Offline manifest empty", ["MANIFEST-EMPTY", "The offline file list was empty."]],
+    ["Version changed", ["VERSION", "The active offline version changed during the operation."]],
+    ["Invalid saved versions", ["SAVED-DATA", "Saved draft history did not have the expected format."]],
+    ["Invalid word bank", ["SAVED-DATA", "Saved word-bank data did not have the expected format."]],
+  ]);
+  function log(component, error, suppliedLocation = null) {
+    const isDictFile = typeof component === "string" &&
+      /^Dictionary (?:words-[0-7]|lex|themes|expressions|feelings)\.json (?:default|reload)$/.test(component);
+    const group = isDictFile ? "DICT" : componentCodes.get(component) || "OTHER";
+    const safeComponent = group === "OTHER" ? "Other application operation" : component;
+    const type = Object.hasOwn(errorDescriptions, error?.name) ? error.name : "Error";
+    const http = typeof error?.message === "string" ? /^HTTP ([45]\d\d)$/.exec(error.message) : null;
+    const info = http ? ["HTTP-" + http[1], "The request returned HTTP status " + http[1] + "."]
+      : fixedMessages.get(error?.message) || errorDescriptions[type];
+    const locations = String(error?.stack || "").split("\n").slice(1).map(line => {
+      const match = line.match(/([A-Za-z-]+\.(?:js|html)):(\d+):(\d+)/);
+      if (!match || !safeFiles.has(match[1])) return null;
+      const fn = line.match(/at ([a-zA-Z0-9_.$]+) \(/)?.[1];
+      return {file:match[1],line:Number(match[2]),column:Number(match[3]),function:fn || null};
+    }).filter(Boolean).slice(0,12);
+    if (!locations.length && suppliedLocation) {
+      const filename = String(suppliedLocation.file || "").split(/[?#]/)[0].split("/").at(-1);
+      if (safeFiles.has(filename) && Number.isInteger(suppliedLocation.line) && suppliedLocation.line > 0)
+        locations.push({file:filename,line:suppliedLocation.line,column:Number(suppliedLocation.column) || 0,function:null});
+    }
+    const frames = locations.map(loc => [loc.function, loc.file + ":" + loc.line + ":" + loc.column].filter(Boolean).join(" "));
     report.errors.push({
       at: new Date().toISOString(),
       severity: "error",
-      component,
-      type: /^[A-Za-z]+Error$/.test(error?.name) ? error.name : "Error",
+      component: safeComponent,
+      type,
+      code: "WSS-" + group + "-" + info[0],
+      description: info[1],
+      location: locations[0] || null,
       online: navigator.onLine,
+      conditions: {
+        viewport: [innerWidth, innerHeight],
+        visibility: document.hidden ? "hidden" : "visible",
+        connectionClass: ["slow-2g", "2g", "3g", "4g"].includes(navigator.connection?.effectiveType)
+          ? navigator.connection.effectiveType : null,
+      },
       frames,
     });
     if (report.errors.length > 20) report.errors.shift();
   }
-  window.addEventListener("error", (event) => log("Page", event.error));
+  window.addEventListener("error", (event) => log("Page", event.error,
+    {file:event.filename,line:event.lineno,column:event.colno}));
   window.addEventListener("unhandledrejection", (event) =>
     log("Async operation", event.reason),
   );

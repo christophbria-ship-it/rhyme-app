@@ -17537,3 +17537,44 @@ def test_source_reviewed_name_cohort_p425(browser, site_url, scope):
           for(const w of ["accel","lago","sato","urbano","renamo"])
             if(W.lex.reviewedWords.get(w)?.names_only)throw Error("held class "+w);
         }""", {"entries": entries, "groups": groups})
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_diagnostic_error_codes_describe_failure_without_private_payload_p427(browser, site_url, scope):
+    with browser.new_context(viewport={"width":360,"height":800},has_touch=True) as context:
+        page=context.new_page()
+        page.goto(site_url+scope+"?w=forget")
+        expect(page.locator("#status strong")).to_have_text("forget",timeout=60000)
+        page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+        page.evaluate(r"""()=>{
+          const secret="PRIVATE_LYRIC_NOT_FOR_REPORT";
+          const http=new Error("HTTP 503");
+          http.stack="Error: HTTP 503\n    at dictionaryFile (https://example.invalid/api-shim.js:136:36)";
+          deviceHealth.log("Dictionary words-0.json reload",http);
+          deviceHealth.log("Draft history write",new DOMException(secret,"QuotaExceededError"));
+          deviceHealth.log("Offline manifest",new Error("Offline manifest mismatch"));
+          const unknown=new Error(secret);
+          unknown.name=secret+"Error";
+          unknown.stack="Error: "+secret+"\n    at hidden (https://example.invalid/private-lyrics.js:91:2)";
+          deviceHealth.log("Static /api/"+secret,unknown);
+          window.dispatchEvent(new ErrorEvent("error",{filename:location.origin+"/device.js",lineno:99,colno:7,message:secret}));
+        }""")
+        if not page.locator("#devicePanel").evaluate("e=>e.open"):
+            page.locator("#devicePanel summary").click()
+        page.locator("#diagnose").click()
+        report=page.locator("#devicePanel pre").inner_text()
+        assert "PRIVATE_LYRIC_NOT_FOR_REPORT" not in report and "private-lyrics.js" not in report
+        errors=json.loads(report)["errors"][-5:]
+        assert [r["code"] for r in errors]==["WSS-DICT-HTTP-503","WSS-STORAGE-QUOTA","WSS-DATA-MANIFEST-INTEGRITY","WSS-OTHER-UNKNOWN","WSS-PAGE-UNKNOWN"]
+        assert errors[0]["location"]=={"file":"api-shim.js","line":136,"column":36,"function":"dictionaryFile"}
+        assert errors[0]["description"]=="The request returned HTTP status 503."
+        assert errors[1]["description"]=="The browser reported that a storage quota was exceeded."
+        assert errors[3]["component"]=="Other application operation" and errors[3]["location"] is None
+        assert errors[4]["location"]=={"file":"device.js","line":99,"column":7,"function":None}
+        assert all(r["at"].endswith("Z") and r["severity"]=="error" and r["online"] for r in errors)
+        assert all(r["conditions"]["viewport"]==[360,800] and r["conditions"]["visibility"]=="visible" for r in errors)
+        page.evaluate("""()=>{for(let i=0;i<25;i++)deviceHealth.log("Search",new RangeError("not for report"));}""")
+        page.locator("#diagnose").click()
+        final=json.loads(page.locator("#devicePanel pre").inner_text())["errors"]
+        assert len(final)==20 and all(r["code"]=="WSS-SEARCH-RANGE" for r in final)
+        assert all("not for report" not in json.dumps(r) for r in final)
