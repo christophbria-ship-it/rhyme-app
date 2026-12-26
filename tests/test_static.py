@@ -17416,3 +17416,71 @@ def test_theme_select_keeps_full_selected_label_on_phone_p420(browser, site_url,
         page.reload()
         expect(page.locator("#theme")).to_have_value("night")
         expect(page.locator("#themeOnly")).to_be_checked()
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_update_page_recovers_stale_worker_without_clearing_drafts(browser, isolated_core_site, scope):
+    base, directory = isolated_core_site
+    sw = directory / "sw.js"
+    current = sw.read_text()
+    version = re.search(r'const VERSION = "([a-f0-9]{12})";', current).group(1)
+    stale = "0123456789ab"
+    prefix = "phone-rhymer-" if scope else "rhymer-"
+    # Reproduce the prior cache-first navigation logic with a genuinely
+    # different active worker. The update route wasn't cached by that worker.
+    sw.write_text(current.replace(f'const VERSION = "{version}";', f'const VERSION = "{stale}";', 1).replace(
+        'url.pathname === scopePath + "update.html" || ', ""))
+    with browser.new_context(viewport={"width": 360, "height": 800}) as context:
+        page = context.new_page()
+        page.goto(base)
+        page.evaluate("navigator.serviceWorker.ready")
+        page.wait_for_function("!!navigator.serviceWorker.controller", timeout=60000)
+        page.click("#t-pad")
+        page.fill("#pad", "A test draft stays saved")
+        expect(page.locator("#padSaved")).to_have_text("Saved")
+        page.evaluate("""() => {
+            localStorage.setItem("update-test-draft", "Synthetic migration marker");
+            localStorage.setItem("update-test-setting", "night");
+        }""")
+        assert page.evaluate("name=>caches.has(name)", prefix+stale), page.evaluate("caches.keys()")
+        sw.write_text(current)
+        updater = context.new_page()
+        updater.goto(base + "update.html")
+        expect(updater.locator("#status")).to_have_text(
+            "Update installed successfully. Version " + version + ".", timeout=90000)
+        expect(updater.locator("#open")).to_be_visible()
+        assert updater.evaluate("localStorage.getItem('update-test-draft')") == "Synthetic migration marker"
+        assert updater.evaluate("localStorage.getItem('update-test-setting')") == "night"
+        assert updater.evaluate("name=>caches.has(name)", prefix+version)
+        assert not updater.evaluate("name=>caches.has(name)", prefix+stale)
+        updater.click("#open")
+        expect(updater.locator("#q")).to_be_visible()
+        assert updater.locator("script[data-build]").get_attribute("data-build") == version
+        updater.click("#t-pad")
+        expect(updater.locator("#pad")).to_have_value("A test draft stays saved")
+        context.set_offline(True)
+        updater.goto(base + "?w=forget")
+        expect(updater.locator("#status strong")).to_have_text("forget", timeout=30000)
+        assert updater.evaluate("localStorage.getItem('update-test-draft')") == "Synthetic migration marker"
+
+
+@pytest.mark.parametrize("scope", ["", "phone/"])
+def test_update_page_reports_fresh_or_current_and_auth_failure(browser, isolated_core_site, scope):
+    base, directory = isolated_core_site
+    version = re.search(r'const VERSION = "([a-f0-9]{12})";', (directory / "sw.js").read_text()).group(1)
+    with browser.new_context(viewport={"width": 320, "height": 750}) as context:
+        page = context.new_page()
+        page.goto(base + "update.html")
+        expect(page.locator("#status")).to_contain_text("No older offline app is installed")
+        expect(page.locator("#open")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.click("#open")
+        page.evaluate("navigator.serviceWorker.ready")
+        page.wait_for_function("!!navigator.serviceWorker.controller", timeout=60000)
+        page.goto(base + "update.html")
+        expect(page.locator("#status")).to_have_text("The app is already up to date. Version " + version + ".")
+        directory.joinpath("sw.js").write_text("<html>Sign in</html>")
+        page.click("#check")
+        expect(page.locator("#status")).to_contain_text("server did not return a valid app version")
+        expect(page.locator("#open")).to_be_hidden()
+        expect(page.locator("#check")).to_be_enabled()

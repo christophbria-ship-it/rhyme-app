@@ -42,7 +42,7 @@ json.dump({"rare": rare, "additional_senses": additional_senses, "supplements": 
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
-for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest", "data-sources.html"):
+for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest", "data-sources.html", "update.html"):
     shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
 with open(os.path.join(OUT, "app.js"), "wb") as app:
@@ -107,8 +107,8 @@ with open(os.path.join(OUT, "songsheet.js"), "wb") as sheet:
 # service worker: precache list + content-hash version
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
 # association shards are fetched lazily and cached at runtime by the service worker (not precached)
-assets = ["./"] + [a for a in allfiles if not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
-optional = [[a,os.path.getsize(os.path.join(OUT,a)),hashlib.sha256(open(os.path.join(OUT,a),"rb").read()).hexdigest()] for a in allfiles if a not in assets]
+assets = ["./"] + [a for a in allfiles if a != "update.html" and not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
+optional = [[a,os.path.getsize(os.path.join(OUT,a)),hashlib.sha256(open(os.path.join(OUT,a),"rb").read()).hexdigest()] for a in allfiles if a not in assets and a != "update.html"]
 with open(os.path.join(OUT,"offline-files.json"),"w") as f:
     json.dump(optional,f)
 integrity["offline-files.json"] = "sha256-" + base64.b64encode(hashlib.sha256(open(os.path.join(OUT,"offline-files.json"),"rb").read()).digest()).decode("ascii")
