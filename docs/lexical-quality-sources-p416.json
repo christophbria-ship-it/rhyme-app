@@ -1,0 +1,391 @@
+{
+  "parent": "77992c37bcd2b491fe486ddbd1fcc527880befef",
+  "entries": {
+    "arquette": {
+      "phones": "AA0 R K EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Arquette",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "bechtel": {
+      "phones": "B EH2 K T EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Bechtel",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "brentano": {
+      "phones": "B R EH2 N T AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Brentano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "cantrell": {
+      "phones": "K AE0 N T R EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Cantrell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "cassano": {
+      "phones": "K AA0 S AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Cassano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "cottrell": {
+      "phones": "K AA2 T R EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Cottrell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "grinnell": {
+      "phones": "G R IH0 N EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Grinnell",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "schiavo": {
+      "phones": "S K IY0 AA1 V OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Schiavo",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "albano": {
+      "phones": "AA0 L B AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Albano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "germano": {
+      "phones": "JH ER0 M AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Germano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "mariano": {
+      "phones": "M EH2 R IY0 AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Mariano",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "pisano": {
+      "phones": "P IY0 S AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Pisano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "mihai": {
+      "phones": "M IY2 HH AY1",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Mihai",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "janette": {
+      "phones": "JH AH0 N EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Janette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "nanette": {
+      "phones": "N AH0 N EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Nanette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "rocco": {
+      "phones": "R AA1 K OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Rocco",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "cristiano": {
+      "phones": "K R IY0 S T IY0 AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Cristiano",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    }
+  },
+  "official_attestations": {
+    "arquette": {
+      "census": {
+        "name": "ARQUETTE",
+        "rank": 22200,
+        "count": 1191
+      }
+    },
+    "bechtel": {
+      "census": {
+        "name": "BECHTEL",
+        "rank": 5308,
+        "count": 6336
+      }
+    },
+    "brentano": {
+      "census": {
+        "name": "BRENTANO",
+        "rank": 108023,
+        "count": 175
+      }
+    },
+    "cantrell": {
+      "ssa": {
+        "name": "Cantrell",
+        "total": 487,
+        "first": 1918,
+        "last": 2021
+      },
+      "census": {
+        "name": "CANTRELL",
+        "rank": 1042,
+        "count": 33141
+      }
+    },
+    "cassano": {
+      "census": {
+        "name": "CASSANO",
+        "rank": 16190,
+        "count": 1730
+      }
+    },
+    "cottrell": {
+      "ssa": {
+        "name": "Cottrell",
+        "total": 141,
+        "first": 1918,
+        "last": 2014
+      },
+      "census": {
+        "name": "COTTRELL",
+        "rank": 2187,
+        "count": 16222
+      }
+    },
+    "grinnell": {
+      "census": {
+        "name": "GRINNELL",
+        "rank": 9512,
+        "count": 3270
+      }
+    },
+    "schiavo": {
+      "census": {
+        "name": "SCHIAVO",
+        "rank": 17418,
+        "count": 1587
+      }
+    },
+    "albano": {
+      "ssa": {
+        "name": "Albano",
+        "total": 5,
+        "first": 1987,
+        "last": 1987
+      },
+      "census": {
+        "name": "ALBANO",
+        "rank": 5930,
+        "count": 5597
+      }
+    },
+    "germano": {
+      "census": {
+        "name": "GERMANO",
+        "rank": 13001,
+        "count": 2259
+      }
+    },
+    "mariano": {
+      "ssa": {
+        "name": "Mariano",
+        "total": 10077,
+        "first": 1896,
+        "last": 2025
+      },
+      "census": {
+        "name": "MARIANO",
+        "rank": 3854,
+        "count": 8968
+      }
+    },
+    "pisano": {
+      "census": {
+        "name": "PISANO",
+        "rank": 7559,
+        "count": 4236
+      }
+    },
+    "mihai": {
+      "ssa": {
+        "name": "Mihai",
+        "total": 71,
+        "first": 2001,
+        "last": 2025
+      },
+      "census": {
+        "name": "MIHAI",
+        "rank": 55632,
+        "count": 398
+      }
+    },
+    "janette": {
+      "ssa": {
+        "name": "Janette",
+        "total": 32214,
+        "first": 1880,
+        "last": 2025
+      },
+      "census": {
+        "name": "JANETTE",
+        "rank": 122574,
+        "count": 148
+      }
+    },
+    "nanette": {
+      "ssa": {
+        "name": "Nanette",
+        "total": 16894,
+        "first": 1892,
+        "last": 2025
+      }
+    },
+    "rocco": {
+      "ssa": {
+        "name": "Rocco",
+        "total": 31684,
+        "first": 1891,
+        "last": 2025
+      },
+      "census": {
+        "name": "ROCCO",
+        "rank": 5440,
+        "count": 6191
+      }
+    },
+    "cristiano": {
+      "ssa": {
+        "name": "Cristiano",
+        "total": 3898,
+        "first": 1989,
+        "last": 2025
+      },
+      "census": {
+        "name": "CRISTIANO",
+        "rank": 27948,
+        "count": 910
+      }
+    }
+  },
+  "source_sha256": {
+    "census": "2e773c7edd934bb340b09be46e5d991b74a65cd63f547c94f80b6e233db462b3",
+    "ssa": "cd78e975ed7bb358e018dd62fbe14ced89295e9581c49172ca4eedcb011b3724",
+    "cmudict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+  },
+  "notes": "Conservative reviewed ordinary-English proper-name forms only; positive name source and existing CMUdict reading, absent WordNet lemma and no reviewed POS. Name attestation alone is not proof of exclusive meaning; ambiguous colloquial, food, foreign or archaic English forms retained unclassified. No deletion, frequency or pronunciation change. Explicitly preserve the prior P410 hold for hurtado and furtado; positive census matches alone do not resolve that ambiguity.",
+  "candidate_name_source_leads_sha256": "9da56e6b113fe05ec092af7726c10043428e25ec88ab495f2030415791a0c915",
+  "candidate_name_source_counts": {
+    "census": 136,
+    "ssa": 79,
+    "distinct": 148
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "rows": [
+    {
+      "id": "0.2",
+      "requirement": "Complete the existing app to a flagship commercial standard",
+      "category": "final",
+      "evidence": "Master acceptance; all feature, quality, release and phone gates",
+      "next_action": "Assess the exact final build only after its remaining dependencies are addressed."
+    },
+    {
+      "id": "0.3",
+      "requirement": "Make it comprehensive, accurate, intelligent, intuitive and enjoyable",
+      "category": "final",
+      "evidence": "P336 broad tests; P353 browser review; P358/P360 exact parity",
+      "next_action": "Require accuracy, usability, speed and writer/handset evidence together."
+    },
+    {
+      "id": "0.5",
+      "requirement": "Make finding the right word easier than thinking of it",
+      "category": "human",
+      "evidence": "P228\u2013244 perspective reviews; P340 mobile task observations",
+      "next_action": "Run actual songwriter tasks without assistance; compare time and result usefulness to their normal process."
+    },
+    {
+      "id": "0.6",
+      "requirement": "Establish a durable competitive advantage with measurable evidence",
+      "category": "human",
+      "evidence": "P113 competitor register; P244 preference review; existing comparison",
+      "next_action": "Measure real task outcomes against competitors; do not claim durable advantage from feature count alone."
+    },
+    {
+      "id": "1.3",
+      "requirement": "Model how words sound when sung",
+      "category": "human",
+      "evidence": "P111/P293 sustained vowel and coverage implementation",
+      "next_action": "Compare actual sung delivery with annotated vowel/stress evidence and writer judgment."
+    },
+    {
+      "id": "1.4",
+      "requirement": "Model how words sound when rapped",
+      "category": "human",
+      "evidence": "P112/P287 chosen rap and clipped pronunciations",
+      "next_action": "Compare actual rapped cadence and selected phonetic readings against annotated vocal examples."
+    },
+    {
+      "id": "2.1",
+      "requirement": "Audit licensing and expand to the widest legally available vocabulary",
+      "category": "technical",
+      "evidence": "P251, P288\u2013291 exact source reconstruction, licensing notices, remaining original phrase source gaps",
+      "next_action": "Investigate unresolved source/distribution obligations and individually validate new legitimate vocabulary; no blanket licensing certification."
+    },
+    {
+      "id": "4.20",
+      "requirement": "Validate continuous perceived strength across the full slider",
+      "category": "human",
+      "evidence": "P322 exact cutoff and slider behavior",
+      "next_action": "Assess actual perceived continuous strength with independent writer judgments across settings; discrete phonetic thresholds alone are insufficient."
+    },
+    {
+      "id": "5.16",
+      "requirement": "Preserve intended meaning",
+      "category": "human",
+      "evidence": "P261/P345 preserved authored text and vocabulary; mocked cloud constraints",
+      "next_action": "Writer judges intended semantic meaning across representative line-helper outputs."
+    },
+    {
+      "id": "5.17",
+      "requirement": "Preserve intended emotion",
+      "category": "human",
+      "evidence": "P261/P345 exact preservation and theme controls",
+      "next_action": "Writer judges whether emotional intent survives actual generated alternatives."
+    },
+    {
+      "id": "5.19",
+      "requirement": "Preserve individual personality",
+      "category": "human",
+      "evidence": "P261/P345 preserved author tokens and separate suggestions",
+      "next_action": "Writer judges individual voice rather than merely copied tokens."
+    },
+    {
+      "id": "6.3",
+      "requirement": "Audio pronunciation where available",
+      "category": "human",
+      "evidence": "P352 keyboard/live feedback, existing device voice feature",
+      "next_action": "Test real supported device voice availability, pronunciation and actual heard playback."
+    },
+    {
+      "id": "7.3",
+      "requirement": "Effortless one-handed operation",
+      "category": "human",
+      "evidence": "P340 design workflow; P353/P355/P356/P359/P360 corrected visible issues",
+      "next_action": "Physical one-handed reach, thumb taps and task time on Galaxy A16."
+    },
+    {
+      "id": "7.5",
+      "requirement": "Immediate search response",
+      "category": "technical",
+      "evidence": "P303/P308/P315/P349 performance work; current P361 measurement",
+      "next_action": "Profile actual submit-to-visible-result cost; retain improvements only with repeated latency and unchanged results."
+    },
+    {
+      "id": "7.15",
+      "requirement": "No frustrating double taps",
+      "category": "human",
+      "evidence": "P340 touch workflow; P355/P356/P359/P360 eliminated specific friction",
+      "next_action": "Test actual single touches under native keyboard and normal phone conditions; browser touch simulation is not enough."
+    },
+    {
+      "id": "7.17",
+      "requirement": "No keyboard obstruction",
+      "category": "human",
+      "evidence": "P340 responsive editor/control visibility",
+      "next_action": "Open physical Android keyboard and confirm focus, suggestions, pad and action access with it present."
+    },
+    {
+      "id": "7.19",
+      "requirement": "Smooth continuous scrolling",
+      "category": "technical",
+      "evidence": "P349 actual 1,634-row scroll, p95 and maxima still fail",
+      "next_action": "Investigate long-list layout/rendering cost and keep complete ordered rows; then physical scrolling."
+    },
+    {
+      "id": "7.36",
+      "requirement": "Verify all four states when switching applications",
+      "category": "human",
+      "evidence": "P324/P340 browser lifecycle and draft tests",
+      "next_action": "Actual Android app switching among the four requested states with native process/suspend behavior."
+    },
+    {
+      "id": "8.1",
+      "requirement": "Polished, timeless professional interface",
+      "category": "human",
+      "evidence": "P353 manual visual review; P355/P356/P359/P360 screenshot corrections",
+      "next_action": "Writer/owner review of final appearance at actual device widths; aesthetics not settled by geometry alone."
+    },
+    {
+      "id": "8.23",
+      "requirement": "Check prolonged scanning of hundreds of results for eye fatigue",
+      "category": "human",
+      "evidence": "P353 visual scanning; P355 label clarity",
+      "next_action": "Prolonged actual result browsing and eye-fatigue feedback; do not imply a short screenshot proves this."
+    },
+    {
+      "id": "9.3",
+      "requirement": "Remove remaining meaningless results",
+      "category": "technical",
+      "evidence": "P338 5,000 defaults, P339 lexical ranking, P350/P354/P358 fixes",
+      "next_action": "Audit positively evidenced meaningless forms and bad suggestions, preserve slang/names and explicit opt-ins."
+    },
+    {
+      "id": "9.9",
+      "requirement": "Make every legitimate match discoverable",
+      "category": "technical",
+      "evidence": "P338 exact count parity, P350 true omissions, P354 name-only opt-in, P358/P360 matrix",
+      "next_action": "Review additional verified source omissions and distinguish rare, dialectal, compound and name forms; exhaustive universal recall not certified."
+    },
+    {
+      "id": "10.3",
+      "requirement": "Local results within 100 ms for typical searches on representative hardware",
+      "category": "technical",
+      "evidence": "P303/P308/P315/P349 adverse proxy timings; P361 current sample",
+      "next_action": "Get independently repeated submit-to-row timing and profile bottlenecks; native representative hardware required for final gate."
+    },
+    {
+      "id": "10.4",
+      "requirement": "Initial usable interface within two seconds under representative mobile conditions",
+      "category": "technical",
+      "evidence": "P333/P341/P347 rejected startup candidates, P340 cold delay",
+      "next_action": "Investigate distinct cold startup bottleneck; no weakened two-second target, actual handset/network verification needed."
+    },
+    {
+      "id": "10.5",
+      "requirement": "Smooth scrolling through thousands of results",
+      "category": "technical",
+      "evidence": "P349 repeated 1,634-row runs, adverse maxima and unpassed p95 gate",
+      "next_action": "Target mounted-list layout cost and verify unchanged accessibility, ordered results, navigation and frame limits."
+    },
+    {
+      "id": "10.6",
+      "requirement": "Measure and minimize battery consumption",
+      "category": "human",
+      "evidence": "P340 host-relative UI timings; no hardware battery figures",
+      "next_action": "Measure actual Android battery/thermal behavior using matched tasks and a baseline; no CPU-only battery claim."
+    },
+    {
+      "id": "10.14",
+      "requirement": "Verify home-screen icon",
+      "category": "human",
+      "evidence": "PWA manifest and install eligibility tests",
+      "next_action": "Install using Galaxy A16 and visually verify the icon/name on the real home screen."
+    },
+    {
+      "id": "10.15",
+      "requirement": "Verify standalone operation",
+      "category": "human",
+      "evidence": "PWA manifest/start URL/offline tests",
+      "next_action": "Launch installed app on the physical handset, confirm standalone display and navigation."
+    },
+    {
+      "id": "12.39",
+      "requirement": "Correct root causes",
+      "category": "technical",
+      "evidence": "P342 historical failure review; P335 fresh archive; P343 corrected exact oracle failures; P355\u2013360 new root causes fixed",
+      "next_action": "Act on each reproducible current issue; original P203/P324/P328 root evidence unavailable, retain unknown rather than guess."
+    },
+    {
+      "id": "13.11",
+      "requirement": "Deliver the working product beyond plans, mockups, prototypes and partial implementations",
+      "category": "final",
+      "evidence": "Working development build with separate protected preview",
+      "next_action": "Deliver exact functional accepted candidate in a usable phone-accessible path."
+    },
+    {
+      "id": "13.14",
+      "requirement": "Deploy to the live application only if later authorized",
+      "category": "authorization",
+      "evidence": "User explicitly protects live/main; current development-only work",
+      "next_action": "Require later release authorization before any production deployment."
+    },
+    {
+      "id": "13.18",
+      "requirement": "Never deploy known broken functionality",
+      "category": "final",
+      "evidence": "P329/P346 constrained scope and protected refs",
+      "next_action": "Verify exact release candidate has no known broken functionality before authorized deployment."
+    },
+    {
+      "id": "14.9",
+      "requirement": "Correct every significant weakness discovered",
+      "category": "technical",
+      "evidence": "P353 and P355\u2013360 corrected real observed issues; performance/source/human gaps remain",
+      "next_action": "Continue fixing independently reproduced significant weaknesses; keep quantified adverse evidence."
+    },
+    {
+      "id": "14.17",
+      "requirement": "Implement and verify every worthwhile improvement reasonably achievable",
+      "category": "technical",
+      "evidence": "Hundreds of bounded experiments and verified commits",
+      "next_action": "Review remaining measurable improvements and execute those achievable without sacrificing correctness or user constraints."
+    },
+    {
+      "id": "14.19",
+      "requirement": "Deliver the fully functional application",
+      "category": "final",
+      "evidence": "Development product and automated regression, not final handset acceptance",
+      "next_action": "Deliver accepted functional product only after technical and handset gates."
+    },
+    {
+      "id": "14.20",
+      "requirement": "Report verified test results",
+      "category": "final",
+      "evidence": "P336/P351 full hosted suites, 426 current core and targeted regressions",
+      "next_action": "Report full verified results on exact final candidate, with adverse/skipped/unverified cases."
+    },
+    {
+      "id": "14.21",
+      "requirement": "Report deployment status",
+      "category": "final",
+      "evidence": "Protected main/preview refs repeatedly confirmed unchanged",
+      "next_action": "Report final development/public/preview state and exact deployment authorization status."
+    },
+    {
+      "id": "14.22",
+      "requirement": "Report performance measurements",
+      "category": "final",
+      "evidence": "P303/P308/P349/P361 measurements",
+      "next_action": "Report current exact final candidate measurements including failed thresholds and device limitations."
+    },
+    {
+      "id": "14.23",
+      "requirement": "Disclose remaining limitations honestly",
+      "category": "final",
+      "evidence": "Every checkpoint documents partial/failure/unknown evidence",
+      "next_action": "Disclose all outstanding final limitations; no premature readiness."
+    },
+    {
+      "id": "15.1",
+      "requirement": "1. Rhyme accuracy and comprehensiveness",
+      "category": "final",
+      "evidence": "9.3/9.9 evidence, five-query source audit, phonetic parity matrix",
+      "next_action": "Final aggregate dependent on objective accuracy and writer validation."
+    },
+    {
+      "id": "15.2",
+      "requirement": "2. Ease of use",
+      "category": "final",
+      "evidence": "P353 manual actual browser and writer-first fixes; 7.3/7.15 remain",
+      "next_action": "Final aggregate dependent on usability and native tasks."
+    },
+    {
+      "id": "15.3",
+      "requirement": "3. Mobile usability",
+      "category": "final",
+      "evidence": "P340 browser phone-first evidence; native device untested",
+      "next_action": "Complete actual mobile acceptance."
+    },
+    {
+      "id": "15.4",
+      "requirement": "4. Result relevance",
+      "category": "final",
+      "evidence": "P358/P360 exact parity and earlier relevance fixtures",
+      "next_action": "Complete relevance/source and writer preference evaluation."
+    },
+    {
+      "id": "15.5",
+      "requirement": "5. Speed",
+      "category": "final",
+      "evidence": "10.3/10.4/10.5 adverse proxy results",
+      "next_action": "Verify unchanged speed gates without substituting faster partial results."
+    },
+    {
+      "id": "15.6",
+      "requirement": "6. Readability",
+      "category": "final",
+      "evidence": "P355 full readable labels; 8.23 remains",
+      "next_action": "Actual prolonged reading and accessibility acceptance."
+    },
+    {
+      "id": "15.7",
+      "requirement": "7. Reliability",
+      "category": "final",
+      "evidence": "P336/P351 hosted regression and P357 real disconnected recovery",
+      "next_action": "Resolve remaining reproducible defects and actual native recovery."
+    },
+    {
+      "id": "15.8",
+      "requirement": "8. Professional appearance",
+      "category": "final",
+      "evidence": "P353/P355/P356 visual review and corrected issues",
+      "next_action": "Owner review exact finished interface."
+    },
+    {
+      "id": "15.9",
+      "requirement": "9. Advanced functionality",
+      "category": "final",
+      "evidence": "Implemented advanced features, source and performance evidence",
+      "next_action": "Verify remaining musical, voice and advanced functionality in real workflows."
+    },
+    {
+      "id": "15.10",
+      "requirement": "Confirm a powerful app can be used immediately without instructions",
+      "category": "final",
+      "evidence": "P340 synthetic workflow and perspective reviews",
+      "next_action": "Observe novice/owner tasks without instructions on exact device candidate."
+    },
+    {
+      "id": "16.9",
+      "requirement": "Resolve all independently achievable work before requesting a phone test",
+      "category": "technical",
+      "evidence": "P332 preflight; P360 latest verified correction; this dependency review",
+      "next_action": "Finish remaining independently actionable technical work before requesting the handset pass."
+    },
+    {
+      "id": "16.11",
+      "requirement": "Verify the exact candidate and a phone-accessible path without changing protected deployments",
+      "category": "final",
+      "evidence": "Current development head verified; prior phone preview protected/pinned",
+      "next_action": "Verify the later exact candidate via a separate authorized phone-accessible path without modifying protected deployment."
+    },
+    {
+      "id": "16.12",
+      "requirement": "Withhold routine updates and readiness claims until only the handset test remains",
+      "category": "final",
+      "evidence": "User prefers no routine progress/readiness claims; no final-ready claim made",
+      "next_action": "Keep meaningful verified updates sparse; only claim readiness on actual handset-only final stage."
+    },
+    {
+      "id": "16.13",
+      "requirement": "Perform the final physical Samsung Galaxy A16 test with the user",
+      "category": "human",
+      "evidence": "Physical Galaxy A16 not available in cloud",
+      "next_action": "Owner performs final physical device workflow on exact candidate."
+    },
+    {
+      "id": "16.14",
+      "requirement": "Record phone feedback and correct outstanding failures before final acceptance",
+      "category": "human",
+      "evidence": "Depends on 16.13",
+      "next_action": "Record owner feedback and independently correct/retest actual remaining failures before final acceptance."
+    },
+    {
+      "id": "17.5",
+      "requirement": "Evaluate the musical usefulness of the vowel matches across varied delivery and stress patterns.",
+      "category": "human",
+      "evidence": "P111/P293 vowel coverage and stress models",
+      "next_action": "Actual heard sung/rap examples plus subjective usefulness across delivery and stress."
+    },
+    {
+      "id": "17.14",
+      "requirement": "Reduce the first vowel echo lookup cost and measure switching accents on mobile. Check perceived relevance on long lists and with alternate deliveries.",
+      "category": "technical",
+      "evidence": "P308/P315/P348 measured optimization trials; relevance judgments open",
+      "next_action": "Profile first vowel echo lookup and switching accents separately, followed by native screen and delivery relevance review."
+    },
+    {
+      "id": "17.23",
+      "requirement": "Compare the optional emphasis ranking against sung and rapped performances and review whether the preference should vary by cadence.",
+      "category": "human",
+      "evidence": "P94 optional emphasis ranking and explicit score behavior",
+      "next_action": "Real annotated sung/rapped performances and writer judgment on cadence-specific preference."
+    },
+    {
+      "id": "17.35",
+      "requirement": "Evaluate a rhyme length distribution and a syllable coverage measure separately from vowel density. Test against manually annotated performances.",
+      "category": "human",
+      "evidence": "P293 independent rhyme-length distribution and vowel coverage",
+      "next_action": "Compare against manually annotated real performances; don't derive perceived quality from numeric coverage."
+    },
+    {
+      "id": "17.49",
+      "requirement": "Check automatic refresh of personal matches when returning from an edited draft and whether device speech reflects a selected reading.",
+      "category": "human",
+      "evidence": "P324 automatic personal-refresh correction; existing explicit reading controls",
+      "next_action": "Actual device speech selected reading and task switching feedback."
+    },
+    {
+      "id": "17.52",
+      "requirement": "Distinguish uncommon senses in the pronunciation picker and review default ranking for does and row with writers.",
+      "category": "human",
+      "evidence": "P247 exact chooser/default ranking evidence with uncommon sense labels",
+      "next_action": "Actual writer choices for does/row; no presumed ranking preference."
+    },
+    {
+      "id": "17.56",
+      "requirement": "Verify actual offline playback, voice selection and pronunciation on supported browsers. Check clarity with native select menus and screen readers.",
+      "category": "human",
+      "evidence": "P352 focus/live feedback and existing voice controls",
+      "next_action": "Verify installed voices, heard offline pronunciation, native select and screen-reader use."
+    },
+    {
+      "id": "17.94",
+      "requirement": "Verify genuine OS eviction, suspended timers, and process restarts under pressure. Measure recovery on slow connections that still transfer data.",
+      "category": "human",
+      "evidence": "P357 actual 48 disconnected serial replays, earlier deterministic browser pressure",
+      "next_action": "Physical OS eviction/suspension/restart under realistic memory/connection conditions."
+    },
+    {
+      "id": "17.96",
+      "requirement": "Verify optional definition integrity and recovery. Measure slow successful transfers across sequential association files and assess keyboard focus and spoken retry feedback.",
+      "category": "human",
+      "evidence": "P246/P352/P357 serial successful transfers/integrity and keyboard focus verified",
+      "next_action": "Actual spoken retry feedback on supported native screen reader; do not conflate AX tree with heard voice."
+    },
+    {
+      "id": "17.99",
+      "requirement": "Review strict-match omissions in the five-query published comparison, separating rare forms, names, compounds and dialect-dependent pronunciations. Test serial slow files and real spoken retry feedback.",
+      "category": "technical",
+      "evidence": "P350/P354 verified omissions and opt-in names; P357 real serial transfers",
+      "next_action": "Review remaining source-specific omissions where evidence exists; actual spoken retry feedback and human judgment remain."
+    }
+  ],
+  "counts": {
+    "final": 21,
+    "human": 28,
+    "technical": 14,
+    "authorization": 1
+  },
+  "checkpoint": "9874803f1e71c7d245aec85fe835750d93d7a3c9",
+  "verified_at_snapshot": 445,
+  "open_at_snapshot": 64,
+  "classification_note": "Primary dependency, not a claim that every technical substep in a human/final item has been exhausted; no checkbox changed.",
+  "next_technical": "Compact warm end-rhyme phrase candidate prefilter: profile current engine vs UI and compare bounded unaccented primary-equivalent phrase selection; preserve all result and rank evidence.",
+  "cold_warm_reports": {
+    "warm": "316a773b4535c4bfb010707f2ba5acf5e2b1c2a678f716b159ceca0282b4411d",
+    "cold": "4437a1018ccc31a577297e657c2d5b960527a0c9ea7fd81a80a565bba5954d9e"
+  }
+}

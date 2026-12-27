@@ -7,7 +7,8 @@ workers_dev = true
 binding = "AI"
 
 [vars]
-ALLOWED_ORIGINS = "https://christophbria-ship-it.github.io"
+# Owner-authorized private Site preview; keep the exact original Pages origin.
+ALLOWED_ORIGINS = "https://christophbria-ship-it.github.io,https://sound-similar-chris-preview.christophbria.chatgpt.site"
 MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 # Workers Cache: GET responses with Cache-Control are cached at the edge (repeat requests cost no AI quota)

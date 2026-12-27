@@ -1,0 +1,793 @@
+[
+  {
+    "index": 6,
+    "q": "read",
+    "focus": "End rhyme",
+    "range": 24,
+    "accent": "Flap",
+    "before": 403,
+    "after": 414,
+    "original_digest": "a3faee4caffd854c38ac6bc2838e421bf409d7b1bafbdd13c77da30d86369a65",
+    "current_digest": "377c5142550f2b0c8827aa2c7ac824ef09290d6504619c0ff427e611f1e8fa2a",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 172,
+        "row": [
+          "nyet",
+          89,
+          94.7405,
+          [
+            "N",
+            "Y",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 244,
+        "row": [
+          "unmet",
+          89,
+          92.6855,
+          [
+            "AH0",
+            "N",
+            "M",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 288,
+        "row": [
+          "piquet",
+          89,
+          91.835,
+          [
+            "P",
+            "IH0",
+            "K",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 301,
+        "row": [
+          "unset",
+          89,
+          91.457,
+          [
+            "AH0",
+            "N",
+            "S",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 304,
+        "row": [
+          "charette",
+          89,
+          91.3355,
+          [
+            "SH",
+            "ER0",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 309,
+        "row": [
+          "luncheonette",
+          89,
+          91.214,
+          [
+            "L",
+            "AH2",
+            "N",
+            "CH",
+            "IH0",
+            "N",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 310,
+        "row": [
+          "charrette",
+          89,
+          91.106,
+          [
+            "SH",
+            "AH0",
+            "R",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 320,
+        "row": [
+          "vedette",
+          89,
+          90.836,
+          [
+            "V",
+            "IH0",
+            "D",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 326,
+        "row": [
+          "piquette",
+          89,
+          90.62,
+          [
+            "P",
+            "IH0",
+            "K",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 330,
+        "row": [
+          "falconet",
+          89,
+          90.458,
+          [
+            "F",
+            "AE2",
+            "L",
+            "K",
+            "AH0",
+            "N",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      },
+      {
+        "index": 342,
+        "row": [
+          "rillette",
+          89,
+          89,
+          [
+            "R",
+            "IH0",
+            "L",
+            "EH1",
+            "T"
+          ],
+          [
+            "R",
+            "EH1",
+            "D"
+          ],
+          "Close"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "q": "forget",
+    "focus": "End rhyme",
+    "range": 24,
+    "accent": "Nonrhotic",
+    "before": 197,
+    "after": 208,
+    "original_digest": "e7fab9863fd028993c6616b2da8fffdf2f8160092533ea6c6cddb237ac0169dd",
+    "current_digest": "94a6e0c2349a968da9bacf0a351d31af065ad139715cca9108ddc01e2da16595",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 15,
+        "row": [
+          "unmet",
+          100,
+          108.9855,
+          [
+            "AH0",
+            "N",
+            "M",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 38,
+        "row": [
+          "piquet",
+          100,
+          107.835,
+          [
+            "P",
+            "IH0",
+            "K",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 41,
+        "row": [
+          "unset",
+          100,
+          107.75699999999999,
+          [
+            "AH0",
+            "N",
+            "S",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 43,
+        "row": [
+          "charette",
+          100,
+          107.6355,
+          [
+            "SH",
+            "ER0",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 48,
+        "row": [
+          "charrette",
+          100,
+          107.40599999999999,
+          [
+            "SH",
+            "AH0",
+            "R",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 51,
+        "row": [
+          "vedette",
+          100,
+          107.136,
+          [
+            "V",
+            "AH0",
+            "D",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 56,
+        "row": [
+          "piquette",
+          100,
+          106.62,
+          [
+            "P",
+            "IH0",
+            "K",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 76,
+        "row": [
+          "rillette",
+          100,
+          105,
+          [
+            "R",
+            "IH0",
+            "L",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 77,
+        "row": [
+          "nyet",
+          100,
+          104.7405,
+          [
+            "N",
+            "Y",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 78,
+        "row": [
+          "luncheonette",
+          100,
+          104.514,
+          [
+            "L",
+            "AH2",
+            "N",
+            "CH",
+            "AH0",
+            "N",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 84,
+        "row": [
+          "falconet",
+          100,
+          103.758,
+          [
+            "F",
+            "AE2",
+            "L",
+            "K",
+            "AH0",
+            "N",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "q": "forget",
+    "focus": "End rhyme",
+    "range": 0,
+    "accent": "Nonrhotic",
+    "before": 77,
+    "after": 88,
+    "original_digest": "9af8633653120bcec5a6aac9a7cbd3dad727829d7da245ae0d70476a69cfae30",
+    "current_digest": "b1b4152a67dd7b2334f2981cc41c37aca2ced2e7daeef5b87f3593c29c22639f",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 15,
+        "row": [
+          "unmet",
+          100,
+          108.9855,
+          [
+            "AH0",
+            "N",
+            "M",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 38,
+        "row": [
+          "piquet",
+          100,
+          107.835,
+          [
+            "P",
+            "IH0",
+            "K",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 41,
+        "row": [
+          "unset",
+          100,
+          107.75699999999999,
+          [
+            "AH0",
+            "N",
+            "S",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 43,
+        "row": [
+          "charette",
+          100,
+          107.6355,
+          [
+            "SH",
+            "ER0",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 48,
+        "row": [
+          "charrette",
+          100,
+          107.40599999999999,
+          [
+            "SH",
+            "AH0",
+            "R",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 51,
+        "row": [
+          "vedette",
+          100,
+          107.136,
+          [
+            "V",
+            "AH0",
+            "D",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 56,
+        "row": [
+          "piquette",
+          100,
+          106.62,
+          [
+            "P",
+            "IH0",
+            "K",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 76,
+        "row": [
+          "rillette",
+          100,
+          105,
+          [
+            "R",
+            "IH0",
+            "L",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 77,
+        "row": [
+          "nyet",
+          100,
+          104.7405,
+          [
+            "N",
+            "Y",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 78,
+        "row": [
+          "luncheonette",
+          100,
+          104.514,
+          [
+            "L",
+            "AH2",
+            "N",
+            "CH",
+            "AH0",
+            "N",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      },
+      {
+        "index": 84,
+        "row": [
+          "falconet",
+          100,
+          103.758,
+          [
+            "F",
+            "AE2",
+            "L",
+            "K",
+            "AH0",
+            "N",
+            "EH1",
+            "T"
+          ],
+          [
+            "F",
+            "AH0",
+            "G",
+            "EH1",
+            "T"
+          ],
+          "Perfect"
+        ]
+      }
+    ]
+  }
+]

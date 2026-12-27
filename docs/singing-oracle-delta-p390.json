@@ -1,0 +1,137 @@
+{
+  "parent": "ce2bd86e4b54ea09adfb65a7609ee0e9d2a8a4dc",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67942,
+      "candidate_rows": 67943,
+      "changed": [
+        {
+          "index": 97,
+          "before": 4399,
+          "after": 4400,
+          "added": [
+            {
+              "index": 440,
+              "row": [
+                "shes",
+                86,
+                92.8465,
+                "Sustained vowel",
+                [
+                  "SH",
+                  "IY1",
+                  "Z"
+                ],
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                [
+                  "SH",
+                  "IY1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "read",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "old_digest": "b72795ec2066c2442bd5180e2a2f0291d5515da034c0d80c69e898c9c3cdfd6a",
+          "new_digest": "0e0705cfc123919a02b32d9ae8007d1875a80a825c7419d31dec55ffef6ea1ae"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67942,
+      "candidate_rows": 67943,
+      "changed": [
+        {
+          "index": 97,
+          "before": 4399,
+          "after": 4400,
+          "added": [
+            {
+              "index": 440,
+              "row": [
+                "shes",
+                86,
+                92.8465,
+                "Sustained vowel",
+                [
+                  "SH",
+                  "IY1",
+                  "Z"
+                ],
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                [
+                  "SH",
+                  "IY1",
+                  "Z"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "R",
+                  "IY1",
+                  "D"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "read",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "old_digest": "b72795ec2066c2442bd5180e2a2f0291d5515da034c0d80c69e898c9c3cdfd6a",
+          "new_digest": "0e0705cfc123919a02b32d9ae8007d1875a80a825c7419d31dec55ffef6ea1ae"
+        }
+      ]
+    }
+  }
+}

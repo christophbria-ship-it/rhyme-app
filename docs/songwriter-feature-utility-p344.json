@@ -1,0 +1,2966 @@
+{
+  "parent": "98d3d1c865a7ec32edd3e677f3c51c6180c4f3cb",
+  "scope": "Three actual scripted touch-based local product reviews of both static formats: search/filter/detail, bank/collection, line helper, draft and occurrence/analysis tools, source and diagnostics controls. Conditional recovery and explicit cloud actions reviewed from existing actual test/source evidence. No native user or subjective signoff.",
+  "named_feature_families": [
+    {
+      "name": "Core search/navigation",
+      "controls": [
+        "t-rhymes",
+        "t-line",
+        "t-pad",
+        "q",
+        "go",
+        "mode",
+        "kind",
+        "focusSound",
+        "range",
+        "classification",
+        "endingSize",
+        "match"
+      ],
+      "songwriter_use": "Writers move between finding sound matches, composing lines and whole-draft analysis without retyping. Exact/weak/creative, words/phrases/personal lines and independent related mode support different constraints.",
+      "prior_actual_evidence": "P82, P110, P123, P210, P211, P234, P338",
+      "limitations": "Explicit search focus and flexibility matter. Current sample counts are not musical or creative quality."
+    },
+    {
+      "name": "Lexical and structural constraints",
+      "controls": [
+        "syl",
+        "pos",
+        "freq",
+        "minl",
+        "maxl",
+        "count",
+        "start",
+        "end",
+        "sort",
+        "rare",
+        "names",
+        "clean",
+        "resetSound"
+      ],
+      "songwriter_use": "Narrow by grammar, cadence-length, popularity, name or explicit language preference; alternative ordering supports scanning while names and profanity remain choices. Reset recovers impossible combinations.",
+      "prior_actual_evidence": "P110, P228, P240, P265, P326–328",
+      "limitations": "POS/frequency and rare entries are incomplete or source-dependent; clean lexical blocklist is not semantic moderation."
+    },
+    {
+      "name": "Performance and pronunciation",
+      "controls": [
+        "readAs",
+        "pron",
+        "accent",
+        "stress",
+        "connected",
+        "emphasize",
+        "cadence"
+      ],
+      "songwriter_use": "Choose a real reading or specify performed words; alter optional sound features for singing and rap, and match stressed/unstressed endings.",
+      "prior_actual_evidence": "P114–115, P197, P198, P232, P247",
+      "limitations": "Regional transforms approximate individual sound features; not a complete accent, recorded voice, performance or melody model. Listener/cadence validation remains open."
+    },
+    {
+      "name": "Meaning, theme and vocabulary tone",
+      "controls": [
+        "themeToggle",
+        "theme",
+        "themeOnly",
+        "emotion",
+        "genre",
+        "meaningMode"
+      ],
+      "songwriter_use": "Preserve meaning and mood by narrowing or combining lexical associations with phonetic eligibility. Optional online lookup serves meanings where offline senses are sparse.",
+      "prior_actual_evidence": "P110, P229, P300, P301, P302, P326",
+      "limitations": "Theme and genre lists are finite; relationships are suggestions, not evidence of intended meaning. Online lookup sends only the selected word when explicitly enabled; offline retry is available."
+    },
+    {
+      "name": "Readability preferences",
+      "controls": [
+        "night",
+        "large"
+      ],
+      "songwriter_use": "High-contrast and larger type reduce visual strain when scanning many results or drafting on a narrow phone.",
+      "prior_actual_evidence": "P118–120, P221, P233, P242, P340",
+      "limitations": "Native screen-reader, prolonged eye fatigue and physical thumb reach require separate validation."
+    },
+    {
+      "name": "Bank, collections and history",
+      "controls": [
+        "undoSave",
+        "collection",
+        "store",
+        "undoCollection",
+        "retryCollections",
+        "downloadCollections",
+        "discardCollections",
+        "historyClear"
+      ],
+      "songwriter_use": "Retain words and phrases for a composition, recover edits, reopen collections, and clear search history independently of drafts; export pending local data instead of silently losing it.",
+      "prior_actual_evidence": "P34, P72, P95, P179–185, P236",
+      "limitations": "Device-local storage is not cloud synchronization; blocked storage may need explicit retry/export."
+    },
+    {
+      "name": "Local line helper",
+      "controls": [
+        "prevLine",
+        "curLine",
+        "lineNames",
+        "lineGo",
+        "lineSample"
+      ],
+      "songwriter_use": "Find viable endings from a prior line and draft prefix, with name opt-in and a quick example. It helps overcome a blocked line without writing the entire song.",
+      "prior_actual_evidence": "P229, P230, P231, P312",
+      "limitations": "Cadence and theme ranking are suggestions, not a perfect semantic or rhythmic judgment."
+    },
+    {
+      "name": "Optional AI writing",
+      "controls": [
+        "aiGo",
+        "padAI"
+      ],
+      "songwriter_use": "Explicitly request alternative lines when the writer wants assistance; no autonomous rewriting. Distinct optional mood/more-lines controls let the writer choose direction.",
+      "prior_actual_evidence": "P122, P236, P294, P302; worker tests",
+      "limitations": "Real cloud AI availability depends on connectivity, configured service and quota; no external request in this review."
+    },
+    {
+      "name": "Draft editing/export/version history",
+      "controls": [
+        "pad",
+        "padCopy",
+        "padSuno",
+        "padSunoDl",
+        "padDownload",
+        "padClear",
+        "snapshot",
+        "importLyrics"
+      ],
+      "songwriter_use": "Write and keep a draft private; preserve alternate versions, undo/redo; copy or download plain text and Suno-formatted lyrics, explicitly import or clear.",
+      "prior_actual_evidence": "P122, P132, P185, P198, P236, P243, P294",
+      "limitations": "Text exports are not Suno generation or an audio editor. Clipboard permission/native OS behavior and physical handset still open."
+    },
+    {
+      "name": "Analysis and optional revision",
+      "controls": [
+        "padPlan",
+        "readingLine",
+        "readingWord",
+        "readingSound",
+        "swapPick",
+        "combinationMore"
+      ],
+      "songwriter_use": "Inspect rhyme schemes, stress, syllable/vowel metrics, internal rhymes, repeated words, combinations, and dictionary-sense alternatives; writer chooses occurrence readings and replacements.",
+      "prior_actual_evidence": "P38, P68, P171, P198, P247, P293, P299",
+      "limitations": "Metrics describe sound and text, not emotional meaning or guaranteed musical suitability. Suggestions do not automatically overwrite original lyrics."
+    },
+    {
+      "name": "Offline data and diagnostics",
+      "controls": [
+        "pack",
+        "diagnose"
+      ],
+      "songwriter_use": "Download local dictionary/tools and diagnose missing/corrupt data; allow recovery without abandoning work when rural connectivity fails.",
+      "prior_actual_evidence": "P107, P128, P200, P233, P335",
+      "limitations": "Initial transfer and some optional lookups need connectivity; failed storage/download status remains explicit."
+    }
+  ],
+  "formats": {
+    "primary": {
+      "control_ids": {
+        "t-rhymes": {
+          "tag": "a",
+          "context": "NAV",
+          "label": "Rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "t-line": {
+          "tag": "a",
+          "context": "NAV",
+          "label": "Line helper",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "t-pad": {
+          "tag": "a",
+          "context": "NAV",
+          "label": "Lyrics pad",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "q": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Word",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "go": {
+          "tag": "button",
+          "context": "tab-rhymes",
+          "label": "Find rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "mode": {
+          "tag": "select",
+          "context": "tab-rhymes",
+          "label": "Rhymes onlyRelated words onlyRhymes and related words",
+          "options": [
+            [
+              "Rhymes only",
+              "Rhymes only"
+            ],
+            [
+              "Related words only",
+              "Related words only"
+            ],
+            [
+              "Rhymes and related words",
+              "Rhymes and related words"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "range": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Rhyme flexibility",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "themeToggle": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Themed rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "theme": {
+          "tag": "select",
+          "context": "tab-rhymes",
+          "label": "Theme",
+          "options": [
+            [
+              "related",
+              "Related to my word"
+            ],
+            [
+              "love",
+              "Love & romance"
+            ],
+            [
+              "heartbreak",
+              "Heartbreak"
+            ],
+            [
+              "night",
+              "Night & dreams"
+            ],
+            [
+              "ocean",
+              "Ocean & sea"
+            ],
+            [
+              "nature",
+              "Nature"
+            ],
+            [
+              "weather",
+              "Weather & sky"
+            ],
+            [
+              "city",
+              "City life"
+            ],
+            [
+              "party",
+              "Party & dance"
+            ],
+            [
+              "money",
+              "Money & hustle"
+            ],
+            [
+              "fire",
+              "Fire & heat"
+            ],
+            [
+              "journey",
+              "Journey & road"
+            ],
+            [
+              "war",
+              "Conflict & war"
+            ],
+            [
+              "faith",
+              "Faith & spirit"
+            ],
+            [
+              "time",
+              "Time & memory"
+            ],
+            [
+              "home",
+              "Home & family"
+            ],
+            [
+              "food",
+              "Food & taste"
+            ],
+            [
+              "animals",
+              "Animals"
+            ],
+            [
+              "body",
+              "Body"
+            ],
+            [
+              "music",
+              "Music"
+            ],
+            [
+              "freedom",
+              "Freedom & escape"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "themeOnly": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Rhymes only",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "focusSound": {
+          "tag": "select",
+          "context": "filters",
+          "label": "End rhymeSinging · sustained vowelPararhyme · same consonant frameBeginningOpening through first vow",
+          "options": [
+            [
+              "End rhyme",
+              "End rhyme"
+            ],
+            [
+              "Singing",
+              "Singing · sustained vowel"
+            ],
+            [
+              "Pararhyme",
+              "Pararhyme · same consonant frame"
+            ],
+            [
+              "Beginning",
+              "Beginning"
+            ],
+            [
+              "Opening vowel",
+              "Opening through first vowel"
+            ],
+            [
+              "First syllable",
+              "First syllable (estimated)"
+            ],
+            [
+              "Alliteration",
+              "Alliteration"
+            ],
+            [
+              "Assonance",
+              "Assonance"
+            ],
+            [
+              "Vowel echoes",
+              "Vowel echoes"
+            ],
+            [
+              "Consonance",
+              "Consonance"
+            ],
+            [
+              "Embedded",
+              "Embedded"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "kind": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AllWordsPhrasesMy lyric lines",
+          "options": [
+            [
+              "All",
+              "All"
+            ],
+            [
+              "Words",
+              "Words"
+            ],
+            [
+              "Phrases",
+              "Phrases"
+            ],
+            [
+              "My lyric lines",
+              "My lyric lines"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "readAs": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Words as performed",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "classification": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyPerfectIdenticalCompoundMosaicCross-wordCloseSecondary stressStress shiftWeak vowel shiftUnstress",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "Perfect",
+              "Perfect"
+            ],
+            [
+              "Identical",
+              "Identical"
+            ],
+            [
+              "Compound",
+              "Compound"
+            ],
+            [
+              "Mosaic",
+              "Mosaic"
+            ],
+            [
+              "Cross-word",
+              "Cross-word"
+            ],
+            [
+              "Close",
+              "Close"
+            ],
+            [
+              "Secondary stress",
+              "Secondary stress"
+            ],
+            [
+              "Stress shift",
+              "Stress shift"
+            ],
+            [
+              "Weak vowel shift",
+              "Weak vowel shift"
+            ],
+            [
+              "Unstressed ending",
+              "Unstressed ending"
+            ],
+            [
+              "Family",
+              "Family"
+            ],
+            [
+              "Additive",
+              "Additive"
+            ],
+            [
+              "Subtractive",
+              "Subtractive"
+            ],
+            [
+              "Slant",
+              "Slant"
+            ],
+            [
+              "Half rhyme",
+              "Half rhyme"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "endingSize": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnySingleDoubleTripleFour or more",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "1",
+              "Single"
+            ],
+            [
+              "2",
+              "Double"
+            ],
+            [
+              "3",
+              "Triple"
+            ],
+            [
+              "4+",
+              "Four or more"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "pron": {
+          "tag": "select",
+          "context": "filters",
+          "label": "All readingsF ER0 G EH1 TF AO0 R G EH1 T",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "F ER0 G EH1 T"
+            ],
+            [
+              "1",
+              "F AO0 R G EH1 T"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "accent": {
+          "tag": "select",
+          "context": "filters",
+          "label": "US dictionaryDrop post-vowel R · London / AustraliaSTRUT → FOOT · Northern EnglandCot = caught · Can",
+          "options": [
+            [
+              "",
+              "US dictionary"
+            ],
+            [
+              "Nonrhotic",
+              "Drop post-vowel R · London / Australia"
+            ],
+            [
+              "North",
+              "STRUT → FOOT · Northern England"
+            ],
+            [
+              "Merged",
+              "Cot = caught · Canada / US"
+            ],
+            [
+              "PinPen",
+              "Pin / pen merger · before nasals"
+            ],
+            [
+              "Flap",
+              "Intervocalic T ≈ D · North America"
+            ],
+            [
+              "Cluster",
+              "Drop final T/D after S, Z, N, F, K or L"
+            ],
+            [
+              "Sung",
+              "Sing or rap · -ing → -in’"
+            ],
+            [
+              "Rap",
+              "Rap · -ing to -in’ and final cluster reduction"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "stress": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyStrong · masculineStrong–weak · feminineStrong–weak–weakUnstressed",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "1",
+              "Strong · masculine"
+            ],
+            [
+              "10",
+              "Strong–weak · feminine"
+            ],
+            [
+              "100",
+              "Strong–weak–weak"
+            ],
+            [
+              "0",
+              "Unstressed"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "emotion": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyJoyGriefAngerFearLoveHopeCalm",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "Joy",
+              "Joy"
+            ],
+            [
+              "Grief",
+              "Grief"
+            ],
+            [
+              "Anger",
+              "Anger"
+            ],
+            [
+              "Fear",
+              "Fear"
+            ],
+            [
+              "Love",
+              "Love"
+            ],
+            [
+              "Hope",
+              "Hope"
+            ],
+            [
+              "Calm",
+              "Calm"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "genre": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyRapCountryRockFolkBluegrassBluesMetalPopReggaeSoul",
+          "options": [
+            [
+              "Any",
+              "Any"
+            ],
+            [
+              "Rap",
+              "Rap"
+            ],
+            [
+              "Country",
+              "Country"
+            ],
+            [
+              "Rock",
+              "Rock"
+            ],
+            [
+              "Folk",
+              "Folk"
+            ],
+            [
+              "Bluegrass",
+              "Bluegrass"
+            ],
+            [
+              "Blues",
+              "Blues"
+            ],
+            [
+              "Metal",
+              "Metal"
+            ],
+            [
+              "Pop",
+              "Pop"
+            ],
+            [
+              "Reggae",
+              "Reggae"
+            ],
+            [
+              "Soul",
+              "Soul"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "count": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Word count",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "start": {
+          "tag": "input",
+          "context": "filters",
+          "label": "SH",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "end": {
+          "tag": "input",
+          "context": "filters",
+          "label": "T",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "connected": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Compress common phrases in input and lyrics",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "emphasize": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Emphasize final secondary stress in end rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "cadence": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Same stress pattern",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "names": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Include names",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "clean": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Hide common profanity and recognized masked words in results and suggestions",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "rare": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Rare or unmeasured words",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "syl": {
+          "tag": "select",
+          "context": "filters",
+          "label": "Any12345+",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "5,6,7,8,9,10",
+              "5+"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "pos": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyNounVerbAdjectiveAdverbInterjectionPrepositionConjunction",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "n",
+              "Noun"
+            ],
+            [
+              "v",
+              "Verb"
+            ],
+            [
+              "adj",
+              "Adjective"
+            ],
+            [
+              "adv",
+              "Adverb"
+            ],
+            [
+              "interj",
+              "Interjection"
+            ],
+            [
+              "prep",
+              "Preposition"
+            ],
+            [
+              "conj",
+              "Conjunction"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "freq": {
+          "tag": "select",
+          "context": "filters",
+          "label": "All wordsMeasured (Zipf ≥2)Common (≥3)Very common (≥4)",
+          "options": [
+            [
+              "",
+              "All words"
+            ],
+            [
+              "2",
+              "Measured (Zipf ≥2)"
+            ],
+            [
+              "3",
+              "Common (≥3)"
+            ],
+            [
+              "4",
+              "Very common (≥4)"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "minl": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Letters min",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "maxl": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Letters max",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "sort": {
+          "tag": "select",
+          "context": "filters",
+          "label": "Best matchPopularityA–ZLengthRhyme strengthSyllables",
+          "options": [
+            [
+              "score",
+              "Best match"
+            ],
+            [
+              "freq",
+              "Popularity"
+            ],
+            [
+              "alpha",
+              "A–Z"
+            ],
+            [
+              "length",
+              "Length"
+            ],
+            [
+              "strength",
+              "Rhyme strength"
+            ],
+            [
+              "syllables",
+              "Syllables"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "match": {
+          "tag": "select",
+          "context": "filters",
+          "label": "Matched syllables",
+          "options": [
+            [
+              "",
+              "Any match"
+            ],
+            [
+              "2",
+              "2+ strict syllables"
+            ],
+            [
+              "3",
+              "3+ strict syllables"
+            ],
+            [
+              "v2",
+              "2+ ending vowels"
+            ],
+            [
+              "v3",
+              "3+ ending vowels"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "meaningMode": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Show meanings Online. Sends only the searched word to Wiktionary.",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "night": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Dark mode",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Readability preferences"
+        },
+        "large": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Larger text",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Readability preferences"
+        },
+        "resetSound": {
+          "tag": "button",
+          "context": "filters",
+          "label": "Reset filters",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "undoSave": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Undo word change",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "collection": {
+          "tag": "input",
+          "context": "bankBox",
+          "label": "Song name",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "store": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Save collection",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "undoCollection": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Undo collection save",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "retryCollections": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Retry unsaved collections",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "downloadCollections": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Download unsaved collections",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "discardCollections": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Discard unsaved edits",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "historyClear": {
+          "tag": "button",
+          "context": "historyBox",
+          "label": "Clear recent searches",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "prevLine": {
+          "tag": "input",
+          "context": "tab-line",
+          "label": "e.g. The waves were crashing at my feet",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "curLine": {
+          "tag": "input",
+          "context": "tab-line",
+          "label": "e.g. My heart was skipping",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "lineNames": {
+          "tag": "input",
+          "context": "tab-line",
+          "label": "Include proper names in endings",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "lineGo": {
+          "tag": "button",
+          "context": "tab-line",
+          "label": "Suggest endings",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "aiGo": {
+          "tag": "button",
+          "context": "tab-line",
+          "label": "AI write lines",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Optional AI writing"
+        },
+        "lineSample": {
+          "tag": "button",
+          "context": "tab-line",
+          "label": "Try an example",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "pad": {
+          "tag": "textarea",
+          "context": "tab-pad",
+          "label": "Lyrics",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padAI": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "AI next line",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Optional AI writing"
+        },
+        "padCopy": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Copy",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padSuno": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Copy for Suno",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padSunoDl": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Suno file",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padDownload": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Download",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padClear": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Clear",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padPlan": {
+          "tag": "input",
+          "context": "tab-pad",
+          "label": "Target rhyme scheme",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "snapshot": {
+          "tag": "button",
+          "context": "versions",
+          "label": "Save a version",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "importLyrics": {
+          "tag": "input",
+          "context": "versions",
+          "label": "Import a text file",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "readingLine": {
+          "tag": "select",
+          "context": "padReadings",
+          "label": "2 · I read in the night 3 · I see the light 4 · I carry the rain 5 · I speak through the pain",
+          "options": [
+            [
+              "1",
+              "2 · I read in the night"
+            ],
+            [
+              "2",
+              "3 · I see the light"
+            ],
+            [
+              "3",
+              "4 · I carry the rain"
+            ],
+            [
+              "4",
+              "5 · I speak through the pain"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "readingWord": {
+          "tag": "select",
+          "context": "padReadings",
+          "label": "2 · read 3 · in 4 · the",
+          "options": [
+            [
+              "1",
+              "2 · read"
+            ],
+            [
+              "2",
+              "3 · in"
+            ],
+            [
+              "3",
+              "4 · the"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "readingSound": {
+          "tag": "select",
+          "context": "padReadings",
+          "label": "Automatic I read yesterday · vowel in bed · 1 syllable · R EH1 D I read every day · vowel in see · 1",
+          "options": [
+            [
+              "",
+              "Automatic"
+            ],
+            [
+              "{\"norm\":\"read\",\"phones\":\"R EH1 D\"}",
+              "I read yesterday · vowel in bed · 1 syllable · R EH1 D"
+            ],
+            [
+              "{\"norm\":\"read\",\"phones\":\"R IY1 D\"}",
+              "I read every day · vowel in see · 1 syllable · R IY1 D"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "swapPick": {
+          "tag": "select",
+          "context": "swapWords",
+          "label": "i read in the night see light carry rain speak through pain",
+          "options": [
+            [
+              "i",
+              "i"
+            ],
+            [
+              "read",
+              "read"
+            ],
+            [
+              "in",
+              "in"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "night",
+              "night"
+            ],
+            [
+              "see",
+              "see"
+            ],
+            [
+              "light",
+              "light"
+            ],
+            [
+              "carry",
+              "carry"
+            ],
+            [
+              "rain",
+              "rain"
+            ],
+            [
+              "speak",
+              "speak"
+            ],
+            [
+              "through",
+              "through"
+            ],
+            [
+              "pain",
+              "pain"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "combinationMore": {
+          "tag": "button",
+          "context": "combinationBox",
+          "label": "Show more combinations",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Analysis and optional revision"
+        },
+        "pack": {
+          "tag": "button",
+          "context": "devicePanel",
+          "label": "",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Offline data and diagnostics"
+        },
+        "diagnose": {
+          "tag": "button",
+          "context": "devicePanel",
+          "label": "",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Offline data and diagnostics"
+        }
+      },
+      "named_control_count": 71,
+      "visible_control_count": 66,
+      "state_count": 26,
+      "dynamic_signatures": 45,
+      "errors": 0,
+      "external_requests": 0
+    },
+    "phone/": {
+      "control_ids": {
+        "t-rhymes": {
+          "tag": "a",
+          "context": "NAV",
+          "label": "Rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "t-line": {
+          "tag": "a",
+          "context": "NAV",
+          "label": "Line helper",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "t-pad": {
+          "tag": "a",
+          "context": "NAV",
+          "label": "Lyrics pad",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "q": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Word",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "go": {
+          "tag": "button",
+          "context": "tab-rhymes",
+          "label": "Find rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "mode": {
+          "tag": "select",
+          "context": "tab-rhymes",
+          "label": "Rhymes onlyRelated words onlyRhymes and related words",
+          "options": [
+            [
+              "Rhymes only",
+              "Rhymes only"
+            ],
+            [
+              "Related words only",
+              "Related words only"
+            ],
+            [
+              "Rhymes and related words",
+              "Rhymes and related words"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "range": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Rhyme flexibility",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "themeToggle": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Themed rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "theme": {
+          "tag": "select",
+          "context": "tab-rhymes",
+          "label": "Theme",
+          "options": [
+            [
+              "related",
+              "Related to my word"
+            ],
+            [
+              "love",
+              "Love & romance"
+            ],
+            [
+              "heartbreak",
+              "Heartbreak"
+            ],
+            [
+              "night",
+              "Night & dreams"
+            ],
+            [
+              "ocean",
+              "Ocean & sea"
+            ],
+            [
+              "nature",
+              "Nature"
+            ],
+            [
+              "weather",
+              "Weather & sky"
+            ],
+            [
+              "city",
+              "City life"
+            ],
+            [
+              "party",
+              "Party & dance"
+            ],
+            [
+              "money",
+              "Money & hustle"
+            ],
+            [
+              "fire",
+              "Fire & heat"
+            ],
+            [
+              "journey",
+              "Journey & road"
+            ],
+            [
+              "war",
+              "Conflict & war"
+            ],
+            [
+              "faith",
+              "Faith & spirit"
+            ],
+            [
+              "time",
+              "Time & memory"
+            ],
+            [
+              "home",
+              "Home & family"
+            ],
+            [
+              "food",
+              "Food & taste"
+            ],
+            [
+              "animals",
+              "Animals"
+            ],
+            [
+              "body",
+              "Body"
+            ],
+            [
+              "music",
+              "Music"
+            ],
+            [
+              "freedom",
+              "Freedom & escape"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "themeOnly": {
+          "tag": "input",
+          "context": "tab-rhymes",
+          "label": "Rhymes only",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "focusSound": {
+          "tag": "select",
+          "context": "filters",
+          "label": "End rhymeSinging · sustained vowelPararhyme · same consonant frameBeginningOpening through first vow",
+          "options": [
+            [
+              "End rhyme",
+              "End rhyme"
+            ],
+            [
+              "Singing",
+              "Singing · sustained vowel"
+            ],
+            [
+              "Pararhyme",
+              "Pararhyme · same consonant frame"
+            ],
+            [
+              "Beginning",
+              "Beginning"
+            ],
+            [
+              "Opening vowel",
+              "Opening through first vowel"
+            ],
+            [
+              "First syllable",
+              "First syllable (estimated)"
+            ],
+            [
+              "Alliteration",
+              "Alliteration"
+            ],
+            [
+              "Assonance",
+              "Assonance"
+            ],
+            [
+              "Vowel echoes",
+              "Vowel echoes"
+            ],
+            [
+              "Consonance",
+              "Consonance"
+            ],
+            [
+              "Embedded",
+              "Embedded"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "kind": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AllWordsPhrasesMy lyric lines",
+          "options": [
+            [
+              "All",
+              "All"
+            ],
+            [
+              "Words",
+              "Words"
+            ],
+            [
+              "Phrases",
+              "Phrases"
+            ],
+            [
+              "My lyric lines",
+              "My lyric lines"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "readAs": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Words as performed",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "classification": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyPerfectIdenticalCompoundMosaicCross-wordCloseSecondary stressStress shiftWeak vowel shiftUnstress",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "Perfect",
+              "Perfect"
+            ],
+            [
+              "Identical",
+              "Identical"
+            ],
+            [
+              "Compound",
+              "Compound"
+            ],
+            [
+              "Mosaic",
+              "Mosaic"
+            ],
+            [
+              "Cross-word",
+              "Cross-word"
+            ],
+            [
+              "Close",
+              "Close"
+            ],
+            [
+              "Secondary stress",
+              "Secondary stress"
+            ],
+            [
+              "Stress shift",
+              "Stress shift"
+            ],
+            [
+              "Weak vowel shift",
+              "Weak vowel shift"
+            ],
+            [
+              "Unstressed ending",
+              "Unstressed ending"
+            ],
+            [
+              "Family",
+              "Family"
+            ],
+            [
+              "Additive",
+              "Additive"
+            ],
+            [
+              "Subtractive",
+              "Subtractive"
+            ],
+            [
+              "Slant",
+              "Slant"
+            ],
+            [
+              "Half rhyme",
+              "Half rhyme"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "endingSize": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnySingleDoubleTripleFour or more",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "1",
+              "Single"
+            ],
+            [
+              "2",
+              "Double"
+            ],
+            [
+              "3",
+              "Triple"
+            ],
+            [
+              "4+",
+              "Four or more"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "pron": {
+          "tag": "select",
+          "context": "filters",
+          "label": "All readingsF ER0 G EH1 TF AO0 R G EH1 T",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "F ER0 G EH1 T"
+            ],
+            [
+              "1",
+              "F AO0 R G EH1 T"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "accent": {
+          "tag": "select",
+          "context": "filters",
+          "label": "US dictionaryDrop post-vowel R · London / AustraliaSTRUT → FOOT · Northern EnglandCot = caught · Can",
+          "options": [
+            [
+              "",
+              "US dictionary"
+            ],
+            [
+              "Nonrhotic",
+              "Drop post-vowel R · London / Australia"
+            ],
+            [
+              "North",
+              "STRUT → FOOT · Northern England"
+            ],
+            [
+              "Merged",
+              "Cot = caught · Canada / US"
+            ],
+            [
+              "PinPen",
+              "Pin / pen merger · before nasals"
+            ],
+            [
+              "Flap",
+              "Intervocalic T ≈ D · North America"
+            ],
+            [
+              "Cluster",
+              "Drop final T/D after S, Z, N, F, K or L"
+            ],
+            [
+              "Sung",
+              "Sing or rap · -ing → -in’"
+            ],
+            [
+              "Rap",
+              "Rap · -ing to -in’ and final cluster reduction"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "stress": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyStrong · masculineStrong–weak · feminineStrong–weak–weakUnstressed",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "1",
+              "Strong · masculine"
+            ],
+            [
+              "10",
+              "Strong–weak · feminine"
+            ],
+            [
+              "100",
+              "Strong–weak–weak"
+            ],
+            [
+              "0",
+              "Unstressed"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "emotion": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyJoyGriefAngerFearLoveHopeCalm",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "Joy",
+              "Joy"
+            ],
+            [
+              "Grief",
+              "Grief"
+            ],
+            [
+              "Anger",
+              "Anger"
+            ],
+            [
+              "Fear",
+              "Fear"
+            ],
+            [
+              "Love",
+              "Love"
+            ],
+            [
+              "Hope",
+              "Hope"
+            ],
+            [
+              "Calm",
+              "Calm"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "genre": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyRapCountryRockFolkBluegrassBluesMetalPopReggaeSoul",
+          "options": [
+            [
+              "Any",
+              "Any"
+            ],
+            [
+              "Rap",
+              "Rap"
+            ],
+            [
+              "Country",
+              "Country"
+            ],
+            [
+              "Rock",
+              "Rock"
+            ],
+            [
+              "Folk",
+              "Folk"
+            ],
+            [
+              "Bluegrass",
+              "Bluegrass"
+            ],
+            [
+              "Blues",
+              "Blues"
+            ],
+            [
+              "Metal",
+              "Metal"
+            ],
+            [
+              "Pop",
+              "Pop"
+            ],
+            [
+              "Reggae",
+              "Reggae"
+            ],
+            [
+              "Soul",
+              "Soul"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "count": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Word count",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "start": {
+          "tag": "input",
+          "context": "filters",
+          "label": "SH",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "end": {
+          "tag": "input",
+          "context": "filters",
+          "label": "T",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "connected": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Compress common phrases in input and lyrics",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "cadence": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Same stress pattern",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "emphasize": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Emphasize final secondary stress in end rhymes",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Performance and pronunciation"
+        },
+        "names": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Include names",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "clean": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Hide common profanity and recognized masked words in results and suggestions",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "rare": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Rare or unmeasured words",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "syl": {
+          "tag": "select",
+          "context": "filters",
+          "label": "Any12345+",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "5,6,7,8,9,10",
+              "5+"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "pos": {
+          "tag": "select",
+          "context": "filters",
+          "label": "AnyNounVerbAdjectiveAdverbInterjectionPrepositionConjunction",
+          "options": [
+            [
+              "",
+              "Any"
+            ],
+            [
+              "n",
+              "Noun"
+            ],
+            [
+              "v",
+              "Verb"
+            ],
+            [
+              "adj",
+              "Adjective"
+            ],
+            [
+              "adv",
+              "Adverb"
+            ],
+            [
+              "interj",
+              "Interjection"
+            ],
+            [
+              "prep",
+              "Preposition"
+            ],
+            [
+              "conj",
+              "Conjunction"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "freq": {
+          "tag": "select",
+          "context": "filters",
+          "label": "All wordsMeasured (Zipf ≥2)Common (≥3)Very common (≥4)",
+          "options": [
+            [
+              "",
+              "All words"
+            ],
+            [
+              "2",
+              "Measured (Zipf ≥2)"
+            ],
+            [
+              "3",
+              "Common (≥3)"
+            ],
+            [
+              "4",
+              "Very common (≥4)"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "minl": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Letters min",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "maxl": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Letters max",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "sort": {
+          "tag": "select",
+          "context": "filters",
+          "label": "Best matchPopularityA–ZLengthRhyme strengthSyllables",
+          "options": [
+            [
+              "score",
+              "Best match"
+            ],
+            [
+              "freq",
+              "Popularity"
+            ],
+            [
+              "alpha",
+              "A–Z"
+            ],
+            [
+              "length",
+              "Length"
+            ],
+            [
+              "strength",
+              "Rhyme strength"
+            ],
+            [
+              "syllables",
+              "Syllables"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "match": {
+          "tag": "select",
+          "context": "filters",
+          "label": "Matched syllables",
+          "options": [
+            [
+              "",
+              "Any match"
+            ],
+            [
+              "2",
+              "2+ strict syllables"
+            ],
+            [
+              "3",
+              "3+ strict syllables"
+            ],
+            [
+              "v2",
+              "2+ ending vowels"
+            ],
+            [
+              "v3",
+              "3+ ending vowels"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Core search/navigation"
+        },
+        "meaningMode": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Show meanings Online. Sends only the searched word to Wiktionary.",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Meaning, theme and vocabulary tone"
+        },
+        "night": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Dark mode",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Readability preferences"
+        },
+        "large": {
+          "tag": "input",
+          "context": "filters",
+          "label": "Larger text",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Readability preferences"
+        },
+        "resetSound": {
+          "tag": "button",
+          "context": "filters",
+          "label": "Reset filters",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Lexical and structural constraints"
+        },
+        "undoSave": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Undo word change",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "collection": {
+          "tag": "input",
+          "context": "bankBox",
+          "label": "Song name",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "store": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Save collection",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "undoCollection": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Undo collection save",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "retryCollections": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Retry unsaved collections",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "downloadCollections": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Download unsaved collections",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "discardCollections": {
+          "tag": "button",
+          "context": "bankBox",
+          "label": "Discard unsaved edits",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Bank, collections and history"
+        },
+        "historyClear": {
+          "tag": "button",
+          "context": "historyBox",
+          "label": "Clear recent searches",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Bank, collections and history"
+        },
+        "prevLine": {
+          "tag": "input",
+          "context": "tab-line",
+          "label": "e.g. The waves were crashing at my feet",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "curLine": {
+          "tag": "input",
+          "context": "tab-line",
+          "label": "e.g. My heart was skipping",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "lineNames": {
+          "tag": "input",
+          "context": "tab-line",
+          "label": "Include proper names in endings",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "lineGo": {
+          "tag": "button",
+          "context": "tab-line",
+          "label": "Suggest endings",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "aiGo": {
+          "tag": "button",
+          "context": "tab-line",
+          "label": "AI write lines",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Optional AI writing"
+        },
+        "lineSample": {
+          "tag": "button",
+          "context": "tab-line",
+          "label": "Try an example",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Local line helper"
+        },
+        "pad": {
+          "tag": "textarea",
+          "context": "tab-pad",
+          "label": "Lyrics",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padAI": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "AI next line",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Optional AI writing"
+        },
+        "padCopy": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Copy",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padSuno": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Copy for Suno",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padSunoDl": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Suno file",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padDownload": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Download",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padClear": {
+          "tag": "button",
+          "context": "tab-pad",
+          "label": "Clear",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "padPlan": {
+          "tag": "input",
+          "context": "tab-pad",
+          "label": "Target rhyme scheme",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "snapshot": {
+          "tag": "button",
+          "context": "versions",
+          "label": "Save a version",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "importLyrics": {
+          "tag": "input",
+          "context": "versions",
+          "label": "Import a text file",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Draft editing/export/version history"
+        },
+        "readingLine": {
+          "tag": "select",
+          "context": "padReadings",
+          "label": "2 · I read in the night 3 · I see the light 4 · I carry the rain 5 · I speak through the pain",
+          "options": [
+            [
+              "1",
+              "2 · I read in the night"
+            ],
+            [
+              "2",
+              "3 · I see the light"
+            ],
+            [
+              "3",
+              "4 · I carry the rain"
+            ],
+            [
+              "4",
+              "5 · I speak through the pain"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "readingWord": {
+          "tag": "select",
+          "context": "padReadings",
+          "label": "2 · read 3 · in 4 · the",
+          "options": [
+            [
+              "1",
+              "2 · read"
+            ],
+            [
+              "2",
+              "3 · in"
+            ],
+            [
+              "3",
+              "4 · the"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "readingSound": {
+          "tag": "select",
+          "context": "padReadings",
+          "label": "Automatic I read yesterday · vowel in bed · 1 syllable · R EH1 D I read every day · vowel in see · 1",
+          "options": [
+            [
+              "",
+              "Automatic"
+            ],
+            [
+              "{\"norm\":\"read\",\"phones\":\"R EH1 D\"}",
+              "I read yesterday · vowel in bed · 1 syllable · R EH1 D"
+            ],
+            [
+              "{\"norm\":\"read\",\"phones\":\"R IY1 D\"}",
+              "I read every day · vowel in see · 1 syllable · R IY1 D"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "swapPick": {
+          "tag": "select",
+          "context": "swapWords",
+          "label": "i read in the night see light carry rain speak through pain",
+          "options": [
+            [
+              "i",
+              "i"
+            ],
+            [
+              "read",
+              "read"
+            ],
+            [
+              "in",
+              "in"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "night",
+              "night"
+            ],
+            [
+              "see",
+              "see"
+            ],
+            [
+              "light",
+              "light"
+            ],
+            [
+              "carry",
+              "carry"
+            ],
+            [
+              "rain",
+              "rain"
+            ],
+            [
+              "speak",
+              "speak"
+            ],
+            [
+              "through",
+              "through"
+            ],
+            [
+              "pain",
+              "pain"
+            ]
+          ],
+          "ever_visible": true,
+          "review_family": "Analysis and optional revision"
+        },
+        "combinationMore": {
+          "tag": "button",
+          "context": "combinationBox",
+          "label": "Show more combinations",
+          "options": null,
+          "ever_visible": false,
+          "review_family": "Analysis and optional revision"
+        },
+        "pack": {
+          "tag": "button",
+          "context": "devicePanel",
+          "label": "",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Offline data and diagnostics"
+        },
+        "diagnose": {
+          "tag": "button",
+          "context": "devicePanel",
+          "label": "",
+          "options": null,
+          "ever_visible": true,
+          "review_family": "Offline data and diagnostics"
+        }
+      },
+      "named_control_count": 71,
+      "visible_control_count": 66,
+      "state_count": 26,
+      "dynamic_signatures": 45,
+      "errors": 0,
+      "external_requests": 0
+    }
+  },
+  "dynamic_control_reviews": {
+    "a||skip-link": {
+      "feature_family": "Navigation, source and accessibility",
+      "label_sample": [
+        "Skip to tools"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "a|FOOTER|": {
+      "feature_family": "Navigation, source and accessibility",
+      "label_sample": [
+        "CMU Pronouncing Dictionary license",
+        "Data sources and licenses"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "button||ghost": {
+      "feature_family": "Offline data and diagnostics",
+      "label_sample": [
+        "Retry mood themes"
+      ],
+      "label_count": 1,
+      "visible_label_count": 0
+    },
+    "button|DETAILS|ghost": {
+      "feature_family": "Draft/version actions or result detail disclosures",
+      "label_sample": [
+        ""
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|bankBox|banktxt bank-search": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "Find rhymes for upset"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|bankBox|ghost": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "",
+        "Discard unsaved words",
+        "Download unsaved words",
+        "Load Synthetic verse bank (1)",
+        "Retry word bank"
+      ],
+      "label_count": 5,
+      "visible_label_count": 1
+    },
+    "button|bankBox|ghost bcopy": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "",
+        "Copy"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "button|bankBox|ghost bins": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "",
+        "Insert"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "button|bankBox|star on": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "Remove from word bank"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|historyBox|ghost recent-word": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "",
+        "forget"
+      ],
+      "label_count": 2,
+      "visible_label_count": 1
+    },
+    "button|padBankBox|banktxt bank-search": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "Find rhymes for upset"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|padBankBox|ghost": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "",
+        "Discard unsaved words",
+        "Download unsaved words",
+        "Retry word bank"
+      ],
+      "label_count": 4,
+      "visible_label_count": 0
+    },
+    "button|padBankBox|ghost bcopy": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "",
+        "Copy"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "button|padBankBox|ghost bins": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "",
+        "Insert"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "button|padBankBox|star on": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "Remove from word bank"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|swapWords|ghost": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "Offline data options",
+        "Retry synonyms"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "button|tab-line|ghost aimore": {
+      "feature_family": "Local or optional AI line helpers",
+      "label_sample": [
+        "More lines"
+      ],
+      "label_count": 1,
+      "visible_label_count": 0
+    },
+    "button|tab-line|star": {
+      "feature_family": "Local or optional AI line helpers",
+      "label_sample": [
+        "Save to word bank"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|tab-pad|endw": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "light",
+        "night",
+        "pain",
+        "rain"
+      ],
+      "label_count": 4,
+      "visible_label_count": 4
+    },
+    "button|tab-pad|ghost": {
+      "feature_family": "Draft/version actions or result detail disclosures",
+      "label_sample": [
+        "Redo edit",
+        "Undo edit"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "button|tab-pad|ghost aimore": {
+      "feature_family": "Local or optional AI line helpers",
+      "label_sample": [
+        "More lines"
+      ],
+      "label_count": 1,
+      "visible_label_count": 0
+    },
+    "button|tab-pad|ghost tag": {
+      "feature_family": "Draft/version actions or result detail disclosures",
+      "label_sample": [
+        "[Bridge]",
+        "[Chorus]",
+        "[Intro]",
+        "[Outro]",
+        "[Pre-Chorus]"
+      ],
+      "label_count": 6,
+      "visible_label_count": 6
+    },
+    "button|tab-pad|star": {
+      "feature_family": "Draft/version actions or result detail disclosures",
+      "label_sample": [
+        "Save to word bank"
+      ],
+      "label_count": 1,
+      "visible_label_count": 0
+    },
+    "button|tab-rhymes|duplicate": {
+      "feature_family": "Results, definitions, ranking and word actions",
+      "label_sample": [
+        "Copy abet",
+        "Copy as yet",
+        "Copy beset",
+        "Copy bet",
+        "Copy brunette"
+      ],
+      "label_count": 32,
+      "visible_label_count": 32
+    },
+    "button|tab-rhymes|ghost": {
+      "feature_family": "Results, definitions, ranking and word actions",
+      "label_sample": [
+        "30 common rhymes",
+        "Find rhymes",
+        "Full results",
+        "Hear word",
+        "Offline data options"
+      ],
+      "label_count": 7,
+      "visible_label_count": 6
+    },
+    "button|tab-rhymes|ghost bins": {
+      "feature_family": "Results, definitions, ranking and word actions",
+      "label_sample": [
+        "Insert"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|tab-rhymes|ghost next": {
+      "feature_family": "Results, definitions, ranking and word actions",
+      "label_sample": [
+        "Show more"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|tab-rhymes|star": {
+      "feature_family": "Results, definitions, ranking and word actions",
+      "label_sample": [
+        "Save to word bank"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "button|tab-rhymes|star on": {
+      "feature_family": "Results, definitions, ranking and word actions",
+      "label_sample": [
+        "Remove from word bank"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "select|tab-line|aimood": {
+      "feature_family": "Local or optional AI line helpers",
+      "label_sample": [
+        "Mood"
+      ],
+      "label_count": 1,
+      "visible_label_count": 0
+    },
+    "select|tab-pad|aimood": {
+      "feature_family": "Local or optional AI line helpers",
+      "label_sample": [
+        "Mood"
+      ],
+      "label_count": 1,
+      "visible_label_count": 0
+    },
+    "select|tab-rhymes|": {
+      "feature_family": "Results, definitions, ranking and word actions",
+      "label_sample": [
+        "Automatic (local preferred)"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|DETAILS|": {
+      "feature_family": "Draft/version actions or result detail disclosures",
+      "label_sample": [
+        "12/25/2026, 6:09:37 AM · Saved · [Verse] I read in the night I see the",
+        "12/25/2026, 6:11:06 AM · Saved · [Verse] I read in the night I see the",
+        "How this ranks"
+      ],
+      "label_count": 3,
+      "visible_label_count": 3
+    },
+    "summary|bankBox|": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "Saved 0",
+        "Saved 1"
+      ],
+      "label_count": 2,
+      "visible_label_count": 2
+    },
+    "summary|beats|": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "Cadence & repeated words"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|combinationBox|": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "Possible rhyme combinations"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|devicePanel|": {
+      "feature_family": "Offline data and diagnostics",
+      "label_sample": [
+        "Offline data & diagnostics"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|filters|": {
+      "feature_family": "Search/filter disclosure",
+      "label_sample": [
+        "Filters & sort"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|historyBox|": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "Recent 1"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|internalBox|": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "Inside the line 0"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|padBankBox|": {
+      "feature_family": "Bank, collections and history",
+      "label_sample": [
+        "Word bank 0",
+        "Word bank 1"
+      ],
+      "label_count": 2,
+      "visible_label_count": 1
+    },
+    "summary|padGuide|": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "How to read the rhyme scheme and density"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|padReadings|": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "Choose pronunciations"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|swapWords|": {
+      "feature_family": "Analysis and optional revision",
+      "label_sample": [
+        "Alternatives for a lyric"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    },
+    "summary|versions|": {
+      "feature_family": "Draft/version actions or result detail disclosures",
+      "label_sample": [
+        "Draft history & import"
+      ],
+      "label_count": 1,
+      "visible_label_count": 1
+    }
+  },
+  "additional_dynamic_features": {
+    "Result word activation, details and definitions": "Expand a numbered phonetic result; shows actual sound reason, score explanation, local definitions/synonyms/antonyms, examples, optional online lookup, optional device speech. P109/P296/P300/P302; actual voice availability not established.",
+    "Contextual result and suggested-line actions": "Copy exact word/line, save, insert, reveal more, common shortlist/full results, related-only/brainstorming, pronunciation choices, typo correction and empty-filter reset. P122/P130/P240/P294/P295; opt-in models preserve source.",
+    "Personal draft tools": "Section tags, selecting pronunciation by occurrence, cadence/repetition/rhyme metrics, internal rhymes, possible combinations, undo/redo, manual versions, replacement alternatives and explicit file export. P122/P171/P198/P236/P293/P299; artist meaning judgment not established.",
+    "Conditional error and safety controls": "Pack repair, retry optional data/definitions, explicit storage pending save/download/discard, clipboard fallback, stale-tab protection, confirmation before destructive clear, cloud opt-in. P107/P116/P128/P200/P236/P302; no unrequested external calls.",
+    "Infrastructure and data sources": "PWA offline install identity, service-worker cache upgrade, diagnostics, source notices, explicit version/rollback and private state. P206/P237/P251/P335; physical-installed standalone still unverified."
+  },
+  "prior_role_reviews": [
+    "P228",
+    "P230",
+    "P231",
+    "P232",
+    "P233",
+    "P234",
+    "P235",
+    "P236",
+    "P238"
+  ],
+  "conditional_not_visible": [
+    "combinationMore",
+    "discardCollections",
+    "downloadCollections",
+    "retryCollections",
+    "undoCollection"
+  ],
+  "raw_sha256": {
+    "p344-feature-inventory.json": "9a674d0fda9d22b5bf8ca14c4fd87cb9a264417a6d0d4cdcbd9d3b1911528022",
+    "p344-feature-expanded.json": "0c5dc2d11f0c2b53d6471b8256428e226fa4efb4a18e3ee8112591e68da35e08",
+    "p344-feature-theme.json": "41fc1d65263b556111d819b2a4d4e385a0de94df9e8a28e4148804d0dd6af323"
+  },
+  "initial_theme_probe_failure": "Direct simulated input tap intercepted by label track; corrected to real enclosing label tap, verified one tap changes checked state in both formats. Not a confirmed app defect."
+}

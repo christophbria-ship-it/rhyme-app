@@ -1,0 +1,34 @@
+diff --git a/phone/static/songsheet.css b/phone/static/songsheet.css
+index 5027e03..85ee42b 100644
+--- a/phone/static/songsheet.css
++++ b/phone/static/songsheet.css
+@@ -326,8 +326,10 @@ summary {
+   margin: 0 0 9px;
+ }
+ #results .rhyme-list {
+-  grid-template-columns: minmax(0, 1fr);
+-  gap: 6px;
++  display: block;
++}
++#results .rhyme-list > .rhyme-row + .rhyme-row {
++  margin-top: 6px;
+ }
+ #results .rhyme-row {
+   grid-template-columns: max(3.5ch, calc(var(--rank-digits, 3) * 0.58rem + 4px)) minmax(0, 1fr) 44px 44px;
+diff --git a/static/songsheet.css b/static/songsheet.css
+index 38870be..0901be4 100644
+--- a/static/songsheet.css
++++ b/static/songsheet.css
+@@ -327,8 +327,10 @@ summary {
+   margin: 0 0 9px;
+ }
+ #results .rhyme-list {
+-  grid-template-columns: minmax(0, 1fr);
+-  gap: 6px;
++  display: block;
++}
++#results .rhyme-list > .rhyme-row + .rhyme-row {
++  margin-top: 6px;
+ }
+ #results .rhyme-row {
+   grid-template-columns: max(3.5ch, calc(var(--rank-digits, 3) * 0.58rem + 4px)) minmax(0, 1fr) 44px 44px;

@@ -1,0 +1,143 @@
+{
+  "parent": "69c53cb11923fa3b674c6add325492e052e5de00",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14125,
+      "candidate_rows": 14127,
+      "changed": [
+        {
+          "index": 14,
+          "before": 1219,
+          "after": 1220,
+          "added": [
+            {
+              "index": 1057,
+              "row": [
+                "palled",
+                70,
+                73.8495,
+                [
+                  "P",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "3260e950e5d68c26b1dc176a4492f6fb42e8a5487177a8c04e5cc6ce51a1e740",
+          "new_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4"
+        },
+        {
+          "index": 15,
+          "before": 1219,
+          "after": 1220,
+          "added": [
+            {
+              "index": 1057,
+              "row": [
+                "palled",
+                70,
+                73.8495,
+                [
+                  "P",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "3260e950e5d68c26b1dc176a4492f6fb42e8a5487177a8c04e5cc6ce51a1e740",
+          "new_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 24,
+      "baseline_rows": 14125,
+      "candidate_rows": 14127,
+      "changed": [
+        {
+          "index": 14,
+          "before": 1219,
+          "after": 1220,
+          "added": [
+            {
+              "index": 1057,
+              "row": [
+                "palled",
+                70,
+                73.8495,
+                [
+                  "P",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "3260e950e5d68c26b1dc176a4492f6fb42e8a5487177a8c04e5cc6ce51a1e740",
+          "new_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4"
+        },
+        {
+          "index": 15,
+          "before": 1219,
+          "after": 1220,
+          "added": [
+            {
+              "index": 1057,
+              "row": [
+                "palled",
+                70,
+                73.8495,
+                [
+                  "P",
+                  "AE1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "3260e950e5d68c26b1dc176a4492f6fb42e8a5487177a8c04e5cc6ce51a1e740",
+          "new_js": "2a0d72f1b65171189ce39ce4e384373cd5fea9f03fb5ebd74d817fd34179acc4"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "echo": {
+    "primary": {
+      "sha256": "1ab50bf2413fb568e42a16dfd1f5294d16687a6f546fc5e460bf22cfccf502a6",
+      "identical": true,
+      "cases": 18
+    },
+    "phone/": {
+      "sha256": "1ab50bf2413fb568e42a16dfd1f5294d16687a6f546fc5e460bf22cfccf502a6",
+      "identical": true,
+      "cases": 18
+    }
+  },
+  "five": {
+    "primary": {
+      "sha256": "e1e90d0b898b2814a5a193cf934545e1a6bd1d8303bdaf5aadd55b9babc00055",
+      "identical": true,
+      "cases": 10
+    },
+    "phone/": {
+      "sha256": "e1e90d0b898b2814a5a193cf934545e1a6bd1d8303bdaf5aadd55b9babc00055",
+      "identical": true,
+      "cases": 10
+    }
+  }
+}

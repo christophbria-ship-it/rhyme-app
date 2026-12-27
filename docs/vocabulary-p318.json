@@ -1,0 +1,693 @@
+{
+  "unchanged_record_count": 251504,
+  "total_words": 251515,
+  "rows": [
+    {
+      "word": "charette",
+      "before": {
+        "syl": 2,
+        "freq": 1.73,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "SH ER0 EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.73,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "SH ER0 EH1 T",
+          "SH AH0 R EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "SH AH0 R EH1 T",
+        "pos": [
+          "n"
+        ],
+        "register": "Variant spelling",
+        "meaning": "Another spelling of charrette, an intensive design workshop or deadline session.",
+        "source": "Collins American English; Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/charette"
+      }
+    },
+    {
+      "word": "charrette",
+      "before": {
+        "syl": 2,
+        "freq": 1.56,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "SH AH0 R EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.56,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "SH AH0 R EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "SH AH0 R EH1 T",
+        "pos": [
+          "n"
+        ],
+        "register": "Planning and design",
+        "meaning": "An intensive collaborative design session, or a concentrated final period of work before a design deadline.",
+        "source": "American Heritage; Merriam-Webster charette",
+        "url": "https://www.ahdictionary.com/word/search.html?q=charrette"
+      }
+    },
+    {
+      "word": "falconet",
+      "before": {
+        "syl": 3,
+        "freq": 1.08,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "F AE2 L K AH0 N EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 1.08,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "F AE2 L K AH0 N EH1 T",
+          "F AO2 L K AH0 N EH1 T",
+          "F AO2 K AH0 N EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "F AE2 L K AH0 N EH1 T",
+        "alternate_phones": [
+          "F AO2 L K AH0 N EH1 T",
+          "F AO2 K AH0 N EH1 T"
+        ],
+        "pos": [
+          "n"
+        ],
+        "register": "Zoology and historical term",
+        "meaning": "One of several tiny falcon species; also a historical small artillery piece.",
+        "source": "Merriam-Webster; Collins",
+        "url": "https://www.merriam-webster.com/dictionary/falconet"
+      }
+    },
+    {
+      "word": "luncheonette",
+      "before": {
+        "syl": 3,
+        "freq": 1.64,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 12,
+        "prons": [
+          "L AH2 N CH IH0 N EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 3,
+        "freq": 1.64,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 12,
+        "prons": [
+          "L AH2 N CH IH0 N EH1 T",
+          "L AH2 N CH AH0 N EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "L AH2 N CH AH0 N EH1 T",
+        "pos": [
+          "n"
+        ],
+        "register": "American English",
+        "meaning": "A small eating place specializing in quick, light lunches.",
+        "source": "Cambridge; Merriam-Webster",
+        "url": "https://dictionary.cambridge.org/dictionary/english/luncheonette"
+      }
+    },
+    {
+      "word": "nyet",
+      "before": {
+        "syl": 1,
+        "freq": 2.03,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "N Y EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 1,
+        "freq": 2.03,
+        "conf": "dict",
+        "pos": [
+          "adv",
+          "interj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 4,
+        "prons": [
+          "N Y EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "N Y EH1 T",
+        "pos": [
+          "adv",
+          "interj"
+        ],
+        "register": "Russian borrowing",
+        "meaning": "A Russian word for a negative reply, sometimes used in English for a firm refusal.",
+        "source": "Collins American English; Merriam-Webster",
+        "url": "https://www.collinsdictionary.com/us/dictionary/english/nyet"
+      }
+    },
+    {
+      "word": "piquette",
+      "before": {
+        "syl": 2,
+        "freq": 1.2,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "P IH0 K EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.2,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "P IH0 K EH1 T",
+          "P IY0 K EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "P IY0 K EH1 T",
+        "alternate_phones": [
+          "P IH0 K EH1 T"
+        ],
+        "pos": [
+          "n"
+        ],
+        "register": "Wine term",
+        "meaning": "A fermented drink made with water and the grape residue remaining after pressing.",
+        "source": "Merriam-Webster; existing CMUdict reading",
+        "url": "https://www.merriam-webster.com/dictionary/piquette"
+      }
+    },
+    {
+      "word": "rillette",
+      "before": {
+        "syl": 2,
+        "freq": 0.0,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 L EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 0.0,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 L EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "R IH0 L EH1 T",
+        "pos": [
+          "n"
+        ],
+        "register": "French cookery; variant spelling",
+        "meaning": "A seasoned cooked-meat preparation, usually pork, preserved in fat and eaten as a spread.",
+        "source": "Merriam-Webster rillett; Collins rillettes",
+        "url": "https://www.merriam-webster.com/dictionary/rillette"
+      }
+    },
+    {
+      "word": "unmet",
+      "before": {
+        "syl": 2,
+        "freq": 2.73,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "AH0 N M EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.73,
+        "conf": "dict",
+        "pos": [
+          "adj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "AH0 N M EH1 T",
+          "AH2 N M EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "AH0 N M EH1 T",
+        "alternate_phones": [
+          "AH2 N M EH1 T"
+        ],
+        "pos": [
+          "adj"
+        ],
+        "register": "General English",
+        "meaning": "Not fulfilled; sometimes used of people one has not encountered.",
+        "source": "Cambridge; Merriam-Webster",
+        "url": "https://dictionary.cambridge.org/dictionary/english/unmet"
+      }
+    },
+    {
+      "word": "unset",
+      "before": {
+        "syl": 2,
+        "freq": 1.82,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "AH0 N S EH1 T",
+          "AH1 N S EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.82,
+        "conf": "dict",
+        "pos": [
+          "adj"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 5,
+        "prons": [
+          "AH0 N S EH1 T",
+          "AH1 N S EH1 T",
+          "AH2 N S EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "AH0 N S EH1 T",
+        "alternate_phones": [
+          "AH2 N S EH1 T"
+        ],
+        "pos": [
+          "adj"
+        ],
+        "register": "General English",
+        "meaning": "Not fixed in place or not yet hardened; also a gemstone not mounted in jewelry.",
+        "source": "Cambridge; Merriam-Webster",
+        "url": "https://dictionary.cambridge.org/dictionary/english/unset"
+      }
+    },
+    {
+      "word": "vedette",
+      "before": {
+        "syl": 2,
+        "freq": 1.36,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "V IH0 D EH1 T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 1.36,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 7,
+        "prons": [
+          "V IH0 D EH1 T",
+          "V AH0 D EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "V IH0 D EH1 T",
+        "alternate_phones": [
+          "V AH0 D EH1 T"
+        ],
+        "pos": [
+          "n"
+        ],
+        "register": "Historical military/naval term",
+        "meaning": "A scout or forward sentry, historically on horseback; also a small scouting vessel.",
+        "source": "Merriam-Webster; Collins American English",
+        "url": "https://www.collinsdictionary.com/dictionary/english/vedette"
+      }
+    },
+    {
+      "word": "piquet",
+      "before": {
+        "syl": 1,
+        "freq": 2.1,
+        "conf": "g2p",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "K",
+              "T"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "P IY1 K T"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.1,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            []
+          ],
+          [
+            [
+              "T"
+            ]
+          ],
+          [
+            []
+          ],
+          [
+            [
+              "T"
+            ]
+          ]
+        ],
+        "len": 6,
+        "prons": [
+          "P IH0 K EY1",
+          "P IH0 K EH1 T",
+          "P IY0 K EY1",
+          "P IY0 K EH1 T"
+        ]
+      },
+      "review": {
+        "phones": "P IH0 K EY1",
+        "alternate_phones": [
+          "P IH0 K EH1 T",
+          "P IY0 K EY1",
+          "P IY0 K EH1 T"
+        ],
+        "pos": [
+          "n"
+        ],
+        "register": "Card game",
+        "meaning": "A traditional two-player trick-taking game using a shortened deck of 32 cards.",
+        "source": "Merriam-Webster; Collins American English",
+        "url": "https://www.merriam-webster.com/dictionary/piquet"
+      }
+    }
+  ],
+  "data": {
+    "before": 121,
+    "after": 121,
+    "changed": [
+      "lex.json",
+      "manifest.json",
+      "words-0.json",
+      "words-1.json",
+      "words-2.json",
+      "words-3.json",
+      "words-4.json"
+    ]
+  },
+  "phone/data": {
+    "before": 121,
+    "after": 121,
+    "changed": [
+      "lex.json",
+      "manifest.json",
+      "words-0.json",
+      "words-1.json",
+      "words-2.json",
+      "words-3.json",
+      "words-4.json"
+    ]
+  }
+}

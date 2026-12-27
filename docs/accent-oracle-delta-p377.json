@@ -1,0 +1,231 @@
+{
+  "parent": "d59b6e93ee8b9e1a354e533c67edd447d5c66eb6",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14127,
+      "candidate_rows": 14131,
+      "changed": [
+        {
+          "index": 4,
+          "before": 1972,
+          "after": 1974,
+          "added": [
+            {
+              "index": 48,
+              "row": [
+                "overbought",
+                100,
+                104.727,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AO1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 911,
+              "row": [
+                "sark",
+                70,
+                76.618,
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4",
+          "new_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e"
+        },
+        {
+          "index": 5,
+          "before": 1972,
+          "after": 1974,
+          "added": [
+            {
+              "index": 48,
+              "row": [
+                "overbought",
+                100,
+                104.727,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AO1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 911,
+              "row": [
+                "sark",
+                70,
+                76.618,
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4",
+          "new_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e"
+        }
+      ]
+    },
+    "phone/": {
+      "cases": 24,
+      "baseline_rows": 14127,
+      "candidate_rows": 14131,
+      "changed": [
+        {
+          "index": 4,
+          "before": 1972,
+          "after": 1974,
+          "added": [
+            {
+              "index": 48,
+              "row": [
+                "overbought",
+                100,
+                104.727,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AO1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 911,
+              "row": [
+                "sark",
+                70,
+                76.618,
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4",
+          "new_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e"
+        },
+        {
+          "index": 5,
+          "before": 1972,
+          "after": 1974,
+          "added": [
+            {
+              "index": 48,
+              "row": [
+                "overbought",
+                100,
+                104.727,
+                [
+                  "OW1",
+                  "V",
+                  "ER0",
+                  "B",
+                  "AO1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 911,
+              "row": [
+                "sark",
+                70,
+                76.618,
+                [
+                  "S",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "8687856fd83be208c6276cdf36666b22b07dc8a741d7bb4f1b97de95fa7a53d4",
+          "new_js": "b293567098f63826e16c924d50fffe1828bcdacbef3e9b1cde6a90fe24d0073e"
+        }
+      ]
+    }
+  }
+}

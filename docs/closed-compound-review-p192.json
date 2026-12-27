@@ -1,0 +1,1199 @@
+[
+  {
+    "closed": "alltime",
+    "hyphen": "all-time",
+    "original_readings": [
+      "AO1 L T AY2 M"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "AO1 L T AY2 M"
+    ],
+    "reference_readings": [
+      "AO2 L T AY1 M"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/alltime",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "AO1 L T AY2 M"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "babysit",
+    "hyphen": "baby-sit",
+    "original_readings": [
+      "B EY1 B IY0 S IH0 T"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "B EY1 B IY0 S IH0 T"
+    ],
+    "reference_readings": [
+      "B EY1 B IY0 S IH2 T"
+    ],
+    "before_pos": [
+      "v"
+    ],
+    "reference_pos": [
+      "v"
+    ],
+    "decision": "retain",
+    "source": "https://dictionary.cambridge.org/dictionary/english/babysit",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "B EY1 B IY0 S IH0 T"
+    ],
+    "expected_pos": [
+      "v"
+    ]
+  },
+  {
+    "closed": "brandnew",
+    "hyphen": "brand-new",
+    "original_readings": [
+      "B R AE1 N D N UW2"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "B R AE1 N D N UW2"
+    ],
+    "reference_readings": [
+      "B R AE1 N D N UW2"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/brand_new",
+    "context": "Rare documented literary spelling, not preferred editorial form.",
+    "expected_readings": [
+      "B R AE1 N D N UW2"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "builtin",
+    "hyphen": "built-in",
+    "original_readings": [
+      "B IH1 L T IH2 N"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "B IH1 L T IH2 N"
+    ],
+    "reference_readings": [
+      "B IH1 L T IH2 N"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/builtin",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "B IH1 L T IH2 N"
+    ],
+    "expected_pos": [
+      "adj",
+      "n"
+    ]
+  },
+  {
+    "closed": "ceasefire",
+    "hyphen": "cease-fire",
+    "original_readings": [
+      "S IY1 S F AY1 ER0"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "S IY1 S F AY1 ER0"
+    ],
+    "reference_readings": [
+      "S IY1 S F AY1 ER0"
+    ],
+    "before_pos": [
+      "n"
+    ],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "retain",
+    "source": "https://wordnet.princeton.edu/",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "S IY1 S F AY1 ER0"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "clearcut",
+    "hyphen": "clear-cut",
+    "original_readings": [
+      "K L IH1 R K AH2 T"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "K L IH1 R K AH2 T"
+    ],
+    "reference_readings": [
+      "K L IH1 R K AH2 T"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj",
+      "v"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/clearcut",
+    "context": "Forestry verb/noun and adjective senses reviewed separately; no blanket WordNet transfer.",
+    "expected_readings": [
+      "K L IH1 R K AH2 T"
+    ],
+    "expected_pos": [
+      "adj",
+      "n",
+      "v"
+    ]
+  },
+  {
+    "closed": "coverup",
+    "hyphen": "cover-up",
+    "original_readings": [
+      "K AH1 V ER0 AH2 P"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "K AH1 V ER0 AH2 P"
+    ],
+    "reference_readings": [
+      "K AH1 V ER0 AH2 P"
+    ],
+    "before_pos": [
+      "n"
+    ],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "retain",
+    "source": "https://wordnet.princeton.edu/",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "K AH1 V ER0 AH2 P"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "coworker",
+    "hyphen": "co-worker",
+    "original_readings": [
+      "K OW1 W ER1 K ER0"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "K OW1 W ER1 K ER0"
+    ],
+    "reference_readings": [
+      "K OW1 W ER1 K ER0"
+    ],
+    "before_pos": [
+      "n"
+    ],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "retain",
+    "source": "https://wordnet.princeton.edu/",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "K OW1 W ER1 K ER0"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "dropoff",
+    "hyphen": "drop-off",
+    "original_readings": [
+      "D R AA1 P AO2 F"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "D R AA1 P AO2 F"
+    ],
+    "reference_readings": [
+      "D R AA1 P AO2 F"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/dropoff",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "D R AA1 P AO2 F"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "exboyfriend",
+    "hyphen": "ex-boyfriend",
+    "original_readings": [
+      "EH2 K S B OY1 F R EH2 N D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "EH2 K S B OY1 F R EH2 N D"
+    ],
+    "reference_readings": [
+      "EH1 K S B OY1 F R EH2 N D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/exboyfriend",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "EH2 K S B OY1 F R EH2 N D"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "failsafe",
+    "hyphen": "fail-safe",
+    "original_readings": [
+      "F EY1 L S EY2 F"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "F EY1 L S EY2 F"
+    ],
+    "reference_readings": [
+      "F EY0 L S AE1 F"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj",
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://www.ahdictionary.com/word/search.html?q=failsafe",
+    "context": "AHD confirms closed orthography and both FACE vowels; reject transfer of fail-safe CMU AE1.",
+    "expected_readings": [
+      "F EY1 L S EY2 F"
+    ],
+    "expected_pos": [
+      "adj",
+      "n"
+    ]
+  },
+  {
+    "closed": "fulltime",
+    "hyphen": "full-time",
+    "original_readings": [
+      "F UH1 L T AY2 M"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "F UH1 L T AY2 M"
+    ],
+    "reference_readings": [
+      "F UH1 L T AY2 M"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj",
+      "adv"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/fulltime",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "F UH1 L T AY2 M"
+    ],
+    "expected_pos": [
+      "adj",
+      "adv"
+    ]
+  },
+  {
+    "closed": "highspeed",
+    "hyphen": "high-speed",
+    "original_readings": [
+      "HH AY1 S P IY2 D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "HH AY1 S P IY2 D"
+    ],
+    "reference_readings": [
+      "HH AY1 S P IY2 D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/highspeed",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "HH AY1 S P IY2 D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "hightech",
+    "hyphen": "high-tech",
+    "original_readings": [
+      "HH AY1 T EH2 K"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "HH AY1 T EH2 K"
+    ],
+    "reference_readings": [
+      "HH AY2 T EH1 K"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "withhold",
+    "source": "https://dictionary.cambridge.org/us/dictionary/english/high-tech",
+    "context": "Cambridge prefers high-tech or hi-tech; closed spelling not established as ordinary English; German/Dutch forms do not prove English.",
+    "expected_readings": [
+      "HH AY1 T EH2 K"
+    ],
+    "expected_pos": []
+  },
+  {
+    "closed": "inlaw",
+    "hyphen": "in-law",
+    "original_readings": [
+      "IH2 N L AO1",
+      "IH1 N L AO2"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "IH2 N L AO1",
+      "IH1 N L AO2"
+    ],
+    "reference_readings": [
+      "IH0 N L AO1"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/inlaw",
+    "context": "Use only relative-by-marriage sense, not unrelated historical senses.",
+    "expected_readings": [
+      "IH2 N L AO1",
+      "IH1 N L AO2"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "lefthand",
+    "hyphen": "left-hand",
+    "original_readings": [
+      "L EH2 F T HH AE1 N D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "L EH2 F T HH AE1 N D"
+    ],
+    "reference_readings": [
+      "L EH2 F T HH AE1 N D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/lefthand",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "L EH2 F T HH AE1 N D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "lefthanded",
+    "hyphen": "left-handed",
+    "original_readings": [
+      "L EH2 F T HH AE1 N D IH0 D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "L EH2 F T HH AE1 N D IH0 D"
+    ],
+    "reference_readings": [
+      "L EH2 F T HH AE1 N D IH0 D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/lefthanded",
+    "context": "Modern handedness only, not unrelated archaic senses.",
+    "expected_readings": [
+      "L EH2 F T HH AE1 N D IH0 D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "leftwinger",
+    "hyphen": "left-winger",
+    "original_readings": [
+      "L EH1 F T W IH2 NG ER0"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "L EH1 F T W IH2 NG ER0"
+    ],
+    "reference_readings": [
+      "L EH2 F T W IH1 NG ER0"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj",
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/leftwinger",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "L EH1 F T W IH2 NG ER0"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "longrange",
+    "hyphen": "long-range",
+    "original_readings": [
+      "L AO1 NG R EY2 N JH"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "L AO1 NG R EY2 N JH"
+    ],
+    "reference_readings": [
+      "L AO1 NG R EY1 N JH"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/longrange",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "L AO1 NG R EY2 N JH"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "longterm",
+    "hyphen": "long-term",
+    "original_readings": [
+      "L AO1 NG T ER2 M"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "L AO1 NG T ER2 M"
+    ],
+    "reference_readings": [
+      "L AO1 NG T ER1 M"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/longterm",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "L AO1 NG T ER2 M"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "manmade",
+    "hyphen": "man-made",
+    "original_readings": [
+      "M AE1 N M EY1 D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "M AE1 N M EY1 D"
+    ],
+    "reference_readings": [
+      "M AE1 N M EY2 D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://www.collinsdictionary.com/us/dictionary/english/man-made",
+    "context": "Collins explicitly lists closed variant.",
+    "expected_readings": [
+      "M AE1 N M EY1 D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "mixup",
+    "hyphen": "mix-up",
+    "original_readings": [
+      "M IH1 K S AH0 P"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "M IH1 K S AH0 P"
+    ],
+    "reference_readings": [
+      "M IH1 K S AH2 P"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/mixup",
+    "context": "Explicit closed US-style IPA has stressed STRUT, not reduced final schwa; replace AH0 with AH2.",
+    "expected_readings": [
+      "M IH1 K S AH2 P"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "nondiscrimination",
+    "hyphen": "non-discrimination",
+    "original_readings": [
+      "N AA0 N D IH2 S K R IH0 M IH0 N EY1 SH AH0 N"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "N AA0 N D IH2 S K R IH0 M IH0 N EY1 SH AH0 N"
+    ],
+    "reference_readings": [
+      "N AA0 N D IH2 S K R IH0 M IH0 N EY1 SH AH0 N"
+    ],
+    "before_pos": [
+      "n"
+    ],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "retain",
+    "source": "https://wordnet.princeton.edu/",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "N AA0 N D IH2 S K R IH0 M IH0 N EY1 SH AH0 N"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "nonnegotiable",
+    "hyphen": "non-negotiable",
+    "original_readings": [
+      "N AA2 N AH0 G OW1 SH AH0 B AH0 L"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "N AA2 N AH0 G OW1 SH AH0 B AH0 L"
+    ],
+    "reference_readings": [
+      "N AA2 N AH0 G OW1 SH AH0 B AH0 L"
+    ],
+    "before_pos": [
+      "adj"
+    ],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "retain",
+    "source": "https://wordnet.princeton.edu/",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "N AA2 N AH0 G OW1 SH AH0 B AH0 L"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "nonpaying",
+    "hyphen": "non-paying",
+    "original_readings": [
+      "N AA0 N P EY1 IH0 NG"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "N AA0 N P EY1 IH0 NG"
+    ],
+    "reference_readings": [
+      "N AA0 N P EY1 IH0 NG"
+    ],
+    "before_pos": [
+      "adj"
+    ],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "retain",
+    "source": "https://www.collinsdictionary.com/us/dictionary/english/nonpaying",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "N AA0 N P EY1 IH0 NG"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "nonwhite",
+    "hyphen": "non-white",
+    "original_readings": [
+      "N AA1 N W AY1 T",
+      "N AA1 N HH W AY1 T"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "N AA1 N W AY1 T",
+      "N AA1 N HH W AY1 T"
+    ],
+    "reference_readings": [
+      "N AA1 N W AY1 T",
+      "N AA1 N HH W AY1 T"
+    ],
+    "before_pos": [
+      "adj"
+    ],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "retain",
+    "source": "https://dictionary.cambridge.org/dictionary/english/nonwhite",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "N AA1 N W AY1 T",
+      "N AA1 N HH W AY1 T"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "offlimits",
+    "hyphen": "off-limits",
+    "original_readings": [
+      "AO2 F L IH1 M IH0 T S"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "AO2 F L IH1 M IH0 T S"
+    ],
+    "reference_readings": [
+      "AO2 F L IH1 M IH0 T S"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "withhold",
+    "source": "https://dictionary.cambridge.org/dictionary/english/off-limits",
+    "context": "Standard hyphenated or open form, not independently confirmed as English closed lexical spelling.",
+    "expected_readings": [
+      "AO2 F L IH1 M IH0 T S"
+    ],
+    "expected_pos": []
+  },
+  {
+    "closed": "offline",
+    "hyphen": "off-line",
+    "original_readings": [
+      "AO1 F L AY2 N"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "AO1 F L AY2 N"
+    ],
+    "reference_readings": [
+      "AO1 F L AY2 N"
+    ],
+    "before_pos": [
+      "adj"
+    ],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "retain",
+    "source": "https://wordnet.princeton.edu/",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "AO1 F L AY2 N"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "oldfashioned",
+    "hyphen": "old-fashioned",
+    "original_readings": [
+      "OW2 L D F AE1 SH AH0 N D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "OW2 L D F AE1 SH AH0 N D"
+    ],
+    "reference_readings": [
+      "OW2 L D F AE1 SH AH0 N D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/oldfashioned",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "OW2 L D F AE1 SH AH0 N D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "oneyear",
+    "hyphen": "one-year",
+    "original_readings": [
+      "W AH1 N Y IH1 R"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "W AH1 N Y IH1 R"
+    ],
+    "reference_readings": [
+      "W AH1 N Y IH2 R"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "withhold",
+    "source": "https://www.spanishdict.com/translate/oneyear",
+    "context": "Dictionary resolves to one-year, not closed lexical entry.",
+    "expected_readings": [
+      "W AH1 N Y IH1 R"
+    ],
+    "expected_pos": []
+  },
+  {
+    "closed": "pingpong",
+    "hyphen": "ping-pong",
+    "original_readings": [
+      "P IH1 NG P AO2 NG"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "P IH1 NG P AO2 NG"
+    ],
+    "reference_readings": [
+      "P IH1 NG P AO2 NG",
+      "P IH1 NG P AA2 NG"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://dictionary.cambridge.org/dictionary/english/ping-pong",
+    "context": "Cambridge lists both closed and hyphenated noun spellings, trademark and ordinary verb, and US AA/AO vowels. Repaired case-only exclusion of the hyphenated ordinary verb/noun after exact pair test failed. No blanket exception.",
+    "expected_readings": [
+      "P IH1 NG P AO2 NG",
+      "P IH1 NG P AA2 NG"
+    ],
+    "expected_pos": [
+      "n",
+      "v"
+    ],
+    "reference_before_readings": [
+      "P IH1 NG P AO2 NG"
+    ]
+  },
+  {
+    "closed": "realtime",
+    "hyphen": "real-time",
+    "original_readings": [
+      "R IY1 AH0 L T AY2 M"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "R IY1 AH0 L T AY2 M"
+    ],
+    "reference_readings": [
+      "R IY1 L T AY2 M"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/realtime",
+    "context": "Closed source attests both two- and three-syllable pronunciations.",
+    "expected_readings": [
+      "R IY1 AH0 L T AY2 M",
+      "R IY1 L T AY2 M"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "redhanded",
+    "hyphen": "red-handed",
+    "original_readings": [
+      "R EH1 D HH AE2 N D IH0 D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "R EH1 D HH AE2 N D IH0 D"
+    ],
+    "reference_readings": [
+      "R EH1 D HH AE1 N D IH0 D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj",
+      "adv"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/redhanded",
+    "context": "Closed adjective attested; no adverb tag transferred from hyphenated expression.",
+    "expected_readings": [
+      "R EH1 D HH AE2 N D IH0 D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "righthand",
+    "hyphen": "right-hand",
+    "original_readings": [
+      "R AY0 T HH AE1 N D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "R AY0 T HH AE1 N D"
+    ],
+    "reference_readings": [
+      "R AY0 T HH AE1 N D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/righthand",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "R AY0 T HH AE1 N D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "righthanded",
+    "hyphen": "right-handed",
+    "original_readings": [
+      "R AY0 T HH AE1 N D IH0 D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "R AY0 T HH AE1 N D IH0 D"
+    ],
+    "reference_readings": [
+      "R AY0 T HH AE1 N D IH0 D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://www.wordnik.com/words/righthanded",
+    "context": "Exact closed adjective cited by Wordnik and Cambridge corpus; not a preferred editorial form.",
+    "expected_readings": [
+      "R AY0 T HH AE1 N D IH0 D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "shortlived",
+    "hyphen": "short-lived",
+    "original_readings": [
+      "SH AO1 R T L IH1 V D",
+      "SH AO1 R T L AY1 V D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "SH AO1 R T L IH1 V D",
+      "SH AO1 R T L AY1 V D"
+    ],
+    "reference_readings": [
+      "SH AO1 R T L AY1 V D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/shortlived",
+    "context": "AHD short-lived confirms both IH and AY vowels; preserve both closed readings.",
+    "expected_readings": [
+      "SH AO1 R T L IH1 V D",
+      "SH AO1 R T L AY1 V D"
+    ],
+    "expected_pos": [
+      "adj"
+    ]
+  },
+  {
+    "closed": "shortterm",
+    "hyphen": "short-term",
+    "original_readings": [
+      "SH AO1 R T T ER2 M"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "SH AO1 R T T ER2 M"
+    ],
+    "reference_readings": [
+      "SH AO2 R T T ER1 M"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/shortterm",
+    "context": "Exact spelling attested; use bounded reviewed sense and retain CMUdict stress.",
+    "expected_readings": [
+      "SH AO1 R T T ER2 M"
+    ],
+    "expected_pos": [
+      "adj",
+      "adv"
+    ]
+  },
+  {
+    "closed": "socalled",
+    "hyphen": "so-called",
+    "original_readings": [
+      "S OW1 K AA2 L D"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "S OW1 K AA2 L D"
+    ],
+    "reference_readings": [
+      "S OW1 K AO1 L D"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "withhold",
+    "source": "https://en.wiktionary.org/wiki/so-called",
+    "context": "Hyphenated source; closed form found as spelling error, not admitted.",
+    "expected_readings": [
+      "S OW1 K AA2 L D"
+    ],
+    "expected_pos": []
+  },
+  {
+    "closed": "standup",
+    "hyphen": "stand-up",
+    "original_readings": [
+      "S T AE1 N D AH2 P"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "S T AE1 N D AH2 P"
+    ],
+    "reference_readings": [
+      "S T AE1 N D AH2 P"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "adj"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/standup",
+    "context": "Noun only. Do not copy hyphenated WordNet adjective.",
+    "expected_readings": [
+      "S T AE1 N D AH2 P"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "timeout",
+    "hyphen": "time-out",
+    "original_readings": [
+      "T AY1 M AW2 T"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "T AY1 M AW2 T"
+    ],
+    "reference_readings": [
+      "T AY1 M AW2 T"
+    ],
+    "before_pos": [
+      "n"
+    ],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "retain",
+    "source": "https://wordnet.princeton.edu/",
+    "context": "Previously reviewed spelling and sense; retain without reassigning contextual stress or copying unrelated senses.",
+    "expected_readings": [
+      "T AY1 M AW2 T"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "todo",
+    "hyphen": "to-do",
+    "original_readings": [
+      "T UW2 D UW1"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "T UW2 D UW1"
+    ],
+    "reference_readings": [
+      "T UW2 D UW1"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "admit",
+    "source": "https://en.wiktionary.org/wiki/todo",
+    "context": "English task noun; do not copy WordNet tumult or non-English homographs.",
+    "expected_readings": [
+      "T UW2 D UW1"
+    ],
+    "expected_pos": [
+      "n"
+    ]
+  },
+  {
+    "closed": "tryon",
+    "hyphen": "try-on",
+    "original_readings": [
+      "T R AY1 AH0 N"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "T R AY1 AH0 N"
+    ],
+    "reference_readings": [
+      "T R AY1 AA2 N"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "withhold",
+    "source": "https://en.wiktionary.org/wiki/try-on",
+    "context": "Hyphenated noun; closed may be surname or place. Do not import pronunciation or POS.",
+    "expected_readings": [
+      "T R AY1 AH0 N"
+    ],
+    "expected_pos": []
+  },
+  {
+    "closed": "twothirds",
+    "hyphen": "two-thirds",
+    "original_readings": [
+      "T UW1 TH ER1 D Z"
+    ],
+    "original_confidence": "dict",
+    "before_readings": [
+      "T UW1 TH ER1 D Z"
+    ],
+    "reference_readings": [
+      "T UW2 TH ER1 D Z"
+    ],
+    "before_pos": [],
+    "reference_pos": [
+      "n"
+    ],
+    "decision": "withhold",
+    "source": "https://en.wiktionary.org/wiki/twothirds",
+    "context": "Explicit rare nonstandard form; keep normal two-thirds and spoken fraction.",
+    "expected_readings": [
+      "T UW1 TH ER1 D Z"
+    ],
+    "expected_pos": []
+  }
+]

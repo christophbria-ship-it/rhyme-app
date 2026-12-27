@@ -1,0 +1,66 @@
+[
+  {
+    "prior": "private v10",
+    "scope": "root",
+    "before": "bfbb0bb46ea1",
+    "after": "73d55362d040",
+    "status": "Update installed successfully. Version 73d55362d040.",
+    "geometry": {
+      "width": 263.953125,
+      "required": 158.2265625
+    },
+    "draft_preserved": true,
+    "bank_preserved": true,
+    "theme_preserved": true,
+    "offline_search": true,
+    "page_errors": []
+  },
+  {
+    "prior": "private v10",
+    "scope": "phone/",
+    "before": "8458d9420d65",
+    "after": "aaedcd982298",
+    "status": "Update installed successfully. Version aaedcd982298.",
+    "geometry": {
+      "width": 263.953125,
+      "required": 158.2265625
+    },
+    "draft_preserved": true,
+    "bank_preserved": true,
+    "theme_preserved": true,
+    "offline_search": true,
+    "page_errors": []
+  },
+  {
+    "prior": "original P199",
+    "scope": "root",
+    "before": "8edb23ab0c40",
+    "after": "73d55362d040",
+    "status": "Update installed successfully. Version 73d55362d040.",
+    "geometry": {
+      "width": 263.953125,
+      "required": 158.2265625
+    },
+    "draft_preserved": true,
+    "bank_preserved": true,
+    "theme_preserved": true,
+    "offline_search": true,
+    "page_errors": []
+  },
+  {
+    "prior": "original P199",
+    "scope": "phone/",
+    "before": "5baa4804a7db",
+    "after": "aaedcd982298",
+    "status": "Update installed successfully. Version aaedcd982298.",
+    "geometry": {
+      "width": 263.953125,
+      "required": 158.2265625
+    },
+    "draft_preserved": true,
+    "bank_preserved": true,
+    "theme_preserved": true,
+    "offline_search": true,
+    "page_errors": []
+  }
+]

@@ -1,0 +1,554 @@
+{
+  "parent": "e363836cdbe775a4e44abcbb3310bdf60c958083",
+  "scope": "visual inspection of actual browser screenshots and interactive workflows; not native A16 or human ease-of-use judgment",
+  "main": [
+    {
+      "name": "primary360",
+      "scope": "",
+      "width": 360,
+      "height": 800,
+      "states": [
+        {
+          "state": "01-search",
+          "file": "primary360-01-search.png",
+          "sha256": "e03e954b26467014163b4f326a3b44948f141b109fb7d3ad15f69c0a39d2cec5",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 311 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\n3\nas yet\n2 syll.\n★\n4\noffset\n2 syll.\n★\n5\nyou bet\n2 syll.\n★\n6\nreset\n2 syll.\n★\n7\nquartet\n2 syll.\n★\n8\ngazette\n2 syll.\n★\n9\ncorvette\n2 syll.\n★\n10\nduet\n2 syll.\n★\n11\nbrunette\n2 syll.\n★\n12\ncassette\n2 syll.\n★\n13\nroulette\n2 syll.\n★\n14\ncadet\n2 syll.\n★\n15\nbeset\n2 syll.\n★\n16\ncornet\n2 syll.\n★\n17\npreset\n2 syll.\n★\n18\nquintet\n2 syll.\n★\n19\ngeorgette\n2 syll.\n★\n20\nget\n1 syll.\n★\n21\nlet\n1 syll.\n★\n22\nmet\n1 syll.\n★\n23\nset\n1 syll.\n★\n24\nyet\nReviewed grammatical sense\n1 syll.\n★\n25\nrosette\n2 syll.\n★\n26\nunmet\nGeneral English\n2 syll.\n★\n27\nvignette\n2 syll.\n★\n28\nbet\n1 syll.\n★\n29\nnet\n1 syll.\n★\n30\ndebt\n1 syll.\n★\n31\ncourgette\nBritish English vocabulary\n2 syll.\n★\n32\nabet\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "02-filters",
+          "file": "primary360-02-filters.png",
+          "sha256": "f81be46ea0e18f84656936d4529bb4c9eb162b5d08a489888cd81f250bac90f5",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nMatch\nEnd rhyme\nSinging · sustained vowel\nPararhyme · same consonant frame\nBeginning\nOpening through first vowel\nFirst syllable (estimated)\nAlliteration\nAssonance\nVowel echoes\nConsonance\nEmbedded\nResults\nAll\nWords\nPhrases\nMy lyric lines\nRead as\nMatch type\nAny\nPerfect\nIdentical\nCompound\nMosaic\nCross-word\nClose\nSecondary stress\nStress shift\nWeak vowel shift\nUnstressed ending\nFamily\nAdditive\nSubtractive\nSlant\nHalf rhyme\nEnding length\nAny\nSingle\nDouble\nTriple\nFour or more\nPronunciation\nAll readings\nF ER0 G EH1 T\nF AO0 R G EH1 T\nSound adjustment\nUS dictionary\nDrop post-vowel R · London / Australia\nSTRUT → FOOT · Northern England\nCot = caught · Canada / US\nPin / pen merger · before nasals\nIntervocalic T ≈ D · North America\nDrop final T/D after S, Z, N, F, K or L\nSing or rap · -ing → -in’\nRap · -ing to -in’ and final cluster reduction\nEnding stress\nAny\nStrong · masculine\nStrong–weak · feminine\nStrong–weak–weak\nUnstressed\nEmotion words\nAny\nJoy\nGrief\nAnger\nFear\nLove\nHope\nCalm\nMusical genre\nAny\nRap\nCountry\nRock\nFolk\nBluegrass\nBlues\nMetal\nPop\nReggae\nSoul\nWord count\nStarts with sound\nEnds with sound\nCompress common phrases in input and lyrics\nEmphasize final sec",
+          "overflow": false
+        },
+        {
+          "state": "03-detail",
+          "file": "primary360-03-detail.png",
+          "sha256": "fa9c16553c5955d109c00daf808ffd1ecd1a60b36dc17d2d068e513e75510b7c",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette\n2 syll.\n★\n12\ncadet\n2 syll.\n★\n13\nbeset\n2 syll.\n★\n14\ncornet\n2 syll.\n★\n15\npreset\n2 syll.\n★\n16\nquintet\n2 syll.\n★\n17\ngeorgette\n2 syll.\n★\n18\nget\n1 syll.\n★\n19\nlet\n1 syll.\n★\n20\nmet\n1 syll.\n★\n21\nset\n1 syll.\n★",
+          "overflow": false
+        },
+        {
+          "state": "04-bank",
+          "file": "primary360-04-bank.png",
+          "sha256": "311c505b7c7c229f311b930e11e7ff24a165efcc7009458529f1798df70a9761",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nWord bank saved.\n\nUndo word changeCollection Save collection\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette\n2 syll.\n★\n12\ncadet\n2 syll.\n★",
+          "overflow": false
+        },
+        {
+          "state": "05-line",
+          "file": "primary360-05-line.png",
+          "sha256": "ebd9f74715a70ab46082fb15d1aebaaa45df5ba290759d69f398b1d0ed8956ca",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-head3\n★\nbiomed3\n★\nOffline data",
+          "overflow": false
+        },
+        {
+          "state": "06-line-results",
+          "file": "primary360-06-line-results.png",
+          "sha256": "a27e97b17fdb75760d5e14f92890ff1bbeb11cd98c9fa961324a37348e154f25",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-head3\n★\nbiomed3\n★\nOffline data",
+          "overflow": false
+        },
+        {
+          "state": "07-pad",
+          "file": "primary360-07-pad.png",
+          "sha256": "bd5a80a14325008c0d4f247e59e410679ee9ef8b1a600ad66bc4ad1570aa8cf1",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n5\nB\nregret\n5\nA\nlight\n5\nB\nforget\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "08-analysis",
+          "file": "primary360-08-analysis.png",
+          "sha256": "8b41e5c5d0adbb8dfc9cd1ef463423ac99a8919eb710570e3fb37b5f7239f395",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n5\nB\nregret\n5\nA\nlight\n5\nB\nforget\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "09-offline-reload",
+          "file": "primary360-09-offline-reload.png",
+          "sha256": "06563bfe43ca63306a1792186bb0b5b91d8743188b8d02065ee9086d9239cf60",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "10-unknown",
+          "file": "primary360-10-unknown.png",
+          "sha256": "20a759993927827dd60c5080594a45ade3b94e6f78edaeae12b6cf28793dae8f",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 1\nqzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk\n\nNo pronunciation found. Check spelling.\n\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "11-recovery",
+          "file": "primary360-11-recovery.png",
+          "sha256": "0ea940f5afd7104f8b820757d7312044745ef346aa6aebfc9fff4ecc4722c04d",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "12-dark",
+          "file": "primary360-12-dark.png",
+          "sha256": "b8eab853a2bfa986a4f08057e6b00b3bf45e086d7420ca47b39463ff74f04aaf",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "exact_export": true,
+      "draft_reloaded": true
+    },
+    {
+      "name": "phone360",
+      "scope": "phone/",
+      "width": 360,
+      "height": 800,
+      "states": [
+        {
+          "state": "01-search",
+          "file": "phone360-01-search.png",
+          "sha256": "f14d78880050bd0e71424e532fd3f5ef2ae37d2c412ed99ff10a5bcb3acc3e64",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 311 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\n3\nas yet\n2 syll.\n★\n4\noffset\n2 syll.\n★\n5\nyou bet\n2 syll.\n★\n6\nreset\n2 syll.\n★\n7\nquartet\n2 syll.\n★\n8\ngazette\n2 syll.\n★\n9\ncorvette\n2 syll.\n★\n10\nduet\n2 syll.\n★\n11\nbrunette\n2 syll.\n★\n12\ncassette\n2 syll.\n★\n13\nroulette\n2 syll.\n★\n14\ncadet\n2 syll.\n★\n15\nbeset\n2 syll.\n★\n16\ncornet\n2 syll.\n★\n17\npreset\n2 syll.\n★\n18\nquintet\n2 syll.\n★\n19\ngeorgette\n2 syll.\n★\n20\nget\n1 syll.\n★\n21\nlet\n1 syll.\n★\n22\nmet\n1 syll.\n★\n23\nset\n1 syll.\n★\n24\nyet\nReviewed grammatical sense\n1 syll.\n★\n25\nrosette\n2 syll.\n★\n26\nunmet\nGeneral English\n2 syll.\n★\n27\nvignette\n2 syll.\n★\n28\nbet\n1 syll.\n★\n29\nnet\n1 syll.\n★\n30\ndebt\n1 syll.\n★\n31\ncourgette\nBritish English vocabulary\n2 syll.\n★\n32\nabet\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "02-filters",
+          "file": "phone360-02-filters.png",
+          "sha256": "a42d29f740615ca7d933e0de631d1470c24612334dcdc594a6f1bed822197290",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nMatch\nEnd rhyme\nSinging · sustained vowel\nPararhyme · same consonant frame\nBeginning\nOpening through first vowel\nFirst syllable (estimated)\nAlliteration\nAssonance\nVowel echoes\nConsonance\nEmbedded\nResults\nAll\nWords\nPhrases\nMy lyric lines\nRead as\nMatch type\nAny\nPerfect\nIdentical\nCompound\nMosaic\nCross-word\nClose\nSecondary stress\nStress shift\nWeak vowel shift\nUnstressed ending\nFamily\nAdditive\nSubtractive\nSlant\nHalf rhyme\nEnding length\nAny\nSingle\nDouble\nTriple\nFour or more\nPronunciation\nAll readings\nF ER0 G EH1 T\nF AO0 R G EH1 T\nSound adjustment\nUS dictionary\nDrop post-vowel R · London / Australia\nSTRUT → FOOT · Northern England\nCot = caught · Canada / US\nPin / pen merger · before nasals\nIntervocalic T ≈ D · North America\nDrop final T/D after S, Z, N, F, K or L\nSing or rap · -ing → -in’\nRap · -ing to -in’ and final cluster reduction\nEnding stress\nAny\nStrong · masculine\nStrong–weak · feminine\nStrong–weak–weak\nUnstressed\nEmotion words\nAny\nJoy\nGrief\nAnger\nFear\nLove\nHope\nCalm\nMusical genre\nAny\nRap\nCountry\nRock\nFolk\nBluegrass\nBlues\nMetal\nPop\nReggae\nSoul\nWord count\nStarts with sound\nEnds with sound\nCompress common phrases in input a",
+          "overflow": false
+        },
+        {
+          "state": "03-detail",
+          "file": "phone360-03-detail.png",
+          "sha256": "09230107741992e3de345f55d94ef7420acf08933bc6d05f25b36ff59a7fecea",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette\n2 syll.\n★\n12\ncadet\n2 syll.\n★\n13\nbeset\n2 syll.\n★\n14\ncornet\n2 syll.\n★\n15\npreset\n2 syll.\n★\n16\nquintet\n2 syll.\n★\n17\ngeorgette\n2 syll.\n★\n18\nget\n1 syll.\n★\n19\nlet\n1 syll.\n★\n20\nm",
+          "overflow": false
+        },
+        {
+          "state": "04-bank",
+          "file": "phone360-04-bank.png",
+          "sha256": "c39ad2d985b90aeae8d37bdf1cd33e0fee14a9dce50612c358212d57a75c4a1b",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nWord bank saved.\n\nUndo word changeCollection Save collection\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette",
+          "overflow": false
+        },
+        {
+          "state": "05-line",
+          "file": "phone360-05-line.png",
+          "sha256": "af5b25879b2df7e85ae9b951b922e8e0da9f78b6d6901008a6908b9146ff43cc",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-h",
+          "overflow": false
+        },
+        {
+          "state": "06-line-results",
+          "file": "phone360-06-line-results.png",
+          "sha256": "2c6fdd06ccc2c5524112f07d793148b3f2755c2a3fb7d1457fd3eaadfd4fc047",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-h",
+          "overflow": false
+        },
+        {
+          "state": "07-pad",
+          "file": "phone360-07-pad.png",
+          "sha256": "89f8b2b7b6dc0dc046753b12b87ad6de1acf73da1fac9f8e9f2ffe5fa193349e",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n5\nB\nregret\n5\nA\nlight\n5\nB\nforget\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "08-analysis",
+          "file": "phone360-08-analysis.png",
+          "sha256": "edf4fa20572a762848a18ac2e0b115009f8466df07640b7387693cb6551bb92a",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n5\nB\nregret\n5\nA\nlight\n5\nB\nforget\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "09-offline-reload",
+          "file": "phone360-09-offline-reload.png",
+          "sha256": "deeefe1dfa3ed8856d25b79eb15b8cfab80e6e46e137b96c486f0f147bab1d95",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "10-unknown",
+          "file": "phone360-10-unknown.png",
+          "sha256": "8f4b77c3d3bb2009b05619c06bbf7ae102ecf1bb91b53161e4173796067d85a8",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 1\nqzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk\n\nNo pronunciation found. Check spelling.\n\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "11-recovery",
+          "file": "phone360-11-recovery.png",
+          "sha256": "3f57827c14c70db358eec9bd1c4e362441f094e0885ece26c37f6dae8e8db627",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "12-dark",
+          "file": "phone360-12-dark.png",
+          "sha256": "1babde0e955e786950b0cff35d53156189f8b3ea62c4628b4d021fe392e72b04",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "exact_export": true,
+      "draft_reloaded": true
+    },
+    {
+      "name": "primary1366",
+      "scope": "",
+      "width": 1366,
+      "height": 900,
+      "states": [
+        {
+          "state": "01-search",
+          "file": "primary1366-01-search.png",
+          "sha256": "0421b0bcad09584689f290faa8cc5311748c536e6ccf2da6d09a6743a6af1bfe",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 311 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\n3\nas yet\n2 syll.\n★\n4\noffset\n2 syll.\n★\n5\nyou bet\n2 syll.\n★\n6\nreset\n2 syll.\n★\n7\nquartet\n2 syll.\n★\n8\ngazette\n2 syll.\n★\n9\ncorvette\n2 syll.\n★\n10\nduet\n2 syll.\n★\n11\nbrunette\n2 syll.\n★\n12\ncassette\n2 syll.\n★\n13\nroulette\n2 syll.\n★\n14\ncadet\n2 syll.\n★\n15\nbeset\n2 syll.\n★\n16\ncornet\n2 syll.\n★\n17\npreset\n2 syll.\n★\n18\nquintet\n2 syll.\n★\n19\ngeorgette\n2 syll.\n★\n20\nget\n1 syll.\n★\n21\nlet\n1 syll.\n★\n22\nmet\n1 syll.\n★\n23\nset\n1 syll.\n★\n24\nyet\nReviewed grammatical sense\n1 syll.\n★\n25\nrosette\n2 syll.\n★\n26\nunmet\nGeneral English\n2 syll.\n★\n27\nvignette\n2 syll.\n★\n28\nbet\n1 syll.\n★\n29\nnet\n1 syll.\n★\n30\ndebt\n1 syll.\n★\n31\ncourgette\nBritish English vocabulary\n2 syll.\n★\n32\nabet\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "02-filters",
+          "file": "primary1366-02-filters.png",
+          "sha256": "ab07e458016765c14a9d33389ef7883dd5f258251e8fe03626dbd66ad3281b75",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nMatch\nEnd rhyme\nSinging · sustained vowel\nPararhyme · same consonant frame\nBeginning\nOpening through first vowel\nFirst syllable (estimated)\nAlliteration\nAssonance\nVowel echoes\nConsonance\nEmbedded\nResults\nAll\nWords\nPhrases\nMy lyric lines\nRead as\nMatch type\nAny\nPerfect\nIdentical\nCompound\nMosaic\nCross-word\nClose\nSecondary stress\nStress shift\nWeak vowel shift\nUnstressed ending\nFamily\nAdditive\nSubtractive\nSlant\nHalf rhyme\nEnding length\nAny\nSingle\nDouble\nTriple\nFour or more\nPronunciation\nAll readings\nF ER0 G EH1 T\nF AO0 R G EH1 T\nSound adjustment\nUS dictionary\nDrop post-vowel R · London / Australia\nSTRUT → FOOT · Northern England\nCot = caught · Canada / US\nPin / pen merger · before nasals\nIntervocalic T ≈ D · North America\nDrop final T/D after S, Z, N, F, K or L\nSing or rap · -ing → -in’\nRap · -ing to -in’ and final cluster reduction\nEnding stress\nAny\nStrong · masculine\nStrong–weak · feminine\nStrong–weak–weak\nUnstressed\nEmotion words\nAny\nJoy\nGrief\nAnger\nFear\nLove\nHope\nCalm\nMusical genre\nAny\nRap\nCountry\nRock\nFolk\nBluegrass\nBlues\nMetal\nPop\nReggae\nSoul\nWord count\nStarts with sound\nEnds with sound\nCompress common phrases in input and lyrics\nEmphasize final sec",
+          "overflow": false
+        },
+        {
+          "state": "03-detail",
+          "file": "primary1366-03-detail.png",
+          "sha256": "97d746d08b5561be726b8f5db7e749dd200fcd447b74a69c30c9d1c296f93dc3",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette\n2 syll.\n★\n12\ncadet\n2 syll.\n★\n13\nbeset\n2 syll.\n★\n14\ncornet\n2 syll.\n★\n15\npreset\n2 syll.\n★\n16\nquintet\n2 syll.\n★\n17\ngeorgette\n2 syll.\n★\n18\nget\n1 syll.\n★\n19\nlet\n1 syll.\n★\n20\nmet\n1 syll.\n★\n21\nset\n1 syll.\n★",
+          "overflow": false
+        },
+        {
+          "state": "04-bank",
+          "file": "primary1366-04-bank.png",
+          "sha256": "fe892d4f7b8cf39465f445b2ca765561dd67b5cddb71bfd35d95358384fb66b1",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nWord bank saved.\n\nUndo word changeCollection Save collection\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette\n2 syll.\n★\n12\ncadet\n2 syll.\n★",
+          "overflow": false
+        },
+        {
+          "state": "05-line",
+          "file": "primary1366-05-line.png",
+          "sha256": "047e605facdfa3e8f8a7535ceb7d487c4974c0e6ad8fdfcb2eeabef7d1e482f7",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-head3\n★\nbiomed3\n★\nOffline data",
+          "overflow": false
+        },
+        {
+          "state": "06-line-results",
+          "file": "primary1366-06-line-results.png",
+          "sha256": "110a03505dcffe07b4d063b232a4c6d66493d59c8649d0eb8dde42b7a315a14e",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-head3\n★\nbiomed3\n★\nOffline data",
+          "overflow": false
+        },
+        {
+          "state": "07-pad",
+          "file": "primary1366-07-pad.png",
+          "sha256": "d6432d0d0146a538f925023df4a509dbccff107d504c03eb4ea692f8abe51b3f",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n★\n5\nB\nregret\n★\n5\nA\nlight\n★\n5\nB\nforget\n★\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "08-analysis",
+          "file": "primary1366-08-analysis.png",
+          "sha256": "d6432d0d0146a538f925023df4a509dbccff107d504c03eb4ea692f8abe51b3f",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n★\n5\nB\nregret\n★\n5\nA\nlight\n★\n5\nB\nforget\n★\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "09-offline-reload",
+          "file": "primary1366-09-offline-reload.png",
+          "sha256": "88806daee485951139e9d8635a6f3f98c8b22f2a27aac252d579c1f04ec88134",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "10-unknown",
+          "file": "primary1366-10-unknown.png",
+          "sha256": "b6caf66057bc6d3b66da865165e1d05a92d40add21b9233c387825176e28d12b",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 1\nqzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk\n\nNo pronunciation found. Check spelling.\n\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "11-recovery",
+          "file": "primary1366-11-recovery.png",
+          "sha256": "1f1f754a43acbe7771e1a558474a25d1b1742e6f218b5659ca96929a7381f87b",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "12-dark",
+          "file": "primary1366-12-dark.png",
+          "sha256": "d5e0fd18828209085340d63cdc58b6724434bb71e28f0204cfbf7b2a26c9a717",
+          "visible_text": "Skip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "exact_export": true,
+      "draft_reloaded": true
+    },
+    {
+      "name": "phone320",
+      "scope": "phone/",
+      "width": 320,
+      "height": 780,
+      "states": [
+        {
+          "state": "01-search",
+          "file": "phone320-01-search.png",
+          "sha256": "8217c4b1c8bb019a4e5ffd538ed3a24a8d86e58573faaae79ce216d6303774ce",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 311 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\n3\nas yet\n2 syll.\n★\n4\noffset\n2 syll.\n★\n5\nyou bet\n2 syll.\n★\n6\nreset\n2 syll.\n★\n7\nquartet\n2 syll.\n★\n8\ngazette\n2 syll.\n★\n9\ncorvette\n2 syll.\n★\n10\nduet\n2 syll.\n★\n11\nbrunette\n2 syll.\n★\n12\ncassette\n2 syll.\n★\n13\nroulette\n2 syll.\n★\n14\ncadet\n2 syll.\n★\n15\nbeset\n2 syll.\n★\n16\ncornet\n2 syll.\n★\n17\npreset\n2 syll.\n★\n18\nquintet\n2 syll.\n★\n19\ngeorgette\n2 syll.\n★\n20\nget\n1 syll.\n★\n21\nlet\n1 syll.\n★\n22\nmet\n1 syll.\n★\n23\nset\n1 syll.\n★\n24\nyet\nReviewed grammatical sense\n1 syll.\n★\n25\nrosette\n2 syll.\n★\n26\nunmet\nGeneral English\n2 syll.\n★\n27\nvignette\n2 syll.\n★\n28\nbet\n1 syll.\n★\n29\nnet\n1 syll.\n★\n30\ndebt\n1 syll.\n★\n31\ncourgette\nBritish English vocabulary\n2 syll.\n★\n32\nabet\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "02-filters",
+          "file": "phone320-02-filters.png",
+          "sha256": "765f163df4f1a822724c3b1206203ce6e32753d6ce5e09920f58a665a609f030",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nMatch\nEnd rhyme\nSinging · sustained vowel\nPararhyme · same consonant frame\nBeginning\nOpening through first vowel\nFirst syllable (estimated)\nAlliteration\nAssonance\nVowel echoes\nConsonance\nEmbedded\nResults\nAll\nWords\nPhrases\nMy lyric lines\nRead as\nMatch type\nAny\nPerfect\nIdentical\nCompound\nMosaic\nCross-word\nClose\nSecondary stress\nStress shift\nWeak vowel shift\nUnstressed ending\nFamily\nAdditive\nSubtractive\nSlant\nHalf rhyme\nEnding length\nAny\nSingle\nDouble\nTriple\nFour or more\nPronunciation\nAll readings\nF ER0 G EH1 T\nF AO0 R G EH1 T\nSound adjustment\nUS dictionary\nDrop post-vowel R · London / Australia\nSTRUT → FOOT · Northern England\nCot = caught · Canada / US\nPin / pen merger · before nasals\nIntervocalic T ≈ D · North America\nDrop final T/D after S, Z, N, F, K or L\nSing or rap · -ing → -in’\nRap · -ing to -in’ and final cluster reduction\nEnding stress\nAny\nStrong · masculine\nStrong–weak · feminine\nStrong–weak–weak\nUnstressed\nEmotion words\nAny\nJoy\nGrief\nAnger\nFear\nLove\nHope\nCalm\nMusical genre\nAny\nRap\nCountry\nRock\nFolk\nBluegrass\nBlues\nMetal\nPop\nReggae\nSoul\nWord count\nStarts with sound\nEnds with sound\nCompress common phrases in input a",
+          "overflow": false
+        },
+        {
+          "state": "03-detail",
+          "file": "phone320-03-detail.png",
+          "sha256": "34f965dd57bf764810229901200611b23b74639e2e2117fdfdbd7c5d3e24b1c3",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 0\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette\n2 syll.\n★\n12\ncadet\n2 syll.\n★\n13\nbeset\n2 syll.\n★\n14\ncornet\n2 syll.\n★\n15\npreset\n2 syll.\n★\n16\nquintet\n2 syll.\n★\n17\ngeorgette\n2 syll.\n★\n18\nget\n1 syll.\n★\n19\nlet\n1 syll.\n★\n20\nm",
+          "overflow": false
+        },
+        {
+          "state": "04-bank",
+          "file": "phone320-04-bank.png",
+          "sha256": "0a7055833aa830aaabbff38516a155b6317bfd30ba301c458d973af1a07d0a19",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nWord bank saved.\n\nUndo word changeCollection Save collection\nRecent 1\nforget · 96 results · 2 syll.\nExact endings\n1\nupset\n2 syll.\n★\n2\nregret\n2 syll.\n★\nPerfect · 100/100 · EH T → EH T\nR AH0 G · R EH1 T\nweak · strong · masculine\nOther readings · R IH0 G · R EH1 T\nnoun, verb · CMUdict\nHow this ranks\n\nBest match puts 100/100 sounds first, then uses points. To vary end rhymes, equally strong endings can trade places within six ranking points. Other sorts use your chosen order first.\n\nSound strength\n+100\nMatching syllables\n+2\nFrequency\n+5.8995\nSame stress pattern\n+3\nBest match points ·\n110.8995\nFind rhymes\nInsert\nPlayback voice\nAutomatic (local preferred)\nHear word\nYour device may pronounce this differently.\nWordNet unavailable. Reconnect and retry. Save offline data while connected to use definitions later. Retry definition Offline data options\n3\noffset\n2 syll.\n★\n4\nreset\n2 syll.\n★\n5\nquartet\n2 syll.\n★\n6\ngazette\n2 syll.\n★\n7\ncorvette\n2 syll.\n★\n8\nduet\n2 syll.\n★\n9\nbrunette\n2 syll.\n★\n10\ncassette\n2 syll.\n★\n11\nroulette",
+          "overflow": false
+        },
+        {
+          "state": "05-line",
+          "file": "phone320-05-line.png",
+          "sha256": "28f783b9569aeaceb3b53ca8fa2503c8deb52e29fa73889e258ebb50b6684793",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-h",
+          "overflow": false
+        },
+        {
+          "state": "06-line-results",
+          "file": "phone320-06-line-results.png",
+          "sha256": "2adf9b782349993579a3ac7adc1a5a3f21b0081f5f0750be4a37d7b6f8891e18",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nThemed rhymes\nLine helper\n\nEnter a line and start the next one. Suggestions match the ending sound and syllable count.\n\nLine to rhyme with\nYour next line, so far\nInclude proper names in endings\nSuggest endings\nAI write lines\nTry an example\n\nAI writing sends the selected line to the cloud only when requested.\n\nRhyming with “forget” · 5 syllables · your line needs 3 more syllables\n5\nI\n●\ncannot\n●○\nforget\n○●\n2\nI\n●\nstill\n●\nPerfect endings23\ncigarette3\n★\nsilhouette3\n★\nbachelorette3\n★\nclarinet3\n★\nbaronet3\n★\ncalumet3\n★\nstatuette3\n★\ncoronet3\n★\nsuffragette3\n★\nminaret3\n★\nminuet3\n★\nkitchenette3\n★\nsobriquet3\n★\nbernadette3\n★\njuliette3\n★\nantoinette3\n★\npinochet3\n★\ndeseret3\n★\nhenriette3\n★\nnicolette3\n★\nviolette3\n★\nmariette3\n★\nnicolet3\n★\nSlant endings41\nself-respect3\n★\nrepresent3\n★\nsupplement3\n★\nindirect3\n★\nincorrect3\n★\nunderwent3\n★\ndisrespect3\n★\nintercept3\n★\ndisconnect3\n★\ndiscontent3\n★\nredirect3\n★\nintersect3\n★\ncircumvent3\n★\nreinvent3\n★\nresurrect3\n★\nunimpressed3\n★\ndispossessed3\n★\nrecollect3\n★\ndisinfect3\n★\nrepossessed3\n★\ncoalesced3\n★\noverslept3\n★\nacquiesced3\n★\ninterject3\n★\nreassessed3\n★\nunaddressed3\n★\nmisdirect3\n★\nmalcontent3\n★\nstatuesque3\n★\npicaresque3\n★\noverhead3\n★\ninfrared3\n★\nthoroughbred3\n★\nnon-event3\n★\nnon-direct3\n★\neastern-west3\n★\nreconnect3\n★\nself-professed3\n★\nreinvest3\n★\nhilton-h",
+          "overflow": false
+        },
+        {
+          "state": "07-pad",
+          "file": "phone320-07-pad.png",
+          "sha256": "96acb0b8ed215ecbaa31b8cd1541797216bde34add15ba4f059411b377a49636",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n5\nB\nregret\n5\nA\nlight\n5\nB\nforget\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "08-analysis",
+          "file": "phone320-08-analysis.png",
+          "sha256": "9bf697a637dc7ee5157dea106f27a9dd723d529cf5b700a5970945558496e188",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\nSaved\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\n[Verse]\n6\nA\nnight\n5\nB\nregret\n5\nA\nlight\n5\nB\nforget\nScheme ABAB · Plan ABAB · 4 lines · 16 words · 21 syllables · Rhyme density 0.73\nVowel coverage (verified readings) 13/21 (62%)\nMatch lengths (vowels: words) 0: 7 · 1: 5 · 2: 3\nScheme may use alternative dictionary readings; cadence and vowel metrics use the first reading unless a reading is chosen.\nChoose pronunciations\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "09-offline-reload",
+          "file": "phone320-09-offline-reload.png",
+          "sha256": "5ec4db52de309c6ab8370c9d17367ca5dec054a80a5c5fe7ed990ed87f52c5a8",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nLyrics pad\n\nWrite freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.\n\nAI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.\n\nAI next line\nCopy\nCopy for Suno\nSuno file\nDownload\nUndo edit\nRedo edit\nClear\n[Intro]\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Bridge]\n[Outro]\nTarget scheme\nDraft history & import\nCadence & repeated words\nAlternatives for a lyric\nHow to read the rhyme scheme and density\nInside the line 0\nPossible rhyme combinations\nWord bank 1\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "10-unknown",
+          "file": "phone320-10-unknown.png",
+          "sha256": "53785dc70508a10642e0733d03de55826427234d8ca43fee59100316e3d0674b",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 1\nqzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk\n\nNo pronunciation found. Check spelling.\n\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "11-recovery",
+          "file": "phone320-11-recovery.png",
+          "sha256": "2eacb801461faff1f309fefe8cc8726ef24835225ca01db92cc7ceac89e8da0e",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nregret\nCopy\nInsert\n★\n\nSaved on this device, separate from the lyrics pad. Tap ★ on a rhyme, phrase, or line.\n\nUndo word changeCollection Save collection\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        },
+        {
+          "state": "12-dark",
+          "file": "phone320-12-dark.png",
+          "sha256": "ea1c65501b6762a72142bc93f3d48a8aef826d45e75495c644f22ec3115ac9f8",
+          "visible_text": "Phone test · Separate drafts\nSkip to tools\nWords That Kind of Sound Similar . Com\nRhymes\nLine helper\nLyrics pad\nFind rhymes\nSearch\nRhymes only\nRelated words only\nRhymes and related words\nExact\nCreative\nFull results\n30 common rhymes\nThemed rhymes\nFilters & sort\nSaved 1\nRecent 2\nnight · 63 results · 1 syll.\nExact endings\n1\nfight\n1 syll.\n★\n2\nlight\n1 syll.\n★\n3\nmight\n1 syll.\n★\n4\nquite\n1 syll.\n★\n5\nright\n1 syll.\n★\n6\nsite\n1 syll.\n★\n7\nwhite\n1 syll.\n★\n8\nwrite\n1 syll.\n★\n9\nflight\n1 syll.\n★\n10\nbright\n1 syll.\n★\n11\ntight\n1 syll.\n★\n12\nsight\n1 syll.\n★\n13\nheight\n1 syll.\n★\n14\nbite\n1 syll.\n★\n15\nknight\nIdentical\n1 syll.\n★\n16\nslight\n1 syll.\n★\n17\nwright\n1 syll.\n★\n18\nspite\n1 syll.\n★\n19\ncite\n1 syll.\n★\n20\nrite\n1 syll.\n★\n21\nkite\n1 syll.\n★\n22\nlite\n1 syll.\n★\n23\nplight\n1 syll.\n★\n24\nshite\nOffensive slang\n1 syll.\n★\n25\nfright\n1 syll.\n★\n26\nblight\n1 syll.\n★\n27\nwight\n1 syll.\n★\n28\nsprite\n1 syll.\n★\n29\nbyte\n1 syll.\n★\n30\nmite\n1 syll.\n★\n31\ntrite\n1 syll.\n★\n32\ndespite\n2 syll.\n★\nShow more\nOffline data & diagnostics\nRhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary license · wordfreq · g2p_en (generated, italic) · WordNet 3.0 (POS) · Data sources and licenses",
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "exact_export": true,
+      "draft_reloaded": true
+    }
+  ],
+  "supplemental_initial": [
+    {
+      "name": "primary",
+      "state": "empty",
+      "sha256": "d8d47f04a0cf1184a9f7fe50777f94d96f6fd1d90daabd99eee08dc2a5f79523",
+      "file": "primary-supp-empty.png",
+      "text": "qzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk",
+      "overflow": false
+    },
+    {
+      "name": "primary",
+      "state": "recover",
+      "sha256": "9ba62f3c57b42b3b17167d21300485cb5d839bff204a9723d124595de734af07",
+      "file": "primary-supp-recover.png",
+      "text": "night · 363 results · 1 syll.",
+      "overflow": false
+    },
+    {
+      "name": "primary",
+      "state": "offline-diagnostics",
+      "sha256": "d5a15378ef74e66353e4e0d4d06e6089396a23aa9c78d13bd1c84399273058f8",
+      "file": "primary-supp-offline-diagnostics.png",
+      "text": "Offline data & diagnostics",
+      "overflow": false
+    },
+    {
+      "name": "primary",
+      "state": "settled-analysis",
+      "sha256": "1e47f00dc4632b730a669ab5f563a5930ec09af3b7c20bc91e8ae09bf9d2581e",
+      "file": "primary-supp-settled-analysis.png",
+      "text": "6\nA\nnight\n5\nA\nlight",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "empty",
+      "sha256": "d6db1a0092fada41536f5edcdc2dba2a6768c60f6a9215e910aadbb29ea3d668",
+      "file": "phone-supp-empty.png",
+      "text": "qzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "recover",
+      "sha256": "546baa7bbf9d02d53708ed322be2783ffc9eacf399b4367697b95c87699288a4",
+      "file": "phone-supp-recover.png",
+      "text": "night · 363 results · 1 syll.",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "offline-diagnostics",
+      "sha256": "6b6d6d6149ab461f371c91571dd4655d8d76002548fcdb7a1165f6d0191d04e2",
+      "file": "phone-supp-offline-diagnostics.png",
+      "text": "Offline data & diagnostics",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "settled-analysis",
+      "sha256": "35850fb10d783d1b5d73781ca26f44360fa4fd07ec52a5193f05154c40b66402",
+      "file": "phone-supp-settled-analysis.png",
+      "text": "6\nA\nnight\n5\nA\nlight",
+      "overflow": false
+    }
+  ],
+  "supplemental_confirm": [
+    {
+      "name": "primary",
+      "state": "empty",
+      "sha256": "d8d47f04a0cf1184a9f7fe50777f94d96f6fd1d90daabd99eee08dc2a5f79523",
+      "file": "primary-supp-empty.png",
+      "text": "qzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk",
+      "overflow": false
+    },
+    {
+      "name": "primary",
+      "state": "offline-diagnostics-corrected",
+      "sha256": "8e7103fd45c8813dc2014dbdb26806b3b420c0bee0437061dd0686ce4a5421f6",
+      "file": "primary-supp-offline-diagnostics-corrected.png",
+      "text": "Offline data & diagnostics",
+      "overflow": false
+    },
+    {
+      "name": "primary",
+      "state": "recover-confirm",
+      "sha256": "9ba62f3c57b42b3b17167d21300485cb5d839bff204a9723d124595de734af07",
+      "file": "primary-supp-recover-confirm.png",
+      "text": "night · 363 results · 1 syll.",
+      "overflow": false
+    },
+    {
+      "name": "primary",
+      "state": "settled-analysis",
+      "sha256": "1e47f00dc4632b730a669ab5f563a5930ec09af3b7c20bc91e8ae09bf9d2581e",
+      "file": "primary-supp-settled-analysis.png",
+      "text": "6\nA\nnight\n5\nA\nlight",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "empty",
+      "sha256": "d6db1a0092fada41536f5edcdc2dba2a6768c60f6a9215e910aadbb29ea3d668",
+      "file": "phone-supp-empty.png",
+      "text": "qzxvbnmlk · 0 results\nUnknown words: qzxvbnmlk",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "offline-diagnostics-corrected",
+      "sha256": "77df0222fc25381b99fcd84ac3df5fcbadaa7731709d7e552200d816ce0c731e",
+      "file": "phone-supp-offline-diagnostics-corrected.png",
+      "text": "Offline data & diagnostics",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "recover-confirm",
+      "sha256": "1c5a69b42352ae689228e96849e43d21fa09dac2b6c001b34896ccb01abfba04",
+      "file": "phone-supp-recover-confirm.png",
+      "text": "night · 363 results · 1 syll.",
+      "overflow": false
+    },
+    {
+      "name": "phone",
+      "state": "settled-analysis",
+      "sha256": "35850fb10d783d1b5d73781ca26f44360fa4fd07ec52a5193f05154c40b66402",
+      "file": "phone-supp-settled-analysis.png",
+      "text": "6\nA\nnight\n5\nA\nlight",
+      "overflow": false
+    }
+  ],
+  "manual_observations": [
+    {
+      "surface": "search, filters, rank and detail",
+      "observation": "Legible beige interface, exact endings, ranking details with actual controls at all four reviewed viewports. Mobile bank disclosure can push new status below first viewport; collapse bank reveals truthful empty state."
+    },
+    {
+      "surface": "line helper",
+      "observation": "With Include proper names unchecked, all four cases displayed known personal names including bernadette, juliette and antoinette. Actual visible finding; review name-only classifications independently, do not treat every unfamiliar word as a name."
+    },
+    {
+      "surface": "lyric pad",
+      "observation": "Exact ABAB and unchanged Suno export/reloaded draft in all four. At compact 320px the short ending labels night/regret/light/forget are visibly ellipsized, unlike 360px. Investigate layout rather than assume subjective unreadability."
+    },
+    {
+      "surface": "offline status and recovery",
+      "observation": "Supplement confirmed unknown words and no pronunciation, recovery to night results, and settled offline pad AA analysis. First long-results diagnostics capture landed on rows 69–80 while automatic batches extended the list; actual usability concern, corrected diagnostic observation captured from empty state."
+    },
+    {
+      "surface": "dark mode and visual scaling",
+      "observation": "Dark results remain visibly ranked and bordered at all sizes; compact 320px at 130% wraps title over three lines without horizontal overflow. No claim of physical comfort or prolonged eye fatigue."
+    },
+    {
+      "surface": "privacy and external services",
+      "observation": "All four main offline contexts had no external requests or page errors; no actual AI or native speech call made."
+    }
+  ],
+  "findings_open": [
+    "name-only suggestions leak into default line helper",
+    "short ending labels visibly truncate at compact 320px",
+    "diagnostics access can be displaced by automatic result loading; bank can hide status below viewport"
+  ],
+  "initial_fixture_error": "Supplement incorrectly expected No pronunciation inside #status, while actual status correctly reported Unknown words and separate results area showed No pronunciation. Adjusted selector and repeated; not a product failure."
+}

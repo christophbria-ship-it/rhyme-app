@@ -13,6 +13,9 @@
 html {
   scroll-behavior: auto;
 }
+html:has(body[data-tab="rhymes"]) {
+  overflow-anchor: none;
+}
 body,
 .hero {
   background: var(--bg);
@@ -75,6 +78,10 @@ main {
 }
 .tabs a {
   flex: 1;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
   justify-content: center;
   padding: 6px 2px;
   min-height: 46px;
@@ -94,6 +101,12 @@ main {
   border: 1px solid var(--copper);
   border-radius: 14px;
 }
+/* The sticky search is useful while browsing results, but must not
+   cover any controls while the filter drawer is open. */
+#tab-rhymes:has(#filters[open]) #f {
+  position: relative;
+  top: auto;
+}
 #q {
   background: transparent;
   color: var(--ink);
@@ -106,6 +119,28 @@ main {
   border-radius: 10px;
   padding: 8px 14px;
   font-size: 0.95rem;
+}
+/* The local search/suggestion is the primary action, while optional
+   cloud writing remains visibly secondary and explicitly described. */
+#lineGo {
+  background: var(--copper);
+  color: var(--bg);
+}
+#lineGo:hover {
+  background: var(--copper);
+  color: var(--bg);
+  box-shadow: none;
+}
+#aiGo, #padAI {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+#aiGo:hover, #padAI:hover {
+  background: var(--chip);
+  border-color: var(--copper);
+  box-shadow: none;
 }
 button,
 input,
@@ -140,13 +175,23 @@ summary {
   color: var(--muted);
   font-size: 0.78rem;
   flex: 1.4;
+  /* Keep the two labels and the thumb in the same available track.
+     Native range controls otherwise retain an intrinsic width at zoom. */
+  min-width: min(100%, 175px);
 }
 .range input {
-  width: 100%;
+  flex: 1 1 0;
+  width: 0;
+  max-width: 100%;
   min-width: 45px;
   padding: 0;
   accent-color: var(--copper);
   height: 44px;
+}
+.result-views {
+  /* Keep both mutually exclusive result choices aligned even when
+     a longer label wraps at increased text size. */
+  align-items: stretch;
 }
 .result-views button {
   font-size: 0.84rem;
@@ -159,6 +204,20 @@ summary {
   background: none;
   margin: 0;
   padding: 0;
+}
+/* Keep the full native option text visible; wrap the adjacent controls
+   rather than shrinking the selector between two labels on a phone. */
+#themebar #theme {
+  flex: 1 0 auto;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+}
+/* All shared theme controls need a reliable target on both tabs.
+   Native select font metrics vary by browser and host fonts. */
+#themebar :where(#theme, .chk),
+#themebar:where(:has(#themeToggle:checked)) .switch {
+  min-height: 44px;
 }
 #tab-rhymes .themebar:not(:has(#themeToggle:checked)) :is(#theme, .chk) {
   display: none;
@@ -211,11 +270,33 @@ summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
+}
+/* Readable field captions use sentence case and the same system font
+   as the surrounding writing surface, including at increased text size. */
+.fgrid label, .fl {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
+}
+/* Longer checkbox captions remain next to their checkbox. */
+.fgrid .tick {
+  flex-direction: row;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding-block: 4px;
+}
+.fgrid > .hint {
+  margin-block: 0;
+  line-height: 1.45;
 }
 .tick input {
-  width: 20px;
-  height: 20px;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
   accent-color: var(--copper);
 }
 .fgrid {
@@ -264,7 +345,7 @@ summary {
   gap: 6px;
 }
 #results .rhyme-row {
-  grid-template-columns: 3.5ch minmax(0, 1fr) 44px 44px;
+  grid-template-columns: max(3.5ch, calc(var(--rank-digits, 3) * 0.58rem + 4px)) minmax(0, 1fr) 44px 44px;
   background: var(--card);
   box-shadow: none;
   min-height: 54px;
@@ -277,7 +358,7 @@ summary {
 #results .rhyme-rank {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
 }
 #results .w {
   display: flex;
@@ -293,6 +374,47 @@ summary {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+/* On narrow screens, give the word and its pronunciation caveats first
+   claim on the row. Wrap the syllable badge only when it would otherwise
+   force a word to break mid-syllable. Keep the two 44px action controls. */
+@media (max-width: 430px) {
+  #results .w {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 2px;
+  }
+  #results .w > span {
+    flex: 1 1 auto;
+    max-inline-size: 100%;
+  }
+  #results .w > small {
+    margin-inline-start: auto;
+  }
+}
+/* Long single words are given a full word line only on very narrow
+   displays. The two independent actions remain full-size and reachable;
+   short/common results keep the same compact single-row layout. */
+@media (max-width: 360px) {
+  #results .rhyme-row.wide-token > .rhyme-rank {
+    grid-row: 1;
+  }
+  #results .rhyme-row.wide-token > .w {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  #results .rhyme-row.wide-token > .duplicate {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  #results .rhyme-row.wide-token > .star {
+    grid-column: 4;
+    grid-row: 2;
+  }
+  #results .rhyme-row.wide-token > .info {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
 #results .w.on span {
   text-decoration: underline;
   text-decoration-color: var(--copper);
@@ -301,8 +423,14 @@ summary {
 #results small {
   display: block;
   color: var(--muted);
-  font: 400 0.8rem/1.4 system-ui;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.45;
   white-space: nowrap;
+}
+#results .w > small {
+  font-variant-numeric: tabular-nums;
 }
 #results span small,
 #results .info small {
@@ -343,6 +471,18 @@ summary {
   padding: 0;
   margin: 0;
 }
+.voice-choice {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+.voice-choice select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
 .actions button,
 .prefs button,
 .next {
@@ -378,6 +518,7 @@ summary {
     .sub,
     .saved,
     .pnote,
+    .rhyme-metric,
     footer
   ) {
   color: var(--muted);
@@ -408,6 +549,16 @@ summary {
   .drawer {
     clear: both;
     justify-content: space-between;
+    row-gap: 6px;
+  }
+  .fgrid > .tick, .fgrid > .hint {
+    grid-column: 1 / -1;
+  }
+  .fgrid > .hint {
+    padding-inline-start: 36px;
+  }
+  #tab-rhymes .themebar {
+    margin-block: 6px;
   }
   #tab-rhymes .themebar:not(:has(#themeToggle:checked)) {
     float: none;
@@ -419,7 +570,7 @@ summary {
     flex: 1.25;
   }
   .result-views {
-    margin: 3px 0;
+    margin: 6px 0;
   }
   #go {
     padding-inline: 10px;
@@ -433,13 +584,13 @@ summary {
     flex-basis: 100%;
   }
   .drawer {
-    gap: 0 6px;
+    gap: 6px;
   }
   #go {
     font-size: 0.84rem;
   }
   .tabs a {
-    font-size: 0.78rem;
+    font-size: 0.82rem;
   }
 }
 body.night #tab-rhymes :is(.themebar, .drawer details, .rhyme-row .w, .sbox) {
@@ -487,6 +638,15 @@ body.night .result-views [aria-pressed="true"] {
   padding-block: 10px;
   font-weight: 600;
 }
+#devicePanel .device-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 6px;
+}
+#devicePanel .device-actions button {
+  max-inline-size: 100%;
+}
 #devicePanel button {
   min-height: 44px;
 }
@@ -509,3 +669,100 @@ body.night .result-views [aria-pressed="true"] {
 #padReadings label { display:block; margin:.6rem 0; }
 #padReadings select { width:100%; min-width:0; min-height:48px; display:block; }
 #padReadings p { overflow-wrap:anywhere; line-height:1.45; }
+
+#versions { margin-block: 12px; overflow-wrap: anywhere; }
+#versions summary,
+#versions button { min-height: 44px; cursor: pointer; }
+#versions summary { padding-block: 10px; }
+#versions pre { white-space: pre-wrap; max-height: 12rem; overflow: auto; font: inherit; }
+#versions input { max-width: 100%; }
+
+@media (pointer: coarse) {
+  .tabs [role="tab"],
+  #q, #go, #range, .modes select, .result-views button,
+  #tab-rhymes .switch, #themebar .chk, #theme,
+  .drawer summary, .drawer .tick, .drawer select,
+  .drawer input:not([type="checkbox"]),
+  #historyBox button, #bankList button, #padBank button,
+  #sug [role="option"],
+  #results .w, #results .duplicate, #results .star,
+  .info summary, .info .actions button, .next,
+  #tab-line :is(input, button, summary),
+  #tab-pad :is(button, select, summary), #padPlan,
+  #devicePanel summary, #devicePanel button,
+  #versions :is(summary, button, input[type="file"]) {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  #results .rhyme-row {
+    grid-template-columns: max(3.5ch, calc(var(--rank-digits, 3) * 0.58rem + 4px)) minmax(0, 1fr) 48px 48px;
+  }
+  #padLines li:has(.endw) {
+    height: auto;
+    min-height: 48px;
+  }
+  #versions input[type="file"] {
+    padding-block: 0;
+  }
+  #versions input::file-selector-button {
+    min-height: 48px;
+  }
+}
+
+.spelling-options {
+  overflow-wrap: anywhere;
+  margin-block: 12px;
+}
+.spelling-options p {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.spelling-options button,
+.spelling-options summary {
+  min-height: 48px;
+  max-width: 100%;
+  margin: 4px 6px 4px 0;
+  overflow-wrap: anywhere;
+}
+.spelling-options summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+#readingReview { border:1px solid var(--line, #b6a68b); border-radius:8px; padding:.5rem; margin:.5rem 0; overflow-wrap:anywhere; }
+#readingReview:empty { display:none; }
+#readingReview ul { margin:.4rem 0; padding-left:1.2rem; }
+#readingReview li { margin:.4rem 0; }
+#readingReview p { margin:.3rem 0; }
+#readingReview button { min-height:48px; width:100%; margin:.25rem 0; }
+
+
+/* Keep the explanation readable even in a narrow, enlarged result card. */
+.info .rank-breakdown {
+  padding: 0 10px 10px;
+  margin: 8px 0;
+  box-shadow: none;
+}
+.rank-breakdown > p { margin: 0 0 10px; }
+.rank-breakdown > .rank-factors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rank-factors > li, .rank-total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 0;
+}
+.rank-amount {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rank-total {
+  border-top: 1px solid var(--word-line);
+  margin-top: 6px;
+  padding-top: 8px;
+}

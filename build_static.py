@@ -1,36 +1,82 @@
 """Build a fully static version into site/: UI + JSON data shards + in-browser rhyme engine (api-shim.js).
 Deployable to GitHub Pages; lookups run client-side, no server needed."""
-import os, json, pickle, shutil
+import base64, hashlib, os, json, pickle, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "site"); SHARDS = 8
 d = pickle.load(open(os.path.join(ROOT, "data", "index.pkl"), "rb"))
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(os.path.join(OUT, "data"))
 rows = [[w, d["info"][w]["syl"], d["info"][w]["freq"], ",".join(d["info"][w]["pos"]), "|".join(d["info"][w]["prons"]), {"dict": 0, "derived": 1, "g2p": 2}[d["info"][w]["conf"]]] for w in d["words"]]
+from dictionary_codec import encode_dictionary_phones
+phone_codebook = encode_dictionary_phones(rows)
 n = (len(rows) + SHARDS - 1) // SHARDS
+integrity = {}
 for i in range(SHARDS):
-    json.dump(rows[i*n:(i+1)*n], open(os.path.join(OUT, "data", f"words-{i}.json"), "w"), separators=(",", ":"))
+    path = f"data/words-{i}.json"
+    payload = json.dumps(rows[i*n:(i+1)*n], separators=(",", ":")).encode("utf-8")
+    with open(os.path.join(OUT, path), "wb") as shard:
+        shard.write(payload)
+    integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(payload).digest()).decode("ascii")
 shutil.copy(os.path.join(ROOT, "data", "themes.json"), os.path.join(OUT, "data", "themes.json"))
 # association shards (lazy-loaded by the browser only in "Related to my word" mode)
 import engine as E
-from build_index import ADDITIONAL_READINGS
+from build_index import ADDITIONAL_READINGS, CONTEXTUAL_READINGS, PERFORMANCE_READINGS, INFORMAL_SPELLING_CHOICES, CONTRACTION_DATA, INFORMAL_WORDS, RARE_ENTRIES, REVIEWED_WORDS
 
 # Key examples by phones so a dictionary reorder cannot swap meanings.
 with open(os.path.join(ROOT, "data", "reading-examples.json"), encoding="utf-8") as f:
     reading_examples = json.load(f)
+for word, entry in INFORMAL_SPELLING_CHOICES.items():
+    if (d["info"][word]["conf"] != "dict" or d["info"][entry["target"]]["conf"] not in ("dict", "derived")
+            or word in E.all_query_aliases(d["info"])):
+        raise ValueError(f"Ambiguous spelling must preserve the original: {word}")
+for word, entry in PERFORMANCE_READINGS.items():
+    choices = entry["choices"]
+    phones = [c["phones"] for c in choices]
+    if (d["info"][word]["conf"] != "derived" or len(phones) != len(set(phones))
+            or set(phones) & set(d["info"][word]["prons"])
+            or len({c["id"] for c in choices}) != len(choices)):
+        raise ValueError(f"Invalid explicit performance readings for {word}")
 for word, examples in reading_examples.items():
     if set(examples) != set(d["info"][word]["prons"]):
         raise ValueError(f"Check pronunciation examples for {word} and rebuild the index")
 
 shutil.copytree(os.path.join(ROOT, "data", "assoc"), os.path.join(OUT, "data", "assoc"))
 # word lists + tuning constants shared with engine.py, so the in-browser port can't drift from the Python engine
-json.dump({"reading_examples": reading_examples, "supplements": ADDITIONAL_READINGS,
-           "lyric_spellings": sorted(E.LYRIC_SPELLINGS), "lyric_aliases": E.lyric_aliases(d["info"]), "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
+rare = {word: {"meaning": gloss, "source": source}
+        for word, (_, _, gloss, source) in RARE_ENTRIES.items()}
+import build_lexicon
+additional_senses = build_lexicon.build(OUT, d["info"], set(rare) | set(INFORMAL_WORDS) | set(REVIEWED_WORDS))
+json.dump({"rare": rare, "additional_senses": additional_senses, "contractions": CONTRACTION_DATA, "informal_words": INFORMAL_WORDS, "reviewed_words": REVIEWED_WORDS, "reading_examples": reading_examples, "supplements": ADDITIONAL_READINGS, "contextual_readings": CONTEXTUAL_READINGS, "performance_readings": PERFORMANCE_READINGS, "informal_spelling_choices": INFORMAL_SPELLING_CHOICES,
+           "withheld_expressions": sorted(E.WITHHELD_EXPRESSIONS), "lyric_spellings": sorted(E.LYRIC_SPELLINGS), "lyric_aliases": E.all_query_aliases(d["info"]), "query_spelling_aliases": E.REVIEWED_QUERY_ALIASES, "stop": sorted(E.STOPWORDS), "rel_stop": sorted(E.REL_STOP), "func": sorted(E.FUNC), "particles": sorted(E.PARTICLES),
            "filler": sorted(E.FILLER), "cliches": E.CLICHES, "case_only": sorted(E.case_only_words()),
            "params": {"A_MIN": E.A_MIN, "A_MIN_RHYME": E.A_MIN_RHYME, "P_MIN": E.P_MIN, "LYRIC_BOOST": E.LYRIC_BOOST}},
           open(os.path.join(OUT, "data", "lex.json"), "w"), separators=(",", ":"))
-json.dump({"shards": SHARDS, "words": len(rows)}, open(os.path.join(OUT, "data", "manifest.json"), "w"))
-for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest"): shutil.copy(os.path.join(ROOT, "static", f), OUT)
+# Bind optional filters and related vocabulary to the same build. A valid
+# JSON object or a full-length vector can still contain the wrong data.
+associations = sorted(os.listdir(os.path.join(OUT, "data", "assoc")))
+for path in ["data/lex.json", "data/themes.json", "data/expressions.json", "data/feelings.json",
+             *("data/assoc/" + filename for filename in associations),
+             *(f"data/definitions/{letter}.json" for letter in "abcdefghijklmnopqrstuvwxyz")]:
+    with open(os.path.join(OUT, path), "rb") as asset:
+        integrity[path] = "sha256-" + base64.b64encode(hashlib.sha256(asset.read()).digest()).decode("ascii")
+manifest = json.dumps({"shards": SHARDS, "words": len(rows), "phones": phone_codebook,
+                       "integrity": integrity, "bytes": {path: os.path.getsize(os.path.join(OUT,path)) for path in integrity}})
+with open(os.path.join(OUT, "data", "manifest.json"), "w") as metadata:
+    metadata.write(manifest)
+for f in ("app.css", "app.js", "meanings.js", "manifest.webmanifest", "data-sources.html", "update.html"):
+    shutil.copy(os.path.join(ROOT, "static", f), OUT)
 shutil.copytree(os.path.join(ROOT, "static", "icons"), os.path.join(OUT, "icons"))
-shutil.copy(os.path.join(ROOT, "static", "api-shim.js"), OUT)
+shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"))
+with open(os.path.join(OUT, "app.js"), "wb") as app:
+    for asset in ("word-bank.js", "app.js"):
+        with open(os.path.join(ROOT, "static", asset),"rb") as source:
+            shutil.copyfileobj(source,app)
+
+# Bind the dictionary metadata to this loader, even during an offline upgrade.
+with open(os.path.join(ROOT, "static", "api-shim.js")) as source:
+    shim = source.read()
+if shim.count("__DICTIONARY_MANIFEST__") != 1:
+    raise ValueError("Missing dictionary manifest slot")
+with open(os.path.join(OUT, "api-shim.js"), "w") as script:
+    script.write(shim.replace("__DICTIONARY_MANIFEST__", manifest))
 html = open(os.path.join(ROOT, "static", "index.html")).read()
 install_slot = "<!-- static-install-metadata -->"
 if html.count(install_slot) != 1:
@@ -48,35 +94,51 @@ ai_url = os.environ.get("RHYMER_AI_URL") or (open(os.path.join(ROOT, "worker", "
 ai_base = ai_url.rstrip("/") + "/" if ai_url else ""
 open(os.path.join(OUT, "config.js"), "w").write(f"window.RHYMER_AI_BASE={json.dumps(ai_base)};window.RHYMER_AI_URL={json.dumps(ai_base + 'lines' if ai_base else '')};\n")
 html = html.replace('<script src="api-shim.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script>').replace('<script src="/app.js"></script>', '<script src="config.js"></script><script src="api-shim.js"></script><script src="app.js"></script>')
-html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script></body>')
+html = html.replace("</head>", '<link rel="stylesheet" href="songsheet.css"></head>').replace('<script src="app.js">','<script src="sounds.js"></script><script src="app.js">').replace("</body>",'<script src="songsheet.js"></script><script src="drafts.js"></script></body>')
 shutil.copy(os.path.join(ROOT, "data", "CMUdict-LICENSE.txt"), os.path.join(OUT, "data"))
+shutil.copy(os.path.join(ROOT, "data", "WORDFREQ-NOTICE.txt"), os.path.join(OUT, "data"))
+shutil.copy(os.path.join(ROOT, "data", "ASSOCIATION-NOTICE.txt"), os.path.join(OUT, "data"))
 html = html.replace("CMU Pronouncing Dictionary", '<a href="data/CMUdict-LICENSE.txt">CMU Pronouncing Dictionary license</a>')
 open(os.path.join(OUT, "index.html"), "w").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-import build_lexicon
-build_lexicon.build(OUT, d["info"])
-for asset in ("sounds.js","songsheet.js","songsheet.css","device.js"):
-    shutil.copy(os.path.join(ROOT,"static",asset),OUT)
+with open(os.path.join(OUT, "sounds.js"), "wb") as sounds:
+    for asset in ("genre-words.js", "compound-boundaries.js", "stress-review.js", "suggestion-language.js", "rank-diversity.js", "sounds.js"):
+        with open(os.path.join(ROOT, "static", asset), "rb") as source:
+            shutil.copyfileobj(source, sounds)
+for asset in ("songsheet.css", "device.js", "drafts.js"):
+    shutil.copy(os.path.join(ROOT, "static", asset), OUT)
+with open(os.path.join(OUT, "songsheet.js"), "wb") as sheet:
+    for asset in ("search-history.js", "collections.js", "stanza-readings.js", "device-voice.js", "songsheet.js"):
+        with open(os.path.join(ROOT, "static", asset), "rb") as source:
+            shutil.copyfileobj(source, sheet)
 # service worker: precache list + content-hash version
-import hashlib
 allfiles = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/") for dp, _, fs in os.walk(OUT) for f in fs if f not in (".nojekyll",))
 # association shards are fetched lazily and cached at runtime by the service worker (not precached)
-assets = ["./"] + [a for a in allfiles if not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
-optional = [[a,os.path.getsize(os.path.join(OUT,a)),hashlib.sha256(open(os.path.join(OUT,a),"rb").read()).hexdigest()] for a in allfiles if a not in assets]
+assets = ["./"] + [a for a in allfiles if a != "update.html" and not a.startswith("data/definitions/") and not (a.startswith("data/assoc/") and a != "data/assoc/vocab.json")]
+optional = [[a,os.path.getsize(os.path.join(OUT,a)),hashlib.sha256(open(os.path.join(OUT,a),"rb").read()).hexdigest()] for a in allfiles if a not in assets and a != "update.html"]
 with open(os.path.join(OUT,"offline-files.json"),"w") as f:
     json.dump(optional,f)
+integrity["offline-files.json"] = "sha256-" + base64.b64encode(hashlib.sha256(open(os.path.join(OUT,"offline-files.json"),"rb").read()).digest()).decode("ascii")
 assets.append("offline-files.json")
-h = hashlib.sha256(b"rhymer-v7")
+# Every immutable precache resource gets a build-pinned digest. The shell
+# navigation and index are always freshly fetched; index embeds the version.
+for asset in assets:
+    if asset not in ("./", "index.html") and asset not in integrity:
+        with open(os.path.join(OUT, asset), "rb") as source:
+            integrity[asset] = "sha256-" + base64.b64encode(hashlib.sha256(source.read()).digest()).decode("ascii")
+h = hashlib.sha256(b"rhymer-v8")
+h.update(json.dumps(integrity, sort_keys=True).encode())
 h.update(open(os.path.join(ROOT,"static","sw.js"),"rb").read())
 h.update(open(os.path.join(OUT,"offline-files.json"),"rb").read())
 for a in allfiles: h.update(a.encode()); h.update(open(os.path.join(OUT, a), "rb").read())
-html = html.replace('<script src="meanings.js">',f'<script src="device.js" data-build="{h.hexdigest()[:12]}"></script><script src="meanings.js">')
+html = html.replace('<script src="meanings.js">',f'<script src="device.js" data-build="{h.hexdigest()[:12]}" data-pack-integrity="{integrity["offline-files.json"]}"></script><script src="meanings.js">')
 open(os.path.join(OUT,"index.html"),"w").write(html)
 sw = open(os.path.join(ROOT, "static", "sw.js")).read().replace("__VERSION__", h.hexdigest()[:12]).replace("__ASSETS__", json.dumps(assets))
+sw = sw.replace("__WORD_INTEGRITY__", json.dumps(integrity))
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 print("sw version", h.hexdigest()[:12], "precache", len(assets), "files")
 print("site built:", sum(os.path.getsize(os.path.join(OUT, "data", f)) for f in os.listdir(os.path.join(OUT, "data"))) // 1024, "KB data")
 
-# Keep the preview outside the production precache and storage namespace.
+# Assemble the preview after hashing the main build so its cache remains independent.
 from build_phone import build as build_phone
 build_phone(ROOT, OUT)

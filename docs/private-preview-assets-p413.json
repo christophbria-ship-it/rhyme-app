@@ -1,0 +1,40 @@
+{
+  "assets": 286,
+  "unchanged": 278,
+  "changed": {
+    "index.html": {
+      "before": "f574926a8bd6af6e42cffa47cdac1979dcf3f0d406b3750ccfd861eb1dc6e92f",
+      "after": "1d70923cbeceeaf41347b5fdfb30dbdb0382ae2111f15fab4017de8450cee056"
+    },
+    "sw.js": {
+      "before": "ab860a6bb9450af9582c3dcf1fd94c80c33b5fba8062928b1af5e0a7151b18f7",
+      "after": "aef2442413ed7894e2fdf3aed3d334bc69772bfec71e07f5084a425230b3df33"
+    },
+    "device.js": {
+      "before": "cdac2f79afbea0d2490f7b98d4ce5bbacf826ced6f0926e35c58016b21207d58",
+      "after": "66a4d42972f4f9b4cd5d43521e1ca2307ce7e43d378f3b380201e684dce9f9b6"
+    },
+    "songsheet.js": {
+      "before": "51f21ae98af2fd37107d35fa33a2e28bf039d3cf70a6dd2d6e5e6277d8fef389",
+      "after": "b62b491cf20fc9b6406e281e0510855ff39667f2ae7c8af1d7cadc410e0bafa0"
+    },
+    "phone/index.html": {
+      "before": "9ccf8c368ef94ae5d8cb6985799a3194e8791e8a8528e50caa7eb249930a61f4",
+      "after": "64bee8fcba1adf2ee6d0f359d32fd7f89e1c17108c12e4060fd90beee1362814"
+    },
+    "phone/sw.js": {
+      "before": "93095acbe302904949f5cfe7a6ba0ddfbe11b170d0e6abbe095e4c23479b5aaf",
+      "after": "79e6771012a87c8f5818aaf0afbf871dc1efcc7e47c5243e251c1d15568319f8"
+    },
+    "phone/device.js": {
+      "before": "56b280e9c2638f3df848bc85047e2559a0784306f664f2b82a25db9c3ac8e5f9",
+      "after": "3076fa125bc2391f1b0ddc61909c97577fa27b12d51162fc3704bd7d914f20d9"
+    },
+    "phone/songsheet.js": {
+      "before": "201cd2c30476ba417703b2aa6ba7032b8d02a8d88da27dd880e7fe0a64afcc79",
+      "after": "e935b6c4546e5a66f02723cc92f1f1d9baf6d1a6b500410754d2c92deda43f9c"
+    }
+  },
+  "old_ref": "5bbcd3922e9e7a5c7cfd9fbb664078422248098a",
+  "new_ref": "e513b95cc3bab9e521aaf293bca581dac3384253"
+}

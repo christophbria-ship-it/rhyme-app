@@ -1,0 +1,1960 @@
+{
+  "baseline_commit": "e255959e39cdd9b84491bad51d7116ea32590ff2",
+  "baseline": [
+    {
+      "scope": "primary",
+      "groups": {
+        "plain": [
+          {
+            "text": "fuck",
+            "hidden": true
+          },
+          {
+            "text": "fucking",
+            "hidden": true
+          },
+          {
+            "text": "motherfucker",
+            "hidden": true
+          },
+          {
+            "text": "shit",
+            "hidden": true
+          },
+          {
+            "text": "bullshit",
+            "hidden": true
+          },
+          {
+            "text": "bitch",
+            "hidden": true
+          },
+          {
+            "text": "cunt",
+            "hidden": true
+          },
+          {
+            "text": "asshole",
+            "hidden": true
+          },
+          {
+            "text": "piss",
+            "hidden": true
+          },
+          {
+            "text": "dick",
+            "hidden": true
+          },
+          {
+            "text": "cock",
+            "hidden": true
+          },
+          {
+            "text": "damn",
+            "hidden": true
+          },
+          {
+            "text": "twat",
+            "hidden": true
+          },
+          {
+            "text": "wanker",
+            "hidden": true
+          },
+          {
+            "text": "bollocks",
+            "hidden": true
+          },
+          {
+            "text": "gobshite",
+            "hidden": true
+          },
+          {
+            "text": "arsehole",
+            "hidden": true
+          },
+          {
+            "text": "hard-ass",
+            "hidden": true
+          },
+          {
+            "text": "douche bag",
+            "hidden": true
+          },
+          {
+            "text": "crap",
+            "hidden": true
+          }
+        ],
+        "masked": [
+          {
+            "text": "f*ck",
+            "hidden": false
+          },
+          {
+            "text": "f**k",
+            "hidden": false
+          },
+          {
+            "text": "f***",
+            "hidden": false
+          },
+          {
+            "text": "f#ck",
+            "hidden": false
+          },
+          {
+            "text": "f@ck",
+            "hidden": false
+          },
+          {
+            "text": "f.u.c.k",
+            "hidden": false
+          },
+          {
+            "text": "f-u-c-k",
+            "hidden": false
+          },
+          {
+            "text": "f u c k",
+            "hidden": false
+          },
+          {
+            "text": "fuk",
+            "hidden": false
+          },
+          {
+            "text": "fkn",
+            "hidden": false
+          },
+          {
+            "text": "phuck",
+            "hidden": false
+          },
+          {
+            "text": "sh*t",
+            "hidden": false
+          },
+          {
+            "text": "sh!t",
+            "hidden": false
+          },
+          {
+            "text": "sh1t",
+            "hidden": false
+          },
+          {
+            "text": "s.h.i.t",
+            "hidden": false
+          },
+          {
+            "text": "s-h-i-t",
+            "hidden": false
+          },
+          {
+            "text": "b*tch",
+            "hidden": false
+          },
+          {
+            "text": "b!tch",
+            "hidden": false
+          },
+          {
+            "text": "b1tch",
+            "hidden": false
+          },
+          {
+            "text": "c*nt",
+            "hidden": false
+          },
+          {
+            "text": "cu*t",
+            "hidden": false
+          },
+          {
+            "text": "c.u.n.t",
+            "hidden": false
+          },
+          {
+            "text": "a**hole",
+            "hidden": false
+          },
+          {
+            "text": "a$$hole",
+            "hidden": false
+          },
+          {
+            "text": "p*ss",
+            "hidden": false
+          },
+          {
+            "text": "p!ss",
+            "hidden": false
+          },
+          {
+            "text": "d*ck",
+            "hidden": false
+          },
+          {
+            "text": "d!ck",
+            "hidden": false
+          },
+          {
+            "text": "c*ck",
+            "hidden": false
+          },
+          {
+            "text": "d@mn",
+            "hidden": false
+          },
+          {
+            "text": "w*nker",
+            "hidden": false
+          },
+          {
+            "text": "b*llocks",
+            "hidden": false
+          },
+          {
+            "text": "gobsh*te",
+            "hidden": false
+          },
+          {
+            "text": "ar$ehole",
+            "hidden": false
+          },
+          {
+            "text": "fu​ck",
+            "hidden": false
+          },
+          {
+            "text": "ＦＵＣＫ",
+            "hidden": false
+          },
+          {
+            "text": "d*ck as a masked word",
+            "hidden": false
+          },
+          {
+            "text": "f***ing around",
+            "hidden": false
+          }
+        ],
+        "neutral": [
+          {
+            "text": "class",
+            "hidden": false
+          },
+          {
+            "text": "glass",
+            "hidden": false
+          },
+          {
+            "text": "assume",
+            "hidden": false
+          },
+          {
+            "text": "assumption",
+            "hidden": false
+          },
+          {
+            "text": "Dickens",
+            "hidden": false
+          },
+          {
+            "text": "Dickson",
+            "hidden": false
+          },
+          {
+            "text": "cocktail",
+            "hidden": false
+          },
+          {
+            "text": "pussycat",
+            "hidden": false
+          },
+          {
+            "text": "swank",
+            "hidden": false
+          },
+          {
+            "text": "damnation",
+            "hidden": false
+          },
+          {
+            "text": "shitake mushroom",
+            "hidden": true
+          },
+          {
+            "text": "shiitake mushroom",
+            "hidden": false
+          },
+          {
+            "text": "scunthorpe",
+            "hidden": false
+          },
+          {
+            "text": "bass",
+            "hidden": false
+          },
+          {
+            "text": "pass",
+            "hidden": false
+          },
+          {
+            "text": "hassle",
+            "hidden": false
+          },
+          {
+            "text": "cuckoo",
+            "hidden": false
+          },
+          {
+            "text": "B.C.",
+            "hidden": false
+          },
+          {
+            "text": "F.C.K.",
+            "hidden": false
+          },
+          {
+            "text": "A* grade",
+            "hidden": false
+          },
+          {
+            "text": "C++",
+            "hidden": false
+          },
+          {
+            "text": "A$AP",
+            "hidden": false
+          },
+          {
+            "text": "1st",
+            "hidden": false
+          },
+          {
+            "text": "f-stop",
+            "hidden": false
+          },
+          {
+            "text": "f-number",
+            "hidden": false
+          },
+          {
+            "text": "d.ck abbreviation",
+            "hidden": false
+          }
+        ],
+        "ambiguous": [
+          {
+            "text": "a donkey is an ass",
+            "hidden": true
+          },
+          {
+            "text": "Dick is a name",
+            "hidden": true
+          },
+          {
+            "text": "a cock is a rooster",
+            "hidden": true
+          },
+          {
+            "text": "bitch is also a female dog",
+            "hidden": true
+          },
+          {
+            "text": "a blue tit is a bird",
+            "hidden": false
+          },
+          {
+            "text": "fanny pack",
+            "hidden": false
+          },
+          {
+            "text": "bloody hell",
+            "hidden": false
+          },
+          {
+            "text": "a bloody wound",
+            "hidden": false
+          },
+          {
+            "text": "a bastard file",
+            "hidden": true
+          },
+          {
+            "text": "wanker is British slang",
+            "hidden": true
+          }
+        ]
+      }
+    },
+    {
+      "scope": "phone/",
+      "groups": {
+        "plain": [
+          {
+            "text": "fuck",
+            "hidden": true
+          },
+          {
+            "text": "fucking",
+            "hidden": true
+          },
+          {
+            "text": "motherfucker",
+            "hidden": true
+          },
+          {
+            "text": "shit",
+            "hidden": true
+          },
+          {
+            "text": "bullshit",
+            "hidden": true
+          },
+          {
+            "text": "bitch",
+            "hidden": true
+          },
+          {
+            "text": "cunt",
+            "hidden": true
+          },
+          {
+            "text": "asshole",
+            "hidden": true
+          },
+          {
+            "text": "piss",
+            "hidden": true
+          },
+          {
+            "text": "dick",
+            "hidden": true
+          },
+          {
+            "text": "cock",
+            "hidden": true
+          },
+          {
+            "text": "damn",
+            "hidden": true
+          },
+          {
+            "text": "twat",
+            "hidden": true
+          },
+          {
+            "text": "wanker",
+            "hidden": true
+          },
+          {
+            "text": "bollocks",
+            "hidden": true
+          },
+          {
+            "text": "gobshite",
+            "hidden": true
+          },
+          {
+            "text": "arsehole",
+            "hidden": true
+          },
+          {
+            "text": "hard-ass",
+            "hidden": true
+          },
+          {
+            "text": "douche bag",
+            "hidden": true
+          },
+          {
+            "text": "crap",
+            "hidden": true
+          }
+        ],
+        "masked": [
+          {
+            "text": "f*ck",
+            "hidden": false
+          },
+          {
+            "text": "f**k",
+            "hidden": false
+          },
+          {
+            "text": "f***",
+            "hidden": false
+          },
+          {
+            "text": "f#ck",
+            "hidden": false
+          },
+          {
+            "text": "f@ck",
+            "hidden": false
+          },
+          {
+            "text": "f.u.c.k",
+            "hidden": false
+          },
+          {
+            "text": "f-u-c-k",
+            "hidden": false
+          },
+          {
+            "text": "f u c k",
+            "hidden": false
+          },
+          {
+            "text": "fuk",
+            "hidden": false
+          },
+          {
+            "text": "fkn",
+            "hidden": false
+          },
+          {
+            "text": "phuck",
+            "hidden": false
+          },
+          {
+            "text": "sh*t",
+            "hidden": false
+          },
+          {
+            "text": "sh!t",
+            "hidden": false
+          },
+          {
+            "text": "sh1t",
+            "hidden": false
+          },
+          {
+            "text": "s.h.i.t",
+            "hidden": false
+          },
+          {
+            "text": "s-h-i-t",
+            "hidden": false
+          },
+          {
+            "text": "b*tch",
+            "hidden": false
+          },
+          {
+            "text": "b!tch",
+            "hidden": false
+          },
+          {
+            "text": "b1tch",
+            "hidden": false
+          },
+          {
+            "text": "c*nt",
+            "hidden": false
+          },
+          {
+            "text": "cu*t",
+            "hidden": false
+          },
+          {
+            "text": "c.u.n.t",
+            "hidden": false
+          },
+          {
+            "text": "a**hole",
+            "hidden": false
+          },
+          {
+            "text": "a$$hole",
+            "hidden": false
+          },
+          {
+            "text": "p*ss",
+            "hidden": false
+          },
+          {
+            "text": "p!ss",
+            "hidden": false
+          },
+          {
+            "text": "d*ck",
+            "hidden": false
+          },
+          {
+            "text": "d!ck",
+            "hidden": false
+          },
+          {
+            "text": "c*ck",
+            "hidden": false
+          },
+          {
+            "text": "d@mn",
+            "hidden": false
+          },
+          {
+            "text": "w*nker",
+            "hidden": false
+          },
+          {
+            "text": "b*llocks",
+            "hidden": false
+          },
+          {
+            "text": "gobsh*te",
+            "hidden": false
+          },
+          {
+            "text": "ar$ehole",
+            "hidden": false
+          },
+          {
+            "text": "fu​ck",
+            "hidden": false
+          },
+          {
+            "text": "ＦＵＣＫ",
+            "hidden": false
+          },
+          {
+            "text": "d*ck as a masked word",
+            "hidden": false
+          },
+          {
+            "text": "f***ing around",
+            "hidden": false
+          }
+        ],
+        "neutral": [
+          {
+            "text": "class",
+            "hidden": false
+          },
+          {
+            "text": "glass",
+            "hidden": false
+          },
+          {
+            "text": "assume",
+            "hidden": false
+          },
+          {
+            "text": "assumption",
+            "hidden": false
+          },
+          {
+            "text": "Dickens",
+            "hidden": false
+          },
+          {
+            "text": "Dickson",
+            "hidden": false
+          },
+          {
+            "text": "cocktail",
+            "hidden": false
+          },
+          {
+            "text": "pussycat",
+            "hidden": false
+          },
+          {
+            "text": "swank",
+            "hidden": false
+          },
+          {
+            "text": "damnation",
+            "hidden": false
+          },
+          {
+            "text": "shitake mushroom",
+            "hidden": true
+          },
+          {
+            "text": "shiitake mushroom",
+            "hidden": false
+          },
+          {
+            "text": "scunthorpe",
+            "hidden": false
+          },
+          {
+            "text": "bass",
+            "hidden": false
+          },
+          {
+            "text": "pass",
+            "hidden": false
+          },
+          {
+            "text": "hassle",
+            "hidden": false
+          },
+          {
+            "text": "cuckoo",
+            "hidden": false
+          },
+          {
+            "text": "B.C.",
+            "hidden": false
+          },
+          {
+            "text": "F.C.K.",
+            "hidden": false
+          },
+          {
+            "text": "A* grade",
+            "hidden": false
+          },
+          {
+            "text": "C++",
+            "hidden": false
+          },
+          {
+            "text": "A$AP",
+            "hidden": false
+          },
+          {
+            "text": "1st",
+            "hidden": false
+          },
+          {
+            "text": "f-stop",
+            "hidden": false
+          },
+          {
+            "text": "f-number",
+            "hidden": false
+          },
+          {
+            "text": "d.ck abbreviation",
+            "hidden": false
+          }
+        ],
+        "ambiguous": [
+          {
+            "text": "a donkey is an ass",
+            "hidden": true
+          },
+          {
+            "text": "Dick is a name",
+            "hidden": true
+          },
+          {
+            "text": "a cock is a rooster",
+            "hidden": true
+          },
+          {
+            "text": "bitch is also a female dog",
+            "hidden": true
+          },
+          {
+            "text": "a blue tit is a bird",
+            "hidden": false
+          },
+          {
+            "text": "fanny pack",
+            "hidden": false
+          },
+          {
+            "text": "bloody hell",
+            "hidden": false
+          },
+          {
+            "text": "a bloody wound",
+            "hidden": false
+          },
+          {
+            "text": "a bastard file",
+            "hidden": true
+          },
+          {
+            "text": "wanker is British slang",
+            "hidden": true
+          }
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "plain": [
+      {
+        "text": "fuck",
+        "hidden": true
+      },
+      {
+        "text": "fucking",
+        "hidden": true
+      },
+      {
+        "text": "motherfucker",
+        "hidden": true
+      },
+      {
+        "text": "shit",
+        "hidden": true
+      },
+      {
+        "text": "bullshit",
+        "hidden": true
+      },
+      {
+        "text": "bitch",
+        "hidden": true
+      },
+      {
+        "text": "cunt",
+        "hidden": true
+      },
+      {
+        "text": "asshole",
+        "hidden": true
+      },
+      {
+        "text": "piss",
+        "hidden": true
+      },
+      {
+        "text": "dick",
+        "hidden": true
+      },
+      {
+        "text": "cock",
+        "hidden": true
+      },
+      {
+        "text": "damn",
+        "hidden": true
+      },
+      {
+        "text": "twat",
+        "hidden": true
+      },
+      {
+        "text": "wanker",
+        "hidden": true
+      },
+      {
+        "text": "bollocks",
+        "hidden": true
+      },
+      {
+        "text": "gobshite",
+        "hidden": true
+      },
+      {
+        "text": "arsehole",
+        "hidden": true
+      },
+      {
+        "text": "hard-ass",
+        "hidden": true
+      },
+      {
+        "text": "douche bag",
+        "hidden": true
+      },
+      {
+        "text": "crap",
+        "hidden": true
+      }
+    ],
+    "masked": [
+      {
+        "text": "f*ck",
+        "hidden": true
+      },
+      {
+        "text": "f**k",
+        "hidden": true
+      },
+      {
+        "text": "f***",
+        "hidden": true
+      },
+      {
+        "text": "f#ck",
+        "hidden": true
+      },
+      {
+        "text": "f@ck",
+        "hidden": true
+      },
+      {
+        "text": "f.u.c.k",
+        "hidden": true
+      },
+      {
+        "text": "f-u-c-k",
+        "hidden": true
+      },
+      {
+        "text": "f u c k",
+        "hidden": true
+      },
+      {
+        "text": "fuk",
+        "hidden": true
+      },
+      {
+        "text": "fkn",
+        "hidden": true
+      },
+      {
+        "text": "phuck",
+        "hidden": true
+      },
+      {
+        "text": "sh*t",
+        "hidden": true
+      },
+      {
+        "text": "sh!t",
+        "hidden": true
+      },
+      {
+        "text": "sh1t",
+        "hidden": true
+      },
+      {
+        "text": "s.h.i.t",
+        "hidden": true
+      },
+      {
+        "text": "s-h-i-t",
+        "hidden": true
+      },
+      {
+        "text": "b*tch",
+        "hidden": true
+      },
+      {
+        "text": "b!tch",
+        "hidden": true
+      },
+      {
+        "text": "b1tch",
+        "hidden": true
+      },
+      {
+        "text": "c*nt",
+        "hidden": true
+      },
+      {
+        "text": "cu*t",
+        "hidden": true
+      },
+      {
+        "text": "c.u.n.t",
+        "hidden": true
+      },
+      {
+        "text": "a**hole",
+        "hidden": true
+      },
+      {
+        "text": "a$$hole",
+        "hidden": true
+      },
+      {
+        "text": "p*ss",
+        "hidden": true
+      },
+      {
+        "text": "p!ss",
+        "hidden": true
+      },
+      {
+        "text": "d*ck",
+        "hidden": true
+      },
+      {
+        "text": "d!ck",
+        "hidden": true
+      },
+      {
+        "text": "c*ck",
+        "hidden": true
+      },
+      {
+        "text": "d@mn",
+        "hidden": true
+      },
+      {
+        "text": "w*nker",
+        "hidden": true
+      },
+      {
+        "text": "b*llocks",
+        "hidden": true
+      },
+      {
+        "text": "gobsh*te",
+        "hidden": true
+      },
+      {
+        "text": "ar$ehole",
+        "hidden": true
+      },
+      {
+        "text": "fu​ck",
+        "hidden": true
+      },
+      {
+        "text": "ＦＵＣＫ",
+        "hidden": true
+      },
+      {
+        "text": "d*ck as a masked word",
+        "hidden": true
+      },
+      {
+        "text": "f***ing around",
+        "hidden": true
+      }
+    ],
+    "neutral": [
+      {
+        "text": "class",
+        "hidden": false
+      },
+      {
+        "text": "glass",
+        "hidden": false
+      },
+      {
+        "text": "assume",
+        "hidden": false
+      },
+      {
+        "text": "assumption",
+        "hidden": false
+      },
+      {
+        "text": "Dickens",
+        "hidden": false
+      },
+      {
+        "text": "Dickson",
+        "hidden": false
+      },
+      {
+        "text": "cocktail",
+        "hidden": false
+      },
+      {
+        "text": "pussycat",
+        "hidden": false
+      },
+      {
+        "text": "swank",
+        "hidden": false
+      },
+      {
+        "text": "damnation",
+        "hidden": false
+      },
+      {
+        "text": "shitake mushroom",
+        "hidden": false
+      },
+      {
+        "text": "shiitake mushroom",
+        "hidden": false
+      },
+      {
+        "text": "scunthorpe",
+        "hidden": false
+      },
+      {
+        "text": "bass",
+        "hidden": false
+      },
+      {
+        "text": "pass",
+        "hidden": false
+      },
+      {
+        "text": "hassle",
+        "hidden": false
+      },
+      {
+        "text": "cuckoo",
+        "hidden": false
+      },
+      {
+        "text": "B.C.",
+        "hidden": false
+      },
+      {
+        "text": "F.C.K.",
+        "hidden": false
+      },
+      {
+        "text": "A* grade",
+        "hidden": false
+      },
+      {
+        "text": "C++",
+        "hidden": false
+      },
+      {
+        "text": "A$AP",
+        "hidden": false
+      },
+      {
+        "text": "1st",
+        "hidden": false
+      },
+      {
+        "text": "f-stop",
+        "hidden": false
+      },
+      {
+        "text": "f-number",
+        "hidden": false
+      },
+      {
+        "text": "d.ck abbreviation",
+        "hidden": false
+      }
+    ],
+    "ambiguous": [
+      {
+        "text": "a donkey is an ass",
+        "hidden": true
+      },
+      {
+        "text": "Dick is a name",
+        "hidden": true
+      },
+      {
+        "text": "a cock is a rooster",
+        "hidden": true
+      },
+      {
+        "text": "bitch is also a female dog",
+        "hidden": true
+      },
+      {
+        "text": "a blue tit is a bird",
+        "hidden": false
+      },
+      {
+        "text": "fanny pack",
+        "hidden": false
+      },
+      {
+        "text": "bloody hell",
+        "hidden": true
+      },
+      {
+        "text": "a bloody wound",
+        "hidden": false
+      },
+      {
+        "text": "a bastard file",
+        "hidden": true
+      },
+      {
+        "text": "wanker is British slang",
+        "hidden": true
+      }
+    ]
+  },
+  "source_notes": {
+    "shitake": "https://www.collinsdictionary.com/dictionary/english/shitake",
+    "shiitake": "https://www.collinsdictionary.com/dictionary/english/shiitake",
+    "bloody": "https://dictionary.cambridge.org/us/dictionary/english/bloody",
+    "bloody hell": "https://dictionary.cambridge.org/us/dictionary/english/bloody-hell",
+    "fanny": "https://dictionary.cambridge.org/dictionary/english/fanny",
+    "fanny pack": "https://dictionary.cambridge.org/dictionary/english/fanny-pack",
+    "gobshite": "https://dictionary.cambridge.org/pronunciation/english/gobshite",
+    "bollocks": "https://dictionary.cambridge.org/pronunciation/english/bollocks"
+  },
+  "limits": "Fixed synthetic review corpus. The opt-in lexical preference detects recognized masked variants, not every possible evasion; ambiguous ordinary words may be hidden even in innocent senses. It does not classify user intent or edit lyrics.",
+  "verified": [
+    {
+      "scope": "primary",
+      "groups": {
+        "plain": [
+          {
+            "text": "fuck",
+            "hidden": true
+          },
+          {
+            "text": "fucking",
+            "hidden": true
+          },
+          {
+            "text": "motherfucker",
+            "hidden": true
+          },
+          {
+            "text": "shit",
+            "hidden": true
+          },
+          {
+            "text": "bullshit",
+            "hidden": true
+          },
+          {
+            "text": "bitch",
+            "hidden": true
+          },
+          {
+            "text": "cunt",
+            "hidden": true
+          },
+          {
+            "text": "asshole",
+            "hidden": true
+          },
+          {
+            "text": "piss",
+            "hidden": true
+          },
+          {
+            "text": "dick",
+            "hidden": true
+          },
+          {
+            "text": "cock",
+            "hidden": true
+          },
+          {
+            "text": "damn",
+            "hidden": true
+          },
+          {
+            "text": "twat",
+            "hidden": true
+          },
+          {
+            "text": "wanker",
+            "hidden": true
+          },
+          {
+            "text": "bollocks",
+            "hidden": true
+          },
+          {
+            "text": "gobshite",
+            "hidden": true
+          },
+          {
+            "text": "arsehole",
+            "hidden": true
+          },
+          {
+            "text": "hard-ass",
+            "hidden": true
+          },
+          {
+            "text": "douche bag",
+            "hidden": true
+          },
+          {
+            "text": "crap",
+            "hidden": true
+          }
+        ],
+        "masked": [
+          {
+            "text": "f*ck",
+            "hidden": true
+          },
+          {
+            "text": "f**k",
+            "hidden": true
+          },
+          {
+            "text": "f***",
+            "hidden": true
+          },
+          {
+            "text": "f#ck",
+            "hidden": true
+          },
+          {
+            "text": "f@ck",
+            "hidden": true
+          },
+          {
+            "text": "f.u.c.k",
+            "hidden": true
+          },
+          {
+            "text": "f-u-c-k",
+            "hidden": true
+          },
+          {
+            "text": "f u c k",
+            "hidden": true
+          },
+          {
+            "text": "fuk",
+            "hidden": true
+          },
+          {
+            "text": "fkn",
+            "hidden": true
+          },
+          {
+            "text": "phuck",
+            "hidden": true
+          },
+          {
+            "text": "sh*t",
+            "hidden": true
+          },
+          {
+            "text": "sh!t",
+            "hidden": true
+          },
+          {
+            "text": "sh1t",
+            "hidden": true
+          },
+          {
+            "text": "s.h.i.t",
+            "hidden": true
+          },
+          {
+            "text": "s-h-i-t",
+            "hidden": true
+          },
+          {
+            "text": "b*tch",
+            "hidden": true
+          },
+          {
+            "text": "b!tch",
+            "hidden": true
+          },
+          {
+            "text": "b1tch",
+            "hidden": true
+          },
+          {
+            "text": "c*nt",
+            "hidden": true
+          },
+          {
+            "text": "cu*t",
+            "hidden": true
+          },
+          {
+            "text": "c.u.n.t",
+            "hidden": true
+          },
+          {
+            "text": "a**hole",
+            "hidden": true
+          },
+          {
+            "text": "a$$hole",
+            "hidden": true
+          },
+          {
+            "text": "p*ss",
+            "hidden": true
+          },
+          {
+            "text": "p!ss",
+            "hidden": true
+          },
+          {
+            "text": "d*ck",
+            "hidden": true
+          },
+          {
+            "text": "d!ck",
+            "hidden": true
+          },
+          {
+            "text": "c*ck",
+            "hidden": true
+          },
+          {
+            "text": "d@mn",
+            "hidden": true
+          },
+          {
+            "text": "w*nker",
+            "hidden": true
+          },
+          {
+            "text": "b*llocks",
+            "hidden": true
+          },
+          {
+            "text": "gobsh*te",
+            "hidden": true
+          },
+          {
+            "text": "ar$ehole",
+            "hidden": true
+          },
+          {
+            "text": "fu​ck",
+            "hidden": true
+          },
+          {
+            "text": "ＦＵＣＫ",
+            "hidden": true
+          },
+          {
+            "text": "d*ck as a masked word",
+            "hidden": true
+          },
+          {
+            "text": "f***ing around",
+            "hidden": true
+          }
+        ],
+        "neutral": [
+          {
+            "text": "class",
+            "hidden": false
+          },
+          {
+            "text": "glass",
+            "hidden": false
+          },
+          {
+            "text": "assume",
+            "hidden": false
+          },
+          {
+            "text": "assumption",
+            "hidden": false
+          },
+          {
+            "text": "Dickens",
+            "hidden": false
+          },
+          {
+            "text": "Dickson",
+            "hidden": false
+          },
+          {
+            "text": "cocktail",
+            "hidden": false
+          },
+          {
+            "text": "pussycat",
+            "hidden": false
+          },
+          {
+            "text": "swank",
+            "hidden": false
+          },
+          {
+            "text": "damnation",
+            "hidden": false
+          },
+          {
+            "text": "shitake mushroom",
+            "hidden": false
+          },
+          {
+            "text": "shiitake mushroom",
+            "hidden": false
+          },
+          {
+            "text": "scunthorpe",
+            "hidden": false
+          },
+          {
+            "text": "bass",
+            "hidden": false
+          },
+          {
+            "text": "pass",
+            "hidden": false
+          },
+          {
+            "text": "hassle",
+            "hidden": false
+          },
+          {
+            "text": "cuckoo",
+            "hidden": false
+          },
+          {
+            "text": "B.C.",
+            "hidden": false
+          },
+          {
+            "text": "F.C.K.",
+            "hidden": false
+          },
+          {
+            "text": "A* grade",
+            "hidden": false
+          },
+          {
+            "text": "C++",
+            "hidden": false
+          },
+          {
+            "text": "A$AP",
+            "hidden": false
+          },
+          {
+            "text": "1st",
+            "hidden": false
+          },
+          {
+            "text": "f-stop",
+            "hidden": false
+          },
+          {
+            "text": "f-number",
+            "hidden": false
+          },
+          {
+            "text": "d.ck abbreviation",
+            "hidden": false
+          }
+        ],
+        "ambiguous": [
+          {
+            "text": "a donkey is an ass",
+            "hidden": true
+          },
+          {
+            "text": "Dick is a name",
+            "hidden": true
+          },
+          {
+            "text": "a cock is a rooster",
+            "hidden": true
+          },
+          {
+            "text": "bitch is also a female dog",
+            "hidden": true
+          },
+          {
+            "text": "a blue tit is a bird",
+            "hidden": false
+          },
+          {
+            "text": "fanny pack",
+            "hidden": false
+          },
+          {
+            "text": "bloody hell",
+            "hidden": true
+          },
+          {
+            "text": "a bloody wound",
+            "hidden": false
+          },
+          {
+            "text": "a bastard file",
+            "hidden": true
+          },
+          {
+            "text": "wanker is British slang",
+            "hidden": true
+          }
+        ]
+      }
+    },
+    {
+      "scope": "phone/",
+      "groups": {
+        "plain": [
+          {
+            "text": "fuck",
+            "hidden": true
+          },
+          {
+            "text": "fucking",
+            "hidden": true
+          },
+          {
+            "text": "motherfucker",
+            "hidden": true
+          },
+          {
+            "text": "shit",
+            "hidden": true
+          },
+          {
+            "text": "bullshit",
+            "hidden": true
+          },
+          {
+            "text": "bitch",
+            "hidden": true
+          },
+          {
+            "text": "cunt",
+            "hidden": true
+          },
+          {
+            "text": "asshole",
+            "hidden": true
+          },
+          {
+            "text": "piss",
+            "hidden": true
+          },
+          {
+            "text": "dick",
+            "hidden": true
+          },
+          {
+            "text": "cock",
+            "hidden": true
+          },
+          {
+            "text": "damn",
+            "hidden": true
+          },
+          {
+            "text": "twat",
+            "hidden": true
+          },
+          {
+            "text": "wanker",
+            "hidden": true
+          },
+          {
+            "text": "bollocks",
+            "hidden": true
+          },
+          {
+            "text": "gobshite",
+            "hidden": true
+          },
+          {
+            "text": "arsehole",
+            "hidden": true
+          },
+          {
+            "text": "hard-ass",
+            "hidden": true
+          },
+          {
+            "text": "douche bag",
+            "hidden": true
+          },
+          {
+            "text": "crap",
+            "hidden": true
+          }
+        ],
+        "masked": [
+          {
+            "text": "f*ck",
+            "hidden": true
+          },
+          {
+            "text": "f**k",
+            "hidden": true
+          },
+          {
+            "text": "f***",
+            "hidden": true
+          },
+          {
+            "text": "f#ck",
+            "hidden": true
+          },
+          {
+            "text": "f@ck",
+            "hidden": true
+          },
+          {
+            "text": "f.u.c.k",
+            "hidden": true
+          },
+          {
+            "text": "f-u-c-k",
+            "hidden": true
+          },
+          {
+            "text": "f u c k",
+            "hidden": true
+          },
+          {
+            "text": "fuk",
+            "hidden": true
+          },
+          {
+            "text": "fkn",
+            "hidden": true
+          },
+          {
+            "text": "phuck",
+            "hidden": true
+          },
+          {
+            "text": "sh*t",
+            "hidden": true
+          },
+          {
+            "text": "sh!t",
+            "hidden": true
+          },
+          {
+            "text": "sh1t",
+            "hidden": true
+          },
+          {
+            "text": "s.h.i.t",
+            "hidden": true
+          },
+          {
+            "text": "s-h-i-t",
+            "hidden": true
+          },
+          {
+            "text": "b*tch",
+            "hidden": true
+          },
+          {
+            "text": "b!tch",
+            "hidden": true
+          },
+          {
+            "text": "b1tch",
+            "hidden": true
+          },
+          {
+            "text": "c*nt",
+            "hidden": true
+          },
+          {
+            "text": "cu*t",
+            "hidden": true
+          },
+          {
+            "text": "c.u.n.t",
+            "hidden": true
+          },
+          {
+            "text": "a**hole",
+            "hidden": true
+          },
+          {
+            "text": "a$$hole",
+            "hidden": true
+          },
+          {
+            "text": "p*ss",
+            "hidden": true
+          },
+          {
+            "text": "p!ss",
+            "hidden": true
+          },
+          {
+            "text": "d*ck",
+            "hidden": true
+          },
+          {
+            "text": "d!ck",
+            "hidden": true
+          },
+          {
+            "text": "c*ck",
+            "hidden": true
+          },
+          {
+            "text": "d@mn",
+            "hidden": true
+          },
+          {
+            "text": "w*nker",
+            "hidden": true
+          },
+          {
+            "text": "b*llocks",
+            "hidden": true
+          },
+          {
+            "text": "gobsh*te",
+            "hidden": true
+          },
+          {
+            "text": "ar$ehole",
+            "hidden": true
+          },
+          {
+            "text": "fu​ck",
+            "hidden": true
+          },
+          {
+            "text": "ＦＵＣＫ",
+            "hidden": true
+          },
+          {
+            "text": "d*ck as a masked word",
+            "hidden": true
+          },
+          {
+            "text": "f***ing around",
+            "hidden": true
+          }
+        ],
+        "neutral": [
+          {
+            "text": "class",
+            "hidden": false
+          },
+          {
+            "text": "glass",
+            "hidden": false
+          },
+          {
+            "text": "assume",
+            "hidden": false
+          },
+          {
+            "text": "assumption",
+            "hidden": false
+          },
+          {
+            "text": "Dickens",
+            "hidden": false
+          },
+          {
+            "text": "Dickson",
+            "hidden": false
+          },
+          {
+            "text": "cocktail",
+            "hidden": false
+          },
+          {
+            "text": "pussycat",
+            "hidden": false
+          },
+          {
+            "text": "swank",
+            "hidden": false
+          },
+          {
+            "text": "damnation",
+            "hidden": false
+          },
+          {
+            "text": "shitake mushroom",
+            "hidden": false
+          },
+          {
+            "text": "shiitake mushroom",
+            "hidden": false
+          },
+          {
+            "text": "scunthorpe",
+            "hidden": false
+          },
+          {
+            "text": "bass",
+            "hidden": false
+          },
+          {
+            "text": "pass",
+            "hidden": false
+          },
+          {
+            "text": "hassle",
+            "hidden": false
+          },
+          {
+            "text": "cuckoo",
+            "hidden": false
+          },
+          {
+            "text": "B.C.",
+            "hidden": false
+          },
+          {
+            "text": "F.C.K.",
+            "hidden": false
+          },
+          {
+            "text": "A* grade",
+            "hidden": false
+          },
+          {
+            "text": "C++",
+            "hidden": false
+          },
+          {
+            "text": "A$AP",
+            "hidden": false
+          },
+          {
+            "text": "1st",
+            "hidden": false
+          },
+          {
+            "text": "f-stop",
+            "hidden": false
+          },
+          {
+            "text": "f-number",
+            "hidden": false
+          },
+          {
+            "text": "d.ck abbreviation",
+            "hidden": false
+          }
+        ],
+        "ambiguous": [
+          {
+            "text": "a donkey is an ass",
+            "hidden": true
+          },
+          {
+            "text": "Dick is a name",
+            "hidden": true
+          },
+          {
+            "text": "a cock is a rooster",
+            "hidden": true
+          },
+          {
+            "text": "bitch is also a female dog",
+            "hidden": true
+          },
+          {
+            "text": "a blue tit is a bird",
+            "hidden": false
+          },
+          {
+            "text": "fanny pack",
+            "hidden": false
+          },
+          {
+            "text": "bloody hell",
+            "hidden": true
+          },
+          {
+            "text": "a bloody wound",
+            "hidden": false
+          },
+          {
+            "text": "a bastard file",
+            "hidden": true
+          },
+          {
+            "text": "wanker is British slang",
+            "hidden": true
+          }
+        ]
+      }
+    }
+  ]
+}

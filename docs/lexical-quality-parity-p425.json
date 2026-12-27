@@ -1,0 +1,104 @@
+{
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "removed_default_line_names": [
+        "arlette",
+        "atwell",
+        "bracknell",
+        "caetano",
+        "follette",
+        "lisette",
+        "marano",
+        "rachelle",
+        "schiano"
+      ],
+      "removed_default_rhyme_names": [],
+      "newly_exposed_line_suggestions": [
+        "brownell",
+        "bucknell",
+        "burdette",
+        "cosette",
+        "doucet",
+        "novell"
+      ],
+      "named_seen": [],
+      "named_not_in_capped_cohort": [
+        "arlette",
+        "atwell",
+        "bracknell",
+        "caetano",
+        "follette",
+        "lisette",
+        "marano",
+        "rachelle",
+        "schiano"
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "removed_default_line_names": [
+        "arlette",
+        "atwell",
+        "bracknell",
+        "caetano",
+        "follette",
+        "lisette",
+        "marano",
+        "rachelle",
+        "schiano"
+      ],
+      "removed_default_rhyme_names": [],
+      "newly_exposed_line_suggestions": [
+        "brownell",
+        "bucknell",
+        "burdette",
+        "cosette",
+        "doucet",
+        "novell"
+      ],
+      "named_seen": [],
+      "named_not_in_capped_cohort": [
+        "arlette",
+        "atwell",
+        "bracknell",
+        "caetano",
+        "follette",
+        "lisette",
+        "marano",
+        "rachelle",
+        "schiano"
+      ]
+    }
+  },
+  "five_query_inverse": true,
+  "python_default_lines_exact": 64,
+  "data_assets": {
+    "primary": {
+      "total": 121,
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    },
+    "phone/": {
+      "total": 121,
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    }
+  }
+}

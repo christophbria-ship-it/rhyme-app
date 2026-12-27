@@ -4,8 +4,10 @@ window.SoundSearch = (() => {
   let phraseRequest;
   function requestPhrases(cache = "default") {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
-    const data = fetch("data/expressions.json", { signal: controller.signal, cache })
+    const timeout = setTimeout(() => controller.abort(), window.soundData().phraseTimeout(30000));
+    const data = fetch("data/expressions.json", {
+      signal: controller.signal, cache, integrity: window.soundData().phraseIntegrity,
+    })
       .then(async (response) => {
         if (!response.ok) throw Error("Phrase index HTTP " + response.status);
         const entries = await response.json();
@@ -26,7 +28,7 @@ window.SoundSearch = (() => {
   async function phraseIndex(W, keys) {
     if (extras) return extras;
     const request = (phraseRequest ??= requestPhrases("reload"));
-    const timer = setTimeout(() => request.controller.abort(), 4000);
+    const timer = setTimeout(() => request.controller.abort(), window.soundData().phraseTimeout(4000));
     try {
       const data = await request.data;
       if (extras) return extras;
@@ -37,8 +39,11 @@ window.SoundSearch = (() => {
           throw Error("Invalid phrase pronunciation");
         const ph = raw.split(" "),
           tokens = word.split(" ");
-        if (tokens.some((t) => !W.info.has(t) || W.info.get(t).conf === "g2p"))
+        if (tokens.length < 2 || tokens.some(t => !W.info.has(t) || !["dict", "derived"].includes(W.info.get(t).conf)))
           continue;
+        const firstReading = W.info.get(tokens[0]).prons.find(p =>
+          p.length < ph.length && p.every((phone, i) =>
+            phone.replace(/[012]$/, "") === ph[i].replace(/[012]$/, "")));
         add(index, keys(ph).asson, [
           word,
           {
@@ -46,6 +51,7 @@ window.SoundSearch = (() => {
             freq: Math.min(...tokens.map((t) => W.info.get(t).freq)),
             pos: [],
             conf: "phrase",
+            firstEnd: firstReading?.length,
           },
         ]);
       }
@@ -65,9 +71,9 @@ window.SoundSearch = (() => {
   async function emotionalWords(name) {
     if (!name) return null;
     if (!moodData) {
-      const response = await fetch("data/feelings.json");
-      if (!response.ok) throw Error("Emotion vocabulary unavailable");
-      const data = await response.json();
+      const data = await window.soundData().optionalData(
+        "data/feelings.json", "json", "Emotion vocabulary",
+      );
       moodData = new Map(
         Object.entries(data).map(([name, words]) => [name, new Set(words)]),
       );
@@ -81,9 +87,8 @@ window.SoundSearch = (() => {
   };
   const normalize = (s) =>
     window.soundData().expandNumbers(s)
-      .toLowerCase()
       .replace(/[‐‑]/g, "-")
-      .match(/['‘’ʼ]?[a-z]+(?:['‘’ʼ-][a-z]+)*['‘’ʼ]?/g) || [];
+      .match(/(?:(?:u\.s|a\.i|i\.[dt])\.?(?![a-zà-öø-ÿ])|['‘’ʼ]?[a-zà-öø-ÿ]+(?:(?:-['‘’ʼ]n['‘’ʼ]-|['‘’ʼ-])[a-zà-öø-ÿ]+)*['‘’ʼ]?)/gi)?.map(window.soundData().caseKey) || [];
 
   // Keep dictionary elisions (’em, ’cause) and dropped endings (walkin’).
   // A closing quote alone must not turn a known ending into an unknown word.
@@ -92,6 +97,8 @@ window.SoundSearch = (() => {
     return normalize(text).flatMap((raw) => {
       let word = raw.replace(/[’‘ʼ]/g, "'");
       if (word === "'n'") return "'n";
+      if (word.startsWith("'") && word.endsWith("'") && W.info.has(word.slice(1, -1)))
+        return word.slice(1, -1);
       if (word.startsWith("'") && (raw.startsWith("‘") ||
           (!quoted && !W.info.has(word)))) {
         quoted = true;
@@ -104,13 +111,12 @@ window.SoundSearch = (() => {
         if (!dropped && (quoted || !W.info.has(word))) word = bare;
         quoted = false;
       }
-      return W.info.has(word) ? [word] : word.split("-");
+      return W.info.has(word) || W.lex.aliases.has(word) ? [word] : word.split("-");
     });
   }
   // Match complete tokens, including hyphenated or quoted components.
   // Avoid substring bans on class, assume, cocktail, Dickens and swank.
-  const coarse = /\b(?:(?:mother|mind|cluster)?fuck\w*|(?:bull|horse|bat|dog|chicken|dip|jack|ape)?shit\w*|cunts?|(?:bad|dumb|jack|smart|hard|wise)?ass(?:es|holes?)?|arse(?:s|holes?)?|bitch\w*|dick(?:head)?s?|piss\w*|cock(?:sucker)?s?|puss(?:y|ies|ys)|bastard\w*|twats?|wank(?:s|ed|ing|ers?)?|crap(?:s|py|ped|ping)?)\b/i;
-  const hasProfanity = text => coarse.test(text);
+  const hasProfanity = SuggestionLanguage.hasProfanity;
   function resolveLine(text, W, readings, compress) {
     const data = window.soundData();
     const expanded = readings && data.expandNumbers(text);
@@ -120,34 +126,39 @@ window.SoundSearch = (() => {
 
     // Compress only the gaps. A chosen reading overrides automatic elision.
     const words = [], fixed = new Map();
+    const prepared = data.quoteTitles(expanded);
     const gap = part => words.push(...lyricTokens(data.heldReading(speech(part), W), W));
     let start = 0;
     for (const span of spans) {
-      gap(expanded.slice(start, span.start));
+      gap(prepared.slice(start, span.start));
       fixed.set(words.length, span.phones);
       words.push(span.norm);
       start = span.end;
     }
-    gap(expanded.slice(start));
+    gap(prepared.slice(start));
     return resolve(text, W, words, fixed);
   }
   function resolve(text, W, words, fixed) {
     const choices = [];
-    const readingText = words ? text : window.soundData().heldReading(text, W, choices);
+    const data = window.soundData();
+    const readingText = words ? text : data.performedText(data.heldReading(text, W, choices));
     const stretched = readingText !== text;
     const written = words || lyricTokens(readingText, W);
     const tokens = written.map(word => W.lex.aliases.get(word) || word);
     const restored = tokens.some((word, i) => word !== written[i]);
+    const spellingAssisted = tokens.some((word,i)=>word!==written[i]&&W.lex.querySpellingAliases?.get(written[i])?.target===word);
+    const restoredInformal = tokens.some((word,i)=>word!==written[i]&&W.lex.querySpellingAliases?.get(written[i])?.target!==word);
     const last = tokens.at(-1) || "";
     if (!last) return { tokens, last, variants: [], missing: [text] };
     const prefix = [];
-    let informal = stretched || restored,
+    let informal = stretched || restoredInformal,
       missing = [],
       variants = [],
-      estimated = false;
+      estimated = false, firstEnd;
     for (const [i, t] of tokens.entries()) {
       let record = W.info.get(t),
         drop = false;
+      informal ||= W.lex.informalWords.has(t);
       if (!record && /in'$/.test(t)) {
         record = W.info.get(t.slice(0, -1) + "g");
         drop = !!record;
@@ -157,6 +168,7 @@ window.SoundSearch = (() => {
         missing.push(t);
         continue;
       }
+      if (record.conf === "derived" && (t.endsWith("in'") || t.endsWith("n't've"))) informal = true;
       estimated ||= record.conf === "g2p";
       // Only the last word offers alternative readings. Build its prefix once.
       const reading = (raw) =>
@@ -164,42 +176,27 @@ window.SoundSearch = (() => {
       const prons = fixed?.has(i) ? [fixed.get(i)] : record.prons;
       if (i === tokens.length - 1)
         variants = prons.map((raw) => prefix.concat(reading(raw)));
-      else prefix.push(...reading(prons[0]));
+      else {
+        prefix.push(...reading(prons[0]));
+        if (!i) firstEnd = prefix.length;
+      }
     }
-    const result = { tokens, last, variants, missing, informal, estimated };
+    const result = { tokens, last, variants, missing, informal, estimated, firstEnd };
     // All final-word alternatives share this prefix. Keep its boundary even
     // when the writer overrides the spelling with a different word count.
     result.finalStart = missing.length ? 0 : prefix.length;
+    if (spellingAssisted) result.spellingAssisted = true;
     if (restored) result.reading = tokens.join(" ");
     else if (stretched) result.reading = readingText;
     if (choices.length > 1) result.heldChoices = choices;
     return result;
   }
-  const stress = (p) =>
-    p
-      .filter((x) => /\d/.test(x))
-      .map((x) => x.at(-1))
-      .join("");
-  const pattern = (p) => stress(p).replaceAll("2", "1");
-  // Expression data has no explicit word offsets. Match the recorded
-  // suffix against dictionary alternatives, allowing reduced stress. If
-  // the split is uncertain, require a span beyond every possible reading.
-  function finalWordSize(record, raw, lastWord, W, strip) {
-    if (record.conf === "line")
-      return record.finalStart ? stress(raw.slice(record.finalStart)).length : Infinity;
-    const readings = W.info.get(lastWord)?.prons;
-    if (!readings?.length) return Infinity;
-    const matches = readings.filter(p => p.length < raw.length &&
-      p.every((phone, i) => strip(phone) === strip(raw[raw.length - p.length + i])));
-    return Math.max(...(matches.length ? matches : readings).map(p => stress(p).length));
-  }
-  const genres = {
-    Rap: "street flow beat mic crew bars block track freestyle money grind hustle bass verse hip hop rap stage",
-    Country:
-      "truck road river dirt home town whiskey guitar bar train country farm boots beer horse",
-    Rock: "fire scream rage guitar night heart break loud blood wild rock stage electric",
-    Folk: "mountain water valley trees wood road earth moon wind river sea rain stone sky",
+  const stress = (p) => {
+    let out = "";
+    for (const x of p) if (/\d/.test(x)) out += x.at(-1);
+    return out;
   };
+  const pattern = (p) => stress(p).replaceAll("2", "1");
   const accents = {
     Nonrhotic: (p) =>
       p
@@ -207,7 +204,7 @@ window.SoundSearch = (() => {
           (x, i) => !(x === "R" && /\d/.test(p[i - 1]) && !/\d/.test(p[i + 1])),
         )
         .map((x) => x.replace(/^ER0/, "AH0")),
-    North: (p) => p.map((x) => x.replace(/^AH1/, "UH1")),
+    North: (p) => p.map((x) => x.replace(/^AH(?=[12]$)/, "UH")),
     Flap: (p) =>
       p.map((x, i) =>
         x === "T" && /[12]$/.test(p[i - 1]) && /0$/.test(p[i + 1]) ? "D" : x,
@@ -230,6 +227,7 @@ window.SoundSearch = (() => {
       p.map((x, i) =>
         i === p.length - 1 && x === "NG" && p[i - 1] === "IH0" ? "N" : x,
       ),
+    Rap: (p) => accents.Cluster(accents.Sung(p)),
   };
   // Search existing vowel buckets before applying context-sensitive rules.
   // Keep both possible source vowels. The scoring pass checks stress,
@@ -240,6 +238,50 @@ window.SoundSearch = (() => {
     PinPen: ["IH", "EH"],
     Merged: ["AA", "AO"],
   };
+  // Embedded matches can start before the indexed rhyme tail. Test a
+  // necessary prefix against the original phones before adapting a reading.
+  // Keep both sources of each merger. The full adjusted comparison below
+  // still checks nasal context, stress, flapping and final position.
+  function collectEmbedded(W, end, accent, strip, isV, collect) {
+    const source = vowelSources[accent];
+    function possible(phone) {
+      const key = strip(phone);
+      const tokens = new Set();
+      function include(base) {
+        if (isV(base)) {
+          for (const stress of ["0", "1", "2"]) tokens.add(base + stress);
+        } else tokens.add(base);
+      }
+      include(key);
+      if (source && key === source[0]) include(source[1]);
+      if (accent === "Flap" && key === "D") include("T");
+      if ((accent === "Sung" || accent === "Rap") && key === "N") include("NG");
+      return tokens;
+    }
+    const first = possible(end[0]);
+    const second = end.length > 1 && possible(end[1]);
+    // Vowelless readings have no vowel bucket. Keep the original scan
+    // for these rare queries only, including mixed pronunciations.
+    if (!isV(end[0])) {
+      for (let id = 0; id < W.words.length; id++) {
+        const record = W.info.get(W.words[id]);
+        if (record.conf !== "g2p" && record.prons.some(ph => ph.some(p => first.has(p))))
+          collect([id]);
+      }
+      return;
+    }
+    // A dropped R may sit between the two phones in the source reading.
+    if (second && accent === "Nonrhotic") second.add("R");
+    for (const vowel of first) {
+      const next = W.idx.embedded.get(vowel);
+      if (!next) continue;
+      if (second) {
+        for (const phone of second) collect(next.get(phone));
+      } else {
+        for (const ids of next.values()) collect(ids);
+      }
+    }
+  }
   function vowelCandidates(accent, first, secondary, final, size) {
     const source = vowelSources[accent];
     const possible = (raw, adjusted) =>
@@ -272,96 +314,12 @@ window.SoundSearch = (() => {
       if (last === "TH") allowed.add("S");
     }
     if (accent === "Nonrhotic") allowed.add("R");
-    if (accent === "Cluster") { allowed.add("D"); allowed.add("T"); }
-    if (accent === "Sung") allowed.add("NG");
+    if (accent === "Cluster" || accent === "Rap") { allowed.add("D"); allowed.add("T"); }
+    if (accent === "Sung" || accent === "Rap") allowed.add("NG");
     return (raw) => {
       const phone = raw.at(-1);
       return /[012]$/.test(phone) ? !last : allowed.has(phone);
     };
-  }
-  // Diversify nearby results without burying a good phrase behind a long
-  // list of weaker suggestions. Each rank keeps its original rhyme strength.
-  function spreadEndings(rows) {
-    const windowSize = 20;
-    for (let start = 0; start < rows.length; start += windowSize) {
-      const stop = Math.min(start + windowSize, rows.length);
-      let firstPhrase = start;
-      while (firstPhrase < stop && rows[firstPhrase].record.conf !== "phrase")
-        firstPhrase++;
-      if (firstPhrase === stop) continue;
-
-      const tiers = new Map();
-      for (let pos = start; pos < stop; pos++) {
-        const x = rows[pos];
-        if (!x.strength) continue;
-        let tier = tiers.get(x.strength);
-        if (!tier) {
-          tier = { slots: [], groups: new Map() };
-          tiers.set(x.strength, tier);
-        }
-        tier.slots.push(pos);
-        const ending = x.word.slice(x.word.lastIndexOf(" ") + 1);
-        let group = tier.groups.get(ending);
-        if (!group) {
-          group = [];
-          tier.groups.set(ending, group);
-        }
-        // Keep a phrase in front if it matches more sounds or fits the
-        // query's meter better than the standalone word.
-        if (group.length && x.word === ending && x.m >= group[0].m &&
-            (pattern(group[0].raw) !== pattern(group[0].original) ||
-             pattern(x.raw) === pattern(x.original)))
-          group.unshift(x);
-        else group.push(x);
-      }
-      for (const { slots, groups } of tiers.values()) {
-        if (slots.length === groups.size) continue;
-        const rounds = [];
-        for (const group of groups.values())
-          group.forEach((item, i) => (rounds[i] ??= []).push(item));
-        let cursor = 0;
-        for (const round of rounds)
-          for (const item of round) rows[slots[cursor++]] = item;
-      }
-    }
-    varyOpening(rows);
-  }
-
-  // A single ending can fill several consecutive windows. For repeated
-  // phrases only, look farther for a comparable alternative. Allow up to
-  // two meter bonuses in score, never fewer matched syllables or less strength.
-  function varyOpening(rows) {
-    const size = 10, margin = 6;
-    if (rows.length <= size) return;
-    const ending = x => x.word.slice(x.word.lastIndexOf(" ") + 1);
-    const shown = new Set(rows.slice(0, size).map(ending));
-    if (shown.size === size) return;
-    const seen = new Set(), next = new Map();
-    for (let i = 0; i < size; i++) {
-      const x = rows[i], key = ending(x);
-      if (!seen.has(key)) {
-        seen.add(key);
-        continue;
-      }
-      if (!x.strength || x.record.conf !== "phrase") continue;
-      const start = next.get(x.strength) ?? size;
-      for (let j = start; j < rows.length; j++) {
-        const y = rows[j];
-        if (y.strength !== x.strength || y.m < x.m || y.variant ||
-            y.score < x.score - margin || shown.has(ending(y))) continue;
-        shown.add(ending(y));
-        rows[i] = y;
-        // Insert displaced phrases just below the opening, in their original
-        // order. Rotate only equal-strength slots so other tiers stay put.
-        let carry = x;
-        for (let k = start; k <= j; k++) {
-          if (rows[k].strength !== x.strength) continue;
-          if (carry === x) next.set(x.strength, k + 1);
-          [rows[k], carry] = [carry, rows[k]];
-        }
-        break;
-      }
-    }
   }
   // Build only for onset searches. Index alternate readings too. Keep
   // stress and nasal context so vowel mergers can select the right buckets.
@@ -387,9 +345,43 @@ window.SoundSearch = (() => {
     firstPhones.set(W, buckets);
     return buckets;
   }
+
+  // English onsets are limited to clusters attested at the start of common
+  // dictionary words. The boundary remains an estimate for compounds and
+  // other words whose morphological boundary differs from the sound pattern.
+  const onsetInventories = new WeakMap();
+  function knownOnsets(W) {
+    if (onsetInventories.has(W)) return onsetInventories.get(W);
+    const onsets = new Set();
+    for (const record of W.info.values()) {
+      if (record.conf !== "dict" || record.freq < 3 || !record.pos.length) continue;
+      for (const phones of record.prons) {
+        const vowel = phones.findIndex(p => /[012]$/.test(p));
+        if (vowel > 1) onsets.add(phones.slice(0, vowel).join(" "));
+      }
+    }
+    onsetInventories.set(W, onsets);
+    return onsets;
+  }
+  function openingKey(phones, focus, isV, strip, onsets) {
+    const vowel = phones.findIndex(isV);
+    if (vowel < 0) return "";
+    if (focus === "Alliteration") return phones.slice(0, vowel).join(" ");
+    let stop = vowel + 1;
+    if (focus === "First syllable") {
+      const next = phones.findIndex((p, i) => i > vowel && isV(p));
+      if (next === -1) stop = phones.length;
+      else {
+        // Keep the first consonant after a stressed lax vowel in the coda.
+        if (stop < next && /^(AE|AH|EH|IH|UH)[12]$/.test(phones[vowel])) stop++;
+        while (next - stop > 1 && !onsets.has(phones.slice(stop, next).join(" "))) stop++;
+      }
+    }
+    return phones.slice(0, stop).map(strip).join(" ");
+  }
   // Echoes can start after the stressed vowel or before it. The stressed
   // rhyme index cannot retrieve both. Share one unadjusted index across accents.
-  const echoes = new WeakMap();
+  const phraseEchoes = new WeakMap();
   function echoKey(ph) {
     let last = -1;
     for (let i = ph.length - 1; i >= 0; i--) {
@@ -404,60 +396,48 @@ window.SoundSearch = (() => {
   function* expressionEntries(phrases) {
     for (const entries of phrases.values()) yield* entries;
   }
-  function echoBuckets(index, phrases) {
-    if (echoes.has(index)) return echoes.get(index);
-    // Cache only vowel pairs. Coda and stress changes need the full reading
-    // but are inexpensive to check after narrowing the candidate set.
-    const buckets = new Map(), vowels = new Map();
-    for (const entry of (phrases ? expressionEntries(index) : index)) {
-      const [word, record] = entry;
-      const item = phrases ? entry : word;
-      if (record.conf === "g2p") continue;
-      for (const ph of record.prons) {
-        let last = "";
-        for (let i = ph.length - 1; i >= 0; i--) {
-          const phone = ph[i];
-          let vowel = vowels.get(phone);
-          if (vowel === undefined) {
-            vowel = /[012]$/.test(phone) ? phone.slice(0, -1) : "";
-            vowels.set(phone, vowel);
-          }
-          if (!vowel) continue;
-          if (!last) {
-            last = vowel;
-            continue;
-          }
-          const pair = vowel + " " + last;
-          const words = buckets.get(pair);
-          if (!words) buckets.set(pair, [item]);
-          else if (words[words.length - 1] !== item) words.push(item);
+  function expressionEchoes(index) {
+    if (phraseEchoes.has(index)) return phraseEchoes.get(index);
+    const buckets = new Map();
+    for (const entry of expressionEntries(index)) {
+      const ph = entry[1].prons[0];
+      let last = "";
+      for (let i = ph.length - 1; i >= 0; i--) {
+        if (!/[012]$/.test(ph[i])) continue;
+        const vowel = ph[i].slice(0, -1);
+        if (last) {
+          add(buckets, vowel + " " + last, entry);
           break;
         }
+        last = vowel;
       }
     }
-    echoes.set(index, buckets);
+    phraseEchoes.set(index, buckets);
     return buckets;
   }
-  function collectEchoes(index, pool, backing, accent, phrases = false) {
-    const buckets = echoBuckets(index, phrases);
+  function collectEchoes(W, pool, backing, accent, phrases) {
+    const buckets = phrases ? expressionEchoes(phrases) : W.idx.echo;
     const source = vowelSources[accent];
     const originals = v => source && source[0] === v ? [v, source[1]] : [v];
     for (const first of originals(backing.at(-2)))
       for (const last of originals(backing.at(-1)))
         for (const item of buckets.get(first + " " + last) || []) {
           if (phrases) pool.set(item[0], item[1]);
-          else pool.set(item, index.get(item));
+          else pool.set(item, W.info.get(item));
         }
   }
   // Keep the explanation and the sort on the same arithmetic. Only build
   // the list of individual contributions when a writer opens a result.
-  function rankScore(strength, fragment, variant, shared, type, stop, record,
-                     m, sameMeter, on, favored, phrase, dropped, details) {
+  const commonFunctionWord = (word, lex) => lex.func.has(word) && lex.stop.has(word);
+  function rankScore(strength, fragment, variant, shared, type, functionWord, record,
+                     m, sameMeter, on, favored, phrase, dropped, abbreviation, vocalExpression, details) {
     const dropCost = dropped ? 3 : 0;
     const fragmentCost = fragment ? 10 : 0;
+    const abbreviationCost = abbreviation ? 10 : 0;
+    const vocalCost = vocalExpression ? 6 : 0;
     const variantCost = variant ? 16 : 0;
     const vowels = Math.max(0, shared - 1) * (type === "Secondary stress" ? 2 : 0.3);
-    const stopCost = stop ? 6 : 0;
+    const stopCost = functionWord ? 6 : 0;
     const derivedCost = record.conf === "derived" ? 1 : 0;
     const syllables = Math.min(3, m) * 2;
     const popularity = Math.min(5, record.freq) * 1.35;
@@ -467,6 +447,7 @@ window.SoundSearch = (() => {
     const phraseCost = phrase ? 1 : 0;
     if (details) details.push(
       ["Sound strength", strength], ["Short or clipped form", -fragmentCost],
+      ["Written abbreviation", -abbreviationCost], ["Vocal expression", -vocalCost],
       ["Dropped final consonant", -dropCost],
       ["Similar spelling", -variantCost], ["Extra matching vowels", vowels],
       ["Common function word", -stopCost], ["Derived reading", -derivedCost],
@@ -474,15 +455,15 @@ window.SoundSearch = (() => {
       ["Same stress pattern", cadence], ["Theme", theme],
       ["Favored vocabulary", genre], ["Phrase or line", -phraseCost],
     );
-    return strength - dropCost - fragmentCost - variantCost + vowels - stopCost - derivedCost +
+    return strength - dropCost - fragmentCost - abbreviationCost - vocalCost - variantCost + vowels - stopCost - derivedCost +
       syllables + popularity + cadence + theme + genre - phraseCost;
   }
   function ranking(x) {
     const details = [];
     rankScore(x.strength, x.fragment, x.variant, x.shared, x.type,
-      window.soundData().W.lex.stop.has(x.word), x.record, x.m,
+      commonFunctionWord(x.word, window.soundData().W.lex), x.record, x.m,
       pattern(x.adjustedQuery) === pattern(x.adjustedWord), x.on, x.favored,
-      x.record.conf === "phrase" || x.record.conf === "line", x.dropped, details);
+      x.record.conf === "phrase" || x.record.conf === "line", x.dropped, x.abbreviation, x.vocalExpression, details);
     return details.filter(([, points]) => points !== 0);
   }
   // Candidate selection and scoring must agree at slider boundaries.
@@ -495,25 +476,35 @@ window.SoundSearch = (() => {
     ["cant", "can't"], ["wont", "won't"], ["ill", "i'll"], ["im", "i'm"],
     ["id", "i'd"], ["well", "we'll"], ["were", "we're"], ["wed", "we'd"],
     ["shell", "she'll"], ["hell", "he'll"], ["shed", "she'd"],
+    ["chasin", "chasin'"], ["lovin", "lovin'"],
     ["talkin", "talkin'"], ["whats", "what's"],
   ]);
 
+  const alternateFor=(word,W)=>W.lex.informalChoices[word]?.target||ambiguous.get(word);
   function readingChoices(query, selected, W) {
     const base = query.tokens;
     if (!base.length || query.missing.length || query.estimated) return;
     const current = selected?.tokens || base;
     if (current.length !== base.length || current.some((word, i) =>
-        word !== base[i] && ambiguous.get(base[i]) !== word)) return;
+        word !== base[i] && alternateFor(base[i],W) !== word)) return;
     const choices = [];
     for (let i = 0; i < base.length; i++) {
-      const other = ambiguous.get(base[i]);
-      if (!other || W.info.get(other)?.conf !== "dict") continue;
+      const other = alternateFor(base[i],W);
+      if (!other || !["dict", "derived"].includes(W.info.get(other)?.conf)) continue;
       // Keep long verses out of button labels. The ending still has a choice.
       if (base.length > 8 && i !== base.length - 1) continue;
       const next = current.slice();
       next[i] = current[i] === other ? base[i] : other;
       const reset = next.every((word, j) => word === base[j]);
-      choices.push({ label: base.length > 8 ? next[i] : next.join(" "),
+      const example = word => Object.values(W.lex.examples[word] || {})[0];
+      const from = example(current[i]), to = example(next[i]);
+      const same = from && to && W.info.get(current[i]).prons[0].join(" ") ===
+        W.info.get(next[i]).prons[0].join(" ");
+      const review=W.lex.informalChoices[base[i]];
+      const contextualHint = from && to ? "Word " + (i + 1) + " · “" + from + "” → “" + to + "”" +
+        (same ? " · same recorded sounds" : " · different recorded sounds") : "";
+      const hint = [contextualHint, review?.hint].filter(Boolean).join(" · ");
+      choices.push({ hint, source:review?.url, label: base.length > 8 ? next[i] : next.join(" "),
         value: reset ? "" : next.join(" "), reset });
     }
     if (!choices.length) return;
@@ -525,8 +516,42 @@ window.SoundSearch = (() => {
     }
   }
 
+  // The vowel normally available to sustain is the last primary-stressed
+  // nucleus, or the last secondary-stressed nucleus if there is no primary.
+  // A held vowel is not proof of an exact rhyme, nor a prediction of melody.
+  const sustainedVowel = p => (p.findLast(x => x.endsWith("1")) ||
+    p.findLast(x => x.endsWith("2")) || "").replace(/[12]$/, "");
+  const sustainedMatch = (a, b) => {
+    const x = sustainedVowel(a), y = sustainedVowel(b);
+    if (!x || !y) return 0;
+    if (x === y) return 86;
+    return [x, y].sort().join(" ") === "AW AY" ? 70 : 0;
+  };
+  // The index is unadjusted: include both source vowels for mergers.
+  // Context-dependent adjustments are then checked on the full reading.
+  function sustainedBucket(key, anchor, accent) {
+    if (!anchor || key.startsWith("u:")) return false;
+    const raw = key.split(" ")[0];
+    const pair = ({Nonrhotic:["AH","ER"], North:["UH","AH"],
+      PinPen:["IH","EH"], Merged:["AA","AO"]})[accent];
+    return !!sustainedMatch([anchor+"1"], [raw+"1"]) ||
+      !!(pair && raw === pair[1] && sustainedMatch([anchor+"1"], [pair[0]+"1"]));
+  }
+  // A strict, explicitly selected double-consonance comparison. Require
+  // both outer consonants, the same full consonant/vowel-slot frame and
+  // the same stress contour, with at least one different vowel.
+  const paraFrame = p => {
+    const v = x => /[012]$/.test(x);
+    return p.length && !v(p[0]) && !v(p.at(-1)) && p.some(v)
+      ? p.map(x => v(x) ? "*" : x).join(" ") : "";
+  };
+  function paraMatch(a,b) {
+    const frame=paraFrame(a);
+    return !!frame && frame===paraFrame(b) && stress(a)===stress(b) && a.join(" ")!==b.join(" ");
+  }
   async function run(text, o = {}) {
-    await window.RHYME_READY;
+    await window.ensureDictionary();
+    if (o.theme && o.theme !== "related") await window.ensureThemes?.();
     const {
       W,
       keys,
@@ -537,6 +562,7 @@ window.SoundSearch = (() => {
       consSim,
       matched,
       verifiedResultWord,
+      verifiedResultRecord,
       relatedSet,
       assocEnsure,
       relatedCore,
@@ -572,13 +598,19 @@ window.SoundSearch = (() => {
       }
       query.variants = alt.variants;
       query.finalStart = alt.finalStart;
+      query.firstEnd = alt.firstEnd;
       query.estimated = false;
       query.informal = true;
       query.missing = [];
     }
     // Exclude the performed ending as well as the written one. Otherwise
     // "ill" read as "I'll" can return "I'll" as its own best rhyme.
-    const selfEnding = word => word === query.last || word === writtenEnd || word === alt?.last;
+    // A plural possessive apostrophe does not create a different rhyme
+    // from the same written base. Keep other informal spellings distinct.
+    const sameEnding = word => word?.endsWith("s'") ? word.slice(0,-1) : word;
+    const selfEndings = new Set([query.last,writtenEnd,alt?.last].filter(Boolean).map(sameEnding));
+    const selfEnding = word => selfEndings.has(sameEnding(word));
+    const selfExpressionForms = CompoundBoundaryReview.equivalentQueryForms(query.tokens, alt?.tokens);
     const { variants, last } = query,
       rows = new Map(),
       mode = o.mode || "Rhymes only",
@@ -591,29 +623,82 @@ window.SoundSearch = (() => {
     const vowelMinimum = o.match === "v2" ? 2 : o.match === "v3" ? 3 : 0;
     const strictMinimum = vowelMinimum ? 0 : Number(o.match || 0);
     const queryText = query.tokens.join(" ");
-    const beginning = focus === "Beginning" || focus === "Alliteration";
-    const onset = p => p.slice(0, p.findIndex(isV)).join(" ");
+    const syllableOpening = focus === "First syllable";
+    const detailedOpening = syllableOpening || focus === "Opening vowel" || focus === "Alliteration";
+    const beginning = focus === "Beginning" || detailedOpening;
     const allowHalf = minimum <= HALF;
     const adapt = Object.hasOwn(accents, o.accent)
       ? accents[o.accent]
       : (p) => p;
-    const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false };
-    if (!last || !variants.length) {
-      if (last.length > 2)
-        result.spelling = W.words
-          .filter(
-            (w) =>
-              Math.abs(w.length - last.length) <= 1 &&
-              typo(w, last) &&
-              (!o.clean || !hasProfanity(w)) &&
-              verifiedResultWord(w),
-          )
-          .sort((a, b) => W.info.get(b).freq - W.info.get(a).freq)
-          .slice(0, 5);
-      return result;
+    const onsets = syllableOpening ? knownOnsets(W) : null;
+    // A word boundary caps the opening of a phrase. In particular, the
+    // second word cannot supply a vowel or the next syllable's onset.
+    const opening = (raw, adjusted, firstEnd) => openingKey(
+      firstEnd ? adapt(raw.slice(0, firstEnd)) : adjusted,
+      focus, isV, strip, onsets,
+    );
+    const openingMissing = beginning && query.tokens.length > 1 && !query.firstEnd;
+    const result = { ...query, performedLast: alt?.last || last, rows: [], phraseError: false, openingMissing };
+    const perfWord = result.performedLast, perf = W.lex.performance[perfWord];
+    if (perf && !query.missing.length && !query.estimated && variants.length) {
+      const prefix=variants[0].slice(0,query.finalStart||0);
+      result.performanceChoices=perf.choices.map(c=>({
+        value:"performance:"+perfWord+":"+c.id, label:c.label,
+        phones:prefix.concat(c.phones.split(" ")), source:perf.source, url:perf.url, note:perf.note,
+      }));
+      result.activePerformance=result.performanceChoices.find(c=>c.value===o.pron);
     }
+    if (!alt && (query.missing.length || query.estimated)) {
+      // Keep source offsets even when numbers or performed spellings expand.
+      // Try each distinct miss once, starting at the end of the line.
+      const missing = new Set(query.missing);
+      const estimates = new Set(query.tokens.filter(t => W.info.get(t)?.conf === "g2p"));
+      const spans = new Map(), writtenWords = new Set();
+      for (const match of text.matchAll(/[a-zà-öø-ÿ]+(?:['’‘ʼ‐‑-][a-zà-öø-ÿ]+)*/gi)) {
+        const key = match[0].toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[‐‑]/g, "-");
+        writtenWords.add(key);
+        if (key.length >= 2 && key.length <= W.maxWordLength + 1 &&
+            (missing.has(key) || estimates.has(key))) {
+          spans.delete(key);
+          spans.set(key, { start: match.index, word: match[0] });
+        }
+      }
+      const targets = [...spans.keys()].reverse();
+      // Short fragments are often intentional. Offer them only after longer misses.
+      const ordered = targets.filter(t => missing.has(t)).concat(targets.filter(t => !missing.has(t)));
+      let sliceStart = performance.now();
+      for (const target of ordered.filter(t => t.length > 2).concat(ordered.filter(t => t.length === 2))) {
+        const choices = corrections(target, W, verifiedResultWord, o.clean, writtenWords);
+        if (choices.length) {
+          result.correction = spans.get(target);
+          result.spelling = choices;
+          break;
+        }
+        // Let the browser paint during long pastes containing many unknowns.
+        if (performance.now() - sliceStart > 10) {
+          await new Promise(resolve => setTimeout(resolve, 0));
+          sliceStart = performance.now();
+        }
+      }
+    }
+    if (!last || !variants.length || (openingMissing && mode === "Rhymes only")) return result;
+    // The submitted root is invariant across all candidates and readings.
+    // Preserve the identical spelling rule without repeating it per match.
+    const wordRoot = w => w.replace(/(?:'s|s'|es|s)$/, "");
+    const queryRoot = last.length >= 4 ? wordRoot(last) : null;
+    const active =
+      result.activePerformance ? [result.activePerformance.phones] :
+      variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
+    // A mode with no eligible sound in any selected reading cannot match
+    // a phrase. Preserve related-only results in combined mode.
+    const soundUnavailable =
+      (focus === "Assonance" && active.every(p => !adapt(p).some(isV))) ||
+      (focus === "Vowel echoes" && active.every(p => !echoKey(adapt(p))));
+    if (soundUnavailable && mode === "Rhymes only") return result;
     const wantsPhrases =
       mode !== "Related words only" &&
+      !openingMissing &&
+      !soundUnavailable &&
       o.kind !== "Words" &&
       o.kind !== "My lyric lines";
     const phrases = wantsPhrases ? await phraseIndex(W, keys) : null;
@@ -633,9 +718,6 @@ window.SoundSearch = (() => {
       }
     }
     const mood = await emotionalWords(o.emotion);
-    const genre = new Set((genres[o.genre] || "").split(" "));
-    const active =
-      variants[+o.pron] && o.pron !== "" ? [variants[+o.pron]] : variants;
     for (const original of active) {
       // Prefer a complete ending when both readings are active. An explicit
       // pronunciation selection never competes with a different reading.
@@ -650,18 +732,18 @@ window.SoundSearch = (() => {
         backing = target.filter(isV).map(strip),
         targetPhones = target.map(strip).join(" "),
         adjusted = target !== original && target.join(" ") !== original.join(" "),
-        finalSyllables = query.finalStart
-          ? stress(original.slice(query.finalStart)).length
-          : Infinity,
+        queryFinal = CompoundBoundaryReview.recordedFinal(original,query.finalStart),
         suffix = end.map(strip).join(" ");
+      const endingPattern = pattern(end), endingBeat = beat.slice(-2);
       // An empty vowel sequence cannot be assonance. Combined mode still
       // needs its independent association results.
       if (!beat && focus === "Assonance" && mode === "Rhymes only") continue;
       const echo = focus === "Vowel echoes";
       const echoTarget = echo && echoKey(target);
       if (echo && !echoTarget && mode === "Rhymes only") continue;
-      const initial = beginning ? strip(target[0]) : "";
-      const cluster = focus === "Alliteration" ? onset(target) : "";
+      const initial = beginning && !openingMissing ? strip(target[0]) : "";
+      const targetOpening = detailedOpening && !openingMissing ? opening(original, target, query.firstEnd) : "";
+      if (detailedOpening && !targetOpening && mode === "Rhymes only") continue;
       const secondary = end.findLastIndex((x) => x.endsWith("2"));
       const landing =
         secondary > 0 ? end.slice(secondary).map(strip).join(" ") : "";
@@ -688,7 +770,7 @@ window.SoundSearch = (() => {
             pool.set(w, record);
           }
       }
-      if (mode !== "Related words only") {
+      if (mode !== "Related words only" && !openingMissing) {
         if (o.kind === "My lyric lines") {
           for (const [index, line] of (o.lyrics || "").split(/\r?\n/).entries()) {
             const word = line.trim();
@@ -713,34 +795,50 @@ window.SoundSearch = (() => {
               freq: 0,
               conf: "line",
               tokens: chunk.tokens,
+              firstEnd: chunk.firstEnd,
               finalStart: chunk.finalStart,
             }]);
           }
         } else if (o.kind === "Phrases") {
           // Only the expression index can supply these results.
+        } else if (focus === "Pararhyme") {
+          // An unchanged stress contour and full frame necessarily share
+          // the indexed post-stress consonance key. Adapted sounds require
+          // the complete adjusted comparison because source codas may differ.
+          if (paraFrame(target)) {
+            if (!o.accent) collect(W.idx.conson.get(k.conson));
+            else for (const w of W.words) {
+              const record=W.info.get(w);
+              if (record.conf!=="g2p" && record.prons.some(p=>paraMatch(target,adapt(p))))
+                pool.set(w,record);
+            }
+          }
+        } else if (focus === "Singing") {
+          // The index key starts at the same stress anchor as sustainedVowel.
+          const anchor = sustainedVowel(target);
+          if (anchor) for (const [key, ids] of W.idx.asson)
+            if (sustainedBucket(key, anchor, o.accent)) collect(ids);
         } else if (echo) {
-          if (echoTarget) collectEchoes(W.info, pool, backing, o.accent);
+          if (echoTarget) collectEchoes(W, pool, backing, o.accent);
         } else if (eligibleVowels) {
           for (const [vowels, ids] of W.idx.asson)
             if (eligibleVowels(vowels)) collect(ids);
         } else if (beginning) {
           for (const { prefix, ids } of initialBuckets(W).values())
             if (strip(adapt(prefix)[0]) === initial) collect(ids);
-        } else if (focus === "Embedded" || o.accent) {
+        } else if (focus === "Embedded") {
+          collectEmbedded(W, end, o.accent, strip, isV, collect);
+        } else if (o.accent) {
           for (const w of W.words) {
             const record = W.info.get(w);
             if (
               record.conf !== "g2p" &&
               record.prons.some((p) =>
-                focus === "Embedded"
-                    ? p.some((x) => strip(x) === strip(end[0]))
-                    : allowHalf ||
-                      focus === "Consonance" ||
-                      adapt(p).some(
-                        (x) =>
-                          strip(x) === strip(end[0]) ||
-                          (landing && strip(x) === strip(end[secondary])),
-                      ),
+                allowHalf || focus === "Consonance" ||
+                adapt(p).some(x =>
+                  strip(x) === strip(end[0]) ||
+                  (landing && strip(x) === strip(end[secondary]))
+                ),
               )
             )
               pool.set(w, record);
@@ -772,8 +870,13 @@ window.SoundSearch = (() => {
               pool.set(w, W.info.get(w));
           }
         }
-        if (phrases && echo) {
-          if (echoTarget) collectEchoes(phrases, pool, backing, o.accent, true);
+        if (phrases && focus === "Singing") {
+          const anchor = sustainedVowel(target);
+          if (anchor) for (const [key, items] of phrases)
+            if (sustainedBucket(key, anchor, o.accent))
+              for (const [w, inf] of items) pool.set(w, inf);
+        } else if (phrases && echo) {
+          if (echoTarget) collectEchoes(W, pool, backing, o.accent, phrases);
         } else if (phrases) {
           // Phrase endings can land on a later stressed syllable or have
           // a different unstressed vowel. Include those buckets before
@@ -799,26 +902,35 @@ window.SoundSearch = (() => {
       for (const [word, record] of o.kind === "My lyric lines" ? personal : pool) {
         const phrase = record.conf === "phrase" || record.conf === "line";
         if (o.kind === "My lyric lines" && record.conf !== "line") continue;
-        const parts = record.tokens || word.split(" ");
+
         if (
           !phrase &&
-          !verifiedResultWord(word) &&
+          !verifiedResultRecord(word,record) &&
           !(
             record.conf === "dict" &&
             record.freq >= 4.5 &&
             !W.lex.caseOnly.has(word)
           ) &&
-          !(o.names && record.conf === "dict" && W.lex.caseOnly.has(word))
+          !(o.names && W.lex.caseOnly.has(word) &&
+            (record.conf === "dict" || (record.conf === "derived" &&
+              W.lex.reviewedWords.get(word)?.names_only &&
+              W.lex.reviewedWords.get(word)?.possessive_of)))
         )
           continue;
+        const parts = record.tokens || (word.includes(" ") ? word.split(" ") : [word]);
+        const lastPart = parts.at(-1);
         if (
           (!o.names &&
             !phrase &&
             word.length === 1 &&
             !["a", "i"].includes(word)) ||
-          (word.startsWith("'") && !o.names) ||
+          (word.startsWith("'") && !o.names &&
+            (phrase || !window.SuggestionLanguage.reviewedLeadingElision(word, W.lex))) ||
           word === queryText ||
-          selfEnding(parts.at(-1)) ||
+          // Only suppress the alternate spelling of the exact submitted or
+          // performed expression, not independently authored lyric lines.
+          (record.conf !== "line" && selfExpressionForms.has(word)) ||
+          selfEnding(lastPart) ||
           (o.clean && hasProfanity(word))
         )
           continue;
@@ -839,10 +951,12 @@ window.SoundSearch = (() => {
         if (mood && !parts.some((t) => mood.has(t))) continue;
         const on = !!themed && parts.some((t) => themed.has(t));
         if (o.only && o.theme && !on) continue;
+        let lexicalVariant;
         for (const raw of record.prons) {
           const ph = adapt(raw);
-          const initialMatch = beginning && strip(ph[0]) === initial &&
-            (focus !== "Alliteration" || (cluster && onset(ph) === cluster));
+          let initialMatch = beginning && strip(ph[0]) === initial;
+          if (initialMatch && detailedOpening)
+            initialMatch = !!targetOpening && opening(raw, ph, record.firstEnd) === targetOpening;
           if (beginning && !initialMatch && !related.has(word)) continue;
           const echoMatch = echoTarget && echoKey(ph) === echoTarget;
           if (echo && !echoMatch && !related.has(word)) continue;
@@ -859,32 +973,42 @@ window.SoundSearch = (() => {
             (o.end && strip(ph.at(-1)) !== o.end.toUpperCase())
           )
             continue;
-          const ck = keys(ph),
+          const ct = tail(ph),
+            ck = focus === "Embedded" ? null : keys(ph,ct),
             m = matched(target, ph),
-            ct = tail(ph),
-            same = ck.perfect === k.perfect,
-            asson = !!beat && !!meter && k.asson === ck.asson,
-            cons = k.conson === ck.conson && /[^* ]/.test(k.conson),
-            exact = same && pattern(ct) === pattern(end);
+            same = (ck ? ck.perfect : ct.map(strip).join(" ")) === k.perfect,
+            asson = !!beat && !!meter && k.asson === ck?.asson,
+            cons = k.conson === ck?.conson && /[^* ]/.test(k.conson),
+            exact = same && pattern(ct) === endingPattern;
           if (m < strictMinimum) continue;
-          if (o.endingSize && ct.filter(isV).length !== Number(o.endingSize))
-            continue;
+          if (o.endingSize) {
+            const count=ct.filter(isV).length;
+            if (o.endingSize==="4+" ? count<4 : count!==Number(o.endingSize)) continue;
+          }
           let type = "",
             strength = 0;
           if (mode !== "Related words only") {
-            if (echo) {
+            if (focus === "Pararhyme") {
+              if (paraMatch(target,ph)) {
+                type="Pararhyme";
+                strength=68;
+              }
+            } else if (focus === "Singing") {
+              strength = sustainedMatch(target, ph);
+              if (strength) type = strength === 86 ? "Sustained vowel" : "Approximate vowel glide";
+            } else if (echo) {
               if (echoMatch) {
                 type = "Vowel echo";
                 // Favor a longer uninterrupted ending and a similar cadence.
                 let run = 0;
                 while (run < Math.min(target.length, ph.length, 7) &&
                        strip(target.at(-1 - run)) === strip(ph.at(-1 - run))) run++;
-                strength = 35 + 5 * run + (beat.slice(-2) === meter.slice(-2) ? 8 : 0);
+                strength = 35 + 5 * run + (endingBeat === meter.slice(-2) ? 8 : 0);
               }
-            } else if (focus === "Alliteration") {
+            } else if (detailedOpening) {
               if (initialMatch) {
                 strength = 86;
-                type = "Alliteration";
+                type = focus;
               }
             } else if (focus === "Beginning") {
               if (initialMatch) {
@@ -944,13 +1068,13 @@ window.SoundSearch = (() => {
               cons &&
               sig.length > 1 &&
               strip(ct[0]) === strip(end[0]) &&
-              pattern(ct) === pattern(end) &&
+              pattern(ct) === endingPattern &&
               ct.every((x, i) => strip(x) === strip(end[i]) || x.endsWith("0"))
             ) {
               type = "Weak vowel shift";
               strength = WEAK_VOWEL;
             } else if (asson) {
-              const candidateSegments = segments(ph);
+              const candidateSegments = segments(ph,ct);
               const close = closeCodaScore(sig, candidateSegments);
               if (close) {
                 type = "Close";
@@ -1004,16 +1128,16 @@ window.SoundSearch = (() => {
             if (focus === "End rhyme" && strength < minimum) strength = 0;
           }
           if (!strength) {
-            if (!related.has(word)) continue;
+            // Mandatory mode gate, regardless of every other search option.
+            // A theme may mark/filter/rank a sound match, never create one.
+            if (mode === "Rhymes only" || !related.has(word)) continue;
             type = "Related";
             strength = 0;
           }
-          // A homophone may also span one or both word boundaries.
-          // Keep its primary label, but let writers find every applicable span.
-          const span = m >= 2 && (type === "Perfect" || type === "Identical");
-          const mosaic = span && phrase &&
-            m > finalWordSize(record, raw, parts.at(-1), W, strip);
-          const crossWord = span && m > finalSyllables;
+          const boundary = CompoundBoundaryReview.compare({
+            record,raw,queryFinal,lastWord:parts.at(-1),W,strip,m,strength,type,phrase,focus
+          });
+          const {mosaic,crossWord}=boundary;
           if (strength && o.classification === "Compound") {
             if (!mosaic && !crossWord) continue;
             type = "Compound";
@@ -1035,19 +1159,21 @@ window.SoundSearch = (() => {
           )
             shared++;
           if (shared < vowelMinimum) continue;
-          const root = (w) => w.replace(/(?:'s|s'|es|s)$/, "");
-          const variant = last.length >= 4 && root(last) === root(parts.at(-1));
+          const variant = lexicalVariant ??= queryRoot !== null && queryRoot === wordRoot(lastPart);
           // Frequency alone overvalues short fragments and abbreviations
           // whose dictionary entries lack a part of speech.
           const shortForm =
             !phrase && word.length <= 2 && !record.pos.length &&
             !W.lex.stop.has(word) && !word.includes("'");
-          const fragment = shortForm ||
-            (!phrase && word.endsWith("'") && !word.endsWith("in'"));
-          const favored = parts.some(w => genre.has(w));
+          const abbreviation = !phrase && W.lex.reviewedWords.get(word)?.register === "Written abbreviation";
+          const vocalExpression = !phrase && W.lex.reviewedWords.get(word)?.register === "Vocal expression" && W.lex.reviewedWords.get(last)?.register !== "Vocal expression";
+          const fragment = !abbreviation && (shortForm ||
+            (!phrase && word.endsWith("'") && !word.endsWith("in'")));
+          const genreWord = genreWords.match(o.genre, parts);
+          const favored = !!genreWord;
           const dropped = strength && omitted ? omitted.at(-1) : "";
           const score = rankScore(strength, fragment, variant, shared, type,
-            W.lex.stop.has(word), record, m, beat === meter, on, favored, phrase, dropped);
+            commonFunctionWord(word, W.lex), record, m, beat === meter, on, favored, phrase, dropped, abbreviation, vocalExpression);
           if (
             !rows.has(word) ||
             rows.get(word).strength < strength ||
@@ -1062,14 +1188,17 @@ window.SoundSearch = (() => {
               syl,
               m,
               shared,
-              mosaic,
-              crossWord,
+              opening: initialMatch ? targetOpening : "",
+              ...boundary,
               on,
               type,
               strength,
               score,
               fragment,
+              abbreviation,
+              vocalExpression,
               favored,
+              genreWord,
               dropped,
               variant,
               emphasized: strength === EMPHASIZED,
@@ -1089,6 +1218,7 @@ window.SoundSearch = (() => {
       syllables: (a, b) => a.syl - b.syl,
       strength: (a, b) => b.strength - a.strength,
     };
+    CompoundBoundaryReview.preferCanonicalExpressions(rows);
     result.rows = [...rows.values()].sort(
       (a, b) =>
         Number(!a.strength) - Number(!b.strength) ||
@@ -1100,23 +1230,66 @@ window.SoundSearch = (() => {
         a.word.localeCompare(b.word),
     );
     if ((!o.sort || o.sort === "score") && focus === "End rhyme")
-      spreadEndings(result.rows);
+      RhymeRankDiversity.apply(result.rows, pattern);
     return result;
   }
-  function typo(a, b) {
-    if (a.length < b.length) return typo(b, a);
-    let i = 0;
-    while (i < b.length && a[i] === b[i]) i++;
-    return (
-      a.slice(i + 1) === b.slice(i + (a.length === b.length ? 1 : 0)) ||
-      (a.slice(i, i + 2) ===
-        b
-          .slice(i, i + 2)
-          .split("")
-          .reverse()
-          .join("") &&
-        a.slice(i + 2) === b.slice(i + 2))
-    );
+  // Probe the index for local spelling edits without scanning the vocabulary.
+  function corrections(word, W, verified, clean, writtenWords) {
+    // For two letters, restrict the suggestion to a swapped pair. Function
+    // words such as "of" have dictionary readings but no WordNet entry.
+    if (word.length === 2) {
+      const swapped = word[1] + word[0];
+      const record = W.info.get(swapped);
+      return swapped !== word && record?.conf === "dict" &&
+        (verified(swapped) || W.lex.func.has(swapped)) &&
+        (!clean || !hasProfanity(swapped)) ? [swapped] : [];
+    }
+    // Edits after an impossible unchanged prefix cannot produce a dictionary
+    // spelling. A binary prefix check avoids probing every later position
+    // on long strings of distinct unknown sounds.
+    function prefixExists(prefix) {
+      let lo=0,hi=W.sorted.length;
+      while(lo<hi){
+        const mid=(lo+hi)>>>1;
+        if(W.sorted[mid]<prefix)lo=mid+1;
+        else hi=mid;
+      }
+      return W.sorted[lo]?.startsWith(prefix);
+    }
+    const hits = new Set();
+    function add(candidate) {
+      if (candidate !== word && W.info.has(candidate) && verified(candidate) &&
+          (!clean || !hasProfanity(candidate))) hits.add(candidate);
+    }
+    for (let i = 0; i <= word.length; i++) {
+      const left = word.slice(0, i), right = word.slice(i), rest = right.slice(1);
+      if(left && !prefixExists(left))break;
+      if (right) add(left + rest);
+      if (right.length >= 2) add(left + right[1] + right[0] + right.slice(2));
+      for (const letter of "abcdefghijklmnopqrstuvwxyz'-") {
+        add(left + letter + right);
+        if (right) add(left + letter + rest);
+      }
+    }
+    // A misplaced double letter (tommorow, succesfull) takes two edits.
+    // Keep these choices after all one-edit matches, even when more frequent.
+    const closer = new Set(hits);
+    if (word.length >= 5) {
+      for (let i = 1; i < word.length; i++) {
+        if (word[i] !== word[i - 1]) continue;
+        const single = word.slice(0, i) + word.slice(i + 1);
+        for (let j = 0; j < single.length; j++) {
+          if(j && !prefixExists(single.slice(0,j)))break;
+          const ch = single[j];
+          if (j !== i - 1 && ch !== single[j - 1] && ch !== single[j + 1] && /[a-z]/.test(ch))
+            add(single.slice(0, j) + ch + single.slice(j));
+        }
+      }
+    }
+    return [...hits].sort((a, b) =>
+      Number(closer.has(b)) - Number(closer.has(a)) ||
+      Number(writtenWords.has(b)) - Number(writtenWords.has(a)) ||
+      W.info.get(b).freq - W.info.get(a).freq || (a < b ? -1 : a > b ? 1 : 0));
   }
-  return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => ambiguous.get(word) };
+  return { run, stress, resolve, hasProfanity, ranking, alternateSpelling: word => word === "'n" ? "n" : alternateFor(word,window.soundData().W) };
 })();

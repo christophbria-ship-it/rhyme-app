@@ -1,0 +1,615 @@
+{
+  "parent": "a5cbab8d48ff8c0eb585764e6846eacb32d8163a",
+  "entries": {
+    "graeme": {
+      "phones": "G R EY1 M",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Graeme",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "G R AE1 M"
+      ]
+    },
+    "grigory": {
+      "phones": "G R EH1 G ER0 IY0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Grigory",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "G R IY1 G ER0 IY0"
+      ]
+    },
+    "shaun": {
+      "phones": "SH AO1 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Shaun",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "vaughn": {
+      "phones": "V AO1 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Vaughn",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "charlize": {
+      "phones": "SH AA2 R L IY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Charlize",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "jeanette": {
+      "phones": "JH AH0 N EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Jeanette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "yvette": {
+      "phones": "IH2 V EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Yvette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "lynette": {
+      "phones": "L AY2 N EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Lynette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "L IH0 N EH1 T"
+      ]
+    },
+    "danielle": {
+      "phones": "D AE2 N IY0 EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Danielle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "D AE2 N Y EH1 L"
+      ]
+    },
+    "michelle": {
+      "phones": "M IH0 SH EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Michelle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "michele": {
+      "phones": "M IH0 SH EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Michele",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "rochelle": {
+      "phones": "R OW0 SH EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Rochelle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "R AH2 SH EH1 L"
+      ]
+    },
+    "giancarlo": {
+      "phones": "JH IY2 AE0 NG K AA1 R L OW2",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Giancarlo",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "alessandro": {
+      "phones": "AA0 L EY0 Z AA1 N D R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Alessandro",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "AA0 L AH0 S AE1 N D R OW0"
+      ]
+    },
+    "leandro": {
+      "phones": "L IY0 AA1 N D R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Leandro",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "pablo": {
+      "phones": "P AA1 B L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Pablo",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "alejandro": {
+      "phones": "AA0 L EY0 Y AA1 N D R OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Alejandro",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "AA0 L EY0 HH AA1 N D R OW0"
+      ]
+    },
+    "gustavo": {
+      "phones": "G AH0 S T AA1 V OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Gustavo",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "renato": {
+      "phones": "R EH0 N AA1 T OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Renato",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "giordano": {
+      "phones": "JH AO0 R D AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Giordano",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "little-rock": {
+      "phones": "L IH1 T AH0 L R AO1 K",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Little Rock",
+      "names_only": true,
+      "meaning": "A place name, including the Arkansas capital.",
+      "source": "CMUdict; official geographic reference",
+      "url": "https://www.littlerock.gov/"
+    },
+    "eau-claire": {
+      "phones": "OW1 K L EH1 R",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Eau Claire",
+      "names_only": true,
+      "meaning": "A place name, including the Wisconsin city.",
+      "source": "CMUdict; official geographic reference",
+      "url": "https://www.eauclairewi.gov/"
+    },
+    "new-york's": {
+      "phones": "N UW1 Y AO1 R K S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "New York's",
+      "names_only": true,
+      "meaning": "Possessive of the place name New York.",
+      "source": "CMUdict; official geographic reference",
+      "url": "https://www.nyc.gov/main"
+    },
+    "brazil's": {
+      "phones": "B R AH0 Z IH1 L Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Brazil's",
+      "names_only": true,
+      "meaning": "Possessive of the country name Brazil.",
+      "source": "CMUdict; official geographic reference",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/brazil.html"
+    },
+    "berlin's": {
+      "phones": "B ER0 L IH1 N Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Berlin's",
+      "names_only": true,
+      "meaning": "Possessive of the place name Berlin, including the German capital.",
+      "source": "CMUdict; official geographic reference",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/germany.html"
+    },
+    "beijing's": {
+      "phones": "B EY2 ZH IH1 NG Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Beijing's",
+      "names_only": true,
+      "meaning": "Possessive of the name Beijing.",
+      "source": "CMUdict; official geographic reference",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/china.html"
+    },
+    "shanghai's": {
+      "phones": "SH AE1 NG HH AY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Shanghai's",
+      "names_only": true,
+      "meaning": "Possessive of the name Shanghai.",
+      "source": "CMUdict; official geographic reference",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/china.html"
+    }
+  },
+  "source_archive": {
+    "url": "https://www.ssa.gov/oact/babynames/names.zip",
+    "sha256": "cd78e975ed7bb358e018dd62fbe14ced89295e9581c49172ca4eedcb011b3724",
+    "counts_note": "Counts in published national data, including only reported cells; not all births. Verify existing exact raw CMU readings and prior empty POS. No claim that SSA lists pronunciations."
+  },
+  "personal_name_attestation": {
+    "graeme": {
+      "published_count": 2876,
+      "first_year": 1933,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 27
+        }
+      ]
+    },
+    "grigory": {
+      "published_count": 5,
+      "first_year": 2014,
+      "last_year": 2014,
+      "last_year_rows": [
+        {
+          "year": 2014,
+          "sex": "M",
+          "count": 5
+        }
+      ]
+    },
+    "shaun": {
+      "published_count": 73610,
+      "first_year": 1935,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 79
+        }
+      ]
+    },
+    "vaughn": {
+      "published_count": 22484,
+      "first_year": 1881,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 21
+        },
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 183
+        }
+      ]
+    },
+    "charlize": {
+      "published_count": 5682,
+      "first_year": 1998,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 65
+        }
+      ]
+    },
+    "jeanette": {
+      "published_count": 163977,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 75
+        }
+      ]
+    },
+    "yvette": {
+      "published_count": 64233,
+      "first_year": 1898,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 128
+        }
+      ]
+    },
+    "lynette": {
+      "published_count": 43445,
+      "first_year": 1897,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 66
+        }
+      ]
+    },
+    "danielle": {
+      "published_count": 373698,
+      "first_year": 1937,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 550
+        }
+      ]
+    },
+    "michelle": {
+      "published_count": 819760,
+      "first_year": 1915,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 661
+        }
+      ]
+    },
+    "michele": {
+      "published_count": 226063,
+      "first_year": 1905,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 28
+        }
+      ]
+    },
+    "rochelle": {
+      "published_count": 47395,
+      "first_year": 1900,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 30
+        }
+      ]
+    },
+    "giancarlo": {
+      "published_count": 8652,
+      "first_year": 1956,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 125
+        }
+      ]
+    },
+    "alessandro": {
+      "published_count": 12002,
+      "first_year": 1933,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 608
+        }
+      ]
+    },
+    "leandro": {
+      "published_count": 11078,
+      "first_year": 1906,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 785
+        }
+      ]
+    },
+    "pablo": {
+      "published_count": 50439,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 743
+        }
+      ]
+    },
+    "alejandro": {
+      "published_count": 147470,
+      "first_year": 1885,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 1842
+        }
+      ]
+    },
+    "gustavo": {
+      "published_count": 40461,
+      "first_year": 1911,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 447
+        }
+      ]
+    },
+    "renato": {
+      "published_count": 3298,
+      "first_year": 1911,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 42
+        }
+      ]
+    },
+    "giordano": {
+      "published_count": 276,
+      "first_year": 1983,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 7
+        }
+      ]
+    }
+  },
+  "held": {
+    "venkatesh": "Not found in SSA national archive; this is not a claim the name is invalid.",
+    "surnames_archive": "Census return contained 246 bytes and was not a zip; no claims from unavailable archive.",
+    "derived_possessives": {
+      "words": [
+        "mumbai's",
+        "dubai's",
+        "madrid's"
+      ],
+      "reason": "Geographic names source verified but possessives are derived, not raw dictionary readings. No confidence promotion; future separate derivation review."
+    },
+    "ambiguous": "Names with known ordinary senses, contractions, surname-only uncertain spellings and foreign-word senses not classified in this checkpoint."
+  }
+}

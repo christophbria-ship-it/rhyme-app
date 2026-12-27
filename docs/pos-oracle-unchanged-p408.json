@@ -1,0 +1,32 @@
+{
+  "echo-after": {
+    "identical": true,
+    "byte_sha256": "c0bd2aa6a264ac613237e396e8c70c2100eddea99df802523969ac802b1ffc31",
+    "bytes": 1303021
+  },
+  "five-after": {
+    "identical": true,
+    "byte_sha256": "6d0ef9e6a29bd13c2a3001e7e6df48a55a3ced4f238f02d70f6ecba56800f3ba",
+    "bytes": 162612
+  },
+  "primary-accent": {
+    "identical": true,
+    "byte_sha256": "1f43c05f60b6a6fc0b91f2c9ac88820dc1e21cb96b2dc4d80b3a96135c4cec66",
+    "bytes": 1045229
+  },
+  "primary-singing": {
+    "identical": true,
+    "byte_sha256": "6be26943ebfd0b1d8e35915ad27d4e1b646527c050e2969d404c38fd27426165",
+    "bytes": 14174876
+  },
+  "phone-accent": {
+    "identical": true,
+    "byte_sha256": "1f43c05f60b6a6fc0b91f2c9ac88820dc1e21cb96b2dc4d80b3a96135c4cec66",
+    "bytes": 1045229
+  },
+  "phone-singing": {
+    "identical": true,
+    "byte_sha256": "6be26943ebfd0b1d8e35915ad27d4e1b646527c050e2969d404c38fd27426165",
+    "bytes": 14174876
+  }
+}

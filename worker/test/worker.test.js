@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import worker, { parseLines, parseBrainstorm, validate, validateBrainstorm, buildMessages, buildBrainstorm, lastWord, modelText, parseJudge, _resetRate, corsHeaders } from "../src/index.js";
 import { keepText, filterLines, filterBrainstorm } from "../src/filter.js";
 import { LEX } from "../src/lex.js";
@@ -176,4 +177,97 @@ test("parsers and model output shapes", () => {
   assert.deepEqual(parseBrainstorm('{"perfect":["a b c d e f g"]}', "x").perfect, []);
   assert.deepEqual(parseBrainstorm('{"perfect":["glow",],"multi":["let it go",], "phrases":["<b>","in the glow"]}', "snow"),
     { perfect: ["glow"], multi: ["let it go"], slant: [], phrases: ["in the glow"] });
+});
+
+test("obvious filler padding is rejected without blocking meaningful particles or deliberate ad-libs", () => {
+  const source = "I know I will never go";
+  const padded = ["I can not let go so so", "Oh oh oh oh", "I wanted to go and", "I will go yeah oh"];
+  const useful = ["I just wanted to know", "I saw the gentle glow", "I watch the river flow though", "I know that too"];
+  for (const line of padded) assert.equal(keepText(line, source), false, line);
+  for (const line of useful) assert.equal(keepText(line, source), true, line);
+  assert.equal(keepText("I still believe in you too","I never thought I'd see you"), true);
+  assert.equal(keepText("yeah oh yeah","oh yeah oh"), true);
+  assert.equal(keepText("I remember seeing you and","I came to see you and"), true);
+  assert.deepEqual(filterLines([...padded,...useful],source),useful);
+});
+
+test("continuation and editor use the author's vocabulary and bounded context without stock imagery", async ()=>{
+  _resetRate();
+  const e=env(LINES);
+  const context="I ain't ashamed of my vernacular\nUnapologetically verbose";
+  const r=await worker.fetch(req({line:"walking through the falling snow",context,count:6}),e);
+  assert.equal(r.status,200);
+  assert.equal(e.calls,2);
+  const [writer,editor]=e.inputs.map(x=>x.input.messages);
+  assert.match(writer[0].content,/author's own vocabulary, register/);
+  assert.match(writer[0].content,/dialect, contractions, and deliberate nonstandard language/);
+  assert.match(writer[0].content,/not rewrite their existing lyrics/);
+  assert.ok(writer[1].content.includes(context));
+  assert.ok(editor[1].content.includes(context));
+  assert.match(writer[1].content,/Do not impose objects, settings, stock metaphors/);
+  assert.match(editor[1].content,/Reward continuity with the writer’s vocabulary/);
+  assert.doesNotMatch(writer[0].content,/broken door|kitchen floor|city lights/);
+  assert.match(writer[1].content,/same stressed vowel AND same ending sound/);
+});
+
+
+test("author punctuation and intentional unfamiliar internal words survive continuation without admitting new invented rhyme endings", async ()=>{
+  _resetRate();
+  const context="I’m not ashamed of xylovance";
+  const kept=["'Cause I won't let that go", "I ain’t ready to let go", "Xylovance is all I know",
+    "I keep my xylovance, and watch it flow"];
+  const rejected=["I keep blarxovance and watch it flow","I know xylovance","I keep my hope\nthen let it go"];
+  const input="I refuse to let the memories go";
+  const mixed=[...kept,...rejected];
+  assert.deepEqual(parseLines(JSON.stringify(mixed),input),[...kept,...rejected.slice(0,2)]);
+  assert.deepEqual(parseLines(JSON.stringify(["I keep on talkin’","'Cause I'm still here,","I know,  I know"]),input),
+    ["I keep on talkin’","'Cause I'm still here,","I know,  I know"]);
+  assert.deepEqual(parseLines("1. \"I keep on talkin’\"\n2. 'Cause I won't go",input),
+    ["I keep on talkin’","'Cause I won't go"]);
+  assert.deepEqual(filterLines([...kept,...rejected.slice(0,2)],input,context),kept);
+  assert.equal(keepText("I know xylovance",input,context),false);
+  assert.equal(keepText("I keep blarxovance and watch it flow",input,context),false);
+  assert.equal(keepText("'Cause I ain’t lettin’ xylovance go","I keep on lettin’ the memories flow",context),true);
+  assert.equal(lastWord("I can’t"),"can't");
+  assert.equal(lastWord("I’m still here"),"here");
+  const e=env(JSON.stringify(mixed));
+  const r=await worker.fetch(req({line:input,context,count:8}),e);
+  assert.equal(r.status,200);
+  const reply=await r.json();
+  assert.deepEqual(reply.lines,kept);
+  assert.deepEqual(reply.sense,[9,8,7,6]);
+  assert.equal(e.calls,2);
+  const [writer,judge]=e.inputs.map(x=>x.input.messages);
+  assert.match(writer[0].content,/Do not reverse an explicit denial/);
+  assert.match(judge[1].content,/reversed negation/);
+  assert.ok(writer[1].content.includes(context) && judge[1].content.includes(context));
+  for(const line of kept)assert.ok(judge[1].content.includes(line));
+  assert.equal(filterBrainstorm({perfect:["xylovance"]}, "snow").perfect.length,0);
+});
+
+test("deployment allowlist preserves the public app and exactly one owner-private preview", async () => {
+  _resetRate();
+  const config = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const configured = config.match(/^ALLOWED_ORIGINS\s*=\s*"([^"]+)"$/m)?.[1];
+  const preview = "https://sound-similar-chris-preview.christophbria.chatgpt.site";
+  assert.deepEqual(configured?.split(","), [ORIGIN,preview]);
+  const e=env(LINES,{ALLOWED_ORIGINS:configured});
+  for (const origin of [ORIGIN,preview]) {
+    const p=await worker.fetch(req(null,{method:"OPTIONS",origin}),e);
+    assert.equal(p.status,204);
+    assert.equal(p.headers.get("Access-Control-Allow-Origin"),origin);
+    assert.equal(p.headers.get("Vary"),"Origin");
+  }
+  for(const origin of ["https://evil.example",preview+".evil.example",preview+"/", "null"]) {
+    const p=await worker.fetch(req(null,{method:"OPTIONS",origin}),e);
+    assert.equal(p.status,403);
+    assert.equal(p.headers.get("Access-Control-Allow-Origin"),null);
+  }
+  assert.equal(e.calls,0);
+  const r=await worker.fetch(req({line:"walking through the falling snow",count:4,judge:false},{origin:preview}),e);
+  assert.equal(r.status,200);
+  assert.equal(r.headers.get("Access-Control-Allow-Origin"),preview);
+  assert.equal(r.headers.get("Cache-Control"),"no-store");
+  assert.equal((await r.json()).lines.length,4);
+  assert.equal(e.calls,1);
 });

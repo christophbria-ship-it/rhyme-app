@@ -1,0 +1,157 @@
+{
+  "parent": "a5cbab8d48ff8c0eb585764e6846eacb32d8163a",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67943,
+      "candidate_rows": 67942,
+      "changed": [
+        {
+          "index": 88,
+          "before": 11617,
+          "after": 11616,
+          "added": [],
+          "removed": [
+            {
+              "index": 1002,
+              "row": [
+                "little-rock",
+                86,
+                92.6825,
+                "Sustained vowel",
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AA1",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "modified": [],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "9b3cd908bb07bec6b0a9375cb7c052dbf68389cd372f430365bd7f452951d069",
+          "new_digest": "ff82197e621e124de56b491610aa758b0c6a5fb555157e1e46026dcc4d974ce7"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67943,
+      "candidate_rows": 67942,
+      "changed": [
+        {
+          "index": 88,
+          "before": 11617,
+          "after": 11616,
+          "added": [],
+          "removed": [
+            {
+              "index": 1002,
+              "row": [
+                "little-rock",
+                86,
+                92.6825,
+                "Sustained vowel",
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AO1",
+                  "K"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "L",
+                  "IH1",
+                  "T",
+                  "AH0",
+                  "L",
+                  "R",
+                  "AA1",
+                  "K"
+                ],
+                3,
+                0,
+                1,
+                false,
+                "",
+                true,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "modified": [],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "9b3cd908bb07bec6b0a9375cb7c052dbf68389cd372f430365bd7f452951d069",
+          "new_digest": "ff82197e621e124de56b491610aa758b0c6a5fb555157e1e46026dcc4d974ce7"
+        }
+      ]
+    }
+  }
+}

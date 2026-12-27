@@ -18,7 +18,7 @@ const BAD_END = [
 ];
 
 export function wordTokens(text) {
-  return String(text || "").toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || [];
+  return String(text || "").toLowerCase().replace(/[‘’]/g,"'").match(/[a-z]+(?:'[a-z]+)?/g) || [];
 }
 // Missing words are rare nouns and not adjectives: tow and woe need no entry.
 function meta(word) {
@@ -50,17 +50,32 @@ export function isForced(text, source = "") {
   if (m.noun && m.rare && (slot === "adj" || slot === "det-adj") && !allow.has(end)) return true;
   return false;
 }
-export function keepText(text, source = "") {
-  const toks = wordTokens(text);
-  if (!toks.length || isForced(text, source)) return false;
-  return toks.every(isRealWord);
+const FILLER=new Set("though tho so too oh ooh yeah yea uh huh it that this then and but or the a an to of just anyway somehow indeed".split(" "));
+const ADLIB=new Set(["oh","ooh","yeah","yea","uh","huh"]),DANGLING=new Set(["and","but","or","the","a","an","to","of"]);
+export function meaninglessPadding(text,source=""){
+  const tokens=wordTokens(text),original=wordTokens(source);
+  if(!tokens.length)return false;
+  const fillerOnly=items=>items.length>0&&items.every(t=>FILLER.has(t));
+  const paddedTail=items=>items.length>=2&&((items.at(-1)===items.at(-2)&&FILLER.has(items.at(-1)))||items.slice(-2).every(t=>ADLIB.has(t)));
+  if(fillerOnly(tokens)&&!fillerOnly(original))return true;
+  if(DANGLING.has(tokens.at(-1))&&original.at(-1)!==tokens.at(-1))return true;
+  return paddedTail(tokens)&&!(fillerOnly(original)||paddedTail(original));
 }
-export function filterLines(lines, source = "") {
+export function keepText(text, source = "", context = "") {
+  const toks = wordTokens(text);
+  if (!toks.length || isForced(text, source) || meaninglessPadding(text,source)) return false;
+  // Allow an unusual word already supplied by the writer inside an
+  // optional continuation, but never let it invent an unverified rhyme
+  // ending. The exact candidate spelling/punctuation is left untouched.
+  const knownFromAuthor = new Set(wordTokens(source + "\n" + context));
+  return toks.every((word,i) => isRealWord(word) || (i < toks.length-1 && knownFromAuthor.has(word)));
+}
+export function filterLines(lines, source = "", context = "") {
   const out = [];
   const seen = new Set();
   for (const line of lines || []) {
     const k = String(line).trim().toLowerCase();
-    if (!k || seen.has(k) || !keepText(line, source)) continue;
+    if (!k || seen.has(k) || !keepText(line, source, context)) continue;
     seen.add(k); out.push(line);
   }
   return out;

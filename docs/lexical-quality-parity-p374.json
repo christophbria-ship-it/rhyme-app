@@ -1,0 +1,885 @@
+{
+  "parent": "21c99d6597f520fd279f17a4edae38caf5ff27fd",
+  "terms": [
+    "farro",
+    "overclock",
+    "overclocked",
+    "suss",
+    "sussed",
+    "uninstall",
+    "uninstalled"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "63bca63dd8f918f6ba368330483fb29f1a0f5cb4c771fafd15de6f1388b382f7",
+      "line_after": "01d445eac52385287ee3c363e89d0cf6b1afa66470691e71f46648828cbf3ba2",
+      "rhyme_before": "f376e9a24f53e17360800e1b666c07828ca303adc4ab0b25ccca2feeee8c20cb",
+      "rhyme_after": "3e4232305022a81c52bd2fa40c78b87c4cf3429c68237e0ad073a1ab68d95fb4",
+      "line_deltas": [
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "changed": [
+            {
+              "before_rank": 31,
+              "after_rank": 3,
+              "before": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [
+                  "v"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 35,
+              "after_rank": 28,
+              "before": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 36,
+              "after_rank": 29,
+              "before": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "changed": [
+            {
+              "before_rank": 32,
+              "after_rank": 3,
+              "before": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [
+                  "v"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 36,
+              "after_rank": 29,
+              "before": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 37,
+              "after_rank": 30,
+              "before": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "trust",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "changed": [
+            {
+              "before_rank": 17,
+              "after_rank": 17,
+              "before": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [
+                  "adj",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "trust",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "changed": [
+            {
+              "before_rank": 17,
+              "after_rank": 17,
+              "before": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [
+                  "adj",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "changed": [
+            {
+              "before_rank": 16,
+              "after_rank": 7,
+              "before": {
+                "word": "farro",
+                "syllables": 2,
+                "freq": 2.03,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 2,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "farro",
+                "syllables": 2,
+                "freq": 2.03,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 2,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "trust",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [
+            {
+              "index": 20,
+              "row": [
+                "sussed",
+                100,
+                106.7,
+                "Perfect",
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "adj",
+                  "v"
+                ],
+                2,
+                "derived",
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "before": 37,
+          "after": 38
+        },
+        {
+          "q": "trust",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 20,
+              "row": [
+                "sussed",
+                100,
+                106.7,
+                "Perfect",
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "adj",
+                  "v"
+                ],
+                2,
+                "derived",
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "before": 37,
+          "after": 38
+        }
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "63bca63dd8f918f6ba368330483fb29f1a0f5cb4c771fafd15de6f1388b382f7",
+      "line_after": "01d445eac52385287ee3c363e89d0cf6b1afa66470691e71f46648828cbf3ba2",
+      "rhyme_before": "f376e9a24f53e17360800e1b666c07828ca303adc4ab0b25ccca2feeee8c20cb",
+      "rhyme_after": "3e4232305022a81c52bd2fa40c78b87c4cf3429c68237e0ad073a1ab68d95fb4",
+      "line_deltas": [
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "changed": [
+            {
+              "before_rank": 31,
+              "after_rank": 3,
+              "before": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [
+                  "v"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 35,
+              "after_rank": 28,
+              "before": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 36,
+              "after_rank": 29,
+              "before": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "changed": [
+            {
+              "before_rank": 32,
+              "after_rank": 3,
+              "before": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "overclock",
+                "syllables": 3,
+                "freq": 2,
+                "pos": [
+                  "v"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 36,
+              "after_rank": 29,
+              "before": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "overclocked",
+                "syllables": 3,
+                "freq": 2.03,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "before_rank": 37,
+              "after_rank": 30,
+              "before": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "uninstalled",
+                "syllables": 3,
+                "freq": 2.42,
+                "pos": [
+                  "v"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "trust",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "changed": [
+            {
+              "before_rank": 17,
+              "after_rank": 17,
+              "before": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [
+                  "adj",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "trust",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "changed": [
+            {
+              "before_rank": 17,
+              "after_rank": 17,
+              "before": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "sussed",
+                "syllables": 1,
+                "freq": 2,
+                "pos": [
+                  "adj",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "changed": [
+            {
+              "before_rank": 16,
+              "after_rank": 7,
+              "before": {
+                "word": "farro",
+                "syllables": 2,
+                "freq": 2.03,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 2,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "farro",
+                "syllables": 2,
+                "freq": 2.03,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 2,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "trust",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": false
+          },
+          "added": [
+            {
+              "index": 20,
+              "row": [
+                "sussed",
+                100,
+                106.7,
+                "Perfect",
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "adj",
+                  "v"
+                ],
+                2,
+                "derived",
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "before": 37,
+          "after": 38
+        },
+        {
+          "q": "trust",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 20,
+              "row": [
+                "sussed",
+                100,
+                106.7,
+                "Perfect",
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                [
+                  "S",
+                  "AH1",
+                  "S",
+                  "T"
+                ],
+                1,
+                1,
+                [
+                  "adj",
+                  "v"
+                ],
+                2,
+                "derived",
+                [
+                  "T",
+                  "R",
+                  "AH1",
+                  "S",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "before": 37,
+          "after": 38
+        }
+      ]
+    }
+  },
+  "index": {
+    "words": 251515,
+    "pos_only_changes": 7,
+    "exact_all_posting_maps": true,
+    "data_assets": {
+      "primary": {
+        "unchanged": 115,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json",
+          "words-4.json"
+        ]
+      },
+      "phone/": {
+        "unchanged": 115,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json",
+          "words-4.json"
+        ]
+      }
+    }
+  },
+  "leads": {
+    "before": 348,
+    "after": 343,
+    "default_suggestions_before": 3241,
+    "default_suggestions_after": 3241
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "description": "Fixed, manually selected songwriter probes, labeled before collecting results. Candidate lists are not exhaustive judgments; unlisted results are not automatically wrong. Exact examples use general American English. Near examples are useful possibilities, not claims that all writers would choose them. Reference-validation correction before interpreting any rankings: unfrozen has IH0 in this retained CMUdict, while frozen has AH0; leave unfrozen unjudged rather than call it an exact positive or negative. Post-capture adjudication: eternal was incorrectly labeled negative for colonel. Both raw CMUdict tails are ER N AH L; Cambridge corroborates the rhyme. Move it to positive, retain original adverse rank and scoring in the audit narrative. No search algorithm was changed.",
+  "cases": [
+    {
+      "query": "forget",
+      "range": 0,
+      "good": [
+        "regret",
+        "debt",
+        "sweat",
+        "silhouette",
+        "baguette"
+      ],
+      "bad": [
+        "forgot",
+        "gettin",
+        "forgetful",
+        "eternal"
+      ]
+    },
+    {
+      "query": "night",
+      "range": 0,
+      "good": [
+        "light",
+        "bright",
+        "flight",
+        "sight",
+        "write"
+      ],
+      "bad": [
+        "mint",
+        "neat",
+        "nut",
+        "weight"
+      ]
+    },
+    {
+      "query": "love",
+      "range": 0,
+      "good": [
+        "dove",
+        "glove",
+        "above",
+        "shove"
+      ],
+      "bad": [
+        "move",
+        "prove",
+        "cove",
+        "grove"
+      ]
+    },
+    {
+      "query": "heart",
+      "range": 0,
+      "good": [
+        "art",
+        "start",
+        "part",
+        "chart",
+        "apart"
+      ],
+      "bad": [
+        "hurt",
+        "heard",
+        "heat",
+        "hard"
+      ]
+    },
+    {
+      "query": "time",
+      "range": 0,
+      "good": [
+        "rhyme",
+        "climb",
+        "crime",
+        "prime",
+        "sublime"
+      ],
+      "bad": [
+        "trim",
+        "tame",
+        "team",
+        "tomb"
+      ]
+    },
+    {
+      "query": "rain",
+      "range": 0,
+      "good": [
+        "reign",
+        "pain",
+        "train",
+        "again",
+        "chain"
+      ],
+      "bad": [
+        "ran",
+        "rainy",
+        "ring",
+        "ruin"
+      ]
+    },
+    {
+      "query": "fire",
+      "range": 0,
+      "good": [
+        "higher",
+        "wire",
+        "tire",
+        "desire",
+        "liar"
+      ],
+      "bad": [
+        "fear",
+        "fair",
+        "far",
+        "fur"
+      ]
+    },
+    {
+      "query": "frozen",
+      "range": 0,
+      "good": [
+        "chosen"
+      ],
+      "bad": [
+        "dozen",
+        "reason",
+        "rotten",
+        "frozenly"
+      ]
+    },
+    {
+      "query": "nation",
+      "range": 0,
+      "good": [
+        "station",
+        "creation",
+        "relation",
+        "temptation",
+        "vacation"
+      ],
+      "bad": [
+        "notion",
+        "nature",
+        "attention",
+        "nationwide"
+      ]
+    },
+    {
+      "query": "colonel",
+      "range": 0,
+      "good": [
+        "kernel",
+        "eternal"
+      ],
+      "bad": [
+        "cologne",
+        "colon",
+        "carnal"
+      ]
+    },
+    {
+      "query": "through",
+      "range": 0,
+      "good": [
+        "threw",
+        "blue",
+        "true",
+        "grew",
+        "you"
+      ],
+      "bad": [
+        "though",
+        "thought",
+        "tough",
+        "trough"
+      ]
+    },
+    {
+      "query": "bough",
+      "range": 0,
+      "good": [
+        "cow",
+        "how",
+        "now",
+        "plough",
+        "vow"
+      ],
+      "bad": [
+        "cough",
+        "though",
+        "rough",
+        "bowed"
+      ]
+    },
+    {
+      "query": "wind",
+      "range": 0,
+      "good": [
+        "pinned",
+        "grinned",
+        "mind",
+        "find",
+        "blind"
+      ],
+      "bad": [
+        "wand",
+        "wound",
+        "wend",
+        "windy"
+      ]
+    },
+    {
+      "query": "read",
+      "range": 0,
+      "good": [
+        "seed",
+        "need",
+        "head",
+        "said",
+        "bed"
+      ],
+      "bad": [
+        "road",
+        "raid",
+        "redder",
+        "ruddy"
+      ]
+    },
+    {
+      "query": "ache",
+      "range": 0,
+      "good": [
+        "make",
+        "break",
+        "wake",
+        "shake",
+        "steak"
+      ],
+      "bad": [
+        "each",
+        "itch",
+        "arch",
+        "achy"
+      ]
+    },
+    {
+      "query": "weight",
+      "range": 0,
+      "good": [
+        "wait",
+        "late",
+        "great",
+        "fate",
+        "eight"
+      ],
+      "bad": [
+        "white",
+        "wet",
+        "wheat",
+        "weighted"
+      ]
+    },
+    {
+      "query": "banjo",
+      "range": 45,
+      "good": [
+        "tango",
+        "mango",
+        "fandango"
+      ],
+      "bad": [
+        "window",
+        "banjos",
+        "bongo"
+      ]
+    },
+    {
+      "query": "orange",
+      "range": 45,
+      "good": [
+        "porridge"
+      ],
+      "bad": [
+        "sponge",
+        "arrange"
+      ]
+    },
+    {
+      "query": "rhythm",
+      "range": 45,
+      "good": [
+        "prism",
+        "schism"
+      ],
+      "bad": [
+        "ribbon",
+        "rhythms",
+        "random"
+      ]
+    },
+    {
+      "query": "depth",
+      "range": 45,
+      "good": [
+        "death",
+        "breath"
+      ],
+      "bad": [
+        "steps",
+        "reps",
+        "debt"
+      ]
+    },
+    {
+      "query": "purple",
+      "range": 45,
+      "good": [
+        "circle",
+        "turtle"
+      ],
+      "bad": [
+        "people",
+        "apple"
+      ]
+    },
+    {
+      "query": "month",
+      "range": 45,
+      "good": [
+        "once"
+      ],
+      "bad": [
+        "mouth",
+        "moth"
+      ]
+    },
+    {
+      "query": "tickets",
+      "range": 45,
+      "good": [
+        "crickets",
+        "biscuits"
+      ],
+      "bad": [
+        "pickups",
+        "pockets"
+      ]
+    },
+    {
+      "query": "fields",
+      "range": 45,
+      "good": [
+        "feels",
+        "shields",
+        "yields"
+      ],
+      "bad": [
+        "please",
+        "fails",
+        "folds"
+      ]
+    }
+  ]
+}

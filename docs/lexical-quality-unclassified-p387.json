@@ -1,0 +1,5429 @@
+{
+  "scope": "Actual default line-helper cohort; unclassified is not proof of invalidity.",
+  "count": 318,
+  "rows": [
+    {
+      "word": "st-germaine",
+      "freq": 2.71,
+      "conf": "dict",
+      "pronunciations": [
+        "S EY1 N T JH ER2 M EY1 N",
+        "S AA1 N ZH ER2 M EY1 N"
+      ],
+      "occurrences": [
+        [
+          "shame",
+          "I still",
+          "near",
+          4
+        ],
+        [
+          "flame",
+          "I still",
+          "near",
+          4
+        ],
+        [
+          "blame",
+          "I still",
+          "near",
+          4
+        ],
+        [
+          "pain",
+          "I still",
+          "perfect",
+          4
+        ],
+        [
+          "strain",
+          "I still",
+          "perfect",
+          4
+        ]
+      ]
+    },
+    {
+      "word": "ame",
+      "freq": 2.97,
+      "conf": "dict",
+      "pronunciations": [
+        "EY1 M"
+      ],
+      "occurrences": [
+        [
+          "shame",
+          "I will never",
+          "perfect",
+          15
+        ],
+        [
+          "flame",
+          "I will never",
+          "perfect",
+          15
+        ],
+        [
+          "blame",
+          "I will never",
+          "perfect",
+          15
+        ],
+        [
+          "pain",
+          "I will never",
+          "near",
+          16
+        ],
+        [
+          "strain",
+          "I will never",
+          "near",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "aime",
+      "freq": 2.82,
+      "conf": "dict",
+      "pronunciations": [
+        "EY1 M"
+      ],
+      "occurrences": [
+        [
+          "shame",
+          "I will never",
+          "perfect",
+          16
+        ],
+        [
+          "flame",
+          "I will never",
+          "perfect",
+          16
+        ],
+        [
+          "blame",
+          "I will never",
+          "perfect",
+          16
+        ],
+        [
+          "pain",
+          "I will never",
+          "near",
+          17
+        ],
+        [
+          "strain",
+          "I will never",
+          "near",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "haim",
+      "freq": 2.73,
+      "conf": "dict",
+      "pronunciations": [
+        "HH AY1 M",
+        "HH EY1 M"
+      ],
+      "occurrences": [
+        [
+          "shame",
+          "I will never",
+          "perfect",
+          17
+        ],
+        [
+          "flame",
+          "I will never",
+          "perfect",
+          17
+        ],
+        [
+          "blame",
+          "I will never",
+          "perfect",
+          17
+        ],
+        [
+          "pain",
+          "I will never",
+          "near",
+          18
+        ],
+        [
+          "strain",
+          "I will never",
+          "near",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "mame",
+      "freq": 2.55,
+      "conf": "dict",
+      "pronunciations": [
+        "M EY1 M"
+      ],
+      "occurrences": [
+        [
+          "shame",
+          "I will never",
+          "perfect",
+          18
+        ],
+        [
+          "flame",
+          "I will never",
+          "perfect",
+          18
+        ],
+        [
+          "blame",
+          "I will never",
+          "perfect",
+          18
+        ],
+        [
+          "pain",
+          "I will never",
+          "near",
+          19
+        ],
+        [
+          "strain",
+          "I will never",
+          "near",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "damme",
+      "freq": 2.49,
+      "conf": "dict",
+      "pronunciations": [
+        "D AE1 M",
+        "D EY1 M"
+      ],
+      "occurrences": [
+        [
+          "shame",
+          "I will never",
+          "perfect",
+          19
+        ],
+        [
+          "flame",
+          "I will never",
+          "perfect",
+          19
+        ],
+        [
+          "blame",
+          "I will never",
+          "perfect",
+          19
+        ],
+        [
+          "pain",
+          "I will never",
+          "near",
+          20
+        ],
+        [
+          "strain",
+          "I will never",
+          "near",
+          20
+        ]
+      ]
+    },
+    {
+      "word": "bame",
+      "freq": 2.26,
+      "conf": "dict",
+      "pronunciations": [
+        "B EY1 M"
+      ],
+      "occurrences": [
+        [
+          "shame",
+          "I will never",
+          "perfect",
+          20
+        ],
+        [
+          "flame",
+          "I will never",
+          "perfect",
+          20
+        ],
+        [
+          "blame",
+          "I will never",
+          "perfect",
+          20
+        ],
+        [
+          "pain",
+          "I will never",
+          "near",
+          22
+        ],
+        [
+          "strain",
+          "I will never",
+          "near",
+          22
+        ]
+      ]
+    },
+    {
+      "word": "jane",
+      "freq": 4.42,
+      "conf": "dict",
+      "pronunciations": [
+        "JH EY1 N"
+      ],
+      "occurrences": [
+        [
+          "pain",
+          "I will never",
+          "perfect",
+          40
+        ],
+        [
+          "strain",
+          "I will never",
+          "perfect",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "ainge",
+      "freq": 2.28,
+      "conf": "dict",
+      "pronunciations": [
+        "EY1 NG",
+        "EY1 N JH"
+      ],
+      "occurrences": [
+        [
+          "pain",
+          "I will never",
+          "near",
+          21
+        ],
+        [
+          "strain",
+          "I will never",
+          "near",
+          21
+        ]
+      ]
+    },
+    {
+      "word": "question-mark",
+      "freq": 4.87,
+      "conf": "dict",
+      "pronunciations": [
+        "K W EH1 S CH AH0 N M AA1 R K"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I still",
+          "near",
+          3
+        ]
+      ]
+    },
+    {
+      "word": "autobot",
+      "freq": 2.35,
+      "conf": "dict",
+      "pronunciations": [
+        "AO2 T AH0 B AA1 T"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I still",
+          "slant",
+          13
+        ]
+      ]
+    },
+    {
+      "word": "jean-bertrand",
+      "freq": 3.14,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH AA2 N B EH0 R T R AA1 N D"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I still",
+          "slant",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "parte",
+      "freq": 2.77,
+      "conf": "dict",
+      "pronunciations": [
+        "P AA1 R T",
+        "P AA1 R T EY0"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "perfect",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "tarte",
+      "freq": 2.59,
+      "conf": "dict",
+      "pronunciations": [
+        "T AA1 R T"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "perfect",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "marte",
+      "freq": 2.43,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 R T"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "perfect",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "hardt",
+      "freq": 2.12,
+      "conf": "dict",
+      "pronunciations": [
+        "HH AA1 R T"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "perfect",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "clarke",
+      "freq": 4.05,
+      "conf": "dict",
+      "pronunciations": [
+        "K L AA1 R K"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "sharpe",
+      "freq": 3.27,
+      "conf": "dict",
+      "pronunciations": [
+        "SH AA1 R P"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "merc",
+      "freq": 2.81,
+      "conf": "dict",
+      "pronunciations": [
+        "M ER1 K",
+        "M AA1 R K"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "parc",
+      "freq": 2.78,
+      "conf": "dict",
+      "pronunciations": [
+        "P AA1 R K"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "parke",
+      "freq": 2.76,
+      "conf": "dict",
+      "pronunciations": [
+        "P AA1 R K"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "karp",
+      "freq": 2.65,
+      "conf": "dict",
+      "pronunciations": [
+        "K AA1 R P"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "starke",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "S T AA1 R K"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "marke",
+      "freq": 2.3,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 R K"
+      ],
+      "occurrences": [
+        [
+          "heart",
+          "I will never",
+          "near",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "usaid",
+      "freq": 2.96,
+      "conf": "dict",
+      "pronunciations": [
+        "Y UW2 EH1 S EY1 D"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I still",
+          "slant",
+          15
+        ],
+        [
+          "fate",
+          "I still",
+          "slant",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "jake",
+      "freq": 4.17,
+      "conf": "dict",
+      "pronunciations": [
+        "JH EY1 K"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I will never",
+          "perfect",
+          21
+        ],
+        [
+          "fate",
+          "I will never",
+          "near",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "shaikh",
+      "freq": 2.75,
+      "conf": "dict",
+      "pronunciations": [
+        "SH EY1 K"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I will never",
+          "perfect",
+          22
+        ],
+        [
+          "fate",
+          "I will never",
+          "near",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "naik",
+      "freq": 2.63,
+      "conf": "dict",
+      "pronunciations": [
+        "N EY1 K"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I will never",
+          "perfect",
+          23
+        ],
+        [
+          "fate",
+          "I will never",
+          "near",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "ake",
+      "freq": 2.61,
+      "conf": "dict",
+      "pronunciations": [
+        "EY1 K"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I will never",
+          "perfect",
+          24
+        ],
+        [
+          "fate",
+          "I will never",
+          "near",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "jacque",
+      "freq": 2.41,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH EY1 K"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I will never",
+          "perfect",
+          25
+        ],
+        [
+          "fate",
+          "I will never",
+          "near",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "dake",
+      "freq": 2.19,
+      "conf": "dict",
+      "pronunciations": [
+        "D EY1 K"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I will never",
+          "perfect",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "paik",
+      "freq": 2.05,
+      "conf": "dict",
+      "pronunciations": [
+        "P EY1 K"
+      ],
+      "occurrences": [
+        [
+          "break",
+          "I will never",
+          "perfect",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "st-laurent",
+      "freq": 3.5,
+      "conf": "dict",
+      "pronunciations": [
+        "S EY1 N T L AO1 R AH0 N T",
+        "S AA1 N L AO2 R AO1 N T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I still",
+          "slant",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "sans-culottes",
+      "freq": 2.14,
+      "conf": "dict",
+      "pronunciations": [
+        "S AA1 N K UW0 L AO1 T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I still",
+          "slant",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "eastern-west",
+      "freq": 4.66,
+      "conf": "dict",
+      "pronunciations": [
+        "IY1 S T ER0 N W EH1 S T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I still",
+          "slant",
+          33
+        ],
+        [
+          "trust",
+          "I still",
+          "slant",
+          24
+        ],
+        [
+          "west",
+          "I still",
+          "perfect",
+          10
+        ]
+      ]
+    },
+    {
+      "word": "jean-baptiste",
+      "freq": 2.96,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH AA2 N B AH0 P T IH1 S T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I still",
+          "slant",
+          34
+        ],
+        [
+          "trust",
+          "I still",
+          "slant",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "everlast",
+      "freq": 2.01,
+      "conf": "dict",
+      "pronunciations": [
+        "EH2 V ER0 L AE1 S T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I still",
+          "slant",
+          35
+        ],
+        [
+          "trust",
+          "I still",
+          "slant",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "aust",
+      "freq": 2.92,
+      "conf": "dict",
+      "pronunciations": [
+        "AO1 S T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I will never",
+          "perfect",
+          8
+        ]
+      ]
+    },
+    {
+      "word": "forst",
+      "freq": 2.19,
+      "conf": "dict",
+      "pronunciations": [
+        "F AO1 R S T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I will never",
+          "near",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "borst",
+      "freq": 2.0,
+      "conf": "dict",
+      "pronunciations": [
+        "B AO1 R S T"
+      ],
+      "occurrences": [
+        [
+          "lost",
+          "I will never",
+          "near",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "mosley",
+      "freq": 2.99,
+      "conf": "dict",
+      "pronunciations": [
+        "M OW1 Z L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "moseley",
+      "freq": 2.77,
+      "conf": "dict",
+      "pronunciations": [
+        "M OW1 Z L IY2"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "mobley",
+      "freq": 2.43,
+      "conf": "dict",
+      "pronunciations": [
+        "M OW1 B L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "coakley",
+      "freq": 2.38,
+      "conf": "dict",
+      "pronunciations": [
+        "K OW1 K L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "mosely",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "M OW1 Z L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "stokely",
+      "freq": 2.12,
+      "conf": "dict",
+      "pronunciations": [
+        "S T OW1 K L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "foley",
+      "freq": 3.5,
+      "conf": "dict",
+      "pronunciations": [
+        "F OW1 L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "ollie",
+      "freq": 3.3,
+      "conf": "dict",
+      "pronunciations": [
+        "AA1 L IY0",
+        "OW1 L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "coli",
+      "freq": 3.26,
+      "conf": "dict",
+      "pronunciations": [
+        "K OW1 L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "kohli",
+      "freq": 3.04,
+      "conf": "dict",
+      "pronunciations": [
+        "K OW1 L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "rowley",
+      "freq": 3.03,
+      "conf": "dict",
+      "pronunciations": [
+        "R OW1 L IY0"
+      ],
+      "occurrences": [
+        [
+          "lonely",
+          "I will never",
+          "slant",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "ellery",
+      "freq": 2.61,
+      "conf": "dict",
+      "pronunciations": [
+        "EH1 L ER0 IY0"
+      ],
+      "occurrences": [
+        [
+          "memory",
+          "I will never",
+          "slant",
+          11
+        ]
+      ]
+    },
+    {
+      "word": "memories'",
+      "freq": 4.5,
+      "conf": "dict",
+      "pronunciations": [
+        "M EH1 M ER0 IY2 Z"
+      ],
+      "occurrences": [
+        [
+          "memory",
+          "I will never",
+          "slant",
+          12
+        ]
+      ]
+    },
+    {
+      "word": "memory's",
+      "freq": 2.05,
+      "conf": "derived",
+      "pronunciations": [
+        "M EH1 M ER0 IY0 Z"
+      ],
+      "occurrences": [
+        [
+          "memory",
+          "I will never",
+          "slant",
+          13
+        ]
+      ]
+    },
+    {
+      "word": "societe",
+      "freq": 2.59,
+      "conf": "dict",
+      "pronunciations": [
+        "S OW2 S IY0 EH0 T EY1"
+      ],
+      "occurrences": [
+        [
+          "betray",
+          "I still",
+          "perfect",
+          7
+        ]
+      ]
+    },
+    {
+      "word": "von",
+      "freq": 4.17,
+      "conf": "dict",
+      "pronunciations": [
+        "V AO1 N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "perfect",
+          12
+        ]
+      ]
+    },
+    {
+      "word": "quan",
+      "freq": 2.97,
+      "conf": "dict",
+      "pronunciations": [
+        "K W AO1 N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "perfect",
+          13
+        ]
+      ]
+    },
+    {
+      "word": "hawn",
+      "freq": 2.29,
+      "conf": "dict",
+      "pronunciations": [
+        "HH AO1 N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "perfect",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "zon",
+      "freq": 2.1,
+      "conf": "dict",
+      "pronunciations": [
+        "Z AO1 N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "perfect",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "daun",
+      "freq": 2.02,
+      "conf": "dict",
+      "pronunciations": [
+        "D AO1 N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "perfect",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "kong",
+      "freq": 4.49,
+      "conf": "dict",
+      "pronunciations": [
+        "K AO1 NG",
+        "K AO1 NG G"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "wong",
+      "freq": 3.67,
+      "conf": "dict",
+      "pronunciations": [
+        "W AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "om",
+      "freq": 3.55,
+      "conf": "dict",
+      "pronunciations": [
+        "AO1 M"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "yong",
+      "freq": 3.42,
+      "conf": "dict",
+      "pronunciations": [
+        "Y AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "cong",
+      "freq": 3.24,
+      "conf": "dict",
+      "pronunciations": [
+        "K AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "tong",
+      "freq": 3.23,
+      "conf": "dict",
+      "pronunciations": [
+        "T AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "chong",
+      "freq": 3.15,
+      "conf": "dict",
+      "pronunciations": [
+        "CH AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          20
+        ]
+      ]
+    },
+    {
+      "word": "ong",
+      "freq": 3.08,
+      "conf": "dict",
+      "pronunciations": [
+        "AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          21
+        ]
+      ]
+    },
+    {
+      "word": "fong",
+      "freq": 3.0,
+      "conf": "dict",
+      "pronunciations": [
+        "F AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          22
+        ]
+      ]
+    },
+    {
+      "word": "mong",
+      "freq": 2.99,
+      "conf": "dict",
+      "pronunciations": [
+        "M AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          23
+        ]
+      ]
+    },
+    {
+      "word": "aung",
+      "freq": 2.97,
+      "conf": "dict",
+      "pronunciations": [
+        "AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          24
+        ]
+      ]
+    },
+    {
+      "word": "rong",
+      "freq": 2.59,
+      "conf": "dict",
+      "pronunciations": [
+        "R AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "quang",
+      "freq": 2.47,
+      "conf": "dict",
+      "pronunciations": [
+        "K W AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "kwong",
+      "freq": 2.4,
+      "conf": "dict",
+      "pronunciations": [
+        "K W AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "daum",
+      "freq": 2.34,
+      "conf": "dict",
+      "pronunciations": [
+        "D AO1 M"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "xiong",
+      "freq": 2.29,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "truong",
+      "freq": 2.23,
+      "conf": "dict",
+      "pronunciations": [
+        "T R AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "maung",
+      "freq": 2.15,
+      "conf": "dict",
+      "pronunciations": [
+        "M AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "vong",
+      "freq": 2.05,
+      "conf": "dict",
+      "pronunciations": [
+        "V AO1 NG"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "traum",
+      "freq": 2.03,
+      "conf": "dict",
+      "pronunciations": [
+        "T R AO1 M"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "near",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "thorne",
+      "freq": 3.3,
+      "conf": "dict",
+      "pronunciations": [
+        "TH AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          23
+        ]
+      ]
+    },
+    {
+      "word": "warne",
+      "freq": 2.78,
+      "conf": "dict",
+      "pronunciations": [
+        "W AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          24
+        ]
+      ]
+    },
+    {
+      "word": "korn",
+      "freq": 2.74,
+      "conf": "dict",
+      "pronunciations": [
+        "K AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "dorn",
+      "freq": 2.71,
+      "conf": "dict",
+      "pronunciations": [
+        "D AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "zorn",
+      "freq": 2.55,
+      "conf": "dict",
+      "pronunciations": [
+        "Z AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "corne",
+      "freq": 2.24,
+      "conf": "dict",
+      "pronunciations": [
+        "K AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "orn",
+      "freq": 2.15,
+      "conf": "dict",
+      "pronunciations": [
+        "AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "orne",
+      "freq": 2.05,
+      "conf": "dict",
+      "pronunciations": [
+        "AO1 R N"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "orme",
+      "freq": 2.44,
+      "conf": "dict",
+      "pronunciations": [
+        "AO1 R M"
+      ],
+      "occurrences": [
+        [
+          "gone",
+          "I will never",
+          "slant",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "aviv",
+      "freq": 3.53,
+      "conf": "dict",
+      "pronunciations": [
+        "AA0 V IY1 V"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "perfect",
+          10
+        ]
+      ]
+    },
+    {
+      "word": "trustees'",
+      "freq": 3.84,
+      "conf": "dict",
+      "pronunciations": [
+        "T R AH2 S T IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "ortiz",
+      "freq": 3.31,
+      "conf": "dict",
+      "pronunciations": [
+        "AO2 R T IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "aziz",
+      "freq": 3.23,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 Z IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "ruiz",
+      "freq": 3.2,
+      "conf": "dict",
+      "pronunciations": [
+        "R UW0 IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "marie's",
+      "freq": 2.61,
+      "conf": "dict",
+      "pronunciations": [
+        "M ER0 IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "mcgee's",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "M AH0 G IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "hardee's",
+      "freq": 2.07,
+      "conf": "dict",
+      "pronunciations": [
+        "HH AA1 R D IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "andries",
+      "freq": 2.06,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 N D R IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "aps",
+      "freq": 3.12,
+      "conf": "derived",
+      "pronunciations": [
+        "EY2 P IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "ap's",
+      "freq": 2.37,
+      "conf": "derived",
+      "pronunciations": [
+        "EY2 P IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "louie's",
+      "freq": 2.19,
+      "conf": "derived",
+      "pronunciations": [
+        "L UW0 IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "jolie's",
+      "freq": 2.13,
+      "conf": "derived",
+      "pronunciations": [
+        "JH OW2 L IY1 Z"
+      ],
+      "occurrences": [
+        [
+          "deceive",
+          "I will never",
+          "near",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "venkatesh",
+      "freq": 2.1,
+      "conf": "dict",
+      "pronunciations": [
+        "V EH2 N K AA0 T EH1 SH"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I still",
+          "near",
+          8
+        ]
+      ]
+    },
+    {
+      "word": "non-defense",
+      "freq": 4.77,
+      "conf": "dict",
+      "pronunciations": [
+        "N AA0 N D IH0 F EH1 N S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I still",
+          "slant",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "atx",
+      "freq": 2.75,
+      "conf": "dict",
+      "pronunciations": [
+        "EY1 T IY1 EH1 K S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I still",
+          "slant",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "reconnects",
+      "freq": 2.04,
+      "conf": "dict",
+      "pronunciations": [
+        "R IY0 K AH0 N EH1 K T S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I still",
+          "slant",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "press'",
+      "freq": 5.16,
+      "conf": "dict",
+      "pronunciations": [
+        "P R EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "jess",
+      "freq": 3.66,
+      "conf": "dict",
+      "pronunciations": [
+        "JH EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "ess",
+      "freq": 2.82,
+      "conf": "dict",
+      "pronunciations": [
+        "EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "presse",
+      "freq": 2.79,
+      "conf": "dict",
+      "pronunciations": [
+        "P R EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "neff",
+      "freq": 2.71,
+      "conf": "dict",
+      "pronunciations": [
+        "N EH1 F"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "ques",
+      "freq": 2.64,
+      "conf": "dict",
+      "pronunciations": [
+        "K Y UW1 Z",
+        "K W EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "esse",
+      "freq": 2.6,
+      "conf": "dict",
+      "pronunciations": [
+        "EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "esh",
+      "freq": 2.28,
+      "conf": "dict",
+      "pronunciations": [
+        "EH1 SH"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "kress",
+      "freq": 2.28,
+      "conf": "dict",
+      "pronunciations": [
+        "K R EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "ches",
+      "freq": 2.23,
+      "conf": "dict",
+      "pronunciations": [
+        "CH EH1 S"
+      ],
+      "occurrences": [
+        [
+          "breath",
+          "I will never",
+          "near",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "knope",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "N OW1 P"
+      ],
+      "occurrences": [
+        [
+          "hope",
+          "I still",
+          "perfect",
+          14
+        ],
+        [
+          "hope",
+          "I will never",
+          "perfect",
+          13
+        ]
+      ]
+    },
+    {
+      "word": "swope",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "S W OW1 P"
+      ],
+      "occurrences": [
+        [
+          "hope",
+          "I still",
+          "perfect",
+          15
+        ],
+        [
+          "hope",
+          "I will never",
+          "perfect",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "haute",
+      "freq": 3.2,
+      "conf": "dict",
+      "pronunciations": [
+        "HH OW1 T",
+        "HH AH1 T"
+      ],
+      "occurrences": [
+        [
+          "hope",
+          "I will never",
+          "near",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "gift-horse",
+      "freq": 4.47,
+      "conf": "dict",
+      "pronunciations": [
+        "G IH1 F T HH AO1 R S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I still",
+          "perfect",
+          16
+        ],
+        [
+          "remorse",
+          "I will never",
+          "perfect",
+          7
+        ]
+      ]
+    },
+    {
+      "word": "reports'",
+      "freq": 4.9,
+      "conf": "dict",
+      "pronunciations": [
+        "R IH0 P AO1 R T S",
+        "R IY0 P AO1 R T S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "near",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "resorts'",
+      "freq": 3.75,
+      "conf": "dict",
+      "pronunciations": [
+        "R IH0 Z AO1 R T S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "near",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "report's",
+      "freq": 2.69,
+      "conf": "dict",
+      "pronunciations": [
+        "R IY0 P AO1 R T S",
+        "R IH0 P AO1 R T S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "near",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "resort's",
+      "freq": 2.5,
+      "conf": "dict",
+      "pronunciations": [
+        "R IH0 Z AO1 R T S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "near",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "bake-offs",
+      "freq": 3.52,
+      "conf": "dict",
+      "pronunciations": [
+        "B EY1 K AO1 F S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "hot-cross",
+      "freq": 4.77,
+      "conf": "dict",
+      "pronunciations": [
+        "HH AA1 T K R AO1 S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "criss-cross",
+      "freq": 2.98,
+      "conf": "dict",
+      "pronunciations": [
+        "K R IH1 S K R AO1 S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "la-crosse",
+      "freq": 2.89,
+      "conf": "dict",
+      "pronunciations": [
+        "L AH0 K R AO1 S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "vandross",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "V AE2 N D R AO1 S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "porthos",
+      "freq": 2.12,
+      "conf": "dict",
+      "pronunciations": [
+        "P AO0 R T AO1 S"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "renault's",
+      "freq": 2.1,
+      "conf": "dict",
+      "pronunciations": [
+        "R IH0 N AO1 L T S",
+        "R AH0 N OW1 Z"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "baseball's",
+      "freq": 2.79,
+      "conf": "dict",
+      "pronunciations": [
+        "B EY1 S B AO1 L Z"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "ingalls",
+      "freq": 2.59,
+      "conf": "dict",
+      "pronunciations": [
+        "IH2 NG G AO1 L Z"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "nemours",
+      "freq": 2.26,
+      "conf": "dict",
+      "pronunciations": [
+        "N IH0 M AO1 R Z"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "mccall's",
+      "freq": 2.24,
+      "conf": "dict",
+      "pronunciations": [
+        "M AH0 K AO1 L Z"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "alongs",
+      "freq": 2.14,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 L AO1 NG Z"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "nepal's",
+      "freq": 2.45,
+      "conf": "derived",
+      "pronunciations": [
+        "N AH0 P AO1 L Z"
+      ],
+      "occurrences": [
+        [
+          "remorse",
+          "I will never",
+          "slant",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "viv",
+      "freq": 2.85,
+      "conf": "dict",
+      "pronunciations": [
+        "V IH1 V"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I still",
+          "perfect",
+          7
+        ]
+      ]
+    },
+    {
+      "word": "liz",
+      "freq": 3.83,
+      "conf": "dict",
+      "pronunciations": [
+        "L IH1 Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I still",
+          "near",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "riz",
+      "freq": 2.34,
+      "conf": "dict",
+      "pronunciations": [
+        "R IH1 Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I still",
+          "near",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "griz",
+      "freq": 2.12,
+      "conf": "dict",
+      "pronunciations": [
+        "G R IH1 Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I still",
+          "near",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "shes",
+      "freq": 3.59,
+      "conf": "derived",
+      "pronunciations": [
+        "SH IH0 Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I still",
+          "near",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "admins",
+      "freq": 3.04,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 D M IH1 N Z",
+        "AE1 D M IH0 N Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I will never",
+          "slant",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "premier's",
+      "freq": 2.5,
+      "conf": "dict",
+      "pronunciations": [
+        "P R EH0 M IH1 R Z",
+        "P R IY0 M IH1 R Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I will never",
+          "slant",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "cashier's",
+      "freq": 2.34,
+      "conf": "dict",
+      "pronunciations": [
+        "K AE0 SH IH1 R Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I will never",
+          "slant",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "akins",
+      "freq": 2.1,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 K IH1 N Z",
+        "EY1 K IH0 N Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I will never",
+          "slant",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "levin's",
+      "freq": 2.08,
+      "conf": "dict",
+      "pronunciations": [
+        "L EH1 V IH0 N Z",
+        "L AH0 V IH1 N Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I will never",
+          "slant",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "mcgill's",
+      "freq": 2.01,
+      "conf": "derived",
+      "pronunciations": [
+        "M AH0 G IH1 L Z"
+      ],
+      "occurrences": [
+        [
+          "forgive",
+          "I will never",
+          "slant",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "alcohol-drenched",
+      "freq": 3.21,
+      "conf": "dict",
+      "pronunciations": [
+        "AE1 L K AH0 HH AA2 L D R EH1 N CH T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I still",
+          "slant",
+          3
+        ]
+      ]
+    },
+    {
+      "word": "non-jet",
+      "freq": 4.25,
+      "conf": "dict",
+      "pronunciations": [
+        "N AA1 N JH EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "barnett",
+      "freq": 3.43,
+      "conf": "dict",
+      "pronunciations": [
+        "B AA0 R N EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "viet",
+      "freq": 3.19,
+      "conf": "dict",
+      "pronunciations": [
+        "V IY0 EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "fayette",
+      "freq": 2.94,
+      "conf": "dict",
+      "pronunciations": [
+        "F EY1 EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "arnett",
+      "freq": 2.64,
+      "conf": "dict",
+      "pronunciations": [
+        "AA0 R N EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "gwinnett",
+      "freq": 2.61,
+      "conf": "dict",
+      "pronunciations": [
+        "G W IH0 N EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "hachette",
+      "freq": 2.6,
+      "conf": "dict",
+      "pronunciations": [
+        "HH AH0 SH EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "odette",
+      "freq": 2.58,
+      "conf": "dict",
+      "pronunciations": [
+        "OW2 D EH1 T"
+      ],
+      "occurrences": [
+        [
+          "regret",
+          "I will never",
+          "perfect",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "huth",
+      "freq": 2.26,
+      "conf": "dict",
+      "pronunciations": [
+        "HH UW1 TH"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "perfect",
+          7
+        ]
+      ]
+    },
+    {
+      "word": "muth",
+      "freq": 2.13,
+      "conf": "dict",
+      "pronunciations": [
+        "M UW1 TH"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "perfect",
+          8
+        ]
+      ]
+    },
+    {
+      "word": "guth",
+      "freq": 2.09,
+      "conf": "dict",
+      "pronunciations": [
+        "G UW1 TH"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "perfect",
+          9
+        ]
+      ]
+    },
+    {
+      "word": "knuth",
+      "freq": 2.06,
+      "conf": "dict",
+      "pronunciations": [
+        "K N UW1 TH"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "perfect",
+          10
+        ]
+      ]
+    },
+    {
+      "word": "puth",
+      "freq": 2.0,
+      "conf": "dict",
+      "pronunciations": [
+        "P UW1 TH"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "perfect",
+          11
+        ]
+      ]
+    },
+    {
+      "word": "seuss",
+      "freq": 2.83,
+      "conf": "dict",
+      "pronunciations": [
+        "S UW1 S"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "near",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "touche",
+      "freq": 2.68,
+      "conf": "dict",
+      "pronunciations": [
+        "T UW1 SH"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "near",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "reuss",
+      "freq": 2.36,
+      "conf": "dict",
+      "pronunciations": [
+        "R UW1 S"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "near",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "tyus",
+      "freq": 2.07,
+      "conf": "dict",
+      "pronunciations": [
+        "T Y UW1 S"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "near",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "hoose",
+      "freq": 2.01,
+      "conf": "dict",
+      "pronunciations": [
+        "HH UW1 S"
+      ],
+      "occurrences": [
+        [
+          "truth",
+          "I will never",
+          "near",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "lusk",
+      "freq": 2.35,
+      "conf": "dict",
+      "pronunciations": [
+        "L AH1 S K"
+      ],
+      "occurrences": [
+        [
+          "trust",
+          "I will never",
+          "near",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "luft",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "L AH1 F T"
+      ],
+      "occurrences": [
+        [
+          "trust",
+          "I will never",
+          "near",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "kunst",
+      "freq": 2.52,
+      "conf": "dict",
+      "pronunciations": [
+        "K AH1 N S T"
+      ],
+      "occurrences": [
+        [
+          "trust",
+          "I will never",
+          "near",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "dunst",
+      "freq": 2.3,
+      "conf": "dict",
+      "pronunciations": [
+        "D AH1 N S T"
+      ],
+      "occurrences": [
+        [
+          "trust",
+          "I will never",
+          "near",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "broome",
+      "freq": 2.93,
+      "conf": "dict",
+      "pronunciations": [
+        "B R UW1 M"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "perfect",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "blum",
+      "freq": 2.87,
+      "conf": "dict",
+      "pronunciations": [
+        "B L UW1 M"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "perfect",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "blume",
+      "freq": 2.53,
+      "conf": "dict",
+      "pronunciations": [
+        "B L UW1 M"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "perfect",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "coombe",
+      "freq": 2.18,
+      "conf": "dict",
+      "pronunciations": [
+        "K UW1 M B",
+        "K UW1 M"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "perfect",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "croom",
+      "freq": 2.13,
+      "conf": "dict",
+      "pronunciations": [
+        "K R UW1 M"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "perfect",
+          20
+        ]
+      ]
+    },
+    {
+      "word": "yoon",
+      "freq": 3.25,
+      "conf": "dict",
+      "pronunciations": [
+        "Y UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "joon",
+      "freq": 3.24,
+      "conf": "dict",
+      "pronunciations": [
+        "JH UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          20
+        ]
+      ]
+    },
+    {
+      "word": "leung",
+      "freq": 3.09,
+      "conf": "dict",
+      "pronunciations": [
+        "L UW1 NG"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          21
+        ]
+      ]
+    },
+    {
+      "word": "noone",
+      "freq": 3.08,
+      "conf": "dict",
+      "pronunciations": [
+        "N UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          22
+        ]
+      ]
+    },
+    {
+      "word": "cheung",
+      "freq": 3.03,
+      "conf": "dict",
+      "pronunciations": [
+        "CH Y UW1 NG"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          23
+        ]
+      ]
+    },
+    {
+      "word": "hoon",
+      "freq": 2.99,
+      "conf": "dict",
+      "pronunciations": [
+        "HH UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          24
+        ]
+      ]
+    },
+    {
+      "word": "yeung",
+      "freq": 2.72,
+      "conf": "dict",
+      "pronunciations": [
+        "Y UW1 NG"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "gruen",
+      "freq": 2.37,
+      "conf": "dict",
+      "pronunciations": [
+        "G R UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "soong",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "S UW1 NG"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "troon",
+      "freq": 2.29,
+      "conf": "dict",
+      "pronunciations": [
+        "T R UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "choon",
+      "freq": 2.23,
+      "conf": "dict",
+      "pronunciations": [
+        "CH UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "broun",
+      "freq": 2.21,
+      "conf": "dict",
+      "pronunciations": [
+        "B R UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "woong",
+      "freq": 2.15,
+      "conf": "dict",
+      "pronunciations": [
+        "W UW1 NG"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "koon",
+      "freq": 2.13,
+      "conf": "dict",
+      "pronunciations": [
+        "K UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "brune",
+      "freq": 2.12,
+      "conf": "dict",
+      "pronunciations": [
+        "B R UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "thune",
+      "freq": 2.11,
+      "conf": "dict",
+      "pronunciations": [
+        "TH UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "choong",
+      "freq": 2.07,
+      "conf": "dict",
+      "pronunciations": [
+        "CH UW1 NG"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "moone",
+      "freq": 2.0,
+      "conf": "dict",
+      "pronunciations": [
+        "M UW1 N"
+      ],
+      "occurrences": [
+        [
+          "doom",
+          "I will never",
+          "near",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "reperfusion",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "R EH2 P ER0 F Y UW1 ZH AH0 N"
+      ],
+      "occurrences": [
+        [
+          "illusion",
+          "I still",
+          "perfect",
+          19
+        ],
+        [
+          "confusion",
+          "I still",
+          "perfect",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "cate",
+      "freq": 3.09,
+      "conf": "dict",
+      "pronunciations": [
+        "K EY1 T"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "perfect",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "beit",
+      "freq": 2.99,
+      "conf": "dict",
+      "pronunciations": [
+        "B EY1 T",
+        "B AY1 T"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "perfect",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "tait",
+      "freq": 2.99,
+      "conf": "dict",
+      "pronunciations": [
+        "T EY1 T"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "perfect",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "fait",
+      "freq": 2.8,
+      "conf": "dict",
+      "pronunciations": [
+        "F EY1 T"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "perfect",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "haight",
+      "freq": 2.51,
+      "conf": "dict",
+      "pronunciations": [
+        "HH EY1 T"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "perfect",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "speight",
+      "freq": 2.45,
+      "conf": "dict",
+      "pronunciations": [
+        "S P EY1 T"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "perfect",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "raitt",
+      "freq": 2.3,
+      "conf": "dict",
+      "pronunciations": [
+        "R EY1 T"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "perfect",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "snape",
+      "freq": 2.96,
+      "conf": "dict",
+      "pronunciations": [
+        "S N EY1 P"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "near",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "pape",
+      "freq": 2.6,
+      "conf": "dict",
+      "pronunciations": [
+        "P EY1 P"
+      ],
+      "occurrences": [
+        [
+          "fate",
+          "I will never",
+          "near",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "ent",
+      "freq": 3.32,
+      "conf": "dict",
+      "pronunciations": [
+        "EH1 N T"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "perfect",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "wendt",
+      "freq": 2.32,
+      "conf": "dict",
+      "pronunciations": [
+        "W EH1 N T"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "perfect",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "kemp",
+      "freq": 3.43,
+      "conf": "dict",
+      "pronunciations": [
+        "K EH1 M P"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          12
+        ]
+      ]
+    },
+    {
+      "word": "schenck",
+      "freq": 2.39,
+      "conf": "dict",
+      "pronunciations": [
+        "SH EH1 NG K"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          13
+        ]
+      ]
+    },
+    {
+      "word": "empt",
+      "freq": 2.34,
+      "conf": "dict",
+      "pronunciations": [
+        "EH1 M P T",
+        "EH1 M T"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "henk",
+      "freq": 2.29,
+      "conf": "dict",
+      "pronunciations": [
+        "HH EH1 NG K"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "schenk",
+      "freq": 2.27,
+      "conf": "dict",
+      "pronunciations": [
+        "SH EH1 NG K"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "kempe",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "K EH1 M P"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "genk",
+      "freq": 2.16,
+      "conf": "dict",
+      "pronunciations": [
+        "JH EH1 NG K"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "henke",
+      "freq": 2.06,
+      "conf": "dict",
+      "pronunciations": [
+        "HH EH1 NG K"
+      ],
+      "occurrences": [
+        [
+          "meant",
+          "I will never",
+          "near",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "vive",
+      "freq": 2.93,
+      "conf": "dict",
+      "pronunciations": [
+        "V IY1 V",
+        "V AY1 V"
+      ],
+      "occurrences": [
+        [
+          "survive",
+          "I still",
+          "perfect",
+          16
+        ],
+        [
+          "alive",
+          "I still",
+          "perfect",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "ally's",
+      "freq": 2.3,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 L AY1 Z"
+      ],
+      "occurrences": [
+        [
+          "survive",
+          "I will never",
+          "near",
+          29
+        ],
+        [
+          "alive",
+          "I will never",
+          "near",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "july's",
+      "freq": 2.22,
+      "conf": "dict",
+      "pronunciations": [
+        "JH UW2 L AY1 Z",
+        "JH AH0 L AY1 Z"
+      ],
+      "occurrences": [
+        [
+          "survive",
+          "I will never",
+          "near",
+          30
+        ],
+        [
+          "alive",
+          "I will never",
+          "near",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "uis",
+      "freq": 2.2,
+      "conf": "derived",
+      "pronunciations": [
+        "Y UW1 AY1 Z"
+      ],
+      "occurrences": [
+        [
+          "survive",
+          "I will never",
+          "near",
+          31
+        ],
+        [
+          "alive",
+          "I will never",
+          "near",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "get-well",
+      "freq": 5.84,
+      "conf": "dict",
+      "pronunciations": [
+        "G EH1 T W EH1 L",
+        "G EH1 T HH W EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "intel",
+      "freq": 4.07,
+      "conf": "dict",
+      "pronunciations": [
+        "IH2 N T EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "chanel",
+      "freq": 3.49,
+      "conf": "dict",
+      "pronunciations": [
+        "SH AH0 N EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "patel",
+      "freq": 3.49,
+      "conf": "dict",
+      "pronunciations": [
+        "P AH0 T EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "carmel",
+      "freq": 3.22,
+      "conf": "dict",
+      "pronunciations": [
+        "K AA0 R M EH1 L",
+        "K AA1 R M AH0 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "burrell",
+      "freq": 3.02,
+      "conf": "dict",
+      "pronunciations": [
+        "B ER0 EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "mattel",
+      "freq": 2.87,
+      "conf": "dict",
+      "pronunciations": [
+        "M AH0 T EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "ansel",
+      "freq": 2.81,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 N S EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "giselle",
+      "freq": 2.81,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH IH0 S EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "darnell",
+      "freq": 2.8,
+      "conf": "dict",
+      "pronunciations": [
+        "D AA0 R N EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "adel",
+      "freq": 2.79,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 D EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "noelle",
+      "freq": 2.78,
+      "conf": "dict",
+      "pronunciations": [
+        "N OW0 EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "chappelle",
+      "freq": 2.77,
+      "conf": "dict",
+      "pronunciations": [
+        "SH AH0 P EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "nouvelle",
+      "freq": 2.68,
+      "conf": "dict",
+      "pronunciations": [
+        "N UW2 V EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "waddell",
+      "freq": 2.66,
+      "conf": "dict",
+      "pronunciations": [
+        "W AA0 D EH1 L"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "perfect",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "o'hair",
+      "freq": 4.8,
+      "conf": "dict",
+      "pronunciations": [
+        "OW0 HH EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "st-claire",
+      "freq": 3.95,
+      "conf": "dict",
+      "pronunciations": [
+        "S EY1 N T K L EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "st-pierre",
+      "freq": 3.93,
+      "conf": "dict",
+      "pronunciations": [
+        "S EY1 N T P Y EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "jean-pierre",
+      "freq": 3.81,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH AE2 N P Y EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "o'hare",
+      "freq": 3.65,
+      "conf": "dict",
+      "pronunciations": [
+        "OW0 HH EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "st-clair",
+      "freq": 3.27,
+      "conf": "dict",
+      "pronunciations": [
+        "S EY1 N T K L EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "mcnair",
+      "freq": 2.84,
+      "conf": "dict",
+      "pronunciations": [
+        "M AH0 K N EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          20
+        ]
+      ]
+    },
+    {
+      "word": "adair",
+      "freq": 2.83,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 D EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          21
+        ]
+      ]
+    },
+    {
+      "word": "montclair",
+      "freq": 2.71,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA2 N T K L EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          22
+        ]
+      ]
+    },
+    {
+      "word": "belair",
+      "freq": 2.28,
+      "conf": "dict",
+      "pronunciations": [
+        "B IH0 L EH1 R",
+        "B EH0 L EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          23
+        ]
+      ]
+    },
+    {
+      "word": "corriere",
+      "freq": 2.27,
+      "conf": "dict",
+      "pronunciations": [
+        "K AO2 R Y EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          24
+        ]
+      ]
+    },
+    {
+      "word": "lemaire",
+      "freq": 2.16,
+      "conf": "dict",
+      "pronunciations": [
+        "L AH0 M EH1 R"
+      ],
+      "occurrences": [
+        [
+          "farewell",
+          "I will never",
+          "near",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "drive-by",
+      "freq": 5.12,
+      "conf": "dict",
+      "pronunciations": [
+        "D R AY1 V B AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "whereby",
+      "freq": 3.74,
+      "conf": "dict",
+      "pronunciations": [
+        "W EH0 R B AY1",
+        "HH W EH0 R B AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "ui",
+      "freq": 3.62,
+      "conf": "dict",
+      "pronunciations": [
+        "Y UW1 AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "bandai",
+      "freq": 2.76,
+      "conf": "dict",
+      "pronunciations": [
+        "B AE2 N D AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "mcfly",
+      "freq": 2.76,
+      "conf": "dict",
+      "pronunciations": [
+        "M AH0 K F L AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "kansai",
+      "freq": 2.4,
+      "conf": "dict",
+      "pronunciations": [
+        "K AE0 N S AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "altai",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "AE0 L T AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "uy",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "UW1 IY0",
+        "Y UW1 W AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "akai",
+      "freq": 2.27,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 K AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "mistry",
+      "freq": 2.23,
+      "conf": "dict",
+      "pronunciations": [
+        "M IH1 S T R IY0",
+        "M IH0 S T R AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "tokai",
+      "freq": 2.21,
+      "conf": "dict",
+      "pronunciations": [
+        "T OW0 K AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "alai",
+      "freq": 2.2,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 L AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "imai",
+      "freq": 2.13,
+      "conf": "dict",
+      "pronunciations": [
+        "IH2 M AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "zhuhai",
+      "freq": 2.04,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH UW1 HH AY1"
+      ],
+      "occurrences": [
+        [
+          "goodbye",
+          "I will never",
+          "perfect",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "caro",
+      "freq": 2.97,
+      "conf": "dict",
+      "pronunciations": [
+        "K AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          8
+        ]
+      ]
+    },
+    {
+      "word": "aro",
+      "freq": 2.73,
+      "conf": "dict",
+      "pronunciations": [
+        "AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          9
+        ]
+      ]
+    },
+    {
+      "word": "maro",
+      "freq": 2.42,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          10
+        ]
+      ]
+    },
+    {
+      "word": "paro",
+      "freq": 2.38,
+      "conf": "dict",
+      "pronunciations": [
+        "P AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          11
+        ]
+      ]
+    },
+    {
+      "word": "baro",
+      "freq": 2.24,
+      "conf": "dict",
+      "pronunciations": [
+        "B AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          12
+        ]
+      ]
+    },
+    {
+      "word": "alfaro",
+      "freq": 2.14,
+      "conf": "dict",
+      "pronunciations": [
+        "AA0 L F AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          13
+        ],
+        [
+          "tomorrow",
+          "I will never",
+          "perfect",
+          2
+        ]
+      ]
+    },
+    {
+      "word": "haro",
+      "freq": 2.14,
+      "conf": "dict",
+      "pronunciations": [
+        "HH AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "barro",
+      "freq": 2.13,
+      "conf": "dict",
+      "pronunciations": [
+        "B AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "vaccaro",
+      "freq": 2.09,
+      "conf": "dict",
+      "pronunciations": [
+        "V AH0 K AA1 R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "perfect",
+          16
+        ],
+        [
+          "tomorrow",
+          "I will never",
+          "perfect",
+          3
+        ]
+      ]
+    },
+    {
+      "word": "malo",
+      "freq": 2.57,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "near",
+          5
+        ]
+      ]
+    },
+    {
+      "word": "pollo",
+      "freq": 2.47,
+      "conf": "dict",
+      "pronunciations": [
+        "P AA1 L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "near",
+          6
+        ]
+      ]
+    },
+    {
+      "word": "salo",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "S AA1 L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "near",
+          7
+        ]
+      ]
+    },
+    {
+      "word": "solow",
+      "freq": 2.09,
+      "conf": "dict",
+      "pronunciations": [
+        "S AA1 L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "near",
+          8
+        ]
+      ]
+    },
+    {
+      "word": "garofalo",
+      "freq": 2.01,
+      "conf": "dict",
+      "pronunciations": [
+        "G AA0 R OW0 F AA1 L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "near",
+          9
+        ]
+      ]
+    },
+    {
+      "word": "d'alessandro",
+      "freq": 3.19,
+      "conf": "dict",
+      "pronunciations": [
+        "D AA0 L EY0 Z AA1 N D R OW0",
+        "D AA0 L EH0 S AE1 N D R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "monro",
+      "freq": 2.31,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 N R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "conroe",
+      "freq": 2.21,
+      "conf": "dict",
+      "pronunciations": [
+        "K AA1 N R OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "barlow",
+      "freq": 3.36,
+      "conf": "dict",
+      "pronunciations": [
+        "B AA1 R L OW2"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "marlow",
+      "freq": 2.86,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 R L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "marlo",
+      "freq": 2.62,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 R L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "onslow",
+      "freq": 2.52,
+      "conf": "dict",
+      "pronunciations": [
+        "AA1 N S L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "maslow",
+      "freq": 2.47,
+      "conf": "dict",
+      "pronunciations": [
+        "M AA1 S L OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "carlow",
+      "freq": 2.38,
+      "conf": "dict",
+      "pronunciations": [
+        "K AA1 R L OW2"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "otto",
+      "freq": 3.67,
+      "conf": "dict",
+      "pronunciations": [
+        "AA1 T OW2"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "nano",
+      "freq": 3.47,
+      "conf": "dict",
+      "pronunciations": [
+        "N AA1 N OW0",
+        "N AE1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I still",
+          "slant",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "romano",
+      "freq": 3.07,
+      "conf": "dict",
+      "pronunciations": [
+        "R OW0 M AA1 N OW2"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          14
+        ]
+      ]
+    },
+    {
+      "word": "machado",
+      "freq": 3.03,
+      "conf": "dict",
+      "pronunciations": [
+        "M AH0 CH AA1 D OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          15
+        ]
+      ]
+    },
+    {
+      "word": "palazzo",
+      "freq": 2.99,
+      "conf": "dict",
+      "pronunciations": [
+        "P AH0 L AA1 Z OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "delgado",
+      "freq": 2.95,
+      "conf": "dict",
+      "pronunciations": [
+        "D EH0 L G AA1 D OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          17
+        ]
+      ]
+    },
+    {
+      "word": "delano",
+      "freq": 2.84,
+      "conf": "dict",
+      "pronunciations": [
+        "D IH0 L AA1 N OW0",
+        "D EH1 L AH0 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          18
+        ]
+      ]
+    },
+    {
+      "word": "lovato",
+      "freq": 2.83,
+      "conf": "dict",
+      "pronunciations": [
+        "L OW0 V AA1 T OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          19
+        ]
+      ]
+    },
+    {
+      "word": "yamato",
+      "freq": 2.83,
+      "conf": "dict",
+      "pronunciations": [
+        "Y AA0 M AA1 T OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          20
+        ]
+      ]
+    },
+    {
+      "word": "serrano",
+      "freq": 2.82,
+      "conf": "dict",
+      "pronunciations": [
+        "S ER0 AA1 N OW0",
+        "S ER0 AE1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          21
+        ]
+      ]
+    },
+    {
+      "word": "solano",
+      "freq": 2.74,
+      "conf": "dict",
+      "pronunciations": [
+        "S OW0 L AA1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          22
+        ]
+      ]
+    },
+    {
+      "word": "amato",
+      "freq": 2.67,
+      "conf": "dict",
+      "pronunciations": [
+        "AA0 M AA1 T OW2"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          23
+        ]
+      ]
+    },
+    {
+      "word": "d'amato",
+      "freq": 2.67,
+      "conf": "dict",
+      "pronunciations": [
+        "D AH0 M AA1 T OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          24
+        ]
+      ]
+    },
+    {
+      "word": "mercado",
+      "freq": 2.6,
+      "conf": "dict",
+      "pronunciations": [
+        "M ER0 K AA1 D OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "cyrano",
+      "freq": 2.58,
+      "conf": "dict",
+      "pronunciations": [
+        "K IY0 R AA1 N OW0",
+        "S IH1 R AH0 N OW2"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "murano",
+      "freq": 2.58,
+      "conf": "dict",
+      "pronunciations": [
+        "M UH0 R AA1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "camacho",
+      "freq": 2.52,
+      "conf": "dict",
+      "pronunciations": [
+        "K AH0 M AA1 CH OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "lugano",
+      "freq": 2.52,
+      "conf": "dict",
+      "pronunciations": [
+        "L UW0 G AA1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          29
+        ]
+      ]
+    },
+    {
+      "word": "pagano",
+      "freq": 2.49,
+      "conf": "dict",
+      "pronunciations": [
+        "P AA0 G AA1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          30
+        ]
+      ]
+    },
+    {
+      "word": "amano",
+      "freq": 2.44,
+      "conf": "dict",
+      "pronunciations": [
+        "AH0 M AA1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          31
+        ]
+      ]
+    },
+    {
+      "word": "lozano",
+      "freq": 2.41,
+      "conf": "dict",
+      "pronunciations": [
+        "L OW0 Z AA1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          32
+        ]
+      ]
+    },
+    {
+      "word": "salgado",
+      "freq": 2.41,
+      "conf": "dict",
+      "pronunciations": [
+        "S AA0 L G AA1 D OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          33
+        ]
+      ]
+    },
+    {
+      "word": "donato",
+      "freq": 2.39,
+      "conf": "dict",
+      "pronunciations": [
+        "D AH0 N AA1 T OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          34
+        ]
+      ]
+    },
+    {
+      "word": "montano",
+      "freq": 2.38,
+      "conf": "dict",
+      "pronunciations": [
+        "M AO2 N T AA1 N OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          35
+        ]
+      ]
+    },
+    {
+      "word": "corrado",
+      "freq": 2.37,
+      "conf": "dict",
+      "pronunciations": [
+        "K ER0 AA1 D OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          36
+        ]
+      ]
+    },
+    {
+      "word": "zhivago",
+      "freq": 2.35,
+      "conf": "dict",
+      "pronunciations": [
+        "ZH IH0 V AA1 G OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          37
+        ]
+      ]
+    },
+    {
+      "word": "bergamo",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "B ER0 G AA1 M OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          38
+        ]
+      ]
+    },
+    {
+      "word": "tamayo",
+      "freq": 2.33,
+      "conf": "dict",
+      "pronunciations": [
+        "T AA0 M AA1 Y OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          39
+        ]
+      ]
+    },
+    {
+      "word": "amado",
+      "freq": 2.32,
+      "conf": "dict",
+      "pronunciations": [
+        "AA0 M AA1 D OW0"
+      ],
+      "occurrences": [
+        [
+          "tomorrow",
+          "I will never",
+          "slant",
+          40
+        ]
+      ]
+    },
+    {
+      "word": "c'est",
+      "freq": 4.09,
+      "conf": "dict",
+      "pronunciations": [
+        "S EH1 S T",
+        "S EY1"
+      ],
+      "occurrences": [
+        [
+          "west",
+          "I will never",
+          "perfect",
+          24
+        ]
+      ]
+    },
+    {
+      "word": "fest",
+      "freq": 3.71,
+      "conf": "dict",
+      "pronunciations": [
+        "F EH1 S T"
+      ],
+      "occurrences": [
+        [
+          "west",
+          "I will never",
+          "perfect",
+          25
+        ]
+      ]
+    },
+    {
+      "word": "beste",
+      "freq": 2.21,
+      "conf": "dict",
+      "pronunciations": [
+        "B EH1 S T"
+      ],
+      "occurrences": [
+        [
+          "west",
+          "I will never",
+          "perfect",
+          26
+        ]
+      ]
+    },
+    {
+      "word": "gest",
+      "freq": 2.03,
+      "conf": "dict",
+      "pronunciations": [
+        "JH EH1 S T"
+      ],
+      "occurrences": [
+        [
+          "west",
+          "I will never",
+          "perfect",
+          27
+        ]
+      ]
+    },
+    {
+      "word": "prest",
+      "freq": 2.01,
+      "conf": "dict",
+      "pronunciations": [
+        "P R EH1 S T"
+      ],
+      "occurrences": [
+        [
+          "west",
+          "I will never",
+          "perfect",
+          28
+        ]
+      ]
+    },
+    {
+      "word": "esque",
+      "freq": 3.3,
+      "conf": "dict",
+      "pronunciations": [
+        "EH1 S K"
+      ],
+      "occurrences": [
+        [
+          "west",
+          "I will never",
+          "near",
+          16
+        ]
+      ]
+    },
+    {
+      "word": "neft",
+      "freq": 2.0,
+      "conf": "dict",
+      "pronunciations": [
+        "N EH1 F T"
+      ],
+      "occurrences": [
+        [
+          "west",
+          "I will never",
+          "near",
+          17
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "reviewed_directive_count": 509,
+  "original_identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "reviewed_documents": [
+    "docs/directive-checklist.md",
+    "docs/acceptance.md",
+    "docs/release-checklist.md",
+    "docs/development-checkpoint.md",
+    "docs/dot-priority-queue.md"
+  ],
+  "reviewed_decisions": [
+    {
+      "revision": "P307",
+      "commit": "62b34926fba6bc2c714885db46fbe5bf714fda69",
+      "earlier_review": "P284",
+      "distinct_issue": "selective top-query position capture",
+      "decision": "rejected",
+      "production_source_paths": [],
+      "source_hunks": [],
+      "evidence": [
+        {
+          "path": "docs/selective-top-persistence-offline-p307.json",
+          "sha256": "2f45f275f37eb5f24e6d22eab8dff5decd92197a49eef8234d14eb440ee3dcc8"
+        }
+      ]
+    },
+    {
+      "revision": "P308",
+      "commit": "f5453a4ddfdea0f5fb9c6be80448688e66b9f738",
+      "earlier_review": "P306",
+      "distinct_issue": "bounded phoneme-token normalization",
+      "decision": "accepted",
+      "production_source_paths": [
+        "phone/static/api-shim.js"
+      ],
+      "source_hunks": [
+        "@@ -6 +6,6 @@ Object.entries({stop:\"B D G P T K\",fric:\"V DH Z ZH F TH S SH HH\",aff:\"CH JH\",nas"
+      ],
+      "evidence": [
+        {
+          "path": "docs/phoneme-fastpath-offline-p308.json",
+          "sha256": "c269cdd6eb873d4365c0dd6acff26836854734bf632a2efe9c0ac83c0a3c7eda"
+        }
+      ]
+    },
+    {
+      "revision": "P315",
+      "commit": "66e4a75c83be1e37dd896bd55cf1944e6004835a",
+      "earlier_review": "P306",
+      "distinct_issue": "close-coda score allocation reduction",
+      "decision": "accepted",
+      "production_source_paths": [
+        "phone/static/api-shim.js"
+      ],
+      "source_hunks": [
+        "@@ -36,3 +36,12 @@ function closeCodaScore(a,b){",
+        "@@ -40,3 +49,7 @@ function closeCodaScore(a,b){"
+      ],
+      "evidence": [
+        {
+          "path": "docs/coda-allocation-micro-p315.json",
+          "sha256": "6a60883f6982bad0087ee4779861ca081cbb7eb88a096667fc4391ed2e084655"
+        },
+        {
+          "path": "docs/coda-allocation-offline-p315.json",
+          "sha256": "7c2fa823036b0b221049c341e3d1005d2dcb101d690b7f4cedc03137547c4750"
+        }
+      ]
+    },
+    {
+      "revision": "P316",
+      "commit": "a88acb8e3c09ceb82d06f74540fd3c7107992875",
+      "earlier_review": "P306",
+      "distinct_issue": "single-pass rhyme key construction",
+      "decision": "accepted",
+      "production_source_paths": [
+        "phone/static/api-shim.js"
+      ],
+      "source_hunks": [
+        "@@ -14,3 +14,15 @@ function tail(ph){for(const m of[\"1\",\"2\"]){let i=-1;ph.forEach((p,j)=>{if(p.ends"
+      ],
+      "evidence": [
+        {
+          "path": "docs/key-allocation-micro-p316.json",
+          "sha256": "b28c59ec0af2e89da16f2b2efeebe429acf78ce1010c1036cda51a57aa6221a8"
+        },
+        {
+          "path": "docs/key-allocation-offline-p316.json",
+          "sha256": "dd64a9323ad156fe18381458069da11fe94fc539161ef522e09fa7ce98e1ed72"
+        }
+      ]
+    },
+    {
+      "revision": "P317",
+      "commit": "83490cf6f9f3176889ff05f417f6ecda8b2641fe",
+      "earlier_review": "P271/P272/P273/P278",
+      "distinct_issue": "dictionary decode/stress traversal fusion",
+      "decision": "accepted",
+      "production_source_paths": [
+        "phone/static/api-shim.js"
+      ],
+      "source_hunks": [
+        "@@ -158,5 +157,0 @@ async function buildDictionary(){",
+        "@@ -228 +223 @@ async function buildDictionary(){",
+        "@@ -230,2 +225,2 @@ async function buildDictionary(){",
+        "@@ -233,2 +228,4 @@ async function buildDictionary(){"
+      ],
+      "evidence": [
+        {
+          "path": "docs/fused-decode-fingerprint-p317.json",
+          "sha256": "922ceb9dd6eac752483d551bce482b50ded6230a5e41c09f450d65519e663a01"
+        },
+        {
+          "path": "docs/fused-decode-phases-p317.json",
+          "sha256": "a31871dddfb15ed261d5cb88e7241fef7489539cedc212b4213670e4c346de03"
+        }
+      ]
+    },
+    {
+      "revision": "P325",
+      "commit": "b55a555d063d21558b3c2e242b0a3e97bfe558d2",
+      "earlier_review": "P213/P260",
+      "distinct_issue": "explicit tab/detail selector state",
+      "decision": "rejected",
+      "production_source_paths": [],
+      "source_hunks": [],
+      "evidence": [
+        {
+          "path": "docs/scroll-explicit-state-baseline-p325.json",
+          "sha256": "31be0031c6f9b8425f655bfea7b1532a9436350e5373c8fcf915026fdd9d55d3"
+        },
+        {
+          "path": "docs/scroll-explicit-state-candidate-p325.json",
+          "sha256": "ba3d33902b77ad1d9f8b307d146b65838b30ea23b5f959c20c8be5ee76d64cf4"
+        }
+      ]
+    }
+  ],
+  "final_gates_retained": [
+    "7.19",
+    "10.3",
+    "10.4",
+    "10.5",
+    "17.14"
+  ],
+  "checkpoint_header_was_stale_p212": true,
+  "previous_head": "f653627cac0d8fe62ce4718b1a9db7a94b3beaa4"
+}

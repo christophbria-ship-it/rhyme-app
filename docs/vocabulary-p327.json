@@ -1,0 +1,222 @@
+{
+  "total_words": 251515,
+  "unchanged_records": 251499,
+  "unchanged_index_fields": [
+    "words",
+    "idx",
+    "suffix",
+    "assonsig"
+  ],
+  "before_pos_counts": {
+    "n": 59479,
+    "adv": 2804,
+    "v": 21418,
+    "adj": 18093,
+    "interj": 46,
+    "conj": 1,
+    "prep": 2
+  },
+  "after_pos_counts": {
+    "n": 59479,
+    "adv": 2804,
+    "v": 21418,
+    "adj": 18093,
+    "prep": 11,
+    "interj": 46,
+    "conj": 10
+  },
+  "changed": [
+    {
+      "word": "against",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "AH0 G EH1 N S T",
+        "AH0 G EY1 N S T"
+      ],
+      "frequency": 5.68
+    },
+    {
+      "word": "among",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "AH0 M AH1 NG"
+      ],
+      "frequency": 5.31
+    },
+    {
+      "word": "and",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "AH0 N D",
+        "AE1 N D"
+      ],
+      "frequency": 7.41
+    },
+    {
+      "word": "because",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "B IH0 K AO1 Z",
+        "B IH0 K AH1 Z",
+        "B IH0 K AA1 Z",
+        "B IH0 K AH0 Z"
+      ],
+      "frequency": 6.03
+    },
+    {
+      "word": "during",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "D UH1 R IH0 NG",
+        "D Y UH1 R IH0 NG",
+        "D ER1 IH0 NG"
+      ],
+      "frequency": 5.72
+    },
+    {
+      "word": "from",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "F R AH1 M"
+      ],
+      "frequency": 6.63
+    },
+    {
+      "word": "if",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "IH1 F",
+        "IH0 F"
+      ],
+      "frequency": 6.47
+    },
+    {
+      "word": "nor",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "N AO1 R"
+      ],
+      "frequency": 4.78
+    },
+    {
+      "word": "since",
+      "before": [],
+      "after": [
+        "conj",
+        "prep"
+      ],
+      "readings": [
+        "S IH1 N S"
+      ],
+      "frequency": 5.75
+    },
+    {
+      "word": "unless",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "AH0 N L EH1 S"
+      ],
+      "frequency": 4.98
+    },
+    {
+      "word": "until",
+      "before": [],
+      "after": [
+        "conj",
+        "prep"
+      ],
+      "readings": [
+        "AH0 N T IH1 L"
+      ],
+      "frequency": 5.61
+    },
+    {
+      "word": "upon",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "AH0 P AA1 N"
+      ],
+      "frequency": 5.12
+    },
+    {
+      "word": "whereas",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "W EH0 R AE1 Z",
+        "HH W EH0 R AE1 Z"
+      ],
+      "frequency": 4.41
+    },
+    {
+      "word": "whether",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "W EH1 DH ER0",
+        "HH W EH1 DH ER0"
+      ],
+      "frequency": 5.32
+    },
+    {
+      "word": "with",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "W IH1 DH",
+        "W IH1 TH",
+        "W IH0 TH",
+        "W IH0 DH"
+      ],
+      "frequency": 6.85
+    },
+    {
+      "word": "without",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "W IH0 TH AW1 T",
+        "W IH0 DH AW1 T"
+      ],
+      "frequency": 5.69
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "parent": "5ad708525afef2ba78b1f3455d63ea1172189aac",
+  "entries": {
+    "admin": {
+      "phones": "AE1 D M IH0 N",
+      "pos": [
+        "n",
+        "adj"
+      ],
+      "register": "Informal English",
+      "meaning": "Administration, an administrator, or relating to administrative work.",
+      "source": "Cambridge Dictionary; unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/admin"
+    },
+    "admins": {
+      "phones": "AH0 D M IH1 N Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Informal English",
+      "meaning": "Plural of admin in the sense of an administrator.",
+      "source": "Cambridge Dictionary (plural in usage example); unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/admin",
+      "alternate_phones": [
+        "AE1 D M IH0 N Z"
+      ]
+    },
+    "reperfusion": {
+      "phones": "R EH2 P ER0 F Y UW1 ZH AH0 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Medical term",
+      "meaning": "Restoration of circulation to tissue after its blood supply was interrupted.",
+      "source": "Cambridge Dictionary; unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/reperfusion"
+    },
+    "reconnect": {
+      "phones": "R IY0 K AH0 N EH1 K T",
+      "pos": [
+        "v"
+      ],
+      "register": "General English",
+      "meaning": "To establish contact or a connection again.",
+      "source": "Cambridge Dictionary; unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/reconnect"
+    },
+    "reconnects": {
+      "phones": "R IY0 K AH0 N EH1 K T S",
+      "pos": [
+        "v"
+      ],
+      "register": "General English",
+      "meaning": "Third-person singular of reconnect.",
+      "source": "Cambridge Dictionary (regular verb inflection); unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/reconnect"
+    },
+    "whereby": {
+      "phones": "W EH0 R B AY1",
+      "pos": [
+        "adv",
+        "conj"
+      ],
+      "register": "General English",
+      "meaning": "By means of which something happens.",
+      "source": "Cambridge Dictionary; unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/whereby",
+      "alternate_phones": [
+        "HH W EH0 R B AY1"
+      ]
+    },
+    "drive-by": {
+      "phones": "D R AY1 V B AY1",
+      "pos": [
+        "n",
+        "adj"
+      ],
+      "register": "General English",
+      "meaning": "An incident involving a passing vehicle; also describing a hurried or fleeting action.",
+      "source": "Cambridge Dictionary; unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/drive-by"
+    },
+    "criss-cross": {
+      "phones": "K R IH1 S K R AO1 S",
+      "pos": [
+        "adj",
+        "adv",
+        "n",
+        "v"
+      ],
+      "register": "General English",
+      "meaning": "Intersecting repeatedly, in intersecting directions, or an intersecting pattern.",
+      "source": "Collins (explicit variant of crisscross); WordNet closed spelling all four tags; unchanged CMUdict readings",
+      "url": "https://www.collinsdictionary.com/dictionary/english/criss-cross"
+    },
+    "bake-offs": {
+      "phones": "B EY1 K AO1 F S",
+      "pos": [
+        "n"
+      ],
+      "register": "General English",
+      "meaning": "Plural of bake-off, a competitive baking event.",
+      "source": "Cambridge Dictionary (generic bakeoff, hyphenated variant and regular plural); unchanged CMUdict readings",
+      "url": "https://dictionary.cambridge.org/dictionary/english/bakeoff"
+    },
+    "get-well": {
+      "phones": "G EH1 T W EH1 L",
+      "pos": [
+        "adj"
+      ],
+      "register": "General English",
+      "meaning": "Expressing hope for recovery from illness.",
+      "source": "Collins Dictionary; unchanged CMUdict readings",
+      "url": "https://www.collinsdictionary.com/dictionary/english/get-well",
+      "alternate_phones": [
+        "G EH1 T HH W EH1 L"
+      ]
+    }
+  },
+  "source_sha256": {
+    "data/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "data/wordnet/index.adj": "42f58dda2c7cff66eb8fa55ba62e0a873a9b3f43c878e8201108f5dab6dcff28",
+    "data/wordnet/index.adv": "6f5465ed5758fe9c8a2f7ec17b1300f3aa875756c70ff7cba162f7e71bcf88ea",
+    "data/wordnet/index.noun": "a490d99d93d017bf4822fe2f0ffa51fd73911ce271dc7535fade21f8814b5a04",
+    "data/wordnet/index.verb": "c7c79b558d787f1e31c6f8b3eeadb8fcbb26a64545ecc1241e21d9b61f95ee8e"
+  },
+  "notes": "All exact existing CMUdict readings retained in their original order. The inflected entries are directly attested or regular grammar; neither spelling nor stress is normalized. Closed-spelling crisscross has all four WordNet tags and Collins identifies the two as variants. Only POS and documented sense metadata are intended to change."
+}

@@ -1,0 +1,494 @@
+{
+  "parent": "a0e78d0191614dc108b8752825fac668d977a7e8",
+  "entries": {
+    "rangel": {
+      "phones": "R AE1 N JH EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Rangel",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "medrano": {
+      "phones": "M EH0 D R AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Medrano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "zambrano": {
+      "phones": "Z AA0 M B R AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Zambrano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "alternate_phones": [
+        "Z AE2 M B R AE1 N OW0"
+      ]
+    },
+    "morrell": {
+      "phones": "M AO0 R EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Morrell",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "tyrrell": {
+      "phones": "T AY2 R EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Tyrrell",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "collette": {
+      "phones": "K AH0 L EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Collette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "gargano": {
+      "phones": "G AA0 R G AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Gargano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "nakano": {
+      "phones": "N AA0 K AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Nakano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "hirano": {
+      "phones": "HH IH0 R AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Hirano",
+      "names_only": true,
+      "meaning": "A recorded surname.",
+      "source": "CMUdict; U.S. Census Bureau 2020 Census frequently occurring last names",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html"
+    },
+    "odette": {
+      "phones": "OW2 D EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Odette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "paulette": {
+      "phones": "P AO0 L EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Paulette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "noelle": {
+      "phones": "N OW0 EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Noelle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "giselle": {
+      "phones": "ZH IH0 S EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Giselle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "ayako": {
+      "phones": "AH0 Y AA1 K OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Ayako",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "masako": {
+      "phones": "M AH0 S AA1 K OW2",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Masako",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "gaetano": {
+      "phones": "G AY0 T AA1 N OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Gaetano",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "daniele": {
+      "phones": "D AE0 N Y EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Daniele",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "fayette": {
+      "phones": "F EY1 EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Fayette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "cordell": {
+      "phones": "K AO2 R D EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Cordell",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    }
+  },
+  "name_attestations": {
+    "rangel": {
+      "census": {
+        "name": "RANGEL",
+        "rank": 589,
+        "count": 55758
+      },
+      "ssa": {
+        "name": "Rangel",
+        "count": 119,
+        "years": [
+          1971,
+          2021,
+          20
+        ]
+      }
+    },
+    "medrano": {
+      "census": {
+        "name": "MEDRANO",
+        "rank": 849,
+        "count": 39831
+      },
+      "ssa": null
+    },
+    "zambrano": {
+      "census": {
+        "name": "ZAMBRANO",
+        "rank": 1988,
+        "count": 17711
+      },
+      "ssa": null
+    },
+    "morrell": {
+      "census": {
+        "name": "MORRELL",
+        "rank": 3222,
+        "count": 10920
+      },
+      "ssa": {
+        "name": "Morrell",
+        "count": 692,
+        "years": [
+          1914,
+          2017,
+          83
+        ]
+      }
+    },
+    "tyrrell": {
+      "census": {
+        "name": "TYRRELL",
+        "rank": 5973,
+        "count": 5549
+      },
+      "ssa": {
+        "name": "Tyrrell",
+        "count": 668,
+        "years": [
+          1940,
+          2023,
+          49
+        ]
+      }
+    },
+    "collette": {
+      "census": {
+        "name": "COLLETTE",
+        "rank": 6816,
+        "count": 4748
+      },
+      "ssa": {
+        "name": "Collette",
+        "count": 7672,
+        "years": [
+          1898,
+          2025,
+          117
+        ]
+      }
+    },
+    "gargano": {
+      "census": {
+        "name": "GARGANO",
+        "rank": 12164,
+        "count": 2445
+      },
+      "ssa": null
+    },
+    "nakano": {
+      "census": {
+        "name": "NAKANO",
+        "rank": 14998,
+        "count": 1892
+      },
+      "ssa": null
+    },
+    "hirano": {
+      "census": {
+        "name": "HIRANO",
+        "rank": 25954,
+        "count": 993
+      },
+      "ssa": null
+    },
+    "odette": {
+      "census": {
+        "name": "ODETTE",
+        "rank": 26940,
+        "count": 951
+      },
+      "ssa": {
+        "name": "Odette",
+        "count": 4239,
+        "years": [
+          1894,
+          2025,
+          129
+        ]
+      }
+    },
+    "paulette": {
+      "census": {
+        "name": "PAULETTE",
+        "rank": 29195,
+        "count": 864
+      },
+      "ssa": {
+        "name": "Paulette",
+        "count": 47152,
+        "years": [
+          1907,
+          2025,
+          114
+        ]
+      }
+    },
+    "noelle": {
+      "census": {
+        "name": "NOELLE",
+        "rank": 69958,
+        "count": 302
+      },
+      "ssa": {
+        "name": "Noelle",
+        "count": 44572,
+        "years": [
+          1927,
+          2025,
+          96
+        ]
+      }
+    },
+    "giselle": {
+      "census": null,
+      "ssa": {
+        "name": "Giselle",
+        "count": 50230,
+        "years": [
+          1949,
+          2025,
+          76
+        ]
+      }
+    },
+    "ayako": {
+      "census": null,
+      "ssa": {
+        "name": "Ayako",
+        "count": 543,
+        "years": [
+          1908,
+          2019,
+          48
+        ]
+      }
+    },
+    "masako": {
+      "census": null,
+      "ssa": {
+        "name": "Masako",
+        "count": 821,
+        "years": [
+          1909,
+          1993,
+          33
+        ]
+      }
+    },
+    "gaetano": {
+      "census": {
+        "name": "GAETANO",
+        "rank": 22534,
+        "count": 1170
+      },
+      "ssa": {
+        "name": "Gaetano",
+        "count": 3861,
+        "years": [
+          1904,
+          2025,
+          121
+        ]
+      }
+    },
+    "daniele": {
+      "census": {
+        "name": "DANIELE",
+        "rank": 16766,
+        "count": 1657
+      },
+      "ssa": {
+        "name": "Daniele",
+        "count": 4344,
+        "years": [
+          1952,
+          2025,
+          69
+        ]
+      }
+    },
+    "fayette": {
+      "census": {
+        "name": "FAYETTE",
+        "rank": 36981,
+        "count": 649
+      },
+      "ssa": {
+        "name": "Fayette",
+        "count": 1022,
+        "years": [
+          1880,
+          2022,
+          81
+        ]
+      }
+    },
+    "cordell": {
+      "census": {
+        "name": "CORDELL",
+        "rank": 4011,
+        "count": 8592
+      },
+      "ssa": {
+        "name": "Cordell",
+        "count": 10988,
+        "years": [
+          1903,
+          2025,
+          118
+        ]
+      }
+    }
+  },
+  "census_source_sha256": "2e773c7edd934bb340b09be46e5d991b74a65cd63f547c94f80b6e233db462b3",
+  "ssa_source_sha256": "cd78e975ed7bb358e018dd62fbe14ced89295e9581c49172ca4eedcb011b3724",
+  "cmudict_sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+  "review_scope": "19 exact existing unclassified proper-name candidates; preserve all existing CMUdict readings; named matches remain opt-in. Census and SSA name tables are not evidence that every matching spelling is proper-only. Held ambiguous common/foreign forms, including surname matches hurtado and furtado, and all earlier held names/ordinary words."
+}

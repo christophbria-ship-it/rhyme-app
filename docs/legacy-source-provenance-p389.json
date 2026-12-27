@@ -1,0 +1,50 @@
+{
+  "source_date": "2026-12-25",
+  "scope": "Recover matching origin and repository redistribution notices for two stored legacy inputs, not original historical download revision or global licensing certification. They remain excluded from the runtime site.",
+  "files": {
+    "data/ipa_en_US.txt": {
+      "bytes": 3180267,
+      "lines": 125927,
+      "sha256": "2af6f154a5c363275f052d1f85acedef38ed185ca9745aa4314be77f6b70de67",
+      "upstream_sha256": "2af6f154a5c363275f052d1f85acedef38ed185ca9745aa4314be77f6b70de67",
+      "upstream": "https://github.com/open-dict-data/ipa-dict/blob/972cd67dd5f96bc5660e28070cde26e3928abcd7/data/en_US.txt",
+      "source_commit": "972cd67dd5f96bc5660e28070cde26e3928abcd7",
+      "readme": "https://github.com/open-dict-data/ipa-dict/blob/972cd67dd5f96bc5660e28070cde26e3928abcd7/README.md",
+      "readme_sha256": "7251a8159f6d1d1a981ae5e79e616e3c7181950c1b6023042a727056a47e87a0",
+      "declared_terms": "MIT; source README attributes the US data to modified cmudict-ipa and syllabify, with third-party source terms retained."
+    },
+    "data/freq.txt": {
+      "bytes": 622749,
+      "lines": 50000,
+      "sha256": "5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458",
+      "upstream_sha256": "5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458",
+      "upstream": "https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/en/en_50k.txt",
+      "source_commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+      "readme": "https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "readme_sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710",
+      "declared_terms": "CC BY-SA 4.0 for content; upstream generator software separately MIT. 2018 OpenSubtitles-based frequency list. No modifications to the stored data."
+    }
+  },
+  "notice_hashes": {
+    "data/IPA-DICT-LICENSE.txt": "2c6a7e4c71f834a8fc0114fa4f65ca85e80bc4b4dc7ed08746963a09a7b0d177",
+    "data/CMUDICT-IPA-LICENSE.txt": "a504bede5a50d1ac19c38984d9bb33371927f72e714946a963bf40bb2de21188",
+    "data/SYLLABIFY-NOTICE.txt": "20318769d8694a14abb3b5c0f98ddd49105a22c9a38e75a2889da9f1bd08f737"
+  },
+  "underlying_refs": {
+    "ipa_dict_license": "https://github.com/open-dict-data/ipa-dict/blob/972cd67dd5f96bc5660e28070cde26e3928abcd7/LICENSE",
+    "cmudict_ipa_license": "https://github.com/lingz/cmudict-ipa/blob/629483e9a7fa5b9ff11bb83e3fda6dcc25c5c511/LICENSE",
+    "syllabify_header": "https://github.com/kylebgorman/syllabify/blob/d816db784436e9de87ec1ef9bd11b8e229853710/syllabify.py#L2-L21",
+    "syllabify_source_sha256": "a9b35ed0bf2c1ef0b51396e9f6eb000904095b6cbac728f17dad6ad7663a96d6",
+    "freq_code_license_sha256": "e08d916cc953f85f7dfa0df530f6d7931f14ce804d053602662d8649b5fac829",
+    "freq_content_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "freq_corpus_source": "https://opus.nlpl.eu/OpenSubtitles2018.php"
+  },
+  "not_original_revision_claim": true,
+  "parent": "ce2bd86e4b54ea09adfb65a7609ee0e9d2a8a4dc",
+  "runtime_verified": {
+    "asset_count": 286,
+    "all_sha256_identical": true,
+    "assets_exclude_legacy_data_and_notices": true,
+    "focused_core_tests_passed": 8
+  }
+}

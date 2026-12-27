@@ -1,0 +1,2778 @@
+{
+  "browser": "158.0.8127.0",
+  "protocol": "Paired current compact format, alternating order, 4x host CPU, 360px actual offline UI after controller/dictionary ready; same path for both. Exact API response digests run later at normal CPU. Two animation frames are a paint opportunity, not native display latency.",
+  "rows": [
+    {
+      "trial": 1,
+      "variant": "baseline",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 242.6,
+          "visible_rows": 32,
+          "frame_ms": 265.9,
+          "engine_ms": 132.7,
+          "ui_residual_ms": 109.9
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 247.5,
+          "visible_rows": 32,
+          "frame_ms": 271.1,
+          "engine_ms": 122.1,
+          "ui_residual_ms": 125.4
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 212.1,
+          "visible_rows": 32,
+          "frame_ms": 240,
+          "engine_ms": 103.1,
+          "ui_residual_ms": 109.0
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 216.3,
+          "visible_rows": 32,
+          "frame_ms": 232.9,
+          "engine_ms": 72.5,
+          "ui_residual_ms": 143.8
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 129.3,
+          "visible_rows": 32,
+          "frame_ms": 147.6,
+          "engine_ms": 60.1,
+          "ui_residual_ms": 69.2
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 145.7,
+          "visible_rows": 32,
+          "frame_ms": 160.6,
+          "engine_ms": 63.7,
+          "ui_residual_ms": 82.0
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 269,
+          "visible_rows": 32,
+          "frame_ms": 299.1,
+          "engine_ms": 121.8,
+          "ui_residual_ms": 147.2
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 345.9,
+          "visible_rows": 18,
+          "frame_ms": 422.4,
+          "engine_ms": 224.3,
+          "ui_residual_ms": 121.6
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 261.1,
+          "visible_rows": 32,
+          "frame_ms": 289.1,
+          "engine_ms": 130.8,
+          "ui_residual_ms": 130.3
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 222.8,
+          "visible_rows": 32,
+          "frame_ms": 267.9,
+          "engine_ms": 46,
+          "ui_residual_ms": 176.8
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 215.5,
+          "visible_rows": 32,
+          "frame_ms": 251.7,
+          "engine_ms": 97.7,
+          "ui_residual_ms": 117.8
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 839.4,
+          "visible_rows": 17,
+          "frame_ms": 865.2,
+          "engine_ms": 723.2,
+          "ui_residual_ms": 116.2
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 466.7,
+          "visible_rows": 6,
+          "frame_ms": 485.4,
+          "engine_ms": 415.6,
+          "ui_residual_ms": 51.1
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 157.8,
+          "visible_rows": 32,
+          "frame_ms": 181.2,
+          "engine_ms": 74.4,
+          "ui_residual_ms": 83.4
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 169.6,
+          "visible_rows": 32,
+          "frame_ms": 191.6,
+          "engine_ms": 70.5,
+          "ui_residual_ms": 99.1
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 29.7,
+          "visible_rows": 0,
+          "frame_ms": 54,
+          "engine_ms": 11.6,
+          "ui_residual_ms": 18.1
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 232.7,
+          "p95_ms": 839.4,
+          "max_ms": 839.4,
+          "over_100_ms": 12,
+          "frame_proxy_p95_ms": 865.2
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 219.55,
+          "p95_ms": 839.4,
+          "max_ms": 839.4,
+          "over_100_ms": 15,
+          "frame_proxy_p95_ms": 865.2
+        }
+      },
+      "response_digests": [
+        {
+          "case": [
+            "forget",
+            {}
+          ],
+          "count": 292,
+          "sha256": "1a31170e9ea350a93c082f630b169c6ff7b3578692d68bdfc456da9b8af23608"
+        },
+        {
+          "case": [
+            "night",
+            {}
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "break",
+            {}
+          ],
+          "count": 98,
+          "sha256": "5ac051e75901a21a551fbc6bcdf509278ebd983c74beff8ba2b634f1c11099ba"
+        },
+        {
+          "case": [
+            "fields",
+            {}
+          ],
+          "count": 58,
+          "sha256": "70b5ccc9aa1895c3ff1873d49e6f14317f6a9ed1064d822bcbde0aef55d83bb9"
+        },
+        {
+          "case": [
+            "tickets",
+            {}
+          ],
+          "count": 17,
+          "sha256": "bf70e3f9cfd25aef2d6a6be4b1e7bbcf62d5771fdd542c7792817c32d875a545"
+        },
+        {
+          "case": [
+            "motion",
+            {}
+          ],
+          "count": 18,
+          "sha256": "ee8a24d473e91ced1be677666c4efd1c4b65a82e5a46199e5866e7e69deb617b"
+        },
+        {
+          "case": [
+            "light",
+            {}
+          ],
+          "count": 359,
+          "sha256": "c5333a644a3630ba0770ea78cb68cbff474386f4c4ac6f096ed7b7095b661a3f"
+        },
+        {
+          "case": [
+            "running",
+            {}
+          ],
+          "count": 41,
+          "sha256": "71ad88dbab1250b257776e8578062e4cfe182d90b82f8414ad761e0937247948"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 0
+            }
+          ],
+          "count": 111,
+          "sha256": "391aaddef9919375e6defad0162523470cd4bf95153a4f66e1f332f1960a0842"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 100
+            }
+          ],
+          "count": 3958,
+          "sha256": "0a6cb01e4d1c324ff4821b12e2d75ea232a7ea67b663e225f3299f0b445a7811"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "names": true
+            }
+          ],
+          "count": 314,
+          "sha256": "ddc8921dc56ce6d84746da101ff0b761e10efb41ce106872afb2d85acb6a46fb"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "kind": "Phrases",
+              "range": 0
+            }
+          ],
+          "count": 34,
+          "sha256": "2e9f88257c958a22516a7045a28a9493ad43cdbd723bb63aa2c1e6516cc9b3b6"
+        },
+        {
+          "case": [
+            "warmongering",
+            {
+              "focus": "Vowel echoes",
+              "accent": "North"
+            }
+          ],
+          "count": 535,
+          "sha256": "ccd14946acf70bd45aafde804c3d330e16061a4592720decb0bd38a1199f8872"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Vowel echoes",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 1,
+          "sha256": "28d6df2b1b6642d950ecb76c39d45198d89de9e5530985e895d7e8311a11c1d6"
+        },
+        {
+          "case": [
+            "door hinge",
+            {
+              "focus": "End rhyme",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 6,
+          "sha256": "e1b5e41fa05817ca2b5b56b91a46581e4cacbb96b5dc7c7369d977da273eef05"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "accent": "Merged",
+              "range": 100
+            }
+          ],
+          "count": 2450,
+          "sha256": "62f7a090ddc81f4e6dc4e308a04b7e128b18b91d89fca5d3e7761c99e28777b5"
+        },
+        {
+          "case": [
+            "love",
+            {
+              "focus": "Embedded",
+              "range": 100
+            }
+          ],
+          "count": 1088,
+          "sha256": "6e985f8eb7ff9e013747c76be5824ba04aebddf1773d41f244af2c51365d2d76"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Beginning",
+              "range": 0
+            }
+          ],
+          "count": 6400,
+          "sha256": "fdfb248e31a5fdde2069b8afd41d188190d0892d1e3faf20f7b52ecbe08b6191"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Singing"
+            }
+          ],
+          "count": 11606,
+          "sha256": "e2d80d5623ccbc089660370e6bf3a9b72b085f9a29b8a92918bdf6c0ab9bceb6"
+        },
+        {
+          "case": [
+            "row",
+            {
+              "pron": "1",
+              "range": 0
+            }
+          ],
+          "count": 43,
+          "sha256": "d9e3c6e3c2a23284d015270ef27d6e067f3063357afe6d3db405a3a582a151a3"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "endingSize": "1",
+              "range": 24
+            }
+          ],
+          "count": 256,
+          "sha256": "dbb202b2a7dd1a03f2af8be122d1b7c4825827178d5cfe98e43cc314dd658682"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "theme": "love",
+              "only": true
+            }
+          ],
+          "count": 27,
+          "sha256": "6c48e916dd285ee79cdd43c5b786267d6a2524d522637abf856d267967f99918"
+        },
+        {
+          "case": [
+            "near",
+            {
+              "accent": "Nonrhotic",
+              "range": 100
+            }
+          ],
+          "count": 1886,
+          "sha256": "030c1ae9bd9210c108dbbea69dd6bff1feda975aa5d8d9df7c6d835edb950ac5"
+        },
+        {
+          "case": [
+            "hello world",
+            {
+              "kind": "My lyric lines",
+              "lyrics": "Little world\nA cold world",
+              "range": 100
+            }
+          ],
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Pararhyme",
+              "range": 100
+            }
+          ],
+          "count": 10,
+          "sha256": "9d275eeb426cd232ce1689b4a4177989004a23eb41b5519b5c8baecfad54d702"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "mode": "Rhymes and related words",
+              "range": 24
+            }
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "sort": "alpha",
+              "range": 24
+            }
+          ],
+          "count": 128,
+          "sha256": "c45d799d5c57b7eec156b82f979b5ea88c6fbcb3428369c49b0b726173b72df0"
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "variant": "candidate",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 206.9,
+          "visible_rows": 32,
+          "frame_ms": 230.9,
+          "engine_ms": 43.3,
+          "ui_residual_ms": 163.6
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 141.6,
+          "visible_rows": 32,
+          "frame_ms": 149.3,
+          "engine_ms": 90.8,
+          "ui_residual_ms": 50.8
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 127.2,
+          "visible_rows": 32,
+          "frame_ms": 139.3,
+          "engine_ms": 70.5,
+          "ui_residual_ms": 56.7
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 95.5,
+          "visible_rows": 32,
+          "frame_ms": 108.8,
+          "engine_ms": 43.5,
+          "ui_residual_ms": 52.0
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 85.4,
+          "visible_rows": 32,
+          "frame_ms": 95.8,
+          "engine_ms": 25.6,
+          "ui_residual_ms": 59.8
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 90.4,
+          "visible_rows": 32,
+          "frame_ms": 105.4,
+          "engine_ms": 41.2,
+          "ui_residual_ms": 49.2
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 102.9,
+          "visible_rows": 32,
+          "frame_ms": 118.6,
+          "engine_ms": 45.7,
+          "ui_residual_ms": 57.2
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 140.8,
+          "visible_rows": 18,
+          "frame_ms": 153.2,
+          "engine_ms": 99.1,
+          "ui_residual_ms": 41.7
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 86,
+          "visible_rows": 32,
+          "frame_ms": 102.5,
+          "engine_ms": 33.4,
+          "ui_residual_ms": 52.6
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 75.5,
+          "visible_rows": 32,
+          "frame_ms": 100.5,
+          "engine_ms": 24,
+          "ui_residual_ms": 51.5
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 114.9,
+          "visible_rows": 32,
+          "frame_ms": 130.3,
+          "engine_ms": 44.4,
+          "ui_residual_ms": 70.5
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 198.5,
+          "visible_rows": 17,
+          "frame_ms": 211.9,
+          "engine_ms": 158.1,
+          "ui_residual_ms": 40.4
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 640.4,
+          "visible_rows": 6,
+          "frame_ms": 649.7,
+          "engine_ms": 357.9,
+          "ui_residual_ms": 282.5
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 89.9,
+          "visible_rows": 32,
+          "frame_ms": 112.4,
+          "engine_ms": 46.5,
+          "ui_residual_ms": 43.4
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 102.2,
+          "visible_rows": 32,
+          "frame_ms": 116.5,
+          "engine_ms": 49.2,
+          "ui_residual_ms": 53.0
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 21.2,
+          "visible_rows": 0,
+          "frame_ms": 31.2,
+          "engine_ms": 4.7,
+          "ui_residual_ms": 16.5
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 108.9,
+          "p95_ms": 206.9,
+          "max_ms": 206.9,
+          "over_100_ms": 7,
+          "frame_proxy_p95_ms": 230.9
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 102.55,
+          "p95_ms": 640.4,
+          "max_ms": 640.4,
+          "over_100_ms": 9,
+          "frame_proxy_p95_ms": 649.7
+        }
+      },
+      "response_digests": [
+        {
+          "case": [
+            "forget",
+            {}
+          ],
+          "count": 292,
+          "sha256": "1a31170e9ea350a93c082f630b169c6ff7b3578692d68bdfc456da9b8af23608"
+        },
+        {
+          "case": [
+            "night",
+            {}
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "break",
+            {}
+          ],
+          "count": 98,
+          "sha256": "5ac051e75901a21a551fbc6bcdf509278ebd983c74beff8ba2b634f1c11099ba"
+        },
+        {
+          "case": [
+            "fields",
+            {}
+          ],
+          "count": 58,
+          "sha256": "70b5ccc9aa1895c3ff1873d49e6f14317f6a9ed1064d822bcbde0aef55d83bb9"
+        },
+        {
+          "case": [
+            "tickets",
+            {}
+          ],
+          "count": 17,
+          "sha256": "bf70e3f9cfd25aef2d6a6be4b1e7bbcf62d5771fdd542c7792817c32d875a545"
+        },
+        {
+          "case": [
+            "motion",
+            {}
+          ],
+          "count": 18,
+          "sha256": "ee8a24d473e91ced1be677666c4efd1c4b65a82e5a46199e5866e7e69deb617b"
+        },
+        {
+          "case": [
+            "light",
+            {}
+          ],
+          "count": 359,
+          "sha256": "c5333a644a3630ba0770ea78cb68cbff474386f4c4ac6f096ed7b7095b661a3f"
+        },
+        {
+          "case": [
+            "running",
+            {}
+          ],
+          "count": 41,
+          "sha256": "71ad88dbab1250b257776e8578062e4cfe182d90b82f8414ad761e0937247948"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 0
+            }
+          ],
+          "count": 111,
+          "sha256": "391aaddef9919375e6defad0162523470cd4bf95153a4f66e1f332f1960a0842"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 100
+            }
+          ],
+          "count": 3958,
+          "sha256": "0a6cb01e4d1c324ff4821b12e2d75ea232a7ea67b663e225f3299f0b445a7811"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "names": true
+            }
+          ],
+          "count": 314,
+          "sha256": "ddc8921dc56ce6d84746da101ff0b761e10efb41ce106872afb2d85acb6a46fb"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "kind": "Phrases",
+              "range": 0
+            }
+          ],
+          "count": 34,
+          "sha256": "2e9f88257c958a22516a7045a28a9493ad43cdbd723bb63aa2c1e6516cc9b3b6"
+        },
+        {
+          "case": [
+            "warmongering",
+            {
+              "focus": "Vowel echoes",
+              "accent": "North"
+            }
+          ],
+          "count": 535,
+          "sha256": "ccd14946acf70bd45aafde804c3d330e16061a4592720decb0bd38a1199f8872"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Vowel echoes",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 1,
+          "sha256": "28d6df2b1b6642d950ecb76c39d45198d89de9e5530985e895d7e8311a11c1d6"
+        },
+        {
+          "case": [
+            "door hinge",
+            {
+              "focus": "End rhyme",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 6,
+          "sha256": "e1b5e41fa05817ca2b5b56b91a46581e4cacbb96b5dc7c7369d977da273eef05"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "accent": "Merged",
+              "range": 100
+            }
+          ],
+          "count": 2450,
+          "sha256": "62f7a090ddc81f4e6dc4e308a04b7e128b18b91d89fca5d3e7761c99e28777b5"
+        },
+        {
+          "case": [
+            "love",
+            {
+              "focus": "Embedded",
+              "range": 100
+            }
+          ],
+          "count": 1088,
+          "sha256": "6e985f8eb7ff9e013747c76be5824ba04aebddf1773d41f244af2c51365d2d76"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Beginning",
+              "range": 0
+            }
+          ],
+          "count": 6400,
+          "sha256": "fdfb248e31a5fdde2069b8afd41d188190d0892d1e3faf20f7b52ecbe08b6191"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Singing"
+            }
+          ],
+          "count": 11606,
+          "sha256": "e2d80d5623ccbc089660370e6bf3a9b72b085f9a29b8a92918bdf6c0ab9bceb6"
+        },
+        {
+          "case": [
+            "row",
+            {
+              "pron": "1",
+              "range": 0
+            }
+          ],
+          "count": 43,
+          "sha256": "d9e3c6e3c2a23284d015270ef27d6e067f3063357afe6d3db405a3a582a151a3"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "endingSize": "1",
+              "range": 24
+            }
+          ],
+          "count": 256,
+          "sha256": "dbb202b2a7dd1a03f2af8be122d1b7c4825827178d5cfe98e43cc314dd658682"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "theme": "love",
+              "only": true
+            }
+          ],
+          "count": 27,
+          "sha256": "6c48e916dd285ee79cdd43c5b786267d6a2524d522637abf856d267967f99918"
+        },
+        {
+          "case": [
+            "near",
+            {
+              "accent": "Nonrhotic",
+              "range": 100
+            }
+          ],
+          "count": 1886,
+          "sha256": "030c1ae9bd9210c108dbbea69dd6bff1feda975aa5d8d9df7c6d835edb950ac5"
+        },
+        {
+          "case": [
+            "hello world",
+            {
+              "kind": "My lyric lines",
+              "lyrics": "Little world\nA cold world",
+              "range": 100
+            }
+          ],
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Pararhyme",
+              "range": 100
+            }
+          ],
+          "count": 10,
+          "sha256": "9d275eeb426cd232ce1689b4a4177989004a23eb41b5519b5c8baecfad54d702"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "mode": "Rhymes and related words",
+              "range": 24
+            }
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "sort": "alpha",
+              "range": 24
+            }
+          ],
+          "count": 128,
+          "sha256": "c45d799d5c57b7eec156b82f979b5ea88c6fbcb3428369c49b0b726173b72df0"
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "variant": "candidate",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 125.7,
+          "visible_rows": 32,
+          "frame_ms": 145.9,
+          "engine_ms": 53.5,
+          "ui_residual_ms": 72.2
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 146.5,
+          "visible_rows": 32,
+          "frame_ms": 159.3,
+          "engine_ms": 81,
+          "ui_residual_ms": 65.5
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 146.6,
+          "visible_rows": 32,
+          "frame_ms": 163.7,
+          "engine_ms": 71.3,
+          "ui_residual_ms": 75.3
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 179,
+          "visible_rows": 32,
+          "frame_ms": 195.6,
+          "engine_ms": 88.7,
+          "ui_residual_ms": 90.3
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 87.9,
+          "visible_rows": 32,
+          "frame_ms": 103.4,
+          "engine_ms": 27.4,
+          "ui_residual_ms": 60.5
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 104.4,
+          "visible_rows": 32,
+          "frame_ms": 119.6,
+          "engine_ms": 48.4,
+          "ui_residual_ms": 56.0
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 84.9,
+          "visible_rows": 32,
+          "frame_ms": 99.5,
+          "engine_ms": 33.9,
+          "ui_residual_ms": 51.0
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 121.4,
+          "visible_rows": 18,
+          "frame_ms": 132.8,
+          "engine_ms": 81.7,
+          "ui_residual_ms": 39.7
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 78.4,
+          "visible_rows": 32,
+          "frame_ms": 94.8,
+          "engine_ms": 30.5,
+          "ui_residual_ms": 47.9
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 93,
+          "visible_rows": 32,
+          "frame_ms": 107.5,
+          "engine_ms": 33.2,
+          "ui_residual_ms": 59.8
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 101.6,
+          "visible_rows": 32,
+          "frame_ms": 116.6,
+          "engine_ms": 45.4,
+          "ui_residual_ms": 56.2
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 447.6,
+          "visible_rows": 17,
+          "frame_ms": 457,
+          "engine_ms": 403.3,
+          "ui_residual_ms": 44.3
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 170.3,
+          "visible_rows": 6,
+          "frame_ms": 186.9,
+          "engine_ms": 144.4,
+          "ui_residual_ms": 25.9
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 94.9,
+          "visible_rows": 32,
+          "frame_ms": 108.4,
+          "engine_ms": 42.8,
+          "ui_residual_ms": 52.1
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 90.6,
+          "visible_rows": 32,
+          "frame_ms": 110.1,
+          "engine_ms": 49.2,
+          "ui_residual_ms": 41.4
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 17.6,
+          "visible_rows": 0,
+          "frame_ms": 26,
+          "engine_ms": 5.6,
+          "ui_residual_ms": 12.0
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 112.9,
+          "p95_ms": 447.6,
+          "max_ms": 447.6,
+          "over_100_ms": 8,
+          "frame_proxy_p95_ms": 457
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 103.0,
+          "p95_ms": 447.6,
+          "max_ms": 447.6,
+          "over_100_ms": 9,
+          "frame_proxy_p95_ms": 457
+        }
+      },
+      "response_digests": [
+        {
+          "case": [
+            "forget",
+            {}
+          ],
+          "count": 292,
+          "sha256": "1a31170e9ea350a93c082f630b169c6ff7b3578692d68bdfc456da9b8af23608"
+        },
+        {
+          "case": [
+            "night",
+            {}
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "break",
+            {}
+          ],
+          "count": 98,
+          "sha256": "5ac051e75901a21a551fbc6bcdf509278ebd983c74beff8ba2b634f1c11099ba"
+        },
+        {
+          "case": [
+            "fields",
+            {}
+          ],
+          "count": 58,
+          "sha256": "70b5ccc9aa1895c3ff1873d49e6f14317f6a9ed1064d822bcbde0aef55d83bb9"
+        },
+        {
+          "case": [
+            "tickets",
+            {}
+          ],
+          "count": 17,
+          "sha256": "bf70e3f9cfd25aef2d6a6be4b1e7bbcf62d5771fdd542c7792817c32d875a545"
+        },
+        {
+          "case": [
+            "motion",
+            {}
+          ],
+          "count": 18,
+          "sha256": "ee8a24d473e91ced1be677666c4efd1c4b65a82e5a46199e5866e7e69deb617b"
+        },
+        {
+          "case": [
+            "light",
+            {}
+          ],
+          "count": 359,
+          "sha256": "c5333a644a3630ba0770ea78cb68cbff474386f4c4ac6f096ed7b7095b661a3f"
+        },
+        {
+          "case": [
+            "running",
+            {}
+          ],
+          "count": 41,
+          "sha256": "71ad88dbab1250b257776e8578062e4cfe182d90b82f8414ad761e0937247948"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 0
+            }
+          ],
+          "count": 111,
+          "sha256": "391aaddef9919375e6defad0162523470cd4bf95153a4f66e1f332f1960a0842"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 100
+            }
+          ],
+          "count": 3958,
+          "sha256": "0a6cb01e4d1c324ff4821b12e2d75ea232a7ea67b663e225f3299f0b445a7811"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "names": true
+            }
+          ],
+          "count": 314,
+          "sha256": "ddc8921dc56ce6d84746da101ff0b761e10efb41ce106872afb2d85acb6a46fb"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "kind": "Phrases",
+              "range": 0
+            }
+          ],
+          "count": 34,
+          "sha256": "2e9f88257c958a22516a7045a28a9493ad43cdbd723bb63aa2c1e6516cc9b3b6"
+        },
+        {
+          "case": [
+            "warmongering",
+            {
+              "focus": "Vowel echoes",
+              "accent": "North"
+            }
+          ],
+          "count": 535,
+          "sha256": "ccd14946acf70bd45aafde804c3d330e16061a4592720decb0bd38a1199f8872"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Vowel echoes",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 1,
+          "sha256": "28d6df2b1b6642d950ecb76c39d45198d89de9e5530985e895d7e8311a11c1d6"
+        },
+        {
+          "case": [
+            "door hinge",
+            {
+              "focus": "End rhyme",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 6,
+          "sha256": "e1b5e41fa05817ca2b5b56b91a46581e4cacbb96b5dc7c7369d977da273eef05"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "accent": "Merged",
+              "range": 100
+            }
+          ],
+          "count": 2450,
+          "sha256": "62f7a090ddc81f4e6dc4e308a04b7e128b18b91d89fca5d3e7761c99e28777b5"
+        },
+        {
+          "case": [
+            "love",
+            {
+              "focus": "Embedded",
+              "range": 100
+            }
+          ],
+          "count": 1088,
+          "sha256": "6e985f8eb7ff9e013747c76be5824ba04aebddf1773d41f244af2c51365d2d76"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Beginning",
+              "range": 0
+            }
+          ],
+          "count": 6400,
+          "sha256": "fdfb248e31a5fdde2069b8afd41d188190d0892d1e3faf20f7b52ecbe08b6191"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Singing"
+            }
+          ],
+          "count": 11606,
+          "sha256": "e2d80d5623ccbc089660370e6bf3a9b72b085f9a29b8a92918bdf6c0ab9bceb6"
+        },
+        {
+          "case": [
+            "row",
+            {
+              "pron": "1",
+              "range": 0
+            }
+          ],
+          "count": 43,
+          "sha256": "d9e3c6e3c2a23284d015270ef27d6e067f3063357afe6d3db405a3a582a151a3"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "endingSize": "1",
+              "range": 24
+            }
+          ],
+          "count": 256,
+          "sha256": "dbb202b2a7dd1a03f2af8be122d1b7c4825827178d5cfe98e43cc314dd658682"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "theme": "love",
+              "only": true
+            }
+          ],
+          "count": 27,
+          "sha256": "6c48e916dd285ee79cdd43c5b786267d6a2524d522637abf856d267967f99918"
+        },
+        {
+          "case": [
+            "near",
+            {
+              "accent": "Nonrhotic",
+              "range": 100
+            }
+          ],
+          "count": 1886,
+          "sha256": "030c1ae9bd9210c108dbbea69dd6bff1feda975aa5d8d9df7c6d835edb950ac5"
+        },
+        {
+          "case": [
+            "hello world",
+            {
+              "kind": "My lyric lines",
+              "lyrics": "Little world\nA cold world",
+              "range": 100
+            }
+          ],
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Pararhyme",
+              "range": 100
+            }
+          ],
+          "count": 10,
+          "sha256": "9d275eeb426cd232ce1689b4a4177989004a23eb41b5519b5c8baecfad54d702"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "mode": "Rhymes and related words",
+              "range": 24
+            }
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "sort": "alpha",
+              "range": 24
+            }
+          ],
+          "count": 128,
+          "sha256": "c45d799d5c57b7eec156b82f979b5ea88c6fbcb3428369c49b0b726173b72df0"
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "variant": "baseline",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 130.1,
+          "visible_rows": 32,
+          "frame_ms": 155.6,
+          "engine_ms": 57,
+          "ui_residual_ms": 73.1
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 380.1,
+          "visible_rows": 32,
+          "frame_ms": 408.7,
+          "engine_ms": 258.7,
+          "ui_residual_ms": 121.4
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 175.7,
+          "visible_rows": 32,
+          "frame_ms": 197,
+          "engine_ms": 110.4,
+          "ui_residual_ms": 65.3
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 126.8,
+          "visible_rows": 32,
+          "frame_ms": 141,
+          "engine_ms": 63.5,
+          "ui_residual_ms": 63.3
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 94.2,
+          "visible_rows": 32,
+          "frame_ms": 109.9,
+          "engine_ms": 35.1,
+          "ui_residual_ms": 59.1
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 123.7,
+          "visible_rows": 32,
+          "frame_ms": 140.5,
+          "engine_ms": 57.3,
+          "ui_residual_ms": 66.4
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 84,
+          "visible_rows": 32,
+          "frame_ms": 95.5,
+          "engine_ms": 50.9,
+          "ui_residual_ms": 33.1
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 129.3,
+          "visible_rows": 18,
+          "frame_ms": 136.1,
+          "engine_ms": 92.9,
+          "ui_residual_ms": 36.4
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 67.4,
+          "visible_rows": 32,
+          "frame_ms": 78,
+          "engine_ms": 33.6,
+          "ui_residual_ms": 33.8
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 70.8,
+          "visible_rows": 32,
+          "frame_ms": 82.3,
+          "engine_ms": 25,
+          "ui_residual_ms": 45.8
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 109.5,
+          "visible_rows": 32,
+          "frame_ms": 124.6,
+          "engine_ms": 44,
+          "ui_residual_ms": 65.5
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 220.3,
+          "visible_rows": 17,
+          "frame_ms": 232.9,
+          "engine_ms": 176.2,
+          "ui_residual_ms": 44.1
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 559,
+          "visible_rows": 6,
+          "frame_ms": 568,
+          "engine_ms": 392.7,
+          "ui_residual_ms": 166.3
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 91.1,
+          "visible_rows": 32,
+          "frame_ms": 113.2,
+          "engine_ms": 40.6,
+          "ui_residual_ms": 50.5
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 109.9,
+          "visible_rows": 32,
+          "frame_ms": 124.3,
+          "engine_ms": 71.9,
+          "ui_residual_ms": 38.0
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 22.1,
+          "visible_rows": 0,
+          "frame_ms": 34.9,
+          "engine_ms": 7.3,
+          "ui_residual_ms": 14.8
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 125.25,
+          "p95_ms": 380.1,
+          "max_ms": 380.1,
+          "over_100_ms": 8,
+          "frame_proxy_p95_ms": 408.7
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 116.8,
+          "p95_ms": 559,
+          "max_ms": 559,
+          "over_100_ms": 10,
+          "frame_proxy_p95_ms": 568
+        }
+      },
+      "response_digests": [
+        {
+          "case": [
+            "forget",
+            {}
+          ],
+          "count": 292,
+          "sha256": "1a31170e9ea350a93c082f630b169c6ff7b3578692d68bdfc456da9b8af23608"
+        },
+        {
+          "case": [
+            "night",
+            {}
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "break",
+            {}
+          ],
+          "count": 98,
+          "sha256": "5ac051e75901a21a551fbc6bcdf509278ebd983c74beff8ba2b634f1c11099ba"
+        },
+        {
+          "case": [
+            "fields",
+            {}
+          ],
+          "count": 58,
+          "sha256": "70b5ccc9aa1895c3ff1873d49e6f14317f6a9ed1064d822bcbde0aef55d83bb9"
+        },
+        {
+          "case": [
+            "tickets",
+            {}
+          ],
+          "count": 17,
+          "sha256": "bf70e3f9cfd25aef2d6a6be4b1e7bbcf62d5771fdd542c7792817c32d875a545"
+        },
+        {
+          "case": [
+            "motion",
+            {}
+          ],
+          "count": 18,
+          "sha256": "ee8a24d473e91ced1be677666c4efd1c4b65a82e5a46199e5866e7e69deb617b"
+        },
+        {
+          "case": [
+            "light",
+            {}
+          ],
+          "count": 359,
+          "sha256": "c5333a644a3630ba0770ea78cb68cbff474386f4c4ac6f096ed7b7095b661a3f"
+        },
+        {
+          "case": [
+            "running",
+            {}
+          ],
+          "count": 41,
+          "sha256": "71ad88dbab1250b257776e8578062e4cfe182d90b82f8414ad761e0937247948"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 0
+            }
+          ],
+          "count": 111,
+          "sha256": "391aaddef9919375e6defad0162523470cd4bf95153a4f66e1f332f1960a0842"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 100
+            }
+          ],
+          "count": 3958,
+          "sha256": "0a6cb01e4d1c324ff4821b12e2d75ea232a7ea67b663e225f3299f0b445a7811"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "names": true
+            }
+          ],
+          "count": 314,
+          "sha256": "ddc8921dc56ce6d84746da101ff0b761e10efb41ce106872afb2d85acb6a46fb"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "kind": "Phrases",
+              "range": 0
+            }
+          ],
+          "count": 34,
+          "sha256": "2e9f88257c958a22516a7045a28a9493ad43cdbd723bb63aa2c1e6516cc9b3b6"
+        },
+        {
+          "case": [
+            "warmongering",
+            {
+              "focus": "Vowel echoes",
+              "accent": "North"
+            }
+          ],
+          "count": 535,
+          "sha256": "ccd14946acf70bd45aafde804c3d330e16061a4592720decb0bd38a1199f8872"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Vowel echoes",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 1,
+          "sha256": "28d6df2b1b6642d950ecb76c39d45198d89de9e5530985e895d7e8311a11c1d6"
+        },
+        {
+          "case": [
+            "door hinge",
+            {
+              "focus": "End rhyme",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 6,
+          "sha256": "e1b5e41fa05817ca2b5b56b91a46581e4cacbb96b5dc7c7369d977da273eef05"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "accent": "Merged",
+              "range": 100
+            }
+          ],
+          "count": 2450,
+          "sha256": "62f7a090ddc81f4e6dc4e308a04b7e128b18b91d89fca5d3e7761c99e28777b5"
+        },
+        {
+          "case": [
+            "love",
+            {
+              "focus": "Embedded",
+              "range": 100
+            }
+          ],
+          "count": 1088,
+          "sha256": "6e985f8eb7ff9e013747c76be5824ba04aebddf1773d41f244af2c51365d2d76"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Beginning",
+              "range": 0
+            }
+          ],
+          "count": 6400,
+          "sha256": "fdfb248e31a5fdde2069b8afd41d188190d0892d1e3faf20f7b52ecbe08b6191"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Singing"
+            }
+          ],
+          "count": 11606,
+          "sha256": "e2d80d5623ccbc089660370e6bf3a9b72b085f9a29b8a92918bdf6c0ab9bceb6"
+        },
+        {
+          "case": [
+            "row",
+            {
+              "pron": "1",
+              "range": 0
+            }
+          ],
+          "count": 43,
+          "sha256": "d9e3c6e3c2a23284d015270ef27d6e067f3063357afe6d3db405a3a582a151a3"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "endingSize": "1",
+              "range": 24
+            }
+          ],
+          "count": 256,
+          "sha256": "dbb202b2a7dd1a03f2af8be122d1b7c4825827178d5cfe98e43cc314dd658682"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "theme": "love",
+              "only": true
+            }
+          ],
+          "count": 27,
+          "sha256": "6c48e916dd285ee79cdd43c5b786267d6a2524d522637abf856d267967f99918"
+        },
+        {
+          "case": [
+            "near",
+            {
+              "accent": "Nonrhotic",
+              "range": 100
+            }
+          ],
+          "count": 1886,
+          "sha256": "030c1ae9bd9210c108dbbea69dd6bff1feda975aa5d8d9df7c6d835edb950ac5"
+        },
+        {
+          "case": [
+            "hello world",
+            {
+              "kind": "My lyric lines",
+              "lyrics": "Little world\nA cold world",
+              "range": 100
+            }
+          ],
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Pararhyme",
+              "range": 100
+            }
+          ],
+          "count": 10,
+          "sha256": "9d275eeb426cd232ce1689b4a4177989004a23eb41b5519b5c8baecfad54d702"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "mode": "Rhymes and related words",
+              "range": 24
+            }
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "sort": "alpha",
+              "range": 24
+            }
+          ],
+          "count": 128,
+          "sha256": "c45d799d5c57b7eec156b82f979b5ea88c6fbcb3428369c49b0b726173b72df0"
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "variant": "baseline",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 116.3,
+          "visible_rows": 32,
+          "frame_ms": 138.8,
+          "engine_ms": 59.4,
+          "ui_residual_ms": 56.9
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 144.5,
+          "visible_rows": 32,
+          "frame_ms": 161.8,
+          "engine_ms": 95.2,
+          "ui_residual_ms": 49.3
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 138.6,
+          "visible_rows": 32,
+          "frame_ms": 153.7,
+          "engine_ms": 86.9,
+          "ui_residual_ms": 51.7
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 111.8,
+          "visible_rows": 32,
+          "frame_ms": 125.7,
+          "engine_ms": 52.4,
+          "ui_residual_ms": 59.4
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 77.3,
+          "visible_rows": 32,
+          "frame_ms": 90.8,
+          "engine_ms": 25.6,
+          "ui_residual_ms": 51.7
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 102.7,
+          "visible_rows": 32,
+          "frame_ms": 117,
+          "engine_ms": 46.6,
+          "ui_residual_ms": 56.1
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 114.6,
+          "visible_rows": 32,
+          "frame_ms": 131.6,
+          "engine_ms": 53.7,
+          "ui_residual_ms": 60.9
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 174.6,
+          "visible_rows": 18,
+          "frame_ms": 193.3,
+          "engine_ms": 99,
+          "ui_residual_ms": 75.6
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 120.3,
+          "visible_rows": 32,
+          "frame_ms": 135.5,
+          "engine_ms": 40.9,
+          "ui_residual_ms": 79.4
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 85.5,
+          "visible_rows": 32,
+          "frame_ms": 99.1,
+          "engine_ms": 29.9,
+          "ui_residual_ms": 55.6
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 106.4,
+          "visible_rows": 32,
+          "frame_ms": 119.9,
+          "engine_ms": 41,
+          "ui_residual_ms": 65.4
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 154.2,
+          "visible_rows": 17,
+          "frame_ms": 181.5,
+          "engine_ms": 116.2,
+          "ui_residual_ms": 38.0
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 437.9,
+          "visible_rows": 6,
+          "frame_ms": 444.5,
+          "engine_ms": 250.7,
+          "ui_residual_ms": 187.2
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 80.4,
+          "visible_rows": 32,
+          "frame_ms": 97.5,
+          "engine_ms": 40.1,
+          "ui_residual_ms": 40.3
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 83,
+          "visible_rows": 32,
+          "frame_ms": 93.1,
+          "engine_ms": 48.4,
+          "ui_residual_ms": 34.6
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 16.9,
+          "visible_rows": 0,
+          "frame_ms": 25.1,
+          "engine_ms": 4.5,
+          "ui_residual_ms": 12.4
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 115.45,
+          "p95_ms": 174.6,
+          "max_ms": 174.6,
+          "over_100_ms": 10,
+          "frame_proxy_p95_ms": 193.3
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 113.2,
+          "p95_ms": 437.9,
+          "max_ms": 437.9,
+          "over_100_ms": 11,
+          "frame_proxy_p95_ms": 444.5
+        }
+      },
+      "response_digests": [
+        {
+          "case": [
+            "forget",
+            {}
+          ],
+          "count": 292,
+          "sha256": "1a31170e9ea350a93c082f630b169c6ff7b3578692d68bdfc456da9b8af23608"
+        },
+        {
+          "case": [
+            "night",
+            {}
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "break",
+            {}
+          ],
+          "count": 98,
+          "sha256": "5ac051e75901a21a551fbc6bcdf509278ebd983c74beff8ba2b634f1c11099ba"
+        },
+        {
+          "case": [
+            "fields",
+            {}
+          ],
+          "count": 58,
+          "sha256": "70b5ccc9aa1895c3ff1873d49e6f14317f6a9ed1064d822bcbde0aef55d83bb9"
+        },
+        {
+          "case": [
+            "tickets",
+            {}
+          ],
+          "count": 17,
+          "sha256": "bf70e3f9cfd25aef2d6a6be4b1e7bbcf62d5771fdd542c7792817c32d875a545"
+        },
+        {
+          "case": [
+            "motion",
+            {}
+          ],
+          "count": 18,
+          "sha256": "ee8a24d473e91ced1be677666c4efd1c4b65a82e5a46199e5866e7e69deb617b"
+        },
+        {
+          "case": [
+            "light",
+            {}
+          ],
+          "count": 359,
+          "sha256": "c5333a644a3630ba0770ea78cb68cbff474386f4c4ac6f096ed7b7095b661a3f"
+        },
+        {
+          "case": [
+            "running",
+            {}
+          ],
+          "count": 41,
+          "sha256": "71ad88dbab1250b257776e8578062e4cfe182d90b82f8414ad761e0937247948"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 0
+            }
+          ],
+          "count": 111,
+          "sha256": "391aaddef9919375e6defad0162523470cd4bf95153a4f66e1f332f1960a0842"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 100
+            }
+          ],
+          "count": 3958,
+          "sha256": "0a6cb01e4d1c324ff4821b12e2d75ea232a7ea67b663e225f3299f0b445a7811"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "names": true
+            }
+          ],
+          "count": 314,
+          "sha256": "ddc8921dc56ce6d84746da101ff0b761e10efb41ce106872afb2d85acb6a46fb"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "kind": "Phrases",
+              "range": 0
+            }
+          ],
+          "count": 34,
+          "sha256": "2e9f88257c958a22516a7045a28a9493ad43cdbd723bb63aa2c1e6516cc9b3b6"
+        },
+        {
+          "case": [
+            "warmongering",
+            {
+              "focus": "Vowel echoes",
+              "accent": "North"
+            }
+          ],
+          "count": 535,
+          "sha256": "ccd14946acf70bd45aafde804c3d330e16061a4592720decb0bd38a1199f8872"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Vowel echoes",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 1,
+          "sha256": "28d6df2b1b6642d950ecb76c39d45198d89de9e5530985e895d7e8311a11c1d6"
+        },
+        {
+          "case": [
+            "door hinge",
+            {
+              "focus": "End rhyme",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 6,
+          "sha256": "e1b5e41fa05817ca2b5b56b91a46581e4cacbb96b5dc7c7369d977da273eef05"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "accent": "Merged",
+              "range": 100
+            }
+          ],
+          "count": 2450,
+          "sha256": "62f7a090ddc81f4e6dc4e308a04b7e128b18b91d89fca5d3e7761c99e28777b5"
+        },
+        {
+          "case": [
+            "love",
+            {
+              "focus": "Embedded",
+              "range": 100
+            }
+          ],
+          "count": 1088,
+          "sha256": "6e985f8eb7ff9e013747c76be5824ba04aebddf1773d41f244af2c51365d2d76"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Beginning",
+              "range": 0
+            }
+          ],
+          "count": 6400,
+          "sha256": "fdfb248e31a5fdde2069b8afd41d188190d0892d1e3faf20f7b52ecbe08b6191"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Singing"
+            }
+          ],
+          "count": 11606,
+          "sha256": "e2d80d5623ccbc089660370e6bf3a9b72b085f9a29b8a92918bdf6c0ab9bceb6"
+        },
+        {
+          "case": [
+            "row",
+            {
+              "pron": "1",
+              "range": 0
+            }
+          ],
+          "count": 43,
+          "sha256": "d9e3c6e3c2a23284d015270ef27d6e067f3063357afe6d3db405a3a582a151a3"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "endingSize": "1",
+              "range": 24
+            }
+          ],
+          "count": 256,
+          "sha256": "dbb202b2a7dd1a03f2af8be122d1b7c4825827178d5cfe98e43cc314dd658682"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "theme": "love",
+              "only": true
+            }
+          ],
+          "count": 27,
+          "sha256": "6c48e916dd285ee79cdd43c5b786267d6a2524d522637abf856d267967f99918"
+        },
+        {
+          "case": [
+            "near",
+            {
+              "accent": "Nonrhotic",
+              "range": 100
+            }
+          ],
+          "count": 1886,
+          "sha256": "030c1ae9bd9210c108dbbea69dd6bff1feda975aa5d8d9df7c6d835edb950ac5"
+        },
+        {
+          "case": [
+            "hello world",
+            {
+              "kind": "My lyric lines",
+              "lyrics": "Little world\nA cold world",
+              "range": 100
+            }
+          ],
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Pararhyme",
+              "range": 100
+            }
+          ],
+          "count": 10,
+          "sha256": "9d275eeb426cd232ce1689b4a4177989004a23eb41b5519b5c8baecfad54d702"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "mode": "Rhymes and related words",
+              "range": 24
+            }
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "sort": "alpha",
+              "range": 24
+            }
+          ],
+          "count": 128,
+          "sha256": "c45d799d5c57b7eec156b82f979b5ea88c6fbcb3428369c49b0b726173b72df0"
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "variant": "candidate",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 117.8,
+          "visible_rows": 32,
+          "frame_ms": 137,
+          "engine_ms": 47.2,
+          "ui_residual_ms": 70.6
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 137,
+          "visible_rows": 32,
+          "frame_ms": 149.4,
+          "engine_ms": 87.4,
+          "ui_residual_ms": 49.6
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 137.9,
+          "visible_rows": 32,
+          "frame_ms": 156,
+          "engine_ms": 76.5,
+          "ui_residual_ms": 61.4
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 105.9,
+          "visible_rows": 32,
+          "frame_ms": 117.1,
+          "engine_ms": 51.4,
+          "ui_residual_ms": 54.5
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 96.2,
+          "visible_rows": 32,
+          "frame_ms": 126.3,
+          "engine_ms": 31.4,
+          "ui_residual_ms": 64.8
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 103.6,
+          "visible_rows": 32,
+          "frame_ms": 121.2,
+          "engine_ms": 41.1,
+          "ui_residual_ms": 62.5
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 93,
+          "visible_rows": 32,
+          "frame_ms": 100,
+          "engine_ms": 50.7,
+          "ui_residual_ms": 42.3
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 126.9,
+          "visible_rows": 18,
+          "frame_ms": 139.2,
+          "engine_ms": 92.9,
+          "ui_residual_ms": 34.0
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 70.5,
+          "visible_rows": 32,
+          "frame_ms": 86.5,
+          "engine_ms": 28.1,
+          "ui_residual_ms": 42.4
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 75.7,
+          "visible_rows": 32,
+          "frame_ms": 89.6,
+          "engine_ms": 23.9,
+          "ui_residual_ms": 51.8
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 90.7,
+          "visible_rows": 32,
+          "frame_ms": 109.7,
+          "engine_ms": 32.2,
+          "ui_residual_ms": 58.5
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 159.9,
+          "visible_rows": 17,
+          "frame_ms": 169.4,
+          "engine_ms": 98.6,
+          "ui_residual_ms": 61.3
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 450.4,
+          "visible_rows": 6,
+          "frame_ms": 459.2,
+          "engine_ms": 265.6,
+          "ui_residual_ms": 184.8
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 81,
+          "visible_rows": 32,
+          "frame_ms": 102.3,
+          "engine_ms": 40.4,
+          "ui_residual_ms": 40.6
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 88.6,
+          "visible_rows": 32,
+          "frame_ms": 101.9,
+          "engine_ms": 39,
+          "ui_residual_ms": 49.6
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 22.2,
+          "visible_rows": 0,
+          "frame_ms": 37.8,
+          "engine_ms": 6.1,
+          "ui_residual_ms": 16.1
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 104.75,
+          "p95_ms": 159.9,
+          "max_ms": 159.9,
+          "over_100_ms": 7,
+          "frame_proxy_p95_ms": 169.4
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 99.9,
+          "p95_ms": 450.4,
+          "max_ms": 450.4,
+          "over_100_ms": 8,
+          "frame_proxy_p95_ms": 459.2
+        }
+      },
+      "response_digests": [
+        {
+          "case": [
+            "forget",
+            {}
+          ],
+          "count": 292,
+          "sha256": "1a31170e9ea350a93c082f630b169c6ff7b3578692d68bdfc456da9b8af23608"
+        },
+        {
+          "case": [
+            "night",
+            {}
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "break",
+            {}
+          ],
+          "count": 98,
+          "sha256": "5ac051e75901a21a551fbc6bcdf509278ebd983c74beff8ba2b634f1c11099ba"
+        },
+        {
+          "case": [
+            "fields",
+            {}
+          ],
+          "count": 58,
+          "sha256": "70b5ccc9aa1895c3ff1873d49e6f14317f6a9ed1064d822bcbde0aef55d83bb9"
+        },
+        {
+          "case": [
+            "tickets",
+            {}
+          ],
+          "count": 17,
+          "sha256": "bf70e3f9cfd25aef2d6a6be4b1e7bbcf62d5771fdd542c7792817c32d875a545"
+        },
+        {
+          "case": [
+            "motion",
+            {}
+          ],
+          "count": 18,
+          "sha256": "ee8a24d473e91ced1be677666c4efd1c4b65a82e5a46199e5866e7e69deb617b"
+        },
+        {
+          "case": [
+            "light",
+            {}
+          ],
+          "count": 359,
+          "sha256": "c5333a644a3630ba0770ea78cb68cbff474386f4c4ac6f096ed7b7095b661a3f"
+        },
+        {
+          "case": [
+            "running",
+            {}
+          ],
+          "count": 41,
+          "sha256": "71ad88dbab1250b257776e8578062e4cfe182d90b82f8414ad761e0937247948"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 0
+            }
+          ],
+          "count": 111,
+          "sha256": "391aaddef9919375e6defad0162523470cd4bf95153a4f66e1f332f1960a0842"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "range": 100
+            }
+          ],
+          "count": 3958,
+          "sha256": "0a6cb01e4d1c324ff4821b12e2d75ea232a7ea67b663e225f3299f0b445a7811"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "names": true
+            }
+          ],
+          "count": 314,
+          "sha256": "ddc8921dc56ce6d84746da101ff0b761e10efb41ce106872afb2d85acb6a46fb"
+        },
+        {
+          "case": [
+            "forget",
+            {
+              "kind": "Phrases",
+              "range": 0
+            }
+          ],
+          "count": 34,
+          "sha256": "2e9f88257c958a22516a7045a28a9493ad43cdbd723bb63aa2c1e6516cc9b3b6"
+        },
+        {
+          "case": [
+            "warmongering",
+            {
+              "focus": "Vowel echoes",
+              "accent": "North"
+            }
+          ],
+          "count": 535,
+          "sha256": "ccd14946acf70bd45aafde804c3d330e16061a4592720decb0bd38a1199f8872"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Vowel echoes",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 1,
+          "sha256": "28d6df2b1b6642d950ecb76c39d45198d89de9e5530985e895d7e8311a11c1d6"
+        },
+        {
+          "case": [
+            "door hinge",
+            {
+              "focus": "End rhyme",
+              "kind": "Phrases"
+            }
+          ],
+          "count": 6,
+          "sha256": "e1b5e41fa05817ca2b5b56b91a46581e4cacbb96b5dc7c7369d977da273eef05"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "accent": "Merged",
+              "range": 100
+            }
+          ],
+          "count": 2450,
+          "sha256": "62f7a090ddc81f4e6dc4e308a04b7e128b18b91d89fca5d3e7761c99e28777b5"
+        },
+        {
+          "case": [
+            "love",
+            {
+              "focus": "Embedded",
+              "range": 100
+            }
+          ],
+          "count": 1088,
+          "sha256": "6e985f8eb7ff9e013747c76be5824ba04aebddf1773d41f244af2c51365d2d76"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Beginning",
+              "range": 0
+            }
+          ],
+          "count": 6400,
+          "sha256": "fdfb248e31a5fdde2069b8afd41d188190d0892d1e3faf20f7b52ecbe08b6191"
+        },
+        {
+          "case": [
+            "orange",
+            {
+              "focus": "Singing"
+            }
+          ],
+          "count": 11606,
+          "sha256": "e2d80d5623ccbc089660370e6bf3a9b72b085f9a29b8a92918bdf6c0ab9bceb6"
+        },
+        {
+          "case": [
+            "row",
+            {
+              "pron": "1",
+              "range": 0
+            }
+          ],
+          "count": 43,
+          "sha256": "d9e3c6e3c2a23284d015270ef27d6e067f3063357afe6d3db405a3a582a151a3"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "endingSize": "1",
+              "range": 24
+            }
+          ],
+          "count": 256,
+          "sha256": "dbb202b2a7dd1a03f2af8be122d1b7c4825827178d5cfe98e43cc314dd658682"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "theme": "love",
+              "only": true
+            }
+          ],
+          "count": 27,
+          "sha256": "6c48e916dd285ee79cdd43c5b786267d6a2524d522637abf856d267967f99918"
+        },
+        {
+          "case": [
+            "near",
+            {
+              "accent": "Nonrhotic",
+              "range": 100
+            }
+          ],
+          "count": 1886,
+          "sha256": "030c1ae9bd9210c108dbbea69dd6bff1feda975aa5d8d9df7c6d835edb950ac5"
+        },
+        {
+          "case": [
+            "hello world",
+            {
+              "kind": "My lyric lines",
+              "lyrics": "Little world\nA cold world",
+              "range": 100
+            }
+          ],
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "focus": "Pararhyme",
+              "range": 100
+            }
+          ],
+          "count": 10,
+          "sha256": "9d275eeb426cd232ce1689b4a4177989004a23eb41b5519b5c8baecfad54d702"
+        },
+        {
+          "case": [
+            "night",
+            {
+              "mode": "Rhymes and related words",
+              "range": 24
+            }
+          ],
+          "count": 363,
+          "sha256": "0768bc024fe4d2e74cf06c6d8ba17c20c100751d0fbefb68f3824daa35b60c54"
+        },
+        {
+          "case": [
+            "cat",
+            {
+              "sort": "alpha",
+              "range": 24
+            }
+          ],
+          "count": 128,
+          "sha256": "c45d799d5c57b7eec156b82f979b5ea88c6fbcb3428369c49b0b726173b72df0"
+        }
+      ]
+    }
+  ]
+}

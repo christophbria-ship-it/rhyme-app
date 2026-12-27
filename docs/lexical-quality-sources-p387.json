@@ -1,0 +1,608 @@
+{
+  "parent": "a4f6c98fc0ba2cad6175ef62fccab853fa41d23c",
+  "entries": {
+    "sean": {
+      "phones": "SH AO1 N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Sean",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "bjorn": {
+      "phones": "B Y AO1 R N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Bjorn",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "lorne": {
+      "phones": "L AO1 R N",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Lorne",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "louise": {
+      "phones": "L UW0 IY1 Z",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Louise",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "jeff": {
+      "phones": "JH EH1 F",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Jeff",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "geoff": {
+      "phones": "JH EH1 F",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Geoff",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "steph": {
+      "phones": "S T EH1 F",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Steph",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "tess": {
+      "phones": "T EH1 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Tess",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "bess": {
+      "phones": "B EH1 S",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Bess",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "christophe": {
+      "phones": "K R IH0 S T AO1 F",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Christophe",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "manuel": {
+      "phones": "M AA0 N W EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Manuel",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "miguel": {
+      "phones": "M IH0 G EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Miguel",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "michel": {
+      "phones": "M IH0 SH EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Michel",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html",
+      "alternate_phones": [
+        "M IH1 CH AH0 L",
+        "M AY1 K AH0 L"
+      ]
+    },
+    "adele": {
+      "phones": "AH0 D EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Adele",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "fidel": {
+      "phones": "F IH0 D EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Fidel",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "odell": {
+      "phones": "OW0 D EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Odell",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "estelle": {
+      "phones": "EH0 S T EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Estelle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "raquel": {
+      "phones": "R AH0 K EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Raquel",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "janelle": {
+      "phones": "ZH AH0 N EH1 L",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Janelle",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "claudette": {
+      "phones": "K L OW0 D EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Claudette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "jeannette": {
+      "phones": "JH AH0 N EH1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Jeannette",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "kate": {
+      "phones": "K EY1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Kate",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "nate": {
+      "phones": "N EY1 T",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Nate",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    },
+    "carlo": {
+      "phones": "K AA1 R L OW0",
+      "pos": [
+        "n"
+      ],
+      "register": "Proper name",
+      "display": "Carlo",
+      "names_only": true,
+      "meaning": "A recorded personal name.",
+      "source": "CMUdict; U.S. Social Security Administration national names data",
+      "url": "https://www.ssa.gov/oact/babynames/limits.html"
+    }
+  },
+  "source_archive": {
+    "url": "https://www.ssa.gov/oact/babynames/names.zip",
+    "sha256": "cd78e975ed7bb358e018dd62fbe14ced89295e9581c49172ca4eedcb011b3724",
+    "counts_note": "Counts in published national data, including only reported cells; not all births. Verify existing exact raw CMU readings and prior empty POS. No claim that SSA lists pronunciations."
+  },
+  "personal_name_attestation": {
+    "sean": {
+      "published_count": 426606,
+      "first_year": 1925,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 7
+        },
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 616
+        }
+      ]
+    },
+    "bjorn": {
+      "published_count": 5255,
+      "first_year": 1925,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 298
+        }
+      ]
+    },
+    "lorne": {
+      "published_count": 4352,
+      "first_year": 1903,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 5
+        }
+      ]
+    },
+    "louise": {
+      "published_count": 338662,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 579
+        }
+      ]
+    },
+    "jeff": {
+      "published_count": 120502,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 35
+        }
+      ]
+    },
+    "geoff": {
+      "published_count": 1549,
+      "first_year": 1940,
+      "last_year": 2016,
+      "last_year_rows": [
+        {
+          "year": 2016,
+          "sex": "M",
+          "count": 6
+        }
+      ]
+    },
+    "steph": {
+      "published_count": 71,
+      "first_year": 1959,
+      "last_year": 2021,
+      "last_year_rows": [
+        {
+          "year": 2021,
+          "sex": "M",
+          "count": 5
+        }
+      ]
+    },
+    "tess": {
+      "published_count": 14770,
+      "first_year": 1889,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 113
+        }
+      ]
+    },
+    "bess": {
+      "published_count": 7176,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 5
+        }
+      ]
+    },
+    "christophe": {
+      "published_count": 4476,
+      "first_year": 1929,
+      "last_year": 2024,
+      "last_year_rows": [
+        {
+          "year": 2024,
+          "sex": "M",
+          "count": 9
+        }
+      ]
+    },
+    "manuel": {
+      "published_count": 192742,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 860
+        }
+      ]
+    },
+    "miguel": {
+      "published_count": 191562,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 1661
+        }
+      ]
+    },
+    "michel": {
+      "published_count": 14094,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 9
+        },
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 22
+        }
+      ]
+    },
+    "adele": {
+      "published_count": 42373,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 362
+        }
+      ]
+    },
+    "fidel": {
+      "published_count": 11321,
+      "first_year": 1892,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 84
+        }
+      ]
+    },
+    "odell": {
+      "published_count": 19034,
+      "first_year": 1883,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 23
+        }
+      ]
+    },
+    "estelle": {
+      "published_count": 56569,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 523
+        }
+      ]
+    },
+    "raquel": {
+      "published_count": 50978,
+      "first_year": 1900,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 209
+        }
+      ]
+    },
+    "janelle": {
+      "published_count": 56967,
+      "first_year": 1912,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 340
+        }
+      ]
+    },
+    "claudette": {
+      "published_count": 18795,
+      "first_year": 1915,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 9
+        }
+      ]
+    },
+    "jeannette": {
+      "published_count": 69300,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 24
+        }
+      ]
+    },
+    "kate": {
+      "published_count": 86076,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "F",
+          "count": 576
+        }
+      ]
+    },
+    "nate": {
+      "published_count": 4791,
+      "first_year": 1880,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 93
+        }
+      ]
+    },
+    "carlo": {
+      "published_count": 16000,
+      "first_year": 1894,
+      "last_year": 2025,
+      "last_year_rows": [
+        {
+          "year": 2025,
+          "sex": "M",
+          "count": 276
+        }
+      ]
+    }
+  },
+  "selection": "Actual default lyric cohort; positively attested common personal names with existing dict-confidence readings, no existing lexical POS, reviewed or informal entry. Exact readings preserved; opt-in classification is not a claim that no obscure other sense exists. Held ambiguous cate (historical lexical use), Otto (attar/otto), and other unreviewed forms.",
+  "cmudict": {
+    "path": "data/cmudict.dict",
+    "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "exact_name_readings": 24
+  }
+}

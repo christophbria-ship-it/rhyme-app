@@ -1,0 +1,216 @@
+[
+  {
+    "word": "programmes",
+    "prior_conf": "derived",
+    "prior": [
+      "P R OW1 G R AE2 M Z"
+    ],
+    "phones": [
+      "P R OW1 G R AE2 M Z"
+    ],
+    "freq": 4.07,
+    "url": "https://dictionary.cambridge.org/dictionary/english/programme",
+    "secondary_sources": []
+  },
+  {
+    "word": "footballer",
+    "prior_conf": "derived",
+    "prior": [
+      "F UH1 T B AO2 L ER0"
+    ],
+    "phones": [
+      "F UH1 T B AO0 L ER0",
+      "F UH1 T B AA0 L ER0"
+    ],
+    "freq": 3.69,
+    "url": "https://dictionary.cambridge.org/dictionary/english/footballer",
+    "secondary_sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english-pronunciations/footballer"
+    ]
+  },
+  {
+    "word": "maths",
+    "prior_conf": "derived",
+    "prior": [
+      "M AE1 TH S"
+    ],
+    "phones": [
+      "M AE1 TH S"
+    ],
+    "freq": 3.75,
+    "url": "https://dictionary.cambridge.org/dictionary/english/maths",
+    "secondary_sources": []
+  },
+  {
+    "word": "refs",
+    "prior_conf": "derived",
+    "prior": [
+      "R EH1 F S"
+    ],
+    "phones": [
+      "R EH1 F S"
+    ],
+    "freq": 3.68,
+    "url": "https://dictionary.cambridge.org/dictionary/english/ref",
+    "secondary_sources": []
+  },
+  {
+    "word": "honours",
+    "prior_conf": "derived",
+    "prior": [
+      "AA1 N ER0 Z"
+    ],
+    "phones": [
+      "AA1 N ER0 Z"
+    ],
+    "freq": 3.65,
+    "url": "https://dictionary.cambridge.org/dictionary/english/honour",
+    "secondary_sources": []
+  },
+  {
+    "word": "favourites",
+    "prior_conf": "derived",
+    "prior": [
+      "F EY1 V ER0 IH0 T S"
+    ],
+    "phones": [
+      "F EY1 V ER0 IH0 T S",
+      "F EY1 V R AH0 T S"
+    ],
+    "freq": 3.64,
+    "url": "https://dictionary.cambridge.org/dictionary/english/favourite",
+    "secondary_sources": []
+  },
+  {
+    "word": "favoured",
+    "prior_conf": "derived",
+    "prior": [
+      "F EY1 V ER0 D"
+    ],
+    "phones": [
+      "F EY1 V ER0 D"
+    ],
+    "freq": 3.55,
+    "url": "https://dictionary.cambridge.org/dictionary/english/favoured",
+    "secondary_sources": []
+  },
+  {
+    "word": "tweeting",
+    "prior_conf": "derived",
+    "prior": [
+      "T W IY1 T IH0 NG"
+    ],
+    "phones": [
+      "T W IY1 T IH0 NG"
+    ],
+    "freq": 3.54,
+    "url": "https://dictionary.cambridge.org/dictionary/english/tweet",
+    "secondary_sources": []
+  },
+  {
+    "word": "sourced",
+    "prior_conf": "derived",
+    "prior": [
+      "S AO1 R S T"
+    ],
+    "phones": [
+      "S AO1 R S T"
+    ],
+    "freq": 3.51,
+    "url": "https://dictionary.cambridge.org/dictionary/english/sourced",
+    "secondary_sources": []
+  },
+  {
+    "word": "millennials",
+    "prior_conf": "derived",
+    "prior": [
+      "M IH0 L EH1 N IY0 AH0 L Z"
+    ],
+    "phones": [
+      "M IH0 L EH1 N IY0 AH0 L Z"
+    ],
+    "freq": 3.51,
+    "url": "https://dictionary.cambridge.org/dictionary/english/millennial",
+    "secondary_sources": []
+  },
+  {
+    "word": "mindfulness",
+    "prior_conf": "derived",
+    "prior": [
+      "M AY1 N D F AH0 L N AH0 S"
+    ],
+    "phones": [
+      "M AY1 N D F AH0 L N AH0 S"
+    ],
+    "freq": 3.41,
+    "url": "https://dictionary.cambridge.org/dictionary/english/mindfulness",
+    "secondary_sources": []
+  },
+  {
+    "word": "podcasts",
+    "prior_conf": "derived",
+    "prior": [
+      "P AO1 D K AE2 S T S"
+    ],
+    "phones": [
+      "P AA1 D K AE2 S T S",
+      "P AO1 D K AE2 S T S"
+    ],
+    "freq": 3.48,
+    "url": "https://dictionary.cambridge.org/dictionary/english/podcast",
+    "secondary_sources": []
+  },
+  {
+    "word": "doping",
+    "prior_conf": "derived",
+    "prior": [
+      "D OW1 P IH0 NG"
+    ],
+    "phones": [
+      "D OW1 P IH0 NG"
+    ],
+    "freq": 3.47,
+    "url": "https://dictionary.cambridge.org/dictionary/english/doping",
+    "secondary_sources": []
+  },
+  {
+    "word": "meds",
+    "prior_conf": "derived",
+    "prior": [
+      "M EH1 D Z"
+    ],
+    "phones": [
+      "M EH1 D Z"
+    ],
+    "freq": 3.59,
+    "url": "https://dictionary.cambridge.org/dictionary/english/meds",
+    "secondary_sources": []
+  },
+  {
+    "word": "mods",
+    "prior_conf": "derived",
+    "prior": [
+      "M AO1 D Z"
+    ],
+    "phones": [
+      "M AA1 D Z",
+      "M AO1 D Z"
+    ],
+    "freq": 3.34,
+    "url": "https://dictionary.cambridge.org/dictionary/english/mod",
+    "secondary_sources": []
+  },
+  {
+    "word": "insanely",
+    "prior_conf": "derived",
+    "prior": [
+      "IH2 N S EY1 N L IY0"
+    ],
+    "phones": [
+      "IH0 N S EY1 N L IY0"
+    ],
+    "freq": 3.34,
+    "url": "https://dictionary.cambridge.org/dictionary/english/insanely",
+    "secondary_sources": []
+  }
+]

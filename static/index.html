@@ -7,7 +7,7 @@
 <!-- static-install-metadata -->
 <link rel="stylesheet" href="/app.css"></head><body>
 <a class="skip-link" href="#main">Skip to tools</a>
-<header class="hero"><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 25c3-8 6-11 8-11s3 3 2 6-4 5-4 5 6-1 10-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>Words That Kind of Sound Similar . Com</h1></div><p class="sub">Find the sound. Finish the line.</p></header>
+<header class="hero"><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 25c3-8 6-11 8-11s3 3 2 6-4 5-4 5 6-1 10-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>Words That Kind of Sound Similar . Com</h1></div><p class="sub">Find the sound. Finish the line. · Public beta</p></header>
 <nav class="tabs" role="tablist" aria-label="Sections">
   <a role="tab" id="t-rhymes" href="#rhymes" aria-controls="tab-rhymes" aria-selected="true">Rhymes</a>
   <a role="tab" id="t-line" href="#line" aria-controls="tab-line" aria-selected="false" tabindex="-1">Line helper</a>
@@ -33,8 +33,8 @@
 <section id="meaningPanel" class="card meaning-panel" aria-label="Dictionary meaning" aria-live="polite" hidden></section>
 <details id="filters"><summary>Filters &amp; sort</summary><div class="fgrid">
   <label>Word syllables <select id="syl"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5,6,7,8,9,10">5+</option></select></label>
-  <label>Part of speech <select id="pos"><option value="">Any</option><option value="n">Noun</option><option value="v">Verb</option><option value="adj">Adjective</option><option value="adv">Adverb</option></select></label>
-  <label>Popularity <select id="freq"><option value="">All words</option><option value="2">Known (zipf≥2)</option><option value="3">Common (≥3)</option><option value="4">Very common (≥4)</option></select></label>
+  <label>Part of speech <select id="pos" aria-describedby="posCoverage"><option value="">Any</option><option value="n">Noun</option><option value="v">Verb</option><option value="adj">Adjective</option><option value="adv">Adverb</option><option value="interj">Interjection</option><option value="prep">Preposition</option><option value="conj">Conjunction</option></select><small id="posCoverage" class="hint">Uses available dictionary tags, not every possible word or sense.</small></label>
+  <label>Popularity <select id="freq"><option value="">All words</option><option value="2">Measured (Zipf ≥2)</option><option value="3">Common (≥3)</option><option value="4">Very common (≥4)</option></select></label>
   <label>Letters min <input id="minl" type="number" min="1" max="45"></label>
   <label>Letters max <input id="maxl" type="number" min="1" max="45"></label>
   <label>Sort <select id="sort"><option value="score">Best match</option><option value="freq">Popularity</option><option value="alpha">A–Z</option><option value="length">Length</option></select></label>
@@ -53,10 +53,14 @@
 <section id="tab-line" class="panel" role="tabpanel" aria-labelledby="t-line" hidden>
   <div class="card">
     <h2 class="ptitle">Line helper</h2>
-    <p class="hint">Write the line you need to rhyme with, then start your next line. The line helper counts syllables and suggests endings that rhyme <em>and</em> fit the meter. AI writing sends the selected line to the cloud only when you request it.</p>
+    <p class="hint">Enter a line and start the next one. Suggestions match the ending sound and syllable count.</p>
     <label class="fl">Line to rhyme with<input id="prevLine" type="text" placeholder="e.g. The waves were crashing at my feet" autocomplete="off"></label>
     <label class="fl">Your next line, so far<input id="curLine" type="text" placeholder="e.g. My heart was skipping" autocomplete="off"></label>
-    <div class="row"><button type="button" id="lineGo">Suggest endings</button><button type="button" class="aibtn" id="aiGo">✨ AI write lines</button><button type="button" class="ghost" id="lineSample">Try an example</button></div>
+    <label class="chk"><input type="checkbox" id="lineNames"> Include proper names in endings</label>
+    <label class="chk"><input type="checkbox" id="lineClassified" aria-describedby="lineClassifiedHint"> Verified words only</label>
+    <p class="hint" id="lineClassifiedHint">Hide unclassified spellings. Documented slang stays available; names use their own option.</p>
+    <div class="row"><button type="button" id="lineGo">Suggest endings</button><button type="button" class="aibtn" id="aiGo" aria-describedby="lineAIPrivacy">AI write lines</button><button type="button" class="ghost" id="lineSample">Try an example</button></div>
+    <p class="hint ai-privacy" id="lineAIPrivacy">AI writing sends the selected line to the cloud only when requested.</p>
   </div>
   <div class="aibox" id="aiLine" hidden></div>
   <section id="lineStatus" aria-live="polite"></section>
@@ -64,29 +68,42 @@
 </section>
 <section id="tab-pad" class="panel" role="tabpanel" aria-labelledby="t-pad" hidden>
   <div class="card padcard">
-    <div class="padhead"><h2 class="ptitle">Lyrics pad</h2>
-      <div class="padtools"><span id="padSaved" class="saved" aria-live="polite"></span><button type="button" class="aibtn" id="padAI">✨ AI next line</button><button type="button" class="ghost" id="padCopy">Copy</button><button type="button" class="ghost" id="padSuno">Copy for Suno</button><button type="button" class="ghost" id="padSunoDl">Suno file</button><button type="button" class="ghost" id="padDownload">Download</button><button type="button" class="ghost" id="padClear">Clear</button></div></div>
-    <p class="hint">Write freely — syllables per line and the rhyme scheme update as you type. Saved on this device. Click an end word to find its rhymes. Section tags don’t count as lyric lines. AI Next Line sends the selected lyric and up to four preceding lines to the cloud when you request it.</p>
-    <div class="row tagrow" id="tagRow"></div>
-    <label class="planlab">Target scheme <input id="padPlan" list="schemeList" maxlength="8" placeholder="Free" aria-label="Target rhyme scheme" autocomplete="off"></label>
-    <datalist id="schemeList"><option value="AABB"><option value="ABAB"><option value="ABCB"><option value="AAAA"><option value="ABBA"></datalist>
-    <div class="padgrid"><textarea id="pad" spellcheck="true" aria-label="Lyrics" placeholder="Start writing your verse here…&#10;&#10;Leave a blank line between verses."></textarea>
-    <ol id="padLines" aria-label="Line analysis"></ol></div>
+    <div class="padhead"><h2 class="ptitle">Lyrics pad</h2><span id="padSaved" class="saved" aria-live="polite"></span></div>
+    <p class="hint pad-intro">Write freely. Syllables and rhyme scheme update as you type. Drafts stay on this device.</p>
+    <div class="padgrid">
+      <textarea id="pad" spellcheck="true" aria-label="Lyrics" placeholder="Start writing your verse here…&#10;&#10;Leave a blank line between verses."></textarea>
+      <div class="pad-editor-tools">
+        <p class="hint ai-privacy" id="padAIPrivacy">AI Next Line sends the selected lyric and up to four preceding lines to the cloud only when requested.</p>
+        <div class="padtools"><button type="button" class="aibtn" id="padAI" aria-describedby="padAIPrivacy">AI next line</button><button type="button" class="ghost" id="padCopy">Copy</button><button type="button" class="ghost" id="padSuno">Copy for Suno</button><button type="button" class="ghost" id="padSunoDl">Suno file</button><button type="button" class="ghost" id="padDownload">Download</button><button type="button" class="ghost" id="padClear">Clear</button></div>
+        <div class="row tagrow" id="tagRow"></div>
+        <label class="planlab">Target scheme <input id="padPlan" list="schemeList" maxlength="8" placeholder="Free" aria-label="Target rhyme scheme" autocomplete="off"></label>
+        <datalist id="schemeList"><option value="AABB"><option value="ABAB"><option value="ABCB"><option value="AAAA"><option value="ABBA"></datalist>
+      </div>
+      <ol id="padLines" aria-label="Line analysis"></ol>
+    </div>
     <div id="padStats" class="meta"></div>
     <details id="padGuide">
       <summary>How to read the rhyme scheme and density</summary>
+      <p>Tap an end word in the line analysis to find its rhymes. Section tags don’t count as lyric lines.</p>
       <p>Matching letters group line endings that rhyme, nearly rhyme or repeat. A blank line restarts the letters. A target like ABAB checks whether lines 1 and 3 go together, and lines 2 and 4 share a different sound.</p>
       <p>Rhyme density measures vowel echoes. After the first word, each word scores its longest matching run of vowel sounds against the previous 15 words. The average can exceed 1 when several vowels match. For example, “night light” scores 1.00 and “walking talking” scores 2.00.</p>
       <p>Repeating the same word earns no match with itself. Unknown readings score zero and break a run. Unless you choose a pronunciation, density uses the first dictionary reading, so a word like “read” can sound different in your rhyme scheme.</p>
+      <p>Vowel coverage counts how many verified syllable-vowel positions participate in a matching run, on either side of the match, once per position. Unknown words are excluded from the coverage denominator; no verified vowels means coverage is unavailable. Match lengths count the longest matching run for each word after the first (0 means no match, 4+ means at least four vowels). These are text-based vowel-pattern measures, not ratings of rhyme quality or an actual vocal performance.</p>
     </details>
     <details id="internalBox"><summary>Inside the line <span id="internalCount">0</span></summary>
-      <p class="hint">Perfect and near rhymes within a line. Repeats and uncertain pronunciations are left out.</p>
+      <p class="hint">Perfect and near rhymes within a line. Matches across words share two or three syllables. Repeats and uncertain readings are skipped.</p>
       <ul id="internalList" aria-label="Internal rhymes"></ul>
+    </details>
+    <details id="combinationBox"><summary>Possible rhyme combinations</summary>
+      <p class="hint">Groups of different line-ending words that can share the same verified sound in each verse. Separate options may require different readings of the same word. Family groups can use near rhymes. Nothing in your lyrics changes.</p>
+      <p id="combinationStatus" class="hint" aria-live="polite"></p>
+      <ul id="combinationList" aria-label="Possible rhyme combinations"></ul>
+      <button type="button" class="ghost" id="combinationMore" hidden>Show more combinations</button>
     </details>
     <details id="padBankBox"><summary>Word bank <span id="padBankCount">0</span></summary><div id="padBank" class="bank"></div></details>
   </div>
   <div class="aibox" id="aiPad" hidden></div>
 </section>
 </main>
-<footer>Rhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary · wordfreq · g2p_en (generated, <i>italic</i>) · WordNet 3.0 (POS)</footer>
+<footer><p class="creator-credit">made by the Gooch</p><br>Rhyme pronunciations: mainly U.S. English · CMU Pronouncing Dictionary · wordfreq · g2p_en (generated, <i>italic</i>) · WordNet 3.0 (POS) · <a href="data-sources.html">Data sources and licenses</a></footer>
 <script src="meanings.js"></script><script src="/app.js"></script></body></html>

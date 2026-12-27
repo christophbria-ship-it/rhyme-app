@@ -1,0 +1,90 @@
+{
+  "entries": {
+    "whom": {
+      "phones": "HH UW1 M",
+      "pos": [],
+      "register": "Pronoun",
+      "meaning": "Object form of who, used for a person in questions or relative clauses.",
+      "source": "Cambridge Dictionary; CMUdict",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/whom"
+    },
+    "vape": {
+      "phones": "V EY1 P",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "register": "General English",
+      "meaning": "An electronic vapor-producing device, or the act of drawing vapor from one.",
+      "source": "Cambridge Dictionary; Merriam-Webster; CMUdict",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/vape"
+    },
+    "commish": {
+      "phones": "K AH0 M IH1 SH",
+      "pos": [
+        "n"
+      ],
+      "register": "Informal",
+      "meaning": "An informal American shortened form of commissioner.",
+      "source": "Collins (Webster’s New World); CMUdict",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/commish"
+    },
+    "photoshopped": {
+      "phones": "F OW2 T OW0 SH AA1 P T",
+      "pos": [
+        "v"
+      ],
+      "register": "Trademark-derived verb",
+      "meaning": "Past form of photoshop: digitally edited an image, sometimes to change its apparent reality.",
+      "source": "Merriam-Webster (also attests lowercase inflection); CMUdict",
+      "url": "https://www.merriam-webster.com/dictionary/photoshop"
+    },
+    "bake-off": {
+      "phones": "B EY1 K AO1 F",
+      "pos": [
+        "n"
+      ],
+      "register": "General English",
+      "meaning": "A contest in which baked entries are compared and judged.",
+      "source": "Cambridge Dictionary (generic bakeoff and hyphenated variant); CMUdict",
+      "url": "https://dictionary.cambridge.org/dictionary/english/bakeoff"
+    },
+    "'tis": {
+      "phones": "T IH1 Z",
+      "pos": [],
+      "register": "Poetic contraction",
+      "meaning": "An older shortened form of it is, still used in verse and imitation of historical speech.",
+      "source": "Collins Dictionary; Dictionary.com; CMUdict",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/tis"
+    },
+    "'course": {
+      "phones": "K AO1 R S",
+      "pos": [
+        "adv"
+      ],
+      "register": "Informal ellipsis",
+      "meaning": "A colloquial written shortening of of course; the initial apostrophe represents the omitted word.",
+      "source": "Wiktionary (exact form, historical attestation); CMUdict",
+      "url": "https://en.wiktionary.org/w/index.php?title=%27course&oldid=85201372"
+    }
+  },
+  "source_crosschecks": {
+    "vape": "https://www.merriam-webster.com/dictionary/vape",
+    "whom": "https://www.merriam-webster.com/dictionary/whom",
+    "'tis": "https://www.dictionary.com/browse/tis",
+    "bake-off": "https://www.merriam-webster.com/dictionary/bake-off"
+  },
+  "bake-off_policy": "Cambridge independently documents generic contest and the hyphenated spelling; Merriam-Webster separately records the capitalized service-mark use. Do not equate this noun with the existing spaced phrasal verb bake off solely because the sounds overlap.",
+  "held": {
+    "overclocked": "Merriam-Webster explicitly attests the inflection, but the existing reading is derived. The current reviewed-word loader promotes derived forms to dictionary confidence except supported verified derivations. Retain current confidence until a separately tested source-based past allomorph review.",
+    "uninstalled": "Cambridge attests uninstall/uninstalled; existing reading is derived, same confidence policy.",
+    "om": "Merriam-Webster attests the devotional noun but its documented OW vowel does not match the existing AO reading; separate pronunciation review required.",
+    "haute": "Alternate existing AH and OW readings require independent exact-reading review; do not promote or remove.",
+    "tarte": "No independent English standalone headword confirmed in this pass.",
+    "merc": "Multiple possible senses/readings remain uncertain.",
+    "esque": "Suffix versus standalone spelling needs separate review.",
+    "non-jet": "Compositional form not independently reviewed.",
+    "alcohol-drenched": "Compositional adjective remains unclassified, not invalid."
+  },
+  "existing_apostrophe_policy": "The ordinary SoundSearch exclusion for leading-apostrophe tokens is independent from the default line-helper and does not distinguish documented forms. Do not relax it globally; targeted documented contraction/ellipsis eligibility needs separate review."
+}

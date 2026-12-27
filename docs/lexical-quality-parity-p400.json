@@ -1,0 +1,3308 @@
+{
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "b3261485ed03df59d2ab68acc3bd83da77beca7065874964fef72bf4e6320ab0",
+      "baseline_digest": "83bd46d2229be169a993be7e1bfa5de6fe4f8084b2b1bdf1ce5f1741dcf955d2",
+      "verified_delta": {
+        "metadata_changes": [
+          [
+            "lines",
+            56,
+            "slant",
+            17,
+            "reconnects",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            57,
+            "slant",
+            17,
+            "reconnects",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "slant",
+            6,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "slant",
+            6,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "slant",
+            0,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "slant",
+            6,
+            "criss-cross",
+            [
+              "adj",
+              "adv",
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "slant",
+            0,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "slant",
+            6,
+            "criss-cross",
+            [
+              "adj",
+              "adv",
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            70,
+            "slant",
+            8,
+            "admins",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            71,
+            "slant",
+            9,
+            "admins",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            88,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            89,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            92,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            93,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            100,
+            "slant",
+            8,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            101,
+            "slant",
+            8,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            114,
+            "perfect",
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "lines",
+            115,
+            "perfect",
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "lines",
+            118,
+            "perfect",
+            1,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            118,
+            "perfect",
+            16,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ],
+          [
+            "lines",
+            119,
+            "perfect",
+            2,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            119,
+            "perfect",
+            19,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ],
+          [
+            "lines",
+            124,
+            "slant",
+            13,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            125,
+            "slant",
+            13,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "rhymes",
+            44,
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            45,
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            46,
+            19,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            47,
+            19,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            56,
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "rhymes",
+            57,
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "rhymes",
+            58,
+            0,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            58,
+            46,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ],
+          [
+            "rhymes",
+            59,
+            0,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            59,
+            53,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ]
+        ],
+        "order_or_admission_changes": [
+          {
+            "kind": "lines",
+            "case": 56,
+            "query": "breath",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 17,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 57,
+            "query": "breath",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 17,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 64,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "swamps",
+                "syllables": 1,
+                "freq": 3.15,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 65,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "haunts",
+                "syllables": 1,
+                "freq": 3.22,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 66,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 27,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 29,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 6,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 67,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 32,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 34,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 6,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 70,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 28,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 71,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 36,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 100,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "comprehend",
+                "syllables": 3,
+                "freq": 3.7,
+                "pos": [
+                  "v"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 101,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "minaret",
+                "syllables": 3,
+                "freq": 2.36,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 114,
+            "query": "farewell",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 25,
+                "row": {
+                  "word": "get-well",
+                  "syllables": 2,
+                  "freq": 5.84,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "get-well",
+                  "syllables": 2,
+                  "freq": 5.84,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 115,
+            "query": "farewell",
+            "tier": "perfect",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "get-well",
+                  "syllables": 2,
+                  "freq": 5.84,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "ravel",
+                "syllables": 2,
+                "freq": 2.71,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 118,
+            "query": "goodbye",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 27,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 1,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 16,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 119,
+            "query": "goodbye",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 33,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 34,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 2,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 19,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 124,
+            "query": "west",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "reproduced",
+                "syllables": 3,
+                "freq": 3.46,
+                "pos": [
+                  "adj",
+                  "v"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 125,
+            "query": "west",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "henriette",
+                "syllables": 3,
+                "freq": 2.35,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "rhymes",
+            "case": 44,
+            "query": "illusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 18,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 45,
+            "query": "illusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 18,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 46,
+            "query": "confusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 19,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 47,
+            "query": "confusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 19,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 58,
+            "query": "goodbye",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              },
+              {
+                "position": 46,
+                "row": [
+                  "whereby",
+                  100,
+                  107.049,
+                  "Perfect",
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  3.74,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 59,
+            "query": "goodbye",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              },
+              {
+                "position": 53,
+                "row": [
+                  "whereby",
+                  100,
+                  107.049,
+                  "Perfect",
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  3.74,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          }
+        ]
+      }
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "exact_digest": "b3261485ed03df59d2ab68acc3bd83da77beca7065874964fef72bf4e6320ab0",
+      "baseline_digest": "83bd46d2229be169a993be7e1bfa5de6fe4f8084b2b1bdf1ce5f1741dcf955d2",
+      "verified_delta": {
+        "metadata_changes": [
+          [
+            "lines",
+            56,
+            "slant",
+            17,
+            "reconnects",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            57,
+            "slant",
+            17,
+            "reconnects",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            64,
+            "slant",
+            6,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            65,
+            "slant",
+            6,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "slant",
+            0,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            66,
+            "slant",
+            6,
+            "criss-cross",
+            [
+              "adj",
+              "adv",
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "slant",
+            0,
+            "bake-offs",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            67,
+            "slant",
+            6,
+            "criss-cross",
+            [
+              "adj",
+              "adv",
+              "n",
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            70,
+            "slant",
+            8,
+            "admins",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            71,
+            "slant",
+            9,
+            "admins",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            88,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            89,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            92,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            93,
+            "perfect",
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            100,
+            "slant",
+            8,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            101,
+            "slant",
+            8,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            114,
+            "perfect",
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "lines",
+            115,
+            "perfect",
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "lines",
+            118,
+            "perfect",
+            1,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            118,
+            "perfect",
+            16,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ],
+          [
+            "lines",
+            119,
+            "perfect",
+            2,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "lines",
+            119,
+            "perfect",
+            19,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ],
+          [
+            "lines",
+            124,
+            "slant",
+            13,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "lines",
+            125,
+            "slant",
+            13,
+            "reconnect",
+            [
+              "v"
+            ]
+          ],
+          [
+            "rhymes",
+            44,
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            45,
+            18,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            46,
+            19,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            47,
+            19,
+            "reperfusion",
+            [
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            56,
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "rhymes",
+            57,
+            0,
+            "get-well",
+            [
+              "adj"
+            ]
+          ],
+          [
+            "rhymes",
+            58,
+            0,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            58,
+            46,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ],
+          [
+            "rhymes",
+            59,
+            0,
+            "drive-by",
+            [
+              "adj",
+              "n"
+            ]
+          ],
+          [
+            "rhymes",
+            59,
+            53,
+            "whereby",
+            [
+              "adv",
+              "conj"
+            ]
+          ]
+        ],
+        "order_or_admission_changes": [
+          {
+            "kind": "lines",
+            "case": 56,
+            "query": "breath",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 17,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 57,
+            "query": "breath",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 17,
+                "row": {
+                  "word": "reconnects",
+                  "syllables": 3,
+                  "freq": 2.04,
+                  "pos": [],
+                  "len": 10,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 64,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "swamps",
+                "syllables": 1,
+                "freq": 3.15,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 65,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 6,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "haunts",
+                "syllables": 1,
+                "freq": 3.22,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 66,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 27,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 29,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 6,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 67,
+            "query": "remorse",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 32,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 34,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "bake-offs",
+                  "syllables": 2,
+                  "freq": 3.52,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 6,
+                "row": {
+                  "word": "criss-cross",
+                  "syllables": 2,
+                  "freq": 2.98,
+                  "pos": [],
+                  "len": 11,
+                  "matched_syllables": 0,
+                  "score": 0.8,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 70,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 28,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 71,
+            "query": "forgive",
+            "tier": "slant",
+            "reviewed_before": [
+              {
+                "position": 36,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 9,
+                "row": {
+                  "word": "admins",
+                  "syllables": 2,
+                  "freq": 3.04,
+                  "pos": [],
+                  "len": 6,
+                  "matched_syllables": 0,
+                  "score": 0.64,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 100,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "comprehend",
+                "syllables": 3,
+                "freq": 3.7,
+                "pos": [
+                  "v"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 101,
+            "query": "meant",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 8,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "minaret",
+                "syllables": 3,
+                "freq": 2.36,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 114,
+            "query": "farewell",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 25,
+                "row": {
+                  "word": "get-well",
+                  "syllables": 2,
+                  "freq": 5.84,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "get-well",
+                  "syllables": 2,
+                  "freq": 5.84,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 115,
+            "query": "farewell",
+            "tier": "perfect",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": {
+                  "word": "get-well",
+                  "syllables": 2,
+                  "freq": 5.84,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "ravel",
+                "syllables": 2,
+                "freq": 2.71,
+                "pos": [
+                  "n",
+                  "v"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 118,
+            "query": "goodbye",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 26,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 27,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 1,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 16,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 119,
+            "query": "goodbye",
+            "tier": "perfect",
+            "reviewed_before": [
+              {
+                "position": 33,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 34,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 2,
+                "row": {
+                  "word": "drive-by",
+                  "syllables": 2,
+                  "freq": 5.12,
+                  "pos": [],
+                  "len": 8,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              },
+              {
+                "position": 19,
+                "row": {
+                  "word": "whereby",
+                  "syllables": 2,
+                  "freq": 3.74,
+                  "pos": [],
+                  "len": 7,
+                  "matched_syllables": 1,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "lines",
+            "case": 124,
+            "query": "west",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "reproduced",
+                "syllables": 3,
+                "freq": 3.46,
+                "pos": [
+                  "adj",
+                  "v"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "case": 125,
+            "query": "west",
+            "tier": "slant",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 13,
+                "row": {
+                  "word": "reconnect",
+                  "syllables": 3,
+                  "freq": 3.17,
+                  "pos": [],
+                  "len": 9,
+                  "matched_syllables": 0,
+                  "score": 1,
+                  "conf": "dict",
+                  "themed": false
+                }
+              }
+            ],
+            "displaced_cutoff": [
+              {
+                "word": "henriette",
+                "syllables": 3,
+                "freq": 2.35,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.8,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          },
+          {
+            "kind": "rhymes",
+            "case": 44,
+            "query": "illusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 18,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 45,
+            "query": "illusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 18,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "IH2",
+                    "L",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 46,
+            "query": "confusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 19,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 47,
+            "query": "confusion",
+            "tier": "rows",
+            "reviewed_before": [],
+            "reviewed_after": [
+              {
+                "position": 19,
+                "row": [
+                  "reperfusion",
+                  100,
+                  107.27,
+                  "Perfect",
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  [
+                    "R",
+                    "EH2",
+                    "P",
+                    "ER0",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ],
+                  4,
+                  2,
+                  [],
+                  2.2,
+                  "dict",
+                  [
+                    "K",
+                    "AH0",
+                    "N",
+                    "F",
+                    "Y",
+                    "UW1",
+                    "ZH",
+                    "AH0",
+                    "N"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 58,
+            "query": "goodbye",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              },
+              {
+                "position": 46,
+                "row": [
+                  "whereby",
+                  100,
+                  107.049,
+                  "Perfect",
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  3.74,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          },
+          {
+            "kind": "rhymes",
+            "case": 59,
+            "query": "goodbye",
+            "tier": "rows",
+            "reviewed_before": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "reviewed_after": [
+              {
+                "position": 0,
+                "row": [
+                  "drive-by",
+                  100,
+                  111.75,
+                  "Perfect",
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "D",
+                    "R",
+                    "AY1",
+                    "V",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  5.12,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              },
+              {
+                "position": 53,
+                "row": [
+                  "whereby",
+                  100,
+                  107.049,
+                  "Perfect",
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ],
+                  [
+                    "W",
+                    "EH0",
+                    "R",
+                    "B",
+                    "AY1"
+                  ],
+                  2,
+                  1,
+                  [],
+                  3.74,
+                  "dict",
+                  [
+                    "G",
+                    "UH2",
+                    "D",
+                    "B",
+                    "AY1"
+                  ]
+                ]
+              }
+            ],
+            "displaced_cutoff": []
+          }
+        ]
+      }
+    }
+  },
+  "python_default_lines_exact": 64,
+  "data_assets": {
+    "primary": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    },
+    "phone/": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    }
+  },
+  "unchanged_leads": 244
+}

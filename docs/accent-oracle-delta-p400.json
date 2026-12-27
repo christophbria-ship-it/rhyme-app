@@ -1,0 +1,379 @@
+{
+  "parent": "5ad708525afef2ba78b1f3455d63ea1172189aac",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14127,
+      "candidate_rows": 14133,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1728,
+          "after": 1729,
+          "added": [
+            {
+              "index": 1371,
+              "row": [
+                "admins",
+                70,
+                74.104,
+                [
+                  "AH0",
+                  "D",
+                  "M",
+                  "IH1",
+                  "N",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63",
+          "new_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a"
+        },
+        {
+          "index": 1,
+          "before": 1728,
+          "after": 1729,
+          "added": [
+            {
+              "index": 1371,
+              "row": [
+                "admins",
+                70,
+                74.104,
+                [
+                  "AH0",
+                  "D",
+                  "M",
+                  "IH1",
+                  "N",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63",
+          "new_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a"
+        },
+        {
+          "index": 4,
+          "before": 1973,
+          "after": 1975,
+          "added": [
+            {
+              "index": 1382,
+              "row": [
+                "bake-offs",
+                70,
+                74.752,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1602,
+              "row": [
+                "criss-cross",
+                70,
+                74.023,
+                [
+                  "K",
+                  "R",
+                  "IH1",
+                  "S",
+                  "K",
+                  "R",
+                  "AO1",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd",
+          "new_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a"
+        },
+        {
+          "index": 5,
+          "before": 1973,
+          "after": 1975,
+          "added": [
+            {
+              "index": 1382,
+              "row": [
+                "bake-offs",
+                70,
+                74.752,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1602,
+              "row": [
+                "criss-cross",
+                70,
+                74.023,
+                [
+                  "K",
+                  "R",
+                  "IH1",
+                  "S",
+                  "K",
+                  "R",
+                  "AO1",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd",
+          "new_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 24,
+      "baseline_rows": 14127,
+      "candidate_rows": 14133,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1728,
+          "after": 1729,
+          "added": [
+            {
+              "index": 1371,
+              "row": [
+                "admins",
+                70,
+                74.104,
+                [
+                  "AH0",
+                  "D",
+                  "M",
+                  "IH1",
+                  "N",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63",
+          "new_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a"
+        },
+        {
+          "index": 1,
+          "before": 1728,
+          "after": 1729,
+          "added": [
+            {
+              "index": 1371,
+              "row": [
+                "admins",
+                70,
+                74.104,
+                [
+                  "AH0",
+                  "D",
+                  "M",
+                  "IH1",
+                  "N",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "7b7d519c3e928aa90be221e4bf26592a03a8f5bdcbe237180135fe259a514f63",
+          "new_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a"
+        },
+        {
+          "index": 4,
+          "before": 1973,
+          "after": 1975,
+          "added": [
+            {
+              "index": 1382,
+              "row": [
+                "bake-offs",
+                70,
+                74.752,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1602,
+              "row": [
+                "criss-cross",
+                70,
+                74.023,
+                [
+                  "K",
+                  "R",
+                  "IH1",
+                  "S",
+                  "K",
+                  "R",
+                  "AO1",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd",
+          "new_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a"
+        },
+        {
+          "index": 5,
+          "before": 1973,
+          "after": 1975,
+          "added": [
+            {
+              "index": 1382,
+              "row": [
+                "bake-offs",
+                70,
+                74.752,
+                [
+                  "B",
+                  "EY1",
+                  "K",
+                  "AO1",
+                  "F",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1602,
+              "row": [
+                "criss-cross",
+                70,
+                74.023,
+                [
+                  "K",
+                  "R",
+                  "IH1",
+                  "S",
+                  "K",
+                  "R",
+                  "AO1",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "21e49a73983c8240a4415a30cb5ed4f2b9974363a78ddfa3fd2f39b4b469c8fd",
+          "new_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a"
+        }
+      ]
+    }
+  }
+}

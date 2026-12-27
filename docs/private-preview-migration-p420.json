@@ -1,0 +1,48 @@
+[
+  {
+    "scope": "root",
+    "old_version": "9b4426bb72de",
+    "new_version": "bfbb0bb46ea1",
+    "before": {
+      "selected": "Night & dreams",
+      "width": 80.84375,
+      "needed": 187.3515625,
+      "checkHeight": 48,
+      "overflow": false
+    },
+    "after": {
+      "selected": "Night & dreams",
+      "width": 245.953125,
+      "needed": 187.3515625,
+      "checkHeight": 48,
+      "overflow": false
+    },
+    "draft_preserved": true,
+    "css_before": "9fe21605477e39818416a105d1e6c5504cdfdf56cbed5316f6419de4ec72acea",
+    "css_after": "46fd044cd3de05726d0cc65038b1ad026a3addf1d3ed717cb5fd2f811396fd96",
+    "theme_only_preserved": true
+  },
+  {
+    "scope": "phone/",
+    "old_version": "2c4c503b8066",
+    "new_version": "8458d9420d65",
+    "before": {
+      "selected": "Night & dreams",
+      "width": 80.84375,
+      "needed": 187.3515625,
+      "checkHeight": 22.8125,
+      "overflow": false
+    },
+    "after": {
+      "selected": "Night & dreams",
+      "width": 245.953125,
+      "needed": 187.3515625,
+      "checkHeight": 44,
+      "overflow": false
+    },
+    "draft_preserved": true,
+    "css_before": "4d85015fa176b8fee57f369ceeb208a5a05d33d1cb35f2a07e30b0544864b4d6",
+    "css_after": "fb4ba19ea8a66ae448e3813e71be6a5363df5577278fd61ba3fec82a05029757",
+    "theme_only_preserved": true
+  }
+]

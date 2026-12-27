@@ -1,0 +1,19 @@
+{
+  "product_commit": "a0e78d0191614dc108b8752825fac668d977a7e8",
+  "pin": "preview/chris-p409-20261225",
+  "hosted_tests_run": 51844444072,
+  "hosted_installability_run": 51844444100,
+  "tests": {"core": 502, "offline_browser": 817, "server_browser": 94, "worker": 16, "total": 1429, "stress": "passed"},
+  "previous_product_commit": "fe283c6c3ce90ed997754a8beca711adfdcdadd2",
+  "site_source_commit": "a80944031d89f368018d573803f6b8232ff27035",
+  "site_version": 7,
+  "site_url": "https://sound-similar-chris-preview.christophbria.chatgpt.site",
+  "published_at": "2026-12-25T21:12:21.568556Z",
+  "owner_only": true,
+  "assets": {"total": 286, "changed": 25, "unchanged": 261},
+  "browser_upgrade_steps": 20,
+  "browser_upgrade_failures": 0,
+  "native_phone_verified": false,
+  "ai_origin_preflight": {"preview": 204, "public": 204, "unrelated": 403, "model_call_performed": false},
+  "main_unchanged": "337dbdcb60e9bf35647c104a1053b53c0a4304b2"
+}

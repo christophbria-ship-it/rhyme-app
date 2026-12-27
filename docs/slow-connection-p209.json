@@ -1,0 +1,591 @@
+{
+  "before_gzip": {
+    "gzip": true,
+    "baseline": true,
+    "results": [
+      {
+        "scope": "primary",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.5,
+          "rtt": 250
+        },
+        "cold_seconds": 32.29,
+        "status": "Dictionary unavailable. Check your connection and try again. Cannot load words-4.json\nRetry search",
+        "wire_bytes": 1310785,
+        "failed_at_cold": [
+          {
+            "url": "http://127.0.0.1:43993/data/themes.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:43993/data/words-4.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:43993/data/words-5.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:43993/data/words-6.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:43993/data/words-7.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:43993/data/lex.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:43993/data/expressions.json",
+            "error": "net::ERR_ABORTED"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.5,
+          "rtt": 250
+        },
+        "cold_seconds": 32.08,
+        "status": "Dictionary unavailable. Cannot load words-0.json\nRetry search",
+        "wire_bytes": 435118,
+        "failed_at_cold": [
+          {
+            "url": "http://127.0.0.1:33775/phone/data/themes.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/words-0.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/words-2.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/words-3.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/words-4.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/words-5.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/words-6.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/words-7.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/lex.json",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://127.0.0.1:33775/phone/data/expressions.json",
+            "error": "net::ERR_ABORTED"
+          }
+        ]
+      }
+    ]
+  },
+  "final_gzip_first": {
+    "gzip": true,
+    "baseline": false,
+    "results": [
+      {
+        "scope": "primary",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.45,
+          "rtt": 250
+        },
+        "cold_seconds": 49.91,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3070959,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_seconds": 17.32,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.44,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:36173/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.45,
+          "rtt": 250
+        },
+        "cold_seconds": 54.25,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3355848,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_seconds": 17.41,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.43,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:36153/phone/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      }
+    ]
+  },
+  "final_gzip_second": {
+    "gzip": true,
+    "baseline": false,
+    "results": [
+      {
+        "scope": "primary",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.45,
+          "rtt": 250
+        },
+        "cold_seconds": 50.71,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3070959,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_seconds": 17.17,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.44,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:38281/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.45,
+          "rtt": 250
+        },
+        "cold_seconds": 55.26,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3355848,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_seconds": 17.05,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.44,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:41793/phone/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      }
+    ]
+  },
+  "final_uncompressed": {
+    "gzip": false,
+    "baseline": false,
+    "results": [
+      {
+        "scope": "primary",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.55,
+          "rtt": 250
+        },
+        "cold_seconds": 159.5,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 10264488,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_seconds": 25.39,
+        "related_wire_bytes": 1602756,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.74,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:35345/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.55,
+          "rtt": 250
+        },
+        "cold_seconds": 201.8,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 13049114,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_seconds": 25.53,
+        "related_wire_bytes": 1602756,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.74,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:45017/phone/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      }
+    ]
+  },
+  "initial_uncompressed_baseline": [
+    {
+      "scope": "primary",
+      "seconds": 35.63,
+      "status": "Dictionary unavailable: words-0.json",
+      "reported_downlink_mbps": 0.5
+    },
+    {
+      "scope": "phone/",
+      "seconds": 35.01,
+      "status": "Dictionary unavailable: words-0.json",
+      "reported_downlink_mbps": 0.45
+    }
+  ],
+  "intermediate_failure": {
+    "scope": "primary",
+    "seconds": 47.57,
+    "status": "150 results; Phrases unavailable",
+    "failed": "net::ERR_ABORTED data/expressions.json",
+    "repair": "Apply adaptive deadline to startup phrase transfer and the subsequent phrase-index wait."
+  },
+  "review": {
+    "profile": "Actual Chromium CDP bandwidth 65536 bytes/s, 250 ms added latency. Loopback HTTP only, not carrier radio conditions.",
+    "limits": "Network Information hints may be absent or inaccurate. Unknown/normal links retain original deadlines; explicit slow estimates capped at 300s; no claim of physical phone timing."
+  },
+  "final_build_gzip": {
+    "gzip": true,
+    "baseline": false,
+    "pwa_server_paced": false,
+    "results": [
+      {
+        "scope": "primary",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.55,
+          "rtt": 300
+        },
+        "cold_seconds": 50.02,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3071127,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_start_worker_installing": false,
+        "related_seconds": 17.17,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.44,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:40961/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.5,
+          "rtt": 250
+        },
+        "cold_seconds": 54.47,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3356023,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_start_worker_installing": false,
+        "related_seconds": 17.18,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.44,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:38131/phone/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      }
+    ]
+  },
+  "final_build_uncompressed": {
+    "gzip": false,
+    "baseline": false,
+    "pwa_server_paced": false,
+    "results": [
+      {
+        "scope": "primary",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.5,
+          "rtt": 250
+        },
+        "cold_seconds": 159.5,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 10265007,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_start_worker_installing": false,
+        "related_seconds": 25.15,
+        "related_wire_bytes": 1602756,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.74,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:43967/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.55,
+          "rtt": 300
+        },
+        "cold_seconds": 201.87,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 13049638,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_start_worker_installing": false,
+        "related_seconds": 25.16,
+        "related_wire_bytes": 1602756,
+        "offline_local_search_and_reconnect": true,
+        "optional_retry_seconds": 0.74,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:41873/phone/data/definitions/z.json",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      }
+    ]
+  },
+  "final_build_pwa_paced": {
+    "gzip": true,
+    "baseline": false,
+    "pwa_server_paced": true,
+    "results": [
+      {
+        "scope": "primary",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.5,
+          "rtt": 250
+        },
+        "cold_seconds": 51.46,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3071127,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_start_worker_installing": true,
+        "related_seconds": 54.9,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "pwa_ready_seconds": 120.09,
+        "pwa_offline_reload": true,
+        "outage_refused_requests": 2,
+        "optional_retry_seconds": 0.19,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:44785/offline-files.json?outage=1798128595288",
+            "error": "net::ERR_EMPTY_RESPONSE"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "browser": "158.0.8127.0",
+        "profile": {
+          "offline": false,
+          "latency": 250,
+          "downloadThroughput": 65536,
+          "uploadThroughput": 32768,
+          "connectionType": "cellular3g"
+        },
+        "hint": {
+          "type": "4g",
+          "downlink": 0.55,
+          "rtt": 300
+        },
+        "cold_seconds": 65.01,
+        "status": "forget \u00b7 277 results \u00b7 2 syll.",
+        "wire_bytes": 3356023,
+        "failed_at_cold": [],
+        "phrase_and_theme_data_available": true,
+        "related_start_worker_installing": true,
+        "related_seconds": 36.98,
+        "related_wire_bytes": 1072320,
+        "offline_local_search_and_reconnect": true,
+        "pwa_ready_seconds": 129.2,
+        "pwa_offline_reload": true,
+        "outage_refused_requests": 2,
+        "optional_retry_seconds": 0.18,
+        "optional_retry_entries": 149,
+        "failed_after_reconnect": [
+          {
+            "url": "http://127.0.0.1:38297/phone/offline-files.json?outage=1798128602823",
+            "error": "net::ERR_EMPTY_RESPONSE"
+          }
+        ]
+      }
+    ]
+  },
+  "pwa_intermediate_failures": [
+    "PWA attempt 1: cold searches succeeded; CDP page-only offline did not prevent a service-worker request from succeeding.",
+    "PWA attempt 2: actual related download failed while the worker installed; adapt the optional request to the complete association batch and the concurrent installation.",
+    "PWA attempt 3: related search and offline reload reached browser navigator.onLine assertion; Chromium emulation flag changed on reload. Replace flag assertion with actual origin outage and verified uncached request failure."
+  ],
+  "tests": {
+    "final_nonbrowser": 308,
+    "final_focused_browser": 36,
+    "prior_build_focused_browser": 33,
+    "strengthened_pack_and_phrase_rerun": 12,
+    "required_shard_stalls": 6,
+    "initial_pack_failure": "Intermittent phone offline emulation reported saved rather than incomplete; strengthened test verifies onLine false, clears HTTP cache and proves new no-store probe fails. All 12 rerun passed; no app integrity predicate relaxed."
+  }
+}

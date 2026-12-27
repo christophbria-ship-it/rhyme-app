@@ -1,0 +1,3366 @@
+{
+  "baseline": "5c5f729726da3a01e9a444645f17e453c1e0dc0d",
+  "protocol": "Sequential 4x mobile Chromium repeat/offline startup, three paired widths per tested format. Exact local CacheStorage gzip prepared from current runtime public dictionary, pinned uncompressed digest, no network fetch for derived cache. Candidate branches isolated and not production.",
+  "raw_probe": "primary first miss\nprepared {\"stored\": true, \"rawBytes\": 19544964, \"compressedBytes\": 6717044, \"ms\": 2010.4000000059605, \"hash\": \"005f6a35166366b59671396c3b8974a4a02f8719584a53c30fa7b35e89f1735b\"}\nprimary reload hit\nprimary corruption fallback invalid\nphone/ first miss\nprepared {\"stored\": true, \"rawBytes\": 16617301, \"compressedBytes\": 5650394, \"ms\": 1300, \"hash\": \"6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b\"}\nphone/ reload hit\nphone/ corruption fallback invalid\n",
+  "chunk_probe": "primary first miss\nprepared {\"stored\": true, \"rawBytes\": 19544964, \"compressedBytes\": 6717044, \"ms\": 1729.2999999970198, \"hash\": \"005f6a35166366b59671396c3b8974a4a02f8719584a53c30fa7b35e89f1735b\"}\nprimary reload hit\nprimary corruption fallback invalid\nphone/ first miss\nprepared {\"stored\": true, \"rawBytes\": 16617301, \"compressedBytes\": 5650394, \"ms\": 1114, \"hash\": \"6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b\"}\nphone/ reload hit\nphone/ corruption fallback invalid\n",
+  "full_index_fingerprints": [
+    {
+      "variant": "cache",
+      "scope": "primary",
+      "exact_full_fingerprint": {
+        "count": 251501,
+        "words": "736a2864de592bb77ec3065a02297ae20cce0b68966e9d6a4f59aa6819630012",
+        "sorted": "38b4b4453abc47c77a2889d6cd8d0a7bda6fcfa94d948ef1257afc33a8e20fb4",
+        "info": "3239ad8971f5f35dfd50fa9bd5987257c1c85993588af0828f1ec96541570cce",
+        "maps": {
+          "embedded": {
+            "size": 45,
+            "hash": "759c6887d85c0452d302d56bae34a6fbc4e6a1768292366cb78f26c749050ea3"
+          },
+          "echo": {
+            "size": 225,
+            "hash": "d08d8abb05da5854a1439ec692b0ed4d6f6652aa506ce4c10534ca30e63564c0"
+          },
+          "perfect": {
+            "size": 93500,
+            "hash": "9cda26664ead08ebc14b815a89844984bbb30b64a3c09ec37d2e62321ca3a2fe"
+          },
+          "family": {
+            "size": 72668,
+            "hash": "f68a5d4146b0f3a53d6fc858d665c9b12811fb86845cf585ca66344ff2b83ca8"
+          },
+          "asson": {
+            "size": 4303,
+            "hash": "3d2f395376152e460cc539d5360fcef09fac4a6409793fbd50b46828700d1571"
+          },
+          "conson": {
+            "size": 39179,
+            "hash": "785ca5411d8bd03ba613920ed3005aa8a8c9bc19911ab5d352c7f821eddecd7c"
+          }
+        },
+        "alternate": "3dd78f1e0d4c89e1f6416075fa1de5b048d1199041ecea640b87943f630f156b",
+        "assonGroups": "8caa36f7874c4283425bc89e5f8de2f6dc54d17ebcd32bdeadc3d72cab0580af"
+      }
+    },
+    {
+      "variant": "cache",
+      "scope": "phone/",
+      "exact_full_fingerprint": {
+        "count": 251501,
+        "words": "736a2864de592bb77ec3065a02297ae20cce0b68966e9d6a4f59aa6819630012",
+        "sorted": "38b4b4453abc47c77a2889d6cd8d0a7bda6fcfa94d948ef1257afc33a8e20fb4",
+        "info": "3239ad8971f5f35dfd50fa9bd5987257c1c85993588af0828f1ec96541570cce",
+        "maps": {
+          "perfect": {
+            "size": 93500,
+            "hash": "9cda26664ead08ebc14b815a89844984bbb30b64a3c09ec37d2e62321ca3a2fe"
+          },
+          "family": {
+            "size": 72668,
+            "hash": "f68a5d4146b0f3a53d6fc858d665c9b12811fb86845cf585ca66344ff2b83ca8"
+          },
+          "asson": {
+            "size": 4303,
+            "hash": "3d2f395376152e460cc539d5360fcef09fac4a6409793fbd50b46828700d1571"
+          },
+          "conson": {
+            "size": 39179,
+            "hash": "785ca5411d8bd03ba613920ed3005aa8a8c9bc19911ab5d352c7f821eddecd7c"
+          },
+          "echo": {
+            "size": 225,
+            "hash": "8240818fff040920401c9a61744f8178da5f59f3c75078a2e0c11b83a2c6127d"
+          }
+        },
+        "alternate": "3dd78f1e0d4c89e1f6416075fa1de5b048d1199041ecea640b87943f630f156b",
+        "assonGroups": "8caa36f7874c4283425bc89e5f8de2f6dc54d17ebcd32bdeadc3d72cab0580af"
+      }
+    },
+    {
+      "variant": "chunk",
+      "scope": "primary",
+      "exact_full_fingerprint": {
+        "count": 251501,
+        "words": "736a2864de592bb77ec3065a02297ae20cce0b68966e9d6a4f59aa6819630012",
+        "sorted": "38b4b4453abc47c77a2889d6cd8d0a7bda6fcfa94d948ef1257afc33a8e20fb4",
+        "info": "3239ad8971f5f35dfd50fa9bd5987257c1c85993588af0828f1ec96541570cce",
+        "maps": {
+          "embedded": {
+            "size": 45,
+            "hash": "759c6887d85c0452d302d56bae34a6fbc4e6a1768292366cb78f26c749050ea3"
+          },
+          "echo": {
+            "size": 225,
+            "hash": "d08d8abb05da5854a1439ec692b0ed4d6f6652aa506ce4c10534ca30e63564c0"
+          },
+          "perfect": {
+            "size": 93500,
+            "hash": "9cda26664ead08ebc14b815a89844984bbb30b64a3c09ec37d2e62321ca3a2fe"
+          },
+          "family": {
+            "size": 72668,
+            "hash": "f68a5d4146b0f3a53d6fc858d665c9b12811fb86845cf585ca66344ff2b83ca8"
+          },
+          "asson": {
+            "size": 4303,
+            "hash": "3d2f395376152e460cc539d5360fcef09fac4a6409793fbd50b46828700d1571"
+          },
+          "conson": {
+            "size": 39179,
+            "hash": "785ca5411d8bd03ba613920ed3005aa8a8c9bc19911ab5d352c7f821eddecd7c"
+          }
+        },
+        "alternate": "3dd78f1e0d4c89e1f6416075fa1de5b048d1199041ecea640b87943f630f156b",
+        "assonGroups": "8caa36f7874c4283425bc89e5f8de2f6dc54d17ebcd32bdeadc3d72cab0580af"
+      }
+    },
+    {
+      "variant": "chunk",
+      "scope": "phone/",
+      "exact_full_fingerprint": {
+        "count": 251501,
+        "words": "736a2864de592bb77ec3065a02297ae20cce0b68966e9d6a4f59aa6819630012",
+        "sorted": "38b4b4453abc47c77a2889d6cd8d0a7bda6fcfa94d948ef1257afc33a8e20fb4",
+        "info": "3239ad8971f5f35dfd50fa9bd5987257c1c85993588af0828f1ec96541570cce",
+        "maps": {
+          "perfect": {
+            "size": 93500,
+            "hash": "9cda26664ead08ebc14b815a89844984bbb30b64a3c09ec37d2e62321ca3a2fe"
+          },
+          "family": {
+            "size": 72668,
+            "hash": "f68a5d4146b0f3a53d6fc858d665c9b12811fb86845cf585ca66344ff2b83ca8"
+          },
+          "asson": {
+            "size": 4303,
+            "hash": "3d2f395376152e460cc539d5360fcef09fac4a6409793fbd50b46828700d1571"
+          },
+          "conson": {
+            "size": 39179,
+            "hash": "785ca5411d8bd03ba613920ed3005aa8a8c9bc19911ab5d352c7f821eddecd7c"
+          },
+          "echo": {
+            "size": 225,
+            "hash": "8240818fff040920401c9a61744f8178da5f59f3c75078a2e0c11b83a2c6127d"
+          }
+        },
+        "alternate": "3dd78f1e0d4c89e1f6416075fa1de5b048d1199041ecea640b87943f630f156b",
+        "assonGroups": "8caa36f7874c4283425bc89e5f8de2f6dc54d17ebcd32bdeadc3d72cab0580af"
+      }
+    }
+  ],
+  "integrity_cases": [
+    {
+      "format": "primary",
+      "mode": "same-size",
+      "fallback": "invalid",
+      "result_hash": "a27dd05664e4400727f28af248c3ad903bcdc0398c8e5c5eab4facaed0a03c4c",
+      "draft_preserved": true,
+      "bad_entry_evicted": true
+    },
+    {
+      "format": "primary",
+      "mode": "oversize",
+      "fallback": "invalid",
+      "result_hash": "a27dd05664e4400727f28af248c3ad903bcdc0398c8e5c5eab4facaed0a03c4c",
+      "draft_preserved": true,
+      "bad_entry_evicted": true
+    },
+    {
+      "format": "phone/",
+      "mode": "same-size",
+      "fallback": "invalid",
+      "result_hash": "a27dd05664e4400727f28af248c3ad903bcdc0398c8e5c5eab4facaed0a03c4c",
+      "draft_preserved": true,
+      "bad_entry_evicted": true
+    },
+    {
+      "format": "phone/",
+      "mode": "oversize",
+      "fallback": "invalid",
+      "result_hash": "a27dd05664e4400727f28af248c3ad903bcdc0398c8e5c5eab4facaed0a03c4c",
+      "draft_preserved": true,
+      "bad_entry_evicted": true
+    }
+  ],
+  "audits": {
+    "eager-map": {
+      "report_sha256": "c6605d53f426635fe80df8dc7bb3a8834e2bd1cf5bb4060d4f5363ff376ab51d",
+      "rows": [
+        {
+          "variant": "baseline",
+          "width": 320,
+          "errors": [],
+          "first_frame_ms": 12642.5,
+          "input_ms": 2242.4000000059605,
+          "frame_ms": 9405.79999999702,
+          "startup": {
+            "marks": {
+              "dictionary-start": 145.59999999403954,
+              "file-start:words-0.json": 146.40000000596046,
+              "file-start:words-1.json": 152.90000000596046,
+              "file-start:words-2.json": 155.90000000596046,
+              "file-start:words-3.json": 158,
+              "file-start:words-4.json": 159.90000000596046,
+              "file-start:words-5.json": 162.20000000298023,
+              "file-start:words-6.json": 164,
+              "file-start:words-7.json": 165.29999999701977,
+              "file-start:themes.json": 167,
+              "file-start:lex.json": 169.29999999701977,
+              "file-headers:words-0.json": 403.20000000298023,
+              "file-headers:words-1.json": 535.5,
+              "file-headers:words-2.json": 674.7000000029802,
+              "file-headers:words-3.json": 823.9000000059605,
+              "file-headers:words-4.json": 955.0999999940395,
+              "file-headers:words-5.json": 1073.0999999940395,
+              "file-headers:words-6.json": 1211.0999999940395,
+              "file-headers:words-7.json": 1362.5999999940395,
+              "file-headers:themes.json": 1477.4000000059605,
+              "file-headers:lex.json": 1522.5999999940395,
+              "file-json:words-0.json": 1551.2999999970198,
+              "file-json:words-1.json": 1553,
+              "file-json:words-2.json": 1554.4000000059605,
+              "file-json:words-3.json": 1634.9000000059605,
+              "file-json:words-4.json": 1635.2999999970198,
+              "file-json:words-5.json": 1635.2999999970198,
+              "file-json:words-6.json": 1637.9000000059605,
+              "file-json:words-7.json": 1637.9000000059605,
+              "file-json:themes.json": 1638,
+              "file-json:lex.json": 1648.4000000059605,
+              "shards-decoded": 1648.4000000059605,
+              "index-built": 8594,
+              "sort-start": 8594.09999999404,
+              "sort-end": 8818.59999999404,
+              "dictionary-ready": 8834.29999999702
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 87420748,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e2b44e9db44ec70d152ca1cb1966b1f030265b4bef93c8e08341347aecca2ef"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "8898403b96c88b1f761b27315e9f9a019a5bd588910f364672a2075cb10c6f40"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "87c17b7ce30cefdcafa2fa8d5c800d81e18adc0ec66c362cd412e7ab4cad2940"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "c73b2eec6273e1f500d79e0aac9295b5b9b2eca39c27453e4cf650f5163affcf"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "df59bbe7f5d3b0732e38167227fc9598e6f6793e709cca90eaaf838c35bfd06b"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "3ddd5d4164840e441677a7ba02b155cce95c0c557215fe3117f148379ecefe9d"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "30230fa5ebfa10f6c693ba9d80db4d2f6a01b5cd1960c025ef1241a317731ea4"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "primary",
+          "long_task_count": 18,
+          "long_task_max_ms": 740,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 320,
+          "errors": [],
+          "first_frame_ms": 9162,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 19544964,
+            "compressedBytes": 6717044,
+            "ms": 7808.20000000298,
+            "hash": "005f6a35166366b59671396c3b8974a4a02f8719584a53c30fa7b35e89f1735b"
+          },
+          "preparation_requests": [],
+          "input_ms": 5296.800000011921,
+          "frame_ms": 8285.800000011921,
+          "startup": {
+            "marks": {
+              "dictionary-start": 283.6000000089407,
+              "file-start:words-0.json": 283.6000000089407,
+              "file-start:words-1.json": 287.30000001192093,
+              "file-start:words-2.json": 289.20000000298023,
+              "file-start:words-3.json": 290.90000000596046,
+              "file-start:words-4.json": 292.20000000298023,
+              "file-start:words-5.json": 293.70000000298023,
+              "file-start:words-6.json": 294.90000000596046,
+              "file-start:words-7.json": 296.20000000298023,
+              "file-start:themes.json": 298.1000000089407,
+              "file-start:lex.json": 299.80000001192093,
+              "derived-cache-read-start": 301.70000000298023,
+              "file-headers:words-0.json": 360.1000000089407,
+              "file-headers:words-1.json": 506,
+              "file-headers:words-2.json": 647.6000000089407,
+              "file-headers:words-3.json": 773.4000000059605,
+              "file-headers:words-4.json": 909.2000000029802,
+              "file-headers:words-5.json": 1085,
+              "file-headers:words-6.json": 1242.1000000089407,
+              "file-headers:words-7.json": 1433,
+              "file-headers:themes.json": 1566.4000000059605,
+              "file-headers:lex.json": 1594.800000011921,
+              "file-json:words-0.json": 1634.2000000029802,
+              "file-json:words-1.json": 1636.9000000059605,
+              "file-json:words-2.json": 1637.1000000089407,
+              "file-json:words-3.json": 1637.2000000029802,
+              "file-json:words-4.json": 1637.2000000029802,
+              "file-json:words-5.json": 1639.4000000059605,
+              "file-json:words-6.json": 1639.4000000059605,
+              "file-json:words-7.json": 1727.300000011921,
+              "file-json:themes.json": 1782.6000000089407,
+              "file-json:lex.json": 1797,
+              "derived-cache-read-end": 4274.100000008941,
+              "shards-decoded": 4274.70000000298,
+              "index-built": 6999.70000000298,
+              "sort-start": 7000.100000008941,
+              "sort-end": 7371,
+              "dictionary-ready": 7414.9000000059605
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 95301684,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e2b44e9db44ec70d152ca1cb1966b1f030265b4bef93c8e08341347aecca2ef"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "8898403b96c88b1f761b27315e9f9a019a5bd588910f364672a2075cb10c6f40"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "87c17b7ce30cefdcafa2fa8d5c800d81e18adc0ec66c362cd412e7ab4cad2940"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "c73b2eec6273e1f500d79e0aac9295b5b9b2eca39c27453e4cf650f5163affcf"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "df59bbe7f5d3b0732e38167227fc9598e6f6793e709cca90eaaf838c35bfd06b"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "3ddd5d4164840e441677a7ba02b155cce95c0c557215fe3117f148379ecefe9d"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "30230fa5ebfa10f6c693ba9d80db4d2f6a01b5cd1960c025ef1241a317731ea4"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "primary",
+          "long_task_count": 13,
+          "long_task_max_ms": 2381,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 360,
+          "errors": [],
+          "first_frame_ms": 9431.5,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 19544964,
+            "compressedBytes": 6717044,
+            "ms": 8212.79999999702,
+            "hash": "005f6a35166366b59671396c3b8974a4a02f8719584a53c30fa7b35e89f1735b"
+          },
+          "preparation_requests": [],
+          "input_ms": 4451.5,
+          "frame_ms": 7384.699999988079,
+          "startup": {
+            "marks": {
+              "dictionary-start": 196.09999999403954,
+              "file-start:words-0.json": 196.79999999701977,
+              "file-start:words-1.json": 200.3999999910593,
+              "file-start:words-2.json": 204.19999998807907,
+              "file-start:words-3.json": 205.3999999910593,
+              "file-start:words-4.json": 206.8999999910593,
+              "file-start:words-5.json": 208.5,
+              "file-start:words-6.json": 210.29999999701977,
+              "file-start:words-7.json": 211.19999998807907,
+              "file-start:themes.json": 212.79999999701977,
+              "file-start:lex.json": 213.09999999403954,
+              "derived-cache-read-start": 215,
+              "file-headers:words-0.json": 298.09999999403954,
+              "file-headers:words-1.json": 442,
+              "file-headers:words-2.json": 539.1999999880791,
+              "file-headers:words-3.json": 668.2999999970198,
+              "file-headers:words-4.json": 792.6999999880791,
+              "file-headers:words-5.json": 949.2999999970198,
+              "file-headers:words-6.json": 1137.7999999970198,
+              "file-headers:words-7.json": 1257.5999999940395,
+              "file-headers:themes.json": 1360,
+              "file-headers:lex.json": 1392.5999999940395,
+              "file-json:words-0.json": 1413.5999999940395,
+              "file-json:words-1.json": 1415.3999999910593,
+              "file-json:words-2.json": 1415.3999999910593,
+              "file-json:words-3.json": 1415.5,
+              "file-json:words-4.json": 1418.0999999940395,
+              "file-json:words-5.json": 1418.0999999940395,
+              "file-json:words-6.json": 1486.199999988079,
+              "file-json:words-7.json": 1486.2999999970198,
+              "file-json:themes.json": 1486.2999999970198,
+              "file-json:lex.json": 1508.0999999940395,
+              "derived-cache-read-end": 3411.7999999970198,
+              "shards-decoded": 3413.2999999970198,
+              "index-built": 6210.29999999702,
+              "sort-start": 6210.29999999702,
+              "sort-end": 6542.5,
+              "dictionary-ready": 6559.699999988079
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 95315388,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e2b44e9db44ec70d152ca1cb1966b1f030265b4bef93c8e08341347aecca2ef"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "8898403b96c88b1f761b27315e9f9a019a5bd588910f364672a2075cb10c6f40"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "87c17b7ce30cefdcafa2fa8d5c800d81e18adc0ec66c362cd412e7ab4cad2940"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "c73b2eec6273e1f500d79e0aac9295b5b9b2eca39c27453e4cf650f5163affcf"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "df59bbe7f5d3b0732e38167227fc9598e6f6793e709cca90eaaf838c35bfd06b"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "3ddd5d4164840e441677a7ba02b155cce95c0c557215fe3117f148379ecefe9d"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "30230fa5ebfa10f6c693ba9d80db4d2f6a01b5cd1960c025ef1241a317731ea4"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "primary",
+          "long_task_count": 13,
+          "long_task_max_ms": 1923,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "baseline",
+          "width": 360,
+          "errors": [],
+          "first_frame_ms": 10363.5,
+          "input_ms": 1844.1000000089407,
+          "frame_ms": 10523.20000000298,
+          "startup": {
+            "marks": {
+              "dictionary-start": 198.40000000596046,
+              "file-start:words-0.json": 198.70000000298023,
+              "file-start:words-1.json": 202,
+              "file-start:words-2.json": 203.70000000298023,
+              "file-start:words-3.json": 204.70000000298023,
+              "file-start:words-4.json": 205.6000000089407,
+              "file-start:words-5.json": 206.5,
+              "file-start:words-6.json": 207.5,
+              "file-start:words-7.json": 208.6000000089407,
+              "file-start:themes.json": 210,
+              "file-start:lex.json": 211.20000000298023,
+              "file-headers:words-0.json": 296.80000001192093,
+              "file-headers:words-1.json": 403.80000001192093,
+              "file-headers:words-2.json": 537.6000000089407,
+              "file-headers:words-3.json": 636,
+              "file-headers:words-4.json": 740.2000000029802,
+              "file-headers:words-5.json": 837,
+              "file-headers:words-6.json": 949,
+              "file-headers:words-7.json": 1056.5,
+              "file-headers:themes.json": 1170.300000011921,
+              "file-headers:lex.json": 1196.800000011921,
+              "file-json:words-0.json": 1221.2000000029802,
+              "file-json:words-1.json": 1222.4000000059605,
+              "file-json:words-2.json": 1278.9000000059605,
+              "file-json:words-3.json": 1278.9000000059605,
+              "file-json:words-4.json": 1279.6000000089407,
+              "file-json:words-5.json": 1279.6000000089407,
+              "file-json:words-6.json": 1279.7000000029802,
+              "file-json:words-7.json": 1279.7000000029802,
+              "file-json:themes.json": 1281.2000000029802,
+              "file-json:lex.json": 1301,
+              "shards-decoded": 1301,
+              "index-built": 9570.90000000596,
+              "sort-start": 9571.60000000894,
+              "sort-end": 9823.20000000298,
+              "dictionary-ready": 9838.70000000298
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 87408668,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e2b44e9db44ec70d152ca1cb1966b1f030265b4bef93c8e08341347aecca2ef"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "8898403b96c88b1f761b27315e9f9a019a5bd588910f364672a2075cb10c6f40"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "87c17b7ce30cefdcafa2fa8d5c800d81e18adc0ec66c362cd412e7ab4cad2940"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "c73b2eec6273e1f500d79e0aac9295b5b9b2eca39c27453e4cf650f5163affcf"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "df59bbe7f5d3b0732e38167227fc9598e6f6793e709cca90eaaf838c35bfd06b"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "3ddd5d4164840e441677a7ba02b155cce95c0c557215fe3117f148379ecefe9d"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "30230fa5ebfa10f6c693ba9d80db4d2f6a01b5cd1960c025ef1241a317731ea4"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "primary",
+          "long_task_count": 19,
+          "long_task_max_ms": 873,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "baseline",
+          "width": 412,
+          "errors": [],
+          "first_frame_ms": 13282.70000000298,
+          "input_ms": 2574.199999988079,
+          "frame_ms": 12815.59999999404,
+          "startup": {
+            "marks": {
+              "dictionary-start": 221.3999999910593,
+              "file-start:words-0.json": 221.69999998807907,
+              "file-start:words-1.json": 224.79999999701977,
+              "file-start:words-2.json": 226.29999999701977,
+              "file-start:words-3.json": 227.59999999403954,
+              "file-start:words-4.json": 228.5,
+              "file-start:words-5.json": 230.5,
+              "file-start:words-6.json": 231.3999999910593,
+              "file-start:words-7.json": 231.59999999403954,
+              "file-start:themes.json": 233.79999999701977,
+              "file-start:lex.json": 235.5,
+              "file-headers:words-0.json": 362.79999999701977,
+              "file-headers:words-1.json": 533.8999999910593,
+              "file-headers:words-2.json": 687.0999999940395,
+              "file-headers:words-3.json": 859.7999999970198,
+              "file-headers:words-4.json": 1019.2999999970198,
+              "file-headers:words-5.json": 1226.0999999940395,
+              "file-headers:words-6.json": 1451.199999988079,
+              "file-json:words-0.json": 1648.3999999910593,
+              "file-json:words-1.json": 1650.5999999940395,
+              "file-json:words-2.json": 1650.699999988079,
+              "file-json:words-3.json": 1650.699999988079,
+              "file-json:words-4.json": 1651.8999999910593,
+              "file-json:words-5.json": 1731.2999999970198,
+              "file-json:words-6.json": 1731.3999999910593,
+              "file-headers:words-7.json": 1780.699999988079,
+              "file-headers:themes.json": 1890.8999999910593,
+              "file-headers:lex.json": 1919.0999999940395,
+              "file-json:words-7.json": 2060.699999988079,
+              "file-json:themes.json": 2061.8999999910593,
+              "file-json:lex.json": 2082.8999999910593,
+              "shards-decoded": 2083,
+              "index-built": 11740.5,
+              "sort-start": 11740.5,
+              "sort-end": 12014.199999988079,
+              "dictionary-ready": 12031
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 87391904,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e2b44e9db44ec70d152ca1cb1966b1f030265b4bef93c8e08341347aecca2ef"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "8898403b96c88b1f761b27315e9f9a019a5bd588910f364672a2075cb10c6f40"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "87c17b7ce30cefdcafa2fa8d5c800d81e18adc0ec66c362cd412e7ab4cad2940"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "c73b2eec6273e1f500d79e0aac9295b5b9b2eca39c27453e4cf650f5163affcf"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "df59bbe7f5d3b0732e38167227fc9598e6f6793e709cca90eaaf838c35bfd06b"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "3ddd5d4164840e441677a7ba02b155cce95c0c557215fe3117f148379ecefe9d"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "30230fa5ebfa10f6c693ba9d80db4d2f6a01b5cd1960c025ef1241a317731ea4"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "primary",
+          "long_task_count": 20,
+          "long_task_max_ms": 997,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 412,
+          "errors": [],
+          "first_frame_ms": 13688.5,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 19544964,
+            "compressedBytes": 6717044,
+            "ms": 7610.9000000059605,
+            "hash": "005f6a35166366b59671396c3b8974a4a02f8719584a53c30fa7b35e89f1735b"
+          },
+          "preparation_requests": [],
+          "input_ms": 4820.9000000059605,
+          "frame_ms": 10505.10000000894,
+          "startup": {
+            "marks": {
+              "dictionary-start": 101.20000000298023,
+              "file-start:words-0.json": 102.1000000089407,
+              "file-start:words-1.json": 107.80000001192093,
+              "file-start:words-2.json": 109.5,
+              "file-start:words-3.json": 110.6000000089407,
+              "file-start:words-4.json": 112.80000001192093,
+              "file-start:words-5.json": 115.1000000089407,
+              "file-start:words-6.json": 116.6000000089407,
+              "file-start:words-7.json": 118.40000000596046,
+              "file-start:themes.json": 120.1000000089407,
+              "file-start:lex.json": 121.90000000596046,
+              "derived-cache-read-start": 122.30000001192093,
+              "file-headers:words-0.json": 242.1000000089407,
+              "file-headers:words-1.json": 362.30000001192093,
+              "file-headers:words-2.json": 487.1000000089407,
+              "file-headers:words-3.json": 602,
+              "file-headers:words-4.json": 769.5,
+              "file-headers:words-5.json": 912.7000000029802,
+              "file-headers:words-6.json": 1041.2000000029802,
+              "file-headers:words-7.json": 1162.7000000029802,
+              "file-headers:themes.json": 1262.6000000089407,
+              "file-headers:lex.json": 1279.1000000089407,
+              "file-json:words-0.json": 1303.7000000029802,
+              "file-json:words-1.json": 1304.2000000029802,
+              "file-json:words-2.json": 1304.300000011921,
+              "file-json:words-3.json": 1307.800000011921,
+              "file-json:words-4.json": 1357.9000000059605,
+              "file-json:words-5.json": 1358,
+              "file-json:words-6.json": 1358,
+              "file-json:words-7.json": 1361.2000000029802,
+              "file-json:themes.json": 1363.5,
+              "file-json:lex.json": 1378.300000011921,
+              "derived-cache-read-end": 3662.9000000059605,
+              "shards-decoded": 3663.1000000089407,
+              "index-built": 7809.4000000059605,
+              "sort-start": 7809.4000000059605,
+              "sort-end": 8992.800000011921,
+              "dictionary-ready": 9050
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 95330812,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e2b44e9db44ec70d152ca1cb1966b1f030265b4bef93c8e08341347aecca2ef"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "8898403b96c88b1f761b27315e9f9a019a5bd588910f364672a2075cb10c6f40"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "3da0d7691904e32923c986399dd2cbcf18749d94ecabe5a64b685399cb5dd9a4"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "87c17b7ce30cefdcafa2fa8d5c800d81e18adc0ec66c362cd412e7ab4cad2940"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "c73b2eec6273e1f500d79e0aac9295b5b9b2eca39c27453e4cf650f5163affcf"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "df59bbe7f5d3b0732e38167227fc9598e6f6793e709cca90eaaf838c35bfd06b"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "3ddd5d4164840e441677a7ba02b155cce95c0c557215fe3117f148379ecefe9d"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "30230fa5ebfa10f6c693ba9d80db4d2f6a01b5cd1960c025ef1241a317731ea4"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "primary",
+          "long_task_count": 14,
+          "long_task_max_ms": 2631,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "baseline",
+          "width": 320,
+          "errors": [],
+          "first_frame_ms": 11064.10000000894,
+          "input_ms": 2264,
+          "frame_ms": 10398.29999999702,
+          "startup": {
+            "marks": {
+              "dictionary-start": 152.5,
+              "file-start:words-0.json": 152.5,
+              "file-start:words-1.json": 155.40000000596046,
+              "file-start:words-2.json": 156.5,
+              "file-start:words-3.json": 157.59999999403954,
+              "file-start:words-4.json": 158.70000000298023,
+              "file-start:words-5.json": 159.79999999701977,
+              "file-start:words-6.json": 160.79999999701977,
+              "file-start:words-7.json": 161.90000000596046,
+              "file-start:themes.json": 163,
+              "file-start:lex.json": 163.20000000298023,
+              "file-headers:words-0.json": 228.59999999403954,
+              "file-headers:words-1.json": 367.29999999701977,
+              "file-headers:words-2.json": 486.59999999403954,
+              "file-headers:words-3.json": 662.7999999970198,
+              "file-headers:words-4.json": 791.2000000029802,
+              "file-json:words-0.json": 870.5,
+              "file-json:words-1.json": 871.5999999940395,
+              "file-headers:words-5.json": 922.4000000059605,
+              "file-json:words-2.json": 989.5999999940395,
+              "file-headers:words-6.json": 1051.0999999940395,
+              "file-json:words-3.json": 1196,
+              "file-json:words-4.json": 1196.0999999940395,
+              "file-headers:words-7.json": 1262.5,
+              "file-headers:themes.json": 1364.0999999940395,
+              "file-headers:lex.json": 1389.5999999940395,
+              "file-json:words-5.json": 1498.2999999970198,
+              "file-json:words-6.json": 1498.2999999970198,
+              "file-json:words-7.json": 1594.2999999970198,
+              "file-json:themes.json": 1594.7000000029802,
+              "file-json:lex.json": 1608.5,
+              "shards-decoded": 1608.5,
+              "index-built": 9136.90000000596,
+              "sort-start": 9136.90000000596,
+              "sort-end": 9495.29999999702,
+              "dictionary-ready": 9599.40000000596
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 85470572,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 19,
+          "long_task_max_ms": 1205,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 320,
+          "errors": [],
+          "first_frame_ms": 9525.39999999106,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 16617301,
+            "compressedBytes": 5650394,
+            "ms": 6636.5,
+            "hash": "6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b"
+          },
+          "preparation_requests": [],
+          "input_ms": 4825.79999999702,
+          "frame_ms": 8814.5,
+          "startup": {
+            "marks": {
+              "dictionary-start": 204.29999999701977,
+              "file-start:words-0.json": 204.59999999403954,
+              "file-start:words-1.json": 207.59999999403954,
+              "file-start:words-2.json": 210.19999998807907,
+              "file-start:words-3.json": 211.69999998807907,
+              "file-start:words-4.json": 213.5,
+              "file-start:words-5.json": 214.3999999910593,
+              "file-start:words-6.json": 215.8999999910593,
+              "file-start:words-7.json": 216.8999999910593,
+              "file-start:themes.json": 218.59999999403954,
+              "file-start:lex.json": 220.59999999403954,
+              "derived-cache-read-start": 221.79999999701977,
+              "file-headers:words-0.json": 299.69999998807907,
+              "file-headers:words-1.json": 440.8999999910593,
+              "file-headers:words-2.json": 571.1999999880791,
+              "file-headers:words-3.json": 719.7999999970198,
+              "file-json:words-0.json": 859.3999999910593,
+              "file-json:words-1.json": 860.3999999910593,
+              "file-headers:words-4.json": 928.5999999940395,
+              "file-json:words-2.json": 1042.5999999940395,
+              "file-json:words-3.json": 1043.8999999910593,
+              "file-headers:words-5.json": 1109.8999999910593,
+              "file-headers:words-6.json": 1263.8999999910593,
+              "file-headers:words-7.json": 1430.2999999970198,
+              "file-headers:themes.json": 1571.8999999910593,
+              "file-headers:lex.json": 1595.8999999910593,
+              "file-json:words-4.json": 1703.8999999910593,
+              "file-json:words-5.json": 1782.7999999970198,
+              "file-json:words-6.json": 1785,
+              "file-json:words-7.json": 1788.5,
+              "file-json:themes.json": 1788.5,
+              "file-json:lex.json": 1805.2999999970198,
+              "derived-cache-read-end": 3486.2999999970198,
+              "shards-decoded": 3487.699999988079,
+              "index-built": 7236.0999999940395,
+              "sort-start": 7236.199999988079,
+              "sort-end": 7563.29999999702,
+              "dictionary-ready": 7582.5999999940395
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 93391108,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 15,
+          "long_task_max_ms": 1967,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 360,
+          "errors": [],
+          "first_frame_ms": 11438.20000000298,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 16617301,
+            "compressedBytes": 5650394,
+            "ms": 5465.20000000298,
+            "hash": "6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b"
+          },
+          "preparation_requests": [],
+          "input_ms": 2823.5999999940395,
+          "frame_ms": 4631.5,
+          "startup": {
+            "marks": {
+              "dictionary-start": 142.79999999701977,
+              "file-start:words-0.json": 142.90000000596046,
+              "file-start:words-1.json": 147,
+              "file-start:words-2.json": 147.20000000298023,
+              "file-start:words-3.json": 147.40000000596046,
+              "file-start:words-4.json": 147.59999999403954,
+              "file-start:words-5.json": 147.90000000596046,
+              "file-start:words-6.json": 148.20000000298023,
+              "file-start:words-7.json": 148.5,
+              "file-start:themes.json": 148.70000000298023,
+              "file-start:lex.json": 148.90000000596046,
+              "derived-cache-read-start": 153,
+              "file-headers:words-0.json": 187.5,
+              "file-headers:words-1.json": 308.09999999403954,
+              "file-headers:words-2.json": 405.79999999701977,
+              "file-headers:words-3.json": 497.40000000596046,
+              "file-json:words-0.json": 589.2999999970198,
+              "file-json:words-1.json": 589.4000000059605,
+              "file-json:words-2.json": 589.5999999940395,
+              "file-json:words-3.json": 589.5999999940395,
+              "file-headers:words-4.json": 608.5,
+              "file-headers:words-5.json": 768.0999999940395,
+              "file-headers:words-6.json": 911,
+              "file-headers:words-7.json": 1001.2000000029802,
+              "file-headers:themes.json": 1069.9000000059605,
+              "file-headers:lex.json": 1082.2000000029802,
+              "file-json:words-4.json": 1127.5,
+              "file-json:words-5.json": 1127.7000000029802,
+              "file-json:words-6.json": 1169.7000000029802,
+              "file-json:words-7.json": 1169.7000000029802,
+              "file-json:themes.json": 1170.7000000029802,
+              "file-json:lex.json": 1183.2999999970198,
+              "derived-cache-read-end": 2029.0999999940395,
+              "shards-decoded": 2029.2000000029802,
+              "index-built": 3948.4000000059605,
+              "sort-start": 3948.4000000059605,
+              "sort-end": 4148.0999999940395,
+              "dictionary-ready": 4154.5
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 93356392,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 14,
+          "long_task_max_ms": 1141,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "baseline",
+          "width": 360,
+          "errors": [],
+          "first_frame_ms": 14550.20000000298,
+          "input_ms": 3521,
+          "frame_ms": 12944.29999999702,
+          "startup": {
+            "marks": {
+              "dictionary-start": 309.90000000596046,
+              "file-start:words-0.json": 309.90000000596046,
+              "file-start:words-1.json": 316.6000000089407,
+              "file-start:words-2.json": 317.70000000298023,
+              "file-start:words-3.json": 319.79999999701977,
+              "file-start:words-4.json": 321.20000000298023,
+              "file-start:words-5.json": 322.40000000596046,
+              "file-start:words-6.json": 323.5,
+              "file-start:words-7.json": 325.29999999701977,
+              "file-start:themes.json": 327.40000000596046,
+              "file-start:lex.json": 330.29999999701977,
+              "file-headers:words-0.json": 423.90000000596046,
+              "file-headers:words-1.json": 588.9000000059605,
+              "file-headers:words-2.json": 708.6000000089407,
+              "file-headers:words-3.json": 887.7999999970198,
+              "file-headers:words-4.json": 1028.5,
+              "file-headers:words-5.json": 1199.5,
+              "file-headers:words-6.json": 1522.5,
+              "file-headers:words-7.json": 1699.9000000059605,
+              "file-headers:themes.json": 1809.2999999970198,
+              "file-json:words-0.json": 1826.9000000059605,
+              "file-json:words-1.json": 1828.2000000029802,
+              "file-json:words-2.json": 1829.1000000089407,
+              "file-json:words-3.json": 1829.1000000089407,
+              "file-json:words-4.json": 1829.1000000089407,
+              "file-json:words-5.json": 1835.6000000089407,
+              "file-headers:lex.json": 1865.9000000059605,
+              "file-json:words-6.json": 2136.1000000089407,
+              "file-json:words-7.json": 2136.5,
+              "file-json:themes.json": 2136.6000000089407,
+              "file-json:lex.json": 2353.9000000059605,
+              "shards-decoded": 2353.9000000059605,
+              "index-built": 11584,
+              "sort-start": 11584.10000000894,
+              "sort-end": 12125.79999999702,
+              "dictionary-ready": 12147.70000000298
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 85999172,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 29,
+          "long_task_max_ms": 1273,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "baseline",
+          "width": 412,
+          "errors": [],
+          "first_frame_ms": 13466,
+          "input_ms": 2579.2999999970198,
+          "frame_ms": 11421.10000000894,
+          "startup": {
+            "marks": {
+              "dictionary-start": 228.70000000298023,
+              "file-start:words-0.json": 228.70000000298023,
+              "file-start:words-1.json": 235.79999999701977,
+              "file-start:words-2.json": 238.5,
+              "file-start:words-3.json": 238.79999999701977,
+              "file-start:words-4.json": 241,
+              "file-start:words-5.json": 243.90000000596046,
+              "file-start:words-6.json": 247.1000000089407,
+              "file-start:words-7.json": 249.29999999701977,
+              "file-start:themes.json": 250.29999999701977,
+              "file-start:lex.json": 252.90000000596046,
+              "file-headers:words-0.json": 391.6000000089407,
+              "file-headers:words-1.json": 556.9000000059605,
+              "file-headers:words-2.json": 694.5,
+              "file-headers:words-3.json": 830.9000000059605,
+              "file-headers:words-4.json": 1063.2000000029802,
+              "file-headers:words-5.json": 1282.2000000029802,
+              "file-json:words-0.json": 1405.2999999970198,
+              "file-json:words-1.json": 1406.2000000029802,
+              "file-json:words-2.json": 1406.2000000029802,
+              "file-headers:words-6.json": 1468.5,
+              "file-headers:words-7.json": 1611.4000000059605,
+              "file-headers:themes.json": 1728.6000000089407,
+              "file-json:words-3.json": 1746.2999999970198,
+              "file-headers:lex.json": 1769.2999999970198,
+              "file-json:words-4.json": 1908.7000000029802,
+              "file-json:words-5.json": 1916.1000000089407,
+              "file-json:words-6.json": 1998.5,
+              "file-json:words-7.json": 1998.5,
+              "file-json:themes.json": 1998.5,
+              "file-json:lex.json": 2013.4000000059605,
+              "shards-decoded": 2013.4000000059605,
+              "index-built": 10044,
+              "sort-start": 10044.10000000894,
+              "sort-end": 10150.10000000894,
+              "dictionary-ready": 10164.79999999702
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 85486140,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 18,
+          "long_task_max_ms": 729,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 412,
+          "errors": [],
+          "first_frame_ms": 11330.70000000298,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 16617301,
+            "compressedBytes": 5650394,
+            "ms": 5772.0999999940395,
+            "hash": "6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b"
+          },
+          "preparation_requests": [],
+          "input_ms": 3795.199999988079,
+          "frame_ms": 6555.899999991059,
+          "startup": {
+            "marks": {
+              "dictionary-start": 96.29999999701977,
+              "file-start:words-0.json": 96.29999999701977,
+              "file-start:words-1.json": 96.8999999910593,
+              "file-start:words-2.json": 101,
+              "file-start:words-3.json": 103.19999998807907,
+              "file-start:words-4.json": 104.8999999910593,
+              "file-start:words-5.json": 107,
+              "file-start:words-6.json": 108.59999999403954,
+              "file-start:words-7.json": 110.19999998807907,
+              "file-start:themes.json": 111.3999999910593,
+              "file-start:lex.json": 113.5,
+              "derived-cache-read-start": 116,
+              "file-headers:words-0.json": 260.29999999701977,
+              "file-headers:words-1.json": 384.19999998807907,
+              "file-headers:words-2.json": 492.29999999701977,
+              "file-headers:words-3.json": 625.5,
+              "file-headers:words-4.json": 743.6999999880791,
+              "file-headers:words-5.json": 868.0999999940395,
+              "file-headers:words-6.json": 991.5999999940395,
+              "file-headers:words-7.json": 1167,
+              "file-headers:themes.json": 1276.699999988079,
+              "file-headers:lex.json": 1301.7999999970198,
+              "file-json:words-0.json": 1325.2999999970198,
+              "file-json:words-1.json": 1326.3999999910593,
+              "file-json:words-2.json": 1326.5,
+              "file-json:words-3.json": 1326.5999999940395,
+              "file-json:words-4.json": 1327.699999988079,
+              "file-json:words-5.json": 1328,
+              "file-json:words-6.json": 1328,
+              "file-json:words-7.json": 1396.699999988079,
+              "file-json:themes.json": 1396.699999988079,
+              "file-json:lex.json": 1408.3999999910593,
+              "derived-cache-read-end": 2579.2999999970198,
+              "shards-decoded": 2579.5,
+              "index-built": 5469.699999988079,
+              "sort-start": 5469.79999999702,
+              "sort-end": 5746.399999991059,
+              "dictionary-ready": 5763.79999999702
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 93594880,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 14,
+          "long_task_max_ms": 1682,
+          "offline_resource_request_count": 22
+        }
+      ]
+    },
+    "chunked-map-phone": {
+      "report_sha256": "f61e599c51a3c4fb89849a5c5a2becd897fd763933593313df6bf72aa4dfbaac",
+      "rows": [
+        {
+          "variant": "baseline",
+          "width": 320,
+          "errors": [],
+          "first_frame_ms": 11633.60000000894,
+          "input_ms": 1892.7999999970198,
+          "frame_ms": 10287.5,
+          "startup": {
+            "marks": {
+              "dictionary-start": 191.19999998807907,
+              "file-start:words-0.json": 191.8999999910593,
+              "file-start:words-1.json": 194.5,
+              "file-start:words-2.json": 195.8999999910593,
+              "file-start:words-3.json": 197,
+              "file-start:words-4.json": 197.29999999701977,
+              "file-start:words-5.json": 198.29999999701977,
+              "file-start:words-6.json": 199.09999999403954,
+              "file-start:words-7.json": 200,
+              "file-start:themes.json": 201.3999999910593,
+              "file-start:lex.json": 204.79999999701977,
+              "file-headers:words-0.json": 259.5,
+              "file-headers:words-1.json": 379.3999999910593,
+              "file-headers:words-2.json": 471.09999999403954,
+              "file-headers:words-3.json": 574.2999999970198,
+              "file-headers:words-4.json": 668.6999999880791,
+              "file-headers:words-5.json": 794.8999999910593,
+              "file-headers:words-6.json": 1023.3999999910593,
+              "file-headers:words-7.json": 1158.199999988079,
+              "file-headers:themes.json": 1236.2999999970198,
+              "file-headers:lex.json": 1256.199999988079,
+              "file-json:words-0.json": 1271.3999999910593,
+              "file-json:words-1.json": 1271.699999988079,
+              "file-json:words-2.json": 1271.699999988079,
+              "file-json:words-3.json": 1271.7999999970198,
+              "file-json:words-4.json": 1271.7999999970198,
+              "file-json:words-5.json": 1271.7999999970198,
+              "file-json:words-6.json": 1271.8999999910593,
+              "file-json:words-7.json": 1317.5,
+              "file-json:themes.json": 1317.5,
+              "file-json:lex.json": 1320.2999999970198,
+              "shards-decoded": 1320.2999999970198,
+              "index-built": 9099.699999988079,
+              "sort-start": 9101.39999999106,
+              "sort-end": 9374.39999999106,
+              "dictionary-ready": 9414.09999999404
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 85469512,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 15,
+          "long_task_max_ms": 1128,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 320,
+          "errors": [],
+          "first_frame_ms": 11862.199999988079,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 16617301,
+            "compressedBytes": 5650394,
+            "ms": 9692.5,
+            "hash": "6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b"
+          },
+          "preparation_requests": [],
+          "input_ms": 3973.7999999970198,
+          "frame_ms": 7627.5,
+          "startup": {
+            "marks": {
+              "dictionary-start": 220,
+              "file-start:words-0.json": 220.09999999403954,
+              "file-start:words-1.json": 224.09999999403954,
+              "file-start:words-2.json": 224.79999999701977,
+              "file-start:words-3.json": 226.79999999701977,
+              "file-start:words-4.json": 227.29999999701977,
+              "file-start:words-5.json": 228.09999999403954,
+              "file-start:words-6.json": 229.29999999701977,
+              "file-start:words-7.json": 230.19999998807907,
+              "file-start:themes.json": 230.3999999910593,
+              "file-start:lex.json": 230.69999998807907,
+              "derived-cache-read-start": 230.8999999910593,
+              "file-headers:words-0.json": 304,
+              "file-headers:words-1.json": 483.3999999910593,
+              "file-headers:words-2.json": 629.6999999880791,
+              "file-headers:words-3.json": 754.3999999910593,
+              "file-headers:words-4.json": 878.1999999880791,
+              "file-headers:words-5.json": 1002.0999999940395,
+              "file-json:words-0.json": 1233.5,
+              "file-headers:words-6.json": 1265.199999988079,
+              "file-headers:words-7.json": 1427.3999999910593,
+              "file-headers:themes.json": 1534.8999999910593,
+              "file-headers:lex.json": 1558.3999999910593,
+              "file-json:words-1.json": 1647.699999988079,
+              "file-json:words-2.json": 1652.5999999940395,
+              "file-json:words-3.json": 1652.699999988079,
+              "file-json:words-4.json": 1652.699999988079,
+              "file-json:words-5.json": 1652.699999988079,
+              "file-json:words-6.json": 1655.8999999910593,
+              "file-json:words-7.json": 1655.8999999910593,
+              "file-json:themes.json": 1656,
+              "file-json:lex.json": 1672.7999999970198,
+              "derived-cache-read-end": 3770.3999999910593,
+              "shards-decoded": 3770.3999999910593,
+              "index-built": 6455.399999991059,
+              "sort-start": 6455.5,
+              "sort-end": 6832,
+              "dictionary-ready": 6859.399999991059
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 80302940,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 14,
+          "long_task_max_ms": 1110,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 360,
+          "errors": [],
+          "first_frame_ms": 9922.09999999404,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 16617301,
+            "compressedBytes": 5650394,
+            "ms": 7708.899999991059,
+            "hash": "6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b"
+          },
+          "preparation_requests": [],
+          "input_ms": 4208.100000008941,
+          "frame_ms": 8102.9000000059605,
+          "startup": {
+            "marks": {
+              "dictionary-start": 165.1000000089407,
+              "file-start:words-0.json": 165.1000000089407,
+              "file-start:words-1.json": 168.1000000089407,
+              "file-start:words-2.json": 169.6000000089407,
+              "file-start:words-3.json": 171.29999999701977,
+              "file-start:words-4.json": 173.29999999701977,
+              "file-start:words-5.json": 174.6000000089407,
+              "file-start:words-6.json": 176.6000000089407,
+              "file-start:words-7.json": 178,
+              "file-start:themes.json": 178.5,
+              "file-start:lex.json": 178.90000000596046,
+              "derived-cache-read-start": 179,
+              "file-headers:words-0.json": 381.40000000596046,
+              "file-headers:words-1.json": 537.7999999970198,
+              "file-headers:words-2.json": 664,
+              "file-headers:words-3.json": 797.5,
+              "file-headers:words-4.json": 965.4000000059605,
+              "file-headers:words-5.json": 1110.9000000059605,
+              "file-headers:words-6.json": 1388.6000000089407,
+              "file-headers:words-7.json": 1584,
+              "file-headers:themes.json": 1698.2000000029802,
+              "file-headers:lex.json": 1730.2999999970198,
+              "file-json:words-0.json": 1822.4000000059605,
+              "file-json:words-1.json": 1823.7999999970198,
+              "file-json:words-2.json": 1824.5,
+              "file-json:words-3.json": 1824.6000000089407,
+              "file-json:words-4.json": 1824.6000000089407,
+              "file-json:words-5.json": 1824.6000000089407,
+              "file-json:words-6.json": 1827.6000000089407,
+              "file-json:words-7.json": 1866.2000000029802,
+              "file-json:themes.json": 1867.7999999970198,
+              "file-json:lex.json": 1882.7000000029802,
+              "derived-cache-read-end": 3965.2000000029802,
+              "shards-decoded": 3965.2000000029802,
+              "index-built": 6855.100000008941,
+              "sort-start": 6855.20000000298,
+              "sort-end": 7183.79999999702,
+              "dictionary-ready": 7200.70000000298
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 80301432,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 16,
+          "long_task_max_ms": 1167,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "baseline",
+          "width": 360,
+          "errors": [],
+          "first_frame_ms": 9267,
+          "input_ms": 2225.2000000029802,
+          "frame_ms": 9587.59999999404,
+          "startup": {
+            "marks": {
+              "dictionary-start": 110,
+              "file-start:words-0.json": 110,
+              "file-start:words-1.json": 113.5,
+              "file-start:words-2.json": 114.70000000298023,
+              "file-start:words-3.json": 114.8999999910593,
+              "file-start:words-4.json": 115.09999999403954,
+              "file-start:words-5.json": 117.59999999403954,
+              "file-start:words-6.json": 119.3999999910593,
+              "file-start:words-7.json": 120.59999999403954,
+              "file-start:themes.json": 121.5,
+              "file-start:lex.json": 122.3999999910593,
+              "file-headers:words-0.json": 267,
+              "file-headers:words-1.json": 418.29999999701977,
+              "file-headers:words-2.json": 532.7999999970198,
+              "file-headers:words-3.json": 640.8999999910593,
+              "file-headers:words-4.json": 797.2999999970198,
+              "file-json:words-0.json": 876.2999999970198,
+              "file-headers:words-5.json": 906.5,
+              "file-headers:words-6.json": 1062.0999999940395,
+              "file-headers:words-7.json": 1256.5,
+              "file-headers:themes.json": 1361.7999999970198,
+              "file-headers:lex.json": 1367,
+              "file-json:words-1.json": 1384.2999999970198,
+              "file-json:words-2.json": 1384.3999999910593,
+              "file-json:words-3.json": 1384.3999999910593,
+              "file-json:words-4.json": 1464,
+              "file-json:words-5.json": 1465.5,
+              "file-json:words-6.json": 1466.8999999910593,
+              "file-json:words-7.json": 1471.2000000029802,
+              "file-json:themes.json": 1471.2000000029802,
+              "file-json:lex.json": 1485.7000000029802,
+              "shards-decoded": 1485.7000000029802,
+              "index-built": 8580.39999999106,
+              "sort-start": 8580.39999999106,
+              "sort-end": 8840.09999999404,
+              "dictionary-ready": 8863.89999999106
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 85458636,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 17,
+          "long_task_max_ms": 928,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "baseline",
+          "width": 412,
+          "errors": [],
+          "first_frame_ms": 7731,
+          "input_ms": 1959,
+          "frame_ms": 9059.39999999106,
+          "startup": {
+            "marks": {
+              "dictionary-start": 183.09999999403954,
+              "file-start:words-0.json": 183.20000000298023,
+              "file-start:words-1.json": 186.20000000298023,
+              "file-start:words-2.json": 187.5,
+              "file-start:words-3.json": 189.20000000298023,
+              "file-start:words-4.json": 190.70000000298023,
+              "file-start:words-5.json": 192,
+              "file-start:words-6.json": 193,
+              "file-start:words-7.json": 194.09999999403954,
+              "file-start:themes.json": 194.29999999701977,
+              "file-start:lex.json": 199.20000000298023,
+              "file-headers:words-0.json": 314,
+              "file-headers:words-1.json": 462.3999999910593,
+              "file-headers:words-2.json": 662.7000000029802,
+              "file-headers:words-3.json": 777.0999999940395,
+              "file-json:words-0.json": 855.2000000029802,
+              "file-headers:words-4.json": 892.7000000029802,
+              "file-headers:words-5.json": 1032.8999999910593,
+              "file-json:words-1.json": 1116,
+              "file-headers:words-6.json": 1146.7000000029802,
+              "file-headers:words-7.json": 1266.7999999970198,
+              "file-headers:themes.json": 1366.5,
+              "file-headers:lex.json": 1391,
+              "file-json:words-2.json": 1410.5,
+              "file-json:words-3.json": 1410.5,
+              "file-json:words-4.json": 1504,
+              "file-json:words-5.json": 1504.5999999940395,
+              "file-json:words-6.json": 1506.5999999940395,
+              "file-json:words-7.json": 1530.5999999940395,
+              "file-json:themes.json": 1530.5999999940395,
+              "file-json:lex.json": 1545,
+              "shards-decoded": 1545.0999999940395,
+              "index-built": 8205.39999999106,
+              "sort-start": 8205.39999999106,
+              "sort-end": 8421.5,
+              "dictionary-ready": 8435.39999999106
+            },
+            "cacheStatus": null
+          },
+          "retained_heap": 85426064,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 15,
+          "long_task_max_ms": 793,
+          "offline_resource_request_count": 22
+        },
+        {
+          "variant": "candidate",
+          "width": 412,
+          "errors": [],
+          "first_frame_ms": 10416.70000000298,
+          "preparation": {
+            "stored": true,
+            "rawBytes": 16617301,
+            "compressedBytes": 5650394,
+            "ms": 6984.79999999702,
+            "hash": "6f384b716d60258e61964ba0daf3d342e1d1b9e5e5879d200c11a252a7144a9b"
+          },
+          "preparation_requests": [],
+          "input_ms": 4936.4000000059605,
+          "frame_ms": 8915.90000000596,
+          "startup": {
+            "marks": {
+              "dictionary-start": 756.5,
+              "file-start:words-0.json": 756.6000000089407,
+              "file-start:words-1.json": 757.4000000059605,
+              "file-start:words-2.json": 765,
+              "file-start:words-3.json": 775.1000000089407,
+              "file-start:words-4.json": 778.1000000089407,
+              "file-start:words-5.json": 780.9000000059605,
+              "file-start:words-6.json": 786.8000000119209,
+              "file-start:words-7.json": 790.6000000089407,
+              "file-start:themes.json": 793.3000000119209,
+              "file-start:lex.json": 806.1000000089407,
+              "derived-cache-read-start": 809.1000000089407,
+              "file-headers:words-0.json": 1029.800000011921,
+              "file-headers:words-1.json": 1376.2000000029802,
+              "file-headers:words-2.json": 1726.1000000089407,
+              "file-headers:words-3.json": 1873.6000000089407,
+              "file-headers:words-4.json": 2025.1000000089407,
+              "file-headers:words-5.json": 2156.5,
+              "file-headers:words-6.json": 2289.2000000029802,
+              "file-headers:words-7.json": 2438.4000000059605,
+              "file-headers:themes.json": 2538.300000011921,
+              "file-headers:lex.json": 2603.1000000089407,
+              "file-json:words-0.json": 2636.4000000059605,
+              "file-json:words-1.json": 2638.1000000089407,
+              "file-json:words-2.json": 2643.2000000029802,
+              "file-json:words-3.json": 2643.2000000029802,
+              "file-json:words-4.json": 2643.2000000029802,
+              "file-json:words-5.json": 2643.300000011921,
+              "file-json:words-6.json": 2643.300000011921,
+              "file-json:words-7.json": 2643.300000011921,
+              "file-json:themes.json": 2643.4000000059605,
+              "file-json:lex.json": 2729.7000000029802,
+              "derived-cache-read-end": 4727.600000008941,
+              "shards-decoded": 4727.70000000298,
+              "index-built": 7763.20000000298,
+              "sort-start": 7763.20000000298,
+              "sort-end": 8055.4000000059605,
+              "dictionary-ready": 8133.800000011921
+            },
+            "cacheStatus": "hit"
+          },
+          "retained_heap": 80299564,
+          "checks": [
+            {
+              "query": "forget",
+              "count": 110,
+              "hash": "0e5a7fd509c52dd81a5f7939d24dd112b667e6b18ba505ee7ac5c32da4ce7076"
+            },
+            {
+              "query": "does",
+              "count": 140,
+              "hash": "7f117807a42bfc8b9f4fa7c00630a175c4e8816660b6f19aa646fcc899426f7c"
+            },
+            {
+              "query": "row",
+              "count": 43,
+              "hash": "11f4e61766c67aa5f25baf72e733fc7c69e2bc574197a7d53880a58f74b0691e"
+            },
+            {
+              "query": "orange",
+              "count": 1637,
+              "hash": "7f6946f0dfa9c9c5f57dcfb0dc0347d61da142eb0998191caf61a36d1775528b"
+            },
+            {
+              "query": "warmongering",
+              "count": 534,
+              "hash": "cf320687e59bb3044d9dedb751454d4198c4d4e435df289bd9340d24cba42d4d"
+            },
+            {
+              "query": "pin",
+              "count": 6882,
+              "hash": "3c696ecf78a9a22980c922a05e372cafa11901fd274eb4d7dac1e7b1909d026d"
+            },
+            {
+              "query": "book",
+              "count": 737,
+              "hash": "97687d4ec434b2860414e888f55df06ccafbf084b9f31dcefd43c7357c6f0789"
+            },
+            {
+              "query": "never met",
+              "count": 1964,
+              "hash": "5ff6aad61bf1efc0b6385b0cfe28fbd47330fdac5756d0ac18ab3f9c35033dfc"
+            },
+            {
+              "query": "cat",
+              "count": 675,
+              "hash": "81610e2196e0d0bdf64e63d6cb5d946f61922cc52578d6c2d72f705e6f145b4f"
+            },
+            {
+              "query": "night",
+              "count": 23,
+              "hash": "446c19cb217f3c64aa5467388fa4f52b298802ac254befd3d94aa3426694045a"
+            },
+            {
+              "query": "love",
+              "count": 0,
+              "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "query": "forget",
+              "count": null,
+              "hash": "b024bb9edd004df08b6382a120d660db287cdb15b1c386c9d6fb426a2827e13b"
+            },
+            {
+              "query": "forget&verified_words=1",
+              "count": null,
+              "hash": "856c135db067eefc4d0df229869c4d61571b4adb31b27b57e938a09e744b676a"
+            },
+            {
+              "query": "orange",
+              "count": null,
+              "hash": "bc66f6ae6380c32a97c6ed2e96b52b391f12cb02b9b81c6532da49a154b58f8b"
+            },
+            {
+              "query": "orange&verified_words=1",
+              "count": null,
+              "hash": "0c7acb06a27bcdf3845a3f1fe8735de0935d1e69b6655b284a59282e6c232af1"
+            },
+            {
+              "query": "does",
+              "count": null,
+              "hash": "81487214fdf682c382783e4ba9ab5918d45f557fcedaba990280d4318dcbc1a4"
+            },
+            {
+              "query": "does&verified_words=1",
+              "count": null,
+              "hash": "da292fc6a08da1714843d67e9b762a606f85b6241304d10d4abc45129fd2298a"
+            },
+            {
+              "query": "row",
+              "count": null,
+              "hash": "adb2456344573988c608740d8eb49bec95859006c0044968698295a55cfea2eb"
+            },
+            {
+              "query": "row&verified_words=1",
+              "count": null,
+              "hash": "f847e5286eeb52eb27d67599e1b9f373bb19a3dda470b656efe0190ebe12ec19"
+            },
+            {
+              "query": "zzqxnight",
+              "count": null,
+              "hash": "b08a026912b9e7e4879d0c5971b9c5eea8049fdac83054ae1aa94897a370db02"
+            },
+            {
+              "query": "zzqxnight&verified_words=1",
+              "count": null,
+              "hash": "ad33c8a519cf95a011b22dec051d747488e53e1d7b1078581b2f07d0849e19ac"
+            },
+            {
+              "query": "love",
+              "count": null,
+              "hash": "f6cc545d2837ec265d070dc32024ea7de047cf00af372ede9c41b4f38ad94238"
+            },
+            {
+              "query": "love&verified_words=1",
+              "count": null,
+              "hash": "d928efa785a3b0a91f6510c5e068fc4a6e662500bcb51c0a1511d34d6d0b7e28"
+            }
+          ],
+          "format": "phone",
+          "long_task_count": 17,
+          "long_task_max_ms": 1079,
+          "offline_resource_request_count": 22
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "prior": "ecb8515037bac0bf4e4f47e955e9b77827e26e71",
+  "candidate": "36c870e577d841146906f821e419779c601c15cf",
+  "assets": 288,
+  "changed": {
+    "api-shim.js": {
+      "before": "a83f9cd80214ce9ad90b0364d987f672a33c129f478a0186d6c64e97f20b873b",
+      "after": "a15c50133392369dd3a8c8aa6d9d83e3712cc63f98532e448a5b73cdbd177f9e"
+    },
+    "data-sources.html": {
+      "before": "f9bcc4838d24f953b24b8fff8f131624c3a8e6da2f5467cad99798269fb37e51",
+      "after": "6a9b23a337ad6f9db8e07a0a1d0d63ec7497663e19b304d61ffa7af542429831"
+    },
+    "data/lex.json": {
+      "before": "32b73c7d9f5439f9f9f01312d63b7e8cc618ef33887c7ca185b29fa7d99e3c5a",
+      "after": "1e740393acbfcb8dd5801dbe65b63ef023fd93f2babc8ac7572abdd43e5aabe1"
+    },
+    "data/manifest.json": {
+      "before": "9551f26214728f96b2b5a2b933eb95d5333d0922ae53980f6c42c7ccca3d9e89",
+      "after": "54c49ec95530aaae2e4bb9e5ec7dd4830d6f3d0ff066529daf859fa48e839d5e"
+    },
+    "data/words-0.json": {
+      "before": "d1f606d26a250184a53a866e3c01ca83bc8e9bffe2faeba7a3153cbfc72281e2",
+      "after": "8bb5722c65180a67a606f021f367f824d8af02ce05e58ac85d0b82ee463098e2"
+    },
+    "data/words-1.json": {
+      "before": "84af214fefc05cf7b3473481b5dc1fb2145941f3635ab5785726bf02b27b8044",
+      "after": "c2a7bb47b8c43294f354ff9a31a011ee47423b2cb80713a68dd966486082583f"
+    },
+    "data/words-2.json": {
+      "before": "b384cc28d208af74fa57bbbcd5461c603552ebee2d705097f7c09f2ccd00cb7d",
+      "after": "8a66dc4cf8e4a6c624f6fa39f75989fd4f098a24747a672bb74c3507cc2bce36"
+    },
+    "data/words-3.json": {
+      "before": "e8af6a21f9febb2cdf031c13754ac1e5d483b609e9a7d3a69407e07de939da3f",
+      "after": "bea11fc5920b7e74ca46b528a2e0e6ac8de91616dbc1d6cc21f5389041102d69"
+    },
+    "device.js": {
+      "before": "efcd93db9bfc6adb5d67e886c89446403ba6d752fb3251557b2e06fcb6b56477",
+      "after": "e4f406c28feebfae0ae6a3e8b2d27fb0795738bd1eb7485826ffb14f9d738cdc"
+    },
+    "index.html": {
+      "before": "9604d82ae22d102fdbc3d6ccaf5a10b0694ab4c7c69161c09e68474f378919d8",
+      "after": "c403ba12a74bb967aac3b8b0e39cd7979ddf0ca0b5e4a351665f1ee27619a043"
+    },
+    "phone/api-shim.js": {
+      "before": "354a3b4b8047cd50507c80c04e8feee7cd93778bfa332010bf32bc06343201bf",
+      "after": "9f305769eba2b10d95192e905fd2e86d55190fe1ce1073044105a4b38d6195e5"
+    },
+    "phone/data-sources.html": {
+      "before": "f9bcc4838d24f953b24b8fff8f131624c3a8e6da2f5467cad99798269fb37e51",
+      "after": "6a9b23a337ad6f9db8e07a0a1d0d63ec7497663e19b304d61ffa7af542429831"
+    },
+    "phone/data/lex.json": {
+      "before": "c634510a10e59d97cf4e6fec1639ea5eef98676d53945f091e73ddc3af8218ca",
+      "after": "87a74ea24efa1b8e44541243645641245962c9ddbc006fe4defb854a3715a5ad"
+    },
+    "phone/data/manifest.json": {
+      "before": "71ae39b3b4f2162e596fe6ef6761e59108704c8409e66bae0a2bb2329926ecd5",
+      "after": "501c095082a412fc14b0c5617b7c11254af467eb3ceba58691836e54fdf5645f"
+    },
+    "phone/data/words-0.json": {
+      "before": "d1f606d26a250184a53a866e3c01ca83bc8e9bffe2faeba7a3153cbfc72281e2",
+      "after": "8bb5722c65180a67a606f021f367f824d8af02ce05e58ac85d0b82ee463098e2"
+    },
+    "phone/data/words-1.json": {
+      "before": "84af214fefc05cf7b3473481b5dc1fb2145941f3635ab5785726bf02b27b8044",
+      "after": "c2a7bb47b8c43294f354ff9a31a011ee47423b2cb80713a68dd966486082583f"
+    },
+    "phone/data/words-2.json": {
+      "before": "b384cc28d208af74fa57bbbcd5461c603552ebee2d705097f7c09f2ccd00cb7d",
+      "after": "8a66dc4cf8e4a6c624f6fa39f75989fd4f098a24747a672bb74c3507cc2bce36"
+    },
+    "phone/data/words-3.json": {
+      "before": "e8af6a21f9febb2cdf031c13754ac1e5d483b609e9a7d3a69407e07de939da3f",
+      "after": "bea11fc5920b7e74ca46b528a2e0e6ac8de91616dbc1d6cc21f5389041102d69"
+    },
+    "phone/device.js": {
+      "before": "b00098ec428ac9d2a77d4037c8e5a25818e2608d0e082eea335ae57c93ad3934",
+      "after": "e7976dc62548d8d485d60bb01a4d61c882a159621c2c32448ccef581e018eead"
+    },
+    "phone/index.html": {
+      "before": "17702d2608d51c11e611fe0b111010e7546661f6aa0e4ce0e97cd2550ffd3cb4",
+      "after": "fdc2aa9324baef38f3fc6ff06a222846840bf8ec5ee1f7cb63315e96292579c6"
+    },
+    "phone/sw.js": {
+      "before": "590faf56a415a93752c6eb6d54ba24891d13739f422a06c0065be6053609c55f",
+      "after": "a7265d524594bf500bf68109836b857e723b885fff22a70b7d2076d6055b3313"
+    },
+    "sw.js": {
+      "before": "2bbc29821c886ec45e87a4bbe2d83d77131975e396b8be56d25befffac84bca8",
+      "after": "aecfe1b1cfaea27cfd504f82d0dfe8c852a886866f2197e31a84a19c0897266f"
+    }
+  },
+  "unchanged": 266,
+  "ai_config_identical": true
+}

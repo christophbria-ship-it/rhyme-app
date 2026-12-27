@@ -1,0 +1,6072 @@
+{
+  "scope": "17.52 partial; explicit senses and default ranking observations, no human writer panel",
+  "before": [
+    {
+      "scope": "primary",
+      "cases": [
+        {
+          "query": "does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does · D AH1 Z"
+            ],
+            [
+              "1",
+              "she does · D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does · D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8,
+                "D OW1 Z": 102
+              },
+              "digest": "ecd55539f7731e29547313e7f69b96171fced817e3bc5a017ab953ebb12c210d"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  109.131,
+                  "D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  106.187,
+                  "D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  105.755,
+                  "D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8
+              },
+              "digest": "9e78086dbe3ee98b82cdf3337f16ec27ac69e8af60f51a379b3171110c2e7c0b"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ],
+                [
+                  "toes",
+                  100,
+                  110.346,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D OW1 Z": 102
+              },
+              "digest": "61188389a5df764f2718a11314f992a6cac215fc0974ceb5e7d7c6180881fc7e"
+            }
+          ]
+        },
+        {
+          "query": "row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat · R OW1"
+            ],
+            [
+              "1",
+              "a noisy row · R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "go",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "how",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "know",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  111.696,
+                  "R AW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 22,
+                "R OW1": 74
+              },
+              "digest": "774da0bb573d8ffb3a1c4bd861e2e022288c1ceb6137dde9a931d8d583a7484e"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "go",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "know",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  111.1965,
+                  "R OW1"
+                ],
+                [
+                  "mo",
+                  100,
+                  110.913,
+                  "R OW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "R OW1": 74
+              },
+              "digest": "384881ce7db2bcd7127241cea339708983a1d224a21e00c55c7a3ea98642eaa8"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "how",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  111.696,
+                  "R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  110.616,
+                  "R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  110.589,
+                  "R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  109.806,
+                  "R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  109.7925,
+                  "R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  109.644,
+                  "R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  109.6305,
+                  "R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  109.563,
+                  "R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  109.3335,
+                  "R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  109.1715,
+                  "R AW1"
+                ],
+                [
+                  "hao",
+                  100,
+                  108.9555,
+                  "R AW1"
+                ],
+                [
+                  "lough",
+                  100,
+                  108.834,
+                  "R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 27
+              },
+              "digest": "8cca7f193f5a3e6983dedbd6f25044109a108f85779361e7b4457440d636b65e"
+            }
+          ]
+        },
+        {
+          "query": "she does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does · SH IY1 D AH1 Z"
+            ],
+            [
+              "1",
+              "she does · SH IY1 D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does · SH IY1 D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8,
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "643bb63f2a2aa40e32d27ee5f16cfda2dbb2ef78c5a78f8787bded8c45533f39"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  107.484,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "SH IY1 D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8
+              },
+              "digest": "e49e5e3036d9aced80aeed7bd4e73bb88b6e043919164e8d97efaa3b4c6fc094"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  107.508,
+                  "SH IY1 D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "5e25b439c537b039a96563daeca8a559b22a69770e632d488e7632e3367ffcc6"
+            }
+          ]
+        },
+        {
+          "query": "bucks and does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does · B AH1 K S AH0 N D D AH1 Z"
+            ],
+            [
+              "1",
+              "she does · B AH1 K S AH0 N D D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does · B AH1 K S AH0 N D D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8,
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "2bb9d761dfc56b07d6b604b2abad7ec921af614d1737d9c10082d9b3dd0a0de8"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  107.16,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.405,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8
+              },
+              "digest": "bc5d217bd2e3622f6eb7a77846c80d04ed12f2c731b7ad41c4f1cbe49e811ea4"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "propose",
+                  100,
+                  107.6865,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "1dd621290f424f2f6b81d382b0b3902b99c9259062460834f0cc5e61ba9a8cc4"
+            }
+          ]
+        },
+        {
+          "query": "a noisy row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat · AH0 N OY1 Z IY0 R OW1"
+            ],
+            [
+              "1",
+              "a noisy row · AH0 N OY1 Z IY0 R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "although",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "go",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "how",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "know",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  108.696,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 22,
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "a46dd3796aff2a36b65cd3e6efec5d7b0b2384e0b2119961d3b4e01cca10e142"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "although",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "go",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "know",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  108.5475,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  108.5205,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  108.453,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "hello",
+                  100,
+                  108.372,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "bd8700b60b249403c422074010b46a3dec9aa4b062c5c5f3bb0a9bd882321664"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "how",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  108.696,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  107.805,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  107.616,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  107.589,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  106.806,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  106.7925,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "meow",
+                  100,
+                  106.7415,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  106.644,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  106.6305,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  106.563,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  106.3335,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  106.1715,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 27
+              },
+              "digest": "ecb8744ad0bc60ec2e04f5cd393cfa636d536bc75864cb8f864c749c21b35f08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "cases": [
+        {
+          "query": "does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does · D AH1 Z"
+            ],
+            [
+              "1",
+              "she does · D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does · D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ],
+                [
+                  "toes",
+                  100,
+                  110.346,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8,
+                "D OW1 Z": 102
+              },
+              "digest": "eb4c8ac43249f8ee0777222ecb6055c694bfcc5c0d3347072e2bd4f300fb77a0"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  109.131,
+                  "D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  106.187,
+                  "D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  105.755,
+                  "D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  102.75,
+                  "D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8
+              },
+              "digest": "a1ce74aae7be400eea4b457658736eb88e64716c8d4713b278cba383da0deb23"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ],
+                [
+                  "toes",
+                  100,
+                  110.346,
+                  "D OW1 Z"
+                ],
+                [
+                  "pros",
+                  100,
+                  110.2245,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D OW1 Z": 102
+              },
+              "digest": "e156e4a9d989fb3b4f6898a76ef155cd81e2cdca42326e20f7696272a62d0690"
+            }
+          ]
+        },
+        {
+          "query": "row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat · R OW1"
+            ],
+            [
+              "1",
+              "a noisy row · R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  111.1965,
+                  "R OW1"
+                ],
+                [
+                  "mo",
+                  100,
+                  110.913,
+                  "R OW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R OW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  110.616,
+                  "R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 22,
+                "R OW1": 74
+              },
+              "digest": "58368a25263bc186b5205fe04be796c926168656b1308c7465c53e4936030af2"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  111.1965,
+                  "R OW1"
+                ],
+                [
+                  "mo",
+                  100,
+                  110.913,
+                  "R OW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R OW1"
+                ],
+                [
+                  "owe",
+                  100,
+                  110.5755,
+                  "R OW1"
+                ],
+                [
+                  "toe",
+                  100,
+                  110.4945,
+                  "R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "R OW1": 74
+              },
+              "digest": "84f9b4d64845289aaef6d2fb0c957d32dedd9c935eb7ee863c5c75ba1b2d1004"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  110.616,
+                  "R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  110.589,
+                  "R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  109.806,
+                  "R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  109.7925,
+                  "R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  109.644,
+                  "R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  109.6305,
+                  "R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  109.563,
+                  "R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  109.3335,
+                  "R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  109.1715,
+                  "R AW1"
+                ],
+                [
+                  "hao",
+                  100,
+                  108.9555,
+                  "R AW1"
+                ],
+                [
+                  "lough",
+                  100,
+                  108.834,
+                  "R AW1"
+                ],
+                [
+                  "ciao",
+                  100,
+                  108.7935,
+                  "R AW1"
+                ],
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 27
+              },
+              "digest": "4ee363defb4c759eb5af8529aa7963b1ba8adeeb37481ef9ffa2b96f1f9bba4d"
+            }
+          ]
+        },
+        {
+          "query": "she does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does · SH IY1 D AH1 Z"
+            ],
+            [
+              "1",
+              "she does · SH IY1 D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does · SH IY1 D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  107.508,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  107.484,
+                  "SH IY1 D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8,
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "03ac04d755685fa1816b0cc03f8f36ec924213f69a5e0f12b89f0baf2acedd68"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "outdoes",
+                  100,
+                  107.484,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  102.75,
+                  "SH IY1 D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8
+              },
+              "digest": "34a68705845397b2a112cd4772a2f56f25fbce94a9e7fec3d049395e73a2d0a6"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  107.508,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  107.45400000000001,
+                  "SH IY1 D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "d640c7ed02135b73c56d5096528c9d074ef9e36e80b91edfcf2e889ff61d9d70"
+            }
+          ]
+        },
+        {
+          "query": "bucks and does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does · B AH1 K S AH0 N D D AH1 Z"
+            ],
+            [
+              "1",
+              "she does · B AH1 K S AH0 N D D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does · B AH1 K S AH0 N D D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "propose",
+                  100,
+                  107.6865,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8,
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "a4c4e3694b3c83e9950ce05803ad58ab85a6817a4dc4f5ecc38d202ae4e2b4d5"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  107.16,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.405,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  102.75,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8
+              },
+              "digest": "c9cf7c1a7023a0334eb9e5e6b6e4cb18e472244198b87dbe9511562febe32b51"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "propose",
+                  100,
+                  107.6865,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "a2bfdcd4f99a707c713e19b94f9d12c9aa65b86e44823b873cb601ff244e8766"
+            }
+          ]
+        },
+        {
+          "query": "a noisy row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat · AH0 N OY1 Z IY0 R OW1"
+            ],
+            [
+              "1",
+              "a noisy row · AH0 N OY1 Z IY0 R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  108.5475,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  108.5205,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  108.453,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "hello",
+                  100,
+                  108.372,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  108.318,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 22,
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "32225a554986f6b9476f682392195f2e3f7871223ac91e253cb08d7b02c24f96"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  108.5475,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  108.5205,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  108.453,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "hello",
+                  100,
+                  108.372,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  108.318,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  108.291,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  108.1965,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "ddee54f4ff9c95629da9124197ba6c972608fbe7e6f67c7feda4324f06cf6b0d"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  107.805,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  107.616,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  107.589,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  106.806,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  106.7925,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "meow",
+                  100,
+                  106.7415,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  106.644,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  106.6305,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  106.563,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  106.3335,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  106.1715,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "hao",
+                  100,
+                  105.9555,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "lough",
+                  100,
+                  105.834,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 27
+              },
+              "digest": "c16b85bee9b9b048e5a6539587f4b83a4e1b16bcca6419ffcb77f45cbd945c35"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "scope": "primary",
+      "cases": [
+        {
+          "query": "does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does (verb, stressed) · D AH1 Z"
+            ],
+            [
+              "1",
+              "she does (verb, unstressed) · D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does (female deer) · D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8,
+                "D OW1 Z": 102
+              },
+              "digest": "ecd55539f7731e29547313e7f69b96171fced817e3bc5a017ab953ebb12c210d"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  109.131,
+                  "D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  106.187,
+                  "D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  105.755,
+                  "D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8
+              },
+              "digest": "9e78086dbe3ee98b82cdf3337f16ec27ac69e8af60f51a379b3171110c2e7c0b"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ],
+                [
+                  "toes",
+                  100,
+                  110.346,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D OW1 Z": 102
+              },
+              "digest": "61188389a5df764f2718a11314f992a6cac215fc0974ceb5e7d7c6180881fc7e"
+            }
+          ]
+        },
+        {
+          "query": "row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat (rowing or line of things) · R OW1"
+            ],
+            [
+              "1",
+              "a noisy row (argument) · R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "go",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "how",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "know",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  111.696,
+                  "R AW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 22,
+                "R OW1": 74
+              },
+              "digest": "774da0bb573d8ffb3a1c4bd861e2e022288c1ceb6137dde9a931d8d583a7484e"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "go",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "know",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  111.1965,
+                  "R OW1"
+                ],
+                [
+                  "mo",
+                  100,
+                  110.913,
+                  "R OW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "R OW1": 74
+              },
+              "digest": "384881ce7db2bcd7127241cea339708983a1d224a21e00c55c7a3ea98642eaa8"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "how",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  111.696,
+                  "R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  110.616,
+                  "R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  110.589,
+                  "R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  109.806,
+                  "R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  109.7925,
+                  "R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  109.644,
+                  "R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  109.6305,
+                  "R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  109.563,
+                  "R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  109.3335,
+                  "R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  109.1715,
+                  "R AW1"
+                ],
+                [
+                  "hao",
+                  100,
+                  108.9555,
+                  "R AW1"
+                ],
+                [
+                  "lough",
+                  100,
+                  108.834,
+                  "R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 27
+              },
+              "digest": "8cca7f193f5a3e6983dedbd6f25044109a108f85779361e7b4457440d636b65e"
+            }
+          ]
+        },
+        {
+          "query": "she does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does (verb, stressed) · SH IY1 D AH1 Z"
+            ],
+            [
+              "1",
+              "she does (verb, unstressed) · SH IY1 D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does (female deer) · SH IY1 D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8,
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "643bb63f2a2aa40e32d27ee5f16cfda2dbb2ef78c5a78f8787bded8c45533f39"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  107.484,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "SH IY1 D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8
+              },
+              "digest": "e49e5e3036d9aced80aeed7bd4e73bb88b6e043919164e8d97efaa3b4c6fc094"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  107.508,
+                  "SH IY1 D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "5e25b439c537b039a96563daeca8a559b22a69770e632d488e7632e3367ffcc6"
+            }
+          ]
+        },
+        {
+          "query": "bucks and does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does (verb, stressed) · B AH1 K S AH0 N D D AH1 Z"
+            ],
+            [
+              "1",
+              "she does (verb, unstressed) · B AH1 K S AH0 N D D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does (female deer) · B AH1 K S AH0 N D D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8,
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "2bb9d761dfc56b07d6b604b2abad7ec921af614d1737d9c10082d9b3dd0a0de8"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "because",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  107.16,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.405,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8
+              },
+              "digest": "bc5d217bd2e3622f6eb7a77846c80d04ed12f2c731b7ad41c4f1cbe49e811ea4"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "goes",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "those",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "propose",
+                  100,
+                  107.6865,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "1dd621290f424f2f6b81d382b0b3902b99c9259062460834f0cc5e61ba9a8cc4"
+            }
+          ]
+        },
+        {
+          "query": "a noisy row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat (rowing or line of things) · AH0 N OY1 Z IY0 R OW1"
+            ],
+            [
+              "1",
+              "a noisy row (argument) · AH0 N OY1 Z IY0 R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "although",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "go",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "how",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "know",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  108.696,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 22,
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "a46dd3796aff2a36b65cd3e6efec5d7b0b2384e0b2119961d3b4e01cca10e142"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "although",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "go",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "know",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "though",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  108.5475,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  108.5205,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  108.453,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "hello",
+                  100,
+                  108.372,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "bd8700b60b249403c422074010b46a3dec9aa4b062c5c5f3bb0a9bd882321664"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "how",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "wow",
+                  100,
+                  108.696,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  107.805,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  107.616,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  107.589,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  106.806,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  106.7925,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "meow",
+                  100,
+                  106.7415,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  106.644,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  106.6305,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  106.563,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  106.3335,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  106.1715,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 27
+              },
+              "digest": "ecb8744ad0bc60ec2e04f5cd393cfa636d536bc75864cb8f864c749c21b35f08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "cases": [
+        {
+          "query": "does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does (verb, stressed) · D AH1 Z"
+            ],
+            [
+              "1",
+              "she does (verb, unstressed) · D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does (female deer) · D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ],
+                [
+                  "toes",
+                  100,
+                  110.346,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8,
+                "D OW1 Z": 102
+              },
+              "digest": "eb4c8ac43249f8ee0777222ecb6055c694bfcc5c0d3347072e2bd4f300fb77a0"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "buzz",
+                  100,
+                  110.4675,
+                  "D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  109.131,
+                  "D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  106.187,
+                  "D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  105.755,
+                  "D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  102.75,
+                  "D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D AH1 Z": 8
+              },
+              "digest": "a1ce74aae7be400eea4b457658736eb88e64716c8d4713b278cba383da0deb23"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "close",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  111.75,
+                  "D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  111.507,
+                  "D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  111.372,
+                  "D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  111.1425,
+                  "D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  111.0885,
+                  "D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  110.643,
+                  "D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  110.589,
+                  "D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  110.535,
+                  "D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  110.508,
+                  "D OW1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  110.45400000000001,
+                  "D OW1 Z"
+                ],
+                [
+                  "toes",
+                  100,
+                  110.346,
+                  "D OW1 Z"
+                ],
+                [
+                  "pros",
+                  100,
+                  110.2245,
+                  "D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "D OW1 Z": 102
+              },
+              "digest": "e156e4a9d989fb3b4f6898a76ef155cd81e2cdca42326e20f7696272a62d0690"
+            }
+          ]
+        },
+        {
+          "query": "row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat (rowing or line of things) · R OW1"
+            ],
+            [
+              "1",
+              "a noisy row (argument) · R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  111.1965,
+                  "R OW1"
+                ],
+                [
+                  "mo",
+                  100,
+                  110.913,
+                  "R OW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R OW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  110.616,
+                  "R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 22,
+                "R OW1": 74
+              },
+              "digest": "58368a25263bc186b5205fe04be796c926168656b1308c7465c53e4936030af2"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "low",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  111.75,
+                  "R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  111.669,
+                  "R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  111.615,
+                  "R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  111.5475,
+                  "R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  111.5205,
+                  "R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  111.453,
+                  "R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  111.318,
+                  "R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  111.291,
+                  "R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  111.1965,
+                  "R OW1"
+                ],
+                [
+                  "mo",
+                  100,
+                  110.913,
+                  "R OW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R OW1"
+                ],
+                [
+                  "owe",
+                  100,
+                  110.5755,
+                  "R OW1"
+                ],
+                [
+                  "toe",
+                  100,
+                  110.4945,
+                  "R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "R OW1": 74
+              },
+              "digest": "84f9b4d64845289aaef6d2fb0c957d32dedd9c935eb7ee863c5c75ba1b2d1004"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "now",
+                  100,
+                  111.75,
+                  "R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  110.805,
+                  "R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  110.616,
+                  "R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  110.589,
+                  "R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  109.806,
+                  "R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  109.7925,
+                  "R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  109.644,
+                  "R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  109.6305,
+                  "R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  109.563,
+                  "R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  109.3335,
+                  "R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  109.1715,
+                  "R AW1"
+                ],
+                [
+                  "hao",
+                  100,
+                  108.9555,
+                  "R AW1"
+                ],
+                [
+                  "lough",
+                  100,
+                  108.834,
+                  "R AW1"
+                ],
+                [
+                  "ciao",
+                  100,
+                  108.7935,
+                  "R AW1"
+                ],
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "R AW1": 27
+              },
+              "digest": "4ee363defb4c759eb5af8529aa7963b1ba8adeeb37481ef9ffa2b96f1f9bba4d"
+            }
+          ]
+        },
+        {
+          "query": "she does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does (verb, stressed) · SH IY1 D AH1 Z"
+            ],
+            [
+              "1",
+              "she does (verb, unstressed) · SH IY1 D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does (female deer) · SH IY1 D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  107.508,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  107.484,
+                  "SH IY1 D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8,
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "03ac04d755685fa1816b0cc03f8f36ec924213f69a5e0f12b89f0baf2acedd68"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "outdoes",
+                  100,
+                  107.484,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.105,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  104.16,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "SH IY1 D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  102.75,
+                  "SH IY1 D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D AH1 Z": 8
+              },
+              "digest": "34a68705845397b2a112cd4772a2f56f25fbce94a9e7fec3d049395e73a2d0a6"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "impose",
+                  100,
+                  110.292,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.156,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "flows",
+                  100,
+                  107.589,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "pose",
+                  100,
+                  107.535,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "throws",
+                  100,
+                  107.508,
+                  "SH IY1 D OW1 Z"
+                ],
+                [
+                  "blows",
+                  100,
+                  107.45400000000001,
+                  "SH IY1 D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "SH IY1 D OW1 Z": 102
+              },
+              "digest": "d640c7ed02135b73c56d5096528c9d074ef9e36e80b91edfcf2e889ff61d9d70"
+            }
+          ]
+        },
+        {
+          "query": "bucks and does",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "she does (verb, stressed) · B AH1 K S AH0 N D D AH1 Z"
+            ],
+            [
+              "1",
+              "she does (verb, unstressed) · B AH1 K S AH0 N D D IH0 Z"
+            ],
+            [
+              "2",
+              "bucks and does (female deer) · B AH1 K S AH0 N D D OW1 Z"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 110,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "propose",
+                  100,
+                  107.6865,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8,
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "a4c4e3694b3c83e9950ce05803ad58ab85a6817a4dc4f5ecc38d202ae4e2b4d5"
+            },
+            {
+              "pron": "0",
+              "count": 8,
+              "top15": [
+                [
+                  "buzz",
+                  100,
+                  107.4675,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "overdoes",
+                  100,
+                  107.16,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "fuzz",
+                  100,
+                  106.131,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "abuzz",
+                  100,
+                  105.405,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "outdoes",
+                  100,
+                  104.484,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "caes",
+                  100,
+                  103.187,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "dahs",
+                  100,
+                  102.755,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ],
+                [
+                  "because",
+                  100,
+                  102.75,
+                  "B AH1 K S AH0 N D D AH1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D AH1 Z": 8
+              },
+              "digest": "c9cf7c1a7023a0334eb9e5e6b6e4cb18e472244198b87dbe9511562febe32b51"
+            },
+            {
+              "pron": "1",
+              "count": 0,
+              "top15": [],
+              "reading_counts": {},
+              "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "pron": "2",
+              "count": 102,
+              "top15": [
+                [
+                  "decompose",
+                  100,
+                  109.0125,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "close",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "knows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "shows'",
+                  100,
+                  108.75,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "rose",
+                  100,
+                  108.507,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "juxtapose",
+                  100,
+                  108.5025,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "suppose",
+                  100,
+                  108.456,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "clothes",
+                  100,
+                  108.372,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "chose",
+                  100,
+                  108.1425,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "presuppose",
+                  100,
+                  108.1215,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "nose",
+                  100,
+                  108.0885,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "predispose",
+                  100,
+                  108.078,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "propose",
+                  100,
+                  107.6865,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ],
+                [
+                  "grows",
+                  100,
+                  107.643,
+                  "B AH1 K S AH0 N D D OW1 Z"
+                ]
+              ],
+              "reading_counts": {
+                "B AH1 K S AH0 N D D OW1 Z": 102
+              },
+              "digest": "a2bfdcd4f99a707c713e19b94f9d12c9aa65b86e44823b873cb601ff244e8766"
+            }
+          ]
+        },
+        {
+          "query": "a noisy row",
+          "options": [
+            [
+              "",
+              "All readings"
+            ],
+            [
+              "0",
+              "row a boat (rowing or line of things) · AH0 N OY1 Z IY0 R OW1"
+            ],
+            [
+              "1",
+              "a noisy row (argument) · AH0 N OY1 Z IY0 R AW1"
+            ]
+          ],
+          "selections": [
+            {
+              "pron": "",
+              "count": 96,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  108.5475,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  108.5205,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  108.453,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "hello",
+                  100,
+                  108.372,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  108.318,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 22,
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "32225a554986f6b9476f682392195f2e3f7871223ac91e253cb08d7b02c24f96"
+            },
+            {
+              "pron": "0",
+              "count": 74,
+              "top15": [
+                [
+                  "below",
+                  100,
+                  109.05,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "ago",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "low",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "o'",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "show",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "so-so",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "pro",
+                  100,
+                  108.669,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "grow",
+                  100,
+                  108.615,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "slow",
+                  100,
+                  108.5475,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "throw",
+                  100,
+                  108.5205,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "joe",
+                  100,
+                  108.453,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "hello",
+                  100,
+                  108.372,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "flow",
+                  100,
+                  108.318,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "snow",
+                  100,
+                  108.291,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ],
+                [
+                  "blow",
+                  100,
+                  108.1965,
+                  "AH0 N OY1 Z IY0 R OW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R OW1": 74
+              },
+              "digest": "ddee54f4ff9c95629da9124197ba6c972608fbe7e6f67c7feda4324f06cf6b0d"
+            },
+            {
+              "pron": "1",
+              "count": 27,
+              "top15": [
+                [
+                  "allow",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "now",
+                  100,
+                  108.75,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "bow",
+                  100,
+                  107.805,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "thou",
+                  100,
+                  107.616,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "cow",
+                  100,
+                  107.589,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "vow",
+                  100,
+                  106.806,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "brow",
+                  100,
+                  106.7925,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "meow",
+                  100,
+                  106.7415,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "pow",
+                  100,
+                  106.644,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "chow",
+                  100,
+                  106.6305,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "sow",
+                  100,
+                  106.563,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plow",
+                  100,
+                  106.3335,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "plough",
+                  100,
+                  106.1715,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "hao",
+                  100,
+                  105.9555,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ],
+                [
+                  "lough",
+                  100,
+                  105.834,
+                  "AH0 N OY1 Z IY0 R AW1"
+                ]
+              ],
+              "reading_counts": {
+                "AH0 N OY1 Z IY0 R AW1": 27
+              },
+              "digest": "c16b85bee9b9b048e5a6539587f4b83a4e1b16bcca6419ffcb77f45cbd945c35"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "paired_rank_comparisons": 108,
+  "identical_final_trials": 3,
+  "tests": [
+    {
+      "tests": 6,
+      "seconds": 30.32
+    },
+    {
+      "tests": 6,
+      "seconds": 34.51
+    },
+    {
+      "tests": 6,
+      "seconds": 35.82
+    }
+  ],
+  "nonbrowser": 317
+}

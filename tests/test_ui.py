@@ -52,9 +52,32 @@ def test_loading_state(page, base_url):
     page.wait_for_function("true"); assert held; held[0].continue_()
     expect(page.locator("#status")).to_have_attribute("data-state", "done", timeout=10000)
 
+
+def test_reduced_motion_in_search_and_suggestions(page, base_url):
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(base_url + "/?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    assert page.locator("html").evaluate("el => getComputedStyle(el).scrollBehavior") == "auto"
+    tier = page.locator(".tier").first
+    assert tier.evaluate("el => getComputedStyle(el).animationName") == "none"
+
+    page.fill("#q", "oran")
+    expect(page.locator('#sug li[data-w="orange"]')).to_be_visible()
+    assert page.locator("#sug").evaluate("el => getComputedStyle(el).animationName") == "none"
+    page.keyboard.press("ArrowDown")
+    expect(page.locator("#sug li[aria-selected=true]")).to_have_count(1)
+
+    page.emulate_media(reduced_motion="no-preference")
+    assert page.locator("html").evaluate("el => getComputedStyle(el).scrollBehavior") == "smooth"
+    assert tier.evaluate("el => getComputedStyle(el).animationName") == "fade"
+
+
 def test_empty_state(page, base_url):
     page.goto(base_url); page.locator("#filters summary").click(); page.fill("#maxl", "2"); page.fill("#q", "orange"); page.click("#go")
-    expect(page.locator("#empty")).to_be_visible(); shot(page, "empty")
+    expect(page.locator("#empty")).to_be_visible()
+    assert page.locator("#empty").evaluate("el=>getComputedStyle(el,'::before').content") in ("none","normal")
+    assert page.locator("#empty").evaluate("el=>getComputedStyle(el).fontFamily===getComputedStyle(document.body).fontFamily")
+    shot(page, "empty")
 
 def test_error_states(page, base_url):
     page.goto(base_url); page.click("#go")
@@ -73,16 +96,14 @@ def test_beige_contrast_at_360(page, base_url):
       const L = css => { const [r,g,b] = css.match(/\\d+/g).map(Number).slice(0,3).map(v => { v/=255; return v<=0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*r+0.7152*g+0.0722*b; };
       const ratio = (fg, bg) => { const a=L(fg), b=L(bg); return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05); };
       const cs = el => getComputedStyle(el);
-      const bg = cs(document.body).getPropertyValue("--back-sheen").trim();
-      const brightest = "rgb(" + bg.slice(1).match(/../g).map(x => parseInt(x,16)).join(",") + ")";
       const word = cs(document.querySelector(".tier .w"));
       const rows = [...document.querySelectorAll(".tier .rhyme-row")].slice(0, 2);
       const outlines = rows.map(cs), ordinalColors = rows.map(r => cs(r.querySelector(".rhyme-rank")).color);
       const body = cs(document.body), h1 = cs(document.querySelector('h1')), sub = cs(document.querySelector('.sub')), go = cs(document.querySelector('#go'));
       return {
-        text: ratio(body.color, brightest),
-        title: ratio(h1.color, brightest),
-        muted: ratio(sub.color, brightest),
+        text: ratio(body.color, body.backgroundColor),
+        title: ratio(h1.color, body.backgroundColor),
+        muted: ratio(sub.color, body.backgroundColor),
         button: ratio(go.color, go.backgroundColor),
         wordOutline: Math.min(...outlines.map(r => ratio(r.borderTopColor, r.backgroundColor))),
         wordText: Math.min(...outlines.map(r => ratio(word.color, r.backgroundColor))),
@@ -115,7 +136,10 @@ def assert_word_outline(loc):
 
 def test_beige_word_outlines(page, base_url):
     page.goto(base_url)
-    assert "linear-gradient" in page.locator("body").evaluate("el => getComputedStyle(el).backgroundImage")
+    assert page.locator("body").evaluate("""el => {
+      const {backgroundColor, backgroundImage} = getComputedStyle(el);
+      return [backgroundColor, backgroundImage];
+    }""") == ["rgb(216, 198, 171)", "none"]
     page.fill("#q", "nigh")
     suggestion = page.locator('#sug li[data-w="night"]')
     expect(suggestion).to_be_visible()
@@ -295,6 +319,8 @@ def test_ai_line_writer(page, base_url):
     page.goto(base_url + "/#line"); page.click("#aiGo"); expect(page.locator("#aiLine .err")).to_contain_text("Write a lyric line")
     page.fill("#prevLine", "walking through the falling snow"); page.select_option("#aiLine .aimood", "love"); page.click("#aiGo")
     expect(page.locator("#aiLine")).to_have_attribute("data-state", "done")
+    expect(page.locator("#aiGo")).to_have_text("AI write lines")
+    expect(page.locator("#aiLine .aihead h2")).to_have_text("AI lines")
     tiers = [t.lower() for t in page.locator("#aiLine .ail .tb:not(.tx)").all_inner_texts()]
     assert tiers[:3] == ["perfect"] * 3 and "repeat" not in tiers and "none" not in tiers, tiers
     scores = [int(t) for t in page.locator("#aiLine .ail .sc").all_inner_texts()]; assert scores == sorted(scores, reverse=True) and scores[0] >= 60
@@ -321,6 +347,8 @@ def test_ai_lyrics_pad(page, base_url):
     seen = []; mock_ai(page, seen=seen)
     page.goto(base_url + "/#pad"); page.fill("#pad", "Cold wind across the frozen lake\nwalking through the falling snow"); page.click("#padAI")
     expect(page.locator("#aiPad")).to_have_attribute("data-state", "done")
+    expect(page.locator("#padAI")).to_have_text("AI next line")
+    expect(page.locator("#aiPad .aihead h2")).to_have_text("AI lines")
     assert seen[0]["line"] == "walking through the falling snow" and seen[0]["context"] == "Cold wind across the frozen lake"
     page.locator("#aiPad .ins").first.click()
     expect(page.locator("#pad")).to_have_value("Cold wind across the frozen lake\nwalking through the falling snow\nThe world is hushed and white below")
@@ -405,6 +433,12 @@ def test_recent_searches_persist_and_clear_without_touching_lyrics(page, base_ur
     box.get_by_role("button", name="silver", exact=True).click()
     expect(page.locator("#q")).to_have_value("silver")
     expect(page.locator("#status")).to_have_attribute("data-state", "done")
+    # Direct history search deliberately closes the drawer and puts focus
+    # on visible results navigation (P211). Reopen to clear history.
+    expect(box).not_to_have_attribute("open", "")
+    expect(page.locator("#t-rhymes")).to_be_focused()
+    box.locator("summary").click()
+    expect(box.get_by_role("button", name="Clear recent searches")).to_be_visible()
     box.get_by_role("button", name="Clear recent searches").click()
     expect(page.locator("#historyCount")).to_have_text("0")
     assert page.evaluate("localStorage.getItem('rhymer-pad')") == "Keep this line"
@@ -516,3 +550,21 @@ def test_long_scheme_wraps_on_phone(browser, base_url):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(page.locator("#pad")).to_have_value(song)
     page.close()
+
+
+def test_legacy_bank_direct_search_preserves_draft_and_private_line(page, base_url):
+    page.goto(base_url + "/?w=night")
+    expect(page.locator("#status")).to_have_attribute("data-state","done")
+    page.click("#t-pad")
+    line="Private draft ending in light"
+    page.fill("#pad",line)
+    page.evaluate("text=>bankToggle(text,'line')",line)
+    page.locator("#padBankBox summary").click()
+    page.locator("#padBank").get_by_role("button",name="Find rhymes for "+line,exact=True).click()
+    expect(page.locator("#tab-rhymes")).to_be_visible()
+    expect(page.locator("#q")).to_have_value("light")
+    expect(page.locator("#status")).to_have_attribute("data-state","done")
+    expect(page.locator("#t-rhymes")).to_be_focused()
+    assert "Private" not in page.url
+    page.click("#t-pad")
+    expect(page.locator("#pad")).to_have_value(line)

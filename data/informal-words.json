@@ -1,0 +1,1286 @@
+{
+  "aight": {
+    "phones": "AY1 T",
+    "pos": [
+      "interj"
+    ],
+    "register": "Slang",
+    "meaning": "A spoken form of all right, used to agree or acknowledge something.",
+    "source": "Collins and Wiktionary",
+    "url": "https://www.collinsdictionary.com/dictionary/english/aight"
+  },
+  "bussin'": {
+    "phones": "B AH1 S AH0 N",
+    "pos": [
+      "adj"
+    ],
+    "register": "African American English slang",
+    "meaning": "Especially good or impressive, often said about food.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/bussin%27"
+  },
+  "deadass": {
+    "phones": "D EH1 D AE2 S",
+    "pos": [
+      "adv"
+    ],
+    "register": "Slang",
+    "meaning": "Used to emphasize that something is meant seriously or completely.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/deadass"
+  },
+  "finna": {
+    "phones": "F IH1 N AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "African American English",
+    "meaning": "Marks something a person is preparing or about to do.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/finna"
+  },
+  "gonna": {
+    "phones": "G AA1 N AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal",
+    "meaning": "The spoken form of going to when talking about a future action.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gonna"
+  },
+  "gotta": {
+    "phones": "G AA1 T AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal",
+    "meaning": "A spoken form of got to, used to express necessity.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gotta"
+  },
+  "hella": {
+    "phones": "HH EH1 L AH0",
+    "pos": [
+      "adv"
+    ],
+    "register": "US slang",
+    "meaning": "Intensifies an adjective or adverb, roughly equivalent to very.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/hella"
+  },
+  "kinda": {
+    "phones": "K AY1 N D AH0",
+    "pos": [
+      "adv"
+    ],
+    "register": "Informal",
+    "meaning": "A spoken form of kind of, often used to soften a description.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/kinda"
+  },
+  "rizz": {
+    "phones": "R IH1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Slang",
+    "meaning": "Charm that makes someone appealing to a romantic interest.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/rizz"
+  },
+  "sesh": {
+    "phones": "S EH1 SH",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "A casual short form of session, such as time spent practicing or catching up.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sesh"
+  },
+  "sorta": {
+    "phones": "S AO1 R T AH0",
+    "pos": [
+      "adv"
+    ],
+    "register": "Informal",
+    "meaning": "A spoken form of sort of, often used to mean somewhat.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/sorta"
+  },
+  "sus": {
+    "phones": "S AH1 S",
+    "pos": [
+      "adj"
+    ],
+    "register": "Slang",
+    "meaning": "Seeming questionable or giving someone reason for suspicion.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/sus"
+  },
+  "wanna": {
+    "phones": "W AA1 N AH0",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal",
+    "meaning": "A spoken form of want to, used before an action.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/wanna"
+  },
+  "yeet": {
+    "phones": "Y IY1 T",
+    "pos": [
+      "interj",
+      "v"
+    ],
+    "register": "Slang",
+    "meaning": "To fling something, or an exclamation of excitement.",
+    "source": "Merriam-Webster and Cambridge Dictionary",
+    "url": "https://www.merriam-webster.com/dictionary/yeet"
+  },
+  "shite": {
+    "phones": "SH AY1 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "A vulgar term for excrement or something regarded as worthless.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/shite"
+  },
+  "shat": {
+    "phones": "SH AE1 T",
+    "pos": [
+      "v"
+    ],
+    "register": "Offensive",
+    "meaning": "Past tense and past participle of the vulgar verb shit.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/shat"
+  },
+  "batshit": {
+    "phones": "B AE1 T SH IH2 T",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Describes extremely irrational behavior, excitement or anger.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/batshit"
+  },
+  "douchebag": {
+    "phones": "D UW1 SH B AE2 G",
+    "pos": [
+      "n"
+    ],
+    "register": "US offensive slang",
+    "meaning": "An insulting term for an obnoxious person.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/douchebag"
+  },
+  "chickenshit": {
+    "phones": "CH IH1 K AH0 N SH IH2 T",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Describes cowardice or petty conduct; also an insult for a coward.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/chickenshit"
+  },
+  "apeshit": {
+    "phones": "EY1 P SH IH2 T",
+    "pos": [
+      "adj"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Describes someone becoming wildly excited or angry.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/apeshit"
+  },
+  "mindfuck": {
+    "phones": "M AY1 N D F AH2 K",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "A disorienting experience or the act of psychologically confusing someone.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/mindfuck"
+  },
+  "dipshit": {
+    "phones": "D IH1 P SH IH2 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar insult",
+    "meaning": "An insulting term for a person regarded as incompetent or foolish.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/dipshit"
+  },
+  "badass": {
+    "phones": "B AE1 D AE2 S",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · sometimes impolite",
+    "meaning": "A formidable person or something admired for its toughness or skill.",
+    "source": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/badass"
+  },
+  "smartass": {
+    "phones": "S M AA1 R T AE2 S",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Informal · sometimes vulgar",
+    "meaning": "Someone who ostentatiously displays knowledge or cleverness to annoy others.",
+    "source": "Collins Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/smartass"
+  },
+  "motherfucking": {
+    "phones": "M AH1 DH ER0 F AH2 K IH0 NG",
+    "pos": [
+      "adj"
+    ],
+    "register": "Very offensive",
+    "meaning": "A strong vulgar intensifier, often expressing anger.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/motherfucking"
+  },
+  "clusterfuck": {
+    "phones": "K L AH1 S T ER0 F AH0 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "An exceptionally chaotic situation caused by mistakes or poor organization.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/clusterfuck"
+  },
+  "handjob": {
+    "phones": "HH AE1 N D JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive sexual slang",
+    "meaning": "A vulgar term for manual sexual stimulation.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/handjob"
+  },
+  "handjobs": {
+    "phones": "HH AE1 N D JH AA0 B Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive sexual slang",
+    "meaning": "Plural of handjob.",
+    "source": "Cambridge Dictionary and Dictionary.com (plural formation)",
+    "url": "https://www.dictionary.com/browse/hand-job",
+    "plural_of": "handjob"
+  },
+  "rimjob": {
+    "phones": "R IH1 M JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "A vulgar term for anilingus.",
+    "source": "Wiktionary and Dictionary.com",
+    "url": "https://en.wiktionary.org/wiki/rimjob"
+  },
+  "rim-job": {
+    "phones": "R IH1 M JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "Alternate spelling of rimjob.",
+    "source": "Wiktionary (alternate spelling)",
+    "url": "https://en.wiktionary.org/wiki/rim-job",
+    "spelling_of": "rimjob"
+  },
+  "titty": {
+    "phones": "T IH1 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "An informal and potentially offensive word for a breast.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/dictionary/english/titty"
+  },
+  "titties": {
+    "phones": "T IH1 T IY0 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Offensive slang",
+    "meaning": "Plural of titty.",
+    "source": "Oxford Learner's Dictionaries (plural formation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/titty",
+    "plural_of": "titty"
+  },
+  "cumming": {
+    "phones": "K AH1 M IH0 NG",
+    "pos": [
+      "v"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "Present participle of the vulgar sexual verb cum.",
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/cumming"
+  },
+  "blowjob": {
+    "phones": "B L OW1 JH AA0 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Vulgar sexual slang",
+    "meaning": "A vulgar term for fellatio.",
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/blowjob"
+  },
+  "gimme": {
+    "phones": "G IH1 M IY0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Spoken reduction of give me.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gimme"
+  },
+  "lemme": {
+    "phones": "L EH1 M AH0",
+    "alternate_phones": [
+      "L EH1 M IY0"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Spoken reduction of let me.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/lemme"
+  },
+  "hafta": {
+    "phones": "HH AE1 F T AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of have to.",
+    "source": "Collins English Dictionary; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/hafta"
+  },
+  "dunno": {
+    "phones": "D AH0 N OW1",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of do not know.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/dunno"
+  },
+  "ya": {
+    "phones": "Y AA1",
+    "alternate_phones": [
+      "Y AH0"
+    ],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Unstressed spoken form of you.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/ya"
+  },
+  "c'mon": {
+    "phones": "K AH0 M AA1 N",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Informal shortening of come on, used in urging or encouragement.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/dictionary/english/c-mon"
+  },
+  "outta": {
+    "phones": "UW1 T AH0",
+    "alternate_phones": [
+      "AW1 T AH0"
+    ],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual form of out of.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/outta"
+  },
+  "shoulda": {
+    "phones": "SH UH1 D AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of the modal construction should have.",
+    "source": "Wiktionary (IPA); Dictionary.com usage",
+    "url": "https://en.wiktionary.org/wiki/shoulda"
+  },
+  "coulda": {
+    "phones": "K UH1 D AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of the modal construction could have.",
+    "source": "Wiktionary (IPA)",
+    "url": "https://en.wiktionary.org/wiki/coulda"
+  },
+  "woulda": {
+    "phones": "W UH1 D AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual form of the modal construction would have.",
+    "source": "Wiktionary (US IPA)",
+    "url": "https://en.wiktionary.org/wiki/woulda"
+  },
+  "oughta": {
+    "phones": "AO1 T AH0",
+    "alternate_phones": [
+      "AA1 T AH0"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of ought to.",
+    "source": "Wiktionary (General American IPA); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/oughta"
+  },
+  "lotta": {
+    "phones": "L AA1 T AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual reduction of lot of.",
+    "source": "Cambridge Dictionary (US pronunciation); CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/lotta"
+  },
+  "whaddya": {
+    "phones": "W AH1 D AH0 Y AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of what do you.",
+    "source": "Wiktionary (General American IPA)",
+    "url": "https://en.wiktionary.org/wiki/whaddya"
+  },
+  "gotcha": {
+    "phones": "G AA1 CH AH0",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Spoken form of got you; expresses understanding or catching someone.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/gotcha"
+  },
+  "betcha": {
+    "phones": "B EH1 CH AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual reduction of bet you.",
+    "source": "Cambridge Dictionary; CMUdict retained readings",
+    "url": "https://dictionary.cambridge.org/dictionary/english/betcha"
+  },
+  "dontcha": {
+    "phones": "D OW1 N CH AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Spoken reduction of don’t you.",
+    "source": "Wiktionary (General American IPA)",
+    "url": "https://en.wiktionary.org/wiki/dontcha"
+  },
+  "didja": {
+    "phones": "D IH1 JH AH0",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of did you.",
+    "source": "Wiktionary (IPA); Dictionary.com usage",
+    "url": "https://en.wiktionary.org/wiki/didja"
+  },
+  "innit": {
+    "phones": "IH1 N IH0 T",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "British informal shortening of isn’t it, often a tag after a statement.",
+    "source": "Cambridge Dictionary (UK and US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/innit"
+  },
+  "tryna": {
+    "phones": "T R AY1 N AH0",
+    "alternate_phones": [
+      "T R AY1 AH0 N AH0"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "A pronunciation spelling of trying to, common in African American English and other casual dialects.",
+    "source": "The Big Dictionary; Wiktionary-derived Kaikki IPA",
+    "url": "https://bigdict.org/define/t/tryna"
+  },
+  "imma": {
+    "phones": "AY1 M AH0",
+    "alternate_phones": [],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Informal shortening of I am going to.",
+    "source": "Cambridge Dictionary (US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/imma"
+  },
+  "getcha": {
+    "phones": "G EH1 CH AH0",
+    "alternate_phones": [
+      "G IH1 CH AH0"
+    ],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Spoken contraction of get you or get your.",
+    "source": "Wiktionary (IPA)",
+    "url": "https://en.wiktionary.org/wiki/getcha"
+  },
+  "yessir": {
+    "phones": "Y EH1 S ER0",
+    "alternate_phones": [],
+    "pos": [
+      "interj"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Casual or emphatic form of yes sir.",
+    "source": "Oxford Advanced American Dictionary (US pronunciation)",
+    "url": "https://www.oxfordlearnersdictionaries.com/us/definition/american_english/yessir"
+  },
+  "nothin'": {
+    "phones": "N AH1 TH IH0 N",
+    "alternate_phones": [],
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Informal pronunciation spelling of nothing.",
+    "source": "Wiktionary (US and Canada IPA); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/nothin%27"
+  },
+  "goin'": {
+    "phones": "G OW1 AH0 N",
+    "alternate_phones": [
+      "G OW1 IH0 N"
+    ],
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Informal pronunciation spelling of going.",
+    "source": "Wiktionary (General American IPA); CMUdict",
+    "url": "https://en.wiktionary.org/wiki/goin%27"
+  },
+  "i'mma": {
+    "phones": "AY1 M AH0",
+    "spelling_of": "imma",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal reduction",
+    "meaning": "Alternate spelling of Imma, meaning I am going to.",
+    "source": "Wiktionary; Cambridge Dictionary Imma pronunciation",
+    "url": "https://en.wiktionary.org/wiki/I%27mma"
+  },
+  "don'tcha": {
+    "phones": "D OW1 N CH AH0",
+    "spelling_of": "dontcha",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Alternate spelling of dontcha, a spoken reduction of don’t you.",
+    "source": "Wiktionary (alternate spelling, General American reading)",
+    "url": "https://en.wiktionary.org/wiki/don%27tcha"
+  },
+  "outa": {
+    "phones": "AW1 T AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Alternate spelling of outta, a spoken reduction of out of.",
+    "source": "Cambridge Dictionary (alternate spelling and US pronunciation)",
+    "url": "https://dictionary.cambridge.org/dictionary/english/outta"
+  },
+  "noob": {
+    "phones": "N UW1 B",
+    "pos": [
+      "n"
+    ],
+    "register": "Internet slang",
+    "meaning": "A newcomer, especially to gaming or other technical activities.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/noob"
+  },
+  "simp": {
+    "phones": "S IH1 M P",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "US informal slang · sometimes derogatory",
+    "meaning": "A person thought to be excessively devoted to someone; also to act that way.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/simp"
+  },
+  "stan": {
+    "phones": "S T AE1 N",
+    "pos": [
+      "n",
+      "v"
+    ],
+    "register": "Internet slang",
+    "meaning": "An intensely devoted fan; also to admire somebody with great enthusiasm.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/stan"
+  },
+  "fam": {
+    "phones": "F AE1 M",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal slang",
+    "meaning": "Family, or close friends treated like family.",
+    "source": "Cambridge Dictionary; Dictionary.com",
+    "url": "https://www.dictionary.com/browse/fam"
+  },
+  "bruh": {
+    "phones": "B R AH1",
+    "pos": [
+      "n"
+    ],
+    "register": "US informal slang",
+    "meaning": "A familiar form of address, or an expression of disbelief or surprise.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bruh"
+  },
+  "bougie": {
+    "phones": "B UW1 ZH IY0",
+    "pos": [
+      "adj",
+      "n"
+    ],
+    "register": "Informal slang · also other senses",
+    "meaning": "Having expensive or status-conscious tastes, or a person with such tastes.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bougie"
+  },
+  "hangry": {
+    "phones": "HH AE1 NG G R IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Informal slang",
+    "meaning": "Irritable because of hunger.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/hangry"
+  },
+  "adulting": {
+    "phones": "AH0 D AH1 L T IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal slang",
+    "meaning": "Taking care of responsibilities normally associated with adulthood.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/adulting"
+  },
+  "delulu": {
+    "phones": "D IH0 L UW1 L UW0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Internet slang",
+    "meaning": "Unrealistically believing something, often used jokingly.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/delulu"
+  },
+  "cheugy": {
+    "phones": "CH UW1 G IY0",
+    "pos": [
+      "adj"
+    ],
+    "register": "Internet slang",
+    "meaning": "Considered dated or unfashionable despite trying to be stylish.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/cheugy"
+  },
+  "doomscroll": {
+    "phones": "D UW1 M S K R OW0 L",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal internet vocabulary",
+    "meaning": "Continuously reading distressing online news or posts.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/doomscroll"
+  },
+  "doomscrolling": {
+    "phones": "D UW1 M S K R OW0 L IH0 NG",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal internet vocabulary",
+    "meaning": "Prolonged scrolling through distressing online news or posts.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/doomscrolling"
+  },
+  "low-key": {
+    "phones": "L OW2 K IY1",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "General English · slang adverb",
+    "meaning": "Quiet or discreet; as an adverb, to a limited or understated degree.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/low-key"
+  },
+  "lowkey": {
+    "phones": "L OW2 K IY1",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Informal slang",
+    "meaning": "Alternative spelling of low-key; quietly or without much emphasis.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/low-key"
+  },
+  "homie": {
+    "phones": "HH OW1 M IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "US slang",
+    "meaning": "A close friend or someone from the same neighborhood.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/homey"
+  },
+  "homey": {
+    "phones": "HH OW1 M IY0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · also general English",
+    "meaning": "A close friend; as an adjective, pleasantly familiar or cozy.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/homey"
+  },
+  "homeboy": {
+    "phones": "HH OW1 M B OY0",
+    "pos": [
+      "n"
+    ],
+    "register": "US slang",
+    "meaning": "A male friend or someone from the same neighborhood.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/homeboy"
+  },
+  "dawg": {
+    "phones": "D AO1 G",
+    "pos": [
+      "n"
+    ],
+    "register": "US informal slang",
+    "meaning": "A familiar form of address for a friend, or an informal spelling of dog.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/dawg"
+  },
+  "shawty": {
+    "phones": "SH AO1 T IY0",
+    "pos": [
+      "n"
+    ],
+    "register": "US slang",
+    "meaning": "An informal term for a young woman or romantic interest; a variant of shorty.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/shawty"
+  },
+  "shorty": {
+    "phones": "SH AO1 R T IY0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · also general English",
+    "meaning": "A short person, or informally a young woman; shorter than usual as an adjective.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/shorty"
+  },
+  "bling": {
+    "phones": "B L IH1 NG",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "Informal hip-hop vocabulary",
+    "meaning": "Flashy jewelry or other ostentatious decoration; also describes such a style.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bling"
+  },
+  "swag": {
+    "phones": "S W AE1 G",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal slang · other senses also exist",
+    "meaning": "Personal style or confident bearing; also promotional gifts or loot.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/swag"
+  },
+  "banger": {
+    "phones": "B AE1 NG ER0",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal music slang · other senses also exist",
+    "meaning": "An energetic, popular song; the word also has other established senses.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/banger"
+  },
+  "diss": {
+    "phones": "D IH1 S",
+    "pos": [
+      "v"
+    ],
+    "register": "US slang",
+    "meaning": "To insult or deliberately disrespect someone.",
+    "source": "Cambridge Dictionary; CMUdict",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/diss"
+  },
+  "gangsta": {
+    "phones": "G AE1 NG S T AH0",
+    "pos": [
+      "n",
+      "adj"
+    ],
+    "register": "US slang · hip-hop vocabulary",
+    "meaning": "A gang member, or a term associated with gangsta rap or gang culture.",
+    "source": "Collins English Dictionary; Cambridge pronunciation; CMUdict",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/gangsta",
+    "alternate_phones": [
+      "G AE1 NG K S T AH0"
+    ]
+  },
+  "opp": {
+    "phones": "AA1 P",
+    "pos": [
+      "n"
+    ],
+    "register": "Street slang",
+    "meaning": "An adversary or rival; shortened from opponent or opposition.",
+    "source": "Dictionary.com slang guide; CMUdict",
+    "url": "https://www.dictionary.com/culture/acronyms/opp"
+  },
+  "opps": {
+    "phones": "AA1 P S",
+    "pos": [
+      "n"
+    ],
+    "register": "Street slang",
+    "meaning": "Plural of opp: adversaries or rivals.",
+    "source": "Dictionary.com slang guide; CMUdict regular plural",
+    "url": "https://www.dictionary.com/culture/acronyms/opp",
+    "plural_of": "opp"
+  },
+  "y'all": {
+    "phones": "Y AA1 L",
+    "pos": [],
+    "register": "US regional informal · plural pronoun",
+    "meaning": "A form of you used when speaking to several people.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/y-all",
+    "override_pos": true
+  },
+  "yinz": {
+    "phones": "Y IH1 N Z",
+    "pos": [],
+    "register": "Western Pennsylvania English · plural pronoun",
+    "meaning": "A form of you addressed to more than one person.",
+    "source": "Barbara Johnstone, The History of Yinz and the Outlook for Pittsburghese (2013); Merriam-Webster",
+    "url": "https://web.stanford.edu/class/linguist159/restricted/readings/Johnstone2013.pdf#page=4",
+    "override_pos": true
+  },
+  "yous": {
+    "phones": "Y UW1 Z",
+    "pos": [],
+    "register": "Regional colloquial English · plural pronoun",
+    "meaning": "A form of you addressed to more than one person.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/yous",
+    "override_pos": true
+  },
+  "youse": {
+    "phones": "Y UW1 Z",
+    "pos": [],
+    "register": "Regional colloquial English · plural pronoun; also other readings",
+    "meaning": "An alternate spelling of the plural pronoun yous.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/yous",
+    "override_pos": true
+  },
+  "chuffed": {
+    "phones": "CH AH1 F T",
+    "pos": [
+      "adj"
+    ],
+    "register": "UK informal",
+    "meaning": "Happy or proud about something.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/chuffed"
+  },
+  "knackered": {
+    "phones": "N AE1 K ER0 D",
+    "pos": [
+      "adj"
+    ],
+    "register": "UK slang",
+    "meaning": "Exhausted; also broken or worn out.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/knackered"
+  },
+  "gobsmacked": {
+    "phones": "G AA1 B S M AE0 K T",
+    "pos": [
+      "adj"
+    ],
+    "register": "British informal",
+    "meaning": "Utterly astonished or temporarily speechless.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/gobsmacked"
+  },
+  "bairn": {
+    "phones": "B EH1 R N",
+    "pos": [
+      "n"
+    ],
+    "register": "Scottish and Northern English",
+    "meaning": "A child.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bairn"
+  },
+  "craic": {
+    "phones": "K R AE1 K",
+    "pos": [
+      "n"
+    ],
+    "register": "Irish English",
+    "meaning": "Fun, sociable conversation or lively entertainment.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/craic"
+  },
+  "eejit": {
+    "phones": "IY1 JH IH0 T",
+    "pos": [
+      "n"
+    ],
+    "register": "Irish English · humorous",
+    "meaning": "A foolish person, often used teasingly.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/eejit"
+  },
+  "arvo": {
+    "phones": "AA1 R V OW0",
+    "pos": [
+      "n"
+    ],
+    "register": "Australian informal",
+    "meaning": "Afternoon.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/arvo"
+  },
+  "bogan": {
+    "phones": "B OW1 G AH0 N",
+    "pos": [
+      "n"
+    ],
+    "register": "Australian informal · derogatory",
+    "meaning": "An insulting term for a person regarded as uncultured or unsophisticated.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/bogan"
+  },
+  "dinkum": {
+    "phones": "D IH1 NG K AH0 M",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Australian and New Zealand informal",
+    "meaning": "Genuine, or genuinely; often used in fair dinkum.",
+    "source": "Cambridge pronunciation; Collins English Dictionary",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/dinkum"
+  },
+  "nowt": {
+    "phones": "N AW1 T",
+    "pos": [],
+    "register": "Northern English · pronoun",
+    "meaning": "Nothing.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/nowt",
+    "override_pos": true
+  },
+  "owt": {
+    "phones": "AW1 T",
+    "pos": [],
+    "register": "Northern English · pronoun",
+    "meaning": "Anything.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/owt",
+    "override_pos": true
+  },
+  "summat": {
+    "phones": "S AH1 M AH0 T",
+    "pos": [],
+    "register": "UK colloquial · pronoun",
+    "meaning": "Something.",
+    "source": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/summat",
+    "override_pos": true
+  },
+  "freakin'": {
+    "phones": "F R IY1 K IH0 N",
+    "pos": [
+      "adv",
+      "adj"
+    ],
+    "register": "Informal euphemism",
+    "meaning": "An emphatic substitute used to intensify an expression.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/freakin%27"
+  },
+  "friggin'": {
+    "phones": "F R IH1 G IH0 N",
+    "pos": [
+      "adv",
+      "adj"
+    ],
+    "register": "Informal euphemism",
+    "meaning": "An emphatic alternative to a stronger swearword.",
+    "source": "Dictionary.com; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.dictionary.com/browse/frigging"
+  },
+  "trippin'": {
+    "phones": "T R IH1 P IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Stumbling, taking a trip, or behaving irrationally.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/trippin%27"
+  },
+  "drippin'": {
+    "phones": "D R IH1 P IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Falling or running in drops.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/drippin%27"
+  },
+  "sippin'": {
+    "phones": "S IH1 P IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Drinking in small amounts at a time.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/sippin%27"
+  },
+  "smokin'": {
+    "phones": "S M OW1 K IH0 N",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Giving off smoke, using tobacco, or emphatically describing something impressive.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/smokin%27"
+  },
+  "chillin'": {
+    "phones": "CH IH1 L IH0 N",
+    "pos": [
+      "v"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Relaxing, spending time casually, or cooling something.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/chillin%27"
+  },
+  "jammin'": {
+    "phones": "JH AE1 M IH0 N",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Informal / music",
+    "meaning": "Playing music together informally, or describing something especially good.",
+    "source": "Dictionary.com and Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.dictionary.com/browse/jammin"
+  },
+  "bitchin'": {
+    "phones": "B IH1 CH IH0 N",
+    "pos": [
+      "adj"
+    ],
+    "register": "Vulgar slang",
+    "meaning": "Very good, exciting, or impressive.",
+    "source": "Dictionary.com; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.dictionary.com/browse/bitchin"
+  },
+  "flippin'": {
+    "phones": "F L IH1 P IH0 N",
+    "pos": [
+      "v",
+      "adv",
+      "adj"
+    ],
+    "register": "Informal lyric spelling",
+    "meaning": "Turning something over, or an emphatic euphemism.",
+    "source": "Wiktionary; CMUdict base pronunciation with attested informal ending",
+    "url": "https://en.wiktionary.org/wiki/flippin%27"
+  },
+  "bangin'": {
+    "phones": "B AE1 NG IH0 N",
+    "pos": [
+      "v",
+      "adj"
+    ],
+    "register": "Slang / informal",
+    "meaning": "Striking or making repeated loud sounds; also especially good.",
+    "source": "Collins; CMUdict base pronunciation with attested informal ending",
+    "url": "https://www.collinsdictionary.com/us/dictionary/english/bangin"
+  },
+  "cuz": {
+    "phones": "K AH1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "A shortened form of because or an informal way to address a cousin.",
+    "source": "Cambridge Dictionary; Collins; Dictionary.com",
+    "url": "https://dictionary.cambridge.org/dictionary/english/cuz",
+    "alternate_phones": [
+      "K AH0 Z"
+    ]
+  },
+  "coz": {
+    "phones": "K AH1 Z",
+    "pos": [
+      "n"
+    ],
+    "register": "Informal",
+    "meaning": "A casual form of because or an old familiar term for a cousin.",
+    "source": "Cambridge US pronunciation; Dictionary.com; CMUdict retained variant",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/coz",
+    "alternate_phones": [
+      "K AH0 Z"
+    ],
+    "prefer_reviewed": true
+  },
+  "'cause": {
+    "phones": "K AH0 Z",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual shortened pronunciation of because.",
+    "source": "Cambridge English Grammar Today; Wiktionary US strong form",
+    "url": "https://en.wiktionary.org/wiki/%27cause",
+    "alternate_phones": [
+      "K AH1 Z"
+    ]
+  },
+  "'cos": {
+    "phones": "K AH0 Z",
+    "pos": [],
+    "register": "Informal / British spelling",
+    "meaning": "Shortened informal form of because; the stronger alternative reflects UK usage.",
+    "source": "Cambridge English Grammar Today",
+    "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/because-because-of",
+    "alternate_phones": [
+      "K AA1 Z"
+    ]
+  },
+  "whatcha": {
+    "phones": "W AH1 CH AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual reduction of what are, have, or do you, or what you.",
+    "source": "Wiktionary US IPA",
+    "url": "https://en.wiktionary.org/w/index.php?title=whatcha&oldid=92400955",
+    "alternate_phones": [
+      "W AH1 CH Y AH0"
+    ]
+  },
+  "watcha": {
+    "phones": "W AH1 CH AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "An alternative spelling of whatcha.",
+    "source": "Wiktionary alternative spelling; American reading from whatcha",
+    "url": "https://en.wiktionary.org/wiki/watcha",
+    "alternate_phones": [
+      "W AH1 CH Y AH0"
+    ]
+  },
+  "whaddaya": {
+    "phones": "W AH1 D AH0 Y AH0",
+    "pos": [],
+    "register": "Informal reduction",
+    "meaning": "Casual pronunciation spelling of what do you.",
+    "source": "Wiktionary General American IPA",
+    "url": "https://en.wiktionary.org/w/index.php?title=whaddaya&oldid=92400957"
+  },
+  "helluva": {
+    "phones": "HH EH1 L AH0 V AH0",
+    "pos": [
+      "adj",
+      "adv"
+    ],
+    "register": "Informal",
+    "meaning": "A strongly emphatic form of hell of a.",
+    "source": "Cambridge and Dictionary.com US IPA",
+    "url": "https://dictionary.cambridge.org/us/pronunciation/english/helluva",
+    "excluded_phones": [
+      "HH EH2 L UW1 V AH0"
+    ]
+  }
+}

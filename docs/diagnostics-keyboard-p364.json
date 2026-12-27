@@ -1,0 +1,936 @@
+{
+  "baseline_head": "d4d2c0771e656111829e293e71ff3bd9b28ec40c",
+  "hosted_failure": {
+    "head": "76b4a0b4d2aecd75297938c69fc88129dd0ac5c8",
+    "run": 51794491227,
+    "job": 160123226042,
+    "observed": "2026-12-25T14:30:00Z",
+    "actual_log_extract": [
+      "2026-12-25T14:18:55.6151621Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6152790Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6193902Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6194929Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6233258Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6234265Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6264067Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6264812Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6292402Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6293126Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6320626Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6321355Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6337979Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:55.6338798Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3029628Z >           assert page.evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3030721Z E            +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3039411Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-] - assert False",
+      "2026-12-25T14:18:57.3040254Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3041959Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-phone/] - assert False",
+      "2026-12-25T14:18:57.3042815Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3044679Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-] - assert False",
+      "2026-12-25T14:18:57.3045500Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3047312Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-phone/] - assert False",
+      "2026-12-25T14:18:57.3048136Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3049868Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-] - assert False",
+      "2026-12-25T14:18:57.3050642Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3052197Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-phone/] - assert False",
+      "2026-12-25T14:18:57.3052952Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3054524Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[] - assert False",
+      "2026-12-25T14:18:57.3055273Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3056823Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[phone/] - assert False",
+      "2026-12-25T14:18:57.3057605Z  +  where False = evaluate(\"document.activeElement.closest('#tab-rhymes')!==null\")",
+      "2026-12-25T14:18:57.3059059Z ================== 8 failed, 740 passed in 1938.36s (0:32:18) ==================",
+      "2026-12-25T14:19:50.3920439Z ============================= 94 passed in 48.33s =============================="
+    ],
+    "source_observation": "P356 moves diagnostic panel to main.prepend when Rhymes selected, so after keyboard navigation to the active tab the next Tab enters a disclosure outside #tab-rhymes. Both formats and all tested widths affected. Candidate fix must preserve search form first, diagnostics visible, same panel state, writer footer, and status ahead of drawer. No test relaxation."
+  },
+  "current_local_failures": [
+    "FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-]",
+    "FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-phone/]",
+    "FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-]",
+    "FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-phone/]",
+    "FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-]",
+    "FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-phone/]",
+    "FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[]",
+    "FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[phone/]",
+    "8 failed, 751 deselected in 34.00s"
+  ],
+  "data_assets_unchanged": {
+    "primary": 121,
+    "phone": 121
+  },
+  "captures": {
+    "baseline": [
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "start",
+        "file": "primary-320-start.png",
+        "sha256": "3e26fb611fbd4a9fc8a49bfb7797b71e44caadc8606ec0baded8b0b800dbc904",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 477.34375,
+          "bottom": 511.15625,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 511.15625,
+          "bottom": 559.15625,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "opened",
+        "file": "primary-320-opened.png",
+        "sha256": "302d3cbd7d31307d49e5cf7ff78d2ee335102095f6c439610236d9314c2da7db",
+        "summary": {
+          "top": 142.6875,
+          "bottom": 190.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 865.71875,
+          "bottom": 899.53125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 899.53125,
+          "bottom": 947.53125,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "primary-320-unknown-with-bank.png",
+        "sha256": "ccf1c10c8d17578a4c2813093da69e7e2ba35c973674e3b95748828a200c3100",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 477.34375,
+          "bottom": 533.96875,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 587.96875,
+          "bottom": 1531.5,
+          "height": 943.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "start",
+        "file": "primary-360-start.png",
+        "sha256": "5b0a5bab0f1e7d0d0d8bf7c2fc4b6ce9960d271cb71b860f74f13bff058e3641",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 471.6875,
+          "bottom": 505.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 505.5,
+          "bottom": 553.5,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "opened",
+        "file": "primary-360-opened.png",
+        "sha256": "c423351e0b05aec918779db04cadcb4f0a1755c085718a8204683050041d5f7b",
+        "summary": {
+          "top": 142.6875,
+          "bottom": 190.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 835.265625,
+          "bottom": 869.078125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 869.078125,
+          "bottom": 917.078125,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "primary-360-unknown-with-bank.png",
+        "sha256": "95a121885351f41bc8c71036af5f253d594ff92b098463a0bb7a13976e733599",
+        "summary": {
+          "top": 131.6875,
+          "bottom": 179.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 471.6875,
+          "bottom": 528.3125,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 582.3125,
+          "bottom": 1502.796875,
+          "height": 920.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "start",
+        "file": "phone-320-start.png",
+        "sha256": "669fc60b3dd410f075125796552ffffa92be7b127f2556bfff32b7b0d0b79e09",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 490.171875,
+          "bottom": 523.984375,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 523.984375,
+          "bottom": 567.984375,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "opened",
+        "file": "phone-320-opened.png",
+        "sha256": "c8e1d6edad7ea66255e3a18011e3fa7129ff393cb9ef0d5903ca70349eb570c6",
+        "summary": {
+          "top": 170.515625,
+          "bottom": 218.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 876.140625,
+          "bottom": 909.953125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 909.953125,
+          "bottom": 953.953125,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "phone-320-unknown-with-bank.png",
+        "sha256": "28acd95188613143af919150e949d616dfdbe384035e085ddd3e3337aeabab05",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 490.171875,
+          "bottom": 546.796875,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 596.796875,
+          "bottom": 1496.328125,
+          "height": 899.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "start",
+        "file": "phone-360-start.png",
+        "sha256": "68ad1c73d5ede4268f3556b7965573f24bcaa41b5978b38b22b5affcdafb9955",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 480.515625,
+          "bottom": 514.328125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 514.328125,
+          "bottom": 558.328125,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "opened",
+        "file": "phone-360-opened.png",
+        "sha256": "fb6ea5488c4cb2215cca41b27326a8ebbfb8f5fd711bd61aa4a1c627fe151a20",
+        "summary": {
+          "top": 170.515625,
+          "bottom": 218.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 841.6875,
+          "bottom": 875.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 875.5,
+          "bottom": 919.5,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "phone-360-unknown-with-bank.png",
+        "sha256": "7d761f2bc8bc9030aa0f4d823f88486104905a537fcdc1ac83ab2659746666ed",
+        "summary": {
+          "top": 159.515625,
+          "bottom": 207.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 480.515625,
+          "bottom": 537.140625,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 587.140625,
+          "bottom": 1463.625,
+          "height": 876.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "",
+          "tag": "SUMMARY",
+          "insideRhymes": false,
+          "parent": "devicePanel"
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "start",
+        "file": "primary-320-start.png",
+        "sha256": "bedd52c9f3cb78431e49bfd0547d13d184b8c6f9ad2aec04927dffe435457802",
+        "summary": {
+          "top": 311.6875,
+          "bottom": 359.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 479.34375,
+          "bottom": 513.15625,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 513.15625,
+          "bottom": 561.15625,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "opened",
+        "file": "primary-320-opened.png",
+        "sha256": "e1d355a69533610bfc95b3763a495a1aeb38773342d4dd9cc37ba7ae7884e875",
+        "summary": {
+          "top": 322.6875,
+          "bottom": 370.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 865.71875,
+          "bottom": 899.53125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 899.53125,
+          "bottom": 947.53125,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "primary",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "primary-320-unknown-with-bank.png",
+        "sha256": "d8b31114fe30ce99dae92ec7f51be7834320e02dab8848aaa3204ddc6b447ae4",
+        "summary": {
+          "top": 311.6875,
+          "bottom": 359.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 479.34375,
+          "bottom": 535.96875,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 589.96875,
+          "bottom": 1533.5,
+          "height": 943.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "start",
+        "file": "primary-360-start.png",
+        "sha256": "926da2a8cb5c4f9d62b84b4b2bdaa5a937057674aff34c8b00229b37163749c1",
+        "summary": {
+          "top": 311.6875,
+          "bottom": 359.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 473.6875,
+          "bottom": 507.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 507.5,
+          "bottom": 555.5,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "opened",
+        "file": "primary-360-opened.png",
+        "sha256": "db498416e6074ece239184e068f7d2bc265953c3c0f4d936b9b2e435d8eb22a2",
+        "summary": {
+          "top": 322.6875,
+          "bottom": 370.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 835.265625,
+          "bottom": 869.078125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 869.078125,
+          "bottom": 917.078125,
+          "height": 48
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "primary",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "primary-360-unknown-with-bank.png",
+        "sha256": "4ab263c43fc0ab33f845c1a523663e7f75389fa9b26f27d189ec52e10f1e447a",
+        "summary": {
+          "top": 311.6875,
+          "bottom": 359.6875,
+          "height": 48
+        },
+        "status": {
+          "top": 473.6875,
+          "bottom": 530.3125,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 584.3125,
+          "bottom": 1504.796875,
+          "height": 920.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "start",
+        "file": "phone-320-start.png",
+        "sha256": "62e3e909eae0d315969d856e661c4686cd1b5d6092884a46c11fa6680a0817fa",
+        "summary": {
+          "top": 328.515625,
+          "bottom": 376.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 492.171875,
+          "bottom": 525.984375,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 525.984375,
+          "bottom": 569.984375,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "opened",
+        "file": "phone-320-opened.png",
+        "sha256": "d16348f68151801371ca10de6fb297107623628a40d3eb4f4bb9178cdaa7a71f",
+        "summary": {
+          "top": 339.515625,
+          "bottom": 387.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 876.140625,
+          "bottom": 909.953125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 909.953125,
+          "bottom": 953.953125,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 320,
+        "state": "unknown-with-bank",
+        "file": "phone-320-unknown-with-bank.png",
+        "sha256": "5033a951c0a85d0cf1de5bee8e0d7bd3c56a615931183b7189c5667d459b9475",
+        "summary": {
+          "top": 328.515625,
+          "bottom": 376.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 492.171875,
+          "bottom": 548.796875,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 598.796875,
+          "bottom": 1498.328125,
+          "height": 899.53125
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "start",
+        "file": "phone-360-start.png",
+        "sha256": "83bb08ea5379684463da0cb3ef6ff5339d625893c47d97bf8700daacc46700d3",
+        "summary": {
+          "top": 328.515625,
+          "bottom": 376.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 482.515625,
+          "bottom": 516.328125,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 516.328125,
+          "bottom": 560.328125,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "opened",
+        "file": "phone-360-opened.png",
+        "sha256": "43562115191172f7fef532209f74baf896b2138611ac7b6395e1df693e77c6b9",
+        "summary": {
+          "top": 339.515625,
+          "bottom": 387.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 841.6875,
+          "bottom": 875.5,
+          "height": 33.8125
+        },
+        "bank": {
+          "top": 875.5,
+          "bottom": 919.5,
+          "height": 44
+        },
+        "rows": 32,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": true,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      },
+      {
+        "format": "phone/",
+        "width": 360,
+        "state": "unknown-with-bank",
+        "file": "phone-360-unknown-with-bank.png",
+        "sha256": "10da4b4fce9749d7a442a43d5d487fc840103e30f1ec60e2bb68b6fa7b0a2fa0",
+        "summary": {
+          "top": 328.515625,
+          "bottom": 376.515625,
+          "height": 48
+        },
+        "status": {
+          "top": 482.515625,
+          "bottom": 539.140625,
+          "height": 56.625
+        },
+        "bank": {
+          "top": 589.140625,
+          "bottom": 1465.625,
+          "height": 876.484375
+        },
+        "rows": 0,
+        "scrollY": 0,
+        "viewport": 800,
+        "overflow": false,
+        "bankCount": "10",
+        "diagnosticsOpen": false,
+        "firstTab": {
+          "id": "q",
+          "tag": "INPUT",
+          "insideRhymes": true,
+          "parent": ""
+        }
+      }
+    ]
+  },
+  "same_failure_subsequent_hosted_runs": [
+    {
+      "run_id": 51795214305,
+      "job_id": 160125541006,
+      "failures": [
+        "2026-12-25T14:33:39.1928745Z =========================== short test summary info ============================",
+        "2026-12-25T14:33:39.1929939Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-] - assert False",
+        "2026-12-25T14:33:39.1933191Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-phone/] - assert False",
+        "2026-12-25T14:33:39.1936597Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-] - assert False",
+        "2026-12-25T14:33:39.1940055Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-phone/] - assert False",
+        "2026-12-25T14:33:39.1943256Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-] - assert False",
+        "2026-12-25T14:33:39.1946286Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-phone/] - assert False",
+        "2026-12-25T14:33:39.1949386Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[] - assert False",
+        "2026-12-25T14:33:39.1952615Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[phone/] - assert False",
+        "2026-12-25T14:33:39.1955410Z ================== 8 failed, 740 passed in 2255.55s (0:37:35) ==================",
+        "2026-12-25T14:34:36.2252891Z ============================= 94 passed in 52.88s =============================="
+      ]
+    },
+    {
+      "run_id": 51796083625,
+      "job_id": 160128341466,
+      "failures": [
+        "2026-12-25T14:40:44.1788543Z =========================== short test summary info ============================",
+        "2026-12-25T14:40:44.1789259Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-] - assert False",
+        "2026-12-25T14:40:44.1791589Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-phone/] - assert False",
+        "2026-12-25T14:40:44.1793761Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-] - assert False",
+        "2026-12-25T14:40:44.1795746Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-phone/] - assert False",
+        "2026-12-25T14:40:44.1797830Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-] - assert False",
+        "2026-12-25T14:40:44.1799849Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-phone/] - assert False",
+        "2026-12-25T14:40:44.1801878Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[] - assert False",
+        "2026-12-25T14:40:44.1803839Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[phone/] - assert False",
+        "2026-12-25T14:40:44.1805820Z ================== 8 failed, 743 passed in 2427.90s (0:40:27) ==================",
+        "2026-12-25T14:41:42.3306941Z ============================= 94 passed in 52.97s =============================="
+      ]
+    },
+    {
+      "run_id": 51796613842,
+      "job_id": 160129988290,
+      "failures": [
+        "2026-12-25T14:39:13.8367683Z =========================== short test summary info ============================",
+        "2026-12-25T14:39:13.8368295Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-] - assert False",
+        "2026-12-25T14:39:13.8370239Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[320-phone/] - assert False",
+        "2026-12-25T14:39:13.8372255Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-] - assert False",
+        "2026-12-25T14:39:13.8374029Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[360-phone/] - assert False",
+        "2026-12-25T14:39:13.8375830Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-] - assert False",
+        "2026-12-25T14:39:13.8377606Z FAILED tests/test_static.py::test_direct_routes_and_history_keep_focus_on_visible_tab[412-phone/] - assert False",
+        "2026-12-25T14:39:13.8379462Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[] - assert False",
+        "2026-12-25T14:39:13.8381384Z FAILED tests/test_static.py::test_result_recent_and_query_searches_keep_logical_keyboard_focus[phone/] - assert False",
+        "2026-12-25T14:39:13.8383070Z ================== 8 failed, 745 passed in 2096.20s (0:34:56) ==================",
+        "2026-12-25T14:40:07.1462377Z ============================= 94 passed in 48.03s =============================="
+      ]
+    }
+  ]
+}

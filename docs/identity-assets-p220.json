@@ -1,0 +1,95 @@
+{
+  "source": "Exact header SVG mark. All PNGs regenerated twice, SHA-256 identical. Pixel radius measured from center; maskable mark must fit within 0.4\u00d7 image width.",
+  "icons": [
+    {
+      "name": "apple-touch-icon.png",
+      "size": [
+        180,
+        180
+      ],
+      "oldBytes": 21643,
+      "newBytes": 5666,
+      "cornerAlpha": 255,
+      "creamSample": [
+        238,
+        227,
+        209,
+        255
+      ],
+      "markFraction": 0.0687037037037037,
+      "markRadiusFraction": 0.29556913084947
+    },
+    {
+      "name": "icon-192.png",
+      "size": [
+        192,
+        192
+      ],
+      "oldBytes": 27889,
+      "newBytes": 7956,
+      "cornerAlpha": 0,
+      "creamSample": [
+        238,
+        227,
+        209,
+        255
+      ],
+      "markFraction": 0.06892903645833333,
+      "markRadiusFraction": 0.2954782566850074
+    },
+    {
+      "name": "icon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "oldBytes": 135392,
+      "newBytes": 22439,
+      "cornerAlpha": 0,
+      "creamSample": [
+        238,
+        227,
+        209,
+        255
+      ],
+      "markFraction": 0.07495498657226562,
+      "markRadiusFraction": 0.29609336349743903
+    },
+    {
+      "name": "icon-maskable-192.png",
+      "size": [
+        192,
+        192
+      ],
+      "oldBytes": 22054,
+      "newBytes": 5632,
+      "cornerAlpha": 255,
+      "creamSample": [
+        238,
+        227,
+        209,
+        255
+      ],
+      "markFraction": 0.05482313368055555,
+      "markRadiusFraction": 0.2654973140819361
+    },
+    {
+      "name": "icon-maskable-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "oldBytes": 114998,
+      "newBytes": 15877,
+      "cornerAlpha": 255,
+      "creamSample": [
+        238,
+        227,
+        209,
+        255
+      ],
+      "markFraction": 0.060543060302734375,
+      "markRadiusFraction": 0.26646022753207527
+    }
+  ]
+}

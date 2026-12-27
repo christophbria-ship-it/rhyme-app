@@ -1,0 +1,112 @@
+{
+  "parent": "02401a2ede6fab388b90896b0896b37d8dac1a0a",
+  "entries": {
+    "baled": {
+      "phones": "B EY1 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English inflection",
+      "meaning": "Past tense of bale, to gather material into a bundle or remove water.",
+      "source": "Cambridge Dictionary baled; exact CMUdict bale and baling; regular past inflection",
+      "url": "https://dictionary.cambridge.org/dictionary/english/baled",
+      "past_of": "bale",
+      "base_readings": [
+        "B EY1 L"
+      ],
+      "previous_phones": "B AE1 L D",
+      "regular_spelling": "silent-e"
+    },
+    "paling": {
+      "phones": "P EY1 L IH0 NG",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "register": "Documented English noun and inflection",
+      "meaning": "A fence made with posts; becoming pale or less significant.",
+      "source": "Oxford Advanced Learner’s Dictionary paling pronunciation; Cambridge Dictionary noun and pale verb; exact CMUdict pale and paled",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/paling",
+      "progressive_of": "pale",
+      "base_readings": [
+        "P EY1 L"
+      ],
+      "previous_phones": "P AE1 L IH0 NG",
+      "regular_spelling": "silent-e"
+    },
+    "unrivalled": {
+      "phones": "AH0 N R AY1 V AH0 L D",
+      "pos": [
+        "adj"
+      ],
+      "register": "British spelling",
+      "meaning": "Better than any comparable person or thing.",
+      "source": "Cambridge Dictionary explicitly identifies British spelling and pronunciation; exact CMUdict unrivaled counterpart",
+      "url": "https://dictionary.cambridge.org/dictionary/english/unrivalled",
+      "spelling_of": "unrivaled",
+      "base_phones": "AH0 N R AY1 V AH0 L D",
+      "previous_phones": "AH0 N R IH0 V AA1 L D",
+      "previous_conf": "g2p"
+    },
+    "doll": {
+      "phones": "D AA1 L",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "register": "Documented English word and phrasal verb",
+      "meaning": "A doll; as a phrasal verb with up, to dress or decorate elaborately.",
+      "source": "CMUdict; Merriam-Webster doll up verb",
+      "url": "https://www.merriam-webster.com/dictionary/doll%20up"
+    },
+    "dolled": {
+      "phones": "D AA1 L D",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English phrasal verb form",
+      "meaning": "Past form of doll up, to dress or decorate elaborately.",
+      "source": "Exact CMUdict; Merriam-Webster doll up confirms dolled up",
+      "url": "https://www.merriam-webster.com/dictionary/doll%20up"
+    },
+    "dolling": {
+      "phones": "D AA1 L IH0 NG",
+      "pos": [
+        "v"
+      ],
+      "register": "Documented English phrasal verb form",
+      "meaning": "Present participle of doll up, to dress or decorate elaborately.",
+      "source": "Exact CMUdict doll; Merriam-Webster doll up confirms dolling up; regular inflection",
+      "url": "https://www.merriam-webster.com/dictionary/doll%20up",
+      "progressive_of": "doll",
+      "base_readings": [
+        "D AA1 L"
+      ],
+      "previous_phones": "D AA1 L IH0 NG",
+      "regular_spelling": "phrasal"
+    }
+  },
+  "sources": {
+    "baled": [
+      "https://dictionary.cambridge.org/dictionary/english/baled",
+      "https://dictionary.cambridge.org/dictionary/english/bale"
+    ],
+    "paling": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/paling",
+      "https://dictionary.cambridge.org/dictionary/english/paling",
+      "https://dictionary.cambridge.org/pronunciation/english/pale"
+    ],
+    "unrivalled": [
+      "https://dictionary.cambridge.org/dictionary/english/unrivalled",
+      "https://dictionary.cambridge.org/dictionary/english/unrivaled"
+    ],
+    "doll_forms": [
+      "https://www.merriam-webster.com/dictionary/doll%20up"
+    ],
+    "source_sha256": {
+      "data/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+      "data/extra_words.tsv": "8bb5a5aafd62e1f0a2efb6408867b35f07dd03bc46e683c6633142b930d97c09",
+      "data/wordnet/verb.exc": "dbbcf9a601b2d77e934e413b91d90e88ec7f933a8b77cfc00602a923b891b42c"
+    }
+  }
+}

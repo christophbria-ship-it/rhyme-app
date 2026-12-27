@@ -1,0 +1,205 @@
+{
+  "words": [
+    {
+      "word": "freakin'",
+      "base": "freaking",
+      "base_readings": [
+        "F R IY1 K IH0 NG"
+      ],
+      "phones": [
+        "F R IY1 K IH0 N"
+      ],
+      "bare": "freakin",
+      "bare_prior": [
+        "F R IY1 K IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://en.wiktionary.org/wiki/freakin%27",
+      "choice": false
+    },
+    {
+      "word": "friggin'",
+      "base": "frigging",
+      "base_readings": [
+        "F R IH1 G IH0 NG"
+      ],
+      "phones": [
+        "F R IH1 G IH0 N"
+      ],
+      "bare": "friggin",
+      "bare_prior": [
+        "F R IH1 G IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://www.dictionary.com/browse/frigging",
+      "choice": false
+    },
+    {
+      "word": "trippin'",
+      "base": "tripping",
+      "base_readings": [
+        "T R IH1 P IH0 NG"
+      ],
+      "phones": [
+        "T R IH1 P IH0 N"
+      ],
+      "bare": "trippin",
+      "bare_prior": [
+        "T R IH1 P IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://en.wiktionary.org/wiki/trippin%27",
+      "choice": false
+    },
+    {
+      "word": "drippin'",
+      "base": "dripping",
+      "base_readings": [
+        "D R IH1 P IH0 NG"
+      ],
+      "phones": [
+        "D R IH1 P IH0 N"
+      ],
+      "bare": "drippin",
+      "bare_prior": [
+        "D R IH1 P IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://en.wiktionary.org/wiki/drippin%27",
+      "choice": false
+    },
+    {
+      "word": "sippin'",
+      "base": "sipping",
+      "base_readings": [
+        "S IH1 P IH0 NG"
+      ],
+      "phones": [
+        "S IH1 P IH0 N"
+      ],
+      "bare": "sippin",
+      "bare_prior": [
+        "S IH1 P IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://en.wiktionary.org/wiki/sippin%27",
+      "choice": false
+    },
+    {
+      "word": "smokin'",
+      "base": "smoking",
+      "base_readings": [
+        "S M OW1 K IH0 NG"
+      ],
+      "phones": [
+        "S M OW1 K IH0 N"
+      ],
+      "bare": "smokin",
+      "bare_prior": [
+        "S K AH1 M IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://en.wiktionary.org/wiki/smokin%27",
+      "choice": false
+    },
+    {
+      "word": "chillin'",
+      "base": "chilling",
+      "base_readings": [
+        "CH IH1 L IH0 NG"
+      ],
+      "phones": [
+        "CH IH1 L IH0 N"
+      ],
+      "bare": "chillin",
+      "bare_prior": [
+        "CH IH1 L IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://en.wiktionary.org/wiki/chillin%27",
+      "choice": false
+    },
+    {
+      "word": "jammin'",
+      "base": "jamming",
+      "base_readings": [
+        "JH AE1 M IH0 NG"
+      ],
+      "phones": [
+        "JH AE1 M IH0 N"
+      ],
+      "bare": "jammin",
+      "bare_prior": [
+        "JH AE1 M IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://www.dictionary.com/browse/jammin",
+      "choice": false
+    },
+    {
+      "word": "bitchin'",
+      "base": "bitching",
+      "base_readings": [
+        "B IH1 CH IH0 NG"
+      ],
+      "phones": [
+        "B IH1 CH IH0 N"
+      ],
+      "bare": "bitchin",
+      "bare_prior": [
+        "B IH1 CH IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://www.dictionary.com/browse/bitchin",
+      "choice": false
+    },
+    {
+      "word": "flippin'",
+      "base": "flipping",
+      "base_readings": [
+        "F L IH1 P IH0 NG"
+      ],
+      "phones": [
+        "F L IH1 P IH0 N"
+      ],
+      "bare": "flippin",
+      "bare_prior": [
+        "F L IH1 P IH0 N"
+      ],
+      "bare_conf": "dict",
+      "url": "https://en.wiktionary.org/wiki/flippin%27",
+      "choice": true
+    },
+    {
+      "word": "bangin'",
+      "base": "banging",
+      "base_readings": [
+        "B AE1 NG IH0 NG"
+      ],
+      "phones": [
+        "B AE1 NG IH0 N"
+      ],
+      "bare": "bangin",
+      "bare_prior": [
+        "B AE1 NG G IH0 N"
+      ],
+      "bare_conf": "g2p",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/bangin",
+      "choice": false
+    }
+  ],
+  "choices": {
+    "goin": {
+      "target": "goin'",
+      "base": "going",
+      "url": "https://mediastudies.as.virginia.edu/people/keara-goin",
+      "hint": "Existing surname spelling retained; choose the informal verb only if intended."
+    },
+    "flippin": {
+      "target": "flippin'",
+      "base": "flipping",
+      "url": "https://peoria.medicine.uic.edu/profiles/flippin-j-alford-ford/",
+      "hint": "Existing surname spelling retained; choose the informal verb only if intended."
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "baseline": [
+    {
+      "q": "night",
+      "counts": [
+        {
+          "pool": 1134,
+          "phrases": 620
+        }
+      ],
+      "rows": 363,
+      "digest": "bbc96566aa5a8b67fe1f9276591d570059a73ce6eb75ff24a1c7972ff7a5979a"
+    },
+    {
+      "q": "forget",
+      "counts": [
+        {
+          "pool": 1338,
+          "phrases": 618
+        },
+        {
+          "pool": 1338,
+          "phrases": 618
+        }
+      ],
+      "rows": 311,
+      "digest": "57eec27d2a71cb79690764ef0a2dea62841473842b9510c8ffe1d42ee391b9b8"
+    },
+    {
+      "q": "love",
+      "counts": [
+        {
+          "pool": 2494,
+          "phrases": 2405
+        }
+      ],
+      "rows": 58,
+      "digest": "aa8b6658962edfac163c0631ed136654c59d6100905c43afb1f07b6a5da4471b"
+    },
+    {
+      "q": "heart",
+      "counts": [
+        {
+          "pool": 1361,
+          "phrases": 810
+        }
+      ],
+      "rows": 196,
+      "digest": "c147466af78b9d8ec707486bdd6e81466662a97460cb3fbe9c7be048581e1a6a"
+    },
+    {
+      "q": "time",
+      "counts": [
+        {
+          "pool": 898,
+          "phrases": 620
+        }
+      ],
+      "rows": 161,
+      "digest": "b5670a88b772da435c7697d6878bb094a3f3f07a7d3219d1e4ae8b3bab27ef4e"
+    },
+    {
+      "q": "running",
+      "counts": [
+        {
+          "pool": 1843,
+          "phrases": 1478
+        }
+      ],
+      "rows": 41,
+      "digest": "daed81ba2fe7291535a7acf256c1e80c8dc3b31d98596be1783db249d6ffad44"
+    },
+    {
+      "q": "rain",
+      "counts": [
+        {
+          "pool": 1335,
+          "phrases": 722
+        }
+      ],
+      "rows": 211,
+      "digest": "cc759c390215491c5184ba34057131260a0d4153becb7771e98cacce6a44a7cb"
+    },
+    {
+      "q": "motion",
+      "counts": [
+        {
+          "pool": 4770,
+          "phrases": 2661
+        }
+      ],
+      "rows": 18,
+      "digest": "750e05825fee5e434cbd7878ac987956dc796e1d60fea0673b3d99f24520aba5"
+    },
+    {
+      "q": "light",
+      "counts": [
+        {
+          "pool": 1134,
+          "phrases": 620
+        }
+      ],
+      "rows": 359,
+      "digest": "be8cec6dd77322a34b45bade9140e6654222aec3d914e4da6fab2a1ec5d67a2e"
+    },
+    {
+      "q": "break",
+      "counts": [
+        {
+          "pool": 881,
+          "phrases": 722
+        }
+      ],
+      "rows": 98,
+      "digest": "7292735132d73fe0ba0ee7804345ea211286bc8f236f19970f7e1af9ee9605de"
+    },
+    {
+      "q": "fields",
+      "counts": [
+        {
+          "pool": 958,
+          "phrases": 814
+        }
+      ],
+      "rows": 58,
+      "digest": "eee11dd443a6b73170427b53871e27f78fb4e8a72d641dd15bd482c49b2f035b"
+    },
+    {
+      "q": "tickets",
+      "counts": [
+        {
+          "pool": 2696,
+          "phrases": 2598
+        },
+        {
+          "pool": 1562,
+          "phrases": 1481
+        }
+      ],
+      "rows": 17,
+      "digest": "6f6d9c6db0257aff38be7a5a7258e037e83079667596e0e0200c6be2d77c04ac"
+    },
+    {
+      "q": "orange",
+      "counts": [
+        {
+          "pool": 2522,
+          "phrases": 2513
+        },
+        {
+          "pool": 1317,
+          "phrases": 1306
+        },
+        {
+          "pool": 1413,
+          "phrases": 1407
+        }
+      ],
+      "rows": 6,
+      "digest": "000217306910833f054eacf2602d6dd96ee020f2aea51fec79a293f17bc38947"
+    },
+    {
+      "q": "banjo",
+      "counts": [
+        {
+          "pool": 2162,
+          "phrases": 722
+        }
+      ],
+      "rows": 315,
+      "digest": "e8bec431a4cc6ea823a30e7d1eabb24d4b1747c234ed5d96a7627f5b34d2d1a5"
+    },
+    {
+      "q": "better yet",
+      "counts": [
+        {
+          "pool": 1338,
+          "phrases": 618
+        }
+      ],
+      "rows": 310,
+      "digest": "d44c247d3cbffb25f6cb8e3bcee8abcade1fc2d66e433de8091ac26f9a5d598b"
+    }
+  ],
+  "candidate": [
+    {
+      "q": "night",
+      "counts": [
+        {
+          "pool": 743,
+          "phrases": 229
+        }
+      ],
+      "rows": 363,
+      "digest": "bbc96566aa5a8b67fe1f9276591d570059a73ce6eb75ff24a1c7972ff7a5979a"
+    },
+    {
+      "q": "forget",
+      "counts": [
+        {
+          "pool": 966,
+          "phrases": 246
+        },
+        {
+          "pool": 966,
+          "phrases": 246
+        }
+      ],
+      "rows": 311,
+      "digest": "57eec27d2a71cb79690764ef0a2dea62841473842b9510c8ffe1d42ee391b9b8"
+    },
+    {
+      "q": "love",
+      "counts": [
+        {
+          "pool": 125,
+          "phrases": 36
+        }
+      ],
+      "rows": 58,
+      "digest": "aa8b6658962edfac163c0631ed136654c59d6100905c43afb1f07b6a5da4471b"
+    },
+    {
+      "q": "heart",
+      "counts": [
+        {
+          "pool": 698,
+          "phrases": 147
+        }
+      ],
+      "rows": 196,
+      "digest": "c147466af78b9d8ec707486bdd6e81466662a97460cb3fbe9c7be048581e1a6a"
+    },
+    {
+      "q": "time",
+      "counts": [
+        {
+          "pool": 393,
+          "phrases": 115
+        }
+      ],
+      "rows": 161,
+      "digest": "b5670a88b772da435c7697d6878bb094a3f3f07a7d3219d1e4ae8b3bab27ef4e"
+    },
+    {
+      "q": "running",
+      "counts": [
+        {
+          "pool": 540,
+          "phrases": 175
+        }
+      ],
+      "rows": 41,
+      "digest": "daed81ba2fe7291535a7acf256c1e80c8dc3b31d98596be1783db249d6ffad44"
+    },
+    {
+      "q": "rain",
+      "counts": [
+        {
+          "pool": 689,
+          "phrases": 76
+        }
+      ],
+      "rows": 211,
+      "digest": "cc759c390215491c5184ba34057131260a0d4153becb7771e98cacce6a44a7cb"
+    },
+    {
+      "q": "motion",
+      "counts": [
+        {
+          "pool": 2269,
+          "phrases": 160
+        }
+      ],
+      "rows": 18,
+      "digest": "750e05825fee5e434cbd7878ac987956dc796e1d60fea0673b3d99f24520aba5"
+    },
+    {
+      "q": "light",
+      "counts": [
+        {
+          "pool": 743,
+          "phrases": 229
+        }
+      ],
+      "rows": 359,
+      "digest": "be8cec6dd77322a34b45bade9140e6654222aec3d914e4da6fab2a1ec5d67a2e"
+    },
+    {
+      "q": "break",
+      "counts": [
+        {
+          "pool": 204,
+          "phrases": 45
+        }
+      ],
+      "rows": 98,
+      "digest": "7292735132d73fe0ba0ee7804345ea211286bc8f236f19970f7e1af9ee9605de"
+    },
+    {
+      "q": "fields",
+      "counts": [
+        {
+          "pool": 249,
+          "phrases": 105
+        }
+      ],
+      "rows": 58,
+      "digest": "eee11dd443a6b73170427b53871e27f78fb4e8a72d641dd15bd482c49b2f035b"
+    },
+    {
+      "q": "tickets",
+      "counts": [
+        {
+          "pool": 218,
+          "phrases": 120
+        },
+        {
+          "pool": 305,
+          "phrases": 224
+        }
+      ],
+      "rows": 17,
+      "digest": "6f6d9c6db0257aff38be7a5a7258e037e83079667596e0e0200c6be2d77c04ac"
+    },
+    {
+      "q": "orange",
+      "counts": [
+        {
+          "pool": 51,
+          "phrases": 42
+        },
+        {
+          "pool": 49,
+          "phrases": 38
+        },
+        {
+          "pool": 42,
+          "phrases": 36
+        }
+      ],
+      "rows": 6,
+      "digest": "000217306910833f054eacf2602d6dd96ee020f2aea51fec79a293f17bc38947"
+    },
+    {
+      "q": "banjo",
+      "counts": [
+        {
+          "pool": 1646,
+          "phrases": 206
+        }
+      ],
+      "rows": 315,
+      "digest": "e8bec431a4cc6ea823a30e7d1eabb24d4b1747c234ed5d96a7627f5b34d2d1a5"
+    },
+    {
+      "q": "better yet",
+      "counts": [
+        {
+          "pool": 966,
+          "phrases": 246
+        }
+      ],
+      "rows": 310,
+      "digest": "d44c247d3cbffb25f6cb8e3bcee8abcade1fc2d66e433de8091ac26f9a5d598b"
+    }
+  ]
+}

@@ -1,0 +1,4673 @@
+{
+  "names": [
+    "abdulaziz",
+    "alvaro",
+    "emory",
+    "gennaro",
+    "gonzalo",
+    "ivory-coast",
+    "lazaro",
+    "microsoft",
+    "navarro",
+    "newport-news",
+    "ruffalo",
+    "santa-cruz",
+    "st-thomas",
+    "susan",
+    "terre-haute",
+    "thomas'"
+  ],
+  "terms": [
+    "non-event",
+    "recheck"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_line_sha256": "c1287f376eeb08b11717f5b23ff3be8b65fd46caadf06884d9866f88ded3ad93",
+      "candidate_line_sha256": "05124fa6f60da9551fb1127b9840e61ef3212174eba7b57322863ac9560a7605",
+      "baseline_rhyme_sha256": "37669b9e695fe754acedb6d6b48b7a202db6e8cdb6a525e3feea8858128d79ab",
+      "candidate_rhyme_sha256": "ee20ee0f52b999a50ae04bc060b8e18e993cbb2c6fb1da5f105548ac8f513e59",
+      "line_deltas": [
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 2,
+          "after_count": 1,
+          "removed": [
+            "microsoft"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "microsoft",
+              "syllables": 3,
+              "freq": 4.36,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 1
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 37,
+          "after_count": 36,
+          "removed": [
+            "ivory-coast"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 36
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 2,
+          "after_count": 2,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "microsoft",
+              "syllables": 3,
+              "freq": 4.36,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "microsoft",
+              "syllables": 3,
+              "freq": 4.36,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 37,
+          "after_count": 37,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 36
+        },
+        {
+          "q": "memory",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 1,
+          "removed": [
+            "emory"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "emory",
+              "syllables": 3,
+              "freq": 3.27,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 3,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 1
+        },
+        {
+          "q": "memory",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 2,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "emory",
+              "syllables": 3,
+              "freq": 3.27,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 3,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "emory",
+              "syllables": 3,
+              "freq": 3.27,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 3,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "promise",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 0,
+          "removed": [
+            "st-thomas",
+            "thomas'"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "st-thomas",
+              "syllables": 3,
+              "freq": 4.68,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "promise",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 1,
+          "after_count": 0,
+          "removed": [
+            "thomas'"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "promise",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 2,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "deceive",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 3,
+          "after_count": 2,
+          "removed": [
+            "abdulaziz"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "abdulaziz",
+              "syllables": 4,
+              "freq": 2.45,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 2
+        },
+        {
+          "q": "deceive",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 4,
+          "after_count": 4,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "abdulaziz",
+              "syllables": 4,
+              "freq": 2.45,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "abdulaziz",
+              "syllables": 4,
+              "freq": 2.45,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 3
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 0,
+          "after_count": 15,
+          "removed": [],
+          "added": [
+            "cope",
+            "dope",
+            "elope",
+            "grope",
+            "knope",
+            "lope",
+            "mope",
+            "nope",
+            "pope",
+            "rope",
+            "scope",
+            "slope",
+            "soap",
+            "swope",
+            "tope"
+          ],
+          "target_old": [],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 1,
+          "after_count": 40,
+          "removed": [
+            "terre-haute"
+          ],
+          "added": [
+            "afloat",
+            "awoke",
+            "baroque",
+            "bespoke",
+            "bloke",
+            "boat",
+            "broke",
+            "choke",
+            "cloak",
+            "coat",
+            "coke",
+            "denote",
+            "devote",
+            "evoke",
+            "float",
+            "folk",
+            "goat",
+            "invoke",
+            "joke",
+            "moat",
+            "note",
+            "oak",
+            "poke",
+            "promote",
+            "provoke",
+            "quote",
+            "remote",
+            "revoke",
+            "smoke",
+            "soak",
+            "spoke",
+            "stoke",
+            "stroke",
+            "throat",
+            "tote",
+            "vote",
+            "woke",
+            "wrote",
+            "yoke",
+            "yolk"
+          ],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 6,
+          "after_count": 40,
+          "removed": [
+            "ivory-coast",
+            "overflowed",
+            "overrode",
+            "unbeknownst"
+          ],
+          "added": [
+            "approached",
+            "boast",
+            "bolt",
+            "choked",
+            "cloaked",
+            "coached",
+            "coast",
+            "colt",
+            "don't",
+            "doped",
+            "engrossed",
+            "evoked",
+            "ghost",
+            "groped",
+            "grossed",
+            "hoped",
+            "host",
+            "invoked",
+            "joked",
+            "jolt",
+            "moped",
+            "most",
+            "poached",
+            "poked",
+            "post",
+            "provoked",
+            "revoked",
+            "revolt",
+            "roast",
+            "roped",
+            "smoked",
+            "soaked",
+            "stoked",
+            "stroked",
+            "toast",
+            "volt",
+            "won't",
+            "wont"
+          ],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 2
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 1,
+          "after_count": 1,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 0
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 6,
+          "after_count": 6,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 5
+        },
+        {
+          "q": "regret",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 7,
+          "after_count": 7,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 6
+        },
+        {
+          "q": "regret",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 8,
+          "after_count": 8,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 7
+        },
+        {
+          "q": "truth",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 7,
+          "after_count": 5,
+          "removed": [
+            "newport-news",
+            "santa-cruz"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "santa-cruz",
+              "syllables": 3,
+              "freq": 3.93,
+              "pos": [],
+              "len": 10,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "newport-news",
+              "syllables": 3,
+              "freq": 3.77,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 5
+        },
+        {
+          "q": "truth",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 7,
+          "after_count": 7,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "santa-cruz",
+              "syllables": 3,
+              "freq": 3.93,
+              "pos": [],
+              "len": 10,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "newport-news",
+              "syllables": 3,
+              "freq": 3.77,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "santa-cruz",
+              "syllables": 3,
+              "freq": 3.93,
+              "pos": [
+                "n"
+              ],
+              "len": 10,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "newport-news",
+              "syllables": 3,
+              "freq": 3.77,
+              "pos": [
+                "n"
+              ],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 5
+        },
+        {
+          "q": "trust",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 28,
+          "after_count": 26,
+          "removed": [
+            "ivory-coast",
+            "terre-haute"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.8,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 26
+        },
+        {
+          "q": "trust",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 29,
+          "after_count": 29,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.8,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.8,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 27
+        },
+        {
+          "q": "illusion",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 4,
+          "removed": [
+            "susan"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 4
+        },
+        {
+          "q": "illusion",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 5,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 4
+        },
+        {
+          "q": "confusion",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 4,
+          "removed": [
+            "susan"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 4
+        },
+        {
+          "q": "confusion",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 5,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 4
+        },
+        {
+          "q": "meant",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 8,
+          "after_count": 8,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 7
+        },
+        {
+          "q": "meant",
+          "current": "I still",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 8,
+          "after_count": 8,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 7
+        },
+        {
+          "q": "tomorrow",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 24,
+          "after_count": 20,
+          "removed": [
+            "alvaro",
+            "gennaro",
+            "lazaro",
+            "navarro"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 20
+        },
+        {
+          "q": "tomorrow",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 11,
+          "after_count": 9,
+          "removed": [
+            "gonzalo",
+            "ruffalo"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 9
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 11,
+          "after_count": 7,
+          "removed": [
+            "alvaro",
+            "gennaro",
+            "lazaro",
+            "navarro"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 7
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 2,
+          "after_count": 0,
+          "removed": [
+            "gonzalo",
+            "ruffalo"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 12,
+          "after_count": 12,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 8
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 3,
+          "after_count": 3,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "west",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "antitrust"
+          ],
+          "added": [
+            "non-event"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "west",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "nicolette"
+          ],
+          "added": [
+            "non-event"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        }
+      ],
+      "line_fallback_changes": [
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "delta": {
+            "fits_count": [
+              true,
+              false
+            ]
+          },
+          "removed_only_matching_name": [
+            "terre-haute"
+          ],
+          "before_counts": {
+            "perfect": 0,
+            "near": 1,
+            "slant": 6
+          },
+          "after_counts": {
+            "perfect": 15,
+            "near": 40,
+            "slant": 40
+          }
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "memory",
+          "names": true,
+          "before_count": 6,
+          "after_count": 7,
+          "removed": [],
+          "added": [
+            "emory"
+          ],
+          "target_old": [],
+          "target_new": [
+            [
+              "emory",
+              100,
+              114.0145,
+              "Perfect",
+              [
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ],
+              [
+                "M",
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ],
+              [
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ],
+              3,
+              3,
+              [
+                "n"
+              ],
+              3.27,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "promise",
+          "names": false,
+          "before_count": 20,
+          "after_count": 18,
+          "removed": [
+            "st-thomas",
+            "thomas'"
+          ],
+          "added": [],
+          "target_old": [
+            [
+              "st-thomas",
+              100,
+              110.618,
+              "Perfect",
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              3,
+              2,
+              [],
+              4.68,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ],
+            [
+              "thomas'",
+              100,
+              103.834,
+              "Perfect",
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              2,
+              2,
+              [],
+              4.84,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ]
+          ],
+          "target_new": []
+        },
+        {
+          "q": "promise",
+          "names": true,
+          "before_count": 23,
+          "after_count": 23,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "st-thomas",
+              100,
+              110.618,
+              "Perfect",
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              3,
+              2,
+              [],
+              4.68,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ],
+            [
+              "thomas'",
+              100,
+              103.834,
+              "Perfect",
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              2,
+              2,
+              [],
+              4.84,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "st-thomas",
+              100,
+              110.618,
+              "Perfect",
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              3,
+              2,
+              [
+                "n"
+              ],
+              4.68,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ],
+            [
+              "thomas'",
+              100,
+              103.834,
+              "Perfect",
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              2,
+              2,
+              [
+                "n"
+              ],
+              4.84,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "illusion",
+          "names": true,
+          "before_count": 52,
+          "after_count": 53,
+          "removed": [],
+          "added": [
+            "susan"
+          ],
+          "target_old": [],
+          "target_new": [
+            [
+              "susan",
+              87,
+              95.024,
+              "Close",
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              [
+                "IH2",
+                "L",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ],
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              2,
+              1,
+              [
+                "n"
+              ],
+              4.24,
+              "dict",
+              [
+                "IH2",
+                "L",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "confusion",
+          "names": true,
+          "before_count": 52,
+          "after_count": 53,
+          "removed": [],
+          "added": [
+            "susan"
+          ],
+          "target_old": [],
+          "target_new": [
+            [
+              "susan",
+              87,
+              95.024,
+              "Close",
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              [
+                "K",
+                "AH0",
+                "N",
+                "F",
+                "Y",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ],
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              2,
+              1,
+              [
+                "n"
+              ],
+              4.24,
+              "dict",
+              [
+                "K",
+                "AH0",
+                "N",
+                "F",
+                "Y",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "meant",
+          "names": false,
+          "before_count": 120,
+          "after_count": 120,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [
+                "n"
+              ],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "meant",
+          "names": true,
+          "before_count": 125,
+          "after_count": 125,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [
+                "n"
+              ],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ]
+        }
+      ],
+      "line_default_names_removed": {
+        "microsoft": 1,
+        "ivory-coast": 3,
+        "emory": 1,
+        "st-thomas": 1,
+        "thomas'": 2,
+        "abdulaziz": 1,
+        "terre-haute": 2,
+        "newport-news": 1,
+        "santa-cruz": 1,
+        "susan": 2,
+        "alvaro": 2,
+        "gennaro": 2,
+        "navarro": 2,
+        "lazaro": 2,
+        "gonzalo": 2,
+        "ruffalo": 2
+      },
+      "line_optin_names": {
+        "microsoft": 1,
+        "ivory-coast": 3,
+        "emory": 1,
+        "thomas'": 1,
+        "abdulaziz": 1,
+        "terre-haute": 2,
+        "newport-news": 1,
+        "santa-cruz": 1,
+        "susan": 2,
+        "alvaro": 1,
+        "navarro": 1,
+        "lazaro": 1,
+        "gennaro": 1,
+        "gonzalo": 1,
+        "ruffalo": 1
+      },
+      "baseline_default_names": {
+        "microsoft": 1,
+        "ivory-coast": 3,
+        "emory": 1,
+        "st-thomas": 1,
+        "thomas'": 2,
+        "abdulaziz": 1,
+        "terre-haute": 2,
+        "newport-news": 1,
+        "santa-cruz": 1,
+        "susan": 2,
+        "alvaro": 2,
+        "gennaro": 2,
+        "navarro": 2,
+        "lazaro": 2,
+        "gonzalo": 2,
+        "ruffalo": 2
+      },
+      "baseline_default_ambiguous": 3,
+      "candidate_default_ambiguous": 3,
+      "line_changed_count": 36,
+      "rhyme_changed_cases": 7
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_line_sha256": "c1287f376eeb08b11717f5b23ff3be8b65fd46caadf06884d9866f88ded3ad93",
+      "candidate_line_sha256": "05124fa6f60da9551fb1127b9840e61ef3212174eba7b57322863ac9560a7605",
+      "baseline_rhyme_sha256": "37669b9e695fe754acedb6d6b48b7a202db6e8cdb6a525e3feea8858128d79ab",
+      "candidate_rhyme_sha256": "ee20ee0f52b999a50ae04bc060b8e18e993cbb2c6fb1da5f105548ac8f513e59",
+      "line_deltas": [
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 2,
+          "after_count": 1,
+          "removed": [
+            "microsoft"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "microsoft",
+              "syllables": 3,
+              "freq": 4.36,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 1
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 37,
+          "after_count": 36,
+          "removed": [
+            "ivory-coast"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 36
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 2,
+          "after_count": 2,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "microsoft",
+              "syllables": 3,
+              "freq": 4.36,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "microsoft",
+              "syllables": 3,
+              "freq": 4.36,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "lost",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 37,
+          "after_count": 37,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 36
+        },
+        {
+          "q": "memory",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 1,
+          "removed": [
+            "emory"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "emory",
+              "syllables": 3,
+              "freq": 3.27,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 3,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 1
+        },
+        {
+          "q": "memory",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 2,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "emory",
+              "syllables": 3,
+              "freq": 3.27,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 3,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "emory",
+              "syllables": 3,
+              "freq": 3.27,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 3,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "promise",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 0,
+          "removed": [
+            "st-thomas",
+            "thomas'"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "st-thomas",
+              "syllables": 3,
+              "freq": 4.68,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "promise",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 1,
+          "after_count": 0,
+          "removed": [
+            "thomas'"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "promise",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 2,
+          "after_count": 2,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "thomas'",
+              "syllables": 2,
+              "freq": 4.84,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "deceive",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 3,
+          "after_count": 2,
+          "removed": [
+            "abdulaziz"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "abdulaziz",
+              "syllables": 4,
+              "freq": 2.45,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 2
+        },
+        {
+          "q": "deceive",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 4,
+          "after_count": 4,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "abdulaziz",
+              "syllables": 4,
+              "freq": 2.45,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "abdulaziz",
+              "syllables": 4,
+              "freq": 2.45,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 3
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 0,
+          "after_count": 15,
+          "removed": [],
+          "added": [
+            "cope",
+            "dope",
+            "elope",
+            "grope",
+            "knope",
+            "lope",
+            "mope",
+            "nope",
+            "pope",
+            "rope",
+            "scope",
+            "slope",
+            "soap",
+            "swope",
+            "tope"
+          ],
+          "target_old": [],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 1,
+          "after_count": 40,
+          "removed": [
+            "terre-haute"
+          ],
+          "added": [
+            "afloat",
+            "awoke",
+            "baroque",
+            "bespoke",
+            "bloke",
+            "boat",
+            "broke",
+            "choke",
+            "cloak",
+            "coat",
+            "coke",
+            "denote",
+            "devote",
+            "evoke",
+            "float",
+            "folk",
+            "goat",
+            "invoke",
+            "joke",
+            "moat",
+            "note",
+            "oak",
+            "poke",
+            "promote",
+            "provoke",
+            "quote",
+            "remote",
+            "revoke",
+            "smoke",
+            "soak",
+            "spoke",
+            "stoke",
+            "stroke",
+            "throat",
+            "tote",
+            "vote",
+            "woke",
+            "wrote",
+            "yoke",
+            "yolk"
+          ],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 6,
+          "after_count": 40,
+          "removed": [
+            "ivory-coast",
+            "overflowed",
+            "overrode",
+            "unbeknownst"
+          ],
+          "added": [
+            "approached",
+            "boast",
+            "bolt",
+            "choked",
+            "cloaked",
+            "coached",
+            "coast",
+            "colt",
+            "don't",
+            "doped",
+            "engrossed",
+            "evoked",
+            "ghost",
+            "groped",
+            "grossed",
+            "hoped",
+            "host",
+            "invoked",
+            "joked",
+            "jolt",
+            "moped",
+            "most",
+            "poached",
+            "poked",
+            "post",
+            "provoked",
+            "revoked",
+            "revolt",
+            "roast",
+            "roped",
+            "smoked",
+            "soaked",
+            "stoked",
+            "stroked",
+            "toast",
+            "volt",
+            "won't",
+            "wont"
+          ],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 2
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 1,
+          "after_count": 1,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 0
+        },
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 6,
+          "after_count": 6,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.64,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 5
+        },
+        {
+          "q": "regret",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 7,
+          "after_count": 7,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 6
+        },
+        {
+          "q": "regret",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 8,
+          "after_count": 8,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "recheck",
+              "syllables": 2,
+              "freq": 2.37,
+              "pos": [
+                "n",
+                "v"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 7
+        },
+        {
+          "q": "truth",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 7,
+          "after_count": 5,
+          "removed": [
+            "newport-news",
+            "santa-cruz"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "santa-cruz",
+              "syllables": 3,
+              "freq": 3.93,
+              "pos": [],
+              "len": 10,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "newport-news",
+              "syllables": 3,
+              "freq": 3.77,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 5
+        },
+        {
+          "q": "truth",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 7,
+          "after_count": 7,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "santa-cruz",
+              "syllables": 3,
+              "freq": 3.93,
+              "pos": [],
+              "len": 10,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "newport-news",
+              "syllables": 3,
+              "freq": 3.77,
+              "pos": [],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "santa-cruz",
+              "syllables": 3,
+              "freq": 3.93,
+              "pos": [
+                "n"
+              ],
+              "len": 10,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "newport-news",
+              "syllables": 3,
+              "freq": 3.77,
+              "pos": [
+                "n"
+              ],
+              "len": 12,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 5
+        },
+        {
+          "q": "trust",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 28,
+          "after_count": 26,
+          "removed": [
+            "ivory-coast",
+            "terre-haute"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.8,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 26
+        },
+        {
+          "q": "trust",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 29,
+          "after_count": 29,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.8,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "terre-haute",
+              "syllables": 3,
+              "freq": 2.83,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.8,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ivory-coast",
+              "syllables": 3,
+              "freq": 3.81,
+              "pos": [
+                "n"
+              ],
+              "len": 11,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 27
+        },
+        {
+          "q": "illusion",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 4,
+          "removed": [
+            "susan"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 4
+        },
+        {
+          "q": "illusion",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 5,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 4
+        },
+        {
+          "q": "confusion",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 4,
+          "removed": [
+            "susan"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 4
+        },
+        {
+          "q": "confusion",
+          "current": "I still",
+          "names": true,
+          "tier": "near",
+          "before_count": 5,
+          "after_count": 5,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "susan",
+              "syllables": 2,
+              "freq": 4.24,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 4
+        },
+        {
+          "q": "meant",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 8,
+          "after_count": 8,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 7
+        },
+        {
+          "q": "meant",
+          "current": "I still",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 8,
+          "after_count": 8,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 7
+        },
+        {
+          "q": "tomorrow",
+          "current": "I still",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 24,
+          "after_count": 20,
+          "removed": [
+            "alvaro",
+            "gennaro",
+            "lazaro",
+            "navarro"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 20
+        },
+        {
+          "q": "tomorrow",
+          "current": "I still",
+          "names": false,
+          "tier": "near",
+          "before_count": 11,
+          "after_count": 9,
+          "removed": [
+            "gonzalo",
+            "ruffalo"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 9
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "before_count": 11,
+          "after_count": 7,
+          "removed": [
+            "alvaro",
+            "gennaro",
+            "lazaro",
+            "navarro"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 7
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": false,
+          "tier": "near",
+          "before_count": 2,
+          "after_count": 0,
+          "removed": [
+            "gonzalo",
+            "ruffalo"
+          ],
+          "added": [],
+          "target_old": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [],
+          "common_untouched": 0
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "before_count": 12,
+          "after_count": 12,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "navarro",
+              "syllables": 3,
+              "freq": 3.05,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "alvaro",
+              "syllables": 3,
+              "freq": 2.84,
+              "pos": [
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gennaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lazaro",
+              "syllables": 3,
+              "freq": 2.49,
+              "pos": [
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 2,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 8
+        },
+        {
+          "q": "tomorrow",
+          "current": "I will never",
+          "names": true,
+          "tier": "near",
+          "before_count": 3,
+          "after_count": 3,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "target_new": [
+            {
+              "word": "gonzalo",
+              "syllables": 3,
+              "freq": 3.07,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "ruffalo",
+              "syllables": 3,
+              "freq": 2.48,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 1
+        },
+        {
+          "q": "west",
+          "current": "I still",
+          "names": false,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "antitrust"
+          ],
+          "added": [
+            "non-event"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        },
+        {
+          "q": "west",
+          "current": "I still",
+          "names": true,
+          "tier": "slant",
+          "before_count": 40,
+          "after_count": 40,
+          "removed": [
+            "nicolette"
+          ],
+          "added": [
+            "non-event"
+          ],
+          "target_old": [],
+          "target_new": [
+            {
+              "word": "non-event",
+              "syllables": 3,
+              "freq": 4.93,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 0,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "common_untouched": 39
+        }
+      ],
+      "line_fallback_changes": [
+        {
+          "q": "hope",
+          "current": "I still",
+          "names": false,
+          "delta": {
+            "fits_count": [
+              true,
+              false
+            ]
+          },
+          "removed_only_matching_name": [
+            "terre-haute"
+          ],
+          "before_counts": {
+            "perfect": 0,
+            "near": 1,
+            "slant": 6
+          },
+          "after_counts": {
+            "perfect": 15,
+            "near": 40,
+            "slant": 40
+          }
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "memory",
+          "names": true,
+          "before_count": 6,
+          "after_count": 7,
+          "removed": [],
+          "added": [
+            "emory"
+          ],
+          "target_old": [],
+          "target_new": [
+            [
+              "emory",
+              100,
+              114.0145,
+              "Perfect",
+              [
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ],
+              [
+                "M",
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ],
+              [
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ],
+              3,
+              3,
+              [
+                "n"
+              ],
+              3.27,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "M",
+                "ER0",
+                "IY0"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "promise",
+          "names": false,
+          "before_count": 20,
+          "after_count": 18,
+          "removed": [
+            "st-thomas",
+            "thomas'"
+          ],
+          "added": [],
+          "target_old": [
+            [
+              "st-thomas",
+              100,
+              110.618,
+              "Perfect",
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              3,
+              2,
+              [],
+              4.68,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ],
+            [
+              "thomas'",
+              100,
+              103.834,
+              "Perfect",
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              2,
+              2,
+              [],
+              4.84,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ]
+          ],
+          "target_new": []
+        },
+        {
+          "q": "promise",
+          "names": true,
+          "before_count": 23,
+          "after_count": 23,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "st-thomas",
+              100,
+              110.618,
+              "Perfect",
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              3,
+              2,
+              [],
+              4.68,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ],
+            [
+              "thomas'",
+              100,
+              103.834,
+              "Perfect",
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              2,
+              2,
+              [],
+              4.84,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "st-thomas",
+              100,
+              110.618,
+              "Perfect",
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "S",
+                "EY1",
+                "N",
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              3,
+              2,
+              [
+                "n"
+              ],
+              4.68,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ],
+            [
+              "thomas'",
+              100,
+              103.834,
+              "Perfect",
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              [
+                "T",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ],
+              2,
+              2,
+              [
+                "n"
+              ],
+              4.84,
+              "dict",
+              [
+                "P",
+                "R",
+                "AA1",
+                "M",
+                "AH0",
+                "S"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "illusion",
+          "names": true,
+          "before_count": 52,
+          "after_count": 53,
+          "removed": [],
+          "added": [
+            "susan"
+          ],
+          "target_old": [],
+          "target_new": [
+            [
+              "susan",
+              87,
+              95.024,
+              "Close",
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              [
+                "IH2",
+                "L",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ],
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              2,
+              1,
+              [
+                "n"
+              ],
+              4.24,
+              "dict",
+              [
+                "IH2",
+                "L",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "confusion",
+          "names": true,
+          "before_count": 52,
+          "after_count": 53,
+          "removed": [],
+          "added": [
+            "susan"
+          ],
+          "target_old": [],
+          "target_new": [
+            [
+              "susan",
+              87,
+              95.024,
+              "Close",
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              [
+                "K",
+                "AH0",
+                "N",
+                "F",
+                "Y",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ],
+              [
+                "S",
+                "UW1",
+                "Z",
+                "AH0",
+                "N"
+              ],
+              2,
+              1,
+              [
+                "n"
+              ],
+              4.24,
+              "dict",
+              [
+                "K",
+                "AH0",
+                "N",
+                "F",
+                "Y",
+                "UW1",
+                "ZH",
+                "AH0",
+                "N"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "meant",
+          "names": false,
+          "before_count": 120,
+          "after_count": 120,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [
+                "n"
+              ],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ]
+        },
+        {
+          "q": "meant",
+          "names": true,
+          "before_count": 125,
+          "after_count": 125,
+          "removed": [],
+          "added": [],
+          "target_old": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ],
+          "target_new": [
+            [
+              "non-event",
+              100,
+              108.6555,
+              "Perfect",
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ],
+              [
+                "N",
+                "AA1",
+                "N",
+                "IH0",
+                "V",
+                "EH1",
+                "N",
+                "T"
+              ],
+              3,
+              1,
+              [
+                "n"
+              ],
+              4.93,
+              "dict",
+              [
+                "M",
+                "EH1",
+                "N",
+                "T"
+              ]
+            ]
+          ]
+        }
+      ],
+      "line_default_names_removed": {
+        "microsoft": 1,
+        "ivory-coast": 3,
+        "emory": 1,
+        "st-thomas": 1,
+        "thomas'": 2,
+        "abdulaziz": 1,
+        "terre-haute": 2,
+        "newport-news": 1,
+        "santa-cruz": 1,
+        "susan": 2,
+        "alvaro": 2,
+        "gennaro": 2,
+        "navarro": 2,
+        "lazaro": 2,
+        "gonzalo": 2,
+        "ruffalo": 2
+      },
+      "line_optin_names": {
+        "microsoft": 1,
+        "ivory-coast": 3,
+        "emory": 1,
+        "thomas'": 1,
+        "abdulaziz": 1,
+        "terre-haute": 2,
+        "newport-news": 1,
+        "santa-cruz": 1,
+        "susan": 2,
+        "alvaro": 1,
+        "navarro": 1,
+        "lazaro": 1,
+        "gennaro": 1,
+        "gonzalo": 1,
+        "ruffalo": 1
+      },
+      "baseline_default_names": {
+        "microsoft": 1,
+        "ivory-coast": 3,
+        "emory": 1,
+        "st-thomas": 1,
+        "thomas'": 2,
+        "abdulaziz": 1,
+        "terre-haute": 2,
+        "newport-news": 1,
+        "santa-cruz": 1,
+        "susan": 2,
+        "alvaro": 2,
+        "gennaro": 2,
+        "navarro": 2,
+        "lazaro": 2,
+        "gonzalo": 2,
+        "ruffalo": 2
+      },
+      "baseline_default_ambiguous": 3,
+      "candidate_default_ambiguous": 3,
+      "line_changed_count": 36,
+      "rhyme_changed_cases": 7
+    }
+  },
+  "source_inventory": {
+    "words": 251515,
+    "unchanged_records": 251497,
+    "changed_pos_only": 18,
+    "pronunciations_frequencies_and_all_posting_maps_unchanged": true,
+    "unchanged_generated_data_assets": {
+      "primary": 115,
+      "phone": 115
+    },
+    "total_assets_each": 121,
+    "changed_data_files_each": [
+      "words-0.json",
+      "words-1.json",
+      "words-2.json",
+      "words-3.json",
+      "lex.json",
+      "manifest.json"
+    ]
+  },
+  "server_default_line_parity": {
+    "cases_each": 64,
+    "baseline_rows_each": 3202,
+    "candidate_rows_each": 3265,
+    "baseline_unclassified_distinct": 394,
+    "candidate_unclassified_distinct": 376,
+    "both_formats_exact_server_default_suggestions": true
+  },
+  "cross_format_parity": {
+    "baseline_exact_line_cases": 128,
+    "candidate_exact_line_cases": 128,
+    "baseline_exact_rhyme_cases": 64,
+    "candidate_exact_rhyme_cases": 64,
+    "baseline_rhyme_rows_each": 6776,
+    "candidate_rhyme_rows_each": 6777
+  }
+}

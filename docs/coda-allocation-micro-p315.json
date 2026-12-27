@@ -1,0 +1,110 @@
+{
+  "queries": [
+    "forget",
+    "time",
+    "night",
+    "love",
+    "heart",
+    "fire",
+    "orange",
+    "nation",
+    "pain",
+    "blue",
+    "wolf",
+    "silver",
+    "world",
+    "song",
+    "run",
+    "strength",
+    "rhythm",
+    "give",
+    "believe",
+    "machine",
+    "understand",
+    "unbelievable",
+    "separation",
+    "beautiful",
+    "through",
+    "one",
+    "done",
+    "right",
+    "pride",
+    "breath",
+    "shadows",
+    "existence"
+  ],
+  "real_pairs": 13139,
+  "synthetic_pairs": 2116,
+  "score_counts": {
+    "0": 15119,
+    "1": 31,
+    "0.76": 20,
+    "0.82": 39,
+    "0.9": 40,
+    "0.72": 6
+  },
+  "calls_per_trial": 610200,
+  "rows": [
+    {
+      "trial": 1,
+      "variant": "baseline",
+      "ms": 937.5,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 1,
+      "variant": "candidate",
+      "ms": 664.9,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 2,
+      "variant": "candidate",
+      "ms": 784.4,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 2,
+      "variant": "baseline",
+      "ms": 913,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 3,
+      "variant": "baseline",
+      "ms": 943.8,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 3,
+      "variant": "candidate",
+      "ms": 586.5,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 4,
+      "variant": "candidate",
+      "ms": 593.4,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 4,
+      "variant": "baseline",
+      "ms": 946.8,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 5,
+      "variant": "baseline",
+      "ms": 770.6,
+      "checksum": 4740.000000000132
+    },
+    {
+      "trial": 5,
+      "variant": "candidate",
+      "ms": 603.8,
+      "checksum": 4740.000000000132
+    }
+  ],
+  "browser": "158.0.8127.0"
+}

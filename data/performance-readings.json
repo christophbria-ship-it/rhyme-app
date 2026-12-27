@@ -1,0 +1,83 @@
+{
+  "couldn't've": {
+    "source": "Wiktionary US pronunciation; Rachel’s English reduction demonstration",
+    "url": "https://en.wiktionary.org/wiki/couldn't've",
+    "note": "In quick speech the medial nasal may be syllabic; the displayed count is the vowel count, not a guaranteed sung syllable count. These are explicit performance options only.",
+    "choices": [
+      {
+        "id": "omit-v-full",
+        "phones": "K UH1 D AH0 N T AH0",
+        "label": "3 counted vowels · retain medial T · omit final V"
+      },
+      {
+        "id": "omit-v-t",
+        "phones": "K UH1 D AH0 N AH0",
+        "label": "3 counted vowels · omit medial T and final V"
+      },
+      {
+        "id": "compress-v",
+        "phones": "K UH1 D N AH0 V",
+        "label": "2 counted vowels · compress medial schwa/T · retain final V"
+      },
+      {
+        "id": "compress-no-v",
+        "phones": "K UH1 D N AH0",
+        "label": "2 counted vowels · compress medial schwa/T · omit final V"
+      }
+    ]
+  },
+  "shouldn't've": {
+    "source": "Wiktionary US pronunciation; Rachel’s English reduction demonstration",
+    "url": "https://en.wiktionary.org/wiki/shouldn't've",
+    "note": "In quick speech the medial nasal may be syllabic; the displayed count is the vowel count, not a guaranteed sung syllable count. These are explicit performance options only.",
+    "choices": [
+      {
+        "id": "omit-v-full",
+        "phones": "SH UH1 D AH0 N T AH0",
+        "label": "3 counted vowels · retain medial T · omit final V"
+      },
+      {
+        "id": "omit-v-t",
+        "phones": "SH UH1 D AH0 N AH0",
+        "label": "3 counted vowels · omit medial T and final V"
+      },
+      {
+        "id": "compress-v",
+        "phones": "SH UH1 D N AH0 V",
+        "label": "2 counted vowels · compress medial schwa/T · retain final V"
+      },
+      {
+        "id": "compress-no-v",
+        "phones": "SH UH1 D N AH0",
+        "label": "2 counted vowels · compress medial schwa/T · omit final V"
+      }
+    ]
+  },
+  "wouldn't've": {
+    "source": "Wiktionary US pronunciation; Rachel’s English reduction demonstration",
+    "url": "https://en.wiktionary.org/wiki/wouldn't've",
+    "note": "In quick speech the medial nasal may be syllabic; the displayed count is the vowel count, not a guaranteed sung syllable count. These are explicit performance options only.",
+    "choices": [
+      {
+        "id": "omit-v-full",
+        "phones": "W UH1 D AH0 N T AH0",
+        "label": "3 counted vowels · retain medial T · omit final V"
+      },
+      {
+        "id": "omit-v-t",
+        "phones": "W UH1 D AH0 N AH0",
+        "label": "3 counted vowels · omit medial T and final V"
+      },
+      {
+        "id": "compress-v",
+        "phones": "W UH1 D N AH0 V",
+        "label": "2 counted vowels · compress medial schwa/T · retain final V"
+      },
+      {
+        "id": "compress-no-v",
+        "phones": "W UH1 D N AH0",
+        "label": "2 counted vowels · compress medial schwa/T · omit final V"
+      }
+    ]
+  }
+}

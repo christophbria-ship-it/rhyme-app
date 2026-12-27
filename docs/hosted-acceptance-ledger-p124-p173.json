@@ -1,0 +1,573 @@
+{
+  "snapshot_utc": "2026-12-24T09:18:55Z",
+  "scope": "Every first-parent checkpoint named P124 through P173, push-triggered Tests workflow, including non-success and incomplete runs. Earlier acceptance records are in acceptance.md.",
+  "first_checkpoint": 124,
+  "last_checkpoint": 173,
+  "records": [
+    {
+      "checkpoint": 124,
+      "commit": "eb5e9e53b9505ebfecad030cd8396eb71c12fba2",
+      "run_id": 51504190768,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51504190768",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_delayed_offline_definition_at_end_of_results[restore]",
+        "tests/test_static.py::test_reflow_at_200_percent_css_zoom[]"
+      ],
+      "reported_counts": "2 failed, 538 passed in 786.14s (0:13:06)",
+      "timeout": false,
+      "repair_evidence": "P125/P126; P126 hosted green"
+    },
+    {
+      "checkpoint": 125,
+      "commit": "3f71f6552a845cf94f55406aef16b5e39b1f57eb",
+      "run_id": 51504841025,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51504841025",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [],
+      "reported_counts": "542 passed in 807.10s (0:13:27)",
+      "timeout": true,
+      "repair_evidence": "P129 split bounded CI stages; P129 hosted green"
+    },
+    {
+      "checkpoint": 126,
+      "commit": "4671ae1fb20e5df47d2fab2c618407c1c6de4d3e",
+      "run_id": 51505948100,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51505948100"
+    },
+    {
+      "checkpoint": 127,
+      "commit": "a21295bdc50e3d943c756d11ae43d1248ec6ba86",
+      "run_id": 51507011648,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51507011648",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_private_offline_songwriter_workflow_without_subscription[]"
+      ],
+      "reported_counts": "1 failed, 549 passed in 823.16s (0:13:43)",
+      "timeout": false,
+      "repair_evidence": "P132 fixed history disclosure/focus; P132 hosted green"
+    },
+    {
+      "checkpoint": 128,
+      "commit": "eb1e984271e3465e89b6387d3bdf9f2c49235a3a",
+      "run_id": 51507926062,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51507926062"
+    },
+    {
+      "checkpoint": 129,
+      "commit": "c7ce592ae794d81f663614f1bc9f21d654f00503",
+      "run_id": 51508016520,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51508016520"
+    },
+    {
+      "checkpoint": 130,
+      "commit": "73f2199a1f3a582d2074ddf9568b5e259a6d821f",
+      "run_id": 51508914895,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51508914895"
+    },
+    {
+      "checkpoint": 131,
+      "commit": "c4a9df76cb18b060bf4ea6730600fab3c99351ef",
+      "run_id": 51509745190,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51509745190"
+    },
+    {
+      "checkpoint": 132,
+      "commit": "f65360ffd1569d950c9b568ff7fac003b8e43f37",
+      "run_id": 51511909077,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51511909077"
+    },
+    {
+      "checkpoint": 133,
+      "commit": "c8345985b59b4a4a1d46896c7a435eefa7cace4e",
+      "run_id": 51512862347,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51512862347"
+    },
+    {
+      "checkpoint": 134,
+      "commit": "557dcb39cf7f97254e483f66e8df2234e4719420",
+      "run_id": 51513767531,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51513767531"
+    },
+    {
+      "checkpoint": 135,
+      "commit": "833994bc4954c08b4f4ac0c75a27a2d256bba1cb",
+      "run_id": 51514707853,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51514707853"
+    },
+    {
+      "checkpoint": 136,
+      "commit": "5a9f73e7f2eb72ad28c355174e0732c95585feb1",
+      "run_id": 51515946259,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51515946259"
+    },
+    {
+      "checkpoint": 137,
+      "commit": "8796868a80d0dda7cb3716dab7cd821563e68599",
+      "run_id": 51517042437,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51517042437"
+    },
+    {
+      "checkpoint": 138,
+      "commit": "3dbb73c12c4071dd9e6dc0c33e2de415b60d66d5",
+      "run_id": 51517730616,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51517730616",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_search_and_line_touch_targets_with_larger_text[320]"
+      ],
+      "reported_counts": "1 failed, 577 passed in 902.55s (0:15:02)",
+      "timeout": false,
+      "repair_evidence": "P141 corrected coordinate measurement fixture; later hosted green"
+    },
+    {
+      "checkpoint": 139,
+      "commit": "533c63a42ebf11f646ba7fbe0acf5857a4e0e2fc",
+      "run_id": 51518867556,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51518867556"
+    },
+    {
+      "checkpoint": 140,
+      "commit": "3f14f6bbb9fef930bdceedb561f57add7cb259f5",
+      "run_id": 51520070735,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51520070735"
+    },
+    {
+      "checkpoint": 141,
+      "commit": "79981efa492431dfafec1a7dcf3354911bb2188c",
+      "run_id": 51520881347,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51520881347"
+    },
+    {
+      "checkpoint": 142,
+      "commit": "b66adfe27ea1ff3d36b6613e7de7f6233b1f3b41",
+      "run_id": 51521780825,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51521780825"
+    },
+    {
+      "checkpoint": 143,
+      "commit": "b109dbd9e0c4d3409ae91cdbd9a5c1078e67d696",
+      "run_id": 51522768193,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51522768193"
+    },
+    {
+      "checkpoint": 144,
+      "commit": "19c4cff542b8e9f11db54b03e80c7502c3f2b6f9",
+      "run_id": 51524000709,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51524000709",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_best_match_ending_diversity",
+        "tests/test_static.py::test_reviewed_explicit_vocabulary_and_neutral_terms_offline[]",
+        "tests/test_static.py::test_reviewed_explicit_vocabulary_and_neutral_terms_offline[phone/]"
+      ],
+      "reported_counts": "3 failed, 597 passed in 913.85s (0:15:13)",
+      "timeout": false,
+      "repair_evidence": "P147 restored abbreviation rank and neutral-term fixture; P153 hosted green"
+    },
+    {
+      "checkpoint": 145,
+      "commit": "8b5bd9c01325d88178187d227cd2e020426bbb33",
+      "run_id": 51525252523,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51525252523",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_best_match_ending_diversity",
+        "tests/test_static.py::test_reviewed_explicit_vocabulary_and_neutral_terms_offline[]",
+        "tests/test_static.py::test_reviewed_explicit_vocabulary_and_neutral_terms_offline[phone/]"
+      ],
+      "reported_counts": "3 failed, 600 passed in 1009.22s (0:16:49)",
+      "timeout": false,
+      "repair_evidence": "P147 restored abbreviation rank and neutral-term fixture; P153 hosted green"
+    },
+    {
+      "checkpoint": 146,
+      "commit": "008d680ff033c15fe0aed107e40a5a70a2734763",
+      "run_id": 51526573547,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51526573547",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_best_match_ending_diversity",
+        "tests/test_static.py::test_reviewed_explicit_vocabulary_and_neutral_terms_offline[]",
+        "tests/test_static.py::test_reviewed_explicit_vocabulary_and_neutral_terms_offline[phone/]"
+      ],
+      "reported_counts": "3 failed, 603 passed in 1136.45s (0:18:56)",
+      "timeout": false,
+      "repair_evidence": "P147 restored abbreviation rank and neutral-term fixture; P153 hosted green"
+    },
+    {
+      "checkpoint": 147,
+      "commit": "31eb6f11031dabf95c7f4adf379d564b20472c9b",
+      "run_id": 51527757196,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51527757196",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_written_abbreviations_and_reading_labels[]",
+        "tests/test_static.py::test_written_abbreviations_and_reading_labels[phone/]"
+      ],
+      "reported_counts": "2 failed, 609 passed in 960.84s (0:16:00)",
+      "timeout": false,
+      "repair_evidence": "P150 narrowed abbreviation detail fixture; P153 hosted green"
+    },
+    {
+      "checkpoint": 148,
+      "commit": "1050b9c353b03c6334c8948459a3c872e59ae445",
+      "run_id": 51528974353,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51528974353",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_mood_and_unusual_phones",
+        "tests/test_static.py::test_written_abbreviations_and_reading_labels[]",
+        "tests/test_static.py::test_written_abbreviations_and_reading_labels[phone/]"
+      ],
+      "reported_counts": "3 failed, 611 passed in 909.65s (0:15:09)",
+      "timeout": false,
+      "repair_evidence": "P150 abbreviation locator and P151 explicit vowelless reading; P153 hosted green"
+    },
+    {
+      "checkpoint": 149,
+      "commit": "4dabe265c230c16b27ca9a7c31d4085b7a9f2ebb",
+      "run_id": 51530511212,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51530511212",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_mood_and_unusual_phones",
+        "tests/test_static.py::test_phone_contraction_lookup",
+        "tests/test_static.py::test_written_abbreviations_and_reading_labels[]",
+        "tests/test_static.py::test_written_abbreviations_and_reading_labels[phone/]"
+      ],
+      "reported_counts": "4 failed, 613 passed in 970.29s (0:16:10)",
+      "timeout": false,
+      "repair_evidence": "P150/P151 plus P153 contraction selector; P153 hosted green"
+    },
+    {
+      "checkpoint": 150,
+      "commit": "22e5e2660302d89cab9629d27383cd7fda431515",
+      "run_id": 51531233178,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51531233178",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_mood_and_unusual_phones",
+        "tests/test_static.py::test_phone_contraction_lookup"
+      ],
+      "reported_counts": "2 failed, 618 passed in 930.25s (0:15:30)",
+      "timeout": false,
+      "repair_evidence": "P151/P153 corrected older reading/contraction fixture expectations; P153 hosted green"
+    },
+    {
+      "checkpoint": 151,
+      "commit": "f729219f92ba57ccfa1320dfe0052d622655aea4",
+      "run_id": 51531980680,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51531980680",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_phone_contraction_lookup"
+      ],
+      "reported_counts": "1 failed, 622 passed in 926.36s (0:15:26)",
+      "timeout": false,
+      "repair_evidence": "P153 exact contraction selector; P153 hosted green"
+    },
+    {
+      "checkpoint": 152,
+      "commit": "ae09c97be2f2a50b77e30e61f0599aff2a5e95ac",
+      "run_id": 51532799572,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51532799572",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_phone_contraction_lookup"
+      ],
+      "reported_counts": "1 failed, 625 passed in 967.94s (0:16:07)",
+      "timeout": false,
+      "repair_evidence": "P153 exact contraction selector; P153 hosted green"
+    },
+    {
+      "checkpoint": 153,
+      "commit": "d7cc18ec759150470b4385e698405a1e03720be5",
+      "run_id": 51533646587,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51533646587"
+    },
+    {
+      "checkpoint": 154,
+      "commit": "51c1634f3016f1193be15b19739c95fa5de512bb",
+      "run_id": 51534677483,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51534677483",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_offline_suffix_winners"
+      ],
+      "reported_counts": "1 failed, 631 passed in 1001.97s (0:16:41)",
+      "timeout": false,
+      "repair_evidence": "P158 bounded Latin-1 suffix buckets; P158 hosted green"
+    },
+    {
+      "checkpoint": 155,
+      "commit": "cb1db7f0de6d080ec8e82764fb57fb97f2e7aec4",
+      "run_id": 51535462898,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51535462898",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_offline_suffix_winners"
+      ],
+      "reported_counts": "1 failed, 634 passed in 1019.97s (0:16:59)",
+      "timeout": false,
+      "repair_evidence": "P158 bounded Latin-1 suffix buckets; P158 hosted green"
+    },
+    {
+      "checkpoint": 156,
+      "commit": "4cc1d3e8da0cece28b335defbb1140af2ca74fa4",
+      "run_id": 51536375320,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51536375320",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_offline_suffix_winners"
+      ],
+      "reported_counts": "1 failed, 637 passed in 1139.23s (0:18:59)",
+      "timeout": false,
+      "repair_evidence": "P158 bounded Latin-1 suffix buckets; P158 hosted green"
+    },
+    {
+      "checkpoint": 157,
+      "commit": "2dcafba73cc6af9aa905986f6f6485338be8b07d",
+      "run_id": 51537291009,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51537291009",
+      "failed_steps": [
+        "Test"
+      ],
+      "failed_tests": [
+        "tests/test_static.py::test_offline_suffix_winners"
+      ],
+      "reported_counts": "1 failed, 640 passed in 874.96s (0:14:34)",
+      "timeout": false,
+      "repair_evidence": "P158 bounded Latin-1 suffix buckets; P158 hosted green"
+    },
+    {
+      "checkpoint": 158,
+      "commit": "d78218899c79c1fb20786781b31795a6b1c9b29c",
+      "run_id": 51538749235,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51538749235"
+    },
+    {
+      "checkpoint": 159,
+      "commit": "a56b3c19e1be7b559ef364f12a73c271d3d42603",
+      "run_id": 51539759099,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51539759099"
+    },
+    {
+      "checkpoint": 160,
+      "commit": "2d338514de69ef13cca5b02a2a623bb200c1c681",
+      "run_id": 51540691400,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51540691400"
+    },
+    {
+      "checkpoint": 161,
+      "commit": "a0d4b75a540c4148dc26f745f476949e6d6c4ad8",
+      "run_id": 51541330786,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51541330786"
+    },
+    {
+      "checkpoint": 162,
+      "commit": "57d5becad222c6311218e94f119fdd96dd118493",
+      "run_id": 51542340225,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51542340225"
+    },
+    {
+      "checkpoint": 163,
+      "commit": "62bf23253273c75ee4186d9e83ca70aae09ba555",
+      "run_id": 51543400827,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51543400827"
+    },
+    {
+      "checkpoint": 164,
+      "commit": "4a92582dab88b38b3f995d1ed39437992728b167",
+      "run_id": 51544785765,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51544785765"
+    },
+    {
+      "checkpoint": 165,
+      "commit": "f76212a2477d5e0e410e7e609d315a75b4df1734",
+      "run_id": 51545774295,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51545774295"
+    },
+    {
+      "checkpoint": 166,
+      "commit": "2fc8e3c84689a11e7f66eac1b1fc2b804425f516",
+      "run_id": 51546730773,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51546730773"
+    },
+    {
+      "checkpoint": 167,
+      "commit": "3c69ea79714f7e81af61a0db6fa896c242e952b8",
+      "run_id": 51547721209,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51547721209"
+    },
+    {
+      "checkpoint": 168,
+      "commit": "b229f6b9ddf06d262707d4d99a9af926d1354af0",
+      "run_id": 51548784025,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51548784025"
+    },
+    {
+      "checkpoint": 169,
+      "commit": "27998a88570e6633d9771fb06102b6885791e015",
+      "run_id": 51549991498,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51549991498"
+    },
+    {
+      "checkpoint": 170,
+      "commit": "a7591e40fc3ab49c68569d4a54d92bf2a8d3f0fc",
+      "run_id": 51551438589,
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51551438589"
+    },
+    {
+      "checkpoint": 171,
+      "commit": "056fb91f1456415b6693cab5842bdaa6e82d8cc4",
+      "run_id": 51553005029,
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51553005029"
+    },
+    {
+      "checkpoint": 172,
+      "commit": "deb4358b0757e0b4d84749bbd51a36c53069aebd",
+      "run_id": 51553403819,
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51553403819"
+    },
+    {
+      "checkpoint": 173,
+      "commit": "c33e6e4d8ddf85ee1a2449b391f718b3a8bb902e",
+      "run_id": 51553820357,
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/christophbria-ship-it/rhyme-app/actions/runs/51553820357"
+    }
+  ]
+}

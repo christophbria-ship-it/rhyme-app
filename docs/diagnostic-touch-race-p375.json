@@ -1,0 +1,418 @@
+{
+  "parent": "346a60d1fb673f29907c0671916d328ba2f3c204",
+  "method": "Actual complete offline pack, saved synthetic pad, disconnected reload, hold Cache.keys, real CDP touch-down then release actual pack status and touch-up at same point.",
+  "baseline": [
+    {
+      "scope": "primary",
+      "width": 320,
+      "before": {
+        "x": 26,
+        "y": 540.5,
+        "width": 185.53125,
+        "height": 48
+      },
+      "after": {
+        "x": 26,
+        "y": 629.6875,
+        "width": 185.53125,
+        "height": 48
+      },
+      "target_after": "packState",
+      "report_visible": false,
+      "report_text": "",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 3140.7000000001863
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 3140.7000000001863
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 3373.100000000093
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 3373.2000000001863
+        },
+        {
+          "type": "click",
+          "id": "packState",
+          "tag": "P",
+          "at": 3374.9000000003725
+        }
+      ]
+    },
+    {
+      "scope": "primary",
+      "width": 360,
+      "before": {
+        "x": 26,
+        "y": 540.46875,
+        "width": 185.53125,
+        "height": 48
+      },
+      "after": {
+        "x": 26,
+        "y": 606.0625,
+        "width": 185.53125,
+        "height": 48
+      },
+      "target_after": "packState",
+      "report_visible": false,
+      "report_text": "",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2656.9000000003725
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2657
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2888.9000000003725
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2889
+        },
+        {
+          "type": "click",
+          "id": "packState",
+          "tag": "P",
+          "at": 2890.5
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "before": {
+        "x": 26,
+        "y": 541.578125,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "after": {
+        "x": 26,
+        "y": 631.96875,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "target_after": "devicePanel",
+      "report_visible": false,
+      "report_text": "",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2554.5
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2554.5999999996275
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2786.5999999996275
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2786.5999999996275
+        },
+        {
+          "type": "click",
+          "id": "devicePanel",
+          "tag": "DETAILS",
+          "at": 2787.7999999998137
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "before": {
+        "x": 26,
+        "y": 541.546875,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "after": {
+        "x": 26,
+        "y": 607.140625,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "target_after": "packState",
+      "report_visible": false,
+      "report_text": "",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 1852.1000000000931
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 1852.2000000001863
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2085
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2085.100000000093
+        },
+        {
+          "type": "click",
+          "id": "packState",
+          "tag": "P",
+          "at": 2085.9000000003725
+        }
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "scope": "primary",
+      "width": 320,
+      "before": {
+        "x": 26,
+        "y": 470.5,
+        "width": 185.53125,
+        "height": 48
+      },
+      "after": {
+        "x": 26,
+        "y": 470.5,
+        "width": 185.53125,
+        "height": 48
+      },
+      "target_after": "diagnose",
+      "report_visible": true,
+      "report_text": "{\n  \"build\": \"6282f330b102\",\n  \"at\": \"2026-12-25T16:51:31.443Z\",\n  \"online\": false,\n  \"viewport\": [\n    320,\n    800\n  ],\n  \"controlled\": true,\n  \"searchToRowsMs\": {\n    \"samples\": 1,\n    \"median\": 1880,\n    \"p95\": 1880\n  },\n  \"errors\": []\n}",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2084.2000000001863
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2084.2000000001863
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2317.100000000093
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2317.3000000002794
+        },
+        {
+          "type": "click",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2319.2000000001863
+        }
+      ]
+    },
+    {
+      "scope": "primary",
+      "width": 360,
+      "before": {
+        "x": 26,
+        "y": 470.46875,
+        "width": 185.53125,
+        "height": 48
+      },
+      "after": {
+        "x": 26,
+        "y": 470.46875,
+        "width": 185.53125,
+        "height": 48
+      },
+      "target_after": "diagnose",
+      "report_visible": true,
+      "report_text": "{\n  \"build\": \"6282f330b102\",\n  \"at\": \"2026-12-25T16:51:38.060Z\",\n  \"online\": false,\n  \"viewport\": [\n    360,\n    800\n  ],\n  \"controlled\": true,\n  \"searchToRowsMs\": {\n    \"samples\": 1,\n    \"median\": 2142,\n    \"p95\": 2142\n  },\n  \"errors\": []\n}",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2641.3000000002794
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2641.399999999907
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2790.8000000002794
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2790.8000000002794
+        },
+        {
+          "type": "click",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2792.8000000002794
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 320,
+      "before": {
+        "x": 26,
+        "y": 472.78125,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "after": {
+        "x": 26,
+        "y": 472.78125,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "target_after": "diagnose",
+      "report_visible": true,
+      "report_text": "{\n  \"build\": \"efb2ad704f47\",\n  \"at\": \"2026-12-25T16:51:44.919Z\",\n  \"online\": false,\n  \"viewport\": [\n    320,\n    800\n  ],\n  \"controlled\": true,\n  \"searchToRowsMs\": {\n    \"samples\": 1,\n    \"median\": 1996,\n    \"p95\": 1996\n  },\n  \"errors\": []\n}",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2758.899999999907
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2759.2999999998137
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 3018.399999999907
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 3018.5
+        },
+        {
+          "type": "click",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 3020.399999999907
+        }
+      ]
+    },
+    {
+      "scope": "phone/",
+      "width": 360,
+      "before": {
+        "x": 26,
+        "y": 472.75,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "after": {
+        "x": 26,
+        "y": 472.75,
+        "width": 185.53125,
+        "height": 46.796875
+      },
+      "target_after": "diagnose",
+      "report_visible": true,
+      "report_text": "{\n  \"build\": \"efb2ad704f47\",\n  \"at\": \"2026-12-25T16:51:51.849Z\",\n  \"online\": false,\n  \"viewport\": [\n    360,\n    800\n  ],\n  \"controlled\": true,\n  \"searchToRowsMs\": {\n    \"samples\": 1,\n    \"median\": 2287,\n    \"p95\": 2287\n  },\n  \"errors\": []\n}",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2525.5
+        },
+        {
+          "type": "touchstart",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2525.5999999996275
+        },
+        {
+          "type": "pointerup",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2681
+        },
+        {
+          "type": "touchend",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2681.1999999997206
+        },
+        {
+          "type": "click",
+          "id": "diagnose",
+          "tag": "BUTTON",
+          "at": 2683.6999999997206
+        }
+      ]
+    }
+  ],
+  "data_assets_each_unchanged": 121,
+  "uncontrolled_baseline_full_workflow_passes": 6
+}

@@ -1,0 +1,218 @@
+{
+  "commit": "fdffd4b514244c1b681d283dfafa51b4619dab7d",
+  "local": {
+    "worker": {
+      "started": "2026-12-25T09:59:52Z",
+      "ended": "2026-12-25T09:59:53Z",
+      "exit_code": 0,
+      "log_sha256": "50bed2d3ceee8e94785fa476fec14043bc9af5fe351241c41c5a402111d814e5",
+      "log_bytes": 1299,
+      "summary": [
+        "\u2139 tests 15",
+        "\u2139 pass 15",
+        "\u2139 fail 0"
+      ]
+    },
+    "partition": {
+      "started": "2026-12-25T09:59:53Z",
+      "ended": "2026-12-25T09:59:56Z",
+      "exit_code": 0,
+      "log_sha256": "a74657961e8cc89dbefcb6e02913c3c0d9d64d62486a2f65194f3b4ccb8e6555",
+      "log_bytes": 99,
+      "summary": "Exact collection partition: {'core': 402, 'offline_browser': 718, 'server_browser': 94} total 1214"
+    },
+    "core": {
+      "started": "2026-12-25T09:59:56Z",
+      "ended": "2026-12-25T10:00:24Z",
+      "exit_code": 0,
+      "log_sha256": "3f6e06b57039283f7328ea796207cfdd1a967eb7848f7e8dd76bbc4d28bd1401",
+      "log_bytes": 37134,
+      "summary": "============================= 402 passed in 21.96s ============================="
+    },
+    "offline": {
+      "started": "2026-12-25T10:00:24Z",
+      "ended": "2026-12-25T10:50:36Z",
+      "exit_code": 0,
+      "log_sha256": "f256e8a01eff519440a26cd953e48a29f1dfc6fbfe501106b2c225c979812c60",
+      "log_bytes": 66870,
+      "summary": "======================= 718 passed in 3003.86s (0:50:03) ======================="
+    },
+    "server": {
+      "started": "2026-12-25T10:50:36Z",
+      "ended": "2026-12-25T10:51:55Z",
+      "exit_code": 0,
+      "log_sha256": "595a1ba705936ff49a5f864bb025e9fa593a0a9ef91a55cf3becbf8a388d6f44",
+      "log_bytes": 8405,
+      "summary": "======================== 94 passed in 72.21s (0:01:12) ========================="
+    },
+    "stress": {
+      "started": "2026-12-25T10:51:55Z",
+      "ended": "2026-12-25T10:53:26Z",
+      "exit_code": 0,
+      "log_sha256": "66b3b40c50c396f8e22de9440aeae3dcc2b7f414090bbff68448629217f0c16f",
+      "log_bytes": 2185,
+      "summary": [
+        "engine 10k lookups (cold cache): n=10000 mean=3.24ms p50=2.07 p90=6.40 p95=8.61 p99=13.77 max=1337.22",
+        "HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=38.30ms p50=27.59 p90=66.61 p95=97.44 p99=198.57 max=625.10",
+        "HTTP 297 related (300 words + phrases), 16 concurrent: n=297 mean=510.13ms p50=424.12 p90=873.01 p95=1066.58 p99=1648.58 max=3847.11",
+        "STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    }
+  },
+  "hosted": [
+    {
+      "rev": "P326",
+      "id": 51762175835,
+      "job": 160019720234,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:21:54.7758425Z # tests 15",
+        "2026-12-25T09:21:54.7771180Z # pass 15",
+        "2026-12-25T09:22:43.9484254Z ============================= 370 passed in 17.04s =============================",
+        "2026-12-25T09:59:20.2543423Z ======================= 714 passed in 2192.02s (0:36:32) =======================",
+        "2026-12-25T10:00:16.4152178Z ============================= 94 passed in 52.16s ==============================",
+        "2026-12-25T10:01:31.5718771Z engine 10k lookups (cold cache): n=10000 mean=2.62ms p50=1.90 p90=5.09 p95=6.41 p99=10.62 max=676.67",
+        "2026-12-25T10:01:31.5809609Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=34.10ms p50=28.77 p90=58.79 p95=70.10 p99=127.73 max=344.53",
+        "2026-12-25T10:01:31.5980071Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P327",
+      "id": 51762845830,
+      "job": 160021856399,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:27:07.3119094Z # tests 15",
+        "2026-12-25T09:27:07.3131948Z # pass 15",
+        "2026-12-25T09:27:46.0137700Z ============================= 371 passed in 13.83s =============================",
+        "2026-12-25T09:59:41.0839002Z ======================= 716 passed in 1909.87s (0:31:49) =======================",
+        "2026-12-25T10:00:33.9328243Z ============================= 94 passed in 47.37s ==============================",
+        "2026-12-25T10:01:32.6206814Z engine 10k lookups (cold cache): n=10000 mean=2.12ms p50=1.39 p90=3.98 p95=5.17 p99=8.45 max=982.87",
+        "2026-12-25T10:01:32.6209490Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=23.32ms p50=19.90 p90=38.66 p95=48.11 p99=78.17 max=176.95",
+        "2026-12-25T10:01:32.6224624Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P329",
+      "id": 51763792184,
+      "job": 160024864659,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:34:25.6796309Z # tests 15",
+        "2026-12-25T09:34:25.6810144Z # pass 15",
+        "2026-12-25T09:35:10.7834258Z ============================= 373 passed in 16.65s =============================",
+        "2026-12-25T10:11:29.7646456Z ======================= 718 passed in 2174.52s (0:36:14) =======================",
+        "2026-12-25T10:12:26.3593104Z ============================= 94 passed in 52.15s ==============================",
+        "2026-12-25T10:13:41.1610069Z engine 10k lookups (cold cache): n=10000 mean=2.66ms p50=1.86 p90=5.26 p95=6.80 p99=11.54 max=754.29",
+        "2026-12-25T10:13:41.1613603Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=32.81ms p50=26.90 p90=56.51 p95=72.05 p99=126.41 max=244.50",
+        "2026-12-25T10:13:41.1634301Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P330",
+      "id": 51764137544,
+      "job": 160025968239,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:37:07.3088139Z # tests 15",
+        "2026-12-25T09:37:07.3088746Z # pass 15",
+        "2026-12-25T09:37:46.2313548Z ============================= 374 passed in 13.85s =============================",
+        "2026-12-25T10:07:30.2096301Z ======================= 718 passed in 1778.71s (0:29:38) =======================",
+        "2026-12-25T10:08:22.2253779Z ============================= 94 passed in 46.94s ==============================",
+        "2026-12-25T10:09:19.3653831Z engine 10k lookups (cold cache): n=10000 mean=2.09ms p50=1.37 p90=3.92 p95=5.17 p99=8.48 max=972.39",
+        "2026-12-25T10:09:19.3773888Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=24.04ms p50=20.34 p90=41.51 p95=51.53 p99=85.12 max=203.42",
+        "2026-12-25T10:09:19.3796676Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P331",
+      "id": 51764469952,
+      "job": 160027060292,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:40:07.5913145Z # tests 15",
+        "2026-12-25T09:40:07.5914096Z # pass 15",
+        "2026-12-25T09:40:51.9348722Z ============================= 375 passed in 13.57s =============================",
+        "2026-12-25T10:11:07.8354732Z ======================= 718 passed in 1811.98s (0:30:11) =======================",
+        "2026-12-25T10:11:58.7834219Z ============================= 94 passed in 47.08s ==============================",
+        "2026-12-25T10:13:00.2012796Z engine 10k lookups (cold cache): n=10000 mean=2.25ms p50=1.57 p90=4.49 p95=5.87 p99=9.56 max=699.55",
+        "2026-12-25T10:13:00.2146036Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=21.23ms p50=19.22 p90=34.51 p95=40.47 p99=59.00 max=80.36",
+        "2026-12-25T10:13:00.2161634Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P332",
+      "id": 51764786363,
+      "job": 160028070018,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:42:24.0931001Z # tests 15",
+        "2026-12-25T09:42:24.0951534Z # pass 15",
+        "2026-12-25T09:43:15.7047943Z ============================= 388 passed in 17.69s =============================",
+        "2026-12-25T10:21:41.3130094Z ======================= 718 passed in 2301.38s (0:38:21) =======================",
+        "2026-12-25T10:22:38.8505724Z ============================= 94 passed in 53.34s ==============================",
+        "2026-12-25T10:23:57.8601820Z engine 10k lookups (cold cache): n=10000 mean=2.76ms p50=1.98 p90=5.41 p95=6.90 p99=11.93 max=710.54",
+        "2026-12-25T10:23:57.8606771Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=35.24ms p50=29.50 p90=61.27 p95=77.06 p99=137.23 max=205.53",
+        "2026-12-25T10:23:57.8643315Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P333",
+      "id": 51765922529,
+      "job": 160031718575,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:51:32.7548116Z # tests 15",
+        "2026-12-25T09:51:32.7548789Z # pass 15",
+        "2026-12-25T09:52:17.1581702Z ============================= 389 passed in 16.09s =============================",
+        "2026-12-25T10:27:53.6430424Z ======================= 718 passed in 2131.31s (0:35:31) =======================",
+        "2026-12-25T10:28:49.4779039Z ============================= 94 passed in 50.65s ==============================",
+        "2026-12-25T10:30:03.5808737Z engine 10k lookups (cold cache): n=10000 mean=2.74ms p50=1.84 p90=5.32 p95=7.02 p99=12.18 max=874.55",
+        "2026-12-25T10:30:03.5927716Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=29.73ms p50=25.73 p90=50.02 p95=62.41 p99=101.63 max=258.30",
+        "2026-12-25T10:30:03.6198820Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P334",
+      "id": 51766298605,
+      "job": 160032940816,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:54:37.8588107Z # tests 15",
+        "2026-12-25T09:54:37.8588816Z # pass 15",
+        "2026-12-25T09:55:24.0611835Z ============================= 393 passed in 15.90s =============================",
+        "2026-12-25T10:27:57.7544176Z ======================= 718 passed in 1948.94s (0:32:28) =======================",
+        "2026-12-25T10:28:51.2960249Z ============================= 94 passed in 48.79s ==============================",
+        "2026-12-25T10:29:56.4533923Z engine 10k lookups (cold cache): n=10000 mean=2.35ms p50=1.63 p90=4.49 p95=5.75 p99=9.49 max=871.05",
+        "2026-12-25T10:29:56.4651010Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=26.91ms p50=23.11 p90=45.21 p95=55.95 p99=96.53 max=231.79",
+        "2026-12-25T10:29:56.4786104Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    },
+    {
+      "rev": "P335",
+      "id": 51766846512,
+      "job": 160034740893,
+      "conclusion": "success",
+      "lines": [
+        "2026-12-25T09:59:21.3908098Z # tests 15",
+        "2026-12-25T09:59:21.3909210Z # pass 15",
+        "2026-12-25T10:00:13.7390304Z ============================= 402 passed in 18.21s =============================",
+        "2026-12-25T10:37:28.3880172Z ======================= 718 passed in 2230.32s (0:37:10) =======================",
+        "2026-12-25T10:38:25.1788654Z ============================= 94 passed in 52.68s ==============================",
+        "2026-12-25T10:39:42.3319181Z engine 10k lookups (cold cache): n=10000 mean=2.68ms p50=1.94 p90=5.24 p95=6.63 p99=11.31 max=681.09",
+        "2026-12-25T10:39:42.3323341Z HTTP 2k lookups, 16 concurrent, cold: n=2000 mean=34.17ms p50=29.11 p90=57.73 p95=73.15 p99=121.57 max=298.87",
+        "2026-12-25T10:39:42.3345028Z STRESS PASS (criteria: engine p95<50ms, HTTP cold p99<200ms, related p95<2000ms at 16 concurrent on a shared CI runner)"
+      ]
+    }
+  ],
+  "python_partition": {
+    "core": 402,
+    "offline_browser": 718,
+    "server_browser": 94
+  },
+  "worker_tests": 15,
+  "total_tests": 1229,
+  "restored_test_generated_screenshots": 46,
+  "protected_refs_unchanged": true,
+  "original_p328_build_cause_known": false
+}

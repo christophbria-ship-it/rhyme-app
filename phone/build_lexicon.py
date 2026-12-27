@@ -65,7 +65,13 @@ def build(out, info):
                         src, dst = int(pair[:2],16),int(pair[2:],16)
                         if target in sets and src and dst and words[src-1].lower()==word:
                             opposites.append(sets[target][0][dst-1])
-                    senses.append([part,gloss,[w for w in words if w.lower()!=word],opposites])
+                    example_suffix = re.search(r'(?:; "[^"]+")+$', gloss)
+                    examples = re.findall(r'"([^"]+)"', example_suffix[0]) if example_suffix else []
+                    definition = gloss[:example_suffix.start()] if example_suffix else gloss
+                    sense = [part, definition, [w for w in words if w.lower() != word], opposites]
+                    if examples:
+                        sense.append(examples)
+                    senses.append(sense)
     for prefix, entries in shards.items():
         if prefix.isalpha():
             (dest / (prefix+'.json')).write_text(json.dumps(entries,separators=(',',':')))
@@ -85,8 +91,11 @@ def build(out, info):
     for mood, seed in moods.items():
         terms = set(seed.split())
         for word in list(terms):
-            for _, gloss, synonyms, _ in shards[word[0]].get(word, []):
-                if re.search(r'\b'+mood.lower()+r'\b',gloss.lower()):
+            for _, gloss, synonyms, _, *rest in shards[word[0]].get(word, []):
+                # Preserve the exact prior sentiment indexing input after
+                # separating the source examples for accessible display.
+                full_gloss = gloss + (''.join('; "' + example + '"' for example in rest[0]) if rest else '')
+                if re.search(r'\b'+mood.lower()+r'\b',full_gloss.lower()):
                     terms.update(t.lower() for t in synonyms if t.lower() in info)
         index[mood] = sorted(terms)
     (out / 'feelings.json').write_text(json.dumps(index))

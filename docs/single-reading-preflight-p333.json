@@ -1,0 +1,49 @@
+{
+  "origin": "https://github.com/christophbria-ship-it/rhyme-app.git",
+  "branch": "development/songwriter-acceptance-20261214",
+  "dirty": "",
+  "head": "8a2620320d4e2cda940987a65b664c5deed254b8",
+  "tree": "fb132cb096acbd0f58f0973b458ced8c7fe2790f",
+  "remote": {
+    "refs/heads/development/songwriter-acceptance-20261214": "8a2620320d4e2cda940987a65b664c5deed254b8",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "checked": 435,
+  "open": 74,
+  "queue": 227,
+  "requirement": "10.4 / 10.3 / 16.4",
+  "queue_action": "Revisit highest-impact remaining compact startup/search performance, check prior experiments before choosing a genuinely distinct reproducible mechanism.",
+  "open_target_ids": [
+    "10.4",
+    "10.3",
+    "16.4"
+  ],
+  "inspected": [
+    {
+      "path": "phone/static/api-shim.js",
+      "tracked": true,
+      "bytes": 70794,
+      "sha256": "a5151d51100a4f41b8f560d0f34fa233f3b7f7e770c729b0ad6721a518060069"
+    },
+    {
+      "path": "docs/development-checkpoint.md",
+      "tracked": true,
+      "bytes": 120635,
+      "sha256": "1cdce1caf60bf93c06c49a3c492b06f7a75b3674420ca2aec21d80c00d297ed5"
+    }
+  ],
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  }
+}

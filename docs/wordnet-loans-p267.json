@@ -1,0 +1,99 @@
+{
+  "baseline": "30ec3e8c1900ca922af843e6b304777a0226dbd3",
+  "before_count": 251499,
+  "after_count": 251501,
+  "removed": [],
+  "changed_existing": [],
+  "eligible_missing_nonhyphenated_positive_historical_counts": {
+    "balagan": 219,
+    "oyabun": 175
+  },
+  "admitted": {
+    "balagan": {
+      "syl": 3,
+      "freq": 0.0,
+      "conf": "dict",
+      "pos": [
+        "n"
+      ],
+      "pos_inferred": false,
+      "segs": [
+        [
+          [
+            "N"
+          ]
+        ]
+      ],
+      "len": 7,
+      "prons": [
+        "B AA0 L AA0 G AA1 N"
+      ]
+    },
+    "oyabun": {
+      "syl": 3,
+      "freq": 0.0,
+      "conf": "dict",
+      "pos": [
+        "n"
+      ],
+      "pos_inferred": false,
+      "segs": [
+        [
+          [],
+          [
+            "B"
+          ],
+          [
+            "N"
+          ]
+        ],
+        [
+          [
+            "Y"
+          ],
+          [
+            "B"
+          ],
+          [
+            "N"
+          ]
+        ]
+      ],
+      "len": 6,
+      "prons": [
+        "OY1 AH0 B UH2 N",
+        "OW1 Y AH0 B UH2 N"
+      ]
+    }
+  },
+  "sources": {
+    "balagan": {
+      "pronunciation": "https://jel.jewish-languages.org/words/41",
+      "corroboration": "https://www.chabad.org/library/article_cdo/aid/4083146/jewish/What-Is-the-Meaning-of-Balagan.htm",
+      "stress_corroboration": "https://roa.rutgers.edu/content/article/files/1375_itsik_pariente_1.pdf#page=3",
+      "scope": "Documented Jewish English variant, final stress; not a claim all English speakers pronounce it this way."
+    },
+    "oyabun": {
+      "pronunciation": "https://www.routledge.com/The-Routledge-Dictionary-of-Pronunciation-for-Current-English-2nd-Edition/Upton-Kretzschmar-Jr/p/book/9781138125667",
+      "entry_evidence": "https://ebis.waterboard.lk/documentation/agmdoc/Nilmini/Data_I/Desktop%20Data/Prounounciation%20Dic%202.pdf#page=984",
+      "meaning_corroboration": "https://www.wordwebonline.com/en/OYABUN",
+      "scope": "Two American English readings from published dictionary entry, primary and secondary stress retained; not guessed from Japanese spelling."
+    }
+  },
+  "strict_delta": [
+    {
+      "word": "quran",
+      "before": 63,
+      "after": 64,
+      "added": [
+        "balagan"
+      ],
+      "removed": []
+    }
+  ],
+  "verification": {
+    "static": 24,
+    "core": 334,
+    "initial_failure": "P202 historic expected quran count 63 vs 64. Before/after full comparison of all 57 retained prior sets except exactly balagan addition; explicit delta applied without changing historical baseline. P250 exact echo arrays all unchanged from prior delta."
+  }
+}

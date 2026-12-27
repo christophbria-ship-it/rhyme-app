@@ -1,0 +1,5762 @@
+[
+  {
+    "pair": 1,
+    "width": 360,
+    "format": "primary",
+    "variant": "baseline",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 60.30000000074506,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 37.69999999925494,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 78.20000000111759,
+        "count": 526,
+        "sha256": "430047abbaaceba6a3ff9f4391082a7abb36a60d3ff1a59f4ff48dcf214658d5",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 61.20000000111759,
+        "count": 526,
+        "sha256": "a7ac8085786a7da843ca9eabfba2fe6b66b5a8e2e229d0bf5053e1f9bd410dbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 169.80000000074506,
+        "count": 347,
+        "sha256": "e070097cc1e202a73e3b962882cf924bed6cafa59f411896fb239cea40c19c81",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 71.89999999850988,
+        "count": 600,
+        "sha256": "a568ffeeb352b12b0f6ed775244529feffb126691b9961f07b6104d169a8e935",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 189.69999999925494,
+        "count": 1968,
+        "sha256": "26ee37a5d0ab92b04ced70fcecffb9df36860a5f8c3d70422806e65d6b693121",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 3,
+        "count": 6,
+        "sha256": "f9600b87f67015f81a260f1b9eeebf6432b9f52ea6725911016ba24f7f0b3756",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 13.099999999627471,
+        "count": 13,
+        "sha256": "008684e4c5cdbdf686828496a49c5464268852c3e6cbe9df3084f276c98ac750",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 254.5,
+        "count": 2,
+        "sha256": "e25c07e765f5e243c2599c91b7b9448b2f5e7ce2728aaa443154987bd7e00201",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 31,
+        "count": 153,
+        "sha256": "a648dfe4ba26e2f1cf3a475d8a6c66bca13204ba3df479ec355172f8b7a51e90",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 49.899999998509884,
+        "count": 171,
+        "sha256": "003c0840ffc12ce123b3901bc32387fda357e81fb89bd7955353832001e835e2",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 66.90000000037253,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 11.400000000372529,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 9.799999998882413,
+        "count": 1,
+        "sha256": "1d18f00dbfaab4011143c00f08139e6417017fc7205f5d1db1d7959d73d20de3",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 306.5,
+        "count": 160,
+        "sha256": "0f7e5433f14ffc0b8bcf1b4bb9f87fc51cd28356a7d6883ef32d9fa27a4cad84",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 63.90000000037253,
+        "count": 6,
+        "sha256": "2a3cc34905be8d2dc91be0aee14097482303f948d0f08cc074d90135f3487eb8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 204.19999999925494,
+        "count": 24,
+        "sha256": "4a96971b46928d8e5793b6839de534fc42ce7957d5d8dff823ea7a531d596e2b",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 51.59999999962747,
+        "count": 376,
+        "sha256": "c8432e33bf5f36e48c81f9047c1a816d06684e5105948cd041ab8a84660fcfc0",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 110.10000000149012,
+        "count": 386,
+        "sha256": "4cd32d08ddd400834e2d02afc1554a1f2b4daaf574b77487edbc471a228258fc",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 83,
+        "count": 141,
+        "sha256": "f6a624182f79fc6de909c4c5412b60ad940eb16e549c186b07df45dfa4b86448",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 41.90000000037253,
+        "count": 204,
+        "sha256": "feef106240aedaae2e3b060dd116ca531b6e98ca13d52ac8aa43c9e3d6626ff1",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 8.700000001117587,
+        "count": 28,
+        "sha256": "14e02930f0624041bf3d61871a46bfbab8e71430aed3c85caae0cfbb2920f775",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 300.40000000037253,
+        "count": 867,
+        "sha256": "d5d7d173c6abdcf3d27cf253dacbd117a3a94b3c88ee3eb2b1ea4bfe4200b416",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 38.5,
+        "count": 27,
+        "sha256": "e5ea0dab4f409e4695e7c312f9f2f4b8bcde347bf8682793ed70c19f7bfb2925",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 48.5,
+        "count": 180,
+        "sha256": "278494d40797f294230d06a9b6fc9dcbacd48e641c36da0593199c5821beaaa5",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 402.40000000037253,
+        "count": 2022,
+        "sha256": "2f2fc29f5357ac8e7144af7ddd42c5345e4fab7f51946f620580c2014b627327",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 8.099999999627471,
+        "count": 63,
+        "sha256": "fe3dc3650ae780bbf68e6fac485024aec32b7618684bb2811c56ec68164df750",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 4.100000001490116,
+        "count": 30,
+        "sha256": "f489fe8d6a99eb6d5b3c9030438374abcdc27d1074237142e0b371bc605f3764",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 9.399999998509884,
+        "count": 105,
+        "sha256": "c67b6ed2e0b7f17f4c6c4685d28726b4e3943033316a986af19e80825ab4bb14",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 624.0999999996275,
+        "count": 3552,
+        "sha256": "9c448cdb9d0038e1b9c80b614486141724556694202f52ddbf54840c51bca7dc",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 3999.60000000149,
+        "count": 1814,
+        "sha256": "6e869ea887f99ae9d0a96b53fcb8904259dac797d9cd4bc7181e419bcdcdd0e4",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 5.699999999254942,
+        "count": 27,
+        "sha256": "f0a266b0453ca118a6028678a3b4bb5039b4048a0325f7127e132e483c761e18",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 188.69999999925494,
+        "count": 1281,
+        "sha256": "cd8262da047abf12cf03edf4939461233091cc2be801c4c1ca7ae7a38b473b15",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 395.2999999988824,
+        "count": 165,
+        "sha256": "1405fb73d2c4dbdc373070ab0de89dbb083d717403b5bf2144fa8a49ffa43bbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 527.0999999996275,
+        "count": 3812,
+        "sha256": "146ca10859d98271a9b57908130b5c2e74d193e689b8a0d57b915912c54eb28f",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 65.5,
+        "count": 450,
+        "sha256": "66acc20a9aac89c4f0eae6eb80fc43181c8be3f592f1dd37f74c4f580f2c61ab",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 43,
+        "count": 10,
+        "sha256": "1cc04026b8d83b32f175fed9cfe5530862e3f123225d5feba6b54fb0ff1cb86b",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 988.8000000007451,
+        "count": 5435,
+        "sha256": "29654ba1db1b446da03eb933b703c9e146267a481919b35665dd6498d010d599",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 6.900000000372529,
+        "count": 2,
+        "sha256": "6be1cca548021e8734661db3b30ce35ed53ba3d8b51e6387f42e4b9e7330342c",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 311.30000000074506,
+        "count": 1801,
+        "sha256": "a6bbaab7702f9de1148e9abf06f3bfccd15a20161c389b98b95ab75de30040ce",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 1,
+    "width": 360,
+    "format": "primary",
+    "variant": "candidate",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 50.90000000037253,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 28.09999999962747,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 60.59999999962747,
+        "count": 526,
+        "sha256": "430047abbaaceba6a3ff9f4391082a7abb36a60d3ff1a59f4ff48dcf214658d5",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 58.5,
+        "count": 526,
+        "sha256": "a7ac8085786a7da843ca9eabfba2fe6b66b5a8e2e229d0bf5053e1f9bd410dbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 103.90000000037253,
+        "count": 347,
+        "sha256": "e070097cc1e202a73e3b962882cf924bed6cafa59f411896fb239cea40c19c81",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 145.69999999925494,
+        "count": 600,
+        "sha256": "a568ffeeb352b12b0f6ed775244529feffb126691b9961f07b6104d169a8e935",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 159.7999999988824,
+        "count": 1968,
+        "sha256": "26ee37a5d0ab92b04ced70fcecffb9df36860a5f8c3d70422806e65d6b693121",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 2.599999999627471,
+        "count": 6,
+        "sha256": "f9600b87f67015f81a260f1b9eeebf6432b9f52ea6725911016ba24f7f0b3756",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 9.300000000745058,
+        "count": 13,
+        "sha256": "008684e4c5cdbdf686828496a49c5464268852c3e6cbe9df3084f276c98ac750",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 68,
+        "count": 2,
+        "sha256": "e25c07e765f5e243c2599c91b7b9448b2f5e7ce2728aaa443154987bd7e00201",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 10,
+        "count": 153,
+        "sha256": "a648dfe4ba26e2f1cf3a475d8a6c66bca13204ba3df479ec355172f8b7a51e90",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 27.700000001117587,
+        "count": 171,
+        "sha256": "003c0840ffc12ce123b3901bc32387fda357e81fb89bd7955353832001e835e2",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 25.200000001117587,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 1.599999999627471,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 6,
+        "count": 1,
+        "sha256": "1d18f00dbfaab4011143c00f08139e6417017fc7205f5d1db1d7959d73d20de3",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 23.40000000037253,
+        "count": 160,
+        "sha256": "0f7e5433f14ffc0b8bcf1b4bb9f87fc51cd28356a7d6883ef32d9fa27a4cad84",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 21.799999998882413,
+        "count": 6,
+        "sha256": "2a3cc34905be8d2dc91be0aee14097482303f948d0f08cc074d90135f3487eb8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 182.30000000074506,
+        "count": 24,
+        "sha256": "4a96971b46928d8e5793b6839de534fc42ce7957d5d8dff823ea7a531d596e2b",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 36.09999999962747,
+        "count": 376,
+        "sha256": "c8432e33bf5f36e48c81f9047c1a816d06684e5105948cd041ab8a84660fcfc0",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 74,
+        "count": 386,
+        "sha256": "4cd32d08ddd400834e2d02afc1554a1f2b4daaf574b77487edbc471a228258fc",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 62.70000000111759,
+        "count": 141,
+        "sha256": "f6a624182f79fc6de909c4c5412b60ad940eb16e549c186b07df45dfa4b86448",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 31,
+        "count": 204,
+        "sha256": "feef106240aedaae2e3b060dd116ca531b6e98ca13d52ac8aa43c9e3d6626ff1",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 52.69999999925494,
+        "count": 28,
+        "sha256": "14e02930f0624041bf3d61871a46bfbab8e71430aed3c85caae0cfbb2920f775",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 531.7999999988824,
+        "count": 867,
+        "sha256": "d5d7d173c6abdcf3d27cf253dacbd117a3a94b3c88ee3eb2b1ea4bfe4200b416",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 38.79999999888241,
+        "count": 27,
+        "sha256": "e5ea0dab4f409e4695e7c312f9f2f4b8bcde347bf8682793ed70c19f7bfb2925",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 39.19999999925494,
+        "count": 180,
+        "sha256": "278494d40797f294230d06a9b6fc9dcbacd48e641c36da0593199c5821beaaa5",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 370.19999999925494,
+        "count": 2022,
+        "sha256": "2f2fc29f5357ac8e7144af7ddd42c5345e4fab7f51946f620580c2014b627327",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 8.300000000745058,
+        "count": 63,
+        "sha256": "fe3dc3650ae780bbf68e6fac485024aec32b7618684bb2811c56ec68164df750",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 3.5,
+        "count": 30,
+        "sha256": "f489fe8d6a99eb6d5b3c9030438374abcdc27d1074237142e0b371bc605f3764",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 9.700000001117587,
+        "count": 105,
+        "sha256": "c67b6ed2e0b7f17f4c6c4685d28726b4e3943033316a986af19e80825ab4bb14",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 382.80000000074506,
+        "count": 3552,
+        "sha256": "9c448cdb9d0038e1b9c80b614486141724556694202f52ddbf54840c51bca7dc",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 2184.60000000149,
+        "count": 1814,
+        "sha256": "6e869ea887f99ae9d0a96b53fcb8904259dac797d9cd4bc7181e419bcdcdd0e4",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 6.599999999627471,
+        "count": 27,
+        "sha256": "f0a266b0453ca118a6028678a3b4bb5039b4048a0325f7127e132e483c761e18",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 136.59999999962747,
+        "count": 1281,
+        "sha256": "cd8262da047abf12cf03edf4939461233091cc2be801c4c1ca7ae7a38b473b15",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 227.30000000074506,
+        "count": 165,
+        "sha256": "1405fb73d2c4dbdc373070ab0de89dbb083d717403b5bf2144fa8a49ffa43bbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 311.40000000037253,
+        "count": 3812,
+        "sha256": "146ca10859d98271a9b57908130b5c2e74d193e689b8a0d57b915912c54eb28f",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 32.59999999962747,
+        "count": 450,
+        "sha256": "66acc20a9aac89c4f0eae6eb80fc43181c8be3f592f1dd37f74c4f580f2c61ab",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 30.200000001117587,
+        "count": 10,
+        "sha256": "1cc04026b8d83b32f175fed9cfe5530862e3f123225d5feba6b54fb0ff1cb86b",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 642.7000000011176,
+        "count": 5435,
+        "sha256": "29654ba1db1b446da03eb933b703c9e146267a481919b35665dd6498d010d599",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 5.899999998509884,
+        "count": 2,
+        "sha256": "6be1cca548021e8734661db3b30ce35ed53ba3d8b51e6387f42e4b9e7330342c",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 194.09999999962747,
+        "count": 1801,
+        "sha256": "a6bbaab7702f9de1148e9abf06f3bfccd15a20161c389b98b95ab75de30040ce",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 1,
+    "width": 360,
+    "format": "phone/",
+    "variant": "baseline",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 47.79999999888241,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 27,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 48.5,
+        "count": 526,
+        "sha256": "dec2f34e92b62a950d8d2a9157e66c42b82a5ce035c55f07713947a55e1c2a07",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 45.09999999962747,
+        "count": 526,
+        "sha256": "0dfda1b04def38f4d2485fef766e69b53944a8bfbf8bdf510d3f2a29fd7b077c",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 72.40000000037253,
+        "count": 347,
+        "sha256": "5de0eeeb564b28e97107f4d0ff4e4548034551df626afdf11bdb7dbf43c682d5",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 37.59999999962747,
+        "count": 600,
+        "sha256": "d7ce81546f0564f41e8457643753a7118d210d9f2b7e15607e0d8bc4097e5faf",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 152,
+        "count": 1968,
+        "sha256": "b3edcbfc6bd17415bfd01a578d4ddee1c79b4bd0389c7829fbc4519d3f3c75e9",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 3,
+        "count": 6,
+        "sha256": "b37c1959a26ba100d3be4fce58ee740e0a9b88841e80a7549783097201d3fa8b",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 5.5,
+        "count": 13,
+        "sha256": "b8a3b757d43dd14df0f0109c883aa33876851ba01ca3d755b52b89aa7f8213ae",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 105.80000000074506,
+        "count": 2,
+        "sha256": "b31399c503bc39ef1309623153c5546bb1836f11ed7fa4b874a37233d795bc87",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 10.400000000372529,
+        "count": 153,
+        "sha256": "03553bc29d41f97b3621f7661b474ddc58218ee2fad3c5d80407d21f3a16afae",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 28.299999998882413,
+        "count": 171,
+        "sha256": "562b3366f15a854c0f2299e43f38c53df1db8f1be2f569e9e728b84513e35eae",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 29.700000001117587,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 1.900000000372529,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 4.700000001117587,
+        "count": 1,
+        "sha256": "2068523ff167e94dfa6428d580f71f67f2c9034381927421c3b0433dcf18e8c9",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 23.699999999254942,
+        "count": 160,
+        "sha256": "007bc1e36e9dcf7ff2e4c932a7509bc4c49ff0bd4fdb274c04cb06fef25edf61",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 22.90000000037253,
+        "count": 6,
+        "sha256": "654c97e43f53918ac3cbb235e52291b2e78fdf7ad78edbe1b2086757892fe842",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 127.30000000074506,
+        "count": 24,
+        "sha256": "afd2990058c973a1879fee7fd48999b3d2557cf0e68708c779075fc3e0cc7fd8",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 32.90000000037253,
+        "count": 376,
+        "sha256": "3820032b398a59a839e59559f36675028c3620cf36c34bb3ee62824656db6c79",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 81.89999999850988,
+        "count": 386,
+        "sha256": "0bb8f12a088aa517b1d1e304aabbfdda6c737fea2e172ec791ba3a810d156ebf",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 66.69999999925494,
+        "count": 141,
+        "sha256": "ac1224c55638161b5d1bf3886ef8967c1f8f23ec3d2c16bc5db7bf3b9230ab35",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 34.09999999962747,
+        "count": 204,
+        "sha256": "567a439e3fb5deb22804ed5ecd046011e753a209fabffb8722ff2d8cefedb8cd",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 26.199999999254942,
+        "count": 28,
+        "sha256": "75f7fe0f84ef6bdb04a1e0a44fd43e89b2ddf62e6643edf84533384839f25471",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 284.30000000074506,
+        "count": 867,
+        "sha256": "ad385a243c2471c5bb6abc28b139da52c01467df40abc2f8b0131bf4caee48b7",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 32.80000000074506,
+        "count": 27,
+        "sha256": "f8816675a3cddd9c4c54ca2ee50baa18f29e000be45ed2bf2c767d1f370eb2d6",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 55.29999999888241,
+        "count": 180,
+        "sha256": "59c67fa2c368b600eabc3bed3afaea2efe68dfbc4d971614bbc84db1c1e02324",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 308.80000000074506,
+        "count": 2022,
+        "sha256": "5ff6201b1c2227c646e8a00f2efd89ac3ef28dcc144068382261972ac8b85b5f",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 9.099999999627471,
+        "count": 63,
+        "sha256": "b38ac0ef262c6dc537da19b2c7025bd831a34f45e0f72c7581eb6602dfb41cf8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 3.699999999254942,
+        "count": 30,
+        "sha256": "2e1779d9069611e70dff09d67c2a3a87bee3e5569f14942b4737a26159f429a3",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 8.099999999627471,
+        "count": 105,
+        "sha256": "cc64b54f18078e2913471ebf0e3d6f67ba372bffe4ebdbdbc22d63dca8c50d47",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 407.7000000011176,
+        "count": 3552,
+        "sha256": "ce7a6804ffe0651e9e698a16171167d6396a99e78017a35a660cb4ead9680af5",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 1973.5,
+        "count": 1814,
+        "sha256": "1721472d5572c561469dbf62e0dbdb79424344e244415bfba04a4a196f6d8ac2",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 8.099999999627471,
+        "count": 27,
+        "sha256": "e7bcb60843a5697b3f4dc735ca008f2f79f102e2967a98d94adb17f3302e1ec9",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 178.30000000074506,
+        "count": 1281,
+        "sha256": "e1710db572bf8cc21a3cf1315a74a854c26d82e75d19eea3240e550f16d78bb7",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 269.69999999925494,
+        "count": 165,
+        "sha256": "48bcda1aead8f3e60a5b66e8d99ff8f1ba16e8ad0043738bf189cb0e137f7799",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 668.9000000003725,
+        "count": 3812,
+        "sha256": "8c9514a7ddcb86c31b63b9aa7eb3ca03d20de7bd05f5ac56ea285dc44f28f394",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 1306.7999999988824,
+        "count": 450,
+        "sha256": "73498c5609a6d9db11a34a1583df9289de6808a6ba4e16c848fc33ac5c0c83ca",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 31.299999998882413,
+        "count": 10,
+        "sha256": "92cd2f1fa7601fde3b4b21a9becf4a5952a1f2327090e1f9952ac41e28e97b0f",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 683.5,
+        "count": 5435,
+        "sha256": "bf5d88ca91f4a6165ff082a17d650af3959f70a539ccf24e417521c835cec25d",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 29.200000001117587,
+        "count": 2,
+        "sha256": "8809a5c7abe7e048486bce8025f2f9241d8e69eb2c868bd31f45076b7ec50f5e",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 129.30000000074506,
+        "count": 1801,
+        "sha256": "0c08c7cbd59f9621fdbb9ff7486b873a07e195202aabc604bbb7bc61b20fd44b",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 1,
+    "width": 360,
+    "format": "phone/",
+    "variant": "candidate",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 56.100000001490116,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 30.40000000037253,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 56.29999999888241,
+        "count": 526,
+        "sha256": "dec2f34e92b62a950d8d2a9157e66c42b82a5ce035c55f07713947a55e1c2a07",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 51.90000000037253,
+        "count": 526,
+        "sha256": "0dfda1b04def38f4d2485fef766e69b53944a8bfbf8bdf510d3f2a29fd7b077c",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 53.09999999962747,
+        "count": 347,
+        "sha256": "5de0eeeb564b28e97107f4d0ff4e4548034551df626afdf11bdb7dbf43c682d5",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 42.90000000037253,
+        "count": 600,
+        "sha256": "d7ce81546f0564f41e8457643753a7118d210d9f2b7e15607e0d8bc4097e5faf",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 160.40000000037253,
+        "count": 1968,
+        "sha256": "b3edcbfc6bd17415bfd01a578d4ddee1c79b4bd0389c7829fbc4519d3f3c75e9",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 11.199999999254942,
+        "count": 6,
+        "sha256": "b37c1959a26ba100d3be4fce58ee740e0a9b88841e80a7549783097201d3fa8b",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 14.400000000372529,
+        "count": 13,
+        "sha256": "b8a3b757d43dd14df0f0109c883aa33876851ba01ca3d755b52b89aa7f8213ae",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 157.40000000037253,
+        "count": 2,
+        "sha256": "b31399c503bc39ef1309623153c5546bb1836f11ed7fa4b874a37233d795bc87",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 11.400000000372529,
+        "count": 153,
+        "sha256": "03553bc29d41f97b3621f7661b474ddc58218ee2fad3c5d80407d21f3a16afae",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 39.399999998509884,
+        "count": 171,
+        "sha256": "562b3366f15a854c0f2299e43f38c53df1db8f1be2f569e9e728b84513e35eae",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 29.800000000745058,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 7.599999999627471,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 10.099999999627471,
+        "count": 1,
+        "sha256": "2068523ff167e94dfa6428d580f71f67f2c9034381927421c3b0433dcf18e8c9",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 29.40000000037253,
+        "count": 160,
+        "sha256": "007bc1e36e9dcf7ff2e4c932a7509bc4c49ff0bd4fdb274c04cb06fef25edf61",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 33.40000000037253,
+        "count": 6,
+        "sha256": "654c97e43f53918ac3cbb235e52291b2e78fdf7ad78edbe1b2086757892fe842",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 222.5,
+        "count": 24,
+        "sha256": "afd2990058c973a1879fee7fd48999b3d2557cf0e68708c779075fc3e0cc7fd8",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 41.5,
+        "count": 376,
+        "sha256": "3820032b398a59a839e59559f36675028c3620cf36c34bb3ee62824656db6c79",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 103.59999999962747,
+        "count": 386,
+        "sha256": "0bb8f12a088aa517b1d1e304aabbfdda6c737fea2e172ec791ba3a810d156ebf",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 77.39999999850988,
+        "count": 141,
+        "sha256": "ac1224c55638161b5d1bf3886ef8967c1f8f23ec3d2c16bc5db7bf3b9230ab35",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 54,
+        "count": 204,
+        "sha256": "567a439e3fb5deb22804ed5ecd046011e753a209fabffb8722ff2d8cefedb8cd",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 16.800000000745058,
+        "count": 28,
+        "sha256": "75f7fe0f84ef6bdb04a1e0a44fd43e89b2ddf62e6643edf84533384839f25471",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 268.09999999962747,
+        "count": 867,
+        "sha256": "ad385a243c2471c5bb6abc28b139da52c01467df40abc2f8b0131bf4caee48b7",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 65.19999999925494,
+        "count": 27,
+        "sha256": "f8816675a3cddd9c4c54ca2ee50baa18f29e000be45ed2bf2c767d1f370eb2d6",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 41.90000000037253,
+        "count": 180,
+        "sha256": "59c67fa2c368b600eabc3bed3afaea2efe68dfbc4d971614bbc84db1c1e02324",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 360.2000000011176,
+        "count": 2022,
+        "sha256": "5ff6201b1c2227c646e8a00f2efd89ac3ef28dcc144068382261972ac8b85b5f",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 9.800000000745058,
+        "count": 63,
+        "sha256": "b38ac0ef262c6dc537da19b2c7025bd831a34f45e0f72c7581eb6602dfb41cf8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 3,
+        "count": 30,
+        "sha256": "2e1779d9069611e70dff09d67c2a3a87bee3e5569f14942b4737a26159f429a3",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 11,
+        "count": 105,
+        "sha256": "cc64b54f18078e2913471ebf0e3d6f67ba372bffe4ebdbdbc22d63dca8c50d47",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 731.4000000003725,
+        "count": 3552,
+        "sha256": "ce7a6804ffe0651e9e698a16171167d6396a99e78017a35a660cb4ead9680af5",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 2313.9000000003725,
+        "count": 1814,
+        "sha256": "1721472d5572c561469dbf62e0dbdb79424344e244415bfba04a4a196f6d8ac2",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 8.599999999627471,
+        "count": 27,
+        "sha256": "e7bcb60843a5697b3f4dc735ca008f2f79f102e2967a98d94adb17f3302e1ec9",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 138,
+        "count": 1281,
+        "sha256": "e1710db572bf8cc21a3cf1315a74a854c26d82e75d19eea3240e550f16d78bb7",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 253.09999999962747,
+        "count": 165,
+        "sha256": "48bcda1aead8f3e60a5b66e8d99ff8f1ba16e8ad0043738bf189cb0e137f7799",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 440.7999999988824,
+        "count": 3812,
+        "sha256": "8c9514a7ddcb86c31b63b9aa7eb3ca03d20de7bd05f5ac56ea285dc44f28f394",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 968.8000000007451,
+        "count": 450,
+        "sha256": "73498c5609a6d9db11a34a1583df9289de6808a6ba4e16c848fc33ac5c0c83ca",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 37.70000000111759,
+        "count": 10,
+        "sha256": "92cd2f1fa7601fde3b4b21a9becf4a5952a1f2327090e1f9952ac41e28e97b0f",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 594.4000000003725,
+        "count": 5435,
+        "sha256": "bf5d88ca91f4a6165ff082a17d650af3959f70a539ccf24e417521c835cec25d",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 2,
+        "count": 2,
+        "sha256": "8809a5c7abe7e048486bce8025f2f9241d8e69eb2c868bd31f45076b7ec50f5e",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 222.90000000037253,
+        "count": 1801,
+        "sha256": "0c08c7cbd59f9621fdbb9ff7486b873a07e195202aabc604bbb7bc61b20fd44b",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "width": 360,
+    "format": "primary",
+    "variant": "candidate",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 46.80000000074506,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 26.199999999254942,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 52.899999998509884,
+        "count": 526,
+        "sha256": "430047abbaaceba6a3ff9f4391082a7abb36a60d3ff1a59f4ff48dcf214658d5",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 69.5,
+        "count": 526,
+        "sha256": "a7ac8085786a7da843ca9eabfba2fe6b66b5a8e2e229d0bf5053e1f9bd410dbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 73.19999999925494,
+        "count": 347,
+        "sha256": "e070097cc1e202a73e3b962882cf924bed6cafa59f411896fb239cea40c19c81",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 105.30000000074506,
+        "count": 600,
+        "sha256": "a568ffeeb352b12b0f6ed775244529feffb126691b9961f07b6104d169a8e935",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 136.19999999925494,
+        "count": 1968,
+        "sha256": "26ee37a5d0ab92b04ced70fcecffb9df36860a5f8c3d70422806e65d6b693121",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 2.5,
+        "count": 6,
+        "sha256": "f9600b87f67015f81a260f1b9eeebf6432b9f52ea6725911016ba24f7f0b3756",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 10.400000000372529,
+        "count": 13,
+        "sha256": "008684e4c5cdbdf686828496a49c5464268852c3e6cbe9df3084f276c98ac750",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 64.40000000037253,
+        "count": 2,
+        "sha256": "e25c07e765f5e243c2599c91b7b9448b2f5e7ce2728aaa443154987bd7e00201",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 17,
+        "count": 153,
+        "sha256": "a648dfe4ba26e2f1cf3a475d8a6c66bca13204ba3df479ec355172f8b7a51e90",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 25.700000001117587,
+        "count": 171,
+        "sha256": "003c0840ffc12ce123b3901bc32387fda357e81fb89bd7955353832001e835e2",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 27.700000001117587,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 1.300000000745058,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 5.099999999627471,
+        "count": 1,
+        "sha256": "1d18f00dbfaab4011143c00f08139e6417017fc7205f5d1db1d7959d73d20de3",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 22.5,
+        "count": 160,
+        "sha256": "0f7e5433f14ffc0b8bcf1b4bb9f87fc51cd28356a7d6883ef32d9fa27a4cad84",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 50.5,
+        "count": 6,
+        "sha256": "2a3cc34905be8d2dc91be0aee14097482303f948d0f08cc074d90135f3487eb8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 168.30000000074506,
+        "count": 24,
+        "sha256": "4a96971b46928d8e5793b6839de534fc42ce7957d5d8dff823ea7a531d596e2b",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 39.30000000074506,
+        "count": 376,
+        "sha256": "c8432e33bf5f36e48c81f9047c1a816d06684e5105948cd041ab8a84660fcfc0",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 89.59999999962747,
+        "count": 386,
+        "sha256": "4cd32d08ddd400834e2d02afc1554a1f2b4daaf574b77487edbc471a228258fc",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 82.29999999888241,
+        "count": 141,
+        "sha256": "f6a624182f79fc6de909c4c5412b60ad940eb16e549c186b07df45dfa4b86448",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 39.69999999925494,
+        "count": 204,
+        "sha256": "feef106240aedaae2e3b060dd116ca531b6e98ca13d52ac8aa43c9e3d6626ff1",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 7.900000000372529,
+        "count": 28,
+        "sha256": "14e02930f0624041bf3d61871a46bfbab8e71430aed3c85caae0cfbb2920f775",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 235.10000000149012,
+        "count": 867,
+        "sha256": "d5d7d173c6abdcf3d27cf253dacbd117a3a94b3c88ee3eb2b1ea4bfe4200b416",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 34.80000000074506,
+        "count": 27,
+        "sha256": "e5ea0dab4f409e4695e7c312f9f2f4b8bcde347bf8682793ed70c19f7bfb2925",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 36.30000000074506,
+        "count": 180,
+        "sha256": "278494d40797f294230d06a9b6fc9dcbacd48e641c36da0593199c5821beaaa5",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 276.7999999988824,
+        "count": 2022,
+        "sha256": "2f2fc29f5357ac8e7144af7ddd42c5345e4fab7f51946f620580c2014b627327",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 5.300000000745058,
+        "count": 63,
+        "sha256": "fe3dc3650ae780bbf68e6fac485024aec32b7618684bb2811c56ec68164df750",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 3,
+        "count": 30,
+        "sha256": "f489fe8d6a99eb6d5b3c9030438374abcdc27d1074237142e0b371bc605f3764",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 7.300000000745058,
+        "count": 105,
+        "sha256": "c67b6ed2e0b7f17f4c6c4685d28726b4e3943033316a986af19e80825ab4bb14",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 435.7000000011176,
+        "count": 3552,
+        "sha256": "9c448cdb9d0038e1b9c80b614486141724556694202f52ddbf54840c51bca7dc",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 2244,
+        "count": 1814,
+        "sha256": "6e869ea887f99ae9d0a96b53fcb8904259dac797d9cd4bc7181e419bcdcdd0e4",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 5.199999999254942,
+        "count": 27,
+        "sha256": "f0a266b0453ca118a6028678a3b4bb5039b4048a0325f7127e132e483c761e18",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 173.7999999988824,
+        "count": 1281,
+        "sha256": "cd8262da047abf12cf03edf4939461233091cc2be801c4c1ca7ae7a38b473b15",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 223.69999999925494,
+        "count": 165,
+        "sha256": "1405fb73d2c4dbdc373070ab0de89dbb083d717403b5bf2144fa8a49ffa43bbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 319.69999999925494,
+        "count": 3812,
+        "sha256": "146ca10859d98271a9b57908130b5c2e74d193e689b8a0d57b915912c54eb28f",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 33.79999999888241,
+        "count": 450,
+        "sha256": "66acc20a9aac89c4f0eae6eb80fc43181c8be3f592f1dd37f74c4f580f2c61ab",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 31,
+        "count": 10,
+        "sha256": "1cc04026b8d83b32f175fed9cfe5530862e3f123225d5feba6b54fb0ff1cb86b",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 790.0999999996275,
+        "count": 5435,
+        "sha256": "29654ba1db1b446da03eb933b703c9e146267a481919b35665dd6498d010d599",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 9.800000000745058,
+        "count": 2,
+        "sha256": "6be1cca548021e8734661db3b30ce35ed53ba3d8b51e6387f42e4b9e7330342c",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 167,
+        "count": 1801,
+        "sha256": "a6bbaab7702f9de1148e9abf06f3bfccd15a20161c389b98b95ab75de30040ce",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "width": 360,
+    "format": "primary",
+    "variant": "baseline",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 64.40000000037253,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 22.09999999962747,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 61.19999999925494,
+        "count": 526,
+        "sha256": "430047abbaaceba6a3ff9f4391082a7abb36a60d3ff1a59f4ff48dcf214658d5",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 58.20000000111759,
+        "count": 526,
+        "sha256": "a7ac8085786a7da843ca9eabfba2fe6b66b5a8e2e229d0bf5053e1f9bd410dbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 82.90000000037253,
+        "count": 347,
+        "sha256": "e070097cc1e202a73e3b962882cf924bed6cafa59f411896fb239cea40c19c81",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 40.80000000074506,
+        "count": 600,
+        "sha256": "a568ffeeb352b12b0f6ed775244529feffb126691b9961f07b6104d169a8e935",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 157.90000000037253,
+        "count": 1968,
+        "sha256": "26ee37a5d0ab92b04ced70fcecffb9df36860a5f8c3d70422806e65d6b693121",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 2.5,
+        "count": 6,
+        "sha256": "f9600b87f67015f81a260f1b9eeebf6432b9f52ea6725911016ba24f7f0b3756",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 7.099999999627471,
+        "count": 13,
+        "sha256": "008684e4c5cdbdf686828496a49c5464268852c3e6cbe9df3084f276c98ac750",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 83.90000000037253,
+        "count": 2,
+        "sha256": "e25c07e765f5e243c2599c91b7b9448b2f5e7ce2728aaa443154987bd7e00201",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 12.699999999254942,
+        "count": 153,
+        "sha256": "a648dfe4ba26e2f1cf3a475d8a6c66bca13204ba3df479ec355172f8b7a51e90",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 28.700000001117587,
+        "count": 171,
+        "sha256": "003c0840ffc12ce123b3901bc32387fda357e81fb89bd7955353832001e835e2",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 36,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 3.199999999254942,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 5.599999999627471,
+        "count": 1,
+        "sha256": "1d18f00dbfaab4011143c00f08139e6417017fc7205f5d1db1d7959d73d20de3",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 29.09999999962747,
+        "count": 160,
+        "sha256": "0f7e5433f14ffc0b8bcf1b4bb9f87fc51cd28356a7d6883ef32d9fa27a4cad84",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 43.70000000111759,
+        "count": 6,
+        "sha256": "2a3cc34905be8d2dc91be0aee14097482303f948d0f08cc074d90135f3487eb8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 307.2999999988824,
+        "count": 24,
+        "sha256": "4a96971b46928d8e5793b6839de534fc42ce7957d5d8dff823ea7a531d596e2b",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 45.5,
+        "count": 376,
+        "sha256": "c8432e33bf5f36e48c81f9047c1a816d06684e5105948cd041ab8a84660fcfc0",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 81.19999999925494,
+        "count": 386,
+        "sha256": "4cd32d08ddd400834e2d02afc1554a1f2b4daaf574b77487edbc471a228258fc",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 89.90000000037253,
+        "count": 141,
+        "sha256": "f6a624182f79fc6de909c4c5412b60ad940eb16e549c186b07df45dfa4b86448",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 43.5,
+        "count": 204,
+        "sha256": "feef106240aedaae2e3b060dd116ca531b6e98ca13d52ac8aa43c9e3d6626ff1",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 1.5,
+        "count": 28,
+        "sha256": "14e02930f0624041bf3d61871a46bfbab8e71430aed3c85caae0cfbb2920f775",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 230.5,
+        "count": 867,
+        "sha256": "d5d7d173c6abdcf3d27cf253dacbd117a3a94b3c88ee3eb2b1ea4bfe4200b416",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 47.40000000037253,
+        "count": 27,
+        "sha256": "e5ea0dab4f409e4695e7c312f9f2f4b8bcde347bf8682793ed70c19f7bfb2925",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 68,
+        "count": 180,
+        "sha256": "278494d40797f294230d06a9b6fc9dcbacd48e641c36da0593199c5821beaaa5",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 392.19999999925494,
+        "count": 2022,
+        "sha256": "2f2fc29f5357ac8e7144af7ddd42c5345e4fab7f51946f620580c2014b627327",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 8.699999999254942,
+        "count": 63,
+        "sha256": "fe3dc3650ae780bbf68e6fac485024aec32b7618684bb2811c56ec68164df750",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 5.899999998509884,
+        "count": 30,
+        "sha256": "f489fe8d6a99eb6d5b3c9030438374abcdc27d1074237142e0b371bc605f3764",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 8.099999999627471,
+        "count": 105,
+        "sha256": "c67b6ed2e0b7f17f4c6c4685d28726b4e3943033316a986af19e80825ab4bb14",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 518.6999999992549,
+        "count": 3552,
+        "sha256": "9c448cdb9d0038e1b9c80b614486141724556694202f52ddbf54840c51bca7dc",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 2471.5,
+        "count": 1814,
+        "sha256": "6e869ea887f99ae9d0a96b53fcb8904259dac797d9cd4bc7181e419bcdcdd0e4",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 5.699999999254942,
+        "count": 27,
+        "sha256": "f0a266b0453ca118a6028678a3b4bb5039b4048a0325f7127e132e483c761e18",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 204.5,
+        "count": 1281,
+        "sha256": "cd8262da047abf12cf03edf4939461233091cc2be801c4c1ca7ae7a38b473b15",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 181.7000000011176,
+        "count": 165,
+        "sha256": "1405fb73d2c4dbdc373070ab0de89dbb083d717403b5bf2144fa8a49ffa43bbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 316.40000000037253,
+        "count": 3812,
+        "sha256": "146ca10859d98271a9b57908130b5c2e74d193e689b8a0d57b915912c54eb28f",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 30.59999999962747,
+        "count": 450,
+        "sha256": "66acc20a9aac89c4f0eae6eb80fc43181c8be3f592f1dd37f74c4f580f2c61ab",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 27.299999998882413,
+        "count": 10,
+        "sha256": "1cc04026b8d83b32f175fed9cfe5530862e3f123225d5feba6b54fb0ff1cb86b",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 773.7000000011176,
+        "count": 5435,
+        "sha256": "29654ba1db1b446da03eb933b703c9e146267a481919b35665dd6498d010d599",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 6.599999999627471,
+        "count": 2,
+        "sha256": "6be1cca548021e8734661db3b30ce35ed53ba3d8b51e6387f42e4b9e7330342c",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 299.19999999925494,
+        "count": 1801,
+        "sha256": "a6bbaab7702f9de1148e9abf06f3bfccd15a20161c389b98b95ab75de30040ce",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "width": 360,
+    "format": "phone/",
+    "variant": "candidate",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 50.70000000111759,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 32.09999999962747,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 77.40000000037253,
+        "count": 526,
+        "sha256": "dec2f34e92b62a950d8d2a9157e66c42b82a5ce035c55f07713947a55e1c2a07",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 45.69999999925494,
+        "count": 526,
+        "sha256": "0dfda1b04def38f4d2485fef766e69b53944a8bfbf8bdf510d3f2a29fd7b077c",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 68.20000000111759,
+        "count": 347,
+        "sha256": "5de0eeeb564b28e97107f4d0ff4e4548034551df626afdf11bdb7dbf43c682d5",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 53.30000000074506,
+        "count": 600,
+        "sha256": "d7ce81546f0564f41e8457643753a7118d210d9f2b7e15607e0d8bc4097e5faf",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 143.69999999925494,
+        "count": 1968,
+        "sha256": "b3edcbfc6bd17415bfd01a578d4ddee1c79b4bd0389c7829fbc4519d3f3c75e9",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 2.099999999627471,
+        "count": 6,
+        "sha256": "b37c1959a26ba100d3be4fce58ee740e0a9b88841e80a7549783097201d3fa8b",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 7,
+        "count": 13,
+        "sha256": "b8a3b757d43dd14df0f0109c883aa33876851ba01ca3d755b52b89aa7f8213ae",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 105.5,
+        "count": 2,
+        "sha256": "b31399c503bc39ef1309623153c5546bb1836f11ed7fa4b874a37233d795bc87",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 12.599999999627471,
+        "count": 153,
+        "sha256": "03553bc29d41f97b3621f7661b474ddc58218ee2fad3c5d80407d21f3a16afae",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 23,
+        "count": 171,
+        "sha256": "562b3366f15a854c0f2299e43f38c53df1db8f1be2f569e9e728b84513e35eae",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 28,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 0.7000000011175871,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 4.699999999254942,
+        "count": 1,
+        "sha256": "2068523ff167e94dfa6428d580f71f67f2c9034381927421c3b0433dcf18e8c9",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 24.299999998882413,
+        "count": 160,
+        "sha256": "007bc1e36e9dcf7ff2e4c932a7509bc4c49ff0bd4fdb274c04cb06fef25edf61",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 20.59999999962747,
+        "count": 6,
+        "sha256": "654c97e43f53918ac3cbb235e52291b2e78fdf7ad78edbe1b2086757892fe842",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 141.7000000011176,
+        "count": 24,
+        "sha256": "afd2990058c973a1879fee7fd48999b3d2557cf0e68708c779075fc3e0cc7fd8",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 49.59999999962747,
+        "count": 376,
+        "sha256": "3820032b398a59a839e59559f36675028c3620cf36c34bb3ee62824656db6c79",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 73.90000000037253,
+        "count": 386,
+        "sha256": "0bb8f12a088aa517b1d1e304aabbfdda6c737fea2e172ec791ba3a810d156ebf",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 59.90000000037253,
+        "count": 141,
+        "sha256": "ac1224c55638161b5d1bf3886ef8967c1f8f23ec3d2c16bc5db7bf3b9230ab35",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 38.69999999925494,
+        "count": 204,
+        "sha256": "567a439e3fb5deb22804ed5ecd046011e753a209fabffb8722ff2d8cefedb8cd",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 8.699999999254942,
+        "count": 28,
+        "sha256": "75f7fe0f84ef6bdb04a1e0a44fd43e89b2ddf62e6643edf84533384839f25471",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 232.89999999850988,
+        "count": 867,
+        "sha256": "ad385a243c2471c5bb6abc28b139da52c01467df40abc2f8b0131bf4caee48b7",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 32.19999999925494,
+        "count": 27,
+        "sha256": "f8816675a3cddd9c4c54ca2ee50baa18f29e000be45ed2bf2c767d1f370eb2d6",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 36.19999999925494,
+        "count": 180,
+        "sha256": "59c67fa2c368b600eabc3bed3afaea2efe68dfbc4d971614bbc84db1c1e02324",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 310.7999999988824,
+        "count": 2022,
+        "sha256": "5ff6201b1c2227c646e8a00f2efd89ac3ef28dcc144068382261972ac8b85b5f",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 18.799999998882413,
+        "count": 63,
+        "sha256": "b38ac0ef262c6dc537da19b2c7025bd831a34f45e0f72c7581eb6602dfb41cf8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 7.400000000372529,
+        "count": 30,
+        "sha256": "2e1779d9069611e70dff09d67c2a3a87bee3e5569f14942b4737a26159f429a3",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 15.099999999627471,
+        "count": 105,
+        "sha256": "cc64b54f18078e2913471ebf0e3d6f67ba372bffe4ebdbdbc22d63dca8c50d47",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 457.80000000074506,
+        "count": 3552,
+        "sha256": "ce7a6804ffe0651e9e698a16171167d6396a99e78017a35a660cb4ead9680af5",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 1750.7999999988824,
+        "count": 1814,
+        "sha256": "1721472d5572c561469dbf62e0dbdb79424344e244415bfba04a4a196f6d8ac2",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 4.800000000745058,
+        "count": 27,
+        "sha256": "e7bcb60843a5697b3f4dc735ca008f2f79f102e2967a98d94adb17f3302e1ec9",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 157.7000000011176,
+        "count": 1281,
+        "sha256": "e1710db572bf8cc21a3cf1315a74a854c26d82e75d19eea3240e550f16d78bb7",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 234.7000000011176,
+        "count": 165,
+        "sha256": "48bcda1aead8f3e60a5b66e8d99ff8f1ba16e8ad0043738bf189cb0e137f7799",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 339.40000000037253,
+        "count": 3812,
+        "sha256": "8c9514a7ddcb86c31b63b9aa7eb3ca03d20de7bd05f5ac56ea285dc44f28f394",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 1207.0999999996275,
+        "count": 450,
+        "sha256": "73498c5609a6d9db11a34a1583df9289de6808a6ba4e16c848fc33ac5c0c83ca",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 29.100000001490116,
+        "count": 10,
+        "sha256": "92cd2f1fa7601fde3b4b21a9becf4a5952a1f2327090e1f9952ac41e28e97b0f",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 710.5999999996275,
+        "count": 5435,
+        "sha256": "bf5d88ca91f4a6165ff082a17d650af3959f70a539ccf24e417521c835cec25d",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 44.90000000037253,
+        "count": 2,
+        "sha256": "8809a5c7abe7e048486bce8025f2f9241d8e69eb2c868bd31f45076b7ec50f5e",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 213.09999999962747,
+        "count": 1801,
+        "sha256": "0c08c7cbd59f9621fdbb9ff7486b873a07e195202aabc604bbb7bc61b20fd44b",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "width": 360,
+    "format": "phone/",
+    "variant": "baseline",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 49.09999999962747,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 21.199999999254942,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 355.69999999925494,
+        "count": 526,
+        "sha256": "dec2f34e92b62a950d8d2a9157e66c42b82a5ce035c55f07713947a55e1c2a07",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 76.90000000037253,
+        "count": 526,
+        "sha256": "0dfda1b04def38f4d2485fef766e69b53944a8bfbf8bdf510d3f2a29fd7b077c",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 109.09999999962747,
+        "count": 347,
+        "sha256": "5de0eeeb564b28e97107f4d0ff4e4548034551df626afdf11bdb7dbf43c682d5",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 137.2999999988824,
+        "count": 600,
+        "sha256": "d7ce81546f0564f41e8457643753a7118d210d9f2b7e15607e0d8bc4097e5faf",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 207.40000000037253,
+        "count": 1968,
+        "sha256": "b3edcbfc6bd17415bfd01a578d4ddee1c79b4bd0389c7829fbc4519d3f3c75e9",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 5.200000001117587,
+        "count": 6,
+        "sha256": "b37c1959a26ba100d3be4fce58ee740e0a9b88841e80a7549783097201d3fa8b",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 18.399999998509884,
+        "count": 13,
+        "sha256": "b8a3b757d43dd14df0f0109c883aa33876851ba01ca3d755b52b89aa7f8213ae",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 169.60000000149012,
+        "count": 2,
+        "sha256": "b31399c503bc39ef1309623153c5546bb1836f11ed7fa4b874a37233d795bc87",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 13,
+        "count": 153,
+        "sha256": "03553bc29d41f97b3621f7661b474ddc58218ee2fad3c5d80407d21f3a16afae",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 36.399999998509884,
+        "count": 171,
+        "sha256": "562b3366f15a854c0f2299e43f38c53df1db8f1be2f569e9e728b84513e35eae",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 30.200000001117587,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 1.5,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 6.399999998509884,
+        "count": 1,
+        "sha256": "2068523ff167e94dfa6428d580f71f67f2c9034381927421c3b0433dcf18e8c9",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 54.59999999962747,
+        "count": 160,
+        "sha256": "007bc1e36e9dcf7ff2e4c932a7509bc4c49ff0bd4fdb274c04cb06fef25edf61",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 41.29999999888241,
+        "count": 6,
+        "sha256": "654c97e43f53918ac3cbb235e52291b2e78fdf7ad78edbe1b2086757892fe842",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 92.19999999925494,
+        "count": 24,
+        "sha256": "afd2990058c973a1879fee7fd48999b3d2557cf0e68708c779075fc3e0cc7fd8",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 10.099999999627471,
+        "count": 376,
+        "sha256": "3820032b398a59a839e59559f36675028c3620cf36c34bb3ee62824656db6c79",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 106.90000000037253,
+        "count": 386,
+        "sha256": "0bb8f12a088aa517b1d1e304aabbfdda6c737fea2e172ec791ba3a810d156ebf",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 92.59999999962747,
+        "count": 141,
+        "sha256": "ac1224c55638161b5d1bf3886ef8967c1f8f23ec3d2c16bc5db7bf3b9230ab35",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 52.5,
+        "count": 204,
+        "sha256": "567a439e3fb5deb22804ed5ecd046011e753a209fabffb8722ff2d8cefedb8cd",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 16.199999999254942,
+        "count": 28,
+        "sha256": "75f7fe0f84ef6bdb04a1e0a44fd43e89b2ddf62e6643edf84533384839f25471",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 373.6000000014901,
+        "count": 867,
+        "sha256": "ad385a243c2471c5bb6abc28b139da52c01467df40abc2f8b0131bf4caee48b7",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 46.5,
+        "count": 27,
+        "sha256": "f8816675a3cddd9c4c54ca2ee50baa18f29e000be45ed2bf2c767d1f370eb2d6",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 40,
+        "count": 180,
+        "sha256": "59c67fa2c368b600eabc3bed3afaea2efe68dfbc4d971614bbc84db1c1e02324",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 333.2000000011176,
+        "count": 2022,
+        "sha256": "5ff6201b1c2227c646e8a00f2efd89ac3ef28dcc144068382261972ac8b85b5f",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 6.400000000372529,
+        "count": 63,
+        "sha256": "b38ac0ef262c6dc537da19b2c7025bd831a34f45e0f72c7581eb6602dfb41cf8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 2.800000000745058,
+        "count": 30,
+        "sha256": "2e1779d9069611e70dff09d67c2a3a87bee3e5569f14942b4737a26159f429a3",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 6.5,
+        "count": 105,
+        "sha256": "cc64b54f18078e2913471ebf0e3d6f67ba372bffe4ebdbdbc22d63dca8c50d47",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 401.59999999962747,
+        "count": 3552,
+        "sha256": "ce7a6804ffe0651e9e698a16171167d6396a99e78017a35a660cb4ead9680af5",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 1636.2999999988824,
+        "count": 1814,
+        "sha256": "1721472d5572c561469dbf62e0dbdb79424344e244415bfba04a4a196f6d8ac2",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 4.299999998882413,
+        "count": 27,
+        "sha256": "e7bcb60843a5697b3f4dc735ca008f2f79f102e2967a98d94adb17f3302e1ec9",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 107.59999999962747,
+        "count": 1281,
+        "sha256": "e1710db572bf8cc21a3cf1315a74a854c26d82e75d19eea3240e550f16d78bb7",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 302.59999999962747,
+        "count": 165,
+        "sha256": "48bcda1aead8f3e60a5b66e8d99ff8f1ba16e8ad0043738bf189cb0e137f7799",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 420.7000000011176,
+        "count": 3812,
+        "sha256": "8c9514a7ddcb86c31b63b9aa7eb3ca03d20de7bd05f5ac56ea285dc44f28f394",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 1099.2000000011176,
+        "count": 450,
+        "sha256": "73498c5609a6d9db11a34a1583df9289de6808a6ba4e16c848fc33ac5c0c83ca",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 15.099999999627471,
+        "count": 10,
+        "sha256": "92cd2f1fa7601fde3b4b21a9becf4a5952a1f2327090e1f9952ac41e28e97b0f",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 569.2999999988824,
+        "count": 5435,
+        "sha256": "bf5d88ca91f4a6165ff082a17d650af3959f70a539ccf24e417521c835cec25d",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 8.099999999627471,
+        "count": 2,
+        "sha256": "8809a5c7abe7e048486bce8025f2f9241d8e69eb2c868bd31f45076b7ec50f5e",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 228.80000000074506,
+        "count": 1801,
+        "sha256": "0c08c7cbd59f9621fdbb9ff7486b873a07e195202aabc604bbb7bc61b20fd44b",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "width": 360,
+    "format": "primary",
+    "variant": "baseline",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 46.40000000037253,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 29.40000000037253,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 64.59999999962747,
+        "count": 526,
+        "sha256": "430047abbaaceba6a3ff9f4391082a7abb36a60d3ff1a59f4ff48dcf214658d5",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 57.90000000037253,
+        "count": 526,
+        "sha256": "a7ac8085786a7da843ca9eabfba2fe6b66b5a8e2e229d0bf5053e1f9bd410dbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 74.29999999888241,
+        "count": 347,
+        "sha256": "e070097cc1e202a73e3b962882cf924bed6cafa59f411896fb239cea40c19c81",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 151.40000000037253,
+        "count": 600,
+        "sha256": "a568ffeeb352b12b0f6ed775244529feffb126691b9961f07b6104d169a8e935",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 208.69999999925494,
+        "count": 1968,
+        "sha256": "26ee37a5d0ab92b04ced70fcecffb9df36860a5f8c3d70422806e65d6b693121",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 2.800000000745058,
+        "count": 6,
+        "sha256": "f9600b87f67015f81a260f1b9eeebf6432b9f52ea6725911016ba24f7f0b3756",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 9,
+        "count": 13,
+        "sha256": "008684e4c5cdbdf686828496a49c5464268852c3e6cbe9df3084f276c98ac750",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 91.40000000037253,
+        "count": 2,
+        "sha256": "e25c07e765f5e243c2599c91b7b9448b2f5e7ce2728aaa443154987bd7e00201",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 14.599999999627471,
+        "count": 153,
+        "sha256": "a648dfe4ba26e2f1cf3a475d8a6c66bca13204ba3df479ec355172f8b7a51e90",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 122,
+        "count": 171,
+        "sha256": "003c0840ffc12ce123b3901bc32387fda357e81fb89bd7955353832001e835e2",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 99.19999999925494,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 7.599999999627471,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 1.200000001117587,
+        "count": 1,
+        "sha256": "1d18f00dbfaab4011143c00f08139e6417017fc7205f5d1db1d7959d73d20de3",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 76.5,
+        "count": 160,
+        "sha256": "0f7e5433f14ffc0b8bcf1b4bb9f87fc51cd28356a7d6883ef32d9fa27a4cad84",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 158.40000000037253,
+        "count": 6,
+        "sha256": "2a3cc34905be8d2dc91be0aee14097482303f948d0f08cc074d90135f3487eb8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 421.5,
+        "count": 24,
+        "sha256": "4a96971b46928d8e5793b6839de534fc42ce7957d5d8dff823ea7a531d596e2b",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 50.600000001490116,
+        "count": 376,
+        "sha256": "c8432e33bf5f36e48c81f9047c1a816d06684e5105948cd041ab8a84660fcfc0",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 203.30000000074506,
+        "count": 386,
+        "sha256": "4cd32d08ddd400834e2d02afc1554a1f2b4daaf574b77487edbc471a228258fc",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 193.40000000037253,
+        "count": 141,
+        "sha256": "f6a624182f79fc6de909c4c5412b60ad940eb16e549c186b07df45dfa4b86448",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 89.5,
+        "count": 204,
+        "sha256": "feef106240aedaae2e3b060dd116ca531b6e98ca13d52ac8aa43c9e3d6626ff1",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 37.69999999925494,
+        "count": 28,
+        "sha256": "14e02930f0624041bf3d61871a46bfbab8e71430aed3c85caae0cfbb2920f775",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 770.5,
+        "count": 867,
+        "sha256": "d5d7d173c6abdcf3d27cf253dacbd117a3a94b3c88ee3eb2b1ea4bfe4200b416",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 113,
+        "count": 27,
+        "sha256": "e5ea0dab4f409e4695e7c312f9f2f4b8bcde347bf8682793ed70c19f7bfb2925",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 90.19999999925494,
+        "count": 180,
+        "sha256": "278494d40797f294230d06a9b6fc9dcbacd48e641c36da0593199c5821beaaa5",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 578.1999999992549,
+        "count": 2022,
+        "sha256": "2f2fc29f5357ac8e7144af7ddd42c5345e4fab7f51946f620580c2014b627327",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 37.59999999962747,
+        "count": 63,
+        "sha256": "fe3dc3650ae780bbf68e6fac485024aec32b7618684bb2811c56ec68164df750",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 38.79999999888241,
+        "count": 30,
+        "sha256": "f489fe8d6a99eb6d5b3c9030438374abcdc27d1074237142e0b371bc605f3764",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 21.5,
+        "count": 105,
+        "sha256": "c67b6ed2e0b7f17f4c6c4685d28726b4e3943033316a986af19e80825ab4bb14",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 584.8000000007451,
+        "count": 3552,
+        "sha256": "9c448cdb9d0038e1b9c80b614486141724556694202f52ddbf54840c51bca7dc",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 2438,
+        "count": 1814,
+        "sha256": "6e869ea887f99ae9d0a96b53fcb8904259dac797d9cd4bc7181e419bcdcdd0e4",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 2.300000000745058,
+        "count": 27,
+        "sha256": "f0a266b0453ca118a6028678a3b4bb5039b4048a0325f7127e132e483c761e18",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 225.7999999988824,
+        "count": 1281,
+        "sha256": "cd8262da047abf12cf03edf4939461233091cc2be801c4c1ca7ae7a38b473b15",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 284.30000000074506,
+        "count": 165,
+        "sha256": "1405fb73d2c4dbdc373070ab0de89dbb083d717403b5bf2144fa8a49ffa43bbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 373,
+        "count": 3812,
+        "sha256": "146ca10859d98271a9b57908130b5c2e74d193e689b8a0d57b915912c54eb28f",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 75.70000000111759,
+        "count": 450,
+        "sha256": "66acc20a9aac89c4f0eae6eb80fc43181c8be3f592f1dd37f74c4f580f2c61ab",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 59.5,
+        "count": 10,
+        "sha256": "1cc04026b8d83b32f175fed9cfe5530862e3f123225d5feba6b54fb0ff1cb86b",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 701.7000000011176,
+        "count": 5435,
+        "sha256": "29654ba1db1b446da03eb933b703c9e146267a481919b35665dd6498d010d599",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 3.900000000372529,
+        "count": 2,
+        "sha256": "6be1cca548021e8734661db3b30ce35ed53ba3d8b51e6387f42e4b9e7330342c",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 193.80000000074506,
+        "count": 1801,
+        "sha256": "a6bbaab7702f9de1148e9abf06f3bfccd15a20161c389b98b95ab75de30040ce",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "width": 360,
+    "format": "primary",
+    "variant": "candidate",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 59.79999999888241,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 36.80000000074506,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 79.29999999888241,
+        "count": 526,
+        "sha256": "430047abbaaceba6a3ff9f4391082a7abb36a60d3ff1a59f4ff48dcf214658d5",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 62.90000000037253,
+        "count": 526,
+        "sha256": "a7ac8085786a7da843ca9eabfba2fe6b66b5a8e2e229d0bf5053e1f9bd410dbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 82.90000000037253,
+        "count": 347,
+        "sha256": "e070097cc1e202a73e3b962882cf924bed6cafa59f411896fb239cea40c19c81",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 55.59999999962747,
+        "count": 600,
+        "sha256": "a568ffeeb352b12b0f6ed775244529feffb126691b9961f07b6104d169a8e935",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 240.59999999962747,
+        "count": 1968,
+        "sha256": "26ee37a5d0ab92b04ced70fcecffb9df36860a5f8c3d70422806e65d6b693121",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 19.700000001117587,
+        "count": 6,
+        "sha256": "f9600b87f67015f81a260f1b9eeebf6432b9f52ea6725911016ba24f7f0b3756",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 26.100000001490116,
+        "count": 13,
+        "sha256": "008684e4c5cdbdf686828496a49c5464268852c3e6cbe9df3084f276c98ac750",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 155.5,
+        "count": 2,
+        "sha256": "e25c07e765f5e243c2599c91b7b9448b2f5e7ce2728aaa443154987bd7e00201",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 26.800000000745058,
+        "count": 153,
+        "sha256": "a648dfe4ba26e2f1cf3a475d8a6c66bca13204ba3df479ec355172f8b7a51e90",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 46.30000000074506,
+        "count": 171,
+        "sha256": "003c0840ffc12ce123b3901bc32387fda357e81fb89bd7955353832001e835e2",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 63.19999999925494,
+        "count": 526,
+        "sha256": "2b16dbff254b55ab6948e6aea10eedbace6c49882b7424feeb005901716d8e9e",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 7.199999999254942,
+        "count": 9,
+        "sha256": "b134277ced751a0062e678add6fbe44314f11c8c01ac0a7c4800b0905b5f920f",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 1.300000000745058,
+        "count": 1,
+        "sha256": "1d18f00dbfaab4011143c00f08139e6417017fc7205f5d1db1d7959d73d20de3",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 71,
+        "count": 160,
+        "sha256": "0f7e5433f14ffc0b8bcf1b4bb9f87fc51cd28356a7d6883ef32d9fa27a4cad84",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 70.5,
+        "count": 6,
+        "sha256": "2a3cc34905be8d2dc91be0aee14097482303f948d0f08cc074d90135f3487eb8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 288.7000000011176,
+        "count": 24,
+        "sha256": "4a96971b46928d8e5793b6839de534fc42ce7957d5d8dff823ea7a531d596e2b",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 43.79999999888241,
+        "count": 376,
+        "sha256": "c8432e33bf5f36e48c81f9047c1a816d06684e5105948cd041ab8a84660fcfc0",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 96,
+        "count": 386,
+        "sha256": "4cd32d08ddd400834e2d02afc1554a1f2b4daaf574b77487edbc471a228258fc",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 90.40000000037253,
+        "count": 141,
+        "sha256": "f6a624182f79fc6de909c4c5412b60ad940eb16e549c186b07df45dfa4b86448",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 40,
+        "count": 204,
+        "sha256": "feef106240aedaae2e3b060dd116ca531b6e98ca13d52ac8aa43c9e3d6626ff1",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 9.400000000372529,
+        "count": 28,
+        "sha256": "14e02930f0624041bf3d61871a46bfbab8e71430aed3c85caae0cfbb2920f775",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 297.2999999988824,
+        "count": 867,
+        "sha256": "d5d7d173c6abdcf3d27cf253dacbd117a3a94b3c88ee3eb2b1ea4bfe4200b416",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 58.20000000111759,
+        "count": 27,
+        "sha256": "e5ea0dab4f409e4695e7c312f9f2f4b8bcde347bf8682793ed70c19f7bfb2925",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 89.59999999962747,
+        "count": 180,
+        "sha256": "278494d40797f294230d06a9b6fc9dcbacd48e641c36da0593199c5821beaaa5",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 414.2999999988824,
+        "count": 2022,
+        "sha256": "2f2fc29f5357ac8e7144af7ddd42c5345e4fab7f51946f620580c2014b627327",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 6.099999999627471,
+        "count": 63,
+        "sha256": "fe3dc3650ae780bbf68e6fac485024aec32b7618684bb2811c56ec68164df750",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 3.400000000372529,
+        "count": 30,
+        "sha256": "f489fe8d6a99eb6d5b3c9030438374abcdc27d1074237142e0b371bc605f3764",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 18.5,
+        "count": 105,
+        "sha256": "c67b6ed2e0b7f17f4c6c4685d28726b4e3943033316a986af19e80825ab4bb14",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 503.30000000074506,
+        "count": 3552,
+        "sha256": "9c448cdb9d0038e1b9c80b614486141724556694202f52ddbf54840c51bca7dc",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 2333.0999999996275,
+        "count": 1814,
+        "sha256": "6e869ea887f99ae9d0a96b53fcb8904259dac797d9cd4bc7181e419bcdcdd0e4",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 6.800000000745058,
+        "count": 27,
+        "sha256": "f0a266b0453ca118a6028678a3b4bb5039b4048a0325f7127e132e483c761e18",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 161.59999999962747,
+        "count": 1281,
+        "sha256": "cd8262da047abf12cf03edf4939461233091cc2be801c4c1ca7ae7a38b473b15",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 280.59999999962747,
+        "count": 165,
+        "sha256": "1405fb73d2c4dbdc373070ab0de89dbb083d717403b5bf2144fa8a49ffa43bbd",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 356.7999999988824,
+        "count": 3812,
+        "sha256": "146ca10859d98271a9b57908130b5c2e74d193e689b8a0d57b915912c54eb28f",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 31.90000000037253,
+        "count": 450,
+        "sha256": "66acc20a9aac89c4f0eae6eb80fc43181c8be3f592f1dd37f74c4f580f2c61ab",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 37.20000000111759,
+        "count": 10,
+        "sha256": "1cc04026b8d83b32f175fed9cfe5530862e3f123225d5feba6b54fb0ff1cb86b",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 870.7000000011176,
+        "count": 5435,
+        "sha256": "29654ba1db1b446da03eb933b703c9e146267a481919b35665dd6498d010d599",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 2.199999999254942,
+        "count": 2,
+        "sha256": "6be1cca548021e8734661db3b30ce35ed53ba3d8b51e6387f42e4b9e7330342c",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 225.40000000037253,
+        "count": 1801,
+        "sha256": "a6bbaab7702f9de1148e9abf06f3bfccd15a20161c389b98b95ab75de30040ce",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "width": 360,
+    "format": "phone/",
+    "variant": "baseline",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 62.69999999925494,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 29.899999998509884,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 67.19999999925494,
+        "count": 526,
+        "sha256": "dec2f34e92b62a950d8d2a9157e66c42b82a5ce035c55f07713947a55e1c2a07",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 57.5,
+        "count": 526,
+        "sha256": "0dfda1b04def38f4d2485fef766e69b53944a8bfbf8bdf510d3f2a29fd7b077c",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 119.40000000037253,
+        "count": 347,
+        "sha256": "5de0eeeb564b28e97107f4d0ff4e4548034551df626afdf11bdb7dbf43c682d5",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 61.80000000074506,
+        "count": 600,
+        "sha256": "d7ce81546f0564f41e8457643753a7118d210d9f2b7e15607e0d8bc4097e5faf",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 136.59999999962747,
+        "count": 1968,
+        "sha256": "b3edcbfc6bd17415bfd01a578d4ddee1c79b4bd0389c7829fbc4519d3f3c75e9",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 3.400000000372529,
+        "count": 6,
+        "sha256": "b37c1959a26ba100d3be4fce58ee740e0a9b88841e80a7549783097201d3fa8b",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 9.199999999254942,
+        "count": 13,
+        "sha256": "b8a3b757d43dd14df0f0109c883aa33876851ba01ca3d755b52b89aa7f8213ae",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 142.5,
+        "count": 2,
+        "sha256": "b31399c503bc39ef1309623153c5546bb1836f11ed7fa4b874a37233d795bc87",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 13.599999999627471,
+        "count": 153,
+        "sha256": "03553bc29d41f97b3621f7661b474ddc58218ee2fad3c5d80407d21f3a16afae",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 36.80000000074506,
+        "count": 171,
+        "sha256": "562b3366f15a854c0f2299e43f38c53df1db8f1be2f569e9e728b84513e35eae",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 30.899999998509884,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 1.5,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 6.900000000372529,
+        "count": 1,
+        "sha256": "2068523ff167e94dfa6428d580f71f67f2c9034381927421c3b0433dcf18e8c9",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 29,
+        "count": 160,
+        "sha256": "007bc1e36e9dcf7ff2e4c932a7509bc4c49ff0bd4fdb274c04cb06fef25edf61",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 25.40000000037253,
+        "count": 6,
+        "sha256": "654c97e43f53918ac3cbb235e52291b2e78fdf7ad78edbe1b2086757892fe842",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 312,
+        "count": 24,
+        "sha256": "afd2990058c973a1879fee7fd48999b3d2557cf0e68708c779075fc3e0cc7fd8",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 72,
+        "count": 376,
+        "sha256": "3820032b398a59a839e59559f36675028c3620cf36c34bb3ee62824656db6c79",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 100.59999999962747,
+        "count": 386,
+        "sha256": "0bb8f12a088aa517b1d1e304aabbfdda6c737fea2e172ec791ba3a810d156ebf",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 100.90000000037253,
+        "count": 141,
+        "sha256": "ac1224c55638161b5d1bf3886ef8967c1f8f23ec3d2c16bc5db7bf3b9230ab35",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 65.90000000037253,
+        "count": 204,
+        "sha256": "567a439e3fb5deb22804ed5ecd046011e753a209fabffb8722ff2d8cefedb8cd",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 11.5,
+        "count": 28,
+        "sha256": "75f7fe0f84ef6bdb04a1e0a44fd43e89b2ddf62e6643edf84533384839f25471",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 300.09999999962747,
+        "count": 867,
+        "sha256": "ad385a243c2471c5bb6abc28b139da52c01467df40abc2f8b0131bf4caee48b7",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 55.59999999962747,
+        "count": 27,
+        "sha256": "f8816675a3cddd9c4c54ca2ee50baa18f29e000be45ed2bf2c767d1f370eb2d6",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 57.30000000074506,
+        "count": 180,
+        "sha256": "59c67fa2c368b600eabc3bed3afaea2efe68dfbc4d971614bbc84db1c1e02324",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 355.59999999962747,
+        "count": 2022,
+        "sha256": "5ff6201b1c2227c646e8a00f2efd89ac3ef28dcc144068382261972ac8b85b5f",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 8.800000000745058,
+        "count": 63,
+        "sha256": "b38ac0ef262c6dc537da19b2c7025bd831a34f45e0f72c7581eb6602dfb41cf8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 3.400000000372529,
+        "count": 30,
+        "sha256": "2e1779d9069611e70dff09d67c2a3a87bee3e5569f14942b4737a26159f429a3",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 10.5,
+        "count": 105,
+        "sha256": "cc64b54f18078e2913471ebf0e3d6f67ba372bffe4ebdbdbc22d63dca8c50d47",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 507.40000000037253,
+        "count": 3552,
+        "sha256": "ce7a6804ffe0651e9e698a16171167d6396a99e78017a35a660cb4ead9680af5",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 1864.300000000745,
+        "count": 1814,
+        "sha256": "1721472d5572c561469dbf62e0dbdb79424344e244415bfba04a4a196f6d8ac2",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 5.599999999627471,
+        "count": 27,
+        "sha256": "e7bcb60843a5697b3f4dc735ca008f2f79f102e2967a98d94adb17f3302e1ec9",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 220.09999999962747,
+        "count": 1281,
+        "sha256": "e1710db572bf8cc21a3cf1315a74a854c26d82e75d19eea3240e550f16d78bb7",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 395.90000000037253,
+        "count": 165,
+        "sha256": "48bcda1aead8f3e60a5b66e8d99ff8f1ba16e8ad0043738bf189cb0e137f7799",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 512,
+        "count": 3812,
+        "sha256": "8c9514a7ddcb86c31b63b9aa7eb3ca03d20de7bd05f5ac56ea285dc44f28f394",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 1720.8999999985099,
+        "count": 450,
+        "sha256": "73498c5609a6d9db11a34a1583df9289de6808a6ba4e16c848fc33ac5c0c83ca",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 61.90000000037253,
+        "count": 10,
+        "sha256": "92cd2f1fa7601fde3b4b21a9becf4a5952a1f2327090e1f9952ac41e28e97b0f",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 841.7999999988824,
+        "count": 5435,
+        "sha256": "bf5d88ca91f4a6165ff082a17d650af3959f70a539ccf24e417521c835cec25d",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 7,
+        "count": 2,
+        "sha256": "8809a5c7abe7e048486bce8025f2f9241d8e69eb2c868bd31f45076b7ec50f5e",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 176.90000000037253,
+        "count": 1801,
+        "sha256": "0c08c7cbd59f9621fdbb9ff7486b873a07e195202aabc604bbb7bc61b20fd44b",
+        "phraseError": false
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "width": 360,
+    "format": "phone/",
+    "variant": "candidate",
+    "data": [
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 52.19999999925494,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 30.90000000037253,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen"
+        },
+        "ms": 75,
+        "count": 526,
+        "sha256": "dec2f34e92b62a950d8d2a9157e66c42b82a5ce035c55f07713947a55e1c2a07",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 51.20000000111759,
+        "count": 526,
+        "sha256": "0dfda1b04def38f4d2485fef766e69b53944a8bfbf8bdf510d3f2a29fd7b077c",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "accent": "North"
+        },
+        "ms": 108,
+        "count": 347,
+        "sha256": "5de0eeeb564b28e97107f4d0ff4e4548034551df626afdf11bdb7dbf43c682d5",
+        "phraseError": false
+      },
+      {
+        "q": "timing",
+        "o": {
+          "kind": "Words",
+          "accent": "Sung"
+        },
+        "ms": 36.59999999962747,
+        "count": 600,
+        "sha256": "d7ce81546f0564f41e8457643753a7118d210d9f2b7e15607e0d8bc4097e5faf",
+        "phraseError": false
+      },
+      {
+        "q": "funny",
+        "o": {
+          "kind": "Words",
+          "accent": "Rap"
+        },
+        "ms": 131.2000000011176,
+        "count": 1968,
+        "sha256": "b3edcbfc6bd17415bfd01a578d4ddee1c79b4bd0389c7829fbc4519d3f3c75e9",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 4.199999999254942,
+        "count": 6,
+        "sha256": "b37c1959a26ba100d3be4fce58ee740e0a9b88841e80a7549783097201d3fa8b",
+        "phraseError": false
+      },
+      {
+        "q": "better yet",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Nonrhotic"
+        },
+        "ms": 10.199999999254942,
+        "count": 13,
+        "sha256": "b8a3b757d43dd14df0f0109c883aa33876851ba01ca3d755b52b89aa7f8213ae",
+        "phraseError": false
+      },
+      {
+        "q": "orange",
+        "o": {
+          "kind": "Words",
+          "accent": "Merged"
+        },
+        "ms": 124.40000000037253,
+        "count": 2,
+        "sha256": "b31399c503bc39ef1309623153c5546bb1836f11ed7fa4b874a37233d795bc87",
+        "phraseError": false
+      },
+      {
+        "q": "water",
+        "o": {
+          "kind": "Words",
+          "accent": "Flap"
+        },
+        "ms": 11.200000001117587,
+        "count": 153,
+        "sha256": "03553bc29d41f97b3621f7661b474ddc58218ee2fad3c5d80407d21f3a16afae",
+        "phraseError": false
+      },
+      {
+        "q": "happened",
+        "o": {
+          "kind": "Words",
+          "accent": "Cluster"
+        },
+        "ms": 41.29999999888241,
+        "count": 171,
+        "sha256": "562b3366f15a854c0f2299e43f38c53df1db8f1be2f569e9e728b84513e35eae",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words"
+        },
+        "ms": 43.09999999962747,
+        "count": 526,
+        "sha256": "a4f4f12ddcf1dc06300eff75766a6da8f9a4850268523036b8e6f29d9833e17a",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Phrases"
+        },
+        "ms": 1.5,
+        "count": 9,
+        "sha256": "a374c174e39e7f3945eb2f30aeee60f2399105bcac555cd4d19dbffa9c249e90",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "My lyric lines",
+          "lyrics": "Happily\nI see a family\nEarlier on"
+        },
+        "ms": 8.900000000372529,
+        "count": 1,
+        "sha256": "2068523ff167e94dfa6428d580f71f67f2c9034381927421c3b0433dcf18e8c9",
+        "phraseError": false
+      },
+      {
+        "q": "warmongering",
+        "o": {
+          "kind": "Words",
+          "endingSize": "2"
+        },
+        "ms": 120.59999999962747,
+        "count": 160,
+        "sha256": "007bc1e36e9dcf7ff2e4c932a7509bc4c49ff0bd4fdb274c04cb06fef25edf61",
+        "phraseError": false
+      },
+      {
+        "q": "never met",
+        "o": {
+          "kind": "Phrases",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 40.69999999925494,
+        "count": 6,
+        "sha256": "654c97e43f53918ac3cbb235e52291b2e78fdf7ad78edbe1b2086757892fe842",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "kind": "Words",
+          "mode": "Related words only"
+        },
+        "ms": 226.2999999988824,
+        "count": 24,
+        "sha256": "afd2990058c973a1879fee7fd48999b3d2557cf0e68708c779075fc3e0cc7fd8",
+        "phraseError": false
+      },
+      {
+        "q": "river",
+        "o": {
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 59.19999999925494,
+        "count": 376,
+        "sha256": "3820032b398a59a839e59559f36675028c3620cf36c34bb3ee62824656db6c79",
+        "phraseError": false
+      },
+      {
+        "q": "ever",
+        "o": {
+          "kind": "Words",
+          "accent": "Nonrhotic"
+        },
+        "ms": 123.80000000074506,
+        "count": 386,
+        "sha256": "0bb8f12a088aa517b1d1e304aabbfdda6c737fea2e172ec791ba3a810d156ebf",
+        "phraseError": false
+      },
+      {
+        "q": "family",
+        "o": {
+          "kind": "Words",
+          "pron": "0",
+          "endingSize": "2"
+        },
+        "ms": 96.59999999962747,
+        "count": 141,
+        "sha256": "ac1224c55638161b5d1bf3886ef8967c1f8f23ec3d2c16bc5db7bf3b9230ab35",
+        "phraseError": false
+      },
+      {
+        "q": "watching",
+        "o": {
+          "kind": "Words",
+          "accent": "PinPen",
+          "cadence": true
+        },
+        "ms": 81.59999999962747,
+        "count": 204,
+        "sha256": "567a439e3fb5deb22804ed5ecd046011e753a209fabffb8722ff2d8cefedb8cd",
+        "phraseError": false
+      },
+      {
+        "q": "a little",
+        "o": {
+          "kind": "Phrases",
+          "accent": "Flap",
+          "range": 100
+        },
+        "ms": 12.300000000745058,
+        "count": 28,
+        "sha256": "75f7fe0f84ef6bdb04a1e0a44fd43e89b2ddf62e6643edf84533384839f25471",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "kind": "Words",
+          "mode": "Rhymes and related words"
+        },
+        "ms": 801,
+        "count": 867,
+        "sha256": "ad385a243c2471c5bb6abc28b139da52c01467df40abc2f8b0131bf4caee48b7",
+        "phraseError": false
+      },
+      {
+        "q": "banana",
+        "o": {
+          "kind": "Words",
+          "syl": "3"
+        },
+        "ms": 116.5,
+        "count": 27,
+        "sha256": "f8816675a3cddd9c4c54ca2ee50baa18f29e000be45ed2bf2c767d1f370eb2d6",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 54.30000000074506,
+        "count": 180,
+        "sha256": "59c67fa2c368b600eabc3bed3afaea2efe68dfbc4d971614bbc84db1c1e02324",
+        "phraseError": false
+      },
+      {
+        "q": "forget",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 595.7999999988824,
+        "count": 2022,
+        "sha256": "5ff6201b1c2227c646e8a00f2efd89ac3ef28dcc144068382261972ac8b85b5f",
+        "phraseError": false
+      },
+      {
+        "q": "night",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 0
+        },
+        "ms": 8,
+        "count": 63,
+        "sha256": "b38ac0ef262c6dc537da19b2c7025bd831a34f45e0f72c7581eb6602dfb41cf8",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 4.5,
+        "count": 30,
+        "sha256": "2e1779d9069611e70dff09d67c2a3a87bee3e5569f14942b4737a26159f429a3",
+        "phraseError": false
+      },
+      {
+        "q": "time",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 10.099999999627471,
+        "count": 105,
+        "sha256": "cc64b54f18078e2913471ebf0e3d6f67ba372bffe4ebdbdbc22d63dca8c50d47",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "All",
+          "range": 100
+        },
+        "ms": 719.4000000003725,
+        "count": 3552,
+        "sha256": "ce7a6804ffe0651e9e698a16171167d6396a99e78017a35a660cb4ead9680af5",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "range": 100,
+          "accent": "Merged"
+        },
+        "ms": 2353.89999999851,
+        "count": 1814,
+        "sha256": "1721472d5572c561469dbf62e0dbdb79424344e244415bfba04a4a196f6d8ac2",
+        "phraseError": false
+      },
+      {
+        "q": "row",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "1",
+          "range": 0
+        },
+        "ms": 5.400000000372529,
+        "count": 27,
+        "sha256": "e7bcb60843a5697b3f4dc735ca008f2f79f102e2967a98d94adb17f3302e1ec9",
+        "phraseError": false
+      },
+      {
+        "q": "palling",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "pron": "2",
+          "range": 100
+        },
+        "ms": 264.90000000037253,
+        "count": 1281,
+        "sha256": "e1710db572bf8cc21a3cf1315a74a854c26d82e75d19eea3240e550f16d78bb7",
+        "phraseError": false
+      },
+      {
+        "q": "going to",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Phrases",
+          "connected": true,
+          "range": 100
+        },
+        "ms": 302.5,
+        "count": 165,
+        "sha256": "48bcda1aead8f3e60a5b66e8d99ff8f1ba16e8ad0043738bf189cb0e137f7799",
+        "phraseError": false
+      },
+      {
+        "q": "running",
+        "o": {
+          "focus": "Singing",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 394.69999999925494,
+        "count": 3812,
+        "sha256": "8c9514a7ddcb86c31b63b9aa7eb3ca03d20de7bd05f5ac56ea285dc44f28f394",
+        "phraseError": false
+      },
+      {
+        "q": "love",
+        "o": {
+          "focus": "Embedded",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 1918.800000000745,
+        "count": 450,
+        "sha256": "73498c5609a6d9db11a34a1583df9289de6808a6ba4e16c848fc33ac5c0c83ca",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Pararhyme",
+          "kind": "Words",
+          "range": 100
+        },
+        "ms": 86.89999999850988,
+        "count": 10,
+        "sha256": "92cd2f1fa7601fde3b4b21a9becf4a5952a1f2327090e1f9952ac41e28e97b0f",
+        "phraseError": false
+      },
+      {
+        "q": "cat",
+        "o": {
+          "focus": "Beginning",
+          "kind": "Words",
+          "range": 24
+        },
+        "ms": 871.4000000003725,
+        "count": 5435,
+        "sha256": "bf5d88ca91f4a6165ff082a17d650af3959f70a539ccf24e417521c835cec25d",
+        "phraseError": false
+      },
+      {
+        "q": "light",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "My lyric lines",
+          "lyrics": "I can see the night\nBefore I lose my sight",
+          "range": 100
+        },
+        "ms": 6.5,
+        "count": 2,
+        "sha256": "8809a5c7abe7e048486bce8025f2f9241d8e69eb2c868bd31f45076b7ec50f5e",
+        "phraseError": false
+      },
+      {
+        "q": "pale",
+        "o": {
+          "focus": "End rhyme",
+          "kind": "Words",
+          "genre": "Rock",
+          "range": 100,
+          "clean": true
+        },
+        "ms": 194.2000000011176,
+        "count": 1801,
+        "sha256": "0c08c7cbd59f9621fdbb9ff7486b873a07e195202aabc604bbb7bc61b20fd44b",
+        "phraseError": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,327 @@
+[
+  {
+    "text": "",
+    "density": 0,
+    "distribution": [],
+    "verified": 0,
+    "matched": 0,
+    "unverified": 0,
+    "annotation": "No word endpoint or verified vowel."
+  },
+  {
+    "text": "cat",
+    "density": 0,
+    "distribution": [],
+    "verified": 1,
+    "matched": 0,
+    "unverified": 0,
+    "annotation": "One verified AE vowel; no preceding word."
+  },
+  {
+    "text": "cat hat",
+    "density": 1,
+    "distribution": [
+      [
+        1,
+        1
+      ]
+    ],
+    "verified": 2,
+    "matched": 2,
+    "unverified": 0,
+    "annotation": "AE/AE; two distinct single vowel positions participate."
+  },
+  {
+    "text": "cat cat",
+    "density": 0,
+    "distribution": [
+      [
+        0,
+        1
+      ]
+    ],
+    "verified": 2,
+    "matched": 0,
+    "unverified": 0,
+    "annotation": "Repeating exactly the same word is not a distinct-word vowel match."
+  },
+  {
+    "text": "cat dog cat",
+    "density": 0,
+    "distribution": [
+      [
+        0,
+        2
+      ]
+    ],
+    "verified": 3,
+    "matched": 0,
+    "unverified": 0,
+    "annotation": "AE, AO, AE; only identical spelling would pair, explicitly excluded."
+  },
+  {
+    "text": "cat qzxvunknown bat",
+    "density": 0.5,
+    "distribution": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "verified": 2,
+    "matched": 2,
+    "unverified": 1,
+    "annotation": "AE, unknown gap, AE; isolated matching endpoints, gap itself never counted."
+  },
+  {
+    "text": "walking talking",
+    "density": 2,
+    "distribution": [
+      [
+        2,
+        1
+      ]
+    ],
+    "verified": 4,
+    "matched": 4,
+    "unverified": 0,
+    "annotation": "AO IH / AO IH; two matching vowels per phrase, four unique positions."
+  },
+  {
+    "text": "fall call",
+    "density": 1,
+    "distribution": [
+      [
+        1,
+        1
+      ]
+    ],
+    "verified": 2,
+    "matched": 2,
+    "unverified": 0,
+    "annotation": "AO/ AO, preserved historical AO/AA vowel equivalence."
+  },
+  {
+    "text": "cat hat bat rat",
+    "density": 1.333,
+    "distribution": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "verified": 4,
+    "matched": 4,
+    "unverified": 0,
+    "annotation": "AE AE AE AE; nonoverlap permits match lengths one, one, two. Overlapping candidate intervals cannot count a vowel twice."
+  },
+  {
+    "text": "cat dog hat log",
+    "density": 1,
+    "distribution": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "verified": 4,
+    "matched": 4,
+    "unverified": 0,
+    "annotation": "AE AO AE AO; last pair matches two vowels across distinct word endpoints."
+  },
+  {
+    "text": "cat qzxvunknown bat dog",
+    "density": 0.333,
+    "distribution": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "verified": 3,
+    "matched": 2,
+    "unverified": 1,
+    "annotation": "AE gap AE AO; only two known AE positions covered, unknown excluded."
+  },
+  {
+    "text": "read red",
+    "density": 1,
+    "distribution": [
+      [
+        1,
+        1
+      ]
+    ],
+    "verified": 2,
+    "matched": 2,
+    "unverified": 0,
+    "annotation": "Default read is EH; red EH."
+  },
+  {
+    "text": "read seed",
+    "readings": {
+      "0": {
+        "0": {
+          "norm": "read",
+          "phones": "R IY1 D"
+        }
+      }
+    },
+    "density": 1,
+    "distribution": [
+      [
+        1,
+        1
+      ]
+    ],
+    "verified": 2,
+    "matched": 2,
+    "unverified": 0,
+    "annotation": "Explicit selected IY reading pairs with seed."
+  },
+  {
+    "text": "read seed",
+    "readings": {
+      "0": {
+        "0": {
+          "norm": "read",
+          "phones": "R EH1 D"
+        }
+      }
+    },
+    "density": 0,
+    "distribution": [
+      [
+        0,
+        1
+      ]
+    ],
+    "verified": 2,
+    "matched": 0,
+    "unverified": 0,
+    "annotation": "Explicit EH reading does not match seed IY."
+  },
+  {
+    "text": "[Verse]\ncat hat\n\nbat rat",
+    "density": 1.333,
+    "distribution": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "verified": 4,
+    "matched": 4,
+    "unverified": 0,
+    "annotation": "Section title and blank lines contribute no word endpoints; same existing density stream as cat hat bat rat."
+  },
+  {
+    "text": "qzxvunknown",
+    "density": 0,
+    "distribution": [],
+    "verified": 0,
+    "matched": 0,
+    "unverified": 1,
+    "annotation": "No verified syllable denominator; UI must show unavailable rather than misleading zero percent."
+  },
+  {
+    "text": "hm",
+    "density": 0,
+    "distribution": [],
+    "verified": 0,
+    "matched": 0,
+    "unverified": 0,
+    "no_vowel": 1,
+    "annotation": "Dictionary consonant-only reading; zero verified vowel positions, explicitly reported separately from unverified words."
+  },
+  {
+    "text": "cat dog dog dog dog dog dog dog dog dog dog dog dog dog dog dog dog hat",
+    "density": 0,
+    "distribution": [
+      [
+        0,
+        17
+      ]
+    ],
+    "verified": 18,
+    "matched": 0,
+    "unverified": 0,
+    "annotation": "Cat is 17 endpoints before hat, outside the preceding 15-word window. Repeated dogs do not match themselves."
+  },
+  {
+    "text": "cat dog dog dog dog dog dog dog dog dog dog dog dog dog dog hat",
+    "density": 0.067,
+    "distribution": [
+      [
+        0,
+        14
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "verified": 16,
+    "matched": 2,
+    "unverified": 0,
+    "annotation": "Cat is exactly 15 endpoints before hat, inside the preceding 15-word window; two AE vowels covered."
+  },
+  {
+    "text": "cat hat bat rat mat sat pat vat fat flat chat splat",
+    "density": 3.273,
+    "distribution": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "verified": 12,
+    "matched": 12,
+    "unverified": 0,
+    "annotation": "Twelve distinct AE endpoints; nonoverlap permits lengths 1,1,2,2,3,3,4,4,5,5,6. All 12 vowels covered once. The mobile display groups the final five word comparisons into 4+."
+  }
+]

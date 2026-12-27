@@ -1,0 +1,103 @@
+{
+  "baseline": "90e52bf22c6ebfc0b5f99a7a05960b6fec6e99e5",
+  "candidate": "ecb8515037bac0bf4e4f47e955e9b77827e26e71",
+  "base_assets": 286,
+  "candidate_assets": 288,
+  "added": {
+    "phone/update.html": "8772fe41ef34f4f95427d4621ea68d2e18a801884cba5f2c221a2b5aaadf8406",
+    "update.html": "8772fe41ef34f4f95427d4621ea68d2e18a801884cba5f2c221a2b5aaadf8406"
+  },
+  "removed": [],
+  "changed": {
+    "api-shim.js": {
+      "before": "f5a0da1a5ac3ef408ed1537282292a7f34e9b0327b63b5a45066d52f0e588efe",
+      "after": "a83f9cd80214ce9ad90b0364d987f672a33c129f478a0186d6c64e97f20b873b"
+    },
+    "data/lex.json": {
+      "before": "8587f30d6a6f4ef03d053e89b5e7c9329b3ff60c0b4f890dab276b77228d644a",
+      "after": "32b73c7d9f5439f9f9f01312d63b7e8cc618ef33887c7ca185b29fa7d99e3c5a"
+    },
+    "data/manifest.json": {
+      "before": "d92ba20704955197afff7d698d9d0e7e25e702b00e504d807dc419a878108f20",
+      "after": "9551f26214728f96b2b5a2b933eb95d5333d0922ae53980f6c42c7ccca3d9e89"
+    },
+    "data/words-0.json": {
+      "before": "b028353dd6709b0f513efd392c5e770f08d8e3d5a198239a1205f7bdf0e0699c",
+      "after": "d1f606d26a250184a53a866e3c01ca83bc8e9bffe2faeba7a3153cbfc72281e2"
+    },
+    "data/words-1.json": {
+      "before": "34b9698f643ca28789a0c1f80b9168f1caa75e960af95fbe44ca63e5e374827e",
+      "after": "84af214fefc05cf7b3473481b5dc1fb2145941f3635ab5785726bf02b27b8044"
+    },
+    "data/words-2.json": {
+      "before": "b3f802e1b1ec5a50958958162baea615ea038880f2622325803bdaa0ad79d8f9",
+      "after": "b384cc28d208af74fa57bbbcd5461c603552ebee2d705097f7c09f2ccd00cb7d"
+    },
+    "data/words-3.json": {
+      "before": "9a7609f4019d136a1b750e2fd78db88b82639749a4e6e576c34c274249ebed71",
+      "after": "e8af6a21f9febb2cdf031c13754ac1e5d483b609e9a7d3a69407e07de939da3f"
+    },
+    "device.js": {
+      "before": "66a4d42972f4f9b4cd5d43521e1ca2307ce7e43d378f3b380201e684dce9f9b6",
+      "after": "efcd93db9bfc6adb5d67e886c89446403ba6d752fb3251557b2e06fcb6b56477"
+    },
+    "index.html": {
+      "before": "91cce1d40c75ba66ae442c7e47472db4f05948e0575a257f368ed2dcd92abb94",
+      "after": "9604d82ae22d102fdbc3d6ccaf5a10b0694ab4c7c69161c09e68474f378919d8"
+    },
+    "phone/api-shim.js": {
+      "before": "46b30123900b0ec23746fa7d1c44a30e181ff6860c2f57ce0d94622caebae7f5",
+      "after": "354a3b4b8047cd50507c80c04e8feee7cd93778bfa332010bf32bc06343201bf"
+    },
+    "phone/data/lex.json": {
+      "before": "1ae415dae59aa99d54c9e4d1a5ddc68c99ccb8366106cffb66636e5589cd4810",
+      "after": "c634510a10e59d97cf4e6fec1639ea5eef98676d53945f091e73ddc3af8218ca"
+    },
+    "phone/data/manifest.json": {
+      "before": "b2f189f151eee14621b7a4f85061d00cb28b1126bc3856136324d31283acc52e",
+      "after": "71ae39b3b4f2162e596fe6ef6761e59108704c8409e66bae0a2bb2329926ecd5"
+    },
+    "phone/data/words-0.json": {
+      "before": "b028353dd6709b0f513efd392c5e770f08d8e3d5a198239a1205f7bdf0e0699c",
+      "after": "d1f606d26a250184a53a866e3c01ca83bc8e9bffe2faeba7a3153cbfc72281e2"
+    },
+    "phone/data/words-1.json": {
+      "before": "34b9698f643ca28789a0c1f80b9168f1caa75e960af95fbe44ca63e5e374827e",
+      "after": "84af214fefc05cf7b3473481b5dc1fb2145941f3635ab5785726bf02b27b8044"
+    },
+    "phone/data/words-2.json": {
+      "before": "b3f802e1b1ec5a50958958162baea615ea038880f2622325803bdaa0ad79d8f9",
+      "after": "b384cc28d208af74fa57bbbcd5461c603552ebee2d705097f7c09f2ccd00cb7d"
+    },
+    "phone/data/words-3.json": {
+      "before": "9a7609f4019d136a1b750e2fd78db88b82639749a4e6e576c34c274249ebed71",
+      "after": "e8af6a21f9febb2cdf031c13754ac1e5d483b609e9a7d3a69407e07de939da3f"
+    },
+    "phone/device.js": {
+      "before": "3076fa125bc2391f1b0ddc61909c97577fa27b12d51162fc3704bd7d914f20d9",
+      "after": "b00098ec428ac9d2a77d4037c8e5a25818e2608d0e082eea335ae57c93ad3934"
+    },
+    "phone/index.html": {
+      "before": "70ce55f12bc070541a5078f59e45564dbbc17af9d70c29c1e6dc993639dfdd41",
+      "after": "17702d2608d51c11e611fe0b111010e7546661f6aa0e4ce0e97cd2550ffd3cb4"
+    },
+    "phone/songsheet.css": {
+      "before": "fb4ba19ea8a66ae448e3813e71be6a5363df5577278fd61ba3fec82a05029757",
+      "after": "64a720ff213a1dbc23578cdf09d5bf1be07eaa9f9f52ec18553fe3bfed6722a4"
+    },
+    "phone/sw.js": {
+      "before": "8a981ad1d5b9e02b812ee1a2ceae91b47de8be89f05d591a431d54bcac583172",
+      "after": "590faf56a415a93752c6eb6d54ba24891d13739f422a06c0065be6053609c55f"
+    },
+    "songsheet.css": {
+      "before": "46fd044cd3de05726d0cc65038b1ad026a3addf1d3ed717cb5fd2f811396fd96",
+      "after": "60580a5ef6437c46aaedbe08870f888c38984eaf54b1494f10e93f7a16d03478"
+    },
+    "sw.js": {
+      "before": "6c1d3e396a41cc11cf7941c22e25ce8ee7f4f03813d826ac594b6c5050f016b2",
+      "after": "2bbc29821c886ec45e87a4bbe2d83d77131975e396b8be56d25befffac84bca8"
+    }
+  },
+  "unchanged": 264,
+  "ai_configs_identical": true
+}

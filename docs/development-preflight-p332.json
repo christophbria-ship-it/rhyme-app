@@ -1,0 +1,59 @@
+{
+  "origin": "https://github.com/christophbria-ship-it/rhyme-app.git",
+  "branch": "development/songwriter-acceptance-20261214",
+  "dirty": "",
+  "head": "c55349c84bc15971ff0b178cafc403eba211bbdc",
+  "tree": "2a495ce6bc6b34badfdc83a6762c0288a04cc8b3",
+  "remote": {
+    "refs/heads/development/songwriter-acceptance-20261214": "c55349c84bc15971ff0b178cafc403eba211bbdc",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "checked": 434,
+  "open": 75,
+  "queue": 226,
+  "requirement": "16.1",
+  "queue_action": "Verify maintained current-instruction/repository preflight using exact branch, clean checkout and checklist target checks before changes; then continue independent technical work.",
+  "open_target_ids": [
+    "16.1"
+  ],
+  "inspected": [
+    {
+      "path": "docs/directive-checklist.md",
+      "tracked": true,
+      "bytes": 72523,
+      "sha256": "8eea884b8de937dc55f03286cb9b4598d867e1ec61f8520b2ffd302313ab9f68"
+    },
+    {
+      "path": "docs/development-checkpoint.md",
+      "tracked": true,
+      "bytes": 119876,
+      "sha256": "118962f36edc48a5c678ed14859c33d870c332e1cbf6c8b2260299de8e8de417"
+    },
+    {
+      "path": "docs/dot-priority-queue.md",
+      "tracked": true,
+      "bytes": 43995,
+      "sha256": "b3111669253b465aacc727434fdc6065451eefbb60a87c9f9451ad7a13498dca"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "tracked": true,
+      "bytes": 683861,
+      "sha256": "2a02808315c93aaca69a09d92c0d8b2009ac14d2d7219d0011a4d013a5bf5b14"
+    }
+  ],
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  }
+}

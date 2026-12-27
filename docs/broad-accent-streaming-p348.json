@@ -1,0 +1,2887 @@
+{
+  "parent": "df2412ac1a9b08610f5cbb782083a5c0c2d1ca7b",
+  "decision": "rejected both; exact original restored",
+  "restored_source_sha256": "1554df4dac77e92af08bf2be845188001baa1ee493fd5cdd36bdf1091be9120b",
+  "restored_browser_sha256": "6479c5b5ac9f69f4fadf4be4c1b56fcbb2e8a5a928a11f2a0a1e1726a43d84c3",
+  "variants": {
+    "broad": {
+      "source_sha256": "a5eb214d938fc8b323b71d38af9184ada0a9ab6c42dfaeffb1c8ce30ee043bc8",
+      "runs": [
+        {
+          "trial": 1,
+          "variant": "baseline",
+          "before_heap": 84971732,
+          "after_heap": 86718052,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1088.7000000029802,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 794.5999999940395,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 901.6999999880791,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 888.2999999970198,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 847.9000000059605,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 737.3999999910593,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 1,
+              "ms": 826.7000000029802,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 2,
+              "ms": 977,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 1,
+              "ms": 119.5,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 2,
+              "ms": 119.3999999910593,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 435.09999999403954,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 293.70000000298023,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 18.599999994039536,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 27.099999994039536,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 1,
+          "variant": "candidate",
+          "before_heap": 84945840,
+          "after_heap": 86685704,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 862.5,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 659.0999999940395,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 959.0999999940395,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 870.2000000029802,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 737.5,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 877.2999999970198,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 1,
+              "ms": 913.1999999880791,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 2,
+              "ms": 827,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 1,
+              "ms": 124.8999999910593,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 2,
+              "ms": 121.1000000089407,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 450.5,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 307.90000000596046,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 14.900000005960464,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 35.19999998807907,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "variant": "candidate",
+          "before_heap": 84938272,
+          "after_heap": 86678084,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 863.2000000029802,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 674.2000000029802,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 1004.0999999940395,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 871.2999999970198,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 798.7999999970198,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 755.7999999970198,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 1,
+              "ms": 934.8000000119209,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 2,
+              "ms": 784.2999999970198,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 1,
+              "ms": 125.59999999403954,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 2,
+              "ms": 122.70000000298023,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 439.80000001192093,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 351.90000000596046,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 25.69999998807907,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 20.600000008940697,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "variant": "baseline",
+          "before_heap": 84970492,
+          "after_heap": 86789520,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1323.2999999970198,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 824.5,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 2071.4000000059605,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 742.2000000029802,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 746.5,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 686.3000000119209,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 1,
+              "ms": 833.7000000029802,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 2,
+              "ms": 945.2999999970198,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 1,
+              "ms": 113.40000000596046,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 2,
+              "ms": 112.70000000298023,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 413.70000000298023,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 241.40000000596046,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 15.800000011920929,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 14.600000008940697,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "variant": "baseline",
+          "before_heap": 84944256,
+          "after_heap": 86933744,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 3332.3999999910593,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 2040.300000011921,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 1557.2999999970198,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 955.8000000119209,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 924.3000000119209,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 790.0999999940395,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 1,
+              "ms": 893.6000000089407,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 2,
+              "ms": 983.0999999940395,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 1,
+              "ms": 122,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 2,
+              "ms": 121.40000000596046,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 442.70000000298023,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 262.5,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 16.599999994039536,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 14.200000002980232,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "variant": "candidate",
+          "before_heap": 84998480,
+          "after_heap": 86745488,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 878.2999999970198,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 802.5,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 1305.2000000029802,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 1,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 963.5999999940395,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 928.3000000119209,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 2,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 1768,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 1,
+              "ms": 2072.8999999910593,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 3,
+              "q": "love",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "mode": "Rhymes and related words"
+              },
+              "repeat": 2,
+              "ms": 768.2999999970198,
+              "count": 2500,
+              "hash": "ac9b2614146e3714442b1fb2986c374594de64d0eaf96b6912d2e68fd20bae94"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 1,
+              "ms": 125.3999999910593,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 4,
+              "q": "never met",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Phrases"
+              },
+              "repeat": 2,
+              "ms": 138.09999999403954,
+              "count": 2028,
+              "hash": "2cfa72e2954aaba977b0362afe8b092a74c11a8909ec7592d5118fb9fe8f707c"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 514,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 5,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 443.40000000596046,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 39.099999994039536,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 6,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 28,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        }
+      ],
+      "median_results": [
+        {
+          "query": "pin",
+          "options": {
+            "range": 100,
+            "accent": "PinPen",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 1206.0,
+          "candidate_median_ms": 832.5,
+          "faster_pairs": 6
+        },
+        {
+          "query": "cold",
+          "options": {
+            "range": 100,
+            "accent": "Rap"
+          },
+          "baseline_median_ms": 928.75,
+          "candidate_median_ms": 961.3499999940395,
+          "faster_pairs": 3
+        },
+        {
+          "query": "book",
+          "options": {
+            "range": 100,
+            "accent": "North",
+            "focus": "Consonance"
+          },
+          "baseline_median_ms": 768.2999999970198,
+          "candidate_median_ms": 838.0499999970198,
+          "faster_pairs": 1
+        },
+        {
+          "query": "love",
+          "options": {
+            "range": 100,
+            "accent": "Merged",
+            "mode": "Rhymes and related words"
+          },
+          "baseline_median_ms": 919.4500000029802,
+          "candidate_median_ms": 870.0999999940395,
+          "faster_pairs": 3
+        },
+        {
+          "query": "never met",
+          "options": {
+            "range": 100,
+            "accent": "Nonrhotic",
+            "kind": "Phrases"
+          },
+          "baseline_median_ms": 119.44999999552965,
+          "candidate_median_ms": 125.1499999910593,
+          "faster_pairs": 0
+        },
+        {
+          "query": "pin",
+          "options": {
+            "range": 24,
+            "accent": "PinPen",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 353.70000000298023,
+          "candidate_median_ms": 441.6000000089407,
+          "faster_pairs": 0
+        },
+        {
+          "query": "night",
+          "options": {
+            "range": 24
+          },
+          "baseline_median_ms": 16.200000002980232,
+          "candidate_median_ms": 26.849999994039536,
+          "faster_pairs": 1
+        }
+      ],
+      "median_heap": {
+        "baseline": 86789520,
+        "candidate": 86685704
+      }
+    },
+    "narrow": {
+      "source_sha256": "03ee49a0cba17880db99b6c9c7a51c1a09222f7ead3bbcfb861e4cd585586424",
+      "runs": [
+        {
+          "trial": 1,
+          "variant": "baseline",
+          "before_heap": 84976624,
+          "after_heap": 85273104,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 968.8999999910593,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 847.2999999970198,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 889.7999999970198,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 830,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1542.5999999940395,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 1433.6000000089407,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 554.3000000119209,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 646.7999999970198,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 709.6000000089407,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 475.29999999701977,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 483.40000000596046,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 388.09999999403954,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 320.59999999403954,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 203.3999999910593,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 596,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 666.7999999970198,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 560.1000000089407,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 523.2999999970198,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 17,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 12.199999988079071,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 1,
+          "variant": "candidate",
+          "before_heap": 84971900,
+          "after_heap": 85335776,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1057.9000000059605,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 905.8000000119209,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 919.9000000059605,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 794.2999999970198,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1634,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 1502.6000000089407,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1019.1000000089407,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 607.9000000059605,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 635.7000000029802,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 697.4000000059605,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 570.4000000059605,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 545.5,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 471.29999999701977,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 394,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 1051.7000000029802,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 769.3999999910593,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 929.2999999970198,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 822,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 22.700000002980232,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 16.100000008940697,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "variant": "candidate",
+          "before_heap": 84943348,
+          "after_heap": 85247576,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 878.4000000059605,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 659.7000000029802,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 896.3000000119209,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 679.7000000029802,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1490.6000000089407,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 1468.4000000059605,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 622.7999999970198,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 682,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 734.6000000089407,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 691.7000000029802,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 481.79999999701977,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 494.29999999701977,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 374.8999999910593,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 294.5,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 823.8000000119209,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 820.9000000059605,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 759.7000000029802,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 765.2999999970198,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 17.799999997019768,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 12.5,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "variant": "baseline",
+          "before_heap": 84952264,
+          "after_heap": 85250532,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1253.0999999940395,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 973.8999999910593,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 911.8999999910593,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 738.8000000119209,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1283.5999999940395,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 1412.7999999970198,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 654.5,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 602.7000000029802,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 616.1000000089407,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 593.2999999970198,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 554.9000000059605,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 511.09999999403954,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 398.8999999910593,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 237.29999999701977,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 718.4000000059605,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 648.9000000059605,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 733.3000000119209,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 637.9000000059605,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 20.100000008940697,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 16.399999991059303,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "variant": "baseline",
+          "before_heap": 84939336,
+          "after_heap": 85236228,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 973.5,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 793.7999999970198,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 897.5,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 652.7000000029802,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1674.2000000029802,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 1369.2999999970198,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 810.5999999940395,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 988.7000000029802,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 656.7000000029802,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 537.0999999940395,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 508.30000001192093,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 503.79999999701977,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 427.1000000089407,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 246.09999999403954,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 1098.5,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 658,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 985.6999999880791,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 649.7000000029802,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 18,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 14.700000002980232,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "variant": "candidate",
+          "before_heap": 84940884,
+          "after_heap": 85227632,
+          "rows": [
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 971.1999999880791,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 0,
+              "q": "pin",
+              "o": {
+                "range": 100,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 841.5,
+              "count": 2442,
+              "hash": "d2df5ecfa8aa7a6b61c45dd4de1a31422d5e246e314dc61e4cd50d03e4d09a59"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 943,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 1,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 798,
+              "count": 1403,
+              "hash": "39c2402b3bad51c8fd1a24176db60cdffd8f91cffda601e085e6744cd99e3d97"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 1601.7999999970198,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 2,
+              "q": "forget",
+              "o": {
+                "range": 100,
+                "accent": "Nonrhotic",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 1496.8999999910593,
+              "count": 2063,
+              "hash": "fc5b1bdbc6f2dc675357a737eefff828186779e320bf1407691f6c4ec67c5ccb"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 806.1000000089407,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 3,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 529.8999999910593,
+              "count": 1551,
+              "hash": "ac4d52ca4d52a782d507ecdbe35b6915220e29c6534b8a3d7053bb73f8cf1839"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 579.9000000059605,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 4,
+              "q": "cat",
+              "o": {
+                "range": 100,
+                "accent": "Merged",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 739.7999999970198,
+              "count": 1804,
+              "hash": "aeae08e9937a61f8176d9fa829cf3039ec5b163e7067048c180eccc48a00fdc2"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 490.80000001192093,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 5,
+              "q": "night",
+              "o": {
+                "range": 100,
+                "accent": "Cluster",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 647.1999999880791,
+              "count": 1645,
+              "hash": "2b746b6419bb7df61ac628c579457e45603da78d153ca95f349df42ddc4f8a4c"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 1,
+              "ms": 583.6999999880791,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 6,
+              "q": "pin",
+              "o": {
+                "range": 24,
+                "accent": "PinPen",
+                "kind": "Words"
+              },
+              "repeat": 2,
+              "ms": 312.5,
+              "count": 132,
+              "hash": "35ba1154979f1fe500c58e6473576820a4d7a2a338348236069dab1edc9712d4"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 1,
+              "ms": 973.2999999970198,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 7,
+              "q": "cold",
+              "o": {
+                "range": 100,
+                "accent": "Rap"
+              },
+              "repeat": 2,
+              "ms": 820.7000000029802,
+              "count": 2302,
+              "hash": "eaa6dd244f25b54c703a0abc37d3a6ec45ed8e9859a8f742c85a56efc9f02841"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 1,
+              "ms": 962.6000000089407,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 8,
+              "q": "book",
+              "o": {
+                "range": 100,
+                "accent": "North",
+                "focus": "Consonance"
+              },
+              "repeat": 2,
+              "ms": 673.3000000119209,
+              "count": 729,
+              "hash": "cc616ceb5937ef56c5be8cfb046f43ebdccca6c03e3af8ec4c5eb508df88b843"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 1,
+              "ms": 20.099999994039536,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            },
+            {
+              "i": 9,
+              "q": "night",
+              "o": {
+                "range": 24
+              },
+              "repeat": 2,
+              "ms": 17.700000002980232,
+              "count": 363,
+              "hash": "e3f854b93b99ba2bff2ce5043703de64f24bda8d1a626238a258b0d40b1d3f04"
+            }
+          ]
+        }
+      ],
+      "median_results": [
+        {
+          "query": "pin",
+          "options": {
+            "range": 100,
+            "accent": "PinPen",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 971.1999999955297,
+          "candidate_median_ms": 892.1000000089407,
+          "faster_pairs": 3
+        },
+        {
+          "query": "book",
+          "options": {
+            "range": 100,
+            "accent": "North",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 859.8999999985099,
+          "candidate_median_ms": 847.1500000059605,
+          "faster_pairs": 3
+        },
+        {
+          "query": "forget",
+          "options": {
+            "range": 100,
+            "accent": "Nonrhotic",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 1423.2000000029802,
+          "candidate_median_ms": 1499.75,
+          "faster_pairs": 1
+        },
+        {
+          "query": "cold",
+          "options": {
+            "range": 100,
+            "accent": "Rap",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 650.6499999985099,
+          "candidate_median_ms": 652.3999999985099,
+          "faster_pairs": 4
+        },
+        {
+          "query": "cat",
+          "options": {
+            "range": 100,
+            "accent": "Merged",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 604.7000000029802,
+          "candidate_median_ms": 694.5500000044703,
+          "faster_pairs": 2
+        },
+        {
+          "query": "night",
+          "options": {
+            "range": 100,
+            "accent": "Cluster",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 506.05000000447035,
+          "candidate_median_ms": 519.8999999985099,
+          "faster_pairs": 3
+        },
+        {
+          "query": "pin",
+          "options": {
+            "range": 24,
+            "accent": "PinPen",
+            "kind": "Words"
+          },
+          "baseline_median_ms": 283.34999999403954,
+          "candidate_median_ms": 384.44999999552965,
+          "faster_pairs": 1
+        },
+        {
+          "query": "cold",
+          "options": {
+            "range": 100,
+            "accent": "Rap"
+          },
+          "baseline_median_ms": 662.3999999985099,
+          "candidate_median_ms": 822.3500000089407,
+          "faster_pairs": 1
+        },
+        {
+          "query": "book",
+          "options": {
+            "range": 100,
+            "accent": "North",
+            "focus": "Consonance"
+          },
+          "baseline_median_ms": 643.8000000044703,
+          "candidate_median_ms": 793.6499999985099,
+          "faster_pairs": 1
+        },
+        {
+          "query": "night",
+          "options": {
+            "range": 24
+          },
+          "baseline_median_ms": 16.69999999552965,
+          "candidate_median_ms": 17.75,
+          "faster_pairs": 2
+        }
+      ],
+      "median_heap": {
+        "baseline": 85250532,
+        "candidate": 85247576
+      }
+    }
+  }
+}

@@ -1,0 +1,5655 @@
+{
+  "parent": "a5cbab8d48ff8c0eb585764e6846eacb32d8163a",
+  "terms": [
+    "alejandro",
+    "alessandro",
+    "beijing's",
+    "berlin's",
+    "brazil's",
+    "charlize",
+    "danielle",
+    "eau-claire",
+    "giancarlo",
+    "giordano",
+    "graeme",
+    "grigory",
+    "gustavo",
+    "jeanette",
+    "leandro",
+    "little-rock",
+    "lynette",
+    "michele",
+    "michelle",
+    "new-york's",
+    "pablo",
+    "renato",
+    "rochelle",
+    "shanghai's",
+    "shaun",
+    "vaughn",
+    "yvette"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "a7cdb600ef44535d4a6630e4674b9d83172c785fcb6f6bafd4c5c61dbb17302a",
+      "line_after": "5cadfb3793054063ebe6b42478f41051fd63056dced7b5ef3758a7cf925d5aaa",
+      "rhyme_before": "90dc9d37e320b44e1f354bd88306e8b27125b774044892364808a23449622e4d",
+      "rhyme_after": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "line_deltas": [
+        {
+          "q": "shame",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 14,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "shame",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 15,
+              "new_index": 13,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "flame",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 14,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "flame",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 15,
+              "new_index": 13,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "blame",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 14,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "blame",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 15,
+              "new_index": 13,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "pain",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 15,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "pain",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 14,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "strain",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 15,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "strain",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 14,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 32,
+              "row": {
+                "word": "little-rock",
+                "syllables": 3,
+                "freq": 4.95,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 33,
+              "new_index": 3,
+              "before": {
+                "word": "little-rock",
+                "syllables": 3,
+                "freq": 4.95,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "little-rock",
+                "syllables": 3,
+                "freq": 4.95,
+                "pos": [
+                  "n"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "memory",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 11,
+              "row": {
+                "word": "grigory",
+                "syllables": 3,
+                "freq": 2.28,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.733,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "memory",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 13,
+              "new_index": 7,
+              "before": {
+                "word": "grigory",
+                "syllables": 3,
+                "freq": 2.28,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.733,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "grigory",
+                "syllables": 3,
+                "freq": 2.28,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.733,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 13,
+              "row": {
+                "word": "shaun",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 14,
+              "row": {
+                "word": "vaughn",
+                "syllables": 1,
+                "freq": 3.32,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 6,
+              "before": {
+                "word": "shaun",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "shaun",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 17,
+              "new_index": 11,
+              "before": {
+                "word": "vaughn",
+                "syllables": 1,
+                "freq": 3.32,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "vaughn",
+                "syllables": 1,
+                "freq": 3.32,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "charlize",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 37,
+              "new_index": 19,
+              "before": {
+                "word": "charlize",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "charlize",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "remorse",
+          "line": "I still",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 22,
+              "row": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 39,
+              "row": {
+                "word": "exhorts",
+                "syllables": 2,
+                "freq": 2.09,
+                "pos": [
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 16,
+              "row": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 6,
+              "before": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 28,
+              "row": {
+                "word": "brazil's",
+                "syllables": 2,
+                "freq": 3.18,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "berlin's",
+                "syllables": 2,
+                "freq": 2.73,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "beijing's",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 30,
+              "new_index": 5,
+              "before": {
+                "word": "brazil's",
+                "syllables": 2,
+                "freq": 3.18,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "brazil's",
+                "syllables": 2,
+                "freq": 3.18,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 32,
+              "new_index": 16,
+              "before": {
+                "word": "berlin's",
+                "syllables": 2,
+                "freq": 2.73,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "berlin's",
+                "syllables": 2,
+                "freq": 2.73,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 33,
+              "new_index": 17,
+              "before": {
+                "word": "beijing's",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "beijing's",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 37,
+              "row": {
+                "word": "jeannette",
+                "syllables": 2,
+                "freq": 2.63,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "gwinnett",
+                "syllables": 2,
+                "freq": 2.61,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "claudette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 35,
+              "row": {
+                "word": "jeanette",
+                "syllables": 2,
+                "freq": 3.04,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "yvette",
+                "syllables": 2,
+                "freq": 3.02,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "lynette",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 18,
+              "row": {
+                "word": "jeanette",
+                "syllables": 2,
+                "freq": 3.04,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 19,
+              "row": {
+                "word": "yvette",
+                "syllables": 2,
+                "freq": 3.02,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 25,
+              "row": {
+                "word": "lynette",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 37,
+              "row": {
+                "word": "piquet",
+                "syllables": 2,
+                "freq": 2.1,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "barrette",
+                "syllables": 2,
+                "freq": 2.09,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "diskette",
+                "syllables": 2,
+                "freq": 2.03,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 29,
+              "row": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 30,
+              "new_index": 28,
+              "before": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 29,
+              "row": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 30,
+              "new_index": 28,
+              "before": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 36,
+              "row": {
+                "word": "odell",
+                "syllables": 2,
+                "freq": 2.96,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "estelle",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "raquel",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "janelle",
+                "syllables": 2,
+                "freq": 2.88,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 26,
+              "row": {
+                "word": "michelle",
+                "syllables": 2,
+                "freq": 4.16,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "danielle",
+                "syllables": 2,
+                "freq": 3.62,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "michele",
+                "syllables": 2,
+                "freq": 3.48,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "rochelle",
+                "syllables": 2,
+                "freq": 3.11,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 19,
+              "row": {
+                "word": "eau-claire",
+                "syllables": 2,
+                "freq": 3.09,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 7,
+              "row": {
+                "word": "danielle",
+                "syllables": 2,
+                "freq": 3.62,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 11,
+              "row": {
+                "word": "michele",
+                "syllables": 2,
+                "freq": 3.48,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 19,
+              "row": {
+                "word": "rochelle",
+                "syllables": 2,
+                "freq": 3.11,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 36,
+              "row": {
+                "word": "get-well",
+                "syllables": 2,
+                "freq": 5.84,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "intel",
+                "syllables": 2,
+                "freq": 4.07,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "manuel",
+                "syllables": 2,
+                "freq": 3.86,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": [
+            {
+              "old_index": 37,
+              "new_index": 1,
+              "before": {
+                "word": "michelle",
+                "syllables": 2,
+                "freq": 4.16,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "michelle",
+                "syllables": 2,
+                "freq": 4.16,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 11,
+              "before": {
+                "word": "eau-claire",
+                "syllables": 2,
+                "freq": 3.09,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "eau-claire",
+                "syllables": 2,
+                "freq": 3.09,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 35,
+              "row": {
+                "word": "marlo",
+                "syllables": 2,
+                "freq": 2.62,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "onslow",
+                "syllables": 2,
+                "freq": 2.52,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "maslow",
+                "syllables": 2,
+                "freq": 2.47,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "carlow",
+                "syllables": 2,
+                "freq": 2.38,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "otto",
+                "syllables": 2,
+                "freq": 3.67,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 29,
+              "row": {
+                "word": "alejandro",
+                "syllables": 4,
+                "freq": 3.28,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "alessandro",
+                "syllables": 4,
+                "freq": 3.19,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "pablo",
+                "syllables": 2,
+                "freq": 3.8,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "giancarlo",
+                "syllables": 4,
+                "freq": 2.69,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 36,
+              "row": {
+                "word": "zhivago",
+                "syllables": 3,
+                "freq": 2.35,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "bergamo",
+                "syllables": 3,
+                "freq": 2.33,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "tamayo",
+                "syllables": 3,
+                "freq": 2.33,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "amado",
+                "syllables": 3,
+                "freq": 2.32,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 13,
+              "row": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 16,
+              "row": {
+                "word": "gustavo",
+                "syllables": 3,
+                "freq": 2.99,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 24,
+              "row": {
+                "word": "renato",
+                "syllables": 3,
+                "freq": 2.68,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 27,
+              "row": {
+                "word": "giordano",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 21,
+              "new_index": 0,
+              "before": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 24,
+              "new_index": 9,
+              "before": {
+                "word": "gustavo",
+                "syllables": 3,
+                "freq": 2.99,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "gustavo",
+                "syllables": 3,
+                "freq": 2.99,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 32,
+              "new_index": 12,
+              "before": {
+                "word": "renato",
+                "syllables": 3,
+                "freq": 2.68,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "renato",
+                "syllables": 3,
+                "freq": 2.68,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 35,
+              "new_index": 14,
+              "before": {
+                "word": "giordano",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "giordano",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "shame",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 13,
+              "row": [
+                "graeme",
+                100,
+                109.401,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "SH",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "SH",
+                  "EY1",
+                  "M"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "flame",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 13,
+              "row": [
+                "graeme",
+                100,
+                109.401,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "F",
+                  "L",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "F",
+                  "L",
+                  "EY1",
+                  "M"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "blame",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 13,
+              "row": [
+                "graeme",
+                100,
+                109.401,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "B",
+                  "L",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "B",
+                  "L",
+                  "EY1",
+                  "M"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "pain",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 113,
+              "row": [
+                "graeme",
+                87,
+                94.401,
+                "Close",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "P",
+                  "EY1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "P",
+                  "EY1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "strain",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 113,
+              "row": [
+                "graeme",
+                87,
+                94.401,
+                "Close",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "S",
+                  "T",
+                  "R",
+                  "EY1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "S",
+                  "T",
+                  "R",
+                  "EY1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 5,
+              "row": [
+                "shaun",
+                100,
+                109.833,
+                "Perfect",
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.58,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            },
+            {
+              "index": 10,
+              "row": [
+                "vaughn",
+                100,
+                109.482,
+                "Perfect",
+                [
+                  "V",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "V",
+                  "AO1",
+                  "N"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.32,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 77,
+              "row": [
+                "new-york's",
+                88,
+                92.7385,
+                "Close",
+                [
+                  "N",
+                  "UW1",
+                  "Y",
+                  "AO1",
+                  "R",
+                  "K",
+                  "S"
+                ],
+                [
+                  "R",
+                  "IH0",
+                  "M",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "N",
+                  "UW1",
+                  "Y",
+                  "AO1",
+                  "R",
+                  "K",
+                  "S"
+                ],
+                2,
+                0,
+                [
+                  "n"
+                ],
+                3.51,
+                "dict",
+                [
+                  "R",
+                  "IH0",
+                  "M",
+                  "AO1",
+                  "R",
+                  "S"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 17,
+              "row": [
+                "jeanette",
+                100,
+                109.404,
+                "Perfect",
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.04,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 20,
+              "row": [
+                "lynette",
+                100,
+                109.09349999999999,
+                "Perfect",
+                [
+                  "L",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "L",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.81,
+                "dict",
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 81,
+              "row": [
+                "yvette",
+                100,
+                106.377,
+                "Perfect",
+                [
+                  "IH2",
+                  "V",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "IH2",
+                  "V",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.02,
+                "dict",
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 1,
+              "row": [
+                "danielle",
+                100,
+                109.887,
+                "Perfect",
+                [
+                  "D",
+                  "AE2",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "D",
+                  "AE2",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.62,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 3,
+              "row": [
+                "rochelle",
+                100,
+                109.1985,
+                "Perfect",
+                [
+                  "R",
+                  "AH2",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "R",
+                  "AH2",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.11,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 21,
+              "row": [
+                "michelle",
+                100,
+                107.616,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                4.16,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 39,
+              "row": [
+                "michele",
+                100,
+                106.69800000000001,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.48,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 80,
+              "row": [
+                "giancarlo",
+                82,
+                89.6315,
+                "Secondary stress",
+                [
+                  "JH",
+                  "IY2",
+                  "AE0",
+                  "NG",
+                  "K",
+                  "AA1",
+                  "R",
+                  "L",
+                  "OW2"
+                ],
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ],
+                [
+                  "JH",
+                  "IY2",
+                  "AE0",
+                  "NG",
+                  "K",
+                  "AA1",
+                  "R",
+                  "L",
+                  "OW2"
+                ],
+                4,
+                1,
+                [
+                  "n"
+                ],
+                2.69,
+                "dict",
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ],
+      "fallback": [],
+      "removed_names": {
+        "graeme": 5,
+        "little-rock": 1,
+        "grigory": 1,
+        "shaun": 1,
+        "vaughn": 1,
+        "charlize": 1,
+        "new-york's": 1,
+        "brazil's": 1,
+        "berlin's": 1,
+        "beijing's": 1,
+        "jeanette": 1,
+        "yvette": 1,
+        "lynette": 1,
+        "shanghai's": 2,
+        "michelle": 1,
+        "danielle": 1,
+        "michele": 1,
+        "rochelle": 1,
+        "eau-claire": 1,
+        "alejandro": 1,
+        "alessandro": 1,
+        "leandro": 2,
+        "pablo": 1,
+        "giancarlo": 1,
+        "gustavo": 1,
+        "renato": 1,
+        "giordano": 1
+      },
+      "optin_line_names": [
+        "beijing's",
+        "berlin's",
+        "brazil's",
+        "charlize",
+        "danielle",
+        "eau-claire",
+        "giordano",
+        "graeme",
+        "grigory",
+        "gustavo",
+        "jeanette",
+        "leandro",
+        "little-rock",
+        "lynette",
+        "michele",
+        "michelle",
+        "new-york's",
+        "renato",
+        "rochelle",
+        "shanghai's",
+        "shaun",
+        "vaughn",
+        "yvette"
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "a7cdb600ef44535d4a6630e4674b9d83172c785fcb6f6bafd4c5c61dbb17302a",
+      "line_after": "5cadfb3793054063ebe6b42478f41051fd63056dced7b5ef3758a7cf925d5aaa",
+      "rhyme_before": "90dc9d37e320b44e1f354bd88306e8b27125b774044892364808a23449622e4d",
+      "rhyme_after": "96565823ce334b274160268ef8dbcf4d66d6d84b57b95df37e61be2a5a3d2565",
+      "line_deltas": [
+        {
+          "q": "shame",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 14,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "shame",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 15,
+              "new_index": 13,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "flame",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 14,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "flame",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 15,
+              "new_index": 13,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "blame",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 14,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "blame",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 15,
+              "new_index": 13,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "pain",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 15,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "pain",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 14,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "strain",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 15,
+              "row": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "strain",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 14,
+              "before": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "graeme",
+                "syllables": 1,
+                "freq": 3.26,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 32,
+              "row": {
+                "word": "little-rock",
+                "syllables": 3,
+                "freq": 4.95,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "lost",
+          "line": "I still",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 33,
+              "new_index": 3,
+              "before": {
+                "word": "little-rock",
+                "syllables": 3,
+                "freq": 4.95,
+                "pos": [],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "little-rock",
+                "syllables": 3,
+                "freq": 4.95,
+                "pos": [
+                  "n"
+                ],
+                "len": 11,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "memory",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 11,
+              "row": {
+                "word": "grigory",
+                "syllables": 3,
+                "freq": 2.28,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.733,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "memory",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 13,
+              "new_index": 7,
+              "before": {
+                "word": "grigory",
+                "syllables": 3,
+                "freq": 2.28,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.733,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "grigory",
+                "syllables": 3,
+                "freq": 2.28,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.733,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [],
+          "removed": [
+            {
+              "index": 13,
+              "row": {
+                "word": "shaun",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 14,
+              "row": {
+                "word": "vaughn",
+                "syllables": 1,
+                "freq": 3.32,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 6,
+              "before": {
+                "word": "shaun",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "shaun",
+                "syllables": 1,
+                "freq": 3.58,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 17,
+              "new_index": 11,
+              "before": {
+                "word": "vaughn",
+                "syllables": 1,
+                "freq": 3.32,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "vaughn",
+                "syllables": 1,
+                "freq": 3.32,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "charlize",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 37,
+              "new_index": 19,
+              "before": {
+                "word": "charlize",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "charlize",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "remorse",
+          "line": "I still",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 22,
+              "row": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 39,
+              "row": {
+                "word": "exhorts",
+                "syllables": 2,
+                "freq": 2.09,
+                "pos": [
+                  "v"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 16,
+              "row": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 16,
+              "new_index": 6,
+              "before": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "new-york's",
+                "syllables": 2,
+                "freq": 3.51,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 28,
+              "row": {
+                "word": "brazil's",
+                "syllables": 2,
+                "freq": 3.18,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "berlin's",
+                "syllables": 2,
+                "freq": 2.73,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "beijing's",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 30,
+              "new_index": 5,
+              "before": {
+                "word": "brazil's",
+                "syllables": 2,
+                "freq": 3.18,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "brazil's",
+                "syllables": 2,
+                "freq": 3.18,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 32,
+              "new_index": 16,
+              "before": {
+                "word": "berlin's",
+                "syllables": 2,
+                "freq": 2.73,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "berlin's",
+                "syllables": 2,
+                "freq": 2.73,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 33,
+              "new_index": 17,
+              "before": {
+                "word": "beijing's",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "beijing's",
+                "syllables": 2,
+                "freq": 2.56,
+                "pos": [
+                  "n"
+                ],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 37,
+              "row": {
+                "word": "jeannette",
+                "syllables": 2,
+                "freq": 2.63,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "gwinnett",
+                "syllables": 2,
+                "freq": 2.61,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "claudette",
+                "syllables": 2,
+                "freq": 2.6,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 35,
+              "row": {
+                "word": "jeanette",
+                "syllables": 2,
+                "freq": 3.04,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "yvette",
+                "syllables": 2,
+                "freq": 3.02,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "lynette",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 18,
+              "row": {
+                "word": "jeanette",
+                "syllables": 2,
+                "freq": 3.04,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 19,
+              "row": {
+                "word": "yvette",
+                "syllables": 2,
+                "freq": 3.02,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 25,
+              "row": {
+                "word": "lynette",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 37,
+              "row": {
+                "word": "piquet",
+                "syllables": 2,
+                "freq": 2.1,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "barrette",
+                "syllables": 2,
+                "freq": 2.09,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "diskette",
+                "syllables": 2,
+                "freq": 2.03,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 29,
+              "row": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "survive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 30,
+              "new_index": 28,
+              "before": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 29,
+              "row": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "alive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 30,
+              "new_index": 28,
+              "before": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "shanghai's",
+                "syllables": 2,
+                "freq": 2.23,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": false,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 36,
+              "row": {
+                "word": "odell",
+                "syllables": 2,
+                "freq": 2.96,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "estelle",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "raquel",
+                "syllables": 2,
+                "freq": 2.91,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "janelle",
+                "syllables": 2,
+                "freq": 2.88,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 26,
+              "row": {
+                "word": "michelle",
+                "syllables": 2,
+                "freq": 4.16,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "danielle",
+                "syllables": 2,
+                "freq": 3.62,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 34,
+              "row": {
+                "word": "michele",
+                "syllables": 2,
+                "freq": 3.48,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "rochelle",
+                "syllables": 2,
+                "freq": 3.11,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 19,
+              "row": {
+                "word": "eau-claire",
+                "syllables": 2,
+                "freq": 3.09,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": true,
+          "tier": "perfect",
+          "added": [
+            {
+              "index": 7,
+              "row": {
+                "word": "danielle",
+                "syllables": 2,
+                "freq": 3.62,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 11,
+              "row": {
+                "word": "michele",
+                "syllables": 2,
+                "freq": 3.48,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 19,
+              "row": {
+                "word": "rochelle",
+                "syllables": 2,
+                "freq": 3.11,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 36,
+              "row": {
+                "word": "get-well",
+                "syllables": 2,
+                "freq": 5.84,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "intel",
+                "syllables": 2,
+                "freq": 4.07,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "manuel",
+                "syllables": 2,
+                "freq": 3.86,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": [
+            {
+              "old_index": 37,
+              "new_index": 1,
+              "before": {
+                "word": "michelle",
+                "syllables": 2,
+                "freq": 4.16,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "michelle",
+                "syllables": 2,
+                "freq": 4.16,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "farewell",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 24,
+              "new_index": 11,
+              "before": {
+                "word": "eau-claire",
+                "syllables": 2,
+                "freq": 3.09,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "eau-claire",
+                "syllables": 2,
+                "freq": 3.09,
+                "pos": [
+                  "n"
+                ],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        },
+        {
+          "q": "tomorrow",
+          "line": "I still",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 35,
+              "row": {
+                "word": "marlo",
+                "syllables": 2,
+                "freq": 2.62,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 36,
+              "row": {
+                "word": "onslow",
+                "syllables": 2,
+                "freq": 2.52,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "maslow",
+                "syllables": 2,
+                "freq": 2.47,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "carlow",
+                "syllables": 2,
+                "freq": 2.38,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "otto",
+                "syllables": 2,
+                "freq": 3.67,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 29,
+              "row": {
+                "word": "alejandro",
+                "syllables": 4,
+                "freq": 3.28,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 30,
+              "row": {
+                "word": "alessandro",
+                "syllables": 4,
+                "freq": 3.19,
+                "pos": [],
+                "len": 10,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 32,
+              "row": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 35,
+              "row": {
+                "word": "pablo",
+                "syllables": 2,
+                "freq": 3.8,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "giancarlo",
+                "syllables": 4,
+                "freq": 2.69,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.82,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 36,
+              "row": {
+                "word": "zhivago",
+                "syllables": 3,
+                "freq": 2.35,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "bergamo",
+                "syllables": 3,
+                "freq": 2.33,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 38,
+              "row": {
+                "word": "tamayo",
+                "syllables": 3,
+                "freq": 2.33,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "amado",
+                "syllables": 3,
+                "freq": 2.32,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 13,
+              "row": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 16,
+              "row": {
+                "word": "gustavo",
+                "syllables": 3,
+                "freq": 2.99,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 24,
+              "row": {
+                "word": "renato",
+                "syllables": 3,
+                "freq": 2.68,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 27,
+              "row": {
+                "word": "giordano",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 21,
+              "new_index": 0,
+              "before": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "leandro",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.9,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 24,
+              "new_index": 9,
+              "before": {
+                "word": "gustavo",
+                "syllables": 3,
+                "freq": 2.99,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "gustavo",
+                "syllables": 3,
+                "freq": 2.99,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 32,
+              "new_index": 12,
+              "before": {
+                "word": "renato",
+                "syllables": 3,
+                "freq": 2.68,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "renato",
+                "syllables": 3,
+                "freq": 2.68,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "old_index": 35,
+              "new_index": 14,
+              "before": {
+                "word": "giordano",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              },
+              "after": {
+                "word": "giordano",
+                "syllables": 3,
+                "freq": 2.62,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [
+        {
+          "q": "shame",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 13,
+              "row": [
+                "graeme",
+                100,
+                109.401,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "SH",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "SH",
+                  "EY1",
+                  "M"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "flame",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 13,
+              "row": [
+                "graeme",
+                100,
+                109.401,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "F",
+                  "L",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "F",
+                  "L",
+                  "EY1",
+                  "M"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "blame",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 13,
+              "row": [
+                "graeme",
+                100,
+                109.401,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "B",
+                  "L",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "B",
+                  "L",
+                  "EY1",
+                  "M"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "pain",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 113,
+              "row": [
+                "graeme",
+                87,
+                94.401,
+                "Close",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "P",
+                  "EY1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "P",
+                  "EY1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "strain",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 113,
+              "row": [
+                "graeme",
+                87,
+                94.401,
+                "Close",
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                [
+                  "S",
+                  "T",
+                  "R",
+                  "EY1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "R",
+                  "EY1",
+                  "M"
+                ],
+                1,
+                0,
+                [
+                  "n"
+                ],
+                3.26,
+                "dict",
+                [
+                  "S",
+                  "T",
+                  "R",
+                  "EY1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "gone",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 5,
+              "row": [
+                "shaun",
+                100,
+                109.833,
+                "Perfect",
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "SH",
+                  "AO1",
+                  "N"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.58,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            },
+            {
+              "index": 10,
+              "row": [
+                "vaughn",
+                100,
+                109.482,
+                "Perfect",
+                [
+                  "V",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ],
+                [
+                  "V",
+                  "AO1",
+                  "N"
+                ],
+                1,
+                1,
+                [
+                  "n"
+                ],
+                3.32,
+                "dict",
+                [
+                  "G",
+                  "AO1",
+                  "N"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 77,
+              "row": [
+                "new-york's",
+                88,
+                92.7385,
+                "Close",
+                [
+                  "N",
+                  "UW1",
+                  "Y",
+                  "AO1",
+                  "R",
+                  "K",
+                  "S"
+                ],
+                [
+                  "R",
+                  "IH0",
+                  "M",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "N",
+                  "UW1",
+                  "Y",
+                  "AO1",
+                  "R",
+                  "K",
+                  "S"
+                ],
+                2,
+                0,
+                [
+                  "n"
+                ],
+                3.51,
+                "dict",
+                [
+                  "R",
+                  "IH0",
+                  "M",
+                  "AO1",
+                  "R",
+                  "S"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "regret",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 17,
+              "row": [
+                "jeanette",
+                100,
+                109.404,
+                "Perfect",
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.04,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 20,
+              "row": [
+                "lynette",
+                100,
+                109.09349999999999,
+                "Perfect",
+                [
+                  "L",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "L",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.81,
+                "dict",
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 81,
+              "row": [
+                "yvette",
+                100,
+                106.377,
+                "Perfect",
+                [
+                  "IH2",
+                  "V",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "IH2",
+                  "V",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.02,
+                "dict",
+                [
+                  "R",
+                  "IH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "farewell",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 1,
+              "row": [
+                "danielle",
+                100,
+                109.887,
+                "Perfect",
+                [
+                  "D",
+                  "AE2",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "D",
+                  "AE2",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.62,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 3,
+              "row": [
+                "rochelle",
+                100,
+                109.1985,
+                "Perfect",
+                [
+                  "R",
+                  "AH2",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "R",
+                  "AH2",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.11,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 21,
+              "row": [
+                "michelle",
+                100,
+                107.616,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                4.16,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "index": 39,
+              "row": [
+                "michele",
+                100,
+                106.69800000000001,
+                "Perfect",
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "IH0",
+                  "SH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                3.48,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        },
+        {
+          "q": "tomorrow",
+          "options": {
+            "kind": "Words",
+            "focus": "End rhyme",
+            "range": 24,
+            "names": true
+          },
+          "added": [
+            {
+              "index": 80,
+              "row": [
+                "giancarlo",
+                82,
+                89.6315,
+                "Secondary stress",
+                [
+                  "JH",
+                  "IY2",
+                  "AE0",
+                  "NG",
+                  "K",
+                  "AA1",
+                  "R",
+                  "L",
+                  "OW2"
+                ],
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ],
+                [
+                  "JH",
+                  "IY2",
+                  "AE0",
+                  "NG",
+                  "K",
+                  "AA1",
+                  "R",
+                  "L",
+                  "OW2"
+                ],
+                4,
+                1,
+                [
+                  "n"
+                ],
+                2.69,
+                "dict",
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": []
+        }
+      ],
+      "fallback": [],
+      "removed_names": {
+        "graeme": 5,
+        "little-rock": 1,
+        "grigory": 1,
+        "shaun": 1,
+        "vaughn": 1,
+        "charlize": 1,
+        "new-york's": 1,
+        "brazil's": 1,
+        "berlin's": 1,
+        "beijing's": 1,
+        "jeanette": 1,
+        "yvette": 1,
+        "lynette": 1,
+        "shanghai's": 2,
+        "michelle": 1,
+        "danielle": 1,
+        "michele": 1,
+        "rochelle": 1,
+        "eau-claire": 1,
+        "alejandro": 1,
+        "alessandro": 1,
+        "leandro": 2,
+        "pablo": 1,
+        "giancarlo": 1,
+        "gustavo": 1,
+        "renato": 1,
+        "giordano": 1
+      },
+      "optin_line_names": [
+        "beijing's",
+        "berlin's",
+        "brazil's",
+        "charlize",
+        "danielle",
+        "eau-claire",
+        "giordano",
+        "graeme",
+        "grigory",
+        "gustavo",
+        "jeanette",
+        "leandro",
+        "little-rock",
+        "lynette",
+        "michele",
+        "michelle",
+        "new-york's",
+        "renato",
+        "rochelle",
+        "shanghai's",
+        "shaun",
+        "vaughn",
+        "yvette"
+      ]
+    }
+  },
+  "index": {
+    "words": 251515,
+    "exact_posting_maps": true,
+    "pos_only_changes": 27,
+    "data_assets": {
+      "primary": {
+        "unchanged": 115,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-0.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json"
+        ]
+      },
+      "phone/": {
+        "unchanged": 115,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-0.json",
+          "words-1.json",
+          "words-2.json",
+          "words-3.json"
+        ]
+      }
+    }
+  },
+  "leads": {
+    "before": 338,
+    "after": 327,
+    "new_unclassified": [
+      "amado",
+      "bergamo",
+      "carlow",
+      "claudette",
+      "estelle",
+      "gwinnett",
+      "janelle",
+      "jeannette",
+      "marlo",
+      "maslow",
+      "odell",
+      "onslow",
+      "otto",
+      "raquel",
+      "tamayo",
+      "zhivago"
+    ],
+    "other_no_longer_in_cohort": [],
+    "default_suggestions_before": 3241,
+    "default_suggestions_after": 3224
+  },
+  "server_default_line_parity": {
+    "cases_each": 64,
+    "candidate_exact": true,
+    "baseline_exact_at_p377": true
+  }
+}

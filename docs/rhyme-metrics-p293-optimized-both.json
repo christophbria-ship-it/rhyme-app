@@ -1,0 +1,252 @@
+{
+  "paired": [
+    {
+      "format": "primary",
+      "trial": 1,
+      "exact_short": 32,
+      "exact_long": true,
+      "lines": 344,
+      "before_ms": [
+        20.799999997019768,
+        26.5,
+        29.099999994039536,
+        22.799999997019768,
+        36.900000005960464
+      ],
+      "after_ms": [
+        16.599999994039536,
+        20.799999997019768,
+        23.900000005960464,
+        20.400000005960464,
+        23
+      ],
+      "coverage": {
+        "matched_syllables": 1634,
+        "verified_syllables": 1720,
+        "unverified_words": 0,
+        "no_vowel_words": 0
+      },
+      "length_distribution": [
+        [
+          0,
+          262
+        ],
+        [
+          1,
+          771
+        ],
+        [
+          2,
+          514
+        ]
+      ]
+    },
+    {
+      "format": "primary",
+      "trial": 2,
+      "exact_short": 32,
+      "exact_long": true,
+      "lines": 344,
+      "before_ms": [
+        38.599999994039536,
+        36.79999999701977,
+        35.5,
+        47.20000000298023,
+        25.399999991059303
+      ],
+      "after_ms": [
+        15.900000005960464,
+        25.799999997019768,
+        18.5,
+        34.8999999910593,
+        14.300000011920929
+      ],
+      "coverage": {
+        "matched_syllables": 1634,
+        "verified_syllables": 1720,
+        "unverified_words": 0,
+        "no_vowel_words": 0
+      },
+      "length_distribution": [
+        [
+          0,
+          262
+        ],
+        [
+          1,
+          771
+        ],
+        [
+          2,
+          514
+        ]
+      ]
+    },
+    {
+      "format": "primary",
+      "trial": 3,
+      "exact_short": 32,
+      "exact_long": true,
+      "lines": 344,
+      "before_ms": [
+        15.700000002980232,
+        20.80000001192093,
+        23.600000008940697,
+        18.599999994039536,
+        22.200000002980232
+      ],
+      "after_ms": [
+        35.79999999701977,
+        37.20000000298023,
+        16.799999997019768,
+        31.200000002980232,
+        33.20000000298023
+      ],
+      "coverage": {
+        "matched_syllables": 1634,
+        "verified_syllables": 1720,
+        "unverified_words": 0,
+        "no_vowel_words": 0
+      },
+      "length_distribution": [
+        [
+          0,
+          262
+        ],
+        [
+          1,
+          771
+        ],
+        [
+          2,
+          514
+        ]
+      ]
+    },
+    {
+      "format": "phone/",
+      "trial": 1,
+      "exact_short": 32,
+      "exact_long": true,
+      "lines": 344,
+      "before_ms": [
+        19.900000005960464,
+        44.1000000089407,
+        22.299999997019768,
+        35.1000000089407,
+        30.400000005960464
+      ],
+      "after_ms": [
+        33.70000000298023,
+        18.599999994039536,
+        33.79999999701977,
+        18.399999991059303,
+        19.30000001192093
+      ],
+      "coverage": {
+        "matched_syllables": 1634,
+        "verified_syllables": 1720,
+        "unverified_words": 0,
+        "no_vowel_words": 0
+      },
+      "length_distribution": [
+        [
+          0,
+          262
+        ],
+        [
+          1,
+          771
+        ],
+        [
+          2,
+          514
+        ]
+      ]
+    },
+    {
+      "format": "phone/",
+      "trial": 2,
+      "exact_short": 32,
+      "exact_long": true,
+      "lines": 344,
+      "before_ms": [
+        31.399999991059303,
+        32.29999999701977,
+        25,
+        25.099999994039536,
+        26.599999994039536
+      ],
+      "after_ms": [
+        70.6000000089407,
+        59.599999994039536,
+        104.3999999910593,
+        101.8999999910593,
+        49.900000005960464
+      ],
+      "coverage": {
+        "matched_syllables": 1634,
+        "verified_syllables": 1720,
+        "unverified_words": 0,
+        "no_vowel_words": 0
+      },
+      "length_distribution": [
+        [
+          0,
+          262
+        ],
+        [
+          1,
+          771
+        ],
+        [
+          2,
+          514
+        ]
+      ]
+    },
+    {
+      "format": "phone/",
+      "trial": 3,
+      "exact_short": 32,
+      "exact_long": true,
+      "lines": 344,
+      "before_ms": [
+        19.400000005960464,
+        33.19999998807907,
+        43.20000000298023,
+        30.5,
+        34.1000000089407
+      ],
+      "after_ms": [
+        33.400000005960464,
+        30.5,
+        47.8999999910593,
+        29,
+        38.30000001192093
+      ],
+      "coverage": {
+        "matched_syllables": 1634,
+        "verified_syllables": 1720,
+        "unverified_words": 0,
+        "no_vowel_words": 0
+      },
+      "length_distribution": [
+        [
+          0,
+          262
+        ],
+        [
+          1,
+          771
+        ],
+        [
+          2,
+          514
+        ]
+      ]
+    }
+  ],
+  "compare_metrics": false,
+  "protocol": "Three alternating before/after fresh contexts per format, 32 exact legacy short results and 344-line long result per pair; five warmed local API analysis calls; no physical hardware/audio claim."
+}

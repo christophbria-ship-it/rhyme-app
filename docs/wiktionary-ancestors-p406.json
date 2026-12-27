@@ -1,0 +1,274 @@
+{
+  "cutoff": "2026-10-21T17:16:55Z",
+  "first_phrase_commit": "353b8fc622d20f865ef0e0b2a72e3b6b42edc437",
+  "reference_sha256": "c2da1e3e4778bf4ccfd06d56b60f19c92e8c95a9c1c31725d3c8e6a5e9dfd2e7",
+  "original_later_ids": 3103,
+  "new_observed_revision_ids": 4961,
+  "used_revision_ids": 8064,
+  "missing_ids": [],
+  "statuses": {
+    "candidate_at_or_before_cutoff": 3103
+  },
+  "chain_length_max": 14,
+  "round_ledger": [
+    {
+      "round": 1,
+      "pending": 3103,
+      "statuses": {
+        "need_parent": 3103
+      }
+    },
+    {
+      "round": 2,
+      "pending": 1179,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 1924,
+        "need_parent": 1179
+      }
+    },
+    {
+      "round": 3,
+      "pending": 368,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 2735,
+        "need_parent": 368
+      }
+    },
+    {
+      "round": 4,
+      "pending": 159,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 2944,
+        "need_parent": 159
+      }
+    },
+    {
+      "round": 5,
+      "pending": 71,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3032,
+        "need_parent": 71
+      }
+    },
+    {
+      "round": 6,
+      "pending": 34,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3069,
+        "need_parent": 34
+      }
+    },
+    {
+      "round": 7,
+      "pending": 18,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3085,
+        "need_parent": 18
+      }
+    },
+    {
+      "round": 8,
+      "pending": 11,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3092,
+        "need_parent": 11
+      }
+    },
+    {
+      "round": 9,
+      "pending": 8,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3095,
+        "need_parent": 8
+      }
+    },
+    {
+      "round": 10,
+      "pending": 4,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3099,
+        "need_parent": 4
+      }
+    },
+    {
+      "round": 11,
+      "pending": 3,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3100,
+        "need_parent": 3
+      }
+    },
+    {
+      "round": 12,
+      "pending": 2,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3101,
+        "need_parent": 2
+      }
+    },
+    {
+      "round": 13,
+      "pending": 1,
+      "statuses": {
+        "candidate_at_or_before_cutoff": 3102,
+        "need_parent": 1
+      }
+    }
+  ],
+  "parts": [
+    {
+      "file": "ancestor-candidates-01.tsv",
+      "first_row": 1,
+      "row_count": 1500,
+      "sha256": "a1216a34a9ad76b639f852469739453691923ff2ef3fe7866608238141121745"
+    },
+    {
+      "file": "ancestor-candidates-02.tsv",
+      "first_row": 1501,
+      "row_count": 1500,
+      "sha256": "3d47a552a7fd6445e62d0e353e528883868e37b19d4772202b20f92b64a149ac"
+    },
+    {
+      "file": "ancestor-candidates-03.tsv",
+      "first_row": 3001,
+      "row_count": 103,
+      "sha256": "bdc1d6f1af1d3da87e1eeec5aa388cdf13171ed3cdd1384a08b33094e7199bfe"
+    },
+    {
+      "file": "ancestor-metadata-01.tsv",
+      "first_row": 1,
+      "row_count": 1500,
+      "sha256": "6542c059c9d305b1b549d0442737478890d9b2d548a33895e048b56e108537f7"
+    },
+    {
+      "file": "ancestor-metadata-02.tsv",
+      "first_row": 1501,
+      "row_count": 1500,
+      "sha256": "fb4e8586634e0f2a087704a4ea5cea0964347c8c959a1ea1520aaecec5ed9cc8"
+    },
+    {
+      "file": "ancestor-metadata-03.tsv",
+      "first_row": 3001,
+      "row_count": 1500,
+      "sha256": "1c6c222ae0d0430b659fe751f5b2869ea54705e106b390dbbc66c416235174a8"
+    },
+    {
+      "file": "ancestor-metadata-04.tsv",
+      "first_row": 4501,
+      "row_count": 461,
+      "sha256": "8a9b7a23ad955fd035b4e937c70dd7bf0d5bbba492693f51e1ff53f23b231907"
+    }
+  ],
+  "capture_sha256": {
+    "round-01-batch-0000.json": "cc55bd1ca274b403758ca974453a37cb7ee26e964125aebb2559db05cabd1ddd",
+    "round-01-batch-0001.json": "a5fa2b6777b0a1807168997d0898e34af17761e128351a38397297c104c237e4",
+    "round-01-batch-0002.json": "9c85286700df91f4535aca5dc3ce62d493160df9fc71a09eb5b0cb87f56eade2",
+    "round-01-batch-0003.json": "51b80162b05be87cfcece7cc07418d355bcdbeb8dd793c1dd1206b2a20d7a57a",
+    "round-01-batch-0004.json": "9233be590d54c66e58ac082cabebc7fdb49a70fea5836bad5420dd44fbdc8ceb",
+    "round-01-batch-0005.json": "de2773cf97ffa0ac93ef558f1a309bba7513e0868cf8d7d5d41bea70b012c31d",
+    "round-01-batch-0006.json": "8db058ea0deabf59657fa5e640fd723f6235fd60498e199550a79103581016bc",
+    "round-01-batch-0007.json": "296e29dc4baf7dc8576f410ccfac9b9318d492127283bf684d3a7367033eab5c",
+    "round-01-batch-0008.json": "0486b9570ca675131c56ac86bcac58034aa0f1677c8b6c3015e9774fdbfcebfe",
+    "round-01-batch-0009.json": "5393d1c740843659782fa429263f23313318a3637f617a8f116b7f205d3ec78d",
+    "round-01-batch-0010.json": "4ed7611bcf6334db8535e1941289b0ea638953809eae73b25041bf8f6b96e919",
+    "round-01-batch-0011.json": "8fba2e27c36bc4ced153990b51138719bdc5facd9c4a5d87b12de7b7b706f782",
+    "round-01-batch-0012.json": "4a3163532ce805656fa9b400fa7ed711b5ce29148063578ac923cfacb8114e75",
+    "round-01-batch-0013.json": "5a2d595965ee05aff7f2e5d58663828ca67ab72ec3ff6d3607b0d4e0db194e73",
+    "round-01-batch-0014.json": "22cd824d68e212f5978859731ddf9a285b737ab39673b048156f0382c31a4e37",
+    "round-01-batch-0015.json": "40b976e5dcc5fbddbdd560204f2fbf252345ccc57f246fae5d4c658cf8457078",
+    "round-01-batch-0016.json": "a087f374655a734d6a1f42c69f5c02a1ea08b4238becf9b208b7b070c46bce1e",
+    "round-01-batch-0017.json": "379b4a8bf56d3586a06ee40b5d44d95ea4b464d09bf2a3682faeed0535be0b63",
+    "round-01-batch-0018.json": "32aa7359174bb8004ec609f4bb54242f0846fbd43dc03a43417a359ae687c1fe",
+    "round-01-batch-0019.json": "95faf72dd71d8885a1d49c2cae1db681a60e6fc7a469f7d09aa438eb9904ba8c",
+    "round-01-batch-0020.json": "c826f5137aa1a8f2f5ecc43f63dc7d186fa90076966766315204c84e74ee6c6c",
+    "round-01-batch-0021.json": "008bf8bd94cab67514b3142a940c0fba433c553345e4e613706da6d8272aee1c",
+    "round-01-batch-0022.json": "4801b4ef6ef9c52ba059089a3924008a21ebf1f4f40dd401adf37c987ad14680",
+    "round-01-batch-0023.json": "b2eb7d03876418d2d5615b650820a3e9133168b9b7a0c42b3d2ff955508e48f4",
+    "round-01-batch-0024.json": "f725de6654fb64e39ed8d93bbb2daa3663604c9e567aedd36433a6de492a5eae",
+    "round-01-batch-0025.json": "22e96b3459fa3e11143a1b1ce1132e4444d29c014f073bed370ffc43017fbd00",
+    "round-01-batch-0026.json": "efd99da2ae19cdeada2d143bffcbf07ac7fee2cde79d6bd12005ca41a28a6796",
+    "round-01-batch-0027.json": "cebcf753c3eb4d0886e9f1ef7dea6556b92c85ad5e32ad935465bc496fdea323",
+    "round-01-batch-0028.json": "553cd4920b1d988a885025e2a68e65ff21e099c2c3eeda2ab3d7b75697af3d98",
+    "round-01-batch-0029.json": "38602ddfc743f3c8a954f17f3ac9635fbaf143cf92ceb465399724c5f0efab4c",
+    "round-01-batch-0030.json": "435c67e309a23646bd69ad17db9e3935c08efffbb70dad0a973dba83b6f48b46",
+    "round-01-batch-0031.json": "a5904150c321108566b8e4133c992ff638833cc9580e73260987df05a9dbfc5a",
+    "round-01-batch-0032.json": "67522045e0abfccd56fed9d19c0dd259e30895743ab12d778be46b44db4ac7bb",
+    "round-01-batch-0033.json": "e541bba613b3ac721ea7c33b51f9603dd5374a2aa6134111c6f618bbb724d4cf",
+    "round-01-batch-0034.json": "f763c5e46566b853e6efd84ff001473064f3d4f07e1af0b5a358b10d48b239c4",
+    "round-01-batch-0035.json": "650100152f00938ac624d1571a2ef7d03afa0ace7c2fb04fc899dac92e17e74f",
+    "round-01-batch-0036.json": "a6a4a2222559362589609bbb3ab710263199904bf1fa6dceea4311a1b4142de1",
+    "round-01-batch-0037.json": "b66348958f9de40f44f6200b2416119c373e88441ac121ebf4acbfcfc9b24d07",
+    "round-01-batch-0038.json": "3151efdeec13b538e7c1c637a76baa12174c209105e7adaca0f811f34eacda84",
+    "round-01-batch-0039.json": "e1b178a8c0d8d47d99bca2c2de832b366ca38a30a457c6811caa9265df414517",
+    "round-01-batch-0040.json": "05476349ef32bd3528ee17efc2893b8a32a8606c23ddee60b21c13d07a4d1aeb",
+    "round-01-batch-0041.json": "0fe47f89ab4b34226db3b50ae14cfb0235a621b48a0a1c082cc7ebbfbe1e1636",
+    "round-01-batch-0042.json": "a2b2a02679b1a4e6cb3a735ec49b25940780a11a14df24b8713e440fb322d377",
+    "round-01-batch-0043.json": "65fb81f26081a774d22f4c160a2437240473c835d8a65b75572f9813d170b69e",
+    "round-01-batch-0044.json": "0cd61eb6269c0e910d3c8a66ee01b2acbe3394ae40ab333d5b845b8ccc547967",
+    "round-01-batch-0045.json": "c7b2d6c62396987721147771e504149d45b29685907e668d2c0a7b55dee4d466",
+    "round-01-batch-0046.json": "42cf45b7cfcddf65c56fb019972a1f1b8f13d7fe650e61f89aaa71688854dc32",
+    "round-01-batch-0047.json": "10c96611342f5fe3110fbf86a56405a2582b28e34a67ba81d52660c63628f506",
+    "round-01-batch-0048.json": "a6338f12a5d767fb348c45c69a1c217d94e524f525e645c73e6e4b23df1e6df4",
+    "round-01-batch-0049.json": "ab2b98490b77ae312fc8a06712b824c0bec5baf0a01406accdf472fa77ce03e2",
+    "round-01-batch-0050.json": "f10dec3f97913b0f97b10395a545eaa2d92a1ee70cad314d5fa568e373612d3b",
+    "round-01-batch-0051.json": "bdbfdf1d3774ae5b5a7d3d665c026ca30f3d45bf99d01d32a22857d8d94f3ef2",
+    "round-01-batch-0052.json": "8d4dd2909066ac083f9bb88b82e629a8d89147c3b82920ba9762289310f9704b",
+    "round-01-batch-0053.json": "93bd94911e7bd352b5306a66dd94155ac9e329271a5b26da926a573b25d0d14b",
+    "round-01-batch-0054.json": "2325b5c0c5f282b36730a2dee8b7af6e91ed3f9153975873c0f2cb8abecd32b7",
+    "round-01-batch-0055.json": "344d10b289e3729c844a110847477ce2bc8f5f0f2af005ed5aa5f54bcfd50e0a",
+    "round-01-batch-0056.json": "ccfc935e01a6d8e21f787d9d87e7acb8fabd5c2e13b1c4dbb0c6eec1b3c6d0d4",
+    "round-01-batch-0057.json": "76f35c5f7f8d642cb56162ccfc556d5b0cce04b10464c9bbca77e10bf7439a9f",
+    "round-01-batch-0058.json": "314e3218285421f8e94aa52980a405f237245be57d01327f015abd1d5872f4a8",
+    "round-01-batch-0059.json": "a706abd34f5d06f6ee440079c1b4bae29b7635c050d1d1ed5879daca58407e6f",
+    "round-01-batch-0060.json": "aa5f9a5c471f11befa5f87b0051faef95e66d3b324b6012cc8597e69da76d48f",
+    "round-01-batch-0061.json": "c68bc9a82165b54169059a6cfdc00b96a57cde03016db7b3d2ffa49e13b26039",
+    "round-01-batch-0062.json": "1d54e2414e3bb46fd14c10b02e81db73f29170bb7cb5220032b9f6146190c47d",
+    "round-02-batch-0000.json": "93d42ac0d0553d6d4125e48fb00369dc066a65e6e36a42f87936216b93cfc7ce",
+    "round-02-batch-0001.json": "20996b34e4aec42b7b7ab29dc3644cb9b96c90192a99f9ee70e4764603f14046",
+    "round-02-batch-0002.json": "f567e266535c26c6cf73eedfbddc9be1c798c03d602f03633cfdca59145960d2",
+    "round-02-batch-0003.json": "e424a18971dfdfbf9bedfa3bce6c159ea7439903e1262d655a504f9253029ade",
+    "round-02-batch-0004.json": "2d2e289e33c4ba2489c375dfbb1fc59b5588dccba6adba79d6bbdbeae0669ab9",
+    "round-02-batch-0005.json": "092fd8cabd57becf6e1438241e74738918e7724be685069296879d0bc799c35c",
+    "round-02-batch-0006.json": "a5f2615a5290f748d33c6db24f26dd7249697a7a1c7f06887f14d8e7c20628df",
+    "round-02-batch-0007.json": "ed8c6ee77a834814e813a4dce3ed0352ea44f4712dc87854f915c2826da82cc9",
+    "round-02-batch-0008.json": "fa193a6b5d0745eb687690994f680d3cca62c79b6b22b03501ba56a8ec08d746",
+    "round-02-batch-0009.json": "5af08aca667079d796f25effc3fa9f1b3fce89786f5081f36a7f190e8d0dc942",
+    "round-02-batch-0010.json": "1dc4d40ae22e9dfcc4c1ceae7def1d51c08b01a0530166bdba6d9508b1b5e58c",
+    "round-02-batch-0011.json": "44b1065843cbbb69ae44aa4d3e31ae3a1f7c81370ff88cb5a0dd4aea40ac87a8",
+    "round-02-batch-0012.json": "0b26211aef0004eabce0895b359e1b4b897f6e76c76c15afbbb0baad471f24a8",
+    "round-02-batch-0013.json": "fd5914020a37c83d90a09eed8c03255b442a3d99f0073d610d7cf5b355541536",
+    "round-02-batch-0014.json": "a4a93728571aa8c56d437c3927726dc7b542c051a4f0c2601cd8a3a6c84ef970",
+    "round-02-batch-0015.json": "d836e83f64dfab33c6726ba0fc9ac47157a87158cad869ce5909ef121bf91da8",
+    "round-02-batch-0016.json": "cf0e6a6807f6a9fab50b542f2e090b4e2c13c9222fffe97870d0d454a38eeb80",
+    "round-02-batch-0017.json": "4c346aee513b069558b75055a3f2c25fdb2b5ed9125680dd8c54e9eb776eecea",
+    "round-02-batch-0018.json": "ef658f001a06a11a805ca18ac7493777794e9260d233de7e4c29a4d53573c46e",
+    "round-02-batch-0019.json": "e6e5a92cc4df8b3ff8043d48e20b5dafc2420e5da1b4fb26d6d165a14dd904fa",
+    "round-02-batch-0020.json": "461ca08890e157c72ac8e09ca1b6f237e62d8834596761b0a857db0d16e271c3",
+    "round-02-batch-0021.json": "f58ef53dfe5870b269fc54bc955c643feae91711b0b9712d62a22b713f3f29ac",
+    "round-02-batch-0022.json": "c42650600ad6a6395ab1c566977ef7a0f4a66c6a3ffec9b4cdf28ea856ded43f",
+    "round-02-batch-0023.json": "4671fac2bc478cdfc01aa6e8bc6c052401f2fadf4df378551ef74924c9475205",
+    "round-03-batch-0000.json": "01d05d3832035f2d34b18f2d5bb991ac37b2d516e78dae97379958474257a828",
+    "round-03-batch-0001.json": "0760a759d8a1cb7f875f2d9082adedaa85cf053d7e9ae9ab5c815f58fb3ed86b",
+    "round-03-batch-0002.json": "ca02645099a1899a9a2f8317c332638e861b578342d0447d5d38a49d183fce7b",
+    "round-03-batch-0003.json": "25ba5377fec6bf8e27b0e2b9ca1dcda9428aed9b56e574aae34bc1d531a0bbfc",
+    "round-03-batch-0004.json": "3cd92a608e34d7c36f79a6a2b940c4d534f59c73831c08f829b9dc29f7ad6eea",
+    "round-03-batch-0005.json": "ed641073b13e02abb15feaf7903dd1c6b2fc92475aca0632e6fe49c289604b1e",
+    "round-03-batch-0006.json": "789cc60a31c6f82173cd08e571b304b4e544a23823e5d7596830f24371d6bbe1",
+    "round-03-batch-0007.json": "aeb5307ad0ddcd3477db51b1766b33d5441cd7d0bf688f1ece294343dd39c01a",
+    "round-04-batch-0000.json": "c4aa945e1dcc1b46fc727f32bdbac8b5bfd8664f041ccce56d596b072b9090c6",
+    "round-04-batch-0001.json": "f9e5e691bc3835e29d94a5c2e5c242263d06053dd82bc9dc9f91c37af9d70449",
+    "round-04-batch-0002.json": "4f33bfe457e8712c03e9d8df03bd6bc36e2e248478676362bdf191994180818d",
+    "round-04-batch-0003.json": "bc7996f2b6c0e5c1353d29787bbbac835b58e9a1ff3cdf37f1481f0f5dce1c5e",
+    "round-05-batch-0000.json": "8d89e6e0f6a15cb12d475479ec5d2d1be218f294fb583bd1455e6422a7115619",
+    "round-05-batch-0001.json": "38709aca3e7cf6fa36867b18027bfaf962eb9dc1dc77dba89eb44e4870a581bc",
+    "round-06-batch-0000.json": "060fe3658c9a5fc9fc758d2612d86f21e92644592d46df13e55d4b50683d5f8e",
+    "round-07-batch-0000.json": "ae04732a49b50cb165400482aba84f12fc7f3f57f785c619af70efb22119f163",
+    "round-08-batch-0000.json": "a5e0f57dd2a324fec98fa6d359b10fb96ea1909bb35f0f04be6bf1f185621d5c",
+    "round-09-batch-0000.json": "17d6efde829f5e72fa3029475b352ed540824691a1e65a3281d581cb11fc7cff",
+    "round-10-batch-0000.json": "d05364ca43e4ab67cc305200745bc40eb346f740220e15f8b6f3be3e5f5a08a2",
+    "round-11-batch-0000.json": "ffafa97d4652a6651ad06b6bbeb75b6447e70566e76595e3586373cc33e748a8",
+    "round-12-batch-0000.json": "f7f1c10cc239d386e9589ffb992c8d10807c616937de8809b0d36ca0498059b0",
+    "round-13-batch-0000.json": "8f24957e558e673998a7ac7659dd315ec231a233e1f6a34bf90c6ddb5fe0a0ec"
+  },
+  "limitation": "Candidate is the nearest accessible parent-chain revision at or before first repository commit. It may still postdate the real scrape; current page title is not historical title, old category membership is unknown, page contents and authors are not recovered, and legal clearance is not inferred."
+}

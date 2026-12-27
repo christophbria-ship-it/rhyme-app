@@ -1,0 +1,20 @@
+{
+  "primary_data_exact": true,
+  "compact_all_assets_exact": true,
+  "product_assets": 286,
+  "changed_primary": [
+    "index.html",
+    "sounds.js",
+    "sw.js"
+  ],
+  "before_sha256": {
+    "index.html": "bb7d4088e01cfb1f855f86dbe67a5d2dee3422964b2832c31461d597e219ca66",
+    "sounds.js": "6a277865f3dfe998cc68fbd0ef06e790f3b18bbe7af9a238a1d211f5f9cac364",
+    "sw.js": "da61e07f6db8e017754f73273479eb10d1d072105e29fb4ab2b0a690d32b1d9b"
+  },
+  "after_sha256": {
+    "index.html": "209886daa1fdb1f659edade1aa7db51a2712c256f1a57580141dab85f97c2d26",
+    "sounds.js": "66b1502b13d9458414041db11bb8d324136216d60df3dd22ca3c12565ac9cefd",
+    "sw.js": "4f04ef44bd449cac5fea3e2849afefeda9e5871d5cc43c0a08c67b64d189990e"
+  }
+}

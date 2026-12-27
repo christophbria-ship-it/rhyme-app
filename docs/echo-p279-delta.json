@@ -1,0 +1,470 @@
+[
+  {
+    "format": "primary",
+    "index": 0,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "9e73c5eb47ffaf86244749f7920eef78a611967d1e45a118d0db23555c1a8a41",
+    "current_digest": "8123df39dd0878b84d783dd03ad6df1635f48c825faf75807e6b2c72cb0da60e",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "primary",
+    "index": 2,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words",
+      "accent": "PinPen"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "9e73c5eb47ffaf86244749f7920eef78a611967d1e45a118d0db23555c1a8a41",
+    "current_digest": "8123df39dd0878b84d783dd03ad6df1635f48c825faf75807e6b2c72cb0da60e",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "primary",
+    "index": 3,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words",
+      "accent": "North"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "9e73c5eb47ffaf86244749f7920eef78a611967d1e45a118d0db23555c1a8a41",
+    "current_digest": "8123df39dd0878b84d783dd03ad6df1635f48c825faf75807e6b2c72cb0da60e",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "primary",
+    "index": 5,
+    "query": "timing",
+    "options": {
+      "kind": "Words",
+      "accent": "Sung"
+    },
+    "before": 599,
+    "after": 600,
+    "original_digest": "5af048529601bd562cb52c021b058fcc71514eb0e402323e65cda9ff102ca6d8",
+    "current_digest": "43d39771e882f2327750c06a860624879aba4d81d7cff28d42c603945f34d807",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 218,
+        "row": [
+          "criticising",
+          53,
+          59.4715,
+          [
+            "K",
+            "R",
+            "IH1",
+            "T",
+            "IH0",
+            "S",
+            "AY2",
+            "Z",
+            "IH0",
+            "NG"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "primary",
+    "index": 12,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "9e73c5eb47ffaf86244749f7920eef78a611967d1e45a118d0db23555c1a8a41",
+    "current_digest": "8123df39dd0878b84d783dd03ad6df1635f48c825faf75807e6b2c72cb0da60e",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 0,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "f328a506fa0c09707de06a8ab292b126594b469ad51d8b29d503382c5f30210e",
+    "current_digest": "40730609ab4aa4e232f3e33252ae619bdf2b54e6c776fded5553f0a7aaa9fad6",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 2,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words",
+      "accent": "PinPen"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "f328a506fa0c09707de06a8ab292b126594b469ad51d8b29d503382c5f30210e",
+    "current_digest": "40730609ab4aa4e232f3e33252ae619bdf2b54e6c776fded5553f0a7aaa9fad6",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 3,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words",
+      "accent": "North"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "f328a506fa0c09707de06a8ab292b126594b469ad51d8b29d503382c5f30210e",
+    "current_digest": "40730609ab4aa4e232f3e33252ae619bdf2b54e6c776fded5553f0a7aaa9fad6",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 5,
+    "query": "timing",
+    "options": {
+      "kind": "Words",
+      "accent": "Sung"
+    },
+    "before": 599,
+    "after": 600,
+    "original_digest": "5af048529601bd562cb52c021b058fcc71514eb0e402323e65cda9ff102ca6d8",
+    "current_digest": "43d39771e882f2327750c06a860624879aba4d81d7cff28d42c603945f34d807",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 218,
+        "row": [
+          "criticising",
+          53,
+          59.4715,
+          [
+            "K",
+            "R",
+            "IH1",
+            "T",
+            "IH0",
+            "S",
+            "AY2",
+            "Z",
+            "IH0",
+            "NG"
+          ],
+          [
+            "T",
+            "AY1",
+            "M",
+            "IH0",
+            "N"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  },
+  {
+    "format": "phone",
+    "index": 12,
+    "query": "warmongering",
+    "options": {
+      "kind": "Words"
+    },
+    "before": 525,
+    "after": 526,
+    "original_digest": "f328a506fa0c09707de06a8ab292b126594b469ad51d8b29d503382c5f30210e",
+    "current_digest": "40730609ab4aa4e232f3e33252ae619bdf2b54e6c776fded5553f0a7aaa9fad6",
+    "prior_rows": [],
+    "current_rows": [
+      {
+        "index": 24,
+        "row": [
+          "remastering",
+          58,
+          68.108,
+          [
+            "R",
+            "IY2",
+            "M",
+            "AE1",
+            "S",
+            "T",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          [
+            "W",
+            "AO1",
+            "R",
+            "M",
+            "AA2",
+            "NG",
+            "G",
+            "ER0",
+            "IH0",
+            "NG"
+          ],
+          "Vowel echo"
+        ]
+      }
+    ]
+  }
+]

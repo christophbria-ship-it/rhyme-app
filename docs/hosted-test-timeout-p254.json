@@ -1,0 +1,72 @@
+{
+  "observed_at": "2026-12-24T22:38Z",
+  "scope": "Historical hosted job logs; timed-out runs are not successful tests",
+  "records": [
+    {
+      "checkpoint": 242,
+      "run": 51669508728,
+      "job": 159718069636,
+      "collected": 995,
+      "observed_passed": 974,
+      "observed_failed": 0,
+      "timeout": "The action 'Test' has timed out after 35 minutes",
+      "stress_p99_ms": null,
+      "stress_pass": false
+    },
+    {
+      "checkpoint": 243,
+      "run": 51670056092,
+      "job": 159719941298,
+      "collected": 997,
+      "observed_passed": 991,
+      "observed_failed": 0,
+      "timeout": "The action 'Test' has timed out after 35 minutes",
+      "stress_p99_ms": null,
+      "stress_pass": false
+    },
+    {
+      "checkpoint": 244,
+      "run": 51670375799,
+      "job": 159721024227,
+      "collected": 1000,
+      "observed_passed": 1000,
+      "observed_failed": 0,
+      "timeout": null,
+      "stress_p99_ms": 52.43,
+      "stress_pass": true
+    },
+    {
+      "checkpoint": 245,
+      "run": 51670985786,
+      "job": 159723019582,
+      "collected": 1003,
+      "observed_passed": 1003,
+      "observed_failed": 0,
+      "timeout": null,
+      "stress_p99_ms": 119.22,
+      "stress_pass": true
+    },
+    {
+      "checkpoint": 246,
+      "run": 51671732542,
+      "job": 159725523049,
+      "collected": 1003,
+      "observed_passed": 896,
+      "observed_failed": 0,
+      "timeout": "The action 'Test' has timed out after 35 minutes",
+      "stress_p99_ms": null,
+      "stress_pass": false
+    },
+    {
+      "checkpoint": 247,
+      "run": 51672236479,
+      "job": 159727187860,
+      "collected": 1005,
+      "observed_passed": 1005,
+      "observed_failed": 0,
+      "timeout": null,
+      "stress_p99_ms": 100.46,
+      "stress_pass": true
+    }
+  ]
+}

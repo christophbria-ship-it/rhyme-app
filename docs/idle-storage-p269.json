@@ -1,0 +1,881 @@
+{
+  "browser": "158.0.8127.0",
+  "rows": [
+    {
+      "scope": "primary",
+      "trial": 1,
+      "version": "candidate",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.030696446992806,
+          "metrics": {
+            "TaskDuration": 0.020649999999999835,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.00031899999999999984,
+            "RecalcStyleDuration": 0.0013159999999999977,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 3,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.017233963997568935,
+          "metrics": {
+            "TaskDuration": 0.00155100000000008,
+            "ScriptDuration": 0.0003860000000000044,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 2.3000000000009124e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 17280
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 1
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.53008168899396,
+          "metrics": {
+            "TaskDuration": 0.03949999999999987,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 5032
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "primary",
+      "trial": 1,
+      "version": "baseline",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.011174205006682,
+          "metrics": {
+            "TaskDuration": 0.009354000000000084,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.00013099999999999917,
+            "RecalcStyleDuration": 0.00045899999999999934,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 4,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.0044426829990698025,
+          "metrics": {
+            "TaskDuration": 0.0010930000000000106,
+            "ScriptDuration": 0.0004669999999999952,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 17316
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.524400112000876,
+          "metrics": {
+            "TaskDuration": 0.024502000000000024,
+            "ScriptDuration": 0.0033190000000000025,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 2.3999999999996247e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 7688
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 1,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "version": "baseline",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.016070917001343,
+          "metrics": {
+            "TaskDuration": 0.01571100000000003,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0001250000000000001,
+            "RecalcStyleDuration": 4.5999999999999167e-05,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.007920320000266656,
+          "metrics": {
+            "TaskDuration": 0.001751000000000058,
+            "ScriptDuration": 0.0007269999999999985,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 17220
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.516216358999372,
+          "metrics": {
+            "TaskDuration": 0.016024000000000038,
+            "ScriptDuration": 0.00031699999999999784,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 2.5000000000004186e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 7688
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 1,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "version": "candidate",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.010345331000281,
+          "metrics": {
+            "TaskDuration": 0.0025260000000000282,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 9056
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.007078332986566238,
+          "metrics": {
+            "TaskDuration": 0.0012289999999999246,
+            "ScriptDuration": 0.0004060000000000036,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 17312
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 1
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.522324048011797,
+          "metrics": {
+            "TaskDuration": 0.01406799999999997,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 2.5999999999998247e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 5032
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "version": "baseline",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.007742710004095,
+          "metrics": {
+            "TaskDuration": 0.006413000000000224,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0001460000000000003,
+            "RecalcStyleDuration": 0.00027800000000000047,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 3,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.010486289000255056,
+          "metrics": {
+            "TaskDuration": 0.002463000000000548,
+            "ScriptDuration": 0.0006010000000000043,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 4.200000000000037e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 17220
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.527951961994404,
+          "metrics": {
+            "TaskDuration": 0.024501999999999136,
+            "ScriptDuration": 0.0022709999999999952,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 7688
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 1,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "primary",
+      "trial": 2,
+      "version": "candidate",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.013405456993496,
+          "metrics": {
+            "TaskDuration": 0.06358400000000008,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.021915999999999998,
+            "RecalcStyleDuration": 0.0004930000000000004,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 4,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.005043212993768975,
+          "metrics": {
+            "TaskDuration": 0.0015450000000001296,
+            "ScriptDuration": 0.00046700000000000214,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 2.1000000000007124e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 17280
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 1
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.523669455011259,
+          "metrics": {
+            "TaskDuration": 0.07916599999999985,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 5032
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "version": "candidate",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.029361280001467,
+          "metrics": {
+            "TaskDuration": 0.0030850000000000044,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 9056
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.007261136008310132,
+          "metrics": {
+            "TaskDuration": 0.001799000000000106,
+            "ScriptDuration": 0.0006390000000000007,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 4.099999999999937e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 17312
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 1
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.516463592997752,
+          "metrics": {
+            "TaskDuration": 0.01594899999999999,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 5032
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "version": "baseline",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.006316796992905,
+          "metrics": {
+            "TaskDuration": 0.002795000000000103,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 9056
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.00686611000855919,
+          "metrics": {
+            "TaskDuration": 0.0022290000000000365,
+            "ScriptDuration": 0.0005529999999999979,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 17316
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.522208609996596,
+          "metrics": {
+            "TaskDuration": 0.01608199999999993,
+            "ScriptDuration": 0.0003799999999999984,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 2.3999999999996247e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 7688
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 1,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "version": "candidate",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.008542873998522,
+          "metrics": {
+            "TaskDuration": 0.008376000000000161,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.00014899999999999636,
+            "RecalcStyleDuration": 0.0005150000000000016,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 5,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.013786479001282714,
+          "metrics": {
+            "TaskDuration": 0.0023320000000000007,
+            "ScriptDuration": 0.0009160000000000001,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 17280
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 1
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.529182035010308,
+          "metrics": {
+            "TaskDuration": 0.04414100000000021,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 7.400000000000462e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 5032
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "primary",
+      "trial": 3,
+      "version": "baseline",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.049244479989284,
+          "metrics": {
+            "TaskDuration": 0.004115000000000091,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 9056
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.0066774160077329725,
+          "metrics": {
+            "TaskDuration": 0.001498999999999917,
+            "ScriptDuration": 0.00043400000000000383,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 17220
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.529955473000882,
+          "metrics": {
+            "TaskDuration": 0.04012400000000005,
+            "ScriptDuration": 0.0021029999999999938,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 4.899999999999349e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 7688
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 1,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "version": "baseline",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.028889105000417,
+          "metrics": {
+            "TaskDuration": 0.016671000000000102,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.00046299999999999814,
+            "RecalcStyleDuration": 0.001468999999999998,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 4,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.010412781004561111,
+          "metrics": {
+            "TaskDuration": 0.0019689999999998875,
+            "ScriptDuration": 0.0004940000000000014,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 3.699999999999537e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 17220
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.53191291699477,
+          "metrics": {
+            "TaskDuration": 0.025417000000000023,
+            "ScriptDuration": 0.0016310000000000005,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 7688
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 1,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    },
+    {
+      "scope": "phone/",
+      "trial": 3,
+      "version": "candidate",
+      "phases": [
+        {
+          "label": "idle_after_ready",
+          "wall_seconds": 5.013939645999926,
+          "metrics": {
+            "TaskDuration": 0.009041000000000077,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.00025199999999999875,
+            "RecalcStyleDuration": 0.0003160000000000003,
+            "LayoutCount": 1,
+            "RecalcStyleCount": 3,
+            "JSHeapUsedSize": 9080
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        },
+        {
+          "label": "synthetic_hide_save",
+          "wall_seconds": 0.006632039992837235,
+          "metrics": {
+            "TaskDuration": 0.002458999999999989,
+            "ScriptDuration": 0.0005990000000000023,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 7.899999999999574e-05,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 1,
+            "JSHeapUsedSize": 17448
+          },
+          "storage": {
+            "reads": 1,
+            "writes": 1,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 1
+          },
+          "requests": []
+        },
+        {
+          "label": "after_save_idle",
+          "wall_seconds": 13.513874668002245,
+          "metrics": {
+            "TaskDuration": 0.02313400000000021,
+            "ScriptDuration": 0.0,
+            "LayoutDuration": 0.0,
+            "RecalcStyleDuration": 0.0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 0,
+            "JSHeapUsedSize": 5032
+          },
+          "storage": {
+            "reads": 0,
+            "writes": 0,
+            "scheduled": 0,
+            "fired": 0,
+            "canceled": 0
+          },
+          "requests": []
+        }
+      ],
+      "errors": [],
+      "saved_count": 1,
+      "draft_sha256": "70170d0e49930aad8ce253aacf2b2307dd2cee20de013bb346e6e307842044e2"
+    }
+  ]
+}

@@ -1,0 +1,2078 @@
+{
+  "rawSourceCount": 30004,
+  "sourceCounts": {
+    "wikt": 13121,
+    "ai": 2328,
+    "cn": 14555
+  },
+  "rawMalformedHyphens": [
+    "-ounce curls",
+    "-pound gorilla"
+  ],
+  "activeBeforeCount": 12503,
+  "activeSingleLetterRiskCohort": [
+    "x marks the spot",
+    "f in the chat",
+    "l in the chat",
+    "x factor",
+    "friend of bill w",
+    "john q public",
+    "f off",
+    "x out",
+    "e ticket",
+    "e mc",
+    "from a to z",
+    "i before e except after c",
+    "on the q t",
+    "to a t",
+    "to the t",
+    "bust a u"
+  ],
+  "activeOrdinalFragments": [
+    "th commandment",
+    "th reason why"
+  ],
+  "activeRepeatedTerminal": [
+    "yeah yeah",
+    "temper temper",
+    "there is no there there",
+    "location location location",
+    "nudge nudge wink wink",
+    "repetition repetition repetition"
+  ],
+  "repairs": {
+    "withhold": {
+      "e mc": {
+        "source": "https://en.wiktionary.org/wiki/E%3Dmc%C2%B2",
+        "reason": "The punctuation and exponent were lost by the old text cleaner; MC was then read as a single unrelated token."
+      },
+      "th commandment": {
+        "source": "https://en.wiktionary.org/wiki/11th_commandment",
+        "reason": "The ordinal digits were lost, leaving a standalone letter pair."
+      },
+      "th reason why": {
+        "source": "https://en.wiktionary.org/wiki/13th_reason_why",
+        "reason": "The ordinal digits were lost. The complete spelled-out expression already exists."
+      },
+      "-ounce curls": {
+        "source": "https://en.wiktionary.org/wiki/12-ounce_curls",
+        "reason": "The number was lost, leaving a malformed leading hyphen; original raw record retained."
+      },
+      "-pound gorilla": {
+        "source": "https://en.wiktionary.org/wiki/800-pound_gorilla",
+        "reason": "The number was lost, leaving a malformed leading hyphen; original raw record retained."
+      }
+    },
+    "spoken": {
+      "e equals m c squared": {
+        "source": "https://en.wiktionary.org/wiki/E%3Dmc%C2%B2",
+        "reason": "Explicit spoken form of the complete formula, using existing verified dictionary token pronunciations."
+      },
+      "eleventh commandment": {
+        "source": "https://en.wiktionary.org/wiki/11th_commandment",
+        "reason": "Documented spelled-out variant."
+      },
+      "thirteenth reason why": {
+        "source": "https://en.wiktionary.org/wiki/13th_reason_why",
+        "reason": "Documented complete form; preserve existing verified expression reading."
+      },
+      "twelve ounce curls": {
+        "source": "https://en.wiktionary.org/wiki/12-ounce_curls",
+        "reason": "Spoken token representation of the documented twelve-ounce variant."
+      },
+      "eight hundred pound gorilla": {
+        "source": "https://en.wiktionary.org/wiki/800-pound_gorilla",
+        "reason": "Spoken token representation of the documented numeric idiom."
+      },
+      "fifteen minutes of fame": {
+        "source": "https://en.wiktionary.org/wiki/fifteen_minutes_of_fame",
+        "reason": "Documented spelled-out variant; the ordinary meaningful phrase minutes of fame is not withheld."
+      }
+    }
+  },
+  "verifiedControls": [
+    "nearly never bulled a cow",
+    "a closed mouth gathers no feet",
+    "minutes of fame",
+    "there's nowt so queer as folk",
+    "e ticket",
+    "john q public",
+    "nudge nudge wink wink"
+  ],
+  "queryObservations": {
+    "before": [
+      {
+        "scope": "primary",
+        "count": 12503,
+        "entries": {
+          "e mc": "IY1 M IH0 K",
+          "th commandment": "T IY1 EY1 CH K AH0 M AE1 N D M AH0 N T",
+          "th reason why": "T IY1 EY1 CH R IY1 Z AH0 N W AY1",
+          "-ounce curls": null,
+          "-pound gorilla": null,
+          "eleventh commandment": null,
+          "thirteenth reason why": "TH ER1 T IY1 N TH R IY1 Z AH0 N W AY1",
+          "e equals m c squared": null,
+          "twelve ounce curls": null,
+          "eight hundred pound gorilla": null,
+          "fifteen minutes of fame": null,
+          "minutes of fame": "M IH1 N AH0 T S AH0 V F EY1 M",
+          "nearly never bulled a cow": "N IH1 R L IY0 N EH1 V ER0 B UH1 L D AH0 K AW1",
+          "a closed mouth gathers no feet": "AH0 K L OW1 Z D M AW1 TH G AE1 DH ER0 Z N OW0 F IY1 T",
+          "x marks the spot": "EH1 K S M AA1 R K S DH AH0 S P AA1 T",
+          "e ticket": "IY1 T IH1 K AH0 T",
+          "john q public": "JH AA1 N K Y UW1 P AH1 B L IH0 K",
+          "f in the chat": "EH1 F IH0 N DH AH0 CH AE1 T",
+          "on the q t": "AA0 N DH AH0 K Y UW1 T IY1",
+          "nudge nudge wink wink": "N AH1 JH N AH1 JH W IH1 NG K W IH1 NG K",
+          "'fess up": null
+        },
+        "cases": [
+          {
+            "q": "sick",
+            "count": 852,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "mick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "quick",
+            "count": 852,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "thick",
+            "count": 852,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "music",
+            "count": 26,
+            "watch": []
+          },
+          {
+            "q": "why",
+            "count": 589,
+            "watch": []
+          },
+          {
+            "q": "sky",
+            "count": 590,
+            "watch": [
+              [
+                "th reason why",
+                100,
+                106.67
+              ],
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "high",
+            "count": 588,
+            "watch": [
+              [
+                "th reason why",
+                100,
+                106.67
+              ],
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "commandment",
+            "count": 123,
+            "watch": []
+          },
+          {
+            "q": "amendment",
+            "count": 96,
+            "watch": [
+              [
+                "th commandment",
+                48,
+                53.2795
+              ]
+            ]
+          },
+          {
+            "q": "abandonment",
+            "count": 17,
+            "watch": []
+          },
+          {
+            "q": "squared",
+            "count": 616,
+            "watch": []
+          },
+          {
+            "q": "curls",
+            "count": 294,
+            "watch": []
+          },
+          {
+            "q": "girls",
+            "count": 293,
+            "watch": []
+          },
+          {
+            "q": "gorilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "vanilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "fame",
+            "count": 862,
+            "watch": []
+          },
+          {
+            "q": "name",
+            "count": 862,
+            "watch": [
+              [
+                "minutes of fame",
+                100,
+                106.859
+              ]
+            ]
+          },
+          {
+            "q": "cow",
+            "count": 1642,
+            "watch": []
+          },
+          {
+            "q": "feet",
+            "count": 1783,
+            "watch": [
+              [
+                "on the q t",
+                69,
+                74.156
+              ],
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ]
+            ]
+          },
+          {
+            "q": "spot",
+            "count": 2149,
+            "watch": [
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "ticket",
+            "count": 230,
+            "watch": []
+          },
+          {
+            "q": "public",
+            "count": 87,
+            "watch": []
+          },
+          {
+            "q": "chat",
+            "count": 1955,
+            "watch": [
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "t",
+            "count": 789,
+            "watch": [
+              [
+                "a closed mouth gathers no feet",
+                69,
+                72.428
+              ]
+            ]
+          },
+          {
+            "q": "up",
+            "count": 504,
+            "watch": []
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "count": 12503,
+        "entries": {
+          "e mc": "IY1 M IH0 K",
+          "th commandment": "T IY1 EY1 CH K AH0 M AE1 N D M AH0 N T",
+          "th reason why": "T IY1 EY1 CH R IY1 Z AH0 N W AY1",
+          "-ounce curls": null,
+          "-pound gorilla": null,
+          "eleventh commandment": null,
+          "thirteenth reason why": "TH ER1 T IY1 N TH R IY1 Z AH0 N W AY1",
+          "e equals m c squared": null,
+          "twelve ounce curls": null,
+          "eight hundred pound gorilla": null,
+          "fifteen minutes of fame": null,
+          "minutes of fame": "M IH1 N AH0 T S AH0 V F EY1 M",
+          "nearly never bulled a cow": "N IH1 R L IY0 N EH1 V ER0 B UH1 L D AH0 K AW1",
+          "a closed mouth gathers no feet": "AH0 K L OW1 Z D M AW1 TH G AE1 DH ER0 Z N OW0 F IY1 T",
+          "x marks the spot": "EH1 K S M AA1 R K S DH AH0 S P AA1 T",
+          "e ticket": "IY1 T IH1 K AH0 T",
+          "john q public": "JH AA1 N K Y UW1 P AH1 B L IH0 K",
+          "f in the chat": "EH1 F IH0 N DH AH0 CH AE1 T",
+          "on the q t": "AA0 N DH AH0 K Y UW1 T IY1",
+          "nudge nudge wink wink": "N AH1 JH N AH1 JH W IH1 NG K W IH1 NG K",
+          "'fess up": null
+        },
+        "cases": [
+          {
+            "q": "sick",
+            "count": 852,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "mick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "quick",
+            "count": 852,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "thick",
+            "count": 852,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "e mc",
+                55,
+                61.4
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "music",
+            "count": 26,
+            "watch": []
+          },
+          {
+            "q": "why",
+            "count": 589,
+            "watch": []
+          },
+          {
+            "q": "sky",
+            "count": 590,
+            "watch": [
+              [
+                "th reason why",
+                100,
+                106.67
+              ],
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "high",
+            "count": 588,
+            "watch": [
+              [
+                "th reason why",
+                100,
+                106.67
+              ],
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "commandment",
+            "count": 123,
+            "watch": []
+          },
+          {
+            "q": "amendment",
+            "count": 96,
+            "watch": [
+              [
+                "th commandment",
+                48,
+                53.2795
+              ]
+            ]
+          },
+          {
+            "q": "abandonment",
+            "count": 17,
+            "watch": []
+          },
+          {
+            "q": "squared",
+            "count": 616,
+            "watch": []
+          },
+          {
+            "q": "curls",
+            "count": 294,
+            "watch": []
+          },
+          {
+            "q": "girls",
+            "count": 293,
+            "watch": []
+          },
+          {
+            "q": "gorilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "vanilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "fame",
+            "count": 862,
+            "watch": []
+          },
+          {
+            "q": "name",
+            "count": 862,
+            "watch": [
+              [
+                "minutes of fame",
+                100,
+                106.859
+              ]
+            ]
+          },
+          {
+            "q": "cow",
+            "count": 1642,
+            "watch": []
+          },
+          {
+            "q": "feet",
+            "count": 1783,
+            "watch": [
+              [
+                "on the q t",
+                69,
+                74.156
+              ],
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ]
+            ]
+          },
+          {
+            "q": "spot",
+            "count": 2149,
+            "watch": [
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "ticket",
+            "count": 230,
+            "watch": []
+          },
+          {
+            "q": "public",
+            "count": 87,
+            "watch": []
+          },
+          {
+            "q": "chat",
+            "count": 1955,
+            "watch": [
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "t",
+            "count": 789,
+            "watch": [
+              [
+                "a closed mouth gathers no feet",
+                69,
+                72.428
+              ]
+            ]
+          },
+          {
+            "q": "up",
+            "count": 504,
+            "watch": []
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "scope": "primary",
+        "count": 12505,
+        "entries": {
+          "e mc": null,
+          "th commandment": null,
+          "th reason why": null,
+          "-ounce curls": null,
+          "-pound gorilla": null,
+          "eleventh commandment": "IH0 L EH1 V AH0 N TH K AH0 M AE1 N D M AH0 N T",
+          "thirteenth reason why": "TH ER1 T IY1 N TH R IY1 Z AH0 N W AY1",
+          "e equals m c squared": "IY1 IY1 K W AH0 L Z EH1 M S IY1 S K W EH1 R D",
+          "twelve ounce curls": "T W EH1 L V AW1 N S K ER1 L Z",
+          "eight hundred pound gorilla": "EY1 T HH AH1 N D R AH0 D P AW1 N D G ER0 IH1 L AH0",
+          "fifteen minutes of fame": "F IH0 F T IY1 N M IH1 N AH0 T S AH0 V F EY1 M",
+          "minutes of fame": "M IH1 N AH0 T S AH0 V F EY1 M",
+          "nearly never bulled a cow": "N IH1 R L IY0 N EH1 V ER0 B UH1 L D AH0 K AW1",
+          "a closed mouth gathers no feet": "AH0 K L OW1 Z D M AW1 TH G AE1 DH ER0 Z N OW0 F IY1 T",
+          "x marks the spot": "EH1 K S M AA1 R K S DH AH0 S P AA1 T",
+          "e ticket": "IY1 T IH1 K AH0 T",
+          "john q public": "JH AA1 N K Y UW1 P AH1 B L IH0 K",
+          "f in the chat": "EH1 F IH0 N DH AH0 CH AE1 T",
+          "on the q t": "AA0 N DH AH0 K Y UW1 T IY1",
+          "nudge nudge wink wink": "N AH1 JH N AH1 JH W IH1 NG K W IH1 NG K",
+          "'fess up": null
+        },
+        "cases": [
+          {
+            "q": "sick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "mick",
+            "count": 850,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "quick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "thick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "music",
+            "count": 26,
+            "watch": []
+          },
+          {
+            "q": "why",
+            "count": 589,
+            "watch": []
+          },
+          {
+            "q": "sky",
+            "count": 589,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "high",
+            "count": 587,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "commandment",
+            "count": 123,
+            "watch": []
+          },
+          {
+            "q": "amendment",
+            "count": 96,
+            "watch": [
+              [
+                "eleventh commandment",
+                48,
+                53.2795
+              ]
+            ]
+          },
+          {
+            "q": "abandonment",
+            "count": 17,
+            "watch": []
+          },
+          {
+            "q": "squared",
+            "count": 616,
+            "watch": []
+          },
+          {
+            "q": "curls",
+            "count": 294,
+            "watch": []
+          },
+          {
+            "q": "girls",
+            "count": 294,
+            "watch": [
+              [
+                "twelve ounce curls",
+                100,
+                105.617
+              ]
+            ]
+          },
+          {
+            "q": "gorilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "vanilla",
+            "count": 200,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                100,
+                108.187
+              ],
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "fame",
+            "count": 862,
+            "watch": []
+          },
+          {
+            "q": "name",
+            "count": 863,
+            "watch": [
+              [
+                "minutes of fame",
+                100,
+                106.859
+              ],
+              [
+                "fifteen minutes of fame",
+                100,
+                106.589
+              ]
+            ]
+          },
+          {
+            "q": "cow",
+            "count": 1642,
+            "watch": []
+          },
+          {
+            "q": "feet",
+            "count": 1783,
+            "watch": [
+              [
+                "on the q t",
+                69,
+                74.156
+              ],
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ]
+            ]
+          },
+          {
+            "q": "spot",
+            "count": 2149,
+            "watch": [
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "ticket",
+            "count": 231,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                34,
+                38.187
+              ]
+            ]
+          },
+          {
+            "q": "public",
+            "count": 87,
+            "watch": []
+          },
+          {
+            "q": "chat",
+            "count": 1955,
+            "watch": [
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "t",
+            "count": 789,
+            "watch": [
+              [
+                "a closed mouth gathers no feet",
+                69,
+                72.428
+              ]
+            ]
+          },
+          {
+            "q": "up",
+            "count": 504,
+            "watch": []
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "count": 12505,
+        "entries": {
+          "e mc": null,
+          "th commandment": null,
+          "th reason why": null,
+          "-ounce curls": null,
+          "-pound gorilla": null,
+          "eleventh commandment": "IH0 L EH1 V AH0 N TH K AH0 M AE1 N D M AH0 N T",
+          "thirteenth reason why": "TH ER1 T IY1 N TH R IY1 Z AH0 N W AY1",
+          "e equals m c squared": "IY1 IY1 K W AH0 L Z EH1 M S IY1 S K W EH1 R D",
+          "twelve ounce curls": "T W EH1 L V AW1 N S K ER1 L Z",
+          "eight hundred pound gorilla": "EY1 T HH AH1 N D R AH0 D P AW1 N D G ER0 IH1 L AH0",
+          "fifteen minutes of fame": "F IH0 F T IY1 N M IH1 N AH0 T S AH0 V F EY1 M",
+          "minutes of fame": "M IH1 N AH0 T S AH0 V F EY1 M",
+          "nearly never bulled a cow": "N IH1 R L IY0 N EH1 V ER0 B UH1 L D AH0 K AW1",
+          "a closed mouth gathers no feet": "AH0 K L OW1 Z D M AW1 TH G AE1 DH ER0 Z N OW0 F IY1 T",
+          "x marks the spot": "EH1 K S M AA1 R K S DH AH0 S P AA1 T",
+          "e ticket": "IY1 T IH1 K AH0 T",
+          "john q public": "JH AA1 N K Y UW1 P AH1 B L IH0 K",
+          "f in the chat": "EH1 F IH0 N DH AH0 CH AE1 T",
+          "on the q t": "AA0 N DH AH0 K Y UW1 T IY1",
+          "nudge nudge wink wink": "N AH1 JH N AH1 JH W IH1 NG K W IH1 NG K",
+          "'fess up": null
+        },
+        "cases": [
+          {
+            "q": "sick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "mick",
+            "count": 850,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "quick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "thick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "music",
+            "count": 26,
+            "watch": []
+          },
+          {
+            "q": "why",
+            "count": 589,
+            "watch": []
+          },
+          {
+            "q": "sky",
+            "count": 589,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "high",
+            "count": 587,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "commandment",
+            "count": 123,
+            "watch": []
+          },
+          {
+            "q": "amendment",
+            "count": 96,
+            "watch": [
+              [
+                "eleventh commandment",
+                48,
+                53.2795
+              ]
+            ]
+          },
+          {
+            "q": "abandonment",
+            "count": 17,
+            "watch": []
+          },
+          {
+            "q": "squared",
+            "count": 616,
+            "watch": []
+          },
+          {
+            "q": "curls",
+            "count": 294,
+            "watch": []
+          },
+          {
+            "q": "girls",
+            "count": 294,
+            "watch": [
+              [
+                "twelve ounce curls",
+                100,
+                105.617
+              ]
+            ]
+          },
+          {
+            "q": "gorilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "vanilla",
+            "count": 200,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                100,
+                108.187
+              ],
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "fame",
+            "count": 862,
+            "watch": []
+          },
+          {
+            "q": "name",
+            "count": 863,
+            "watch": [
+              [
+                "minutes of fame",
+                100,
+                106.859
+              ],
+              [
+                "fifteen minutes of fame",
+                100,
+                106.589
+              ]
+            ]
+          },
+          {
+            "q": "cow",
+            "count": 1642,
+            "watch": []
+          },
+          {
+            "q": "feet",
+            "count": 1783,
+            "watch": [
+              [
+                "on the q t",
+                69,
+                74.156
+              ],
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ]
+            ]
+          },
+          {
+            "q": "spot",
+            "count": 2149,
+            "watch": [
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "ticket",
+            "count": 231,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                34,
+                38.187
+              ]
+            ]
+          },
+          {
+            "q": "public",
+            "count": 87,
+            "watch": []
+          },
+          {
+            "q": "chat",
+            "count": 1955,
+            "watch": [
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "t",
+            "count": 789,
+            "watch": [
+              [
+                "a closed mouth gathers no feet",
+                69,
+                72.428
+              ]
+            ]
+          },
+          {
+            "q": "up",
+            "count": 504,
+            "watch": []
+          }
+        ]
+      }
+    ],
+    "after-final": [
+      {
+        "scope": "primary",
+        "count": 12505,
+        "entries": {
+          "e mc": null,
+          "th commandment": null,
+          "th reason why": null,
+          "-ounce curls": null,
+          "-pound gorilla": null,
+          "eleventh commandment": "IH0 L EH1 V AH0 N TH K AH0 M AE1 N D M AH0 N T",
+          "thirteenth reason why": "TH ER1 T IY1 N TH R IY1 Z AH0 N W AY1",
+          "e equals m c squared": "IY1 IY1 K W AH0 L Z EH1 M S IY1 S K W EH1 R D",
+          "twelve ounce curls": "T W EH1 L V AW1 N S K ER1 L Z",
+          "eight hundred pound gorilla": "EY1 T HH AH1 N D R AH0 D P AW1 N D G ER0 IH1 L AH0",
+          "fifteen minutes of fame": "F IH0 F T IY1 N M IH1 N AH0 T S AH0 V F EY1 M",
+          "minutes of fame": "M IH1 N AH0 T S AH0 V F EY1 M",
+          "nearly never bulled a cow": "N IH1 R L IY0 N EH1 V ER0 B UH1 L D AH0 K AW1",
+          "a closed mouth gathers no feet": "AH0 K L OW1 Z D M AW1 TH G AE1 DH ER0 Z N OW0 F IY1 T",
+          "x marks the spot": "EH1 K S M AA1 R K S DH AH0 S P AA1 T",
+          "e ticket": "IY1 T IH1 K AH0 T",
+          "john q public": "JH AA1 N K Y UW1 P AH1 B L IH0 K",
+          "f in the chat": "EH1 F IH0 N DH AH0 CH AE1 T",
+          "on the q t": "AA0 N DH AH0 K Y UW1 T IY1",
+          "nudge nudge wink wink": "N AH1 JH N AH1 JH W IH1 NG K W IH1 NG K",
+          "'fess up": null
+        },
+        "cases": [
+          {
+            "q": "shared",
+            "count": 617,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "cared",
+            "count": 617,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "scared",
+            "count": 616,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "declared",
+            "count": 617,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "sick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "mick",
+            "count": 850,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "quick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "thick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "music",
+            "count": 26,
+            "watch": []
+          },
+          {
+            "q": "why",
+            "count": 589,
+            "watch": []
+          },
+          {
+            "q": "sky",
+            "count": 589,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "high",
+            "count": 587,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "commandment",
+            "count": 123,
+            "watch": []
+          },
+          {
+            "q": "amendment",
+            "count": 96,
+            "watch": [
+              [
+                "eleventh commandment",
+                48,
+                53.2795
+              ]
+            ]
+          },
+          {
+            "q": "abandonment",
+            "count": 17,
+            "watch": []
+          },
+          {
+            "q": "squared",
+            "count": 616,
+            "watch": []
+          },
+          {
+            "q": "curls",
+            "count": 294,
+            "watch": []
+          },
+          {
+            "q": "girls",
+            "count": 294,
+            "watch": [
+              [
+                "twelve ounce curls",
+                100,
+                105.617
+              ]
+            ]
+          },
+          {
+            "q": "gorilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "vanilla",
+            "count": 200,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                100,
+                108.187
+              ],
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "fame",
+            "count": 862,
+            "watch": []
+          },
+          {
+            "q": "name",
+            "count": 863,
+            "watch": [
+              [
+                "minutes of fame",
+                100,
+                106.859
+              ],
+              [
+                "fifteen minutes of fame",
+                100,
+                106.589
+              ]
+            ]
+          },
+          {
+            "q": "cow",
+            "count": 1642,
+            "watch": []
+          },
+          {
+            "q": "feet",
+            "count": 1783,
+            "watch": [
+              [
+                "on the q t",
+                69,
+                74.156
+              ],
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ]
+            ]
+          },
+          {
+            "q": "spot",
+            "count": 2149,
+            "watch": [
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "ticket",
+            "count": 231,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                34,
+                38.187
+              ]
+            ]
+          },
+          {
+            "q": "public",
+            "count": 87,
+            "watch": []
+          },
+          {
+            "q": "chat",
+            "count": 1955,
+            "watch": [
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "t",
+            "count": 789,
+            "watch": [
+              [
+                "a closed mouth gathers no feet",
+                69,
+                72.428
+              ]
+            ]
+          },
+          {
+            "q": "up",
+            "count": 504,
+            "watch": []
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "count": 12505,
+        "entries": {
+          "e mc": null,
+          "th commandment": null,
+          "th reason why": null,
+          "-ounce curls": null,
+          "-pound gorilla": null,
+          "eleventh commandment": "IH0 L EH1 V AH0 N TH K AH0 M AE1 N D M AH0 N T",
+          "thirteenth reason why": "TH ER1 T IY1 N TH R IY1 Z AH0 N W AY1",
+          "e equals m c squared": "IY1 IY1 K W AH0 L Z EH1 M S IY1 S K W EH1 R D",
+          "twelve ounce curls": "T W EH1 L V AW1 N S K ER1 L Z",
+          "eight hundred pound gorilla": "EY1 T HH AH1 N D R AH0 D P AW1 N D G ER0 IH1 L AH0",
+          "fifteen minutes of fame": "F IH0 F T IY1 N M IH1 N AH0 T S AH0 V F EY1 M",
+          "minutes of fame": "M IH1 N AH0 T S AH0 V F EY1 M",
+          "nearly never bulled a cow": "N IH1 R L IY0 N EH1 V ER0 B UH1 L D AH0 K AW1",
+          "a closed mouth gathers no feet": "AH0 K L OW1 Z D M AW1 TH G AE1 DH ER0 Z N OW0 F IY1 T",
+          "x marks the spot": "EH1 K S M AA1 R K S DH AH0 S P AA1 T",
+          "e ticket": "IY1 T IH1 K AH0 T",
+          "john q public": "JH AA1 N K Y UW1 P AH1 B L IH0 K",
+          "f in the chat": "EH1 F IH0 N DH AH0 CH AE1 T",
+          "on the q t": "AA0 N DH AH0 K Y UW1 T IY1",
+          "nudge nudge wink wink": "N AH1 JH N AH1 JH W IH1 NG K W IH1 NG K",
+          "'fess up": null
+        },
+        "cases": [
+          {
+            "q": "shared",
+            "count": 617,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "cared",
+            "count": 617,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "scared",
+            "count": 616,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "declared",
+            "count": 617,
+            "watch": [
+              [
+                "e equals m c squared",
+                100,
+                105.5765
+              ]
+            ]
+          },
+          {
+            "q": "sick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "mick",
+            "count": 850,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "quick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "thick",
+            "count": 851,
+            "watch": [
+              [
+                "nudge nudge wink wink",
+                69,
+                72.347
+              ],
+              [
+                "john q public",
+                55,
+                62.156
+              ]
+            ]
+          },
+          {
+            "q": "music",
+            "count": 26,
+            "watch": []
+          },
+          {
+            "q": "why",
+            "count": 589,
+            "watch": []
+          },
+          {
+            "q": "sky",
+            "count": 589,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "high",
+            "count": 587,
+            "watch": [
+              [
+                "thirteenth reason why",
+                100,
+                105.536
+              ]
+            ]
+          },
+          {
+            "q": "commandment",
+            "count": 123,
+            "watch": []
+          },
+          {
+            "q": "amendment",
+            "count": 96,
+            "watch": [
+              [
+                "eleventh commandment",
+                48,
+                53.2795
+              ]
+            ]
+          },
+          {
+            "q": "abandonment",
+            "count": 17,
+            "watch": []
+          },
+          {
+            "q": "squared",
+            "count": 616,
+            "watch": []
+          },
+          {
+            "q": "curls",
+            "count": 294,
+            "watch": []
+          },
+          {
+            "q": "girls",
+            "count": 294,
+            "watch": [
+              [
+                "twelve ounce curls",
+                100,
+                105.617
+              ]
+            ]
+          },
+          {
+            "q": "gorilla",
+            "count": 199,
+            "watch": [
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "vanilla",
+            "count": 200,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                100,
+                108.187
+              ],
+              [
+                "e ticket",
+                34,
+                39.5235
+              ]
+            ]
+          },
+          {
+            "q": "fame",
+            "count": 862,
+            "watch": []
+          },
+          {
+            "q": "name",
+            "count": 863,
+            "watch": [
+              [
+                "minutes of fame",
+                100,
+                106.859
+              ],
+              [
+                "fifteen minutes of fame",
+                100,
+                106.589
+              ]
+            ]
+          },
+          {
+            "q": "cow",
+            "count": 1642,
+            "watch": []
+          },
+          {
+            "q": "feet",
+            "count": 1783,
+            "watch": [
+              [
+                "on the q t",
+                69,
+                74.156
+              ],
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ]
+            ]
+          },
+          {
+            "q": "spot",
+            "count": 2149,
+            "watch": [
+              [
+                "f in the chat",
+                48,
+                53.1695
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "ticket",
+            "count": 231,
+            "watch": [
+              [
+                "eight hundred pound gorilla",
+                34,
+                38.187
+              ]
+            ]
+          },
+          {
+            "q": "public",
+            "count": 87,
+            "watch": []
+          },
+          {
+            "q": "chat",
+            "count": 1955,
+            "watch": [
+              [
+                "x marks the spot",
+                48,
+                53.0615
+              ],
+              [
+                "a closed mouth gathers no feet",
+                48,
+                51.428
+              ]
+            ]
+          },
+          {
+            "q": "t",
+            "count": 789,
+            "watch": [
+              [
+                "a closed mouth gathers no feet",
+                69,
+                72.428
+              ]
+            ]
+          },
+          {
+            "q": "up",
+            "count": 504,
+            "watch": []
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": "Structural import artifacts reviewed by source and actual result evidence; existing generated padding checks run for 2328 AI entries; no universal contextual/semantic quality claim. Keep 9.3 open.",
+  "inventoryComparison": {
+    "before": 12503,
+    "after": 12505,
+    "removed": [
+      "e mc",
+      "th commandment",
+      "th reason why"
+    ],
+    "added": [
+      "e equals m c squared",
+      "eight hundred pound gorilla",
+      "eleventh commandment",
+      "fifteen minutes of fame",
+      "twelve ounce curls"
+    ],
+    "changedExisting": 0,
+    "samePhone": true
+  },
+  "associationGate": {
+    "sourceRecordsAudited": 15448,
+    "previousAccepted": 15248,
+    "newAccepted": 15245,
+    "exactNewRejects": [
+      "e mc",
+      "th commandment",
+      "th reason why"
+    ],
+    "otherAlreadyRejected": [
+      "-ounce curls",
+      "-pound gorilla"
+    ]
+  },
+  "initialTestFailures": "Initial browser API loader omitted the new set despite lex.json containing it, causing related query 500; corrected both loader initializers and verified 200. Positive control fess up was absent in baseline; replaced with known existing apostrophe phrase, no change in membership. Three corrected focused browser runs passed."
+}

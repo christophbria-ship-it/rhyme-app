@@ -1,0 +1,2887 @@
+{
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_digest": "a47e3e527f2082b1ff12e7eb80c58779f857182bf46982bd8f470a7ccfd88be8",
+      "candidate_digest": "1062c8d1d3667ffc421e8716de835301a62862be8150c3ca8809d2181d38ae67",
+      "removed_names": [
+        "ayako",
+        "collette",
+        "cordell",
+        "daniele",
+        "fayette",
+        "gaetano",
+        "gargano",
+        "giselle",
+        "hirano",
+        "masako",
+        "medrano",
+        "morrell",
+        "nakano",
+        "noelle",
+        "odette",
+        "paulette",
+        "rangel",
+        "tyrrell",
+        "zambrano"
+      ],
+      "named_seen": [
+        "collette",
+        "cordell",
+        "daniele",
+        "fayette",
+        "gaetano",
+        "gargano",
+        "giselle",
+        "masako",
+        "morrell",
+        "noelle",
+        "odette",
+        "paulette",
+        "rangel",
+        "tyrrell"
+      ],
+      "named_not_in_capped_cohort": [
+        "ayako",
+        "hirano",
+        "medrano",
+        "nakano",
+        "zambrano"
+      ],
+      "effects": [
+        {
+          "kind": "lines",
+          "case": 74,
+          "query": "regret",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              34,
+              {
+                "word": "fayette",
+                "syllables": 2,
+                "freq": 2.94,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "odette",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "collette",
+                "syllables": 2,
+                "freq": 2.57,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "paulette",
+                "syllables": 2,
+                "freq": 2.55,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "arquette",
+              "syllables": 2,
+              "freq": 2.53,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "janette",
+              "syllables": 2,
+              "freq": 2.46,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "nanette",
+              "syllables": 2,
+              "freq": 2.46,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "suzette",
+              "syllables": 2,
+              "freq": 2.38,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 75,
+          "query": "regret",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              21,
+              {
+                "word": "fayette",
+                "syllables": 2,
+                "freq": 2.94,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              34,
+              {
+                "word": "odette",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              35,
+              {
+                "word": "collette",
+                "syllables": 2,
+                "freq": 2.57,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "paulette",
+                "syllables": 2,
+                "freq": 2.55,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "brunet",
+              "syllables": 2,
+              "freq": 2.35,
+              "pos": [
+                "adj",
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "babette",
+              "syllables": 2,
+              "freq": 2.28,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "pipette",
+              "syllables": 2,
+              "freq": 2.28,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "sextet",
+              "syllables": 2,
+              "freq": 2.27,
+              "pos": [
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 114,
+          "query": "farewell",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              30,
+              {
+                "word": "giselle",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              32,
+              {
+                "word": "noelle",
+                "syllables": 2,
+                "freq": 2.78,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              35,
+              {
+                "word": "rangel",
+                "syllables": 2,
+                "freq": 2.62,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              36,
+              {
+                "word": "morrell",
+                "syllables": 2,
+                "freq": 2.61,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "cordell",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "daniele",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "tyrrell",
+                "syllables": 2,
+                "freq": 2.57,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "lyell",
+              "syllables": 2,
+              "freq": 2.56,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "o'dell",
+              "syllables": 2,
+              "freq": 2.55,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "grinnell",
+              "syllables": 2,
+              "freq": 2.52,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "cottrell",
+              "syllables": 2,
+              "freq": 2.51,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "cantrell",
+              "syllables": 2,
+              "freq": 2.45,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "labelle",
+              "syllables": 2,
+              "freq": 2.45,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "bechtel",
+              "syllables": 2,
+              "freq": 2.43,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 115,
+          "query": "farewell",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              37,
+              {
+                "word": "giselle",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "noelle",
+                "syllables": 2,
+                "freq": 2.78,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "chappelle",
+              "syllables": 2,
+              "freq": 2.77,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lapel",
+              "syllables": 2,
+              "freq": 2.77,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 122,
+          "query": "tomorrow",
+          "names": false,
+          "tier": "slant",
+          "reviewed_before": [
+            [
+              24,
+              {
+                "word": "gaetano",
+                "syllables": 3,
+                "freq": 2.31,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              25,
+              {
+                "word": "gargano",
+                "syllables": 3,
+                "freq": 2.3,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              26,
+              {
+                "word": "nakano",
+                "syllables": 3,
+                "freq": 2.3,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              28,
+              {
+                "word": "medrano",
+                "syllables": 3,
+                "freq": 2.26,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              30,
+              {
+                "word": "zambrano",
+                "syllables": 3,
+                "freq": 2.19,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              31,
+              {
+                "word": "hirano",
+                "syllables": 3,
+                "freq": 2.18,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              34,
+              {
+                "word": "ayako",
+                "syllables": 3,
+                "freq": 2.14,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "masako",
+                "syllables": 3,
+                "freq": 2.1,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "albano",
+              "syllables": 3,
+              "freq": 2.08,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "sadako",
+              "syllables": 3,
+              "freq": 2.08,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "brentano",
+              "syllables": 3,
+              "freq": 2.07,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "moscato",
+              "syllables": 3,
+              "freq": 2.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "manzano",
+              "syllables": 3,
+              "freq": 2.06,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "novato",
+              "syllables": 3,
+              "freq": 2.06,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "rosado",
+              "syllables": 3,
+              "freq": 2.06,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "cassano",
+              "syllables": 3,
+              "freq": 2.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 123,
+          "query": "tomorrow",
+          "names": true,
+          "tier": "slant",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              38,
+              {
+                "word": "gaetano",
+                "syllables": 3,
+                "freq": 2.31,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "gargano",
+                "syllables": 3,
+                "freq": 2.3,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "legato",
+              "syllables": 3,
+              "freq": 2.26,
+              "pos": [
+                "adj",
+                "adv"
+              ],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gazpacho",
+              "syllables": 3,
+              "freq": 2.19,
+              "pos": [
+                "n"
+              ],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "rhymes",
+          "case": 37,
+          "query": "regret",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              28,
+              [
+                "collette",
+                100,
+                108.7695,
+                "Perfect",
+                [
+                  "K",
+                  "AH0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AH0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.57,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              40,
+              [
+                "paulette",
+                100,
+                108.4425,
+                "Perfect",
+                [
+                  "P",
+                  "AO0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "P",
+                  "AO0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.55,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              92,
+              [
+                "fayette",
+                100,
+                105.969,
+                "Perfect",
+                [
+                  "F",
+                  "EY1",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "EY1",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.94,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              102,
+              [
+                "odette",
+                100,
+                105.483,
+                "Perfect",
+                [
+                  "OW2",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "OW2",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.58,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 57,
+          "query": "farewell",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              13,
+              [
+                "rangel",
+                100,
+                108.537,
+                "Perfect",
+                [
+                  "R",
+                  "AE1",
+                  "N",
+                  "JH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "R",
+                  "AE1",
+                  "N",
+                  "JH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.62,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              14,
+              [
+                "cordell",
+                100,
+                108.483,
+                "Perfect",
+                [
+                  "K",
+                  "AO2",
+                  "R",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AO2",
+                  "R",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.58,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              15,
+              [
+                "tyrrell",
+                100,
+                108.4695,
+                "Perfect",
+                [
+                  "T",
+                  "AY2",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "T",
+                  "AY2",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.57,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              70,
+              [
+                "giselle",
+                100,
+                105.7935,
+                "Perfect",
+                [
+                  "ZH",
+                  "IH0",
+                  "S",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "ZH",
+                  "IH0",
+                  "S",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.81,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              73,
+              [
+                "noelle",
+                100,
+                105.753,
+                "Perfect",
+                [
+                  "N",
+                  "OW0",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "N",
+                  "OW0",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.78,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              81,
+              [
+                "morrell",
+                100,
+                105.5235,
+                "Perfect",
+                [
+                  "M",
+                  "AO0",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "AO0",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.61,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              83,
+              [
+                "daniele",
+                100,
+                105.483,
+                "Perfect",
+                [
+                  "D",
+                  "AE0",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "D",
+                  "AE0",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.58,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 61,
+          "query": "tomorrow",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              5,
+              [
+                "masako",
+                82,
+                93.835,
+                "Secondary stress",
+                [
+                  "M",
+                  "AH0",
+                  "S",
+                  "AA1",
+                  "K",
+                  "OW2"
+                ],
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ],
+                [
+                  "M",
+                  "AH0",
+                  "S",
+                  "AA1",
+                  "K",
+                  "OW2"
+                ],
+                3,
+                1,
+                [
+                  "n"
+                ],
+                2.1,
+                "dict",
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        }
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_digest": "a47e3e527f2082b1ff12e7eb80c58779f857182bf46982bd8f470a7ccfd88be8",
+      "candidate_digest": "1062c8d1d3667ffc421e8716de835301a62862be8150c3ca8809d2181d38ae67",
+      "removed_names": [
+        "ayako",
+        "collette",
+        "cordell",
+        "daniele",
+        "fayette",
+        "gaetano",
+        "gargano",
+        "giselle",
+        "hirano",
+        "masako",
+        "medrano",
+        "morrell",
+        "nakano",
+        "noelle",
+        "odette",
+        "paulette",
+        "rangel",
+        "tyrrell",
+        "zambrano"
+      ],
+      "named_seen": [
+        "collette",
+        "cordell",
+        "daniele",
+        "fayette",
+        "gaetano",
+        "gargano",
+        "giselle",
+        "masako",
+        "morrell",
+        "noelle",
+        "odette",
+        "paulette",
+        "rangel",
+        "tyrrell"
+      ],
+      "named_not_in_capped_cohort": [
+        "ayako",
+        "hirano",
+        "medrano",
+        "nakano",
+        "zambrano"
+      ],
+      "effects": [
+        {
+          "kind": "lines",
+          "case": 74,
+          "query": "regret",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              34,
+              {
+                "word": "fayette",
+                "syllables": 2,
+                "freq": 2.94,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "odette",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "collette",
+                "syllables": 2,
+                "freq": 2.57,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "paulette",
+                "syllables": 2,
+                "freq": 2.55,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "arquette",
+              "syllables": 2,
+              "freq": 2.53,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "janette",
+              "syllables": 2,
+              "freq": 2.46,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "nanette",
+              "syllables": 2,
+              "freq": 2.46,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "suzette",
+              "syllables": 2,
+              "freq": 2.38,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 75,
+          "query": "regret",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              21,
+              {
+                "word": "fayette",
+                "syllables": 2,
+                "freq": 2.94,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              34,
+              {
+                "word": "odette",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              35,
+              {
+                "word": "collette",
+                "syllables": 2,
+                "freq": 2.57,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "paulette",
+                "syllables": 2,
+                "freq": 2.55,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "brunet",
+              "syllables": 2,
+              "freq": 2.35,
+              "pos": [
+                "adj",
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "babette",
+              "syllables": 2,
+              "freq": 2.28,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "pipette",
+              "syllables": 2,
+              "freq": 2.28,
+              "pos": [
+                "n"
+              ],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "sextet",
+              "syllables": 2,
+              "freq": 2.27,
+              "pos": [
+                "n"
+              ],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 114,
+          "query": "farewell",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              30,
+              {
+                "word": "giselle",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              32,
+              {
+                "word": "noelle",
+                "syllables": 2,
+                "freq": 2.78,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              35,
+              {
+                "word": "rangel",
+                "syllables": 2,
+                "freq": 2.62,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              36,
+              {
+                "word": "morrell",
+                "syllables": 2,
+                "freq": 2.61,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "cordell",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "daniele",
+                "syllables": 2,
+                "freq": 2.58,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "tyrrell",
+                "syllables": 2,
+                "freq": 2.57,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "lyell",
+              "syllables": 2,
+              "freq": 2.56,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "o'dell",
+              "syllables": 2,
+              "freq": 2.55,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "grinnell",
+              "syllables": 2,
+              "freq": 2.52,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "cottrell",
+              "syllables": 2,
+              "freq": 2.51,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "cantrell",
+              "syllables": 2,
+              "freq": 2.45,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "labelle",
+              "syllables": 2,
+              "freq": 2.45,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "bechtel",
+              "syllables": 2,
+              "freq": 2.43,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 115,
+          "query": "farewell",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              37,
+              {
+                "word": "giselle",
+                "syllables": 2,
+                "freq": 2.81,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "noelle",
+                "syllables": 2,
+                "freq": 2.78,
+                "pos": [
+                  "n"
+                ],
+                "len": 6,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "chappelle",
+              "syllables": 2,
+              "freq": 2.77,
+              "pos": [
+                "n"
+              ],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lapel",
+              "syllables": 2,
+              "freq": 2.77,
+              "pos": [
+                "n"
+              ],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 122,
+          "query": "tomorrow",
+          "names": false,
+          "tier": "slant",
+          "reviewed_before": [
+            [
+              24,
+              {
+                "word": "gaetano",
+                "syllables": 3,
+                "freq": 2.31,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              25,
+              {
+                "word": "gargano",
+                "syllables": 3,
+                "freq": 2.3,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              26,
+              {
+                "word": "nakano",
+                "syllables": 3,
+                "freq": 2.3,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              28,
+              {
+                "word": "medrano",
+                "syllables": 3,
+                "freq": 2.26,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              30,
+              {
+                "word": "zambrano",
+                "syllables": 3,
+                "freq": 2.19,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              31,
+              {
+                "word": "hirano",
+                "syllables": 3,
+                "freq": 2.18,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              34,
+              {
+                "word": "ayako",
+                "syllables": 3,
+                "freq": 2.14,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "masako",
+                "syllables": 3,
+                "freq": 2.1,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "albano",
+              "syllables": 3,
+              "freq": 2.08,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "sadako",
+              "syllables": 3,
+              "freq": 2.08,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "brentano",
+              "syllables": 3,
+              "freq": 2.07,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "moscato",
+              "syllables": 3,
+              "freq": 2.07,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "manzano",
+              "syllables": 3,
+              "freq": 2.06,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "novato",
+              "syllables": 3,
+              "freq": 2.06,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "rosado",
+              "syllables": 3,
+              "freq": 2.06,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "cassano",
+              "syllables": 3,
+              "freq": 2.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 123,
+          "query": "tomorrow",
+          "names": true,
+          "tier": "slant",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              38,
+              {
+                "word": "gaetano",
+                "syllables": 3,
+                "freq": 2.31,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "gargano",
+                "syllables": 3,
+                "freq": 2.3,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "legato",
+              "syllables": 3,
+              "freq": 2.26,
+              "pos": [
+                "adj",
+                "adv"
+              ],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "gazpacho",
+              "syllables": 3,
+              "freq": 2.19,
+              "pos": [
+                "n"
+              ],
+              "len": 8,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "rhymes",
+          "case": 37,
+          "query": "regret",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              28,
+              [
+                "collette",
+                100,
+                108.7695,
+                "Perfect",
+                [
+                  "K",
+                  "AH0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "K",
+                  "AH0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.57,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              40,
+              [
+                "paulette",
+                100,
+                108.4425,
+                "Perfect",
+                [
+                  "P",
+                  "AO0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "P",
+                  "AO0",
+                  "L",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.55,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              92,
+              [
+                "fayette",
+                100,
+                105.969,
+                "Perfect",
+                [
+                  "F",
+                  "EY1",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "F",
+                  "EY1",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.94,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              102,
+              [
+                "odette",
+                100,
+                105.483,
+                "Perfect",
+                [
+                  "OW2",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "OW2",
+                  "D",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.58,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 57,
+          "query": "farewell",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              13,
+              [
+                "rangel",
+                100,
+                108.537,
+                "Perfect",
+                [
+                  "R",
+                  "AE1",
+                  "N",
+                  "JH",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "R",
+                  "AE1",
+                  "N",
+                  "JH",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.62,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              14,
+              [
+                "cordell",
+                100,
+                108.483,
+                "Perfect",
+                [
+                  "K",
+                  "AO2",
+                  "R",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AO2",
+                  "R",
+                  "D",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.58,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              15,
+              [
+                "tyrrell",
+                100,
+                108.4695,
+                "Perfect",
+                [
+                  "T",
+                  "AY2",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "T",
+                  "AY2",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.57,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              70,
+              [
+                "giselle",
+                100,
+                105.7935,
+                "Perfect",
+                [
+                  "ZH",
+                  "IH0",
+                  "S",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "ZH",
+                  "IH0",
+                  "S",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.81,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              73,
+              [
+                "noelle",
+                100,
+                105.753,
+                "Perfect",
+                [
+                  "N",
+                  "OW0",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "N",
+                  "OW0",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.78,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              81,
+              [
+                "morrell",
+                100,
+                105.5235,
+                "Perfect",
+                [
+                  "M",
+                  "AO0",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "M",
+                  "AO0",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.61,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              83,
+              [
+                "daniele",
+                100,
+                105.483,
+                "Perfect",
+                [
+                  "D",
+                  "AE0",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "D",
+                  "AE0",
+                  "N",
+                  "Y",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.58,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 61,
+          "query": "tomorrow",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              5,
+              [
+                "masako",
+                82,
+                93.835,
+                "Secondary stress",
+                [
+                  "M",
+                  "AH0",
+                  "S",
+                  "AA1",
+                  "K",
+                  "OW2"
+                ],
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ],
+                [
+                  "M",
+                  "AH0",
+                  "S",
+                  "AA1",
+                  "K",
+                  "OW2"
+                ],
+                3,
+                1,
+                [
+                  "n"
+                ],
+                2.1,
+                "dict",
+                [
+                  "T",
+                  "AH0",
+                  "M",
+                  "AA1",
+                  "R",
+                  "OW2"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        }
+      ]
+    }
+  },
+  "python_default_lines_exact": 64,
+  "data_assets": {
+    "primary": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    },
+    "phone/": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    }
+  }
+}

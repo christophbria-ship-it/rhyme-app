@@ -1,0 +1,60 @@
+{
+  "origin": "https://github.com/christophbria-ship-it/rhyme-app.git",
+  "branch": "development/songwriter-acceptance-20261214",
+  "dirty": "",
+  "head": "e212e24fd2367d73edd8403f965e987d9f34aeeb",
+  "tree": "7b73e2bef9554649d694ff7f8e5eb8b7ab64a2eb",
+  "remote": {
+    "refs/heads/development/songwriter-acceptance-20261214": "e212e24fd2367d73edd8403f965e987d9f34aeeb",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "checked": 436,
+  "open": 73,
+  "queue": 228,
+  "requirement": "12.38 / 12.39",
+  "queue_action": "Reveal actionable first static-build failure and stop cascading setup errors; investigate current hosted failure rather than assume the root cause.",
+  "open_target_ids": [
+    "12.38",
+    "12.39"
+  ],
+  "inspected": [
+    {
+      "path": "tests/test_static.py",
+      "tracked": true,
+      "bytes": 865191,
+      "sha256": "ffbbea47d0b6bd87156a6d80f9aee7171e6b12298aacfdb76699da1ebd467879"
+    },
+    {
+      "path": "build_static.py",
+      "tracked": true,
+      "bytes": 11907,
+      "sha256": "a905c5a27b98d3125561b34e5e0ac4f0e73438c95c0f119b9454e39287e379e8"
+    },
+    {
+      "path": "build_lexicon.py",
+      "tracked": true,
+      "bytes": 12777,
+      "sha256": "b6db3d71e500fa54f7379dd13720b22ef2b81a4e9ec23c52c6e192d7a66bba58"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "tracked": true,
+      "bytes": 2321,
+      "sha256": "7e58eab68266e11296ece4d51d52fa404c36c8565860bfbd272218d3153d623b"
+    }
+  ],
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  }
+}

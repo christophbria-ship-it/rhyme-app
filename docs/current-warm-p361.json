@@ -1,0 +1,1100 @@
+{
+  "browser": "158.0.8127.0",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "protocol": "Actual submit-to-result-status/DOM while offline after ready dictionary; two animation frames are a paint-opportunity proxy, not hardware display latency. No network throttling or actual device equivalence.",
+  "profiles": [
+    {
+      "id": "budget-mobile-proxy",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "touch": true,
+      "cpu": 4
+    }
+  ],
+  "queries": [
+    {
+      "word": "night",
+      "kind": "typical"
+    },
+    {
+      "word": "forget",
+      "kind": "typical"
+    },
+    {
+      "word": "love",
+      "kind": "typical"
+    },
+    {
+      "word": "heart",
+      "kind": "typical"
+    },
+    {
+      "word": "time",
+      "kind": "typical"
+    },
+    {
+      "word": "running",
+      "kind": "typical"
+    },
+    {
+      "word": "rain",
+      "kind": "typical"
+    },
+    {
+      "word": "motion",
+      "kind": "typical"
+    },
+    {
+      "word": "light",
+      "kind": "typical"
+    },
+    {
+      "word": "break",
+      "kind": "typical"
+    },
+    {
+      "word": "fields",
+      "kind": "typical"
+    },
+    {
+      "word": "tickets",
+      "kind": "typical"
+    },
+    {
+      "word": "orange",
+      "kind": "edge"
+    },
+    {
+      "word": "banjo",
+      "kind": "edge"
+    },
+    {
+      "word": "better yet",
+      "kind": "edge"
+    },
+    {
+      "word": "fogret",
+      "kind": "edge"
+    }
+  ],
+  "trials": [
+    {
+      "trial": 1,
+      "profile": "budget-mobile-proxy",
+      "format": "static",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 120.1,
+          "visible_rows": 32,
+          "frame_ms": 175.9
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 96.1,
+          "visible_rows": 32,
+          "frame_ms": 174.1
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 50.9,
+          "visible_rows": 32,
+          "frame_ms": 117.3
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 52.3,
+          "visible_rows": 32,
+          "frame_ms": 105.5
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 34.6,
+          "visible_rows": 32,
+          "frame_ms": 87.5
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 58.4,
+          "visible_rows": 32,
+          "frame_ms": 127.2
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 63.1,
+          "visible_rows": 32,
+          "frame_ms": 113.4
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 99.8,
+          "visible_rows": 18,
+          "frame_ms": 163.1
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 76.4,
+          "visible_rows": 32,
+          "frame_ms": 170.9
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 35.5,
+          "visible_rows": 32,
+          "frame_ms": 134.9
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 38.3,
+          "visible_rows": 32,
+          "frame_ms": 129.4
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 111.8,
+          "visible_rows": 17,
+          "frame_ms": 170.6
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 48.8,
+          "visible_rows": 6,
+          "frame_ms": 87.3
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 74.3,
+          "visible_rows": 32,
+          "frame_ms": 154.8
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 78.4,
+          "visible_rows": 32,
+          "frame_ms": 166.8
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 25.7,
+          "visible_rows": 0,
+          "frame_ms": 38.8
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 60.75,
+          "p95_ms": 120.1,
+          "max_ms": 120.1,
+          "over_100_ms": 2,
+          "frame_proxy_p95_ms": 175.9
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 60.75,
+          "p95_ms": 120.1,
+          "max_ms": 120.1,
+          "over_100_ms": 2,
+          "frame_proxy_p95_ms": 175.9
+        }
+      }
+    },
+    {
+      "trial": 1,
+      "profile": "budget-mobile-proxy",
+      "format": "phone/",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 138.8,
+          "visible_rows": 32,
+          "frame_ms": 165.5
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 178.5,
+          "visible_rows": 32,
+          "frame_ms": 202.6
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 176,
+          "visible_rows": 32,
+          "frame_ms": 196.6
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 150.7,
+          "visible_rows": 32,
+          "frame_ms": 173.7
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 102.2,
+          "visible_rows": 32,
+          "frame_ms": 121.5
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 115,
+          "visible_rows": 32,
+          "frame_ms": 140.1
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 92,
+          "visible_rows": 32,
+          "frame_ms": 104.7
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 112.1,
+          "visible_rows": 18,
+          "frame_ms": 130.2
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 121.5,
+          "visible_rows": 32,
+          "frame_ms": 144.5
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 95.4,
+          "visible_rows": 32,
+          "frame_ms": 119.8
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 137.9,
+          "visible_rows": 32,
+          "frame_ms": 185.3
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 159.6,
+          "visible_rows": 17,
+          "frame_ms": 176
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 139.8,
+          "visible_rows": 6,
+          "frame_ms": 149.4
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 99.8,
+          "visible_rows": 32,
+          "frame_ms": 114.3
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 167,
+          "visible_rows": 32,
+          "frame_ms": 172.4
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 29.6,
+          "visible_rows": 0,
+          "frame_ms": 39.3
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 129.7,
+          "p95_ms": 178.5,
+          "max_ms": 178.5,
+          "over_100_ms": 10,
+          "frame_proxy_p95_ms": 202.6
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 129.7,
+          "p95_ms": 178.5,
+          "max_ms": 178.5,
+          "over_100_ms": 12,
+          "frame_proxy_p95_ms": 202.6
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "profile": "budget-mobile-proxy",
+      "format": "static",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 51.3,
+          "visible_rows": 32,
+          "frame_ms": 93.4
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 86.9,
+          "visible_rows": 32,
+          "frame_ms": 138.3
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 28.9,
+          "visible_rows": 32,
+          "frame_ms": 88.2
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 45.6,
+          "visible_rows": 32,
+          "frame_ms": 89.8
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 31.8,
+          "visible_rows": 32,
+          "frame_ms": 73.2
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 46.1,
+          "visible_rows": 32,
+          "frame_ms": 94.1
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 82.4,
+          "visible_rows": 32,
+          "frame_ms": 182.1
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 69.2,
+          "visible_rows": 18,
+          "frame_ms": 114.6
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 69.8,
+          "visible_rows": 32,
+          "frame_ms": 260.8
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 47.3,
+          "visible_rows": 32,
+          "frame_ms": 179
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 31.7,
+          "visible_rows": 32,
+          "frame_ms": 118
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 52.7,
+          "visible_rows": 17,
+          "frame_ms": 108
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 37.5,
+          "visible_rows": 6,
+          "frame_ms": 64.3
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 102.7,
+          "visible_rows": 32,
+          "frame_ms": 209.2
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 81.1,
+          "visible_rows": 32,
+          "frame_ms": 167.1
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 25.9,
+          "visible_rows": 0,
+          "frame_ms": 37.4
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 49.3,
+          "p95_ms": 86.9,
+          "max_ms": 86.9,
+          "over_100_ms": 0,
+          "frame_proxy_p95_ms": 260.8
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 49.3,
+          "p95_ms": 102.7,
+          "max_ms": 102.7,
+          "over_100_ms": 1,
+          "frame_proxy_p95_ms": 260.8
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "profile": "budget-mobile-proxy",
+      "format": "phone/",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 157.8,
+          "visible_rows": 32,
+          "frame_ms": 174.3
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 240.6,
+          "visible_rows": 32,
+          "frame_ms": 260.1
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 137.2,
+          "visible_rows": 32,
+          "frame_ms": 160.4
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 144.8,
+          "visible_rows": 32,
+          "frame_ms": 165.9
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 137.4,
+          "visible_rows": 32,
+          "frame_ms": 179.3
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 194.8,
+          "visible_rows": 32,
+          "frame_ms": 220.3
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 135.3,
+          "visible_rows": 32,
+          "frame_ms": 159.4
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 153,
+          "visible_rows": 18,
+          "frame_ms": 167.2
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 111.3,
+          "visible_rows": 32,
+          "frame_ms": 135.2
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 106.3,
+          "visible_rows": 32,
+          "frame_ms": 128.5
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 130.1,
+          "visible_rows": 32,
+          "frame_ms": 148.7
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 187.9,
+          "visible_rows": 17,
+          "frame_ms": 200.8
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 179.6,
+          "visible_rows": 6,
+          "frame_ms": 190.5
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 436.4,
+          "visible_rows": 32,
+          "frame_ms": 454.2
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 78.8,
+          "visible_rows": 32,
+          "frame_ms": 101.3
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 20.4,
+          "visible_rows": 0,
+          "frame_ms": 61.5
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 141.1,
+          "p95_ms": 240.6,
+          "max_ms": 240.6,
+          "over_100_ms": 12,
+          "frame_proxy_p95_ms": 260.1
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 141.1,
+          "p95_ms": 436.4,
+          "max_ms": 436.4,
+          "over_100_ms": 14,
+          "frame_proxy_p95_ms": 454.2
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "profile": "budget-mobile-proxy",
+      "format": "static",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 67.2,
+          "visible_rows": 32,
+          "frame_ms": 108.2
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 141.2,
+          "visible_rows": 32,
+          "frame_ms": 209.3
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 40,
+          "visible_rows": 32,
+          "frame_ms": 119.6
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 52.4,
+          "visible_rows": 32,
+          "frame_ms": 131.7
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 39.2,
+          "visible_rows": 32,
+          "frame_ms": 181.3
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 94.4,
+          "visible_rows": 32,
+          "frame_ms": 186.2
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 52.9,
+          "visible_rows": 32,
+          "frame_ms": 126.8
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 100.4,
+          "visible_rows": 18,
+          "frame_ms": 145.1
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 64.6,
+          "visible_rows": 32,
+          "frame_ms": 131.5
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 33.2,
+          "visible_rows": 32,
+          "frame_ms": 133.7
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 35,
+          "visible_rows": 32,
+          "frame_ms": 101.4
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 66.8,
+          "visible_rows": 17,
+          "frame_ms": 95.8
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 53,
+          "visible_rows": 6,
+          "frame_ms": 73.5
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 55.5,
+          "visible_rows": 32,
+          "frame_ms": 121.9
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 83.1,
+          "visible_rows": 32,
+          "frame_ms": 181.4
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 20.6,
+          "visible_rows": 0,
+          "frame_ms": 31.8
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 58.75,
+          "p95_ms": 141.2,
+          "max_ms": 141.2,
+          "over_100_ms": 2,
+          "frame_proxy_p95_ms": 209.3
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 54.25,
+          "p95_ms": 141.2,
+          "max_ms": 141.2,
+          "over_100_ms": 2,
+          "frame_proxy_p95_ms": 209.3
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "profile": "budget-mobile-proxy",
+      "format": "phone/",
+      "samples": [
+        {
+          "word": "night",
+          "kind": "typical",
+          "state": "done",
+          "ms": 147.3,
+          "visible_rows": 32,
+          "frame_ms": 169.9
+        },
+        {
+          "word": "forget",
+          "kind": "typical",
+          "state": "done",
+          "ms": 182.1,
+          "visible_rows": 32,
+          "frame_ms": 205.3
+        },
+        {
+          "word": "love",
+          "kind": "typical",
+          "state": "done",
+          "ms": 263.8,
+          "visible_rows": 32,
+          "frame_ms": 299.3
+        },
+        {
+          "word": "heart",
+          "kind": "typical",
+          "state": "done",
+          "ms": 251.8,
+          "visible_rows": 32,
+          "frame_ms": 268.6
+        },
+        {
+          "word": "time",
+          "kind": "typical",
+          "state": "done",
+          "ms": 111.9,
+          "visible_rows": 32,
+          "frame_ms": 147.8
+        },
+        {
+          "word": "running",
+          "kind": "typical",
+          "state": "done",
+          "ms": 137.3,
+          "visible_rows": 32,
+          "frame_ms": 164.6
+        },
+        {
+          "word": "rain",
+          "kind": "typical",
+          "state": "done",
+          "ms": 129.7,
+          "visible_rows": 32,
+          "frame_ms": 144.6
+        },
+        {
+          "word": "motion",
+          "kind": "typical",
+          "state": "done",
+          "ms": 248.7,
+          "visible_rows": 18,
+          "frame_ms": 290.4
+        },
+        {
+          "word": "light",
+          "kind": "typical",
+          "state": "done",
+          "ms": 248.6,
+          "visible_rows": 32,
+          "frame_ms": 263.8
+        },
+        {
+          "word": "break",
+          "kind": "typical",
+          "state": "done",
+          "ms": 95,
+          "visible_rows": 32,
+          "frame_ms": 126.4
+        },
+        {
+          "word": "fields",
+          "kind": "typical",
+          "state": "done",
+          "ms": 133.5,
+          "visible_rows": 32,
+          "frame_ms": 160.1
+        },
+        {
+          "word": "tickets",
+          "kind": "typical",
+          "state": "done",
+          "ms": 280.2,
+          "visible_rows": 17,
+          "frame_ms": 294.7
+        },
+        {
+          "word": "orange",
+          "kind": "edge",
+          "state": "done",
+          "ms": 256.5,
+          "visible_rows": 6,
+          "frame_ms": 274
+        },
+        {
+          "word": "banjo",
+          "kind": "edge",
+          "state": "done",
+          "ms": 288.3,
+          "visible_rows": 32,
+          "frame_ms": 308.7
+        },
+        {
+          "word": "better yet",
+          "kind": "edge",
+          "state": "done",
+          "ms": 100.6,
+          "visible_rows": 32,
+          "frame_ms": 119.5
+        },
+        {
+          "word": "fogret",
+          "kind": "edge",
+          "state": "empty",
+          "ms": 35.8,
+          "visible_rows": 0,
+          "frame_ms": 54.2
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "completed": 16,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 12,
+          "median_ms": 164.7,
+          "p95_ms": 280.2,
+          "max_ms": 280.2,
+          "over_100_ms": 11,
+          "frame_proxy_p95_ms": 299.3
+        },
+        "all_completed": {
+          "count": 16,
+          "median_ms": 164.7,
+          "p95_ms": 288.3,
+          "max_ms": 288.3,
+          "over_100_ms": 14,
+          "frame_proxy_p95_ms": 308.7
+        }
+      }
+    }
+  ],
+  "combined": [
+    {
+      "profile": "budget-mobile-proxy",
+      "format": "static",
+      "summary": {
+        "total": 48,
+        "completed": 48,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret",
+          "fogret",
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 36,
+          "median_ms": 52.8,
+          "p95_ms": 120.1,
+          "max_ms": 141.2,
+          "over_100_ms": 4,
+          "frame_proxy_p95_ms": 209.3
+        },
+        "all_completed": {
+          "count": 48,
+          "median_ms": 52.95,
+          "p95_ms": 111.8,
+          "max_ms": 141.2,
+          "over_100_ms": 5,
+          "frame_proxy_p95_ms": 209.2
+        }
+      }
+    },
+    {
+      "profile": "budget-mobile-proxy",
+      "format": "phone/",
+      "summary": {
+        "total": 48,
+        "completed": 48,
+        "errors_or_timeouts": [],
+        "empty": [
+          "fogret",
+          "fogret",
+          "fogret"
+        ],
+        "typical_nonempty": {
+          "count": 36,
+          "median_ms": 138.35,
+          "p95_ms": 263.8,
+          "max_ms": 280.2,
+          "over_100_ms": 33,
+          "frame_proxy_p95_ms": 294.7
+        },
+        "all_completed": {
+          "count": 48,
+          "median_ms": 138.35,
+          "p95_ms": 280.2,
+          "max_ms": 436.4,
+          "over_100_ms": 40,
+          "frame_proxy_p95_ms": 299.3
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "words": 251515,
+  "all_non_record_fields_exact": true,
+  "only_pos_changes": true,
+  "records": {
+    "baseball's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.79,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "B EY1 S B AO1 L Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.79,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "L",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 10,
+        "prons": [
+          "B EY1 S B AO1 L Z"
+        ]
+      }
+    },
+    "cashier's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.34,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "K AE0 SH IH1 R Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.34,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "K AE0 SH IH1 R Z"
+        ]
+      }
+    },
+    "premier's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.5,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "Z"
+            ]
+          ],
+          [
+            [
+              "R",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "P R EH0 M IH1 R Z",
+          "P R IY0 M IH1 R Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.5,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "Z"
+            ]
+          ],
+          [
+            [
+              "R",
+              "Z"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "P R EH0 M IH1 R Z",
+          "P R IY0 M IH1 R Z"
+        ]
+      }
+    },
+    "report's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.69,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ],
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IY0 P AO1 R T S",
+          "R IH0 P AO1 R T S"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.69,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ],
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IY0 P AO1 R T S",
+          "R IH0 P AO1 R T S"
+        ]
+      }
+    },
+    "reports'": {
+      "before": {
+        "syl": 2,
+        "freq": 4.9,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ],
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 P AO1 R T S",
+          "R IY0 P AO1 R T S"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 4.9,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ],
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 P AO1 R T S",
+          "R IY0 P AO1 R T S"
+        ]
+      }
+    },
+    "resort's": {
+      "before": {
+        "syl": 2,
+        "freq": 2.5,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 Z AO1 R T S"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 2.5,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 Z AO1 R T S"
+        ]
+      }
+    },
+    "resorts'": {
+      "before": {
+        "syl": 2,
+        "freq": 3.75,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 Z AO1 R T S"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.75,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "R",
+              "T",
+              "S"
+            ]
+          ]
+        ],
+        "len": 8,
+        "prons": [
+          "R IH0 Z AO1 R T S"
+        ]
+      }
+    },
+    "trustees'": {
+      "before": {
+        "syl": 2,
+        "freq": 3.84,
+        "conf": "dict",
+        "pos": [],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "T R AH2 S T IY1 Z"
+        ]
+      },
+      "after": {
+        "syl": 2,
+        "freq": 3.84,
+        "conf": "dict",
+        "pos": [
+          "n"
+        ],
+        "pos_inferred": false,
+        "segs": [
+          [
+            [
+              "Z"
+            ]
+          ]
+        ],
+        "len": 9,
+        "prons": [
+          "T R AH2 S T IY1 Z"
+        ]
+      }
+    }
+  }
+}

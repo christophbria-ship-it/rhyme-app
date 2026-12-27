@@ -1,0 +1,732 @@
+{
+  "protocol": "Three paired fresh primary contexts, 4x CPU, loopback, no network throttling. Input measured after actual Playwright fill; rendered result proxied by two animation frames after done status. Forced GC retained JS heap; not physical phone RAM. Isolated lazy echo experiment only.",
+  "browser": "158.0.8127.0",
+  "rows": [
+    {
+      "width": 320,
+      "variant": "eager",
+      "startup": {
+        "waiting": true,
+        "ready": 11989.60000000149,
+        "result": 12674.5,
+        "frame": 12709.699999999255,
+        "ready_observed_ms": 12005.199999999255,
+        "frame_observed_ms": 12725
+      },
+      "input_ms": 2952.699999999255,
+      "heap_before_bytes": 86655280,
+      "heap_after_bytes": 86863592,
+      "samples": [
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 61.2,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Nonrhotic",
+          "kind": "Words",
+          "ms": 168.6,
+          "count": 1192,
+          "digest": "b18e32b1f585e216a8807dedf0b178862ba1e07c472063bfd471be35b17e5fdb"
+        },
+        {
+          "query": "warmongering",
+          "accent": "North",
+          "kind": "Words",
+          "ms": 74.1,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 74.5,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Merged",
+          "kind": "Words",
+          "ms": 58.4,
+          "count": 525,
+          "digest": "64365b3e746aad884115aea505a4920110e3b3bd632d5faa87071580e2fd5192"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Cluster",
+          "kind": "Words",
+          "ms": 75.7,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Sung",
+          "kind": "Words",
+          "ms": 52.6,
+          "count": 537,
+          "digest": "a98016143d398e295c67dfe2c54715a2ebc0c3812f581157a5c56636a277ae65"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Flap",
+          "kind": "Words",
+          "ms": 51.6,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 63.5,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 135.6,
+          "count": 688,
+          "digest": "f1ca10665db3a1d0bd55a3eb59e505da9df318b2ab279ab19fdd9b9b308f7d51"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 74.8,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        },
+        {
+          "query": "ending",
+          "accent": "",
+          "kind": "Phrases",
+          "ms": 5.7,
+          "count": 14,
+          "digest": "7a14a8e0ad255b0e972333646ffb9c21667a4247720636110d6b14e2f680ab49"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 6.9,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "variant": "lazy",
+      "startup": {
+        "waiting": true,
+        "ready": 9091.699999999255,
+        "result": 9823.60000000149,
+        "frame": 9846.60000000149,
+        "ready_observed_ms": 9093.60000000149,
+        "frame_observed_ms": 9894
+      },
+      "input_ms": 2025,
+      "heap_before_bytes": 86011920,
+      "heap_after_bytes": 86891448,
+      "samples": [
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 761.4,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Nonrhotic",
+          "kind": "Words",
+          "ms": 129.3,
+          "count": 1192,
+          "digest": "b18e32b1f585e216a8807dedf0b178862ba1e07c472063bfd471be35b17e5fdb"
+        },
+        {
+          "query": "warmongering",
+          "accent": "North",
+          "kind": "Words",
+          "ms": 40.4,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 48.2,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Merged",
+          "kind": "Words",
+          "ms": 36.4,
+          "count": 525,
+          "digest": "64365b3e746aad884115aea505a4920110e3b3bd632d5faa87071580e2fd5192"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Cluster",
+          "kind": "Words",
+          "ms": 38.3,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Sung",
+          "kind": "Words",
+          "ms": 56.2,
+          "count": 537,
+          "digest": "a98016143d398e295c67dfe2c54715a2ebc0c3812f581157a5c56636a277ae65"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Flap",
+          "kind": "Words",
+          "ms": 59.5,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 32.7,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 112.8,
+          "count": 688,
+          "digest": "f1ca10665db3a1d0bd55a3eb59e505da9df318b2ab279ab19fdd9b9b308f7d51"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 26.3,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        },
+        {
+          "query": "ending",
+          "accent": "",
+          "kind": "Phrases",
+          "ms": 2.3,
+          "count": 14,
+          "digest": "7a14a8e0ad255b0e972333646ffb9c21667a4247720636110d6b14e2f680ab49"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 5.1,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "variant": "lazy",
+      "startup": {
+        "waiting": true,
+        "ready": 8891.89999999851,
+        "result": 9511.199999999255,
+        "frame": 9533.099999997765,
+        "ready_observed_ms": 8893.39999999851,
+        "frame_observed_ms": 9574.599999997765
+      },
+      "input_ms": 1792.5,
+      "heap_before_bytes": 86011228,
+      "heap_after_bytes": 86892544,
+      "samples": [
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 644.4,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Nonrhotic",
+          "kind": "Words",
+          "ms": 132.5,
+          "count": 1192,
+          "digest": "b18e32b1f585e216a8807dedf0b178862ba1e07c472063bfd471be35b17e5fdb"
+        },
+        {
+          "query": "warmongering",
+          "accent": "North",
+          "kind": "Words",
+          "ms": 48.5,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 76.4,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Merged",
+          "kind": "Words",
+          "ms": 37.2,
+          "count": 525,
+          "digest": "64365b3e746aad884115aea505a4920110e3b3bd632d5faa87071580e2fd5192"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Cluster",
+          "kind": "Words",
+          "ms": 36,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Sung",
+          "kind": "Words",
+          "ms": 44.2,
+          "count": 537,
+          "digest": "a98016143d398e295c67dfe2c54715a2ebc0c3812f581157a5c56636a277ae65"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Flap",
+          "kind": "Words",
+          "ms": 37.9,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 48.2,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 117.6,
+          "count": 688,
+          "digest": "f1ca10665db3a1d0bd55a3eb59e505da9df318b2ab279ab19fdd9b9b308f7d51"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 30.6,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        },
+        {
+          "query": "ending",
+          "accent": "",
+          "kind": "Phrases",
+          "ms": 1.9,
+          "count": 14,
+          "digest": "7a14a8e0ad255b0e972333646ffb9c21667a4247720636110d6b14e2f680ab49"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 4.8,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "variant": "eager",
+      "startup": {
+        "waiting": true,
+        "ready": 9562,
+        "result": 10049,
+        "frame": 10091.79999999702,
+        "ready_observed_ms": 9575.599999997765,
+        "frame_observed_ms": 10118.5
+      },
+      "input_ms": 1875.0999999977648,
+      "heap_before_bytes": 86655388,
+      "heap_after_bytes": 86862396,
+      "samples": [
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 67,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Nonrhotic",
+          "kind": "Words",
+          "ms": 249.3,
+          "count": 1192,
+          "digest": "b18e32b1f585e216a8807dedf0b178862ba1e07c472063bfd471be35b17e5fdb"
+        },
+        {
+          "query": "warmongering",
+          "accent": "North",
+          "kind": "Words",
+          "ms": 84.7,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 53.4,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Merged",
+          "kind": "Words",
+          "ms": 37.8,
+          "count": 525,
+          "digest": "64365b3e746aad884115aea505a4920110e3b3bd632d5faa87071580e2fd5192"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Cluster",
+          "kind": "Words",
+          "ms": 58.2,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Sung",
+          "kind": "Words",
+          "ms": 78.8,
+          "count": 537,
+          "digest": "a98016143d398e295c67dfe2c54715a2ebc0c3812f581157a5c56636a277ae65"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Flap",
+          "kind": "Words",
+          "ms": 17.7,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 58.2,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 105.7,
+          "count": 688,
+          "digest": "f1ca10665db3a1d0bd55a3eb59e505da9df318b2ab279ab19fdd9b9b308f7d51"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 50.4,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        },
+        {
+          "query": "ending",
+          "accent": "",
+          "kind": "Phrases",
+          "ms": 2.7,
+          "count": 14,
+          "digest": "7a14a8e0ad255b0e972333646ffb9c21667a4247720636110d6b14e2f680ab49"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 10.7,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        }
+      ]
+    },
+    {
+      "width": 412,
+      "variant": "eager",
+      "startup": {
+        "waiting": true,
+        "ready": 7221.800000000745,
+        "result": 7684.10000000149,
+        "frame": 7717.60000000149,
+        "ready_observed_ms": 7241.89999999851,
+        "frame_observed_ms": 7758.800000000745
+      },
+      "input_ms": 1837,
+      "heap_before_bytes": 86655496,
+      "heap_after_bytes": 87087600,
+      "samples": [
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 60.5,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Nonrhotic",
+          "kind": "Words",
+          "ms": 184.4,
+          "count": 1192,
+          "digest": "b18e32b1f585e216a8807dedf0b178862ba1e07c472063bfd471be35b17e5fdb"
+        },
+        {
+          "query": "warmongering",
+          "accent": "North",
+          "kind": "Words",
+          "ms": 47.6,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 39.3,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Merged",
+          "kind": "Words",
+          "ms": 41.7,
+          "count": 525,
+          "digest": "64365b3e746aad884115aea505a4920110e3b3bd632d5faa87071580e2fd5192"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Cluster",
+          "kind": "Words",
+          "ms": 31.9,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Sung",
+          "kind": "Words",
+          "ms": 92.5,
+          "count": 537,
+          "digest": "a98016143d398e295c67dfe2c54715a2ebc0c3812f581157a5c56636a277ae65"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Flap",
+          "kind": "Words",
+          "ms": 42.9,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 82.4,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 90.2,
+          "count": 688,
+          "digest": "f1ca10665db3a1d0bd55a3eb59e505da9df318b2ab279ab19fdd9b9b308f7d51"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 33,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        },
+        {
+          "query": "ending",
+          "accent": "",
+          "kind": "Phrases",
+          "ms": 0.5,
+          "count": 14,
+          "digest": "7a14a8e0ad255b0e972333646ffb9c21667a4247720636110d6b14e2f680ab49"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 9,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        }
+      ]
+    },
+    {
+      "width": 412,
+      "variant": "lazy",
+      "startup": {
+        "waiting": true,
+        "ready": 12879.60000000149,
+        "result": 13573.300000000745,
+        "frame": 13660.300000000745,
+        "ready_observed_ms": 12896.5,
+        "frame_observed_ms": 13673.300000000745
+      },
+      "input_ms": 2268.900000002235,
+      "heap_before_bytes": 85958284,
+      "heap_after_bytes": 86850432,
+      "samples": [
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 1309.9,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Nonrhotic",
+          "kind": "Words",
+          "ms": 242.7,
+          "count": 1192,
+          "digest": "b18e32b1f585e216a8807dedf0b178862ba1e07c472063bfd471be35b17e5fdb"
+        },
+        {
+          "query": "warmongering",
+          "accent": "North",
+          "kind": "Words",
+          "ms": 166.9,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 186.7,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Merged",
+          "kind": "Words",
+          "ms": 79.6,
+          "count": 525,
+          "digest": "64365b3e746aad884115aea505a4920110e3b3bd632d5faa87071580e2fd5192"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Cluster",
+          "kind": "Words",
+          "ms": 78.1,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Sung",
+          "kind": "Words",
+          "ms": 145.7,
+          "count": 537,
+          "digest": "a98016143d398e295c67dfe2c54715a2ebc0c3812f581157a5c56636a277ae65"
+        },
+        {
+          "query": "warmongering",
+          "accent": "Flap",
+          "kind": "Words",
+          "ms": 60.9,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "warmongering",
+          "accent": "",
+          "kind": "Words",
+          "ms": 56.1,
+          "count": 525,
+          "digest": "af325d3ae9c7f80e54633fd6e01a6349b43d2fa8aa889bc4c9b08186e741bcf7"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Words",
+          "ms": 262.1,
+          "count": 688,
+          "digest": "f1ca10665db3a1d0bd55a3eb59e505da9df318b2ab279ab19fdd9b9b308f7d51"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 37.5,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        },
+        {
+          "query": "ending",
+          "accent": "",
+          "kind": "Phrases",
+          "ms": 4.5,
+          "count": 14,
+          "digest": "7a14a8e0ad255b0e972333646ffb9c21667a4247720636110d6b14e2f680ab49"
+        },
+        {
+          "query": "ending",
+          "accent": "PinPen",
+          "kind": "Phrases",
+          "ms": 6.5,
+          "count": 22,
+          "digest": "478162862a5b68cba82999c623c4cf3c60f7caa51692e3e9458783c52daca219"
+        }
+      ]
+    }
+  ]
+}

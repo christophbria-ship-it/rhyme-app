@@ -1,0 +1,435 @@
+{
+  "parent": "c08b42e969d53248a78ce0300507294eada31393",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14107,
+      "candidate_rows": 14115,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1728,
+          "after": 1729,
+          "old_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "new_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "added": [
+            {
+              "index": 443,
+              "row": [
+                "'tis",
+                70,
+                77.86,
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "before": 1728,
+          "after": 1729,
+          "old_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "new_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "added": [
+            {
+              "index": 443,
+              "row": [
+                "'tis",
+                70,
+                77.86,
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "before": 1081,
+          "after": 1082,
+          "old_js": "98da201de1e4371d44b6dc24e77f268bc9c1671851e933a9ef2d1c498498969b",
+          "new_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'cause",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AH1",
+                  "Z"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "before": 1081,
+          "after": 1082,
+          "old_js": "98da201de1e4371d44b6dc24e77f268bc9c1671851e933a9ef2d1c498498969b",
+          "new_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'cause",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AH1",
+                  "Z"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "before": 1966,
+          "after": 1968,
+          "old_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "new_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'course",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1790,
+              "row": [
+                "'cos",
+                70,
+                73,
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "before": 1966,
+          "after": 1968,
+          "old_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "new_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'course",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1790,
+              "row": [
+                "'cos",
+                70,
+                73,
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "phone/": {
+      "cases": 24,
+      "baseline_rows": 14107,
+      "candidate_rows": 14115,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1728,
+          "after": 1729,
+          "old_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "new_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "added": [
+            {
+              "index": 443,
+              "row": [
+                "'tis",
+                70,
+                77.86,
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "before": 1728,
+          "after": 1729,
+          "old_js": "9eb6c1ec85b08ebff2ba6fb5595a3422b881371d197fe5cdf97cfca401b88894",
+          "new_js": "4cf81d62576b7a8002b32b331874a37808043f9b1525a6aaf79b1d34d949383c",
+          "added": [
+            {
+              "index": 443,
+              "row": [
+                "'tis",
+                70,
+                77.86,
+                [
+                  "T",
+                  "IH1",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "before": 1081,
+          "after": 1082,
+          "old_js": "98da201de1e4371d44b6dc24e77f268bc9c1671851e933a9ef2d1c498498969b",
+          "new_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'cause",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AH1",
+                  "Z"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "before": 1081,
+          "after": 1082,
+          "old_js": "98da201de1e4371d44b6dc24e77f268bc9c1671851e933a9ef2d1c498498969b",
+          "new_js": "74fb0752e0aaac21ea8c6b73428573a075a3027c9de1e461c81158a54c14cfd6",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'cause",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AH1",
+                  "Z"
+                ],
+                [
+                  "B",
+                  "UH1",
+                  "K"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "before": 1966,
+          "after": 1968,
+          "old_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "new_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'course",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1790,
+              "row": [
+                "'cos",
+                70,
+                73,
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "before": 1966,
+          "after": 1968,
+          "old_js": "342436220819324c3a7cb03e63c2209de79c1c75fc6ac6e06471ba881cfde9ee",
+          "new_js": "e21c71251b682ca5c86947ac0c34f0840fa2e84dbe2ff0890c42b7ce7138b44b",
+          "added": [
+            {
+              "index": 49,
+              "row": [
+                "'course",
+                70,
+                79.75,
+                [
+                  "K",
+                  "AO1",
+                  "R",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1790,
+              "row": [
+                "'cos",
+                70,
+                73,
+                [
+                  "K",
+                  "AA1",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

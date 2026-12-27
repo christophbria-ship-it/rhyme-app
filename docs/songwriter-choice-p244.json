@@ -1,0 +1,1387 @@
+{
+  "scope": "Writer choice by task; no combined score or universal winner",
+  "competitor_observation": "P179 dated Dec 24, 2026; not refetched; exact and mixed modes differ",
+  "reference_probes": {
+    "cat": [
+      "bat",
+      "hat",
+      "gnat"
+    ],
+    "night": [
+      "light",
+      "flight",
+      "knight"
+    ],
+    "forget": [
+      "regret",
+      "upset",
+      "silhouette"
+    ],
+    "love": [
+      "glove",
+      "above",
+      "shove"
+    ],
+    "time": [
+      "rhyme",
+      "chime",
+      "climb"
+    ],
+    "sound": [
+      "bound",
+      "ground",
+      "around"
+    ]
+  },
+  "competitors": {
+    "RhymeZone": {
+      "listed": {
+        "found": 18,
+        "missed": 0,
+        "unmeasured": 0,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 18,
+        "missed": 0,
+        "unmeasured": 0,
+        "possible": 18
+      }
+    },
+    "Rhymer": {
+      "listed": {
+        "found": 18,
+        "missed": 0,
+        "unmeasured": 0,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 18,
+        "missed": 0,
+        "unmeasured": 0,
+        "possible": 18
+      }
+    },
+    "RapPad": {
+      "listed": {
+        "found": 16,
+        "missed": 2,
+        "unmeasured": 0,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      }
+    },
+    "MasterWriter": {
+      "listed": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      }
+    },
+    "LyricStudio": {
+      "listed": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      }
+    },
+    "B-Rhymes": {
+      "listed": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      }
+    },
+    "Songcraft": {
+      "listed": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 0,
+        "missed": 0,
+        "unmeasured": 18,
+        "possible": 18
+      }
+    },
+    "RhymeBrain": {
+      "listed": {
+        "found": 12,
+        "missed": 6,
+        "unmeasured": 0,
+        "possible": 18
+      },
+      "native_exact": {
+        "found": 0,
+        "missed": 18,
+        "unmeasured": 0,
+        "possible": 18
+      }
+    }
+  },
+  "current_development": [
+    {
+      "format": "static",
+      "strict": {
+        "queries": 6,
+        "empty_queries": [],
+        "labeled_positives_found": 18,
+        "labeled_positives_total": 18,
+        "labeled_positive_hits_at_10": 14,
+        "labeled_negative_hits_at_10": 0,
+        "queries_with_labeled_positive_at_10": 6,
+        "mean_reciprocal_rank": 0.575,
+        "judged_top_10": 14,
+        "actual_top_10_slots": 56,
+        "strict_reference_top_10": {
+          "matching": 56,
+          "divergent": 0,
+          "unjudged": 0
+        }
+      },
+      "near": {
+        "queries": 0,
+        "empty_queries": [],
+        "labeled_positives_found": 0,
+        "labeled_positives_total": 0,
+        "labeled_positive_hits_at_10": 0,
+        "labeled_negative_hits_at_10": 0,
+        "queries_with_labeled_positive_at_10": 0,
+        "mean_reciprocal_rank": null,
+        "judged_top_10": 0,
+        "actual_top_10_slots": 0,
+        "strict_reference_top_10": {
+          "matching": 0,
+          "divergent": 0,
+          "unjudged": 0
+        }
+      },
+      "all": {
+        "queries": 6,
+        "empty_queries": [],
+        "labeled_positives_found": 18,
+        "labeled_positives_total": 18,
+        "labeled_positive_hits_at_10": 14,
+        "labeled_negative_hits_at_10": 0,
+        "queries_with_labeled_positive_at_10": 6,
+        "mean_reciprocal_rank": 0.575,
+        "judged_top_10": 14,
+        "actual_top_10_slots": 56,
+        "strict_reference_top_10": {
+          "matching": 56,
+          "divergent": 0,
+          "unjudged": 0
+        }
+      },
+      "cases": [
+        {
+          "query": "cat",
+          "range": 0,
+          "count": 30,
+          "top": [
+            {
+              "word": "fat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.548
+            },
+            {
+              "word": "flat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.372
+            },
+            {
+              "word": "chat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.17
+            },
+            {
+              "word": "matt",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.143
+            },
+            {
+              "word": "hat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.116
+            },
+            {
+              "word": "bat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.805
+            },
+            {
+              "word": "pat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.724
+            },
+            {
+              "word": "rat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.63
+            },
+            {
+              "word": "mat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.184
+            },
+            {
+              "word": "kat",
+              "strength": 100,
+              "type": "Identical",
+              "score": 109.914
+            }
+          ],
+          "positive_ranks": {
+            "bat": 6,
+            "gnat": 22,
+            "hat": 5
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.2,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "fat",
+              "flat",
+              "chat",
+              "matt",
+              "hat",
+              "bat",
+              "pat",
+              "rat",
+              "mat",
+              "kat"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "night",
+          "range": 0,
+          "count": 63,
+          "top": [
+            {
+              "word": "fight",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "light",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "might",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "quite",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "right",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "site",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "white",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "write",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "flight",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.561
+            },
+            {
+              "word": "bright",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.224
+            }
+          ],
+          "positive_ranks": {
+            "flight": 9,
+            "knight": 15,
+            "light": 2
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.5,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "fight",
+              "light",
+              "might",
+              "quite",
+              "right",
+              "site",
+              "white",
+              "write",
+              "flight",
+              "bright"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "forget",
+          "range": 0,
+          "count": 68,
+          "top": [
+            {
+              "word": "upset",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.224
+            },
+            {
+              "word": "regret",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.9
+            },
+            {
+              "word": "offset",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.687
+            },
+            {
+              "word": "reset",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.171
+            },
+            {
+              "word": "quartet",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.079
+            },
+            {
+              "word": "gazette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.874
+            },
+            {
+              "word": "corvette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.796
+            },
+            {
+              "word": "duet",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.631
+            },
+            {
+              "word": "brunette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.59
+            },
+            {
+              "word": "cassette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.59
+            }
+          ],
+          "positive_ranks": {
+            "regret": 2,
+            "silhouette": 44,
+            "upset": 1
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 1.0,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "upset",
+              "regret",
+              "offset",
+              "reset",
+              "quartet",
+              "gazette",
+              "corvette",
+              "duet",
+              "brunette",
+              "cassette"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "love",
+          "range": 0,
+          "count": 6,
+          "top": [
+            {
+              "word": "glove",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.036
+            },
+            {
+              "word": "dove",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.955
+            },
+            {
+              "word": "shove",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.941
+            },
+            {
+              "word": "above",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 108.75
+            },
+            {
+              "word": "thereof",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 107.049
+            },
+            {
+              "word": "of",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 105.75
+            }
+          ],
+          "positive_ranks": {
+            "above": 4,
+            "glove": 1,
+            "shove": 3
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 3,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 1.0,
+          "judged_top_10": 3,
+          "reference_strict_top_10": {
+            "matching": [
+              "glove",
+              "dove",
+              "shove",
+              "above",
+              "thereof",
+              "of"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "time",
+          "range": 0,
+          "count": 18,
+          "top": [
+            {
+              "word": "i'm",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "crime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.602
+            },
+            {
+              "word": "prime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.494
+            },
+            {
+              "word": "climb",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.697
+            },
+            {
+              "word": "lime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.211
+            },
+            {
+              "word": "dime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.941
+            },
+            {
+              "word": "rhyme",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.806
+            },
+            {
+              "word": "slime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.563
+            },
+            {
+              "word": "chime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.239
+            },
+            {
+              "word": "grime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.172
+            }
+          ],
+          "positive_ranks": {
+            "chime": 9,
+            "climb": 4,
+            "rhyme": 7
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 3,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.25,
+          "judged_top_10": 3,
+          "reference_strict_top_10": {
+            "matching": [
+              "i'm",
+              "crime",
+              "prime",
+              "climb",
+              "lime",
+              "dime",
+              "rhyme",
+              "slime",
+              "chime",
+              "grime"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "sound",
+          "range": 0,
+          "count": 37,
+          "top": [
+            {
+              "word": "found",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "ground",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "round",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "bound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.021
+            },
+            {
+              "word": "pound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.832
+            },
+            {
+              "word": "wound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.724
+            },
+            {
+              "word": "lb",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.306
+            },
+            {
+              "word": "drowned",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.049
+            },
+            {
+              "word": "crowned",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.928
+            },
+            {
+              "word": "mound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.86
+            }
+          ],
+          "positive_ranks": {
+            "around": 14,
+            "bound": 4,
+            "ground": 2
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.5,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "found",
+              "ground",
+              "round",
+              "bound",
+              "pound",
+              "wound",
+              "lb",
+              "drowned",
+              "crowned",
+              "mound"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        }
+      ]
+    },
+    {
+      "format": "phone/",
+      "strict": {
+        "queries": 6,
+        "empty_queries": [],
+        "labeled_positives_found": 18,
+        "labeled_positives_total": 18,
+        "labeled_positive_hits_at_10": 14,
+        "labeled_negative_hits_at_10": 0,
+        "queries_with_labeled_positive_at_10": 6,
+        "mean_reciprocal_rank": 0.575,
+        "judged_top_10": 14,
+        "actual_top_10_slots": 56,
+        "strict_reference_top_10": {
+          "matching": 56,
+          "divergent": 0,
+          "unjudged": 0
+        }
+      },
+      "near": {
+        "queries": 0,
+        "empty_queries": [],
+        "labeled_positives_found": 0,
+        "labeled_positives_total": 0,
+        "labeled_positive_hits_at_10": 0,
+        "labeled_negative_hits_at_10": 0,
+        "queries_with_labeled_positive_at_10": 0,
+        "mean_reciprocal_rank": null,
+        "judged_top_10": 0,
+        "actual_top_10_slots": 0,
+        "strict_reference_top_10": {
+          "matching": 0,
+          "divergent": 0,
+          "unjudged": 0
+        }
+      },
+      "all": {
+        "queries": 6,
+        "empty_queries": [],
+        "labeled_positives_found": 18,
+        "labeled_positives_total": 18,
+        "labeled_positive_hits_at_10": 14,
+        "labeled_negative_hits_at_10": 0,
+        "queries_with_labeled_positive_at_10": 6,
+        "mean_reciprocal_rank": 0.575,
+        "judged_top_10": 14,
+        "actual_top_10_slots": 56,
+        "strict_reference_top_10": {
+          "matching": 56,
+          "divergent": 0,
+          "unjudged": 0
+        }
+      },
+      "cases": [
+        {
+          "query": "cat",
+          "range": 0,
+          "count": 30,
+          "top": [
+            {
+              "word": "fat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.548
+            },
+            {
+              "word": "flat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.372
+            },
+            {
+              "word": "chat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.17
+            },
+            {
+              "word": "matt",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.143
+            },
+            {
+              "word": "hat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.116
+            },
+            {
+              "word": "bat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.805
+            },
+            {
+              "word": "pat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.724
+            },
+            {
+              "word": "rat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.63
+            },
+            {
+              "word": "mat",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.184
+            },
+            {
+              "word": "kat",
+              "strength": 100,
+              "type": "Identical",
+              "score": 109.914
+            }
+          ],
+          "positive_ranks": {
+            "bat": 6,
+            "gnat": 22,
+            "hat": 5
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.2,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "fat",
+              "flat",
+              "chat",
+              "matt",
+              "hat",
+              "bat",
+              "pat",
+              "rat",
+              "mat",
+              "kat"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "night",
+          "range": 0,
+          "count": 63,
+          "top": [
+            {
+              "word": "fight",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "light",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "quite",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "right",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "site",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "white",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "write",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "flight",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.561
+            },
+            {
+              "word": "bright",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.224
+            },
+            {
+              "word": "tight",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.17
+            }
+          ],
+          "positive_ranks": {
+            "flight": 8,
+            "knight": 14,
+            "light": 2
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.5,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "fight",
+              "light",
+              "quite",
+              "right",
+              "site",
+              "white",
+              "write",
+              "flight",
+              "bright",
+              "tight"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "forget",
+          "range": 0,
+          "count": 68,
+          "top": [
+            {
+              "word": "upset",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.224
+            },
+            {
+              "word": "regret",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.9
+            },
+            {
+              "word": "offset",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.687
+            },
+            {
+              "word": "reset",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.171
+            },
+            {
+              "word": "quartet",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.079
+            },
+            {
+              "word": "gazette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.874
+            },
+            {
+              "word": "corvette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.796
+            },
+            {
+              "word": "duet",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.631
+            },
+            {
+              "word": "brunette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.59
+            },
+            {
+              "word": "cassette",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.59
+            }
+          ],
+          "positive_ranks": {
+            "regret": 2,
+            "silhouette": 43,
+            "upset": 1
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 1.0,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "upset",
+              "regret",
+              "offset",
+              "reset",
+              "quartet",
+              "gazette",
+              "corvette",
+              "duet",
+              "brunette",
+              "cassette"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "love",
+          "range": 0,
+          "count": 6,
+          "top": [
+            {
+              "word": "glove",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.036
+            },
+            {
+              "word": "dove",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.955
+            },
+            {
+              "word": "shove",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.941
+            },
+            {
+              "word": "thereof",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 107.049
+            },
+            {
+              "word": "of",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 105.75
+            },
+            {
+              "word": "above",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 102.75
+            }
+          ],
+          "positive_ranks": {
+            "above": 6,
+            "glove": 1,
+            "shove": 3
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 3,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 1.0,
+          "judged_top_10": 3,
+          "reference_strict_top_10": {
+            "matching": [
+              "glove",
+              "dove",
+              "shove",
+              "thereof",
+              "of",
+              "above"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "time",
+          "range": 0,
+          "count": 18,
+          "top": [
+            {
+              "word": "i'm",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "crime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.602
+            },
+            {
+              "word": "prime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.494
+            },
+            {
+              "word": "climb",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.697
+            },
+            {
+              "word": "lime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.211
+            },
+            {
+              "word": "dime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.941
+            },
+            {
+              "word": "rhyme",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.806
+            },
+            {
+              "word": "slime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.563
+            },
+            {
+              "word": "chime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.239
+            },
+            {
+              "word": "grime",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.172
+            }
+          ],
+          "positive_ranks": {
+            "chime": 9,
+            "climb": 4,
+            "rhyme": 7
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 3,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.25,
+          "judged_top_10": 3,
+          "reference_strict_top_10": {
+            "matching": [
+              "i'm",
+              "crime",
+              "prime",
+              "climb",
+              "lime",
+              "dime",
+              "rhyme",
+              "slime",
+              "chime",
+              "grime"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        },
+        {
+          "query": "sound",
+          "range": 0,
+          "count": 37,
+          "top": [
+            {
+              "word": "found",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "ground",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "round",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.75
+            },
+            {
+              "word": "bound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 111.021
+            },
+            {
+              "word": "pound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.832
+            },
+            {
+              "word": "wound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.724
+            },
+            {
+              "word": "lb",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.306
+            },
+            {
+              "word": "drowned",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 110.049
+            },
+            {
+              "word": "crowned",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.928
+            },
+            {
+              "word": "mound",
+              "strength": 100,
+              "type": "Perfect",
+              "score": 109.86
+            }
+          ],
+          "positive_ranks": {
+            "around": 37,
+            "bound": 4,
+            "ground": 2
+          },
+          "negative_ranks": {},
+          "positives_found": 3,
+          "positives_total": 3,
+          "positive_hits_at_10": 2,
+          "negative_hits_at_10": 0,
+          "reciprocal_rank": 0.5,
+          "judged_top_10": 2,
+          "reference_strict_top_10": {
+            "matching": [
+              "found",
+              "ground",
+              "round",
+              "bound",
+              "pound",
+              "wound",
+              "lb",
+              "drowned",
+              "crowned",
+              "mound"
+            ],
+            "divergent": [],
+            "unjudged": []
+          }
+        }
+      ]
+    }
+  ],
+  "workflow_reviews": {
+    "songwriter": {
+      "contexts": 6,
+      "passed": 36,
+      "total": 36,
+      "external_requests": 0,
+      "page_errors": 0
+    },
+    "rapper": {
+      "contexts": 6,
+      "passed": 36,
+      "total": 36,
+      "external_requests": 0,
+      "page_errors": 0
+    },
+    "recording_text": {
+      "contexts": 6,
+      "passed": 36,
+      "total": 36,
+      "external_requests": 0,
+      "page_errors": 0
+    }
+  },
+  "source_sha256": {
+    "competitor-criteria-p179.json": "c71e0d0a15798b736b7d8ca4df2efc54a3b087271261fd8a0a7a2f5b6ad1ad1d",
+    "frustration-review-p243.json": "261a25aca511a37ae94fc4c606fafd8eee2eb629265d05fee4d7ddc0e98d4508",
+    "rapper-workflow-review-p230.json": "7dfda3174169ed79348ac41d90d6bb8e95692bc0e04128cbe57bd36db420f5d3",
+    "recording-workflow-review-p232.json": "6b47786456f78e492a8055dd1d9063db303d0cae8252b15295a7635ce80d18f5",
+    "speed-review-p239.json": "8883ef017f2778bf37fb84523dc2b4334129cb356a50140bfc5a0457abb4dbdc",
+    "accuracy-review-p241.json": "c01abe1f88a110f0a01f648887fbd72e20b6881672ed30c357601591933d89fe"
+  },
+  "limits": [
+    "Only a fixed 18-word exact-reference sample is shared with external products.",
+    "Unmeasured comparator modes are not zero.",
+    "No independent artist preference panel or physical Galaxy A16 results.",
+    "Offline text workflows are not actual vocal-delivery models.",
+    "Cold startup, broader search latency and semantic relevance remain open.",
+    "The current development build is not the pinned preview or production release."
+  ]
+}

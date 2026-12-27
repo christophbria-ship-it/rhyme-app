@@ -1,0 +1,187 @@
+[
+  {
+    "text": "",
+    "density": 0.0,
+    "legacy_sha256": "b301328ae112da5b81c1ce217f25107ed612067f50a41fc907960e97e6535449"
+  },
+  {
+    "text": "cat",
+    "density": 0.0,
+    "legacy_sha256": "e43fe55b03b542335e8e7ed6553f78cc9fc7c83cc6c9f7507adc66e05bed04ba"
+  },
+  {
+    "text": "cat hat",
+    "density": 1.0,
+    "legacy_sha256": "7b52c3fccff373b3e5bca8ac01589f63434642c16ba7c27dec45cca858eff4ee"
+  },
+  {
+    "text": "cat cat",
+    "density": 0.0,
+    "legacy_sha256": "9f32ad237af5dac3c1ca2b45d0c71055242930cb1b509b611b5fa4f534dc899e"
+  },
+  {
+    "text": "cat dog cat",
+    "density": 0.0,
+    "legacy_sha256": "f87289660a0edc917d73ca7f9d29a86aec90ac340c00ada5c353e4d920a68311"
+  },
+  {
+    "text": "cat qzxvunknown bat",
+    "density": 0.5,
+    "legacy_sha256": "c9f3decae897534b57a0c8527d3192b0dc7715e7ae8dff11a0ad507fdb5e20ab"
+  },
+  {
+    "text": "walking talking",
+    "density": 2.0,
+    "legacy_sha256": "9dfa35bf63b96b5d0fd49220fc418804c479a67deda55b573bf6b6f6776c2645"
+  },
+  {
+    "text": "fall call",
+    "density": 1.0,
+    "legacy_sha256": "4594b77d639ff3ba658bff988286c202e97898b2926dc887ae7339b91b7d6453"
+  },
+  {
+    "text": "night light",
+    "density": 1.0,
+    "legacy_sha256": "5bfc7ffc28fbe780045830db46f00c72a45d1f614513d20308ec06ac9f89a932"
+  },
+  {
+    "text": "red bed head",
+    "density": 1.0,
+    "legacy_sha256": "aa407078f3487b7637c58ed9f3407dd0feb42d71716c2d9369731dfe69557797"
+  },
+  {
+    "text": "cat hat bat",
+    "density": 1.0,
+    "legacy_sha256": "243f62b25de34c8a6b7380a196c4fdac40cc28478b7370f0809deed6c65c3ac5"
+  },
+  {
+    "text": "[Verse]\ncat hat\n\nbat rat",
+    "density": 1.333,
+    "legacy_sha256": "9fbe2799e543b009e88e2cfe54096a076d63e644273dd565a1f8462298344811"
+  },
+  {
+    "text": "read red",
+    "density": 1.0,
+    "legacy_sha256": "e00e9ea5f8bf4bb91b28c6a7915c05032e2c4984aeedbd9f03d96655c2e7a8fe"
+  },
+  {
+    "text": "read seed",
+    "density": 0.0,
+    "legacy_sha256": "3f59daead122b6070791270a1cdcc22f0d083e3e0537e4f8c8bd8bcbac3a8d23"
+  },
+  {
+    "text": "seed read red need",
+    "density": 0.667,
+    "legacy_sha256": "6e0623b415174dee422d2cfb90358b223347e9abf45574cc5d00158b3c0c60b8"
+  },
+  {
+    "text": "one two three",
+    "density": 0.0,
+    "legacy_sha256": "3663021e091bc015703e7d3fdbc9eb2ef85207c736b2cdfef74046dc8680c3eb"
+  },
+  {
+    "text": "night light bright fight",
+    "density": 1.333,
+    "legacy_sha256": "96afbc089b231062a3a03dbd4ed575e9e61c6681cc257f57347f756f4f341ea7"
+  },
+  {
+    "text": "call ball fall",
+    "density": 1.0,
+    "legacy_sha256": "1ab15aec1c14fb8f5d0b486fa3c9bd6083d7aeb137ee1b0303ad810f3566968c"
+  },
+  {
+    "text": "shouldve couldve",
+    "density": 2.0,
+    "legacy_sha256": "caf3df83aa7340b1a9b225224485b4b24e12814bd205b7deeca49060af2dd88b"
+  },
+  {
+    "text": "drivin strivin",
+    "density": 2.0,
+    "legacy_sha256": "adec9a31fa915864b5696e65234b94b39a6db395200f232c887e4dec13e126b5"
+  },
+  {
+    "text": "reality duality",
+    "density": 3.0,
+    "legacy_sha256": "5bcf067cc22ffafe168392126b86763439d1eea8d3547410155ff54920bb9564"
+  },
+  {
+    "text": "apple example",
+    "density": 2.0,
+    "legacy_sha256": "11f4f45856f8a3e69a1806aae7ec7e2c99ea9fcf36fd12a954b131be21ca394a"
+  },
+  {
+    "text": "ay day say",
+    "density": 1.0,
+    "legacy_sha256": "bab86444ff937eaaf476c7f8fd12e91de04bbbc4fff86e5dd7f7d7abac4930c0"
+  },
+  {
+    "text": "a e i o u",
+    "density": 0.0,
+    "legacy_sha256": "070ed810721faf25b8cff93d48711edf00007fcb559978ec01eec0f109c212b1"
+  },
+  {
+    "text": "hm shh",
+    "density": 0.0,
+    "legacy_sha256": "e2b58ab86d7ac80d9a6b42df53ac3471fb638a20e62aacb3cc9317326507a57a"
+  },
+  {
+    "text": "cat 1999 bat",
+    "density": 0.429,
+    "legacy_sha256": "9aa4665df4bdc45e911a94d67183c496c8d39e4b31fcf2d5ae1ce7d09b58a71e"
+  },
+  {
+    "text": "[Chorus]\nI face the day\nI find a way",
+    "density": 0.714,
+    "legacy_sha256": "6a46a93c692db585785a56e9d9a0c8535bbec5a1dd0201a73c3bd1ff07583649"
+  },
+  {
+    "text": "a beat a seat",
+    "density": 0.667,
+    "legacy_sha256": "dd596144af568623a0cf4efa919a5e502838e02b4927766b91b37f9bbd895a5c"
+  },
+  {
+    "text": "cat hat dog dog dog dog dog dog dog dog dog dog dog dog dog dog dog dog bat",
+    "density": 0.056,
+    "legacy_sha256": "3bcc1cac42b4df823fafc1424758938157a273918a011314fd566d8e58f4afc1"
+  },
+  {
+    "text": "read\nseed",
+    "readings": {
+      "0": {
+        "0": {
+          "norm": "read",
+          "phones": "R EH1 D"
+        }
+      }
+    },
+    "density": 0.0,
+    "legacy_sha256": "b2a8456a91bceb5de9807352641a4ce6254202d71d9ae48bdfbee0640447cbbe"
+  },
+  {
+    "text": "read\nseed",
+    "readings": {
+      "0": {
+        "0": {
+          "norm": "read",
+          "phones": "R IY1 D"
+        }
+      }
+    },
+    "density": 1.0,
+    "legacy_sha256": "3a983316b14b906d788d263da5673456f885169f3edd0d6151f856e51cdad913"
+  },
+  {
+    "text": "seed\nread\nred\nneed",
+    "readings": {
+      "1": {
+        "0": {
+          "norm": "read",
+          "phones": "R EH1 D"
+        }
+      }
+    },
+    "combinations": true,
+    "density": 0.667,
+    "legacy_sha256": "ec1f05220ea31873dbc80be4aae85bee0ed694a8ac209f8a9bac80bdca82312e"
+  }
+]

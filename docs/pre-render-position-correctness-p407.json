@@ -1,0 +1,1046 @@
+[
+  {
+    "variant": "baseline",
+    "new_query_captures": [
+      {
+        "word": "nation",
+        "state": "done",
+        "rows": 32,
+        "value": 0
+      }
+    ],
+    "filter_captures": [
+      {
+        "word": "nation",
+        "state": "done",
+        "rows": 32,
+        "value": 168
+      }
+    ],
+    "first": {
+      "word": "nation",
+      "status": "nation · 779 results · 2 syll.",
+      "rows": [
+        [
+          1,
+          "station",
+          "station\n2 syll."
+        ],
+        [
+          2,
+          "ration",
+          "ration\n2 syll."
+        ],
+        [
+          3,
+          "association",
+          "association\n5 syll."
+        ],
+        [
+          4,
+          "education",
+          "education\n4 syll."
+        ],
+        [
+          5,
+          "information",
+          "information\n4 syll."
+        ],
+        [
+          6,
+          "population",
+          "population\n4 syll."
+        ],
+        [
+          7,
+          "situation",
+          "situation\n4 syll."
+        ],
+        [
+          8,
+          "administration",
+          "administration\n5 syll."
+        ],
+        [
+          9,
+          "operation",
+          "operation\n4 syll."
+        ],
+        [
+          10,
+          "organization",
+          "organization\n5 syll."
+        ],
+        [
+          11,
+          "application",
+          "application\n4 syll."
+        ],
+        [
+          12,
+          "location",
+          "location\n3 syll."
+        ],
+        [
+          13,
+          "generation",
+          "generation\n4 syll."
+        ],
+        [
+          14,
+          "foundation",
+          "foundation\n3 syll."
+        ],
+        [
+          15,
+          "conversation",
+          "conversation\n4 syll."
+        ],
+        [
+          16,
+          "investigation",
+          "investigation\n5 syll."
+        ],
+        [
+          17,
+          "self-organization",
+          "self-organization\n6 syll."
+        ],
+        [
+          18,
+          "communication",
+          "communication\n5 syll."
+        ],
+        [
+          19,
+          "combination",
+          "combination\n4 syll."
+        ],
+        [
+          20,
+          "corporation",
+          "corporation\n4 syll."
+        ],
+        [
+          21,
+          "transportation",
+          "transportation\n4 syll."
+        ],
+        [
+          22,
+          "creation",
+          "creation\n3 syll."
+        ],
+        [
+          23,
+          "legislation",
+          "legislation\n4 syll."
+        ],
+        [
+          24,
+          "formation",
+          "formation\n3 syll."
+        ],
+        [
+          25,
+          "immigration",
+          "immigration\n4 syll."
+        ],
+        [
+          26,
+          "reputation",
+          "reputation\n4 syll."
+        ],
+        [
+          27,
+          "publication",
+          "publication\n4 syll."
+        ],
+        [
+          28,
+          "explanation",
+          "explanation\n4 syll."
+        ],
+        [
+          29,
+          "inspiration",
+          "inspiration\n4 syll."
+        ],
+        [
+          30,
+          "vacation",
+          "vacation\n3 syll."
+        ],
+        [
+          31,
+          "translation",
+          "translation\n3 syll."
+        ],
+        [
+          32,
+          "regulation",
+          "regulation\n4 syll."
+        ]
+      ],
+      "y": 0
+    },
+    "second": {
+      "word": "nation",
+      "status": "nation · 779 results · 2 syll.",
+      "rows": [
+        [
+          1,
+          "abbreviation",
+          "abbreviation\n5 syll."
+        ],
+        [
+          2,
+          "abdication",
+          "abdication\n4 syll."
+        ],
+        [
+          3,
+          "aberration",
+          "aberration\n4 syll."
+        ],
+        [
+          4,
+          "ablation",
+          "ablation\n3 syll."
+        ],
+        [
+          5,
+          "abnegation",
+          "abnegation\n4 syll."
+        ],
+        [
+          6,
+          "abomination",
+          "abomination\n5 syll."
+        ],
+        [
+          7,
+          "abrasion",
+          "abrasion\nClose\n3 syll."
+        ],
+        [
+          8,
+          "abrogation",
+          "abrogation\n4 syll."
+        ],
+        [
+          9,
+          "acceleration",
+          "acceleration\n5 syll."
+        ],
+        [
+          10,
+          "acclamation",
+          "acclamation\n4 syll."
+        ],
+        [
+          11,
+          "acclimation",
+          "acclimation\n4 syll."
+        ],
+        [
+          12,
+          "accommodation",
+          "accommodation\n5 syll."
+        ],
+        [
+          13,
+          "accreditation",
+          "accreditation\n5 syll."
+        ],
+        [
+          14,
+          "accumulation",
+          "accumulation\n5 syll."
+        ],
+        [
+          15,
+          "accusation",
+          "accusation\n4 syll."
+        ],
+        [
+          16,
+          "acidification",
+          "acidification\n6 syll."
+        ],
+        [
+          17,
+          "activation",
+          "activation\n4 syll."
+        ],
+        [
+          18,
+          "adaptation",
+          "adaptation\n4 syll."
+        ],
+        [
+          19,
+          "adjudication",
+          "adjudication\n5 syll."
+        ],
+        [
+          20,
+          "administration",
+          "administration\n5 syll."
+        ],
+        [
+          21,
+          "admiration",
+          "admiration\n4 syll."
+        ],
+        [
+          22,
+          "adoration",
+          "adoration\n4 syll."
+        ],
+        [
+          23,
+          "adulation",
+          "adulation\n4 syll."
+        ],
+        [
+          24,
+          "adulteration",
+          "adulteration\n5 syll."
+        ],
+        [
+          25,
+          "adversarial collaboration",
+          "adversarial collaboration\n10 syll."
+        ],
+        [
+          26,
+          "affectation",
+          "affectation\n4 syll."
+        ],
+        [
+          27,
+          "affiliation",
+          "affiliation\n5 syll."
+        ],
+        [
+          28,
+          "affirmation",
+          "affirmation\n4 syll."
+        ],
+        [
+          29,
+          "affrication",
+          "affrication\n4 syll."
+        ],
+        [
+          30,
+          "agglomeration",
+          "agglomeration\n5 syll."
+        ],
+        [
+          31,
+          "aggravation",
+          "aggravation\n4 syll."
+        ],
+        [
+          32,
+          "aggregation",
+          "aggregation\n4 syll."
+        ]
+      ],
+      "y": 168
+    },
+    "restored": {
+      "word": "nation",
+      "status": "nation · 779 results · 2 syll.",
+      "rows": [
+        [
+          1,
+          "abbreviation",
+          "abbreviation\n5 syll."
+        ],
+        [
+          2,
+          "abdication",
+          "abdication\n4 syll."
+        ],
+        [
+          3,
+          "aberration",
+          "aberration\n4 syll."
+        ],
+        [
+          4,
+          "ablation",
+          "ablation\n3 syll."
+        ],
+        [
+          5,
+          "abnegation",
+          "abnegation\n4 syll."
+        ],
+        [
+          6,
+          "abomination",
+          "abomination\n5 syll."
+        ],
+        [
+          7,
+          "abrasion",
+          "abrasion\nClose\n3 syll."
+        ],
+        [
+          8,
+          "abrogation",
+          "abrogation\n4 syll."
+        ],
+        [
+          9,
+          "acceleration",
+          "acceleration\n5 syll."
+        ],
+        [
+          10,
+          "acclamation",
+          "acclamation\n4 syll."
+        ],
+        [
+          11,
+          "acclimation",
+          "acclimation\n4 syll."
+        ],
+        [
+          12,
+          "accommodation",
+          "accommodation\n5 syll."
+        ],
+        [
+          13,
+          "accreditation",
+          "accreditation\n5 syll."
+        ],
+        [
+          14,
+          "accumulation",
+          "accumulation\n5 syll."
+        ],
+        [
+          15,
+          "accusation",
+          "accusation\n4 syll."
+        ],
+        [
+          16,
+          "acidification",
+          "acidification\n6 syll."
+        ],
+        [
+          17,
+          "activation",
+          "activation\n4 syll."
+        ],
+        [
+          18,
+          "adaptation",
+          "adaptation\n4 syll."
+        ],
+        [
+          19,
+          "adjudication",
+          "adjudication\n5 syll."
+        ],
+        [
+          20,
+          "administration",
+          "administration\n5 syll."
+        ],
+        [
+          21,
+          "admiration",
+          "admiration\n4 syll."
+        ],
+        [
+          22,
+          "adoration",
+          "adoration\n4 syll."
+        ],
+        [
+          23,
+          "adulation",
+          "adulation\n4 syll."
+        ],
+        [
+          24,
+          "adulteration",
+          "adulteration\n5 syll."
+        ],
+        [
+          25,
+          "adversarial collaboration",
+          "adversarial collaboration\n10 syll."
+        ],
+        [
+          26,
+          "affectation",
+          "affectation\n4 syll."
+        ],
+        [
+          27,
+          "affiliation",
+          "affiliation\n5 syll."
+        ],
+        [
+          28,
+          "affirmation",
+          "affirmation\n4 syll."
+        ],
+        [
+          29,
+          "affrication",
+          "affrication\n4 syll."
+        ],
+        [
+          30,
+          "agglomeration",
+          "agglomeration\n5 syll."
+        ],
+        [
+          31,
+          "aggravation",
+          "aggravation\n4 syll."
+        ],
+        [
+          32,
+          "aggregation",
+          "aggregation\n4 syll."
+        ]
+      ],
+      "y": 600
+    },
+    "first_movement": 600,
+    "second_movement": 600
+  },
+  {
+    "variant": "candidate",
+    "new_query_captures": [
+      {
+        "word": "nation",
+        "state": "done",
+        "rows": 0,
+        "value": 0
+      }
+    ],
+    "filter_captures": [
+      {
+        "word": "nation",
+        "state": "done",
+        "rows": 0,
+        "value": 168
+      }
+    ],
+    "first": {
+      "word": "nation",
+      "status": "nation · 779 results · 2 syll.",
+      "rows": [
+        [
+          1,
+          "station",
+          "station\n2 syll."
+        ],
+        [
+          2,
+          "ration",
+          "ration\n2 syll."
+        ],
+        [
+          3,
+          "association",
+          "association\n5 syll."
+        ],
+        [
+          4,
+          "education",
+          "education\n4 syll."
+        ],
+        [
+          5,
+          "information",
+          "information\n4 syll."
+        ],
+        [
+          6,
+          "population",
+          "population\n4 syll."
+        ],
+        [
+          7,
+          "situation",
+          "situation\n4 syll."
+        ],
+        [
+          8,
+          "administration",
+          "administration\n5 syll."
+        ],
+        [
+          9,
+          "operation",
+          "operation\n4 syll."
+        ],
+        [
+          10,
+          "organization",
+          "organization\n5 syll."
+        ],
+        [
+          11,
+          "application",
+          "application\n4 syll."
+        ],
+        [
+          12,
+          "location",
+          "location\n3 syll."
+        ],
+        [
+          13,
+          "generation",
+          "generation\n4 syll."
+        ],
+        [
+          14,
+          "foundation",
+          "foundation\n3 syll."
+        ],
+        [
+          15,
+          "conversation",
+          "conversation\n4 syll."
+        ],
+        [
+          16,
+          "investigation",
+          "investigation\n5 syll."
+        ],
+        [
+          17,
+          "self-organization",
+          "self-organization\n6 syll."
+        ],
+        [
+          18,
+          "communication",
+          "communication\n5 syll."
+        ],
+        [
+          19,
+          "combination",
+          "combination\n4 syll."
+        ],
+        [
+          20,
+          "corporation",
+          "corporation\n4 syll."
+        ],
+        [
+          21,
+          "transportation",
+          "transportation\n4 syll."
+        ],
+        [
+          22,
+          "creation",
+          "creation\n3 syll."
+        ],
+        [
+          23,
+          "legislation",
+          "legislation\n4 syll."
+        ],
+        [
+          24,
+          "formation",
+          "formation\n3 syll."
+        ],
+        [
+          25,
+          "immigration",
+          "immigration\n4 syll."
+        ],
+        [
+          26,
+          "reputation",
+          "reputation\n4 syll."
+        ],
+        [
+          27,
+          "publication",
+          "publication\n4 syll."
+        ],
+        [
+          28,
+          "explanation",
+          "explanation\n4 syll."
+        ],
+        [
+          29,
+          "inspiration",
+          "inspiration\n4 syll."
+        ],
+        [
+          30,
+          "vacation",
+          "vacation\n3 syll."
+        ],
+        [
+          31,
+          "translation",
+          "translation\n3 syll."
+        ],
+        [
+          32,
+          "regulation",
+          "regulation\n4 syll."
+        ]
+      ],
+      "y": 0
+    },
+    "second": {
+      "word": "nation",
+      "status": "nation · 779 results · 2 syll.",
+      "rows": [
+        [
+          1,
+          "abbreviation",
+          "abbreviation\n5 syll."
+        ],
+        [
+          2,
+          "abdication",
+          "abdication\n4 syll."
+        ],
+        [
+          3,
+          "aberration",
+          "aberration\n4 syll."
+        ],
+        [
+          4,
+          "ablation",
+          "ablation\n3 syll."
+        ],
+        [
+          5,
+          "abnegation",
+          "abnegation\n4 syll."
+        ],
+        [
+          6,
+          "abomination",
+          "abomination\n5 syll."
+        ],
+        [
+          7,
+          "abrasion",
+          "abrasion\nClose\n3 syll."
+        ],
+        [
+          8,
+          "abrogation",
+          "abrogation\n4 syll."
+        ],
+        [
+          9,
+          "acceleration",
+          "acceleration\n5 syll."
+        ],
+        [
+          10,
+          "acclamation",
+          "acclamation\n4 syll."
+        ],
+        [
+          11,
+          "acclimation",
+          "acclimation\n4 syll."
+        ],
+        [
+          12,
+          "accommodation",
+          "accommodation\n5 syll."
+        ],
+        [
+          13,
+          "accreditation",
+          "accreditation\n5 syll."
+        ],
+        [
+          14,
+          "accumulation",
+          "accumulation\n5 syll."
+        ],
+        [
+          15,
+          "accusation",
+          "accusation\n4 syll."
+        ],
+        [
+          16,
+          "acidification",
+          "acidification\n6 syll."
+        ],
+        [
+          17,
+          "activation",
+          "activation\n4 syll."
+        ],
+        [
+          18,
+          "adaptation",
+          "adaptation\n4 syll."
+        ],
+        [
+          19,
+          "adjudication",
+          "adjudication\n5 syll."
+        ],
+        [
+          20,
+          "administration",
+          "administration\n5 syll."
+        ],
+        [
+          21,
+          "admiration",
+          "admiration\n4 syll."
+        ],
+        [
+          22,
+          "adoration",
+          "adoration\n4 syll."
+        ],
+        [
+          23,
+          "adulation",
+          "adulation\n4 syll."
+        ],
+        [
+          24,
+          "adulteration",
+          "adulteration\n5 syll."
+        ],
+        [
+          25,
+          "adversarial collaboration",
+          "adversarial collaboration\n10 syll."
+        ],
+        [
+          26,
+          "affectation",
+          "affectation\n4 syll."
+        ],
+        [
+          27,
+          "affiliation",
+          "affiliation\n5 syll."
+        ],
+        [
+          28,
+          "affirmation",
+          "affirmation\n4 syll."
+        ],
+        [
+          29,
+          "affrication",
+          "affrication\n4 syll."
+        ],
+        [
+          30,
+          "agglomeration",
+          "agglomeration\n5 syll."
+        ],
+        [
+          31,
+          "aggravation",
+          "aggravation\n4 syll."
+        ],
+        [
+          32,
+          "aggregation",
+          "aggregation\n4 syll."
+        ]
+      ],
+      "y": 168
+    },
+    "restored": {
+      "word": "nation",
+      "status": "nation · 779 results · 2 syll.",
+      "rows": [
+        [
+          1,
+          "abbreviation",
+          "abbreviation\n5 syll."
+        ],
+        [
+          2,
+          "abdication",
+          "abdication\n4 syll."
+        ],
+        [
+          3,
+          "aberration",
+          "aberration\n4 syll."
+        ],
+        [
+          4,
+          "ablation",
+          "ablation\n3 syll."
+        ],
+        [
+          5,
+          "abnegation",
+          "abnegation\n4 syll."
+        ],
+        [
+          6,
+          "abomination",
+          "abomination\n5 syll."
+        ],
+        [
+          7,
+          "abrasion",
+          "abrasion\nClose\n3 syll."
+        ],
+        [
+          8,
+          "abrogation",
+          "abrogation\n4 syll."
+        ],
+        [
+          9,
+          "acceleration",
+          "acceleration\n5 syll."
+        ],
+        [
+          10,
+          "acclamation",
+          "acclamation\n4 syll."
+        ],
+        [
+          11,
+          "acclimation",
+          "acclimation\n4 syll."
+        ],
+        [
+          12,
+          "accommodation",
+          "accommodation\n5 syll."
+        ],
+        [
+          13,
+          "accreditation",
+          "accreditation\n5 syll."
+        ],
+        [
+          14,
+          "accumulation",
+          "accumulation\n5 syll."
+        ],
+        [
+          15,
+          "accusation",
+          "accusation\n4 syll."
+        ],
+        [
+          16,
+          "acidification",
+          "acidification\n6 syll."
+        ],
+        [
+          17,
+          "activation",
+          "activation\n4 syll."
+        ],
+        [
+          18,
+          "adaptation",
+          "adaptation\n4 syll."
+        ],
+        [
+          19,
+          "adjudication",
+          "adjudication\n5 syll."
+        ],
+        [
+          20,
+          "administration",
+          "administration\n5 syll."
+        ],
+        [
+          21,
+          "admiration",
+          "admiration\n4 syll."
+        ],
+        [
+          22,
+          "adoration",
+          "adoration\n4 syll."
+        ],
+        [
+          23,
+          "adulation",
+          "adulation\n4 syll."
+        ],
+        [
+          24,
+          "adulteration",
+          "adulteration\n5 syll."
+        ],
+        [
+          25,
+          "adversarial collaboration",
+          "adversarial collaboration\n10 syll."
+        ],
+        [
+          26,
+          "affectation",
+          "affectation\n4 syll."
+        ],
+        [
+          27,
+          "affiliation",
+          "affiliation\n5 syll."
+        ],
+        [
+          28,
+          "affirmation",
+          "affirmation\n4 syll."
+        ],
+        [
+          29,
+          "affrication",
+          "affrication\n4 syll."
+        ],
+        [
+          30,
+          "agglomeration",
+          "agglomeration\n5 syll."
+        ],
+        [
+          31,
+          "aggravation",
+          "aggravation\n4 syll."
+        ],
+        [
+          32,
+          "aggregation",
+          "aggregation\n4 syll."
+        ]
+      ],
+      "y": 600
+    },
+    "first_movement": 600,
+    "second_movement": 600
+  }
+]

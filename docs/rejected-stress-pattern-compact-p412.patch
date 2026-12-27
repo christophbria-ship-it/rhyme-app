@@ -1,0 +1,30 @@
+diff --git a/phone/static/sounds.js b/phone/static/sounds.js
+index 27152a5..db58dd4 100644
+--- a/phone/static/sounds.js
++++ b/phone/static/sounds.js
+@@ -405,12 +405,19 @@ window.SoundSearch = (() => {
+     }
+   }
+ 
+-  const stress = (p) =>
+-    p
+-      .filter((x) => /\d/.test(x))
+-      .map((x) => x.at(-1))
+-      .join("");
+-  const pattern = (p) => stress(p).replaceAll("2", "1");
++  const stress = (p) => {
++    let out = "";
++    for (const x of p) if (/\d/.test(x)) out += x.at(-1);
++    return out;
++  };
++  const pattern = (p) => {
++    let out = "";
++    for (const x of p) if (/\d/.test(x)) {
++      const last = x.at(-1);
++      out += last === "2" ? "1" : last;
++    }
++    return out;
++  };
+   const accents = {
+     Nonrhotic: (p) =>
+       p

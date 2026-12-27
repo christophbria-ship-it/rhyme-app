@@ -1,0 +1,235 @@
+{
+  "baseline": "1cecac97bba3c30ca9ac3c37f0d9e017be88b7e9",
+  "absent_wordnet_spellings": 30078,
+  "raw_count_positive_noncase_length4plus": 448,
+  "method": "WordNet exact spelling absent from P261 index; select by raw historical local corpus token counts, not Zipf scores. Current wordfreq zipf file covers indexed vocabulary and cannot rank these omissions; no fabricated frequency score.",
+  "admitted": [
+    {
+      "word": "hard-on",
+      "raw_count": 1295,
+      "phones": "HH AA1 R D AA0 N",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/hard-on",
+      "confidence": "dict"
+    },
+    {
+      "word": "good-for-nothing",
+      "raw_count": 1055,
+      "phones": "G UH2 D F ER0 N AH1 TH IH0 NG",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/good-for-nothing",
+      "confidence": "dict"
+    },
+    {
+      "word": "walkie-talkie",
+      "raw_count": 1009,
+      "phones": "W AA2 K IY0 T AA1 K IY0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/walkie-talkie",
+      "confidence": "dict"
+    },
+    {
+      "word": "small-time",
+      "raw_count": 940,
+      "phones": "S M AA1 L T AY0 M",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/small-time",
+      "confidence": "dict"
+    },
+    {
+      "word": "open-minded",
+      "raw_count": 930,
+      "phones": "OW2 P AH0 N M AY1 N D IH0 D",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/open-minded",
+      "confidence": "dict"
+    },
+    {
+      "word": "head-on",
+      "raw_count": 915,
+      "phones": "HH EH2 D AA1 N",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/head-on",
+      "confidence": "dict"
+    },
+    {
+      "word": "modern-day",
+      "raw_count": 908,
+      "phones": "M AA1 D ER0 N D EY0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/modern-day",
+      "confidence": "dict"
+    },
+    {
+      "word": "single-handedly",
+      "raw_count": 901,
+      "phones": "S IH2 NG G AH0 L HH AE1 N D IH0 D L IY0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/single-handedly",
+      "confidence": "dict"
+    },
+    {
+      "word": "yo-yo",
+      "raw_count": 883,
+      "phones": "Y OW1 Y OW0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/yo-yo",
+      "confidence": "dict"
+    },
+    {
+      "word": "hide-and-seek",
+      "raw_count": 864,
+      "phones": "HH AY2 D AH0 N S IY1 K",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/hide-and-seek",
+      "confidence": "dict"
+    },
+    {
+      "word": "sit-down",
+      "raw_count": 800,
+      "phones": "S IH1 T D AW0 N",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/sit-down",
+      "confidence": "dict"
+    },
+    {
+      "word": "warm-up",
+      "raw_count": 790,
+      "phones": "W AO1 R M AH0 P",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/warm-up",
+      "confidence": "dict"
+    },
+    {
+      "word": "fifty-fifty",
+      "raw_count": 784,
+      "phones": "F IH2 F T IY0 F IH1 F T IY0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/fifty-fifty",
+      "confidence": "dict"
+    },
+    {
+      "word": "run-in",
+      "raw_count": 760,
+      "phones": "R AH1 N IH0 N",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/run-in",
+      "confidence": "dict"
+    },
+    {
+      "word": "drive-in",
+      "raw_count": 747,
+      "phones": "D R AY1 V IH0 N",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/drive-in",
+      "confidence": "dict"
+    },
+    {
+      "word": "half-brother",
+      "raw_count": 736,
+      "phones": "HH AE1 F B R AH2 DH ER0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/half-brother",
+      "confidence": "dict"
+    },
+    {
+      "word": "all-powerful",
+      "raw_count": 732,
+      "phones": "AO2 L P AW1 ER0 F AH0 L",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/all-powerful",
+      "confidence": "dict"
+    },
+    {
+      "word": "would-be",
+      "raw_count": 727,
+      "phones": "W UH1 D B IY0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/would-be",
+      "confidence": "dict"
+    },
+    {
+      "word": "high-class",
+      "raw_count": 714,
+      "phones": "HH AY2 K L AE1 S",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/high-class",
+      "confidence": "dict"
+    },
+    {
+      "word": "award-winning",
+      "raw_count": 697,
+      "phones": "AH0 W AO1 R D W IH2 N IH0 NG",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/award-winning",
+      "confidence": "dict"
+    },
+    {
+      "word": "know-it-all",
+      "raw_count": 691,
+      "phones": "N OW1 IH0 T AA0 L",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/know-it-all",
+      "confidence": "dict"
+    },
+    {
+      "word": "boo-boo",
+      "raw_count": 689,
+      "phones": "B UW1 B UW0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/boo-boo",
+      "confidence": "dict"
+    },
+    {
+      "word": "in-between",
+      "raw_count": 669,
+      "phones": "IH2 N B IH0 T W IY1 N",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/in-between",
+      "confidence": "dict"
+    },
+    {
+      "word": "show-off",
+      "raw_count": 664,
+      "phones": "SH OW1 AA0 F",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/show-off",
+      "confidence": "dict"
+    },
+    {
+      "word": "off-key",
+      "raw_count": 650,
+      "phones": "AA2 F K IY1",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/off-key",
+      "confidence": "dict"
+    },
+    {
+      "word": "top-notch",
+      "raw_count": 623,
+      "phones": "T AA2 P N AA1 CH",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/top-notch",
+      "confidence": "dict"
+    },
+    {
+      "word": "two-faced",
+      "raw_count": 620,
+      "phones": "T UW2 F EY1 S T",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/two-faced",
+      "confidence": "dict"
+    },
+    {
+      "word": "self-pity",
+      "raw_count": 610,
+      "phones": "S EH2 L F P IH1 T IY0",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/self-pity",
+      "confidence": "dict"
+    },
+    {
+      "word": "ice-cold",
+      "raw_count": 607,
+      "phones": "AY2 S K OW1 L D",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/ice-cold",
+      "confidence": "dict"
+    }
+  ],
+  "removed_existing": [],
+  "changed_existing": [],
+  "association_record_delta": [
+    {
+      "index": 1097,
+      "before": [
+        "good-for-nothing",
+        "G UH1 D F AO0 R N AH1 TH IH0 NG",
+        "wikt"
+      ],
+      "after": [
+        "good-for-nothing",
+        "G UH2 D F ER0 N AH1 TH IH0 NG",
+        "wikt"
+      ]
+    }
+  ],
+  "historic_exact_deltas": {
+    "quran": "head-on"
+  },
+  "historical_echo_deltas": {
+    "running North": "good-for-nothing",
+    "timing Sung": "drive-in"
+  }
+}

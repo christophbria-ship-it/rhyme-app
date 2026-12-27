@@ -1,14 +1,31 @@
 """Rhyme engine: loads precomputed indices, answers queries."""
 import os, pickle, re, bisect, json, struct, math, operator
-from build_index import keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
-import functools, copy
+from build_index import PERFORMANCE_READINGS, INFORMAL_SPELLING_CHOICES, CONTRACTION_FORMS, DOUBLE_CONTRACTIONS, INFORMAL_BASES, DOCUMENTED_WORDS, keys, strip, VOWELS, rhyme_tail, segments, cons_sim, FAM, MANNER
+import functools, copy, threading
 strip = functools.lru_cache(maxsize=4096)(strip)  # hot path: phone stress-stripping (a few hundred distinct phones)
 SLANT_MIN = 0.6
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+with open(os.path.join(D, "expression-repairs.json"), encoding="utf-8") as _source:
+    EXPRESSION_REPAIRS = json.load(_source)
+WITHHELD_EXPRESSIONS = frozenset(EXPRESSION_REPAIRS["withhold"])
+with open(os.path.join(D,"reviewed-query-aliases.json"),encoding="utf-8") as _source:
+    REVIEWED_QUERY_ALIASES = json.load(_source)
+CASE_FORMS = {form: word for word, entry in DOCUMENTED_WORDS.items() for form in entry.get("case_forms", ())}
+
+PAD_ALTERNATES = {"cant":"can't", "wont":"won't", "ill":"i'll", "im":"i'm",
+                  "id":"i'd", "well":"we'll", "were":"we're", "wed":"we'd",
+                  "shell":"she'll", "hell":"he'll", "shed":"she'd",
+                  "chasin":"chasin'", "lovin":"lovin'", "talkin":"talkin'",
+                  "whats":"what's", "'n":"n"}
+
 def case_only_words():
     path = os.path.join(D, "wordnet", "case_only.txt")
     with open(path, encoding="ascii") as source:
-        return {line.strip() for line in source if line.strip() and not line.startswith("#")}
+        upstream = {line.strip() for line in source if line.strip() and not line.startswith("#")}
+    # Do not infer new proper names from spelling alone. Individually documented
+    # name-only additions remain explicit opt-ins without changing older names.
+    reviewed_names = {word for word, entry in DOCUMENTED_WORDS.items() if entry.get("names_only")}
+    return (upstream - DOCUMENTED_WORDS.keys() - CONTRACTION_FORMS) | reviewed_names
 
 
 _SMALL = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -44,7 +61,7 @@ def expand_numbers(text):
     return _NUMBER.sub(spoken, text)
 
 
-WORD_RE = re.compile(r"^[a-z][a-z'.\-]{0,44}$")
+WORD_RE = re.compile(r"^[a-zà-öø-ÿ][a-zà-öø-ÿ'.\-]{0,44}$")
 
 def one_inner_coda_change(a, b):
     """With matching vowels, allow one added/dropped consonant before the last sound."""
@@ -110,7 +127,7 @@ def close_coda_score(a, b):
 
 # Reviewed contractions and informal spellings that can lack WordNet tags.
 LYRIC_SPELLINGS = frozenset("""
-        ain't couldn't didn't doesn't don't hadn't hasn't haven't isn't mightn't
+        ain't bussin' couldn't didn't doesn't don't hadn't hasn't haven't isn't mightn't
         mustn't needn't oughtn't shouldn't wasn't weren't wouldn't
         could've i've might've must've should've would've we've they've you've who've
         how're they're you're what're where're why're there're
@@ -118,7 +135,8 @@ LYRIC_SPELLINGS = frozenset("""
         comin' cookin' dancin' doin' feelin' fightin' gettin' givin' hangin' havin'
         livin' lookin' payin' playin' rockin' runnin' sayin' shootin' singin' sittin'
         somethin' standin' steppin' sweatin' takin' tellin' tryin' waitin' walkin'
-        watchin' workin' talkin' thinkin'
+        watchin' workin' talkin' thinkin' rock'n'roll singin' payin' shootin' rollin'
+        freakin' friggin' trippin' drippin' sippin' smokin' chillin' jammin' bitchin' flippin' bangin'
     """.split())
 
 
@@ -133,15 +151,63 @@ def lyric_aliases(info):
     return aliases
 
 
+def performed_aliases(info):
+    """Restore reviewed informal endings only over absent or estimated readings."""
+    aliases = {}
+    # Don't generalize this pattern to names with multiple apostrophes.
+    if info.get("rock'n'roll", {}).get("conf") == "dict":
+        for spelling in ("rock'nroll", "rockn'roll", "rock-n-roll", "rock-'n'-roll"):
+            if spelling not in info or info[spelling]["conf"] == "g2p":
+                aliases[spelling] = "rock'n'roll"
+    for target, root in DOUBLE_CONTRACTIONS.items():
+        if info.get(target, {}).get("conf") not in ("derived", "dict"):
+            continue
+        for ending in ("ntve", "n'tve", "nt've"):
+            spelling = root + ending
+            if spelling not in info or info[spelling]["conf"] == "g2p":
+                aliases[spelling] = target
+    for base in sorted(INFORMAL_BASES):
+        bare = base[:-1]
+        target = bare + "'"
+        if (info.get(target, {}).get("conf") == "derived" and
+                (bare not in info or info[bare]["conf"] == "g2p")):
+            aliases[bare] = target
+    return aliases
+
+
+def reviewed_query_aliases(info):
+    """Explicit spelling-error input assistance; never promote the spelling."""
+    aliases = {}
+    for source, entry in REVIEWED_QUERY_ALIASES.items():
+        target = entry["target"]
+        if info.get(target, {}).get("conf") not in ("dict", "derived"):
+            raise ValueError(f"Unverified target for reviewed query alias: {source}")
+        # A later dictionary reading can be a genuine homograph. Do not replace it.
+        if source not in info or info[source]["conf"] == "g2p":
+            aliases[source] = target
+    return aliases
+
+
+def all_query_aliases(info):
+    """One shared lookup inventory for Python and both browser formats."""
+    return performed_aliases(info) | lyric_aliases(info) | reviewed_query_aliases(info)
+
+
 class Engine:
     def __init__(self, path=os.path.join(D, "index.pkl")):
         d = pickle.load(open(path, "rb"))
         self.words, self.info, self.idx, self.suffix = d["words"], d["info"], d["idx"], d["suffix"]
         self.lyric_aliases = lyric_aliases(self.info)
+        self.lookup_aliases = all_query_aliases(self.info)
         self.assonsig = d["assonsig"]
         self.case_only = case_only_words()
         self.sorted_words = sorted(self.words)
         self._cache = {}
+        self._cache_lock = threading.Lock()
+        self._related_cache = {}
+        self._related_lock = threading.Lock()
+        # Construct the reader once; its potentially expensive files remain lazy.
+        self.assoc = Assoc()
         tp = os.path.join(D, "themes.json")
         t = json.load(open(tp)) if os.path.exists(tp) else {}
         self.themes = {k: set(v["words"]) for k, v in t.items()}
@@ -149,7 +215,15 @@ class Engine:
 
     @classmethod
     def normalize(cls, w):
-        return (w or "").strip().translate(cls._PUNCT).lower()
+        raw = (w or "").strip().translate(cls._PUNCT)
+        return cls.abbreviation_key(CASE_FORMS.get(raw,raw.lower()))
+
+    @staticmethod
+    def abbreviation_key(raw):
+        candidate = raw[:-1] if raw.endswith(".") else raw
+        if DOCUMENTED_WORDS.get(candidate, {}).get("register") == "Written abbreviation":
+            return candidate
+        return raw
 
     def pronunciations(self, w):
         """returns (list of phone lists, guessed: bool, source word)"""
@@ -161,18 +235,23 @@ class Engine:
         return [], True, None
 
     @staticmethod
-    def matched_syllables(a, b):
-        a, b = [strip(p) for p in a], [strip(p) for p in b]
+    def _matched_stripped(a, b):
+        """Count a shared suffix; a is already stress-stripped, b is raw."""
         n = 0
         for x, y in zip(reversed(a), reversed(b)):
-            if x != y: break
+            if x != strip(y): break
             n += x in VOWELS
         return n
+
+    @staticmethod
+    def matched_syllables(a, b):
+        return Engine._matched_stripped(tuple(strip(p) for p in a), b)
 
     def verified_result_word(self, word):
         info = self.info[word]
         eligible = (info["pos"] and info["conf"] in ("dict", "derived") or
-                    info["conf"] == "dict" and word in LYRIC_SPELLINGS)
+                    info["conf"] == "dict" and (word in LYRIC_SPELLINGS or word in CONTRACTION_FORMS) or
+                    info["conf"] in ("dict", "derived") and word in DOCUMENTED_WORDS)
         return bool(eligible and word not in self.case_only)
 
     def common_contraction(self, word):
@@ -203,13 +282,14 @@ class Engine:
         seen = {w}
         ks = [dict(zip(("perfect", "family", "asson", "conson"), keys(ph))) for ph in prons]
         segs = [tuple(tuple(coda) for coda in segments(ph)) for ph in prons]
+        stripped = [tuple(strip(p) for p in ph) for ph in prons]
         for tier, name in (("perfect", "perfect"), ("near", "family")):
-            for ph, k in zip(prons, ks):
+            for ph, k in zip(stripped, ks):
                 for i in self.idx[name].get(k[name], ()):
                     c = self.words[i]
                     if c in seen: continue
                     seen.add(c)
-                    m = max(self.matched_syllables(ph, q.split()) for q in self.info[c]["prons"]) if tier == "perfect" else 0
+                    m = max(self._matched_stripped(ph, q.split()) for q in self.info[c]["prons"]) if tier == "perfect" else 0
                     out[tier].append((c, m, 1.0))
         slant = {}
         for sg, k in zip(segs, ks):
@@ -233,8 +313,11 @@ class Engine:
                     c = self.words[i]
                     if c not in seen and c not in slant: slant[c] = SLANT_MIN
         out["slant"] = [(c, 0, round(sc, 3)) for c, sc in slant.items()]
-        if len(self._cache) > 4000: self._cache.clear()
-        self._cache[w] = out
+        with self._cache_lock:
+            hit = self._cache.get(w)
+            if hit is not None: return hit
+            if len(self._cache) > 4000: self._cache.clear()
+            self._cache[w] = out
         return out
 
     def verified_close_candidates(self, cd, word):
@@ -256,11 +339,11 @@ class Engine:
 
     def rhymes(self, word, syllables=None, pos=None, min_len=None, max_len=None,
                min_freq=None, sort="score", limit=200, include=("perfect", "near", "slant"), theme=None, theme_only=False,
-               min_match=None, verified_words=False):
+               min_match=None, verified_words=False, line_names=None, line_classified=False):
         w = self.normalize(word)
         if not WORD_RE.match(w): raise ValueError("invalid word")
         original = w
-        w = self.lyric_aliases.get(w, w)
+        w = self.lookup_aliases.get(w, w)
         if min_match is not None and not (isinstance(min_match, int) and not isinstance(min_match, bool) and 1 <= min_match <= 8):
             raise ValueError("invalid min_match")
         if theme and theme != "related" and theme not in self.themes: raise ValueError("unknown theme")
@@ -285,6 +368,12 @@ class Engine:
             for c, m, sc in candidates:
                 inf = self.info[c]
                 if verified_words and not self.verified_result_word(c): continue
+                if line_names is not None and (inf["conf"] not in ("dict", "derived")
+                    or not re.search(r"[aeiouy]", c) or (not line_names and c in self.case_only)):
+                    continue
+                if line_classified and not (self.verified_result_word(c) or
+                                            (line_names and c in self.case_only)):
+                    continue
                 if syllables and inf["syl"] not in syllables: continue
                 if pos and not (pos & set(inf["pos"])): continue
                 if min_len and inf["len"] < min_len: continue
@@ -296,6 +385,10 @@ class Engine:
                               "themed": bool(tset) and c in tset})
             if tset is not None and theme_only: items = [x for x in items if x["themed"]]
             items.sort(key=key.get(sort, key["score"]))
+            if line_names is not None:
+                # Keep legitimate unclassified words available, but list known
+                # lexical forms first instead of rewarding spelling/name artifacts.
+                items.sort(key=lambda x: not x["pos"] and not self.verified_result_word(x["word"]))
             if tset is not None: items.sort(key=lambda x: not x["themed"])  # stable: on-theme words first
             res[tier + "_total"] = len(items)
             res[tier] = items[:limit]
@@ -305,7 +398,7 @@ class Engine:
 
     # ---------------- songwriting: lyrics analysis & line helper ----------------
     # Keep the writer's original spelling for display, fold only for lookups.
-    TOKEN = re.compile(r"[A-Za-z][A-Za-z'’‘ʼ]*(?:[-‐‑][A-Za-z'’‘ʼ]+)*")
+    TOKEN = re.compile(r"(?:(?:[Uu]\.[Ss]|[Aa]\.[Ii]|[Ii]\.[DdTt])\.?(?![A-Za-zÀ-ÖØ-öø-ÿ])|(?:['’ʼ]|‘(?=[nN]['’ʼ](?![A-Za-zÀ-ÖØ-öø-ÿ])))?[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]*(?:[-‐‑][A-Za-zÀ-ÖØ-öø-ÿ'’‘ʼ]+)*)")
     _PUNCT = str.maketrans("’‘ʼ‐‑", "'''--")
 
     _HELD = re.compile(r"([a-z])\1{2,}", re.I | re.ASCII)
@@ -342,21 +435,63 @@ class Engine:
         text = text.translate(self._PUNCT)
         if not self._HELD.search(text):
             return text
-        return re.sub(r"[A-Za-z]+", self._held_word, text)
+        return re.sub(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", self._held_word, text)
+
+    # Only restore a lowercase connector between these words on one line.
+    # A capital N, punctuation or an unrelated pair keeps the letter name.
+    _CONNECTOR = re.compile(
+        r"(?<![-‐‑])\b((?i:rock)[ \t]+)n(?=[ \t]+(?i:roll)\b(?![-‐‑]))|"
+        r"(?<![-‐‑])\b((?i:rhythm)[ \t]+)n(?=[ \t]+(?i:blues)\b(?![-‐‑]))|"
+        r"(?<![-‐‑])\b((?i:drum)[ \t]+)n(?=[ \t]+(?i:bass)\b(?![-‐‑]))", re.ASCII)
+
+    def performed_text(self, text):
+        text = re.sub(r"(^|[^A-Za-z'])'([A-Z][A-Za-z]+(?:[ \t]+[A-Za-z]+)+)'(?![A-Za-z'])",
+                      lambda m: m[1] + "‘" + m[2] + "’", text)
+        return self._CONNECTOR.sub(lambda m: (m[1] or m[2] or m[3]) + "'n'", text) if "n" in text else text
 
     def lookup_tokens(self, text):
-        return self.TOKEN.findall(expand_numbers(self._lyric_reading(text)))
+        # Tokenize before folding curly opening quotes into apostrophes.
+        text = self.performed_text(text)
+        if "‘" not in text:
+            return self.TOKEN.findall(expand_numbers(self._lyric_reading(text)))
+        tokens = self.TOKEN.findall(expand_numbers(text))
+        return [self._lyric_reading(token) for token in tokens]
 
     def lyric_key(self, raw):
-        token = raw.lower()
-        if token.endswith("in'") and self.info.get(token, {}).get("conf") == "dict":
+        token = self.abbreviation_key(CASE_FORMS.get(raw,raw.lower()))
+        if token == "'n'":
+            return "'n"
+        if token.startswith("'") and self.info.get(token, {}).get("conf") == "dict":
+            return token
+        if token.endswith("in'") and self.info.get(token, {}).get("conf") in ("dict", "derived"):
             return token
         word = token.strip("'")
-        return self.lyric_aliases.get(word, word)
+        return self.lookup_aliases.get(word, word)
 
-    def word_info(self, raw):
+    def selectable_readings(self, word):
+        ordinary = self.info.get(word, {}).get("prons", [])
+        extra = PERFORMANCE_READINGS.get(word, {}).get("choices", [])
+        return ordinary + [c["phones"] for c in extra] if extra else ordinary
+
+    def selected_phones(self, word):
+        readings = self.selectable_readings(word["norm"])
+        index = word.get("selected", 0)
+        return readings[index].split() if word["known"] and 0 <= index < len(readings) else []
+
+    def word_info(self, raw, choice=None):
         w = self.lyric_key(self._lyric_reading(raw))
         prons, guessed, src = self.pronunciations(w) if w else ([], True, None)
+        selected = None
+        base = w
+        if isinstance(choice, dict):
+            alternate = INFORMAL_SPELLING_CHOICES.get(w, {}).get("target") or PAD_ALTERNATES.get(w)
+            norm, phones = choice.get("norm"), choice.get("phones")
+            if isinstance(norm, str) and isinstance(phones, str) and norm in (w, alternate):
+                record = self.info.get(norm)
+                options = self.selectable_readings(norm)
+                if record and record["conf"] != "g2p" and phones in options:
+                    selected = options.index(phones)
+                    w, prons, guessed = norm, [phones.split()], False
         ph = prons[0] if prons else []
         stress = "".join("/" if p[-1] in "12" else "u" for p in ph if strip(p) in VOWELS)
         if not ph: stress = "u" * max(1, len(re.findall(r"[aeiouy]+", w)))  # crude fallback
@@ -367,7 +502,8 @@ class Engine:
             stress = "?" * max(1, len(stress))
             prons = []
         return {"word": raw, "norm": w, "syllables": len(stress), "stress": stress, "known": known,
-                "keys": sorted({keys(p)[0] for p in prons}), "fkeys": sorted({keys(p)[1] for p in prons})}
+                "keys": sorted({keys(p)[0] for p in prons}), "fkeys": sorted({keys(p)[1] for p in prons}),
+                **({"selected": selected, "base": base} if selected is not None else {})}
 
     def internal_pairs(self, words):
         """Conservative suggestions: distinct, known content words in one line."""
@@ -395,15 +531,67 @@ class Engine:
                 continue
             seen.add(pair)
             unique.append({"left": left, "right": right, "tier": tier, "start": i, "end": j})
+        return unique + self._internal_phrase_pairs(words)
+
+    def _internal_phrase_pairs(self, words):
+        """Find distinct, nonoverlapping spans sharing two or three final vowel sounds and their consonants."""
+        if len(words) < 3:
+            return []
+        readings = [self.selected_phones(w) for w in words]
+        matches = {}
+        recent = {}
+        for end in range(len(words)):
+            phones = []
+            count = 0
+            stressed = False
+            for start in range(end, max(-1, end - 3), -1):
+                if not readings[start] or count == 3:
+                    break
+                for phone in reversed(readings[start]):
+                    sound = strip(phone)
+                    phones.append(sound)
+                    if sound not in VOWELS:
+                        continue
+                    count += 1
+                    stressed |= phone[-1] in "12"
+                    if count >= 2 and stressed:
+                        key = tuple(reversed(phones))
+                        label = " ".join(word["norm"] for word in words[start:end + 1])
+                        prior = recent.get(key, [])
+                        nearby = [span for span in prior if end - span[0] <= 14]
+                        for left_start, left_end, left_label in nearby:
+                            if left_end >= start or left_label == label:
+                                continue
+                            if left_start == left_end and start == end:
+                                continue
+                            pair = (left_end, end)
+                            old = matches.get(pair)
+                            if old is None or old["matched_syllables"] < count:
+                                matches[pair] = {"left": left_label, "right": label, "tier": "perfect",
+                                                 "start": left_start, "end": end, "left_end": left_end,
+                                                 "right_start": start, "matched_syllables": count}
+                        recent[key] = nearby + [(start, end, label)]
+                    if count == 3:
+                        break
+        ordered = sorted(matches.values(), key=lambda p: (-p["matched_syllables"], p["end"] - p["start"], p["start"], p["end"]))
+        seen = set()
+        unique = []
+        for pair in ordered:
+            key = tuple(sorted((pair["left"], pair["right"])))
+            if key not in seen:
+                seen.add(key)
+                unique.append(pair)
         return unique
 
-    def analyze(self, text, plan=None):
+    def analyze(self, text, plan=None, combinations=False, readings=None):
         """Per-line syllable counts, stress patterns and a rhyme scheme (letters restart at each blank-line stanza).
 
         A line that is only a section tag such as ``[Chorus]`` is kept verbatim and is not a lyric line.
         ``plan`` (AABB, ABAB, …) adds ``plan_notes`` and a ``plan`` mark on each lyric line. Letters stay.
         """
         if text is None: raise ValueError("missing text")
+        if readings is not None and not isinstance(readings, dict):
+            raise ValueError("invalid pronunciation choices")
         # Use the same UTF-16 length and physical line budget as the offline pad.
         if (len(text) > 60000 or text.count("\n") >= 2000
                 or len(text.encode("utf-16-le", errors="surrogatepass")) > 120000):
@@ -413,6 +601,7 @@ class Engine:
             if not isinstance(plan, str) or not PLAN_RE.fullmatch(plan.upper()): raise ValueError("invalid plan")
             plan = plan.upper()
         lines, scheme_parts, stanza = [], [], []
+        endings, ending_stanzas = [], []
         groups = []  # (letter, perfect keys, family keys, end word) for the current stanza
         def letter(i):
             label = ""
@@ -434,26 +623,46 @@ class Engine:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None,
                               "section": sec.group(1).strip()})
                 continue
-            toks = self.TOKEN.findall(expand_numbers(raw))
+            expanded = expand_numbers(raw)
+            toks = self.TOKEN.findall(expanded)
             if not toks:
                 lines.append({"text": raw, "words": [], "syllables": 0, "end": None, "letter": None, "match": None})
                 if stanza: scheme_parts.append(format_scheme(stanza)); stanza = []; groups = []
+                if endings: ending_stanzas.append(endings); endings = []
                 continue
-            ws = [self.word_info(t) for t in toks]
+            performed = self.performed_text(expanded)
+            spoken = toks if performed == expanded else self.TOKEN.findall(performed)
+            choices = (readings or {}).get(str(len(lines)), (readings or {}).get(len(lines), {}))
+            if not isinstance(choices, dict): choices = {}
+            ws = [self.word_info(t, choices.get(str(i), choices.get(i))) for i, t in enumerate(spoken)]
+            if spoken is not toks:
+                for word, original in zip(ws, toks):
+                    word["word"] = original
             end = ws[-1]; pk, fk = set(end["keys"]), set(end["fkeys"])
+            if combinations and end["known"]:
+                # Filter each alternative, not just the first reading's stress.
+                # A reduced function-word reading cannot supply a rhyme anchor.
+                candidates = self.info[end["norm"]]["prons"] if "selected" not in end else [" ".join(self.selected_phones(end))]
+                anchored = [keys(p.split()) for p in candidates
+                            if any(phone.endswith(("1", "2")) for phone in p.split())]
+                if anchored:
+                    endings.append((len(lines)+1, end["norm"],
+                                    {k[0] for k in anchored}, {k[1] for k in anchored}))
             let = match = None
             for g in groups:
-                if end["norm"] == g[3]: let, match = g[0], "repeat"; break
+                if end["norm"] == g[3] and ((not g[4] and "selected" not in end) or not pk or pk & g[1]):
+                    let, match = g[0], "repeat"; break
                 if pk & g[1]: let, match = g[0], "perfect"; break
             if let is None:
                 for g in groups:
                     if fk & g[2]: let, match = g[0], "near"; break
             if let is None:
-                let = letter(len(groups)); groups.append([let, pk, fk, end["norm"]])
-            elif match != "repeat":
+                let = letter(len(groups)); groups.append([let, pk, fk, end["norm"], "selected" in end])
+            elif match != "repeat" or "selected" in end:
+                g[4] |= "selected" in end
                 # A single occurrence of "read" cannot link both seed and red.
                 # Keep only families consistent with every line and prior match.
-                shared = {family(k) for k in pk & g[1]} if match == "perfect" else fk & g[2]
+                shared = {family(k) for k in pk & g[1]} if match != "near" else fk & g[2]
                 exact = {k for k in g[1] | pk if family(k) in shared}
                 g[1], g[2] = exact, shared
             stanza.append(let)
@@ -461,8 +670,12 @@ class Engine:
                           "syllables": sum(x["syllables"] for x in ws), "stress": " ".join(x["stress"] for x in ws),
                           "end": end["norm"], "letter": let, "match": match, "internal": self.internal_pairs(ws)})
         if stanza: scheme_parts.append(format_scheme(stanza))
-        out = {"lines": lines, "scheme": " ".join(scheme_parts), "rhyme_density": self.rhyme_density(_without_sections(text)),
+        if endings: ending_stanzas.append(endings)
+        metrics = self.rhyme_metrics(_without_sections(text), lines=lines if readings is not None else None)
+        out = {"lines": lines, "scheme": " ".join(scheme_parts), **metrics,
                "total_lines": sum(1 for l in lines if l["words"]), "total_syllables": sum(l["syllables"] for l in lines)}
+        if combinations:
+            out["rhyme_combinations"] = rhyme_combinations(ending_stanzas)
         if plan:
             notes, marks = plan_marks(lines, plan)
             out["plan"] = plan
@@ -470,20 +683,29 @@ class Engine:
             for i, mark in marks.items(): lines[i]["plan"] = mark
         return out
 
-    def line_help(self, prev, line="", theme=None, limit=40):
+    def line_help(self, prev, line="", theme=None, limit=40, theme_only=False, include_names=False, classified_only=False):
         """Suggest end words that rhyme with the previous line and complete `line` to the same syllable count."""
         a = self.analyze((prev or "").strip() + "\n" + (line or "").strip())
         p, l = a["lines"][0], a["lines"][1]
         if not p["words"]: raise ValueError("previous line has no words")
+        if theme and theme != "related" and theme not in self.themes: raise ValueError("unknown theme")
         needed = p["syllables"] - l["syllables"]
-        base = dict(theme=theme, limit=limit, sort="score")
-        r = self.rhymes(p["end"], syllables=[needed] if needed >= 1 else None, min_freq=2, **base)
-        fit = needed >= 1
-        if fit and not (r["perfect"] or r["near"]):  # nothing fits the count: fall back to any length
-            r = self.rhymes(p["end"], min_freq=2, **base); fit = False
+        tiers = ("perfect", "near", "slant")
+        base = dict(theme=theme, limit=limit, sort="score", theme_only=theme_only, line_names=include_names, line_classified=classified_only)
+        def verified(r):
+            return {t: [x for x in r[t] if x["conf"] in ("dict", "derived")
+                        and re.search(r"[aeiouy]", x["word"])] for t in tiers}
+        fit = needed >= 1 and p["words"][-1]["known"]
+        if not p["words"][-1]["known"]:
+            suggestions = {t: [] for t in tiers}
+        else:
+            suggestions = verified(self.rhymes(p["end"], syllables=[needed] if fit else None, min_freq=2, **base))
+            if fit and not (suggestions["perfect"] or suggestions["near"]):
+                suggestions = verified(self.rhymes(p["end"], min_freq=2, **base))
+                fit = False
         return {"prev": p, "line": l, "target_syllables": p["syllables"], "needed": needed if needed >= 1 else None,
                 "fits_count": fit, "end_word": p["end"], "theme": theme, "echo": self.echo(p),
-                "suggestions": {t: [x for x in r[t] if re.search(r"[aeiouy]", x["word"])] for t in ("perfect", "near", "slant")}}
+                "suggestions": suggestions}
 
 # ---------------- shared phonetic helpers: phrase phones, rhyme-tail tiers, multi-syllable vowel matching ----------------
 STOPWORDS = set("""a an the and or but if so though although because while since until unless whether as than then that this these
@@ -530,6 +752,29 @@ def _ending_slot(toks, is_adj):
     if i >= 0 and toks[i] in DETS: return "det-adj"
     return "adj"
 
+_ADLIB = {"oh", "ooh", "yeah", "yea", "uh", "huh"}
+_DANGLING = {"and", "but", "or", "the", "a", "an", "to", "of"}
+
+
+def meaningless_padding(text, source=""):
+    """Reject obvious generated padding, not meaningful dictionary words.
+
+    Preserve an explicitly supplied ad-lib or repeated-filler style.
+    A meaningful sentence such as 'I love you too' is not padding.
+    """
+    tokens = _TOK_RE.findall((text or "").lower())
+    original = _TOK_RE.findall((source or "").lower())
+    if not tokens: return False
+    def filler_only(items):
+        return bool(items) and all(t in FILLER for t in items)
+    def padded_tail(items):
+        return len(items) >= 2 and ((items[-1] == items[-2] and items[-1] in FILLER)
+                                     or all(t in _ADLIB for t in items[-2:]))
+    if filler_only(tokens) and not filler_only(original): return True
+    if tokens[-1] in _DANGLING and (not original or original[-1] != tokens[-1]): return True
+    return padded_tail(tokens) and not (filler_only(original) or padded_tail(original))
+
+
 def bad_ending(text, info=None, allow=()):
     """True when a line exists only to land a rhyme.
 
@@ -561,6 +806,32 @@ def suno_export(text):
     if not isinstance(text, str): raise ValueError("missing text")
     if len(text) > 10000: raise ValueError("text too long")
     return text
+
+def rhyme_combinations(stanzas):
+    """Group distinct, known line endings by actual shared sound, not spelling.
+
+    Alternatives are separate possible groups. A shared exact sound is shown
+    once; broader family groups are useful only when not entirely exact.
+    Grouped membership avoids quadratic pair lists for long songs.
+    """
+    output = []
+    for stanza in stanzas:
+        for tier, column in (("perfect", 2), ("family", 3)):
+            by_key = {}
+            for member in stanza:
+                for key in sorted(member[column]):
+                    by_key.setdefault(key, []).append(member)
+            groups = []
+            for key, members in by_key.items():
+                if len({m[1] for m in members}) < 2:
+                    continue
+                if tier == "family" and set.intersection(*(m[2] for m in members)):
+                    continue  # already represented by an exact group
+                groups.append({"tier": tier, "sound": key,
+                               "lines": [{"line": m[0], "word": m[1]} for m in members]})
+            output.extend(sorted(groups, key=lambda g: (g["lines"][0]["line"], g["sound"])))
+    return output
+
 
 def plan_marks(lines, plan):
     """Compare sounded scheme letters with a target pattern. Returns (notes, {line_index: hit|miss|need})."""
@@ -660,56 +931,103 @@ def tail_tier(qph, cph):
 
 # ---------------- related rhymes (association vectors, see build_assoc.py) ----------------
 class Assoc:
-    """Lazy reader for data/assoc v2 (vocab.json, g-<V>.bin vowel groups, q-XX.bin query shards, p-<V> phrase groups)."""
+    """Lazy, thread-safe reader for the immutable association shards."""
     def __init__(self, path=os.path.join(D, "assoc")):
-        self.path = path; self._v = None; self._g = {}; self._q = {}; self._p = {}
+        self.path = path
+        self._v = None
+        self._g, self._q, self._p, self._gm = {}, {}, {}, {}
+        self._lock = threading.RLock()
+
     def available(self):
         return os.path.exists(os.path.join(self.path, "vocab.json"))
+
     def vocab(self):
         if self._v is None:
-            v = json.load(open(os.path.join(self.path, "vocab.json")))
-            self.words = v["words"]; self.index = {w: i for i, w in enumerate(self.words)}
-            self.dim, self.k_gen, self.per = v["dim"], v["k_gen"], v["q_per_shard"]; self._v = v
-            self.lyric = {self.words[i] for i in v.get("lyric", [])}
+            with self._lock:
+                if self._v is None:
+                    with open(os.path.join(self.path, "vocab.json"), encoding="utf-8") as source:
+                        v = json.load(source)
+                    words = v["words"]
+                    index = {w: i for i, w in enumerate(words)}
+                    lyric = {words[i] for i in v.get("lyric", [])}
+                    self.words, self.index, self.lyric = words, index, lyric
+                    self.dim, self.k_gen, self.per = v["dim"], v["k_gen"], v["q_per_shard"]
+                    # Publish the readiness sentinel last, after all dependent
+                    # fields have been built. Concurrent warm readers are safe.
+                    self._v = v
         return self._v
+
     def query(self, w):
-        """(vector, norm, [general neighbour words]) or None"""
-        self.vocab(); i = self.index.get(w)
+        """(vector, norm, [general neighbour words]) or None."""
+        self.vocab()
+        i = self.index.get(w)
         if i is None: return None
         sh, off = divmod(i, self.per)
-        if sh not in self._q: self._q[sh] = open(os.path.join(self.path, f"q-{sh:02d}.bin"), "rb").read()
-        rec = self.dim + 2 * self.k_gen; o = off * rec; b = self._q[sh]
-        vec = struct.unpack_from(f"<{self.dim}b", b, o); gen = struct.unpack_from(f"<{self.k_gen}H", b, o + self.dim)
+        b = self._q.get(sh)
+        if b is None:
+            with self._lock:
+                b = self._q.get(sh)
+                if b is None:
+                    with open(os.path.join(self.path, f"q-{sh:02d}.bin"), "rb") as source:
+                        b = source.read()
+                    self._q[sh] = b
+        rec = self.dim + 2 * self.k_gen
+        o = off * rec
+        vec = struct.unpack_from(f"<{self.dim}b", b, o)
+        gen = struct.unpack_from(f"<{self.k_gen}H", b, o + self.dim)
         return vec, math.sqrt(sum(x * x for x in vec)), [self.words[g] for g in gen if g != 65535]
+
     def group(self, v):
-        """[(word, vector, norm)] for vowel group v"""
-        if v not in self._g:
-            self.vocab(); n = self._v["groups"].get(v, 0); out = []
-            if n:
-                b = open(os.path.join(self.path, f"g-{v}.bin"), "rb").read()
-                ids = struct.unpack_from(f"<{n}H", b, 0)
-                for k, i in enumerate(ids):
-                    vec = struct.unpack_from(f"<{self.dim}b", b, 2 * n + k * self.dim)
-                    out.append((self.words[i], vec, math.sqrt(sum(x * x for x in vec))))
-            self._g[v] = out
-        return self._g[v]
+        """[(word, vector, norm)] for vowel group v."""
+        out = self._g.get(v)
+        if out is None:
+            with self._lock:
+                out = self._g.get(v)
+                if out is None:
+                    self.vocab()
+                    n = self._v["groups"].get(v, 0)
+                    out = []
+                    if n:
+                        with open(os.path.join(self.path, f"g-{v}.bin"), "rb") as source:
+                            b = source.read()
+                        ids = struct.unpack_from(f"<{n}H", b, 0)
+                        for k, i in enumerate(ids):
+                            vec = struct.unpack_from(f"<{self.dim}b", b, 2 * n + k * self.dim)
+                            out.append((self.words[i], vec, math.sqrt(sum(x * x for x in vec))))
+                    self._g[v] = out
+        return out
+
     def lookup(self, v, w):
-        """(vector, norm) of word w inside vowel group v, or None"""
-        if not hasattr(self, "_gm"): self._gm = {}
-        if v not in self._gm: self._gm[v] = {c: (vec, n) for c, vec, n in self.group(v)}
-        return self._gm[v].get(w)
+        """(vector, norm) of word w inside vowel group v, or None."""
+        lookup = self._gm.get(v)
+        if lookup is None:
+            with self._lock:
+                lookup = self._gm.get(v)
+                if lookup is None:
+                    lookup = {c: (vec, n) for c, vec, n in self.group(v)}
+                    self._gm[v] = lookup
+        return lookup.get(w)
+
     def phrases(self, v):
-        """[(text, phones, source, vector, norm)] for vowel group v"""
-        if v not in self._p:
-            self.vocab(); n = self._v["phrase_groups"].get(v, 0); out = []
-            if n:
-                meta = json.load(open(os.path.join(self.path, f"p-{v}.json")))
-                b = open(os.path.join(self.path, f"p-{v}.bin"), "rb").read()
-                for k, (t, ph, src) in enumerate(meta):
-                    vec = struct.unpack_from(f"<{self.dim}b", b, k * self.dim)
-                    out.append((t, ph.split(), src, vec, math.sqrt(sum(x * x for x in vec))))
-            self._p[v] = out
-        return self._p[v]
+        """[(text, phones, source, vector, norm)] for vowel group v."""
+        out = self._p.get(v)
+        if out is None:
+            with self._lock:
+                out = self._p.get(v)
+                if out is None:
+                    self.vocab()
+                    n = self._v["phrase_groups"].get(v, 0)
+                    out = []
+                    if n:
+                        with open(os.path.join(self.path, f"p-{v}.json"), encoding="utf-8") as source:
+                            meta = json.load(source)
+                        with open(os.path.join(self.path, f"p-{v}.bin"), "rb") as source:
+                            b = source.read()
+                        for k, (t, ph, src) in enumerate(meta):
+                            vec = struct.unpack_from(f"<{self.dim}b", b, k * self.dim)
+                            out.append((t, ph.split(), src, vec, math.sqrt(sum(x * x for x in vec))))
+                    self._p[v] = out
+        return out
 
 def coda_sim(a, b):
     """0..1 similarity of two consonant codas (lists of phones): greedy best matches, identical 1 / family .6 / manner .4"""
@@ -740,7 +1058,8 @@ LYRIC_BOOST = 1.35
 REL_STOP = FUNC | set("""these those there here where when what which who whom whose why how mine yours hers ours theirs one ones been
 being doing having shall may might must also very much more most some any all such only even still both each either neither every
 about after against among during into onto over through under nor too something nothing anything everything someone anyone everyone okay oh yeah wow ok per via mph pm km wo ca
-though although because while since until unless whether thereof whereof hereof ceo cfo cto joe mike bordeaux""".split())
+though although because while since until unless whether thereof whereof hereof ceo cfo cto joe mike bordeaux
+thus hence therefore however nevertheless nonetheless cannot furthermore moreover whereas whilst""".split())
 GROUP_ORDER = ("perfect", "multi", "slant")
 
 def _svowels_ph(prons):
@@ -750,10 +1069,41 @@ def _svowels_ph(prons):
         if v and v[0] not in out: out.append(v[0])
     return out
 
+def association_phrase_reading(text, phones, info, aliases=None):
+    """An association vector is not pronunciation evidence.
+
+    Preserve attested compound spellings or verified components; never use
+    a phonetic guess for a missing component. Verify the entire sequence.
+    """
+    if text in WITHHELD_EXPRESSIONS:
+        return None
+    tokens = []
+    aliases = aliases or {}
+    for written in text.split():
+        token = aliases.get(written, written)
+        if info.get(token, {}).get("conf") in ("dict", "derived"):
+            tokens.append(token)
+        elif "-" in token and all(info.get(part, {}).get("conf") in ("dict", "derived")
+                                  for part in token.split("-")):
+            tokens.extend(token.split("-"))
+        else:
+            return None
+    if len(tokens) < 2 and " " not in text and "-" not in text:
+        return None
+    plain = [strip(p) for p in phones]
+    offsets = {0}
+    for token in tokens:
+        offsets = {offset + len(reading.split()) for offset in offsets
+                   for reading in info[token]["prons"]
+                   if plain[offset:offset+len(reading.split())] == [strip(p) for p in reading.split()]}
+        if not offsets:
+            return None
+    return phones if len(plain) in offsets else None
+
+
 def _related(self, word, limit=300, min_freq=None, phrases=80):
     w = self.normalize(word)
     if not WORD_RE.match(w): raise ValueError("invalid word")
-    if not hasattr(self, "assoc"): self.assoc = Assoc()
     A = self.assoc
     q = A.query(w) if A.available() else None
     res = {"word": w, "in_vocab": q is not None, "associations": [], "related": [], "phrases": [], "related_total": 0, "phrase_total": 0,
@@ -763,6 +1113,8 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
     res["associations"] = [c for c in dict.fromkeys(gen)
                            if c != w and not _stem_clash(w, c) and c not in REL_STOP and c in self.info
                            and (min_freq is None or self.info[c]["freq"] >= min_freq)]
+    if self.info.get(w, {}).get("conf") not in ("dict", "derived"):
+        return res  # semantics alone cannot establish a phonetic match
     cd = self._candidates(w)
     tier_of = {}
     for t in ("slant", "near", "perfect"):
@@ -771,14 +1123,21 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
     qtail_v = sum(1 for p in rhyme_tail(qph) if strip(p) in VOWELS) if qph else 1
     qcoda = _coda(qph) if qph else None
     items, seen = [], {w}
+    query_anchors = set(_svowels_ph(cd["prons"]))
     for v in _svowels_ph(cd["prons"]):
         for c, vec, n in A.group(v):
             if c in seen or _stem_clash(w, c) or c in REL_STOP or c not in self.info: continue
             seen.add(c); inf = self.info[c]
+            if inf["conf"] not in ("dict", "derived"): continue
             if not inf["pos"] and c not in A.lyric: continue  # mostly names / foreign words
             if min_freq is not None and inf["freq"] < min_freq: continue
             a = _cos(qv, qn_, vec, n)
             t, m = tier_of.get(c, ("assonant", 0))
+            # The packaged association groups predate some reviewed readings.
+            # Group membership alone is not current evidence of assonance.
+            if t == "assonant" and not query_anchors.intersection(
+                    _svowels_ph([p.split() for p in inf["prons"]])):
+                continue
             if a < (A_MIN_RHYME if t in ("perfect", "near") else A_MIN): continue
             vm = max(vowel_match(qph, p.split()) for p in self.info[c]["prons"][:2]) if qph else 0
             ml = max(m, vm)
@@ -806,6 +1165,8 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
     for v in _svowels_ph(cd["prons"]):
         for text, ph, src, vec, n in A.phrases(v):
             if text in pseen or src == "cn": continue  # ConceptNet phrases were mostly junk ("cardiac part")
+            if association_phrase_reading(text, ph, self.info, self.lookup_aliases) is None: continue
+            if src == "ai" and meaningless_padding(text, w): continue
             toks = text.split()
             parts = text.replace("-", " ").split()
             if any(x == w or _stem_clash(w, x) for x in parts): continue  # "quick-fire" repeats, doesn't rhyme
@@ -834,18 +1195,24 @@ def _related(self, word, limit=300, min_freq=None, phrases=80):
 def _related_set(self, w):
     r = _related(self, w, limit=100000, phrases=0)
     s = {x["word"] for x in r["related"]}
-    q = self.assoc.query(w) if r["in_vocab"] else None
-    if q: s.update(c for c in q[2] if not _stem_clash(w, c))
+    # Reuse the same filtered association list as semantic-only search.
+    s.update(r["associations"])
     return s
 
-_REL_CACHE = {}
 def _related_cached(self, word, *a, **kw):
     key = (word, a, tuple(sorted(kw.items())))
-    hit = _REL_CACHE.get(key)
+    with self._related_lock:
+        hit = self._related_cache.get(key)
     if hit is None:
-        hit = _related(self, word, *a, **kw)
-        if len(_REL_CACHE) >= 256: _REL_CACHE.pop(next(iter(_REL_CACHE)))
-        _REL_CACHE[key] = hit
+        computed = _related(self, word, *a, **kw)
+        # Expensive ranking stays outside the lock; check/eviction/insertion
+        # is atomic, and separate engine instances cannot share stale results.
+        with self._related_lock:
+            hit = self._related_cache.get(key)
+            if hit is None:
+                if len(self._related_cache) >= 256:
+                    self._related_cache.pop(next(iter(self._related_cache)))
+                self._related_cache[key] = hit = computed
     return copy.deepcopy(hit)
 Engine.related = _related_cached
 Engine.related_set = _related_set
@@ -855,22 +1222,30 @@ def _verify(self, word, items):
     w = self.normalize(word)
     if not WORD_RE.match(w): raise ValueError("invalid word")
     if not isinstance(items, list) or len(items) > 200 or not all(isinstance(x, str) and 0 < len(x) <= 60 for x in items): raise ValueError("invalid items")
-    cd = self._candidates(w); qph = cd["prons"][0] if cd["prons"] else []
+    reading = self.word_info(w)
+    if not reading["known"]: return {"word": w, "items": []}
+    cd = self._candidates(reading["norm"]); qph = cd["prons"][0] if cd["prons"] else []
     tier_of = {}
     for t in ("slant", "near", "perfect"):
         for c, m, _ in cd[t]: tier_of[c] = t
     qtail_v = sum(1 for p in rhyme_tail(qph) if strip(p) in VOWELS) if qph else 1
-    guess = lambda t: (self.pronunciations(t)[0] or [None])[0]
     out, seen, pre, ends = [], set(), {}, {}
     for raw in items:
-        text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", raw.translate(self._PUNCT).lower())).strip()
-        toks = text.replace("-", " ").split()
-        if not toks or text in seen or toks[-1] == w or bad_ending(text, self.info, {w}): continue
+        # Tokenize before lowercasing, so generated US never becomes the pronoun us.
+        clean_raw = raw.translate(self._PUNCT)
+        if any(token in CASE_FORMS for token in self.TOKEN.findall(clean_raw)):
+            units = [CASE_FORMS.get(token, token.lower()) for token in self.TOKEN.findall(clean_raw)]
+            toks = " ".join(units).replace("-", " ").split()
+            text = " ".join(DOCUMENTED_WORDS.get(token, {}).get("display", token) for token in units)
+        else:
+            text = re.sub(r"\s+", " ", re.sub(r"[^a-z' \-]", " ", clean_raw.lower())).strip()
+            toks = text.replace("-", " ").split()
+        if not toks or text in seen or toks[-1] in (w, reading["norm"]) or bad_ending(text, self.info, {w}) or meaningless_padding(text, w): continue
         seen.add(text)
         # only real, common words: AI brainstorms invent spellings ("nyte", "vart") and dredge up names ("moe")
         last = self.info.get(toks[-1])
-        if not last or not last["pos"] or last["freq"] < 2.8 or len(toks[-1]) < 2 or (len(toks) == 1 and toks[-1] in REL_STOP) or toks[-1] in FILLER: continue
-        if any(x not in self.info or self.info[x]["freq"] < 2.5 for x in toks): continue
+        if not last or not last["pos"] or (last["freq"] < 2.8 and not DOCUMENTED_WORDS.get(toks[-1],{}).get("display")) or len(toks[-1]) < 2 or (len(toks) == 1 and toks[-1] in REL_STOP) or toks[-1] in FILLER: continue
+        if any(x not in self.info or self.info[x]["conf"] == "g2p" or (self.info[x]["freq"] < 2.5 and not DOCUMENTED_WORDS.get(x,{}).get("display")) for x in toks): continue
         # "in the slow" / "through the woe": function words plus a non-noun or a thin rhyme.
         # "let it go" stays (it has a verb). "in the glow" stays (glow is a common noun).
         if len(toks) > 1 and all(x in FUNC or x in PREP or x in DETS or x in REL_STOP for x in toks[:-1]):
@@ -880,10 +1255,10 @@ def _verify(self, word, items):
             if pre[k2] > 2 or ends[toks[-1]] > 2: continue  # "gonna be the light / might / sight / right ..."
         if len(toks) == 1 and toks[0] in tier_of: t = tier_of[toks[0]]
         else:
-            ph = phrase_phones(toks, self.info, guess)
+            ph = phrase_phones(toks, self.info)
             t = tail_tier(qph, ph) if ph and qph else None
         if t is None: continue
-        ph = phrase_phones(toks, self.info, guess) or []
+        ph = phrase_phones(toks, self.info) or []
         vm = vowel_match(qph, ph) if qph else 0
         if t == "assonant" and vm < 2 and len(toks) > 1: continue
         syl = sum(1 for p in ph if strip(p) in VOWELS)
@@ -907,6 +1282,7 @@ CLICHES = ["deep inside", "end of time", "set me free", "heart of stone", "fire 
            "tear me apart", "take my breath away", "heart beats", "in the moonlight", "come what may"]
 
 def _stressed_vowels(self, w):
+    if not self.word_info(w)["known"]: return set()
     prons, _, _ = self.pronunciations(w)
     out = set()
     for p in prons:
@@ -915,8 +1291,11 @@ def _stressed_vowels(self, w):
     return out
 
 def _line_phones(self, toks):
-    guess = lambda t: (self.pronunciations(t)[0] or [None])[0]
-    return phrase_phones(toks[-4:], self.info, guess, self.lyric_key) or []
+    suffix = []
+    for token in reversed(toks[-4:]):
+        if not self.word_info(token)["known"]: break
+        suffix.insert(0, token)
+    return phrase_phones(suffix, self.info, None, self.lyric_key) or []
 
 def _internal(self, toks):
     """internal rhyme pairs among the line's content words (same rhyme key, different words)"""
@@ -938,16 +1317,15 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
     if not src["words"]: raise ValueError("line has no words")
     end = src["end"]; ew = self.word_info(end)
     tiers = {}
-    if WORD_RE.match(end):
+    if ew["known"] and WORD_RE.match(end):
         cd = self._candidates(end)
         for t in ("slant", "near", "perfect"):
             for c, _, _ in cd[t]: tiers[c] = t
     sv = _stressed_vowels(self, end)
     stoks = self.lookup_tokens(line); sph = _line_phones(self, stoks)
-    if not hasattr(self, "assoc"): self.assoc = Assoc()
-    qa = self.assoc.query(end) if self.assoc.available() and WORD_RE.match(end) else None
+    qa = self.assoc.query(end) if ew["known"] and self.assoc.available() and WORD_RE.match(end) else None
     evs = _svowels_ph(self.pronunciations(end)[0]) if qa else []
-    tail_v = sum(1 for p in rhyme_tail(self.pronunciations(end)[0][0]) if strip(p) in VOWELS) if self.pronunciations(end)[0] else 1
+    tail_v = sum(1 for p in rhyme_tail(self.pronunciations(end)[0][0]) if strip(p) in VOWELS) if ew["known"] else 1
     allow = set(_TOK_RE.findall(line.lower()))
     out = []
     for i, text in enumerate(lines):
@@ -957,6 +1335,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
                         "internal": 0, "filler": False, "cliche": False, "forced": False, "assoc": None, "sense": None, "score": 0, "_i": i}); continue
         e = a["end"]
         if e == end: t = "repeat"
+        elif not ew["known"] or not self.word_info(e)["known"]: t = "none"
         elif e in tiers: t = tiers[e]
         elif set(self.word_info(e)["keys"]) & set(ew["keys"]): t = "perfect"
         elif sv & _stressed_vowels(self, e): t = "assonant"
@@ -999,7 +1378,7 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
             sn = round(sense[i])
             if sn <= 3: sc -= 24
             elif sn <= 5: sc -= 10
-        if bad_ending(text, self.info, allow):
+        if bad_ending(text, self.info, allow) or meaningless_padding(text, line):
             forced = True
             sc = 0
         out.append({"text": text.strip(), "end": e, "tier": t, "syllables": a["syllables"], "syllable_diff": sd, "multi": multi,
@@ -1017,38 +1396,83 @@ def _rank_lines(self, line, lines, keep=8, sense=None):
         x["score"] = max(0, x["score"] - pen); ends[x["end"]] = ends.get(x["end"], 0) + 1; bags.append(bag)
     out.sort(key=lambda x: (-x["score"], RANK_ORDER[x["tier"]], x["syllable_diff"], x["_i"]))
     for k, x in enumerate(out):
-        x["keep"] = k < keep and x["score"] >= 40 and x["tier"] != "none"; x.pop("_i")
+        x["keep"] = k < keep and x["score"] >= 40 and x["tier"] != "none" and not x["forced"]; x.pop("_i")
     return {"line": line.strip(), "end": end, "syllables": src["syllables"], "lines": out}
 
 Engine.rank_lines = _rank_lines
 
 # ---------------- rhyme density (Malmi et al. 2016: mean longest vowel-sequence match per word vs the previous 15 words) ----------------
-def rhyme_density(self, text):
-    seq, ends = [], []  # vowel stream (stress-less) and, per word, (index of its last vowel, word)
-    for raw in self.lookup_tokens(text or ""):
-        w = self.lyric_key(raw)
+def rhyme_metrics(self, text, lines=None):
+    """Separate longest-match distribution and union coverage of verified vowels.
+
+    Preserve the historical density stream and exact previous-15-word matching
+    rules. Coverage counts each verified vowel position once, on either side of
+    any accepted nonoverlapping match, not a sum of possibly overlapping lengths.
+    It is a dictionary-reading vowel-pattern measure, not audio or performance.
+    """
+    seq, ends = [], []
+    unverified = no_vowel = 0
+    words = [word for line in lines for word in line["words"]] if lines is not None else self.lookup_tokens(text or "")
+    for raw in words:
+        w = raw["norm"] if lines is not None else self.lyric_key(raw)
         if w not in self.info or self.info[w]["conf"] == "g2p":
-            # Preserve the word position, but never match across a gap.
+            # Unknown words occupy a position but cannot join two vowel runs.
             seq.append(None)
-            ends.append((len(seq) - 1, w))
+            ends.append((len(seq)-1, w))
+            unverified += 1
             continue
-        prons = self.pronunciations(w)[0]
-        vs = [strip(p).replace("AO", "AA") for p in prons[0] if strip(p) in VOWELS] if prons else []
-        if not vs: continue
-        seq.extend(vs); ends.append((len(seq) - 1, w))
-    if len(ends) < 2: return 0.0
+        prons = self.pronunciations(w)[0] if lines is None else []
+        ph = self.selected_phones(raw) if lines is not None else (prons[0] if prons else [])
+        vs = [strip(p).replace("AO", "AA") for p in ph if strip(p) in VOWELS] if ph else []
+        if not vs:
+            no_vowel += 1
+            continue
+        seq.extend(vs)
+        ends.append((len(seq)-1, w))
+    # All matched spans ending at one endpoint are nested. Keep the longest
+    # covering span for each endpoint, then union those intervals in one sweep.
+    endpoint_cover = [0] * len(ends)
+    distribution = {}
     tot = 0
     for k in range(1, len(ends)):
-        pi, wi = ends[k]; best = 0
-        for j in range(max(0, k - 15), k):
+        pi, wi = ends[k]
+        best = 0
+        for j in range(max(0, k-15), k):
             pj, wj = ends[j]
-            if wj == wi: continue
+            if wj == wi:
+                continue
             n = 0
-            while pj - n >= 0 and pi - n > pj and seq[pi - n] is not None and seq[pi - n] == seq[pj - n]: n += 1
+            while pj-n >= 0 and pi-n > pj and seq[pi-n] is not None and seq[pi-n] == seq[pj-n]:
+                n += 1
+            if n > endpoint_cover[j]:
+                endpoint_cover[j] = n
             best = max(best, n)
+        endpoint_cover[k] = max(endpoint_cover[k], best)
         tot += best
-    return round(tot / (len(ends) - 1), 3)
+        distribution[best] = distribution.get(best, 0) + 1
+    covered = [0] * (len(seq)+1)
+    for (end, _), length in zip(ends, endpoint_cover):
+        if length:
+            covered[end-length+1] += 1
+            covered[end+1] -= 1
+    active = matched = verified = 0
+    for i, vowel in enumerate(seq):
+        active += covered[i]
+        if vowel is not None:
+            verified += 1
+            matched += active > 0
+    density = round(tot/(len(ends)-1), 3) if len(ends)>1 else 0.0
+    return {"rhyme_density": density,
+            "rhyme_length_distribution": [[length,count] for length,count in sorted(distribution.items())],
+            "rhyme_coverage": {"matched_syllables": matched, "verified_syllables": verified,
+                               "unverified_words": unverified, "no_vowel_words": no_vowel}}
 
+
+def rhyme_density(self, text, lines=None):
+    return self.rhyme_metrics(text, lines)["rhyme_density"]
+
+
+Engine.rhyme_metrics = rhyme_metrics
 Engine.rhyme_density = rhyme_density
 
 # ---------------- vowel "echo" words for multi-syllable rhymes: same vowels from the stressed syllable on ----------------
@@ -1058,7 +1482,7 @@ def _echo(self, pline, limit=12):
     ws = pline["words"] if pline else []
     if len(ws) < 2: return None
     w = ws[-2]["norm"]
-    if w in STOPWORDS or w not in self.info: return None
+    if w in STOPWORDS or not ws[-2]["known"]: return None
     best = {}
     for p in self.info[w]["prons"][:1]:
         ph = p.split(); k = keys(ph)[2]; sg = segments(ph)
@@ -1070,7 +1494,7 @@ def _echo(self, pline, limit=12):
                 if sc < 0.5: continue
                 for i in ids:
                     c = self.words[i]; inf = self.info[c]
-                    if c == w or c in STOPWORDS or inf["freq"] < 3.5 or not inf["pos"] or "'" in c or _stem_clash(w, c): continue
+                    if c == w or c in STOPWORDS or inf["conf"] == "g2p" or inf["freq"] < 3.5 or not inf["pos"] or "'" in c or _stem_clash(w, c): continue
                     if sc > best.get(c, 0): best[c] = sc
     out = [(-round(sc, 3), -self.info[c]["freq"], c) for c, sc in best.items()]
     out.sort()

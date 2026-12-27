@@ -1,0 +1,474 @@
+[
+  {
+    "scope": "root",
+    "trial": 1,
+    "old_version": "aed8e2bae615",
+    "new_version": "e88416bc3939",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "3a44f1c7574b5771d77e71ba8cff6bbcf4c96934c2e1d396e288b94f775d714c",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "570b01cee11453dfe2b3c63b9d6940665657154a91c9e8d044fe57c35ff1d2ea",
+      "api-shim.js": "f72edd88f3ad399ab4c09b751b7de24587dd4869ae149a6a0f1fe14c7e653e2b",
+      "app.js": "052e2b32de7d09d647ae5d3e630127237d3db0c9bbd6fc573459ad51aa18d8af"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-e88416bc3939"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "8587f30d6a6f4ef03d053e89b5e7c9329b3ff60c0b4f890dab276b77228d644a",
+      "data/words-0.json": "b028353dd6709b0f513efd392c5e770f08d8e3d5a198239a1205f7bdf0e0699c",
+      "data/words-1.json": "34b9698f643ca28789a0c1f80b9168f1caa75e960af95fbe44ca63e5e374827e",
+      "data/words-2.json": "b3f802e1b1ec5a50958958162baea615ea038880f2622325803bdaa0ad79d8f9",
+      "data/words-3.json": "9a7609f4019d136a1b750e2fd78db88b82639749a4e6e576c34c274249ebed71",
+      "data/manifest.json": "d92ba20704955197afff7d698d9d0e7e25e702b00e504d807dc419a878108f20",
+      "api-shim.js": "f5a0da1a5ac3ef408ed1537282292a7f34e9b0327b63b5a45066d52f0e588efe",
+      "app.js": "ea5dbdd50e566d02f57e7635576b75db4f2226d913cab11375b9d9d17015683b"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "line_filter_before_count": 79,
+    "line_filter_after_count": 54,
+    "line_filtered_words": [
+      "same",
+      "game",
+      "name",
+      "came",
+      "claim",
+      "blame",
+      "frame",
+      "aim",
+      "fame",
+      "flame",
+      "dame",
+      "lame",
+      "tame",
+      "maim",
+      "main",
+      "pain",
+      "train",
+      "brain",
+      "gain",
+      "plane",
+      "rain",
+      "chain",
+      "lane",
+      "plain",
+      "grain",
+      "strain",
+      "drain",
+      "reign",
+      "crane",
+      "vein",
+      "cane",
+      "vain",
+      "stain",
+      "sane",
+      "slain",
+      "twain",
+      "rein",
+      "mane",
+      "bane",
+      "seine",
+      "pane",
+      "swain",
+      "vane",
+      "thane",
+      "lain",
+      "sprain",
+      "wane",
+      "ane",
+      "feign",
+      "fain",
+      "wain",
+      "skein",
+      "blain",
+      "deign"
+    ],
+    "line_filter_reopened": true
+  },
+  {
+    "scope": "phone/",
+    "trial": 1,
+    "old_version": "c113a6e46119",
+    "new_version": "c03faa701db1",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "88401c8d3bbf66615c6165576563bc6cdf0fb7871922187835d0d773c7efea21",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "1bc9ccd56f18c8cc4955cb649217327b4547719c042cbade8a49c40b537f653d",
+      "api-shim.js": "6c84ba040829a184ab8cfea20511af21520445739b110f70a55425bc46c4b57e",
+      "app.js": "43f8d54d6c218581137c4f711f49727dd4cd79c29404dffb27420268dbb008b5"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "phone-rhymer-c03faa701db1"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "1ae415dae59aa99d54c9e4d1a5ddc68c99ccb8366106cffb66636e5589cd4810",
+      "data/words-0.json": "b028353dd6709b0f513efd392c5e770f08d8e3d5a198239a1205f7bdf0e0699c",
+      "data/words-1.json": "34b9698f643ca28789a0c1f80b9168f1caa75e960af95fbe44ca63e5e374827e",
+      "data/words-2.json": "b3f802e1b1ec5a50958958162baea615ea038880f2622325803bdaa0ad79d8f9",
+      "data/words-3.json": "9a7609f4019d136a1b750e2fd78db88b82639749a4e6e576c34c274249ebed71",
+      "data/manifest.json": "b2f189f151eee14621b7a4f85061d00cb28b1126bc3856136324d31283acc52e",
+      "api-shim.js": "46b30123900b0ec23746fa7d1c44a30e181ff6860c2f57ce0d94622caebae7f5",
+      "app.js": "1848cd83c7c3b7099992ce97519dff9bf8aa078013664cb5fdbeed0d500b9584"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "line_filter_before_count": 79,
+    "line_filter_after_count": 54,
+    "line_filtered_words": [
+      "same",
+      "game",
+      "name",
+      "came",
+      "claim",
+      "blame",
+      "frame",
+      "aim",
+      "fame",
+      "flame",
+      "dame",
+      "lame",
+      "tame",
+      "maim",
+      "main",
+      "pain",
+      "train",
+      "brain",
+      "gain",
+      "plane",
+      "rain",
+      "chain",
+      "lane",
+      "plain",
+      "grain",
+      "strain",
+      "drain",
+      "reign",
+      "crane",
+      "vein",
+      "cane",
+      "vain",
+      "stain",
+      "sane",
+      "slain",
+      "twain",
+      "rein",
+      "mane",
+      "bane",
+      "seine",
+      "pane",
+      "swain",
+      "vane",
+      "thane",
+      "lain",
+      "sprain",
+      "wane",
+      "ane",
+      "feign",
+      "fain",
+      "wain",
+      "skein",
+      "blain",
+      "deign"
+    ],
+    "line_filter_reopened": true
+  },
+  {
+    "scope": "root",
+    "trial": 2,
+    "old_version": "aed8e2bae615",
+    "new_version": "e88416bc3939",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "3a44f1c7574b5771d77e71ba8cff6bbcf4c96934c2e1d396e288b94f775d714c",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "570b01cee11453dfe2b3c63b9d6940665657154a91c9e8d044fe57c35ff1d2ea",
+      "api-shim.js": "f72edd88f3ad399ab4c09b751b7de24587dd4869ae149a6a0f1fe14c7e653e2b",
+      "app.js": "052e2b32de7d09d647ae5d3e630127237d3db0c9bbd6fc573459ad51aa18d8af"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "rhymer-e88416bc3939"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "8587f30d6a6f4ef03d053e89b5e7c9329b3ff60c0b4f890dab276b77228d644a",
+      "data/words-0.json": "b028353dd6709b0f513efd392c5e770f08d8e3d5a198239a1205f7bdf0e0699c",
+      "data/words-1.json": "34b9698f643ca28789a0c1f80b9168f1caa75e960af95fbe44ca63e5e374827e",
+      "data/words-2.json": "b3f802e1b1ec5a50958958162baea615ea038880f2622325803bdaa0ad79d8f9",
+      "data/words-3.json": "9a7609f4019d136a1b750e2fd78db88b82639749a4e6e576c34c274249ebed71",
+      "data/manifest.json": "d92ba20704955197afff7d698d9d0e7e25e702b00e504d807dc419a878108f20",
+      "api-shim.js": "f5a0da1a5ac3ef408ed1537282292a7f34e9b0327b63b5a45066d52f0e588efe",
+      "app.js": "ea5dbdd50e566d02f57e7635576b75db4f2226d913cab11375b9d9d17015683b"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "line_filter_before_count": 79,
+    "line_filter_after_count": 54,
+    "line_filtered_words": [
+      "same",
+      "game",
+      "name",
+      "came",
+      "claim",
+      "blame",
+      "frame",
+      "aim",
+      "fame",
+      "flame",
+      "dame",
+      "lame",
+      "tame",
+      "maim",
+      "main",
+      "pain",
+      "train",
+      "brain",
+      "gain",
+      "plane",
+      "rain",
+      "chain",
+      "lane",
+      "plain",
+      "grain",
+      "strain",
+      "drain",
+      "reign",
+      "crane",
+      "vein",
+      "cane",
+      "vain",
+      "stain",
+      "sane",
+      "slain",
+      "twain",
+      "rein",
+      "mane",
+      "bane",
+      "seine",
+      "pane",
+      "swain",
+      "vane",
+      "thane",
+      "lain",
+      "sprain",
+      "wane",
+      "ane",
+      "feign",
+      "fain",
+      "wain",
+      "skein",
+      "blain",
+      "deign"
+    ],
+    "line_filter_reopened": true
+  },
+  {
+    "scope": "phone/",
+    "trial": 2,
+    "old_version": "c113a6e46119",
+    "new_version": "c03faa701db1",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": true
+      },
+      {
+        "step": "candidate offline draft, bank, history, definition and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "normal offline tab close and reopen",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "changed_assets_before": {
+      "data/lex.json": "88401c8d3bbf66615c6165576563bc6cdf0fb7871922187835d0d773c7efea21",
+      "data/words-0.json": "08f152a2cdfed8ee26131f050d9833952cda28072ecb0ec70921ef19b4959391",
+      "data/words-1.json": "c76b552d889c0a728221a0c9d98b5a96033d2ffc2741d16c6c1c524eb6bd74b3",
+      "data/words-2.json": "93b1c7c0417a231579cfab6ba8877a9500d155a2e6c82c2667d8ee752b4518fa",
+      "data/words-3.json": "31c92a057217d1549139545e0ab6a863e2968623822b86a1e1e9f245e4263fe8",
+      "data/manifest.json": "1bc9ccd56f18c8cc4955cb649217327b4547719c042cbade8a49c40b537f653d",
+      "api-shim.js": "6c84ba040829a184ab8cfea20511af21520445739b110f70a55425bc46c4b57e",
+      "app.js": "43f8d54d6c218581137c4f711f49727dd4cd79c29404dffb27420268dbb008b5"
+    },
+    "activation_path": "same tab",
+    "activation": {
+      "keys": [
+        "phone-rhymer-c03faa701db1"
+      ],
+      "state": "activated"
+    },
+    "changed_assets_after": {
+      "data/lex.json": "1ae415dae59aa99d54c9e4d1a5ddc68c99ccb8366106cffb66636e5589cd4810",
+      "data/words-0.json": "b028353dd6709b0f513efd392c5e770f08d8e3d5a198239a1205f7bdf0e0699c",
+      "data/words-1.json": "34b9698f643ca28789a0c1f80b9168f1caa75e960af95fbe44ca63e5e374827e",
+      "data/words-2.json": "b3f802e1b1ec5a50958958162baea615ea038880f2622325803bdaa0ad79d8f9",
+      "data/words-3.json": "9a7609f4019d136a1b750e2fd78db88b82639749a4e6e576c34c274249ebed71",
+      "data/manifest.json": "b2f189f151eee14621b7a4f85061d00cb28b1126bc3856136324d31283acc52e",
+      "api-shim.js": "46b30123900b0ec23746fa7d1c44a30e181ff6860c2f57ce0d94622caebae7f5",
+      "app.js": "1848cd83c7c3b7099992ce97519dff9bf8aa078013664cb5fdbeed0d500b9584"
+    },
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "line_filter_before_count": 79,
+    "line_filter_after_count": 54,
+    "line_filtered_words": [
+      "same",
+      "game",
+      "name",
+      "came",
+      "claim",
+      "blame",
+      "frame",
+      "aim",
+      "fame",
+      "flame",
+      "dame",
+      "lame",
+      "tame",
+      "maim",
+      "main",
+      "pain",
+      "train",
+      "brain",
+      "gain",
+      "plane",
+      "rain",
+      "chain",
+      "lane",
+      "plain",
+      "grain",
+      "strain",
+      "drain",
+      "reign",
+      "crane",
+      "vein",
+      "cane",
+      "vain",
+      "stain",
+      "sane",
+      "slain",
+      "twain",
+      "rein",
+      "mane",
+      "bane",
+      "seine",
+      "pane",
+      "swain",
+      "vane",
+      "thane",
+      "lain",
+      "sprain",
+      "wane",
+      "ane",
+      "feign",
+      "fain",
+      "wain",
+      "skein",
+      "blain",
+      "deign"
+    ],
+    "line_filter_reopened": true
+  }
+]

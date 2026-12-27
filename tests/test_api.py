@@ -7,9 +7,59 @@ def get(base, path):
 def test_health(base_url):
     c, b, _ = get(base_url, "/api/health"); assert c == 200 and json.loads(b)["words"] > 120000
 def test_rhymes(base_url):
-    c, b, _ = get(base_url, "/api/rhymes?word=Silver&syllables=3&limit=10"); d = json.loads(b)
+    c, b, headers = get(base_url, "/api/rhymes?word=Silver&syllables=3&limit=10"); d = json.loads(b)
     assert c == 200 and d["word"] == "silver" and "elapsed_ms" in d
+    wall, cpu = headers["Server-Timing"].split(", ")
+    assert wall == f"rhyme;dur={d['elapsed_ms']:.2f}"
+    assert cpu.startswith("rhyme-cpu;dur=")
+    assert headers.get("X-Rhyme-Context-Switches") is None
+    cpu_ms = float(cpu.removeprefix("rhyme-cpu;dur="))
+    assert cpu_ms >= 0 and d["elapsed_ms"] >= 0
+    status = headers.get("X-Rhyme-Timing-Clock-Status")
+    if cpu_ms > d["elapsed_ms"]:
+        # Independent clocks are not forced into a physically plausible range.
+        # A reported disagreement must be explicitly identified, not rounded away.
+        expected = f"cpu-exceeds-wall; excess-ms={cpu_ms-d['elapsed_ms']:.2f}"
+        assert status == expected or (status and status.startswith(expected + "; raw-wall-ms="))
+        if "; raw-wall-ms=" in status:
+            assert float(status.split("; raw-wall-ms=",1)[1]) >= 0
+    else:
+        assert status is None
     assert all(x["syllables"] == 3 for x in d["perfect"] + d["near"] + d["slant"])
+@pytest.mark.parametrize("cpu_ns,raw_ns", [(500_000_000, 563_990_000),
+                                             (563_960_000, 563_990_000),
+                                             (563_960_000, None)])
+def test_rhyme_clock_disagreement_is_explicit_p366(base_url, monkeypatch, capsys, cpu_ns, raw_ns):
+    import server
+    # The real HTTP path still executes the query; inject only the three
+    # independently sampled clocks to reproduce the exact hosted discrepancy.
+    wall_values = iter((10_000, 563_820_000))
+    cpu_values = iter((20_000, 20_000 + cpu_ns))
+    raw_values = iter((30_000, 30_000 + raw_ns)) if raw_ns is not None else iter((None,None))
+    monkeypatch.setattr(server, "_wall_clock_ns", lambda: next(wall_values))
+    monkeypatch.setattr(server, "_cpu_clock_ns", lambda: next(cpu_values))
+    monkeypatch.setattr(server, "_raw_wall_clock_ns", lambda: next(raw_values))
+    capsys.readouterr()
+    c,b,h = get(base_url, "/api/rhymes?word=Silver&syllables=3&limit=10")
+    d=json.loads(b)
+    assert c==200 and d["word"]=="silver" and d["elapsed_ms"]==563.81
+    assert h["Server-Timing"]==f"rhyme;dur=563.81, rhyme-cpu;dur={cpu_ns/1e6:.2f}"
+    assert all(x["syllables"]==3 for x in d["perfect"]+d["near"]+d["slant"])
+    logs=capsys.readouterr().err.splitlines()
+    if cpu_ns==500_000_000:
+        assert h.get("X-Rhyme-Timing-Clock-Status") is None and not logs
+    else:
+        expected="cpu-exceeds-wall; excess-ms=0.15"
+        if raw_ns is not None: expected+="; raw-wall-ms=563.99"
+        assert h["X-Rhyme-Timing-Clock-Status"]==expected
+        assert len(logs)==1
+        event=json.loads(logs[0])
+        assert event["severity"]=="warning" and event["error_type"]=="TimingClockInconsistency"
+        assert event["route"]=="/api/rhymes" and event["function"]=="finish_rhyme_clocks" and event["line"]>0
+        assert (event["wall_ms"],event["thread_cpu_ms"])==(563.81,563.96)
+        assert event["raw_monotonic_ms"]==(563.99 if raw_ns is not None else None)
+        assert "Silver" not in logs[0] and "syllables" not in logs[0]
+
 def test_suggest(base_url):
     c, b, _ = get(base_url, "/api/suggest?q=ora"); assert c == 200 and "orange" in json.loads(b)["suggestions"]
 @pytest.mark.parametrize("q,code", [("/api/rhymes", 400), ("/api/rhymes?word=", 400), ("/api/rhymes?word=%3Cscript%3E", 400),
@@ -127,3 +177,87 @@ def test_full_song_post_boundaries(base_url):
         status, data = analyze(text)
         assert status == 400 and "60,000 characters and 2,000 lines" in data["error"]
     assert analyze("night\nlight")[1]["scheme"] == "AA"
+
+
+def test_single_worker_excludes_startup_index_from_request_gc(monkeypatch):
+    import gc
+    import server
+    events = []
+
+    class Listener:
+        def __init__(self, address, handler):
+            assert handler is server.H
+            events.append("bound")
+
+        def serve_forever(self):
+            events.append("serve")
+
+    monkeypatch.setattr(server, "Server", Listener)
+    monkeypatch.setattr(gc, "freeze", lambda: events.append("freeze"))
+    server.serve(0, workers=1)
+    assert events == ["bound", "freeze", "serve"]
+
+
+def test_optional_rhyme_combinations_api(base_url, engine):
+    from urllib.parse import urlencode
+    text="seed\nread\nred\n\ncat\ncap\nmat"
+    c, default=post(base_url,"/api/analyze",json.dumps({"text":text}).encode())
+    assert c==200 and "rhyme_combinations" not in default
+    c, enabled=post(base_url,"/api/analyze",json.dumps({"text":text,"combinations":True}).encode())
+    assert c==200 and enabled==engine.analyze(text,combinations=True)
+    c,b,_=get(base_url,"/api/analyze?"+urlencode({"text":text,"combinations":"1"}))
+    assert c==200 and json.loads(b)==enabled
+
+
+def test_analyze_api_explicit_occurrence_readings(base_url):
+    text="read\nseed\nread\nred"
+    choices={"0":{"0":{"norm":"read","phones":"R IY1 D"}},
+             "2":{"0":{"norm":"read","phones":"R EH1 D"}}}
+    c,d=post(base_url,"/api/analyze",json.dumps({"text":text,"readings":choices,"combinations":True}).encode())
+    assert c==200 and d["scheme"]=="AABB" and d["rhyme_density"]==0.667
+    assert [d["lines"][i]["words"][0]["selected"] for i in (0,2)]==[1,0]
+    assert "\n".join(line["text"] for line in d["lines"])==text
+    assert [g["lines"] for g in d["rhyme_combinations"] if g["tier"]=="perfect"]
+    c,bad=post(base_url,"/api/analyze",json.dumps({"text":text,"readings":[]}).encode())
+    assert c==400 and "choices" in bad["error"]
+    forged={"0":{"0":{"norm":"read","phones":"R Z Z Z"}}}
+    c,d=post(base_url,"/api/analyze",json.dumps({"text":text,"readings":forged}).encode())
+    assert c==200 and d["scheme"]=="AAAB" and "selected" not in d["lines"][0]["words"][0]
+    c,d=post(base_url,"/api/analyze",json.dumps({"text":"ill\nstyle","readings":{"0":{"0":{"norm":"i'll","phones":"AY1 L"}}}}).encode())
+    assert c==200 and d["scheme"]=="AA" and d["lines"][0]["words"][0]["word"]=="ill"
+
+
+@pytest.mark.parametrize("theme",["love","related"])
+def test_line_helper_honors_required_theme(base_url,engine,theme):
+    query={"prev":"I walk alone at night","line":"I search","theme":theme,"theme_only":"1"}
+    status,body,_=get(base_url,"/api/line?"+urllib.parse.urlencode(query))
+    assert status==200
+    actual=json.loads(body)
+    assert actual==engine.line_help(query["prev"],query["line"],theme=theme,theme_only=True)
+    rows=[row for tier in actual["suggestions"].values() for row in tier]
+    assert rows and all(row["themed"] for row in rows)
+
+@pytest.mark.parametrize("names",["0","1"])
+def test_line_helper_proper_name_api_parity(base_url,engine,names):
+    prev,cur="The waves were crashing at my feet","My heart was skipping"
+    status,body,_=get(base_url,"/api/line?"+urllib.parse.urlencode({"prev":prev,"line":cur,"names":names}))
+    assert status==200
+    assert json.loads(body)==engine.line_help(prev,cur,include_names=names=="1")
+
+
+@pytest.mark.parametrize("word,pos,target",[("love","prep","of"),("go","conj","although")])
+def test_reviewed_function_word_pos_filter_p326(base_url,word,pos,target):
+    c,b,_=get(base_url,f"/api/rhymes?word={word}&pos={pos}&limit=200")
+    assert c==200
+    d=json.loads(b);rows=d["perfect"]+d["near"]+d["slant"]
+    assert target in {r["word"] for r in rows}
+    assert all(pos in r["pos"] for r in rows)
+
+@pytest.mark.parametrize("names",["0","1"])
+@pytest.mark.parametrize("classified",["0","1"])
+def test_line_helper_classified_api_parity_p411(base_url,engine,names,classified):
+    prev,cur="I remember shame","I will never"
+    status,body,_=get(base_url,"/api/line?"+urllib.parse.urlencode(
+        {"prev":prev,"line":cur,"names":names,"classified_only":classified}))
+    assert status==200
+    assert json.loads(body)==engine.line_help(prev,cur,include_names=names=="1",classified_only=classified=="1")

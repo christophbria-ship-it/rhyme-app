@@ -1,0 +1,24 @@
+[
+  {
+    "word": "ncaa",
+    "before": 133,
+    "after": 134,
+    "added": [
+      "piquet"
+    ],
+    "removed": [],
+    "before_order_sha256": "bd291c0c0676e793a0d9c373d0a8f8f37f7a0c6f66ea69680c33cefd7d375a3b",
+    "after_order_sha256": "f782fe253101f007421e10b29d70bb6b7b88e020e28aae2631673cefba0ae9b2"
+  },
+  {
+    "word": "ucla",
+    "before": 133,
+    "after": 134,
+    "added": [
+      "piquet"
+    ],
+    "removed": [],
+    "before_order_sha256": "0e29e750b6c854b7f036d56c68bf4fe576b2d05efe76460eed5efb9fca805df9",
+    "after_order_sha256": "e6c39ec8a7e779d7dfc8ac2184f8cf15b60848feffe7c0b872cd22632b1588d0"
+  }
+]

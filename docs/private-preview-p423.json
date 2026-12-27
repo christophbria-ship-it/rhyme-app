@@ -1,0 +1,23 @@
+{
+  "product_commit":"ecb8515037bac0bf4e4f47e955e9b77827e26e71",
+  "pin":"preview/chris-p423-update-recovery-20261226",
+  "prior_product_commit":"90e52bf22c6ebfc0b5f99a7a05960b6fec6e99e5",
+  "site_source_commit":"1e7655db7dea4bb6750c3165f238e5bf99e807e5",
+  "site_version":11,
+  "site_url":"https://sound-similar-chris-preview.christophbria.chatgpt.site",
+  "update_url":"https://sound-similar-chris-preview.christophbria.chatgpt.site/update.html",
+  "published_at":"2026-12-26T02:40:05.822441Z",
+  "owner_only":true,
+  "primary":"73d55362d040",
+  "phone":"aaedcd982298",
+  "assets":{"total":288,"added":2,"changed":22,"unchanged":264},
+  "archive_sha256":"8b61907cdb552a6b5b3bd2a5a785fccb7e85d35e821aa0f4f998dc05f9e4b44e",
+  "p422_prior_ci":{"run":51875505164,"core":532,"offline":827,"server":94,"worker":16,"stress":"pass"},
+  "p423_focused_browser_tests":6,
+  "p423_core_tests":532,
+  "p423_ci":{"run":51884814940,"status":"in_progress_at_publication"},
+  "migration":{"exact_contexts":4,"additional_root_repeat":"pass","earlier_root_attempt":"update had not finished after 120 seconds; no data was cleared; two subsequent root attempts successfully installed and verified the identical candidate"},
+  "native_phone_v10":"Rhymes and Line Helper theme label confirmed visibly complete on actual A16; v11 native update path has not yet been exercised.",
+  "main_unchanged":"337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+  "checklist":"445/509; unchanged"
+}

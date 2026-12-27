@@ -1,0 +1,371 @@
+{
+  "description": "Static empty state and AI button text checked at 3 mobile widths and two palettes in both formats. Legacy empty state compared with the exact prior CSS via local route and actual final CSS at four widths; all explanatory text unchanged.",
+  "measurements": {
+    "before": [
+      {
+        "scope": "primary",
+        "width": 320,
+        "dark": false,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 596.75,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 360,
+        "dark": false,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 591.09375,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 412,
+        "dark": false,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 539.09375,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 320,
+        "dark": true,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 596.75,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 360,
+        "dark": true,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 591.09375,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 412,
+        "dark": true,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 539.09375,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 320,
+        "dark": false,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 605.578125,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 360,
+        "dark": false,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 595.921875,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 412,
+        "dark": false,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 550.921875,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 320,
+        "dark": true,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 605.578125,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 360,
+        "dark": true,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 595.921875,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 412,
+        "dark": true,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 550.921875,
+        "aiLine": "\u2728 AI write lines",
+        "aiPad": "\u2728 AI next line",
+        "overflow": false
+      }
+    ],
+    "after": [
+      {
+        "scope": "primary",
+        "width": 320,
+        "dark": false,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 596.75,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 360,
+        "dark": false,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 591.09375,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 412,
+        "dark": false,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 539.09375,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 320,
+        "dark": true,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 596.75,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 360,
+        "dark": true,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 591.09375,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "primary",
+        "width": 412,
+        "dark": true,
+        "text": "No end rhymes here. Try the last two vowels with the same final consonants.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 539.09375,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 320,
+        "dark": false,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 605.578125,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 360,
+        "dark": false,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 595.921875,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 412,
+        "dark": false,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 550.921875,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 320,
+        "dark": true,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 605.578125,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 360,
+        "dark": true,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 595.921875,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      },
+      {
+        "scope": "phone/",
+        "width": 412,
+        "dark": true,
+        "text": "No matches here. Try Creative, Full results or reset filters.",
+        "before": "none",
+        "height": 49.59375,
+        "actionTop": 550.921875,
+        "aiLine": "AI write lines",
+        "aiPad": "AI next line",
+        "overflow": false
+      }
+    ],
+    "legacy-audit": [
+      {
+        "version": "before",
+        "width": 320,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "\"\u2766\"",
+        "height": 243.65625,
+        "font": "Fraunces, Georgia, serif",
+        "overflow": false
+      },
+      {
+        "version": "before",
+        "width": 360,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "\"\u2766\"",
+        "height": 243.65625,
+        "font": "Fraunces, Georgia, serif",
+        "overflow": false
+      },
+      {
+        "version": "before",
+        "width": 412,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "\"\u2766\"",
+        "height": 215.140625,
+        "font": "Fraunces, Georgia, serif",
+        "overflow": false
+      },
+      {
+        "version": "before",
+        "width": 800,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "\"\u2766\"",
+        "height": 186.62493896484375,
+        "font": "Fraunces, Georgia, serif",
+        "overflow": false
+      },
+      {
+        "version": "after",
+        "width": 320,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "none",
+        "height": 149.1875,
+        "font": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "overflow": false
+      },
+      {
+        "version": "after",
+        "width": 360,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "none",
+        "height": 124.390625,
+        "font": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "overflow": false
+      },
+      {
+        "version": "after",
+        "width": 412,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "none",
+        "height": 124.390625,
+        "font": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "overflow": false
+      },
+      {
+        "version": "after",
+        "width": 800,
+        "text": "No perfect or close rhymes found for \u201corange\u201d. Try loosening the filters or searching for another word.",
+        "ornament": "none",
+        "height": 99.59375,
+        "font": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "overflow": false
+      }
+    ]
+  }
+}

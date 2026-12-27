@@ -1,0 +1,39 @@
+{
+  "assets": 286,
+  "unchanged": 278,
+  "changed": {
+    "index.html": {
+      "before": "b5c060d11252fed5a70e7bfdc2b602acacb3bfc722847c16e74994349efcab7b",
+      "after": "decb0a26fd11cde27735d7c6b348dd03403f7ba04ba6c9d523e1578285807bb5"
+    },
+    "api-shim.js": {
+      "before": "d7a0ddcd21f49102f1240d38b1e80a61672576ea0acb3f86605ce246f9002ecb",
+      "after": "f5a0da1a5ac3ef408ed1537282292a7f34e9b0327b63b5a45066d52f0e588efe"
+    },
+    "sw.js": {
+      "before": "62ea6e76df81054daa8f740158278805774f9a1668224f837c0f9925169b8ae1",
+      "after": "b864582a010eb0f5cef6e2a732681747d51c89789c38f2f64f14d5143991b284"
+    },
+    "app.js": {
+      "before": "052e2b32de7d09d647ae5d3e630127237d3db0c9bbd6fc573459ad51aa18d8af",
+      "after": "ea5dbdd50e566d02f57e7635576b75db4f2226d913cab11375b9d9d17015683b"
+    },
+    "phone/index.html": {
+      "before": "0977fb73080d2e0143632119a7d3602da7af6dc6f89dc2380f22bc59aa59fe6c",
+      "after": "af6362d13f04af5e98f655f6aaae4a60d9ffae24a1c3188839cf351a45487e64"
+    },
+    "phone/api-shim.js": {
+      "before": "6ca04f78dbe8f4b0a738368dafc4869f7a7ba14f7fbf6f68afe1fee8d8241340",
+      "after": "46b30123900b0ec23746fa7d1c44a30e181ff6860c2f57ce0d94622caebae7f5"
+    },
+    "phone/sw.js": {
+      "before": "972ed210912ab5274e33e0013b4c695541f69e9c104e5486dc054e16c8aed0cc",
+      "after": "66c8fe0d9fd0a722f37b9a74034528d94aab3b2e831192c05cef87c94539a501"
+    },
+    "phone/app.js": {
+      "before": "43f8d54d6c218581137c4f711f49727dd4cd79c29404dffb27420268dbb008b5",
+      "after": "1848cd83c7c3b7099992ce97519dff9bf8aa078013664cb5fdbeed0d500b9584"
+    }
+  },
+  "data_exact": true
+}

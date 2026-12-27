@@ -1,0 +1,2091 @@
+{
+  "baseline": "5b1ba36bbcbf5b9294a37a8d9a5448f5871161ad",
+  "cases": [
+    {
+      "format": "static",
+      "case": "orange:0",
+      "before": 0,
+      "after": 1,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "gorringe"
+      ],
+      "before_top20": [],
+      "after_top20": [
+        [
+          "gorringe",
+          100,
+          "Perfect",
+          2
+        ]
+      ]
+    },
+    {
+      "format": "static",
+      "case": "orange:24",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "gorringe"
+      ]
+    },
+    {
+      "format": "static",
+      "case": "orange:100",
+      "before": 895,
+      "after": 1634,
+      "added": 739,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 29,
+      "phrase_order_changed": 6,
+      "first_rank_changes": [
+        {
+          "word": "fall in",
+          "before": 59,
+          "after": 61
+        },
+        {
+          "word": "wall in",
+          "before": 60,
+          "after": 62
+        },
+        {
+          "word": "portrait",
+          "before": 61,
+          "after": 59
+        },
+        {
+          "word": "wallet",
+          "before": 62,
+          "after": 60
+        },
+        {
+          "word": "walk in",
+          "before": 260,
+          "after": 261
+        },
+        {
+          "word": "sporting",
+          "before": 261,
+          "after": 260
+        },
+        {
+          "word": "log in",
+          "before": 301,
+          "after": 304
+        },
+        {
+          "word": "fortunes",
+          "before": 302,
+          "after": 301
+        },
+        {
+          "word": "lawful",
+          "before": 303,
+          "after": 302
+        },
+        {
+          "word": "sorting",
+          "before": 304,
+          "after": 303
+        },
+        {
+          "word": "baubles",
+          "before": 367,
+          "after": 368
+        },
+        {
+          "word": "orchids",
+          "before": 368,
+          "after": 367
+        },
+        {
+          "word": "reinforcing",
+          "before": 671,
+          "after": 672
+        },
+        {
+          "word": "shortcut",
+          "before": 672,
+          "after": 673
+        },
+        {
+          "word": "lofting",
+          "before": 673,
+          "after": 674
+        },
+        {
+          "word": "congas",
+          "before": 674,
+          "after": 675
+        },
+        {
+          "word": "thronging",
+          "before": 675,
+          "after": 676
+        },
+        {
+          "word": "informant",
+          "before": 676,
+          "after": 677
+        },
+        {
+          "word": "austins",
+          "before": 677,
+          "after": 678
+        },
+        {
+          "word": "falseness",
+          "before": 678,
+          "after": 679
+        }
+      ],
+      "new_strict": [
+        "gorringe"
+      ],
+      "before_top20": [
+        [
+          "storage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "forage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "do porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "plain as porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "foreign",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "warren",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "pour in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "florin",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "sporran",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "bore in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "put store in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "lozenge",
+          51,
+          "Slant",
+          1
+        ],
+        [
+          "haulage",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "syringe",
+          48,
+          "Half rhyme",
+          1
+        ],
+        [
+          "ostrich",
+          49,
+          "Slant",
+          0
+        ],
+        [
+          "forest",
+          46,
+          "Slant",
+          0
+        ],
+        [
+          "moral",
+          46,
+          "Slant",
+          0
+        ],
+        [
+          "boring",
+          46,
+          "Slant",
+          0
+        ],
+        [
+          "forum",
+          46,
+          "Slant",
+          0
+        ]
+      ],
+      "after_top20": [
+        [
+          "gorringe",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "storage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "forage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "do porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "plain as porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "foreign",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "warren",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "pour in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "florin",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "sporran",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "bore in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "put store in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "college",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "knowledge",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "lozenge",
+          51,
+          "Slant",
+          1
+        ],
+        [
+          "cartridge",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "partridge",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "haulage",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "syringe",
+          48,
+          "Half rhyme",
+          1
+        ]
+      ]
+    },
+    {
+      "format": "static",
+      "case": "purple:0",
+      "before": 2,
+      "after": 5,
+      "added": 3,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "hirple",
+        "bepurple",
+        "impurple"
+      ],
+      "before_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ]
+      ],
+      "after_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "hirple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "bepurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "impurple",
+          100,
+          "Perfect",
+          2
+        ]
+      ]
+    },
+    {
+      "format": "static",
+      "case": "purple:24",
+      "before": 24,
+      "after": 27,
+      "added": 3,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 10,
+      "phrase_order_changed": 7,
+      "first_rank_changes": [
+        {
+          "word": "turn turtle",
+          "before": 14,
+          "after": 19
+        },
+        {
+          "word": "full circle",
+          "before": 15,
+          "after": 14
+        },
+        {
+          "word": "fertile as a turtle",
+          "before": 16,
+          "after": 24
+        },
+        {
+          "word": "straight as a circle",
+          "before": 17,
+          "after": 15
+        },
+        {
+          "word": "time is a flat circle",
+          "before": 18,
+          "after": 16
+        },
+        {
+          "word": "inner circle",
+          "before": 19,
+          "after": 17
+        },
+        {
+          "word": "swing round the circle",
+          "before": 20,
+          "after": 18
+        },
+        {
+          "word": "infertile",
+          "before": 21,
+          "after": 20
+        },
+        {
+          "word": "encircle",
+          "before": 22,
+          "after": 21
+        },
+        {
+          "word": "heterocercal",
+          "before": 24,
+          "after": 22
+        }
+      ],
+      "new_strict": [
+        "hirple",
+        "bepurple",
+        "impurple"
+      ],
+      "before_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "verbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "herbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "turtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "fertile",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "myrtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "burble",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "great-circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "hurtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "nonverbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "come full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "turn turtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "fertile as a turtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "straight as a circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "time is a flat circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "inner circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "swing round the circle",
+          87,
+          "Close",
+          1
+        ]
+      ],
+      "after_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "hirple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "bepurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "impurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "verbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "herbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "turtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "fertile",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "myrtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "burble",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "great-circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "hurtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "nonverbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "come full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "straight as a circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "time is a flat circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "inner circle",
+          87,
+          "Close",
+          1
+        ]
+      ]
+    },
+    {
+      "format": "static",
+      "case": "purple:100",
+      "before": 409,
+      "after": 412,
+      "added": 3,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 62,
+      "phrase_order_changed": 36,
+      "first_rank_changes": [
+        {
+          "word": "turn turtle",
+          "before": 14,
+          "after": 19
+        },
+        {
+          "word": "full circle",
+          "before": 15,
+          "after": 14
+        },
+        {
+          "word": "fertile as a turtle",
+          "before": 16,
+          "after": 24
+        },
+        {
+          "word": "straight as a circle",
+          "before": 17,
+          "after": 15
+        },
+        {
+          "word": "time is a flat circle",
+          "before": 18,
+          "after": 16
+        },
+        {
+          "word": "inner circle",
+          "before": 19,
+          "after": 17
+        },
+        {
+          "word": "swing round the circle",
+          "before": 20,
+          "after": 18
+        },
+        {
+          "word": "infertile",
+          "before": 21,
+          "after": 20
+        },
+        {
+          "word": "encircle",
+          "before": 22,
+          "after": 21
+        },
+        {
+          "word": "heterocercal",
+          "before": 24,
+          "after": 22
+        },
+        {
+          "word": "beautiful people",
+          "before": 81,
+          "after": 88
+        },
+        {
+          "word": "scruple",
+          "before": 82,
+          "after": 81
+        },
+        {
+          "word": "bad apple",
+          "before": 83,
+          "after": 82
+        },
+        {
+          "word": "hope springs eternal",
+          "before": 84,
+          "after": 83
+        },
+        {
+          "word": "hopple",
+          "before": 85,
+          "after": 84
+        },
+        {
+          "word": "disciple",
+          "before": 86,
+          "after": 85
+        },
+        {
+          "word": "quadruple",
+          "before": 88,
+          "after": 86
+        },
+        {
+          "word": "man of the people",
+          "before": 89,
+          "after": 90
+        },
+        {
+          "word": "wise apple",
+          "before": 90,
+          "after": 89
+        },
+        {
+          "word": "every barrel has a rotten apple",
+          "before": 94,
+          "after": 98
+        }
+      ],
+      "new_strict": [
+        "hirple",
+        "bepurple",
+        "impurple"
+      ]
+    },
+    {
+      "format": "static",
+      "case": "silver:0",
+      "before": 2,
+      "after": 2,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "silver:24",
+      "before": 21,
+      "after": 22,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "silver:100",
+      "before": 656,
+      "after": 657,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 24,
+      "phrase_order_changed": 18,
+      "first_rank_changes": [
+        {
+          "word": "distiller",
+          "before": 33,
+          "after": 40
+        },
+        {
+          "word": "too much water drowned the miller",
+          "before": 34,
+          "after": 33
+        },
+        {
+          "word": "silent killer",
+          "before": 35,
+          "after": 34
+        },
+        {
+          "word": "from post to pillar",
+          "before": 36,
+          "after": 35
+        },
+        {
+          "word": "drown the miller",
+          "before": 37,
+          "after": 36
+        },
+        {
+          "word": "cowboy killer",
+          "before": 38,
+          "after": 37
+        },
+        {
+          "word": "dusty miller",
+          "before": 39,
+          "after": 38
+        },
+        {
+          "word": "thrill killer",
+          "before": 40,
+          "after": 39
+        },
+        {
+          "word": "predictor",
+          "before": 276,
+          "after": 280
+        },
+        {
+          "word": "long finger",
+          "before": 279,
+          "after": 276
+        },
+        {
+          "word": "the finger",
+          "before": 280,
+          "after": 279
+        },
+        {
+          "word": "done like a dinner",
+          "before": 297,
+          "after": 300
+        },
+        {
+          "word": "pretty as a picture",
+          "before": 298,
+          "after": 297
+        },
+        {
+          "word": "what's wrong with this picture",
+          "before": 300,
+          "after": 298
+        },
+        {
+          "word": "all duck or no dinner",
+          "before": 309,
+          "after": 311
+        },
+        {
+          "word": "salvo",
+          "before": 311,
+          "after": 309
+        },
+        {
+          "word": "thinners",
+          "before": 559,
+          "after": 560
+        },
+        {
+          "word": "that figures",
+          "before": 560,
+          "after": 559
+        },
+        {
+          "word": "whimpered",
+          "before": 577,
+          "after": 580
+        },
+        {
+          "word": "green fingers",
+          "before": 578,
+          "after": 577
+        }
+      ],
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "month:0",
+      "before": 0,
+      "after": 0,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "month:24",
+      "before": 10,
+      "after": 10,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "month:100",
+      "before": 2326,
+      "after": 2326,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "forget:0",
+      "before": 98,
+      "after": 98,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "forget:24",
+      "before": 277,
+      "after": 277,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "forget:100",
+      "before": 3937,
+      "after": 3937,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "door hinge:0",
+      "before": 11,
+      "after": 11,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "door hinge:24",
+      "before": 25,
+      "after": 25,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "door hinge:100",
+      "before": 1889,
+      "after": 1890,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 91,
+      "phrase_order_changed": 60,
+      "first_rank_changes": [
+        {
+          "word": "see things",
+          "before": 181,
+          "after": 188
+        },
+        {
+          "word": "sick list",
+          "before": 182,
+          "after": 181
+        },
+        {
+          "word": "insist",
+          "before": 183,
+          "after": 182
+        },
+        {
+          "word": "small print",
+          "before": 184,
+          "after": 183
+        },
+        {
+          "word": "dick milk",
+          "before": 185,
+          "after": 184
+        },
+        {
+          "word": "all ears",
+          "before": 186,
+          "after": 185
+        },
+        {
+          "word": "god's gift",
+          "before": 187,
+          "after": 186
+        },
+        {
+          "word": "read lips",
+          "before": 188,
+          "after": 187
+        },
+        {
+          "word": "sit still",
+          "before": 196,
+          "after": 200
+        },
+        {
+          "word": "hot shit",
+          "before": 197,
+          "after": 196
+        },
+        {
+          "word": "cold fish",
+          "before": 198,
+          "after": 197
+        },
+        {
+          "word": "dead fish",
+          "before": 199,
+          "after": 198
+        },
+        {
+          "word": "go fish",
+          "before": 200,
+          "after": 199
+        },
+        {
+          "word": "on in years",
+          "before": 361,
+          "after": 376
+        },
+        {
+          "word": "one of those things",
+          "before": 362,
+          "after": 361
+        },
+        {
+          "word": "run a risk",
+          "before": 364,
+          "after": 362
+        },
+        {
+          "word": "you think",
+          "before": 368,
+          "after": 364
+        },
+        {
+          "word": "pissed",
+          "before": 369,
+          "after": 368
+        },
+        {
+          "word": "picks",
+          "before": 375,
+          "after": 369
+        },
+        {
+          "word": "springs",
+          "before": 376,
+          "after": 375
+        }
+      ],
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "never met:0",
+      "before": 100,
+      "after": 100,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "never met:24",
+      "before": 279,
+      "after": 279,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "static",
+      "case": "never met:100",
+      "before": 3939,
+      "after": 3939,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "orange:0",
+      "before": 0,
+      "after": 1,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "gorringe"
+      ],
+      "before_top20": [],
+      "after_top20": [
+        [
+          "gorringe",
+          100,
+          "Perfect",
+          2
+        ]
+      ]
+    },
+    {
+      "format": "phone/",
+      "case": "orange:24",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "gorringe"
+      ]
+    },
+    {
+      "format": "phone/",
+      "case": "orange:100",
+      "before": 895,
+      "after": 1634,
+      "added": 739,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "gorringe"
+      ],
+      "before_top20": [
+        [
+          "storage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "forage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "do porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "plain as porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "foreign",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "warren",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "pour in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "bore in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "florin",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "put store in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "sporran",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "lozenge",
+          51,
+          "Slant",
+          1
+        ],
+        [
+          "haulage",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "syringe",
+          48,
+          "Half rhyme",
+          1
+        ],
+        [
+          "ostrich",
+          49,
+          "Slant",
+          0
+        ],
+        [
+          "forest",
+          46,
+          "Slant",
+          0
+        ],
+        [
+          "moral",
+          46,
+          "Slant",
+          0
+        ],
+        [
+          "boring",
+          46,
+          "Slant",
+          0
+        ],
+        [
+          "forum",
+          46,
+          "Slant",
+          0
+        ]
+      ],
+      "after_top20": [
+        [
+          "gorringe",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "storage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "forage",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "do porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "plain as porridge",
+          87,
+          "Close",
+          0
+        ],
+        [
+          "foreign",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "warren",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "pour in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "bore in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "florin",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "put store in",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "sporran",
+          69,
+          "Subtractive",
+          0
+        ],
+        [
+          "college",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "knowledge",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "lozenge",
+          51,
+          "Slant",
+          1
+        ],
+        [
+          "cartridge",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "partridge",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "haulage",
+          51,
+          "Slant",
+          0
+        ],
+        [
+          "syringe",
+          48,
+          "Half rhyme",
+          1
+        ]
+      ]
+    },
+    {
+      "format": "phone/",
+      "case": "purple:0",
+      "before": 2,
+      "after": 5,
+      "added": 3,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "hirple",
+        "bepurple",
+        "impurple"
+      ],
+      "before_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ]
+      ],
+      "after_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "hirple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "bepurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "impurple",
+          100,
+          "Perfect",
+          2
+        ]
+      ]
+    },
+    {
+      "format": "phone/",
+      "case": "purple:24",
+      "before": 24,
+      "after": 27,
+      "added": 3,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "hirple",
+        "bepurple",
+        "impurple"
+      ],
+      "before_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "verbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "herbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "turtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "fertile",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "myrtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "burble",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "great-circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "hurtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "nonverbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "come full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "straight as a circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "time is a flat circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "inner circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "swing round the circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "turn turtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "fertile as a turtle",
+          87,
+          "Close",
+          1
+        ]
+      ],
+      "after_top20": [
+        [
+          "curple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "hirple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "bepurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "empurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "impurple",
+          100,
+          "Perfect",
+          2
+        ],
+        [
+          "verbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "herbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "turtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "fertile",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "myrtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "burble",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "great-circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "hurtle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "nonverbal",
+          89,
+          "Close",
+          1
+        ],
+        [
+          "come full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "full circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "straight as a circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "time is a flat circle",
+          87,
+          "Close",
+          1
+        ],
+        [
+          "inner circle",
+          87,
+          "Close",
+          1
+        ]
+      ]
+    },
+    {
+      "format": "phone/",
+      "case": "purple:100",
+      "before": 409,
+      "after": 412,
+      "added": 3,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": [
+        "hirple",
+        "bepurple",
+        "impurple"
+      ]
+    },
+    {
+      "format": "phone/",
+      "case": "silver:0",
+      "before": 2,
+      "after": 2,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "silver:24",
+      "before": 21,
+      "after": 22,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "silver:100",
+      "before": 656,
+      "after": 657,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "month:0",
+      "before": 0,
+      "after": 0,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "month:24",
+      "before": 10,
+      "after": 10,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "month:100",
+      "before": 2326,
+      "after": 2326,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "forget:0",
+      "before": 98,
+      "after": 98,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "forget:24",
+      "before": 272,
+      "after": 272,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "forget:100",
+      "before": 3937,
+      "after": 3937,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "door hinge:0",
+      "before": 11,
+      "after": 11,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "door hinge:24",
+      "before": 25,
+      "after": 25,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "door hinge:100",
+      "before": 1889,
+      "after": 1890,
+      "added": 1,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "never met:0",
+      "before": 100,
+      "after": 100,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "never met:24",
+      "before": 274,
+      "after": 274,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    },
+    {
+      "format": "phone/",
+      "case": "never met:100",
+      "before": 3939,
+      "after": 3939,
+      "added": 0,
+      "removed": [],
+      "changed": [],
+      "retained_order_changed": 0,
+      "phrase_order_changed": 0,
+      "new_strict": []
+    }
+  ]
+}

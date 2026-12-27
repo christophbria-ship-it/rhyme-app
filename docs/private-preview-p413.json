@@ -1,0 +1,21 @@
+{
+  "product_commit":"e513b95cc3bab9e521aaf293bca581dac3384253",
+  "pin":"preview/chris-p413-20261225",
+  "hosted_tests_run":51847431632,
+  "tests":{"core":529,"offline_browser":823,"server_browser":94,"worker":16,"total":1462,"stress":"passed"},
+  "previous_product_commit":"5bbcd3922e9e7a5c7cfd9fbb664078422248098a",
+  "site_source_commit":"ccc620ebae81f9c85f57b4f746f37504e25da6ce",
+  "site_version":9,
+  "site_url":"https://sound-similar-chris-preview.christophbria.chatgpt.site",
+  "published_at":"2026-12-25T21:39:27.494561Z",
+  "owner_only":true,
+  "assets":{"total":286,"changed":8,"unchanged":278},
+  "browser_upgrade_steps":20,
+  "browser_upgrade_failures":0,
+  "actual_filter_reopen_contexts":4,
+  "actual_browser_diagnostic_contexts":4,
+  "actual_browser_capture_searches":12,
+  "native_phone_verified":false,
+  "ai_origin_preflight":{"preview":204,"public":204,"unrelated":403,"model_call_performed":false},
+  "main_unchanged":"337dbdcb60e9bf35647c104a1053b53c0a4304b2"
+}

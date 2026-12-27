@@ -1,0 +1,108 @@
+{
+  "commit": "29be04c9a20fda4c6a436ec5c071dc5d9d6f6670",
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  },
+  "trial_count": 3,
+  "suites": {
+    "browser": {
+      "node_ids": [
+        "tests/test_static.py::test_copy_never_changes_rhyme_text_or_announces_stale_success_p294[]",
+        "tests/test_static.py::test_copy_never_changes_rhyme_text_or_announces_stale_success_p294[phone/]",
+        "tests/test_static.py::test_ai_line_copy_reports_actual_denial_and_exact_fallback_p294[]",
+        "tests/test_static.py::test_ai_line_copy_reports_actual_denial_and_exact_fallback_p294[phone/]",
+        "tests/test_static.py::test_vowel_echo_details_show_exact_evidence_not_exact_rhyme_p299[]",
+        "tests/test_static.py::test_vowel_echo_details_show_exact_evidence_not_exact_rhyme_p299[phone/]",
+        "tests/test_static.py::test_closed_definition_does_not_start_obsolete_base_lookup_p319[]",
+        "tests/test_static.py::test_closed_definition_does_not_start_obsolete_base_lookup_p319[phone/]",
+        "tests/test_static.py::test_reopened_definition_shares_pending_letter_and_finishes_p319[]",
+        "tests/test_static.py::test_reopened_definition_shares_pending_letter_and_finishes_p319[phone/]",
+        "tests/test_static.py::test_phone_end_rhyme_slider_cutoffs_match_wide_oracle_p322",
+        "tests/test_static.py::test_rhyme_flexibility_explains_non_end_focus_and_preserves_value_p322[]",
+        "tests/test_static.py::test_rhyme_flexibility_explains_non_end_focus_and_preserves_value_p322[phone/]",
+        "tests/test_static.py::test_lyric_alternative_labels_follow_selected_pronunciation_p323[]",
+        "tests/test_static.py::test_lyric_alternative_labels_follow_selected_pronunciation_p323[phone/]",
+        "tests/test_static.py::test_lyric_alternatives_clear_while_new_analysis_pending_p323[]",
+        "tests/test_static.py::test_lyric_alternatives_clear_while_new_analysis_pending_p323[phone/]",
+        "tests/test_static.py::test_obsolete_initial_personal_search_stops_before_engine_work_p324[]",
+        "tests/test_static.py::test_obsolete_initial_personal_search_stops_before_engine_work_p324[phone/]",
+        "tests/test_static.py::test_reviewed_function_word_pos_and_name_filter_p326[]",
+        "tests/test_static.py::test_reviewed_function_word_pos_and_name_filter_p326[phone/]",
+        "tests/test_static.py::test_grammatical_filter_coverage_and_disclosure_p327[]",
+        "tests/test_static.py::test_grammatical_filter_coverage_and_disclosure_p327[phone/]",
+        "tests/test_static.py::test_mixed_grammatical_senses_preserved_p328[]",
+        "tests/test_static.py::test_mixed_grammatical_senses_preserved_p328[phone/]"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "summary": "25 passed, 693 deselected in 86.82s (0:01:26)",
+          "sha256": "9a0d46dd6b1a382c73c5f565cd21880270b20f2c16dc99b01e3faad277158041",
+          "bytes": 126
+        },
+        {
+          "trial": 2,
+          "summary": "25 passed, 693 deselected in 78.44s (0:01:18)",
+          "sha256": "0deea898e67111c43250e5150c10c8c857dc87a17d779a881d9d8a2cb1d9f90e",
+          "bytes": 126
+        },
+        {
+          "trial": 3,
+          "summary": "25 passed, 693 deselected in 93.42s (0:01:33)",
+          "sha256": "0b743ffbd0cfe44d6dbc50617038df9722d01e5c3a8af8b4ddea2b00ae4a3b01",
+          "bytes": 126
+        }
+      ]
+    },
+    "build": {
+      "node_ids": [
+        "tests/test_static_test_build.py::test_static_build_surfaces_actual_subprocess_error_p334",
+        "tests/test_static_test_build.py::test_static_build_requires_actual_output_p334",
+        "tests/test_static_test_build.py::test_shared_static_build_failure_stops_once_p334",
+        "tests/test_static_test_build.py::test_diagnostics_bound_and_redact_url_p334",
+        "tests/test_wordnet_acquisition.py::test_wordnet_cached_archive_never_fetches_p335",
+        "tests/test_wordnet_acquisition.py::test_wordnet_transient_failures_then_atomic_verified_cache_p335",
+        "tests/test_wordnet_acquisition.py::test_wordnet_terminal_http_error_no_retry_p335[403]",
+        "tests/test_wordnet_acquisition.py::test_wordnet_terminal_http_error_no_retry_p335[404]",
+        "tests/test_wordnet_acquisition.py::test_wordnet_transient_exhaustion_no_partial_file_p335",
+        "tests/test_wordnet_acquisition.py::test_wordnet_integrity_failure_never_retry_or_publish_p335[same_size_wrong_digest]",
+        "tests/test_wordnet_acquisition.py::test_wordnet_integrity_failure_never_retry_or_publish_p335[too_long]",
+        "tests/test_wordnet_acquisition.py::test_wordnet_atomic_publish_failure_cleans_temporary_p335",
+        "tests/test_wordnet_acquisition.py::test_actual_uncached_build_evidence_p335"
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "summary": "13 passed in 0.96s",
+          "sha256": "5457c7691fb2eec58f3a79a1398f61e7814f0a87a44960f098f3ba7093208a6a",
+          "bytes": 99
+        },
+        {
+          "trial": 2,
+          "summary": "13 passed in 0.95s",
+          "sha256": "23946f135150d733473af745f97f5fb40da3b308746524982429bfd5e2cb7754",
+          "bytes": 99
+        },
+        {
+          "trial": 3,
+          "summary": "13 passed in 0.64s",
+          "sha256": "eb424d03a6e8a28df8058a414a85ccc113fad4e3e9a9650f5e4ba782b64120f6",
+          "bytes": 99
+        }
+      ]
+    }
+  },
+  "full_baseline": "full-regression-p336.json",
+  "historical_original_p328_cause_known": false,
+  "scope": "Selected corrected browser regressions and isolated static-build / verified WordNet acquisition regressions; not new human or physical device acceptance.",
+  "total_passed": 114
+}

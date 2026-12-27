@@ -1,0 +1,1926 @@
+{
+  "primary": [
+    {
+      "q": "door",
+      "pos": "prep",
+      "target": "before",
+      "before_count": 1212,
+      "after_count": 1212,
+      "before_sha256": "b78adac2a158cfd15abf3c3c67b8072a30392557c0788044c85d096068f55476",
+      "after_sha256": "b78adac2a158cfd15abf3c3c67b8072a30392557c0788044c85d096068f55476",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "before",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "near",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "N",
+            "IH1",
+            "R"
+          ]
+        ],
+        [
+          "across",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "K",
+            "R",
+            "AO1",
+            "S"
+          ]
+        ],
+        [
+          "beyond",
+          36,
+          "Slant",
+          0,
+          [
+            "B",
+            "IY2",
+            "AO1",
+            "N",
+            "D"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "door",
+      "pos": "conj",
+      "target": "before",
+      "before_count": 1212,
+      "after_count": 1212,
+      "before_sha256": "b78adac2a158cfd15abf3c3c67b8072a30392557c0788044c85d096068f55476",
+      "after_sha256": "b78adac2a158cfd15abf3c3c67b8072a30392557c0788044c85d096068f55476",
+      "before_filtered": [
+        [
+          "nor",
+          100,
+          "Perfect",
+          1,
+          [
+            "N",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AO1",
+            "Z"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "before",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "nor",
+          100,
+          "Perfect",
+          1,
+          [
+            "N",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AO1",
+            "Z"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "laughter",
+      "pos": "prep",
+      "target": "after",
+      "before_count": 612,
+      "after_count": 612,
+      "before_sha256": "11c280e013c63aa500357f2f8e2a597dc3b9f7cb542be259f13407bdde034ae0",
+      "after_sha256": "11c280e013c63aa500357f2f8e2a597dc3b9f7cb542be259f13407bdde034ae0",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "after",
+          100,
+          "Perfect",
+          2,
+          [
+            "AE1",
+            "F",
+            "T",
+            "ER0"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "laughter",
+      "pos": "conj",
+      "target": "after",
+      "before_count": 612,
+      "after_count": 612,
+      "before_sha256": "11c280e013c63aa500357f2f8e2a597dc3b9f7cb542be259f13407bdde034ae0",
+      "after_sha256": "11c280e013c63aa500357f2f8e2a597dc3b9f7cb542be259f13407bdde034ae0",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "after",
+          100,
+          "Perfect",
+          2,
+          [
+            "AE1",
+            "F",
+            "T",
+            "ER0"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "blue",
+      "pos": "prep",
+      "target": "through",
+      "before_count": 984,
+      "after_count": 984,
+      "before_sha256": "8b75735ddf48b10cb8eb948e9fc0b4b693e9c064bef8c73bef0b3b58f3b46d8b",
+      "after_sha256": "8b75735ddf48b10cb8eb948e9fc0b4b693e9c064bef8c73bef0b3b58f3b46d8b",
+      "before_filtered": [
+        [
+          "into",
+          100,
+          "Perfect",
+          1,
+          [
+            "IH0",
+            "N",
+            "T",
+            "UW1"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "through",
+          100,
+          "Perfect",
+          1,
+          [
+            "TH",
+            "R",
+            "UW1"
+          ]
+        ],
+        [
+          "into",
+          100,
+          "Perfect",
+          1,
+          [
+            "IH0",
+            "N",
+            "T",
+            "UW1"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "thunder",
+      "pos": "prep",
+      "target": "under",
+      "before_count": 555,
+      "after_count": 555,
+      "before_sha256": "17fe7bb63b142a3e2c000e34a7804bce392b04f532c129e5a6f2a6066e367d7c",
+      "after_sha256": "17fe7bb63b142a3e2c000e34a7804bce392b04f532c129e5a6f2a6066e367d7c",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "under",
+          100,
+          "Perfect",
+          2,
+          [
+            "AH1",
+            "N",
+            "D",
+            "ER0"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "thin",
+      "pos": "prep",
+      "target": "within",
+      "before_count": 1903,
+      "after_count": 1903,
+      "before_sha256": "ffd0ec142a356b57e604c8ce299245a45c429bd73c64e0ae0b6d6246872b56ec",
+      "after_sha256": "ffd0ec142a356b57e604c8ce299245a45c429bd73c64e0ae0b6d6246872b56ec",
+      "before_filtered": [
+        [
+          "since",
+          69,
+          "Additive",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ],
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ],
+        [
+          "until",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "within",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "IH0",
+            "DH",
+            "IH1",
+            "N"
+          ]
+        ],
+        [
+          "since",
+          69,
+          "Additive",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ],
+        [
+          "between",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "B",
+            "IH0",
+            "T",
+            "W",
+            "IY1",
+            "N"
+          ]
+        ],
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ],
+        [
+          "near",
+          37,
+          "Slant",
+          0,
+          [
+            "N",
+            "IH1",
+            "R"
+          ]
+        ],
+        [
+          "until",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "green",
+      "pos": "prep",
+      "target": "between",
+      "before_count": 1820,
+      "after_count": 1820,
+      "before_sha256": "44a28ad727ea6881a31a434c00900f3e1d5fed6d8db47938aecd2fca6c6a6dde",
+      "after_sha256": "44a28ad727ea6881a31a434c00900f3e1d5fed6d8db47938aecd2fca6c6a6dde",
+      "before_filtered": [
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "between",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "T",
+            "W",
+            "IY1",
+            "N"
+          ]
+        ],
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ],
+        [
+          "within",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "W",
+            "IH0",
+            "DH",
+            "IH1",
+            "N"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "clear",
+      "pos": "prep",
+      "target": "near",
+      "before_count": 1649,
+      "after_count": 1649,
+      "before_sha256": "83d9e045ca48e76ea136534a84eb9410844f4ea7e483b8d81a4102a268857d8e",
+      "after_sha256": "83d9e045ca48e76ea136534a84eb9410844f4ea7e483b8d81a4102a268857d8e",
+      "before_filtered": [
+        [
+          "until",
+          73,
+          "Family",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ],
+        [
+          "since",
+          36,
+          "Slant",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "near",
+          100,
+          "Perfect",
+          1,
+          [
+            "N",
+            "IH1",
+            "R"
+          ]
+        ],
+        [
+          "until",
+          73,
+          "Family",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ],
+        [
+          "before",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "since",
+          36,
+          "Slant",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ],
+        [
+          "within",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH0",
+            "DH",
+            "IH1",
+            "N"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "doubt",
+      "pos": "prep",
+      "target": "about",
+      "before_count": 957,
+      "after_count": 957,
+      "before_sha256": "7aea3923146d55d66f3cf4975121bb80a33a534b2ca7049782885645585b1520",
+      "after_sha256": "7aea3923146d55d66f3cf4975121bb80a33a534b2ca7049782885645585b1520",
+      "before_filtered": [
+        [
+          "without",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "IH0",
+            "TH",
+            "AW1",
+            "T"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "about",
+          100,
+          "Perfect",
+          1,
+          [
+            "AH0",
+            "B",
+            "AW1",
+            "T"
+          ]
+        ],
+        [
+          "without",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "IH0",
+            "TH",
+            "AW1",
+            "T"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "loss",
+      "pos": "prep",
+      "target": "across",
+      "before_count": 1261,
+      "after_count": 1261,
+      "before_sha256": "c05ab4e5c079282a8fbf4a0111e608490f21c56f5c53a4efad6200e6e4072204",
+      "after_sha256": "c05ab4e5c079282a8fbf4a0111e608490f21c56f5c53a4efad6200e6e4072204",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "across",
+          100,
+          "Perfect",
+          1,
+          [
+            "AH0",
+            "K",
+            "R",
+            "AO1",
+            "S"
+          ]
+        ],
+        [
+          "before",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "beyond",
+          36,
+          "Slant",
+          0,
+          [
+            "B",
+            "IY2",
+            "AO1",
+            "N",
+            "D"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "bond",
+      "pos": "prep",
+      "target": "beyond",
+      "before_count": 1423,
+      "after_count": 1423,
+      "before_sha256": "f1f45803ea1ce73970d34879569a1427eef192fb43cf5cea5915522c9ba29ed7",
+      "after_sha256": "f1f45803ea1ce73970d34879569a1427eef192fb43cf5cea5915522c9ba29ed7",
+      "before_filtered": [
+        [
+          "upon",
+          69,
+          "Subtractive",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "beyond",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "AA1",
+            "N",
+            "D"
+          ]
+        ],
+        [
+          "upon",
+          69,
+          "Subtractive",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "cut",
+      "pos": "conj",
+      "target": "but",
+      "before_count": 1476,
+      "after_count": 1476,
+      "before_sha256": "a2f1b97a165497fe5be932464e75be353f82a596d3976f50799dcb84f7bfd2fa",
+      "after_sha256": "a2f1b97a165497fe5be932464e75be353f82a596d3976f50799dcb84f7bfd2fa",
+      "before_filtered": [
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AH1",
+            "Z"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "but",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "AH1",
+            "T"
+          ]
+        ],
+        [
+          "yet",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "Y",
+            "EH1",
+            "T"
+          ]
+        ],
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AH1",
+            "Z"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "go",
+      "pos": "conj",
+      "target": "though",
+      "before_count": 1005,
+      "after_count": 1005,
+      "before_sha256": "6c036b40146d3e77c3e6be2334d6478e83015c086ca7e7f66cccaf06fa1fbcc6",
+      "after_sha256": "6c036b40146d3e77c3e6be2334d6478e83015c086ca7e7f66cccaf06fa1fbcc6",
+      "before_filtered": [
+        [
+          "although",
+          100,
+          "Perfect",
+          1,
+          [
+            "AO2",
+            "L",
+            "DH",
+            "OW1"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "though",
+          100,
+          "Perfect",
+          1,
+          [
+            "DH",
+            "OW1"
+          ]
+        ],
+        [
+          "although",
+          100,
+          "Perfect",
+          1,
+          [
+            "AO2",
+            "L",
+            "DH",
+            "OW1"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "mile",
+      "pos": "conj",
+      "target": "while",
+      "before_count": 1411,
+      "after_count": 1411,
+      "before_sha256": "08dd0585b00a08ee906bd53668974ca57fca973c669eb2df4e0b3cdca47b99c5",
+      "after_sha256": "08dd0585b00a08ee906bd53668974ca57fca973c669eb2df4e0b3cdca47b99c5",
+      "before_filtered": [
+        [
+          "until",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "while",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "AY1",
+            "L"
+          ]
+        ],
+        [
+          "until",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "forget",
+      "pos": "conj",
+      "target": "yet",
+      "before_count": 2007,
+      "after_count": 2007,
+      "before_sha256": "95378699cd742984506769f432263cae66eede8405d8d236998092aef8204d97",
+      "after_sha256": "95378699cd742984506769f432263cae66eede8405d8d236998092aef8204d97",
+      "before_filtered": [
+        [
+          "unless",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "L",
+            "EH1",
+            "S"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "yet",
+          100,
+          "Perfect",
+          1,
+          [
+            "Y",
+            "EH1",
+            "T"
+          ]
+        ],
+        [
+          "but",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "B",
+            "AH1",
+            "T"
+          ]
+        ],
+        [
+          "unless",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "L",
+            "EH1",
+            "S"
+          ]
+        ]
+      ]
+    }
+  ],
+  "phone/": [
+    {
+      "q": "door",
+      "pos": "prep",
+      "target": "before",
+      "before_count": 1212,
+      "after_count": 1212,
+      "before_sha256": "185146bfeb9fbad1e79feab047d7e6725c50cb9b2aec03316147e9d3e7a02d4e",
+      "after_sha256": "185146bfeb9fbad1e79feab047d7e6725c50cb9b2aec03316147e9d3e7a02d4e",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "before",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "near",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "N",
+            "IH1",
+            "R"
+          ]
+        ],
+        [
+          "across",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "K",
+            "R",
+            "AO1",
+            "S"
+          ]
+        ],
+        [
+          "beyond",
+          36,
+          "Slant",
+          0,
+          [
+            "B",
+            "IY2",
+            "AO1",
+            "N",
+            "D"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "door",
+      "pos": "conj",
+      "target": "before",
+      "before_count": 1212,
+      "after_count": 1212,
+      "before_sha256": "185146bfeb9fbad1e79feab047d7e6725c50cb9b2aec03316147e9d3e7a02d4e",
+      "after_sha256": "185146bfeb9fbad1e79feab047d7e6725c50cb9b2aec03316147e9d3e7a02d4e",
+      "before_filtered": [
+        [
+          "nor",
+          100,
+          "Perfect",
+          1,
+          [
+            "N",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AO1",
+            "Z"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "nor",
+          100,
+          "Perfect",
+          1,
+          [
+            "N",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "before",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AO1",
+            "Z"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "laughter",
+      "pos": "prep",
+      "target": "after",
+      "before_count": 612,
+      "after_count": 612,
+      "before_sha256": "84bbe4c02b7c378855a41569daa5d3f0c609e32cd606664d842af0e3be193704",
+      "after_sha256": "84bbe4c02b7c378855a41569daa5d3f0c609e32cd606664d842af0e3be193704",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "after",
+          100,
+          "Perfect",
+          2,
+          [
+            "AE1",
+            "F",
+            "T",
+            "ER0"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "laughter",
+      "pos": "conj",
+      "target": "after",
+      "before_count": 612,
+      "after_count": 612,
+      "before_sha256": "84bbe4c02b7c378855a41569daa5d3f0c609e32cd606664d842af0e3be193704",
+      "after_sha256": "84bbe4c02b7c378855a41569daa5d3f0c609e32cd606664d842af0e3be193704",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "after",
+          100,
+          "Perfect",
+          2,
+          [
+            "AE1",
+            "F",
+            "T",
+            "ER0"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "blue",
+      "pos": "prep",
+      "target": "through",
+      "before_count": 984,
+      "after_count": 984,
+      "before_sha256": "5b8b0bec1fa6d66be498e36a08c80dc6bc4e97016f3dfea30b14b64b277e2e8b",
+      "after_sha256": "5b8b0bec1fa6d66be498e36a08c80dc6bc4e97016f3dfea30b14b64b277e2e8b",
+      "before_filtered": [
+        [
+          "into",
+          100,
+          "Perfect",
+          1,
+          [
+            "IH0",
+            "N",
+            "T",
+            "UW1"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "through",
+          100,
+          "Perfect",
+          1,
+          [
+            "TH",
+            "R",
+            "UW1"
+          ]
+        ],
+        [
+          "into",
+          100,
+          "Perfect",
+          1,
+          [
+            "IH0",
+            "N",
+            "T",
+            "UW1"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "thunder",
+      "pos": "prep",
+      "target": "under",
+      "before_count": 555,
+      "after_count": 555,
+      "before_sha256": "db78891bb9b8327380d627763caa5f6257b3bc5a0a0146f0de3575c98834ee9a",
+      "after_sha256": "db78891bb9b8327380d627763caa5f6257b3bc5a0a0146f0de3575c98834ee9a",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "under",
+          100,
+          "Perfect",
+          2,
+          [
+            "AH1",
+            "N",
+            "D",
+            "ER0"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "thin",
+      "pos": "prep",
+      "target": "within",
+      "before_count": 1903,
+      "after_count": 1903,
+      "before_sha256": "648396b6e498d899da8957d608ab8b9d9f284f5e29a6626d7fd9c353d4a24b05",
+      "after_sha256": "648396b6e498d899da8957d608ab8b9d9f284f5e29a6626d7fd9c353d4a24b05",
+      "before_filtered": [
+        [
+          "since",
+          69,
+          "Additive",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ],
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ],
+        [
+          "until",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "within",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "IH0",
+            "DH",
+            "IH1",
+            "N"
+          ]
+        ],
+        [
+          "since",
+          69,
+          "Additive",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ],
+        [
+          "between",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "B",
+            "IH0",
+            "T",
+            "W",
+            "IY1",
+            "N"
+          ]
+        ],
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ],
+        [
+          "near",
+          37,
+          "Slant",
+          0,
+          [
+            "N",
+            "IH1",
+            "R"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ],
+        [
+          "until",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "green",
+      "pos": "prep",
+      "target": "between",
+      "before_count": 1820,
+      "after_count": 1820,
+      "before_sha256": "de450a53b2007a58e7cef6f60e8b91e9e7b10f6548bfb3b6f0141d89274eafdd",
+      "after_sha256": "de450a53b2007a58e7cef6f60e8b91e9e7b10f6548bfb3b6f0141d89274eafdd",
+      "before_filtered": [
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "between",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "T",
+            "W",
+            "IY1",
+            "N"
+          ]
+        ],
+        [
+          "upon",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ],
+        [
+          "within",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "W",
+            "IH0",
+            "DH",
+            "IH1",
+            "N"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "clear",
+      "pos": "prep",
+      "target": "near",
+      "before_count": 1649,
+      "after_count": 1649,
+      "before_sha256": "0567ce3519279b850db3cfbdc32da0fe0d206b2eea95e97ac8fb54b21c330260",
+      "after_sha256": "0567ce3519279b850db3cfbdc32da0fe0d206b2eea95e97ac8fb54b21c330260",
+      "before_filtered": [
+        [
+          "until",
+          73,
+          "Family",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ],
+        [
+          "since",
+          36,
+          "Slant",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "near",
+          100,
+          "Perfect",
+          1,
+          [
+            "N",
+            "IH1",
+            "R"
+          ]
+        ],
+        [
+          "until",
+          73,
+          "Family",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ],
+        [
+          "before",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "with",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH1",
+            "DH"
+          ]
+        ],
+        [
+          "since",
+          36,
+          "Slant",
+          0,
+          [
+            "S",
+            "IH1",
+            "N",
+            "S"
+          ]
+        ],
+        [
+          "within",
+          37,
+          "Slant",
+          0,
+          [
+            "W",
+            "IH0",
+            "DH",
+            "IH1",
+            "N"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "doubt",
+      "pos": "prep",
+      "target": "about",
+      "before_count": 957,
+      "after_count": 957,
+      "before_sha256": "dd3d4a005d29b4c184f12b106d0de493d735a8bb9295137a4eb318393453064e",
+      "after_sha256": "dd3d4a005d29b4c184f12b106d0de493d735a8bb9295137a4eb318393453064e",
+      "before_filtered": [
+        [
+          "without",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "IH0",
+            "TH",
+            "AW1",
+            "T"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "about",
+          100,
+          "Perfect",
+          1,
+          [
+            "AH0",
+            "B",
+            "AW1",
+            "T"
+          ]
+        ],
+        [
+          "without",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "IH0",
+            "TH",
+            "AW1",
+            "T"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "loss",
+      "pos": "prep",
+      "target": "across",
+      "before_count": 1261,
+      "after_count": 1261,
+      "before_sha256": "aacbc7bc90eaceee95c0f834b0582da3e9e7f8649b44718cda3e7a1219831e94",
+      "after_sha256": "aacbc7bc90eaceee95c0f834b0582da3e9e7f8649b44718cda3e7a1219831e94",
+      "before_filtered": [],
+      "after_filtered": [
+        [
+          "across",
+          100,
+          "Perfect",
+          1,
+          [
+            "AH0",
+            "K",
+            "R",
+            "AO1",
+            "S"
+          ]
+        ],
+        [
+          "before",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "F",
+            "AO1",
+            "R"
+          ]
+        ],
+        [
+          "beyond",
+          36,
+          "Slant",
+          0,
+          [
+            "B",
+            "IY2",
+            "AO1",
+            "N",
+            "D"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "bond",
+      "pos": "prep",
+      "target": "beyond",
+      "before_count": 1423,
+      "after_count": 1423,
+      "before_sha256": "447cca93fed2264ab710844b12585ed6b8f46857ed847ee528189f1f1208ba7d",
+      "after_sha256": "447cca93fed2264ab710844b12585ed6b8f46857ed847ee528189f1f1208ba7d",
+      "before_filtered": [
+        [
+          "upon",
+          69,
+          "Subtractive",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "beyond",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "IH0",
+            "AA1",
+            "N",
+            "D"
+          ]
+        ],
+        [
+          "upon",
+          69,
+          "Subtractive",
+          0,
+          [
+            "AH0",
+            "P",
+            "AA1",
+            "N"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "cut",
+      "pos": "conj",
+      "target": "but",
+      "before_count": 1476,
+      "after_count": 1476,
+      "before_sha256": "b639549275ebfccc062f8b4e5c82f162fb1cac3eca361ec8f077e7ad9f82d71d",
+      "after_sha256": "b639549275ebfccc062f8b4e5c82f162fb1cac3eca361ec8f077e7ad9f82d71d",
+      "before_filtered": [
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AH1",
+            "Z"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "but",
+          100,
+          "Perfect",
+          1,
+          [
+            "B",
+            "AH1",
+            "T"
+          ]
+        ],
+        [
+          "yet",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "Y",
+            "EH1",
+            "T"
+          ]
+        ],
+        [
+          "because",
+          37,
+          "Slant",
+          0,
+          [
+            "B",
+            "IH0",
+            "K",
+            "AH1",
+            "Z"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "go",
+      "pos": "conj",
+      "target": "though",
+      "before_count": 1005,
+      "after_count": 1005,
+      "before_sha256": "cb90e5c1b44f53b29e6d7bc1806b26462c41096a3d32d208ad9470c58e09d852",
+      "after_sha256": "cb90e5c1b44f53b29e6d7bc1806b26462c41096a3d32d208ad9470c58e09d852",
+      "before_filtered": [
+        [
+          "although",
+          100,
+          "Perfect",
+          1,
+          [
+            "AO2",
+            "L",
+            "DH",
+            "OW1"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "though",
+          100,
+          "Perfect",
+          1,
+          [
+            "DH",
+            "OW1"
+          ]
+        ],
+        [
+          "although",
+          100,
+          "Perfect",
+          1,
+          [
+            "AO2",
+            "L",
+            "DH",
+            "OW1"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "mile",
+      "pos": "conj",
+      "target": "while",
+      "before_count": 1411,
+      "after_count": 1411,
+      "before_sha256": "264889271b2fa45ef43a89401f7f947f5382b01f554819a3161b34b1fcd226d2",
+      "after_sha256": "264889271b2fa45ef43a89401f7f947f5382b01f554819a3161b34b1fcd226d2",
+      "before_filtered": [
+        [
+          "until",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "while",
+          100,
+          "Perfect",
+          1,
+          [
+            "W",
+            "AY1",
+            "L"
+          ]
+        ],
+        [
+          "until",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "AH0",
+            "N",
+            "T",
+            "IH1",
+            "L"
+          ]
+        ]
+      ]
+    },
+    {
+      "q": "forget",
+      "pos": "conj",
+      "target": "yet",
+      "before_count": 2007,
+      "after_count": 2007,
+      "before_sha256": "a2404d68611559b7a81bd24bfa8d1fd83cc6efbecc0bfca2e7fd611c7a7c4d1f",
+      "after_sha256": "a2404d68611559b7a81bd24bfa8d1fd83cc6efbecc0bfca2e7fd611c7a7c4d1f",
+      "before_filtered": [
+        [
+          "unless",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "L",
+            "EH1",
+            "S"
+          ]
+        ]
+      ],
+      "after_filtered": [
+        [
+          "yet",
+          100,
+          "Perfect",
+          1,
+          [
+            "Y",
+            "EH1",
+            "T"
+          ]
+        ],
+        [
+          "but",
+          48,
+          "Half rhyme",
+          0,
+          [
+            "B",
+            "AH1",
+            "T"
+          ]
+        ],
+        [
+          "unless",
+          37,
+          "Slant",
+          0,
+          [
+            "AH0",
+            "N",
+            "L",
+            "EH1",
+            "S"
+          ]
+        ]
+      ]
+    }
+  ]
+}

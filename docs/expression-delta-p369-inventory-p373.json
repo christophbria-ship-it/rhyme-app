@@ -1,0 +1,28 @@
+{
+  "parent": "284680da229f3f12d3a190dcb9a9eba3465b1648",
+  "candidate": "e6d828f887504ea130aa6ffb027046e1d21e5f49",
+  "formats": {
+    "primary": {
+      "before": 12515,
+      "after": 12516,
+      "before_sha256": "45e2918e33d3c3188ffe65756a88e227cd53a77b37a9cf001cf6005dcf777c63",
+      "after_sha256": "676e0828c35e6ac2dec818d5269b1d5a61b441c9b94eb3438d0ac21f432d9fc0",
+      "added": {
+        "question mark": "K W EH1 S CH AH0 N M AA1 R K"
+      },
+      "removed": {},
+      "changed": {}
+    },
+    "phone/": {
+      "before": 12515,
+      "after": 12516,
+      "before_sha256": "45e2918e33d3c3188ffe65756a88e227cd53a77b37a9cf001cf6005dcf777c63",
+      "after_sha256": "676e0828c35e6ac2dec818d5269b1d5a61b441c9b94eb3438d0ac21f432d9fc0",
+      "added": {
+        "question mark": "K W EH1 S CH AH0 N M AA1 R K"
+      },
+      "removed": {},
+      "changed": {}
+    }
+  }
+}

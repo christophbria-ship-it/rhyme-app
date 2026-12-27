@@ -1,0 +1,655 @@
+{
+  "parent": "02401a2ede6fab388b90896b0896b37d8dac1a0a",
+  "formats": {
+    "primary": {
+      "cases": 12,
+      "baseline_rows": 67947,
+      "candidate_rows": 67952,
+      "changed": [
+        {
+          "index": 2,
+          "before": 7104,
+          "after": 7105,
+          "added": [
+            {
+              "index": 3384,
+              "row": [
+                "unrivalled",
+                86,
+                88.78,
+                "Sustained vowel",
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "night",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46
+          },
+          "old_digest": "7b8f1ac0f467565dad570906ff5c832684ff51df322bb9129b097314872bbcea",
+          "new_digest": "85c9c333fd6a2175c8f295bbab21155f8b7c969ca3eeb161153bc1b9e5b54605"
+        },
+        {
+          "index": 88,
+          "before": 11618,
+          "after": 11620,
+          "added": [
+            {
+              "index": 1205,
+              "row": [
+                "dolled",
+                86,
+                92.294,
+                "Sustained vowel",
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 10812,
+              "row": [
+                "dolling",
+                86,
+                87.295,
+                "Sustained vowel",
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "IH0",
+                  "NG"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "IH0",
+                  "NG"
+                ],
+                2,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "d9c71348840375337e649197809fad544d4431d3d6c9545c99ff3fddf5d62d20",
+          "new_digest": "04a96f04aed3e29b587961411eaba9da3503d28f15e5b147c471733bad2db888"
+        },
+        {
+          "index": 93,
+          "before": 7085,
+          "after": 7086,
+          "added": [
+            {
+              "index": 3362,
+              "row": [
+                "unrivalled",
+                86,
+                88.78,
+                "Sustained vowel",
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ],
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "fire",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "old_digest": "9ef4a43e7d5790812f1304d4aba0c6d0edba7068c5ade5367542c4344c3d211d",
+          "new_digest": "808a80786130a6178f8b0e020912277ff5faa938e10933f32ee668fbe4323ad7"
+        },
+        {
+          "index": 100,
+          "before": 7104,
+          "after": 7105,
+          "added": [
+            {
+              "index": 3364,
+              "row": [
+                "unrivalled",
+                86,
+                88.78,
+                "Sustained vowel",
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "qxzqzq cat",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "readAs": "cat night"
+          },
+          "old_digest": "e7c48a846235288f4ced1c42e4f4ba232b18006d3253863222f9fe63f68d46ef",
+          "new_digest": "22a280a9142f00eafdf63a58172ea33305a7f1d14f872f5f5e9a0651f42c08e0"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 12,
+      "baseline_rows": 67947,
+      "candidate_rows": 67952,
+      "changed": [
+        {
+          "index": 2,
+          "before": 7104,
+          "after": 7105,
+          "added": [
+            {
+              "index": 3384,
+              "row": [
+                "unrivalled",
+                86,
+                88.78,
+                "Sustained vowel",
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "night",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46
+          },
+          "old_digest": "7b8f1ac0f467565dad570906ff5c832684ff51df322bb9129b097314872bbcea",
+          "new_digest": "85c9c333fd6a2175c8f295bbab21155f8b7c969ca3eeb161153bc1b9e5b54605"
+        },
+        {
+          "index": 88,
+          "before": 11618,
+          "after": 11620,
+          "added": [
+            {
+              "index": 1205,
+              "row": [
+                "dolled",
+                86,
+                92.294,
+                "Sustained vowel",
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "D"
+                ],
+                1,
+                0,
+                1,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            },
+            {
+              "index": 10812,
+              "row": [
+                "dolling",
+                86,
+                87.295,
+                "Sustained vowel",
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "IH0",
+                  "NG"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                [
+                  "D",
+                  "AA1",
+                  "L",
+                  "IH0",
+                  "NG"
+                ],
+                2,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "cot",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "accent": "Merged"
+          },
+          "old_digest": "d9c71348840375337e649197809fad544d4431d3d6c9545c99ff3fddf5d62d20",
+          "new_digest": "04a96f04aed3e29b587961411eaba9da3503d28f15e5b147c471733bad2db888"
+        },
+        {
+          "index": 93,
+          "before": 7085,
+          "after": 7086,
+          "added": [
+            {
+              "index": 3362,
+              "row": [
+                "unrivalled",
+                86,
+                88.78,
+                "Sustained vowel",
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ],
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "F",
+                  "AY1",
+                  "R"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "fire",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "pron": "1"
+          },
+          "old_digest": "9ef4a43e7d5790812f1304d4aba0c6d0edba7068c5ade5367542c4344c3d211d",
+          "new_digest": "808a80786130a6178f8b0e020912277ff5faa938e10933f32ee668fbe4323ad7"
+        },
+        {
+          "index": 100,
+          "before": 7104,
+          "after": 7105,
+          "added": [
+            {
+              "index": 3364,
+              "row": [
+                "unrivalled",
+                86,
+                88.78,
+                "Sustained vowel",
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                [
+                  "AH0",
+                  "N",
+                  "R",
+                  "AY1",
+                  "V",
+                  "AH0",
+                  "L",
+                  "D"
+                ],
+                3,
+                0,
+                0,
+                false,
+                "",
+                false,
+                false,
+                false,
+                false,
+                false,
+                "",
+                "",
+                [
+                  "K",
+                  "AE1",
+                  "T",
+                  "N",
+                  "AY1",
+                  "T"
+                ]
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "q": "qxzqzq cat",
+          "options": {
+            "focus": "Singing",
+            "kind": "All",
+            "range": 46,
+            "readAs": "cat night"
+          },
+          "old_digest": "e7c48a846235288f4ced1c42e4f4ba232b18006d3253863222f9fe63f68d46ef",
+          "new_digest": "22a280a9142f00eafdf63a58172ea33305a7f1d14f872f5f5e9a0651f42c08e0"
+        }
+      ]
+    }
+  }
+}

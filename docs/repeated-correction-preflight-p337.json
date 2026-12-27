@@ -1,0 +1,48 @@
+{
+  "origin": "https://github.com/christophbria-ship-it/rhyme-app.git",
+  "branch": "development/songwriter-acceptance-20261214",
+  "dirty": "",
+  "head": "29be04c9a20fda4c6a436ec5c071dc5d9d6f6670",
+  "tree": "a69fca2d9c6995871e93ce3af7c43430a9e5fd60",
+  "remote": {
+    "refs/heads/development/songwriter-acceptance-20261214": "29be04c9a20fda4c6a436ec5c071dc5d9d6f6670",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "identity_sha256": "62930a36807fa309022e7a68a6bcb3f363f74f2bb7d6ace5197665d2119e7fde",
+  "checked": 437,
+  "open": 72,
+  "queue": 231,
+  "requirement": "12.38 / 12.40",
+  "queue_action": "Review documented historical/current failures and verify repeated corrected regressions, preserving unresolved cause and adverse measurements; do not assert final acceptance.",
+  "open_target_ids": [
+    "12.38",
+    "12.40"
+  ],
+  "inspected": [
+    {
+      "path": "docs/full-regression-p336.json",
+      "tracked": true,
+      "bytes": 12345,
+      "sha256": "f92bc3454d27adf498c27eac73b6ee1fbc3e3eb67d5c7d5b854842056ebb4d09"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "tracked": true,
+      "bytes": 694235,
+      "sha256": "771d7a33c4cbfb370df17391a614f124042df8d6964c29f14424fc29d01871f0"
+    }
+  ],
+  "checks": {
+    "correct_repository": true,
+    "correct_branch": true,
+    "clean_checkout": true,
+    "exact_remote_development": true,
+    "unchanged_protected_refs": true,
+    "expected_head": true,
+    "checklist_identity": true,
+    "expected_queue": true,
+    "target_open": true,
+    "inspected_files_tracked": true
+  }
+}

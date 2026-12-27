@@ -1,0 +1,147 @@
+{
+  "as_of": "2026-12-25T09:33:06.149065+00:00",
+  "baseline_p309": "a664243",
+  "ref_heads": {
+    "refs/heads/development/songwriter-acceptance-20261214": "d02e2e62093e13b84259c385ff0e3dba03b1efa8",
+    "refs/heads/main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2",
+    "refs/heads/preview/chris-p199-20261224": "23d3c6f89ed4a6ef804c14033df16d912b19ae16"
+  },
+  "development_tree": "2b1379bf46c004186b56fd2f5256aa053c9df6ab",
+  "development_commits_since_p309": [
+    "86fb9b6a9f127f204c10d13deed8f4b31c863950",
+    "3d3e5d1a7efb0fe931228afe0c0fcdb44cf67474",
+    "540d15d709c5e36bc24ed0d3a6e3e435a5c75b3e",
+    "90cbddf5234ea97dbefb12d8a3cbd711cea2e168",
+    "c66c8753e5c681a2da056188adb2e990bbfeafe7",
+    "66e4a75c83be1e37dd896bd55cf1944e6004835a",
+    "a88acb8e3c09ceb82d06f74540fd3c7107992875",
+    "83490cf6f9f3176889ff05f417f6ecda8b2641fe",
+    "b454d5250a152d63eed3b8bb25ae20a8818f431a",
+    "c58aa98c28de74b3ee7f69390a73fb06a8405256",
+    "4a4d72ec93ca1776d3f4a7843f026d10707fe7ae",
+    "67a9782c8e79f3dacb2051edd521a0da12ae8662",
+    "2083d91af7f052e512a1fe4199d9bef6629e3786",
+    "0ca20a3fe98da45f5301e5ed8dc94f275d1652ca",
+    "3d0f141c7f8a239b6a2c6f961379b1a34eb6b9f8",
+    "b55a555d063d21558b3c2e242b0a3e97bfe558d2",
+    "8c8fbae99b761f4cacbf5f118338125a1976140f",
+    "d90d017c83e7b38745056bfa82bd21432907987e",
+    "d02e2e62093e13b84259c385ff0e3dba03b1efa8"
+  ],
+  "development_clean": true,
+  "preview_package_clean": true,
+  "workflow_paths_changed_since_p309": [],
+  "pages_workflow_identical_to_main": true,
+  "production_http": {
+    "/": [
+      {
+        "status": 200,
+        "version": "78a1848e0e27",
+        "sha256": "70fe9bf99990f790c56038de6abc4c96c64c2fbbeafff616ea4b8c23a3907189",
+        "bytes": 10681
+      },
+      {
+        "status": 200,
+        "version": "78a1848e0e27",
+        "sha256": "70fe9bf99990f790c56038de6abc4c96c64c2fbbeafff616ea4b8c23a3907189",
+        "bytes": 10681
+      },
+      {
+        "status": 200,
+        "version": "78a1848e0e27",
+        "sha256": "70fe9bf99990f790c56038de6abc4c96c64c2fbbeafff616ea4b8c23a3907189",
+        "bytes": 10681
+      }
+    ],
+    "phone/": [
+      {
+        "status": 200,
+        "version": "fbaa98febdc5",
+        "sha256": "d6a030652cac1d76be3c7028268b1b1f4e8269f42c423d767e8297a81ab7b337",
+        "bytes": 10724
+      },
+      {
+        "status": 200,
+        "version": "fbaa98febdc5",
+        "sha256": "d6a030652cac1d76be3c7028268b1b1f4e8269f42c423d767e8297a81ab7b337",
+        "bytes": 10724
+      },
+      {
+        "status": 200,
+        "version": "fbaa98febdc5",
+        "sha256": "d6a030652cac1d76be3c7028268b1b1f4e8269f42c423d767e8297a81ab7b337",
+        "bytes": 10724
+      }
+    ],
+    "sw.js": [
+      {
+        "status": 200,
+        "version": "78a1848e0e27",
+        "sha256": "1e4a583ffac2f05c547076b74d7e7950e0f4f4c4789d6c11008cd4b07d34369b",
+        "bytes": 4683
+      },
+      {
+        "status": 200,
+        "version": "78a1848e0e27",
+        "sha256": "1e4a583ffac2f05c547076b74d7e7950e0f4f4c4789d6c11008cd4b07d34369b",
+        "bytes": 4683
+      },
+      {
+        "status": 200,
+        "version": "78a1848e0e27",
+        "sha256": "1e4a583ffac2f05c547076b74d7e7950e0f4f4c4789d6c11008cd4b07d34369b",
+        "bytes": 4683
+      }
+    ],
+    "phone/sw.js": [
+      {
+        "status": 200,
+        "version": "fbaa98febdc5",
+        "sha256": "e9f0c48a73cca5d3fb3d7cf41188e82fa929fdcb1a8f1a696474f758f6ebd3e4",
+        "bytes": 3087
+      },
+      {
+        "status": 200,
+        "version": "fbaa98febdc5",
+        "sha256": "e9f0c48a73cca5d3fb3d7cf41188e82fa929fdcb1a8f1a696474f758f6ebd3e4",
+        "bytes": 3087
+      },
+      {
+        "status": 200,
+        "version": "fbaa98febdc5",
+        "sha256": "e9f0c48a73cca5d3fb3d7cf41188e82fa929fdcb1a8f1a696474f758f6ebd3e4",
+        "bytes": 3087
+      }
+    ]
+  },
+  "preview": {
+    "status": "active",
+    "role": "owner",
+    "access_mode": "custom",
+    "allowed_users": 1,
+    "allowed_groups": 0,
+    "allowed_editors": 0,
+    "external_visitors": 0,
+    "enabled_automations": 0,
+    "latest_version": 1,
+    "total_saved_versions": 1,
+    "source_commit": "5b0639ff58cec1258d9beb7d80f705d7ec5df04f",
+    "archive_files": 283,
+    "deployment": {
+      "status": "succeeded",
+      "type": "publish",
+      "updated_at": "2026-12-24T13:42:11.107843+00:00",
+      "version_matches": true
+    },
+    "metadata_updated": "2026-12-24T13:42:54.747303+00:00"
+  },
+  "main_workflow": [
+    {
+      "id": 49990510293,
+      "name": "Deploy static site to GitHub Pages",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "private_page_authenticated_content_rechecked": false
+}

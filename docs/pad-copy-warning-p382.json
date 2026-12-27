@@ -1,0 +1,56 @@
+{
+  "parent": "6980c86467ffd40a6401513e0489c4e37ea4f894",
+  "baseline": [
+    {
+      "scope": "primary",
+      "before": "Not saved. A different draft is saved on this device. Download these lyrics before reopening.",
+      "after": "Suno copy",
+      "transfer": null,
+      "copied": "Unsaved synthetic conflicting edit",
+      "persisted": "Newer synthetic draft",
+      "visible_value": "Unsaved synthetic conflicting edit",
+      "warning_remains": false
+    },
+    {
+      "scope": "phone/",
+      "before": "Not saved. A different draft is saved on this device. Download these lyrics before reopening.",
+      "after": "Suno copy",
+      "transfer": null,
+      "copied": "Unsaved synthetic conflicting edit",
+      "persisted": "Newer synthetic draft",
+      "visible_value": "Unsaved synthetic conflicting edit",
+      "warning_remains": false
+    }
+  ],
+  "candidate": [
+    {
+      "scope": "primary",
+      "before": "Not saved. A different draft is saved on this device. Download these lyrics before reopening.",
+      "after": "Not saved. A different draft is saved on this device. Download these lyrics before reopening.",
+      "transfer": "Suno copy",
+      "copied": "Unsaved synthetic conflicting edit",
+      "persisted": "Newer synthetic draft",
+      "visible_value": "Unsaved synthetic conflicting edit",
+      "warning_remains": true
+    },
+    {
+      "scope": "phone/",
+      "before": "Not saved. A different draft is saved on this device. Download these lyrics before reopening.",
+      "after": "Not saved. A different draft is saved on this device. Download these lyrics before reopening.",
+      "transfer": "Suno copy",
+      "copied": "Unsaved synthetic conflicting edit",
+      "persisted": "Newer synthetic draft",
+      "visible_value": "Unsaved synthetic conflicting edit",
+      "warning_remains": true
+    }
+  ],
+  "changed_assets": [
+    "app.js",
+    "index.html",
+    "phone/app.js",
+    "phone/index.html",
+    "phone/sw.js",
+    "sw.js"
+  ],
+  "data_assets_unchanged_per_format": 121
+}

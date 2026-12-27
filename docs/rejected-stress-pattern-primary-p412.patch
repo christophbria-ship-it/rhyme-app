@@ -1,0 +1,20 @@
+diff --git a/static/sounds.js b/static/sounds.js
+index 9be9c5d..3f7dd65 100644
+--- a/static/sounds.js
++++ b/static/sounds.js
+@@ -196,7 +196,14 @@ window.SoundSearch = (() => {
+     for (const x of p) if (/\d/.test(x)) out += x.at(-1);
+     return out;
+   };
+-  const pattern = (p) => stress(p).replaceAll("2", "1");
++  const pattern = (p) => {
++    let out = "";
++    for (const x of p) if (/\d/.test(x)) {
++      const last = x.at(-1);
++      out += last === "2" ? "1" : last;
++    }
++    return out;
++  };
+   const accents = {
+     Nonrhotic: (p) =>
+       p

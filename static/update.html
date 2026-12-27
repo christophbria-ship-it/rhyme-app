@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check for app updates</title>
+<style>
+:root { font: 1rem/1.55 system-ui,sans-serif; color: #56361e; background:#ede3d2; }
+main { max-width: 36rem; margin: 2rem auto; padding: 1.25rem; }
+h1 { line-height: 1.25; }
+button, a { font: inherit; color: inherit; }
+button, .open { display:inline-block; border:1px solid #725233; border-radius:.65rem; padding:.75rem 1rem; min-height:44px; background:#e3c9a5; box-sizing:border-box; }
+.open { text-decoration:none; margin-top:1rem; }
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible{outline:3px solid #56361e;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Check for app updates</h1>
+<p>This checks the installed offline app against the current online version. It does not clear your lyrics, word bank, settings or offline data. Save any unfinished edits before reopening the app.</p>
+<button type="button" id="check">Check again</button>
+<p id="status" role="status" aria-live="polite">Checking online for the latest version…</p>
+<a class="open" id="open" href="./" hidden>Open the updated app</a>
+<p><a href="./">Return to the app without updating</a></p>
+</main>
+<script>
+(() => {
+  const button = document.querySelector("#check"), status = document.querySelector("#status"), open = document.querySelector("#open");
+  const scope = new URL("./", location.href).href;
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  let busy = false;
+  function readVersion(worker) {
+    if (!worker || worker.state !== "activated") return Promise.resolve(null);
+    return new Promise(resolve => {
+      let timer;
+      const finish = value => {
+        clearTimeout(timer);
+        navigator.serviceWorker.removeEventListener("message", receive);
+        resolve(value);
+      };
+      const receive = event => {
+        if (event.source === worker && typeof event.data?.version === "string") finish(event.data.version);
+      };
+      navigator.serviceWorker.addEventListener("message", receive);
+      timer = setTimeout(() => finish(null), 1500);
+      try { worker.postMessage("version"); } catch (_) { finish(null); }
+    });
+  }
+  async function check() {
+    if (busy) return;
+    busy = true;
+    open.hidden = true;
+    button.disabled = true;
+    status.textContent = "Checking online for the latest version…";
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 30000);
+    try {
+      if (!("serviceWorker" in navigator)) throw Error("Offline app updates are unavailable in this browser.");
+      const response = await fetch(new URL("sw.js", scope), {cache:"no-store", signal:controller.signal});
+      if (!response.ok) throw Error("The current version could not be downloaded (HTTP " + response.status + ").");
+      const expected = (await response.text()).match(/const VERSION = "([a-f0-9]{12})";/)?.[1];
+      if (!expected) throw Error("The server did not return a valid app version. Check that you are signed in.");
+      const registration = await navigator.serviceWorker.getRegistration(scope);
+      if (!registration || registration.scope !== scope) {
+        status.textContent = "No older offline app is installed in this view. Open the app to load version " + expected + ".";
+        open.textContent = "Open the current app";
+        open.hidden = false;
+        return;
+      }
+      let active = await readVersion(registration.active);
+      const previous = active;
+      if (active !== expected) {
+        status.textContent = "Downloading version " + expected + ". Keep this page open; a slow connection may take a few minutes.";
+        // Browser update jobs bypass the old service worker. The installer
+        // verifies and reuses data, activating only after all core files pass.
+        const update = registration.update();
+        let failure;
+        update.catch(error => { failure = error; });
+        const until = Date.now() + 300000;
+        while (Date.now() < until && active !== expected) {
+          if (failure) throw Error("The browser could not install the update. Check your connection and try again.");
+          await sleep(400);
+          active = await readVersion(registration.active);
+        }
+        if (active !== expected) throw Error("The update has not finished. The existing offline app and saved work have not been cleared. Try again while online.");
+      }
+      status.textContent = (previous === expected ? "The app is already up to date. " : "Update installed successfully. ") + "Version " + expected + ".";
+      open.textContent = "Open the updated app";
+      open.hidden = false;
+    } catch (error) {
+      status.textContent = error.name === "AbortError" || error instanceof TypeError ? "Could not reach the app server. Check your connection and try again. Your existing app and saved work were not cleared." : error.message;
+    } finally {
+      clearTimeout(deadline);
+      busy = false;
+      button.disabled = false;
+    }
+  }
+  button.addEventListener("click", check);
+  check();
+})();
+</script>
+</body>
+</html>

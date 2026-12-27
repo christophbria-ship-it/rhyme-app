@@ -1,0 +1,1404 @@
+{
+  "baseline": {
+    "comparisons": [
+      {
+        "trial": 1,
+        "control_differences": [
+          {
+            "id": "focusSound",
+            "primary": {
+              "id": "focusSound",
+              "tag": "SELECT",
+              "type": "select-one",
+              "role": null,
+              "label": null,
+              "name": null,
+              "options": [
+                [
+                  "End rhyme",
+                  "End rhyme"
+                ],
+                [
+                  "Singing",
+                  "Singing \u00b7 sustained vowel"
+                ],
+                [
+                  "Pararhyme",
+                  "Pararhyme \u00b7 same consonant frame"
+                ],
+                [
+                  "Beginning",
+                  "Beginning"
+                ],
+                [
+                  "Opening vowel",
+                  "Opening through first vowel"
+                ],
+                [
+                  "First syllable",
+                  "First syllable (estimated)"
+                ],
+                [
+                  "Alliteration",
+                  "Alliteration"
+                ],
+                [
+                  "Assonance",
+                  "Assonance"
+                ],
+                [
+                  "Vowel echoes",
+                  "Vowel echoes"
+                ],
+                [
+                  "Consonance",
+                  "Consonance"
+                ],
+                [
+                  "Embedded",
+                  "Embedded"
+                ]
+              ],
+              "checked": null
+            },
+            "phone": {
+              "id": "focusSound",
+              "tag": "SELECT",
+              "type": "select-one",
+              "role": null,
+              "label": null,
+              "name": null,
+              "options": [
+                [
+                  "End rhyme",
+                  "End rhyme"
+                ],
+                [
+                  "Singing",
+                  "Singing \u00b7 sustained vowel"
+                ],
+                [
+                  "Pararhyme",
+                  "Pararhyme \u00b7 same consonant frame"
+                ],
+                [
+                  "Beginning",
+                  "Beginning"
+                ],
+                [
+                  "Alliteration",
+                  "Alliteration"
+                ],
+                [
+                  "Assonance",
+                  "Assonance"
+                ],
+                [
+                  "Consonance",
+                  "Consonance"
+                ],
+                [
+                  "Embedded",
+                  "Embedded"
+                ]
+              ],
+              "checked": null
+            }
+          }
+        ],
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-phrase",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-numeric",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-unknown",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-names",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-held-related",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "verify",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-grief",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-love",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "suggest-typo",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-plain",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-syllables",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-theme",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-invalid",
+            "status_equal": true,
+            "value_equal": true
+          }
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "scope": "primary",
+        "trial": 1,
+        "control_count": 80,
+        "control_sha256": "a57e5c49f832722aa124a01c22befca717c1d14ff19d5420c3dd70072ef360a2",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "trial": 1,
+        "control_count": 80,
+        "control_sha256": "91ad35db592e7892cb080b4c11cc86a1888e0842a7a0e91b90f8bd80d8548b21",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      }
+    ]
+  },
+  "final": {
+    "comparisons": [
+      {
+        "trial": 1,
+        "control_differences": [],
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-phrase",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-numeric",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-unknown",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-names",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-held-related",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "verify",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-grief",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-love",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "suggest-typo",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-plain",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-syllables",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-theme",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-invalid",
+            "status_equal": true,
+            "value_equal": true
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "control_differences": [],
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-phrase",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-numeric",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-unknown",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-names",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-held-related",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "verify",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-grief",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-love",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "suggest-typo",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-plain",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-syllables",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-theme",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-invalid",
+            "status_equal": true,
+            "value_equal": true
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "control_differences": [],
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-phrase",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-numeric",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "analyze-unknown",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-names",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-held-related",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "line-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "verify",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-basic",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-held",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rank-invalid",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-grief",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "related-love",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "suggest-typo",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-plain",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-syllables",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-theme",
+            "status_equal": true,
+            "value_equal": true
+          },
+          {
+            "name": "rhymes-invalid",
+            "status_equal": true,
+            "value_equal": true
+          }
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "scope": "primary",
+        "trial": 1,
+        "control_count": 80,
+        "control_sha256": "a57e5c49f832722aa124a01c22befca717c1d14ff19d5420c3dd70072ef360a2",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "trial": 1,
+        "control_count": 80,
+        "control_sha256": "a57e5c49f832722aa124a01c22befca717c1d14ff19d5420c3dd70072ef360a2",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      },
+      {
+        "scope": "primary",
+        "trial": 2,
+        "control_count": 80,
+        "control_sha256": "a57e5c49f832722aa124a01c22befca717c1d14ff19d5420c3dd70072ef360a2",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "trial": 2,
+        "control_count": 80,
+        "control_sha256": "a57e5c49f832722aa124a01c22befca717c1d14ff19d5420c3dd70072ef360a2",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      },
+      {
+        "scope": "primary",
+        "trial": 3,
+        "control_count": 80,
+        "control_sha256": "a57e5c49f832722aa124a01c22befca717c1d14ff19d5420c3dd70072ef360a2",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      },
+      {
+        "scope": "phone/",
+        "trial": 3,
+        "control_count": 80,
+        "control_sha256": "a57e5c49f832722aa124a01c22befca717c1d14ff19d5420c3dd70072ef360a2",
+        "api": [
+          {
+            "name": "analyze-basic",
+            "status": 200,
+            "value_sha256": "2e28e4d981654ab0034f293687ad62887142b8194f6fcbf7b60e34d8e2efc17a"
+          },
+          {
+            "name": "analyze-phrase",
+            "status": 200,
+            "value_sha256": "c3fe9e7c900f85a388ff768473687d4309a784610c9fd5bac630352a7efc5959"
+          },
+          {
+            "name": "analyze-held",
+            "status": 200,
+            "value_sha256": "2895035465c4271e23afd1115c255d41a3bc5d741cabf46b56ef2e8137ec973d"
+          },
+          {
+            "name": "analyze-numeric",
+            "status": 200,
+            "value_sha256": "2349723c9f41732b0da190a1a7c78e6bf2b7c40e02895466bf31b66bbc6ff0d3"
+          },
+          {
+            "name": "analyze-unknown",
+            "status": 200,
+            "value_sha256": "4b4526bbc7797b78e53409c4eff1c7948bdc465f069dbef7c5423f70353040fe"
+          },
+          {
+            "name": "line-basic",
+            "status": 200,
+            "value_sha256": "adbd95c238204e8907fe2a7a070a332c549e25f2a76d42d7aa7b3eecb599f6fd"
+          },
+          {
+            "name": "line-names",
+            "status": 200,
+            "value_sha256": "d36a06c2d79d43950328b79317607c5320fb3148dafb22cce43683ca8e2c1335"
+          },
+          {
+            "name": "line-held-related",
+            "status": 200,
+            "value_sha256": "607be03905dae1a80e7e0d78bf0f790cf42a275c0b5a3e41caa7d698a66948a0"
+          },
+          {
+            "name": "line-invalid",
+            "status": 400,
+            "value_sha256": "9d58b882865af972ba9462b236f14ef6f8414c9fd2cbb356c69d4c7acf356fe0"
+          },
+          {
+            "name": "verify",
+            "status": 200,
+            "value_sha256": "ddb72be691835a83f07d99fd8e865b09967bf2ea61ee013f59caffbc7c6bf5ff"
+          },
+          {
+            "name": "rank-basic",
+            "status": 200,
+            "value_sha256": "8904e1b30dc6d321e8f11f38dcdfd82cff435cefe53aa98a3c8fd6f8e7f626ee"
+          },
+          {
+            "name": "rank-held",
+            "status": 200,
+            "value_sha256": "a02c1d87440a406b2de28cf3aa60e3375d602943b22b56ee248d89aff4bf6ebd"
+          },
+          {
+            "name": "rank-invalid",
+            "status": 400,
+            "value_sha256": "4276a0babca7c1d2706bd459f7c50bfece86446722a97626b400eec7ad3af617"
+          },
+          {
+            "name": "related-grief",
+            "status": 200,
+            "value_sha256": "03b52a102c5ba984860766307a4a32507779d7128c0eeb1ad86f3b0c621c60ba"
+          },
+          {
+            "name": "related-love",
+            "status": 200,
+            "value_sha256": "38490e29c09582e31142e680129dbddb91012a9ae746d0309dd62265951ebb8a"
+          },
+          {
+            "name": "suggest-typo",
+            "status": 200,
+            "value_sha256": "21168f1a8cdf4733d1ee04c4a40553b7572b4edca586f9b7a7834489a1168e2d"
+          },
+          {
+            "name": "rhymes-plain",
+            "status": 200,
+            "value_sha256": "3ffe708786e1cf9a2a4493de71b0df36616c5a06f02b3e537e0410f90700c425"
+          },
+          {
+            "name": "rhymes-syllables",
+            "status": 200,
+            "value_sha256": "2a7eb3878bb2ffe86b77a80c2728a05d6c247b917d9e492da2c2567ea71f40cc"
+          },
+          {
+            "name": "rhymes-theme",
+            "status": 200,
+            "value_sha256": "f3346c3c725ba9e820bd772dc820f005f4d734aeaafe1176f7dd86b29c21eda0"
+          },
+          {
+            "name": "rhymes-invalid",
+            "status": 400,
+            "value_sha256": "e24c4f14cbe18df8df64c3bf9fc92a22f8777c6220d1cdc2c9780d13cd56f74f"
+          }
+        ]
+      }
+    ]
+  }
+}

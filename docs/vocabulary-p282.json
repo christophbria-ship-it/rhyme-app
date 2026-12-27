@@ -1,0 +1,249 @@
+[
+  {
+    "word": "ecommerce",
+    "prior": [
+      "IY2 K AH0 M ER1 S"
+    ],
+    "phones": [
+      "IY2 K AA1 M ER0 S"
+    ],
+    "freq": 3.3,
+    "url": "https://dictionary.cambridge.org/dictionary/english/e-commerce"
+  },
+  {
+    "word": "esport",
+    "prior": [
+      "EH1 S P ER0 T"
+    ],
+    "phones": [
+      "IY1 S P AO2 R T"
+    ],
+    "freq": 2.05,
+    "url": "https://www.merriam-webster.com/dictionary/esports"
+  },
+  {
+    "word": "esports",
+    "prior": [
+      "EH1 S P ER0 T S"
+    ],
+    "phones": [
+      "IY1 S P AO2 R T S"
+    ],
+    "freq": 3.21,
+    "url": "https://www.merriam-webster.com/dictionary/esports"
+  },
+  {
+    "word": "coronavirus",
+    "prior": [
+      "K AO2 R AH0 N AA1 V AH0 S ER0"
+    ],
+    "phones": [
+      "K AH0 R OW1 N AH0 V AY2 R AH0 S"
+    ],
+    "freq": 3.22,
+    "url": "https://www.merriam-webster.com/dictionary/coronavirus"
+  },
+  {
+    "word": "customization",
+    "prior": [
+      "K AH2 S T AH0 M AH0 Z EY1 SH AH0 N"
+    ],
+    "phones": [
+      "K AH2 S T AH0 M AH0 Z EY1 SH AH0 N"
+    ],
+    "freq": 3.25,
+    "url": "https://www.merriam-webster.com/dictionary/customization"
+  },
+  {
+    "word": "backstory",
+    "prior": [
+      "B AE1 K S T AO2 R IY0"
+    ],
+    "phones": [
+      "B AE1 K S T AO2 R IY0"
+    ],
+    "freq": 3.14,
+    "url": "https://www.merriam-webster.com/dictionary/backstory"
+  },
+  {
+    "word": "bodybuilding",
+    "prior": [
+      "B AA1 D IY0 B AH2 D AH0 S"
+    ],
+    "phones": [
+      "B AA1 D IY0 B IH2 L D IH0 NG"
+    ],
+    "freq": 3.14,
+    "url": "https://www.merriam-webster.com/dictionary/bodybuilding"
+  },
+  {
+    "word": "bachelorette",
+    "prior": [
+      "B AE1 K AH0 L EH2 T ER0"
+    ],
+    "phones": [
+      "B AE2 CH L AH0 R EH1 T",
+      "B AE2 CH AH0 L AH0 R EH1 T"
+    ],
+    "freq": 3.18,
+    "url": "https://www.merriam-webster.com/dictionary/bachelorette"
+  },
+  {
+    "word": "codex",
+    "prior": [
+      "K OW1 D AH0 K S"
+    ],
+    "phones": [
+      "K OW1 D EH2 K S"
+    ],
+    "freq": 3.18,
+    "url": "https://www.merriam-webster.com/dictionary/codex"
+  },
+  {
+    "word": "offside",
+    "prior": [
+      "AO1 F S AY2 D"
+    ],
+    "phones": [
+      "AA2 F S AY1 D"
+    ],
+    "freq": 3.24,
+    "url": "https://dictionary.cambridge.org/dictionary/english/offside"
+  },
+  {
+    "word": "relegation",
+    "prior": [
+      "R EH2 L AH0 G EY1 SH AH0 N"
+    ],
+    "phones": [
+      "R EH2 L AH0 G EY1 SH AH0 N"
+    ],
+    "freq": 3.43,
+    "url": "https://www.merriam-webster.com/dictionary/relegate"
+  },
+  {
+    "word": "batsman",
+    "prior": [
+      "B AE1 T S M AH0 N"
+    ],
+    "phones": [
+      "B AE1 T S M AH0 N"
+    ],
+    "freq": 3.4,
+    "url": "https://www.merriam-webster.com/dictionary/batsman"
+  },
+  {
+    "word": "kart",
+    "prior": [
+      "K AA1 R T"
+    ],
+    "phones": [
+      "K AA1 R T"
+    ],
+    "freq": 3.29,
+    "url": "https://www.merriam-webster.com/dictionary/kart"
+  },
+  {
+    "word": "smackdown",
+    "prior": [
+      "S M AE1 K D AW2 N"
+    ],
+    "phones": [
+      "S M AE1 K D AW2 N"
+    ],
+    "freq": 3.31,
+    "url": "https://www.merriam-webster.com/dictionary/smackdown"
+  },
+  {
+    "word": "girly",
+    "prior": [
+      "G ER1 L IY0"
+    ],
+    "phones": [
+      "G ER1 L IY0"
+    ],
+    "freq": 3.23,
+    "url": "https://www.merriam-webster.com/dictionary/girly"
+  },
+  {
+    "word": "selector",
+    "prior": [
+      "S AH0 L EH1 K T ER0"
+    ],
+    "phones": [
+      "S AH0 L EH1 K T ER0"
+    ],
+    "freq": 3.17,
+    "url": "https://dictionary.cambridge.org/dictionary/english/selector"
+  },
+  {
+    "word": "aunty",
+    "prior": [
+      "AO1 N T IY0"
+    ],
+    "phones": [
+      "AE1 N T IY0",
+      "AO1 N T IY0"
+    ],
+    "freq": 3.16,
+    "url": "https://www.merriam-webster.com/dictionary/aunty"
+  },
+  {
+    "word": "turd",
+    "prior": [
+      "T ER1 D"
+    ],
+    "phones": [
+      "T ER1 D"
+    ],
+    "freq": 3.15,
+    "url": "https://www.merriam-webster.com/dictionary/turd"
+  },
+  {
+    "word": "cookery",
+    "prior": [
+      "K UH1 K ER0 IY0"
+    ],
+    "phones": [
+      "K UH1 K AH0 R IY0",
+      "K UH1 K R IY0"
+    ],
+    "freq": 3.12,
+    "url": "https://www.merriam-webster.com/dictionary/cookery"
+  },
+  {
+    "word": "spelt",
+    "prior": [
+      "S P EH1 L T"
+    ],
+    "phones": [
+      "S P EH1 L T"
+    ],
+    "freq": 3.18,
+    "url": "https://dictionary.cambridge.org/dictionary/english/spelt"
+  },
+  {
+    "word": "motorsport",
+    "prior": [
+      "M OW1 T ER0 S P AO2 R T"
+    ],
+    "phones": [
+      "M OW1 T ER0 S P AO0 R T"
+    ],
+    "freq": 3.17,
+    "url": "https://dictionary.cambridge.org/dictionary/english/motorsport"
+  },
+  {
+    "word": "chakra",
+    "prior": [
+      "K AA1 K R AH0"
+    ],
+    "phones": [
+      "CH AA1 K R AH0",
+      "SH AA1 K R AH0",
+      "CH AH1 K R AH0"
+    ],
+    "freq": 3.17,
+    "url": "https://www.merriam-webster.com/dictionary/chakra"
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "total_words": 251515,
+  "unchanged_records": 251508,
+  "unchanged_index_fields": [
+    "words",
+    "idx",
+    "suffix",
+    "assonsig"
+  ],
+  "changed": [
+    {
+      "word": "although",
+      "before": [],
+      "after": [
+        "conj"
+      ],
+      "readings": [
+        "AO2 L DH OW1"
+      ],
+      "frequency": 5.3
+    },
+    {
+      "word": "great-circle",
+      "before": [],
+      "after": [
+        "adj"
+      ],
+      "readings": [
+        "G R EY1 T S ER1 K AH0 L"
+      ],
+      "frequency": 4.53
+    },
+    {
+      "word": "into",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "IH1 N T UW0",
+        "IH0 N T UW1",
+        "IH0 N T AH0"
+      ],
+      "frequency": 6.11
+    },
+    {
+      "word": "non-fat",
+      "before": [],
+      "after": [
+        "adj"
+      ],
+      "readings": [
+        "N AA1 N F AE1 T"
+      ],
+      "frequency": 4.72
+    },
+    {
+      "word": "number-one",
+      "before": [],
+      "after": [
+        "adj"
+      ],
+      "readings": [
+        "N AH2 M B ER0 W AH1 N"
+      ],
+      "frequency": 5.56
+    },
+    {
+      "word": "of",
+      "before": [],
+      "after": [
+        "prep"
+      ],
+      "readings": [
+        "AH1 V"
+      ],
+      "frequency": 7.4
+    },
+    {
+      "word": "true-view",
+      "before": [],
+      "after": [
+        "n"
+      ],
+      "readings": [
+        "T R UW1 V Y UW1"
+      ],
+      "frequency": 4.98
+    }
+  ]
+}

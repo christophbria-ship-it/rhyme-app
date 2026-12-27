@@ -1,0 +1,667 @@
+{
+  "parent": "ce2bd86e4b54ea09adfb65a7609ee0e9d2a8a4dc",
+  "terms": [
+    "jolie",
+    "jolie's",
+    "louie",
+    "louie's",
+    "mcgill",
+    "mcgill's",
+    "nepal's",
+    "shes"
+  ],
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "80d81bb970d8bda1e4f20fbcc2adae163fd54c35a5ccd26273fe8b9163a595cd",
+      "line_after": "2ba80b49624d9e744b0f37a4ee7762b7f9f947f783da5bdcb04fa41aca3f9440",
+      "rhyme_before": "7cd04de66ba1b02c729e1a53efa97f173b0d6bb6785fd19a79a7d39056d0e0e8",
+      "rhyme_after": "7cd04de66ba1b02c729e1a53efa97f173b0d6bb6785fd19a79a7d39056d0e0e8",
+      "line_deltas": [
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "louie's",
+                "syllables": 2,
+                "freq": 2.19,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "jolie's",
+                "syllables": 2,
+                "freq": 2.13,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 36,
+              "row": {
+                "word": "louie's",
+                "syllables": 2,
+                "freq": 2.19,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "jolie's",
+                "syllables": 2,
+                "freq": 2.13,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 38,
+              "row": {
+                "word": "marie's",
+                "syllables": 2,
+                "freq": 2.61,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "mcgee's",
+                "syllables": 2,
+                "freq": 2.2,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 37,
+              "row": {
+                "word": "nepal's",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 30,
+              "row": {
+                "word": "nepal's",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 39,
+              "row": {
+                "word": "mccall's",
+                "syllables": 2,
+                "freq": 2.24,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I still",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 17,
+              "row": {
+                "word": "shes",
+                "syllables": 1,
+                "freq": 3.59,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I still",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 17,
+              "row": {
+                "word": "shes",
+                "syllables": 1,
+                "freq": 3.59,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 32,
+              "row": {
+                "word": "mcgill's",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 39,
+              "new_index": 35,
+              "before": {
+                "word": "mcgill's",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "mcgill's",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [],
+      "fallback": [],
+      "removed_names": {
+        "louie's": 1,
+        "jolie's": 1,
+        "nepal's": 1,
+        "mcgill's": 1
+      },
+      "optin_line_names": [
+        "jolie's",
+        "louie's",
+        "mcgill's",
+        "nepal's"
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "line_before": "80d81bb970d8bda1e4f20fbcc2adae163fd54c35a5ccd26273fe8b9163a595cd",
+      "line_after": "2ba80b49624d9e744b0f37a4ee7762b7f9f947f783da5bdcb04fa41aca3f9440",
+      "rhyme_before": "7cd04de66ba1b02c729e1a53efa97f173b0d6bb6785fd19a79a7d39056d0e0e8",
+      "rhyme_after": "7cd04de66ba1b02c729e1a53efa97f173b0d6bb6785fd19a79a7d39056d0e0e8",
+      "line_deltas": [
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 30,
+              "row": {
+                "word": "louie's",
+                "syllables": 2,
+                "freq": 2.19,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 31,
+              "row": {
+                "word": "jolie's",
+                "syllables": 2,
+                "freq": 2.13,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "deceive",
+          "line": "I will never",
+          "names": true,
+          "tier": "near",
+          "added": [
+            {
+              "index": 36,
+              "row": {
+                "word": "louie's",
+                "syllables": 2,
+                "freq": 2.19,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            },
+            {
+              "index": 37,
+              "row": {
+                "word": "jolie's",
+                "syllables": 2,
+                "freq": 2.13,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 38,
+              "row": {
+                "word": "marie's",
+                "syllables": 2,
+                "freq": 2.61,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            },
+            {
+              "index": 39,
+              "row": {
+                "word": "mcgee's",
+                "syllables": 2,
+                "freq": 2.2,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 37,
+              "row": {
+                "word": "nepal's",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "remorse",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [
+            {
+              "index": 30,
+              "row": {
+                "word": "nepal's",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "removed": [
+            {
+              "index": 39,
+              "row": {
+                "word": "mccall's",
+                "syllables": 2,
+                "freq": 2.24,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I still",
+          "names": false,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 17,
+              "row": {
+                "word": "shes",
+                "syllables": 1,
+                "freq": 3.59,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I still",
+          "names": true,
+          "tier": "near",
+          "added": [],
+          "removed": [
+            {
+              "index": 17,
+              "row": {
+                "word": "shes",
+                "syllables": 1,
+                "freq": 3.59,
+                "pos": [],
+                "len": 4,
+                "matched_syllables": 0,
+                "score": 1,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": false,
+          "tier": "slant",
+          "added": [],
+          "removed": [
+            {
+              "index": 32,
+              "row": {
+                "word": "mcgill's",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ],
+          "modified": []
+        },
+        {
+          "q": "forgive",
+          "line": "I will never",
+          "names": true,
+          "tier": "slant",
+          "added": [],
+          "removed": [],
+          "modified": [
+            {
+              "old_index": 39,
+              "new_index": 35,
+              "before": {
+                "word": "mcgill's",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              },
+              "after": {
+                "word": "mcgill's",
+                "syllables": 2,
+                "freq": 2.01,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.64,
+                "conf": "derived",
+                "themed": false
+              }
+            }
+          ]
+        }
+      ],
+      "rhyme_deltas": [],
+      "fallback": [],
+      "removed_names": {
+        "louie's": 1,
+        "jolie's": 1,
+        "nepal's": 1,
+        "mcgill's": 1
+      },
+      "optin_line_names": [
+        "jolie's",
+        "louie's",
+        "mcgill's",
+        "nepal's"
+      ]
+    }
+  },
+  "index": {
+    "words": 251515,
+    "all_non_shes_posting_ids_exact": true,
+    "pos_only_changes": 7,
+    "reading_and_pos_changes": 1,
+    "data_assets": {
+      "primary": {
+        "unchanged": 116,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-1.json",
+          "words-2.json",
+          "words-4.json"
+        ]
+      },
+      "phone/": {
+        "unchanged": 116,
+        "changed": [
+          "lex.json",
+          "manifest.json",
+          "words-1.json",
+          "words-2.json",
+          "words-4.json"
+        ]
+      }
+    }
+  },
+  "leads": {
+    "before": 249,
+    "after": 244,
+    "new_unclassified": [],
+    "other_no_longer_in_cohort": [],
+    "default_suggestions_before": 3136,
+    "default_suggestions_after": 3131
+  }
+}

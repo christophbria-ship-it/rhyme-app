@@ -1,0 +1,246 @@
+{
+  "total_words": 251515,
+  "unchanged_records": 251501,
+  "unchanged_index_fields": [
+    "words",
+    "idx",
+    "suffix",
+    "assonsig"
+  ],
+  "before_pos_counts": {
+    "n": 59479,
+    "adv": 2804,
+    "v": 21418,
+    "adj": 18093,
+    "prep": 11,
+    "interj": 46,
+    "conj": 10
+  },
+  "after_pos_counts": {
+    "n": 59479,
+    "adv": 2804,
+    "v": 21418,
+    "adj": 18093,
+    "prep": 21,
+    "conj": 16,
+    "interj": 46
+  },
+  "changed": [
+    {
+      "word": "about",
+      "before": [
+        "adj",
+        "adv"
+      ],
+      "after": [
+        "adj",
+        "adv",
+        "prep"
+      ],
+      "readings": [
+        "AH0 B AW1 T"
+      ],
+      "frequency": 6.4
+    },
+    {
+      "word": "across",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "prep"
+      ],
+      "readings": [
+        "AH0 K R AO1 S"
+      ],
+      "frequency": 5.25
+    },
+    {
+      "word": "after",
+      "before": [
+        "adj",
+        "adv"
+      ],
+      "after": [
+        "adj",
+        "adv",
+        "conj",
+        "prep"
+      ],
+      "readings": [
+        "AE1 F T ER0"
+      ],
+      "frequency": 6.11
+    },
+    {
+      "word": "before",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "conj",
+        "prep"
+      ],
+      "readings": [
+        "B IH0 F AO1 R",
+        "B IY2 F AO1 R"
+      ],
+      "frequency": 5.93
+    },
+    {
+      "word": "between",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "prep"
+      ],
+      "readings": [
+        "B IH0 T W IY1 N",
+        "B IY0 T W IY1 N"
+      ],
+      "frequency": 5.77
+    },
+    {
+      "word": "beyond",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "prep"
+      ],
+      "readings": [
+        "B IH0 AA1 N D",
+        "B IY2 AO1 N D",
+        "B IH0 AO1 N D"
+      ],
+      "frequency": 4.98
+    },
+    {
+      "word": "but",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "conj"
+      ],
+      "readings": [
+        "B AH1 T"
+      ],
+      "frequency": 6.63
+    },
+    {
+      "word": "near",
+      "before": [
+        "adj",
+        "adv",
+        "v"
+      ],
+      "after": [
+        "adj",
+        "adv",
+        "prep",
+        "v"
+      ],
+      "readings": [
+        "N IH1 R"
+      ],
+      "frequency": 5.29
+    },
+    {
+      "word": "though",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "conj"
+      ],
+      "readings": [
+        "DH OW1"
+      ],
+      "frequency": 5.5
+    },
+    {
+      "word": "through",
+      "before": [
+        "adj",
+        "adv"
+      ],
+      "after": [
+        "adj",
+        "adv",
+        "prep"
+      ],
+      "readings": [
+        "TH R UW1"
+      ],
+      "frequency": 5.87
+    },
+    {
+      "word": "under",
+      "before": [
+        "adj",
+        "adv"
+      ],
+      "after": [
+        "adj",
+        "adv",
+        "prep"
+      ],
+      "readings": [
+        "AH1 N D ER0"
+      ],
+      "frequency": 5.73
+    },
+    {
+      "word": "while",
+      "before": [
+        "n"
+      ],
+      "after": [
+        "conj",
+        "n"
+      ],
+      "readings": [
+        "W AY1 L",
+        "HH W AY1 L"
+      ],
+      "frequency": 5.86
+    },
+    {
+      "word": "within",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "prep"
+      ],
+      "readings": [
+        "W IH0 DH IH1 N",
+        "W IH0 TH IH1 N"
+      ],
+      "frequency": 5.44
+    },
+    {
+      "word": "yet",
+      "before": [
+        "adv"
+      ],
+      "after": [
+        "adv",
+        "conj"
+      ],
+      "readings": [
+        "Y EH1 T"
+      ],
+      "frequency": 5.54
+    }
+  ]
+}

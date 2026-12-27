@@ -1,0 +1,49 @@
+{
+  "reviewed_head": "a6642432d8041b46ab01f71e07b205470f453555",
+  "rows": [
+    {
+      "checkpoint": "P300",
+      "commit": "84d17fddb65de70497a02a71ec534e0d95779e6f",
+      "changed_implementation_file": "phone/static/songsheet.js",
+      "marker": "async function appendAdditionalSenses",
+      "before_sha256": "743fedb9636ab31f19f5f43d4560a2e71ee04b846bf4e7a7b7de9c62a46435f5",
+      "after_sha256": "afdae70c9d97f90882b11fc6795ad7f236f5cc11bb70e9daf6f1a77957edaa8f",
+      "marker_absent_before": true,
+      "marker_present_after_and_current": true,
+      "ancestor_of_reviewed_head": true
+    },
+    {
+      "checkpoint": "P301",
+      "commit": "7e6a8d899fbed033c94f3afe1cd57c6d2ee45e9a",
+      "changed_implementation_file": "static/meanings.js",
+      "marker": "const reviewedTitle",
+      "before_sha256": "13d3c1a13f4a9ee77eb83f5942cddad0820d1ecfa93294e168317448ff6e80c7",
+      "after_sha256": "13c273e744e0f2f13153c125abf65a919c01964c2ff39ec669b88ea745eb8e6b",
+      "marker_absent_before": true,
+      "marker_present_after_and_current": true,
+      "ancestor_of_reviewed_head": true
+    },
+    {
+      "checkpoint": "P302",
+      "commit": "85bc04e8292549f75bd32ba9782e05d53f659651",
+      "changed_implementation_file": "static/meanings.js",
+      "marker": "const OFF_IN_TAB",
+      "before_sha256": "13c273e744e0f2f13153c125abf65a919c01964c2ff39ec669b88ea745eb8e6b",
+      "after_sha256": "6c15641a2bf5a52e68bce1754006a9ddf1ae370e09d28c452571c671ec99ff20",
+      "marker_absent_before": true,
+      "marker_present_after_and_current": true,
+      "ancestor_of_reviewed_head": true
+    },
+    {
+      "checkpoint": "P308",
+      "commit": "f5453a4ddfdea0f5fb9c6be80448688e66b9f738",
+      "changed_implementation_file": "phone/static/api-shim.js",
+      "marker": "const STRIPPED=Object.create(null)",
+      "before_sha256": "b613d77810ac192ffa61375a6b45bd87e59a508bbc2dadbf61d1e1f525923c08",
+      "after_sha256": "6d1fca5716f6acce6c95372403c147ea1442f48b2f16f3375a7ab2d3111d8295",
+      "marker_absent_before": true,
+      "marker_present_after_and_current": true,
+      "ancestor_of_reviewed_head": true
+    }
+  ]
+}

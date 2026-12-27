@@ -1,0 +1,231 @@
+{
+  "git_pin": "preview/chris-p388-20261225",
+  "git_commit": "ce2bd86e4b54ea09adfb65a7609ee0e9d2a8a4dc",
+  "hosted_run": 51829860432,
+  "hosted_counts": {
+    "core": 466,
+    "offline_browser": 793,
+    "server_browser": 94,
+    "worker": 16,
+    "total": 1369
+  },
+  "stress": {
+    "engine_cold_p95_ms": 5.96,
+    "http_cold_p99_ms": 96.19,
+    "related_p95_ms": 880.58
+  },
+  "previous_site_source": "baa80cf1975e8c86d3f22918b592b471427c0a6f",
+  "site_source": "550e6c4b61bde0e7e85455f496d04c5006939658",
+  "site_version": 5,
+  "saved_version": "appgprj_6b2d20c9e75881918797a60163c26d0e~appgver_fc2f4b6412448191b1ac9fb7fd7f96d0",
+  "deployment": "appgdep_6b2ec11d2ee88191ae75e5a8c7a3d67f",
+  "published_at": "2026-12-25T19:16:51.735652Z",
+  "url": "https://sound-similar-chris-preview.christophbria.chatgpt.site",
+  "archive_sha256": "72fc5ac57f64f44d682765db50a1a0fd53154da02f488a5072f59556c4779b9c",
+  "archive_product_assets_exact": 286,
+  "archive_total_files": 287,
+  "config_bytes_unchanged": true,
+  "cors_results": {
+    "preview": 204,
+    "public_original": 204,
+    "unrelated": 403
+  },
+  "access": {
+    "mode": "custom",
+    "allowed_accounts": 1,
+    "groups": 0,
+    "editors": 0,
+    "external": 0
+  },
+  "migration_cases": [
+    {
+      "scope": "root",
+      "trial": 1,
+      "old_version": "eca26f101fc7",
+      "new_version": "593795f1ef4d",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "normal offline tab close and reopen",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "changed_assets_before": {
+        "lex.json": "bf9e9726ade323efea06cf2158c59989e0f4043bdc80817693b74d5aeae287d2",
+        "words-0.json": "61c362926f3a45db3c6e33a71f066eaa5ddc0e58ed1f69ce8448d135c52fc231"
+      },
+      "activation_path": "same tab",
+      "activation": {
+        "keys": [
+          "rhymer-593795f1ef4d"
+        ],
+        "state": "activated"
+      },
+      "changed_assets_after": {
+        "lex.json": "ebef3f9bc3c8da83057f77917adee6935784b1fd94c36902d1ca6b82a8e080a1",
+        "words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021"
+      },
+      "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+    },
+    {
+      "scope": "phone/",
+      "trial": 1,
+      "old_version": "1f335688cb21",
+      "new_version": "aee1e75457c3",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "normal offline tab close and reopen",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "changed_assets_before": {
+        "lex.json": "5867f93c1e5c1d774908b22bcd6cba5db7f91005c10ddf8634d443f1a7ef85db",
+        "words-0.json": "61c362926f3a45db3c6e33a71f066eaa5ddc0e58ed1f69ce8448d135c52fc231"
+      },
+      "activation_path": "same tab",
+      "activation": {
+        "keys": [
+          "phone-rhymer-aee1e75457c3"
+        ],
+        "state": "activated"
+      },
+      "changed_assets_after": {
+        "lex.json": "32d4b40ba5415347f1ced4f59335903ea9155efa7009b368c1b37f7e6d928a0f",
+        "words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021"
+      },
+      "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+    },
+    {
+      "scope": "root",
+      "trial": 2,
+      "old_version": "eca26f101fc7",
+      "new_version": "593795f1ef4d",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "normal offline tab close and reopen",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "changed_assets_before": {
+        "lex.json": "bf9e9726ade323efea06cf2158c59989e0f4043bdc80817693b74d5aeae287d2",
+        "words-0.json": "61c362926f3a45db3c6e33a71f066eaa5ddc0e58ed1f69ce8448d135c52fc231"
+      },
+      "activation_path": "same tab",
+      "activation": {
+        "keys": [
+          "rhymer-593795f1ef4d"
+        ],
+        "state": "activated"
+      },
+      "changed_assets_after": {
+        "lex.json": "ebef3f9bc3c8da83057f77917adee6935784b1fd94c36902d1ca6b82a8e080a1",
+        "words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021"
+      },
+      "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+    },
+    {
+      "scope": "phone/",
+      "trial": 2,
+      "old_version": "1f335688cb21",
+      "new_version": "aee1e75457c3",
+      "steps": [
+        {
+          "step": "seed old browser state",
+          "ok": true
+        },
+        {
+          "step": "old offline reload and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "activate same-origin candidate",
+          "ok": true
+        },
+        {
+          "step": "candidate offline draft, bank, history, definition and Suno copy",
+          "ok": true
+        },
+        {
+          "step": "normal offline tab close and reopen",
+          "ok": true
+        }
+      ],
+      "page_errors": [],
+      "definition_before": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "changed_assets_before": {
+        "lex.json": "5867f93c1e5c1d774908b22bcd6cba5db7f91005c10ddf8634d443f1a7ef85db",
+        "words-0.json": "61c362926f3a45db3c6e33a71f066eaa5ddc0e58ed1f69ce8448d135c52fc231"
+      },
+      "activation_path": "same tab",
+      "activation": {
+        "keys": [
+          "phone-rhymer-aee1e75457c3"
+        ],
+        "state": "activated"
+      },
+      "changed_assets_after": {
+        "lex.json": "32d4b40ba5415347f1ced4f59335903ea9155efa7009b368c1b37f7e6d928a0f",
+        "words-0.json": "5a79cc705187c9f9ca49c1f846c273b030697eee81cfb1e0b4d82132a39d3021"
+      },
+      "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+      "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+    }
+  ],
+  "main": "337dbdcb60e9bf35647c104a1053b53c0a4304b2"
+}

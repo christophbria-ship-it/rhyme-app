@@ -1,0 +1,2101 @@
+{
+  "formats": {
+    "primary": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_digest": "1062c8d1d3667ffc421e8716de835301a62862be8150c3ca8809d2181d38ae67",
+      "candidate_digest": "053ce035ca5a6db4c7c8ce0d3264e12090c0e4639bef1563947e1dc97c7496a1",
+      "removed_names": [
+        "albano",
+        "arquette",
+        "bechtel",
+        "brentano",
+        "cantrell",
+        "cassano",
+        "cottrell",
+        "cristiano",
+        "germano",
+        "grinnell",
+        "janette",
+        "mariano",
+        "mihai",
+        "nanette",
+        "pisano",
+        "rocco",
+        "schiavo"
+      ],
+      "named_seen": [
+        "arquette",
+        "bechtel",
+        "cantrell",
+        "cottrell",
+        "grinnell",
+        "janette",
+        "mihai",
+        "nanette"
+      ],
+      "named_not_in_capped_cohort": [
+        "albano",
+        "brentano",
+        "cassano",
+        "cristiano",
+        "germano",
+        "mariano",
+        "pisano",
+        "rocco",
+        "schiavo"
+      ],
+      "effects": [
+        {
+          "kind": "lines",
+          "case": 74,
+          "query": "regret",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              36,
+              {
+                "word": "arquette",
+                "syllables": 2,
+                "freq": 2.53,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "janette",
+                "syllables": 2,
+                "freq": 2.46,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "nanette",
+                "syllables": 2,
+                "freq": 2.46,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "follette",
+              "syllables": 2,
+              "freq": 2.27,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lisette",
+              "syllables": 2,
+              "freq": 2.23,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "arlette",
+              "syllables": 2,
+              "freq": 2.21,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 75,
+          "query": "regret",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              38,
+              {
+                "word": "arquette",
+                "syllables": 2,
+                "freq": 2.53,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "janette",
+                "syllables": 2,
+                "freq": 2.46,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "abet",
+              "syllables": 2,
+              "freq": 2.41,
+              "pos": [
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "beget",
+              "syllables": 2,
+              "freq": 2.39,
+              "pos": [
+                "v"
+              ],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 114,
+          "query": "farewell",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              35,
+              {
+                "word": "grinnell",
+                "syllables": 2,
+                "freq": 2.52,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              36,
+              {
+                "word": "cottrell",
+                "syllables": 2,
+                "freq": 2.51,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "cantrell",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "bechtel",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "bracknell",
+              "syllables": 2,
+              "freq": 2.42,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "accel",
+              "syllables": 2,
+              "freq": 2.4,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "atwell",
+              "syllables": 2,
+              "freq": 2.4,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "rachelle",
+              "syllables": 2,
+              "freq": 2.4,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 118,
+          "query": "goodbye",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              38,
+              {
+                "word": "mihai",
+                "syllables": 2,
+                "freq": 2,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 119,
+          "query": "goodbye",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              35,
+              {
+                "word": "mihai",
+                "syllables": 2,
+                "freq": 2,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "altai",
+              "syllables": 2,
+              "freq": 2.33,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 120,
+          "query": "tomorrow",
+          "names": false,
+          "tier": "slant",
+          "reviewed_before": [
+            [
+              34,
+              {
+                "word": "cristiano",
+                "syllables": 4,
+                "freq": 3.34,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              36,
+              {
+                "word": "rocco",
+                "syllables": 2,
+                "freq": 3.11,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "mariano",
+                "syllables": 4,
+                "freq": 3.09,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "lago",
+              "syllables": 2,
+              "freq": 3.03,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "sato",
+              "syllables": 2,
+              "freq": 3.02,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "palazzo",
+              "syllables": 3,
+              "freq": 2.99,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 122,
+          "query": "tomorrow",
+          "names": false,
+          "tier": "slant",
+          "reviewed_before": [
+            [
+              28,
+              {
+                "word": "schiavo",
+                "syllables": 3,
+                "freq": 2.14,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              29,
+              {
+                "word": "pisano",
+                "syllables": 3,
+                "freq": 2.13,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              30,
+              {
+                "word": "germano",
+                "syllables": 3,
+                "freq": 2.1,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              32,
+              {
+                "word": "albano",
+                "syllables": 3,
+                "freq": 2.08,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              34,
+              {
+                "word": "brentano",
+                "syllables": 3,
+                "freq": 2.07,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "cassano",
+                "syllables": 3,
+                "freq": 2.05,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "schiano",
+              "syllables": 3,
+              "freq": 2.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "marano",
+              "syllables": 3,
+              "freq": 2.03,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "urbano",
+              "syllables": 3,
+              "freq": 2.02,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "caetano",
+              "syllables": 3,
+              "freq": 2,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "renamo",
+              "syllables": 3,
+              "freq": 2,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 37,
+          "query": "regret",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              34,
+              [
+                "janette",
+                100,
+                108.621,
+                "Perfect",
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.46,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              35,
+              [
+                "nanette",
+                100,
+                108.621,
+                "Perfect",
+                [
+                  "N",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "N",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.46,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              44,
+              [
+                "arquette",
+                100,
+                108.4155,
+                "Perfect",
+                [
+                  "AA0",
+                  "R",
+                  "K",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "AA0",
+                  "R",
+                  "K",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.53,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 57,
+          "query": "farewell",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              10,
+              [
+                "bechtel",
+                100,
+                108.5805,
+                "Perfect",
+                [
+                  "B",
+                  "EH2",
+                  "K",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "B",
+                  "EH2",
+                  "K",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.43,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              18,
+              [
+                "cottrell",
+                100,
+                108.3885,
+                "Perfect",
+                [
+                  "K",
+                  "AA2",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA2",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.51,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              87,
+              [
+                "grinnell",
+                100,
+                105.402,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "G",
+                  "R",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.52,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              88,
+              [
+                "cantrell",
+                100,
+                105.3075,
+                "Perfect",
+                [
+                  "K",
+                  "AE0",
+                  "N",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AE0",
+                  "N",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.45,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 59,
+          "query": "goodbye",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              39,
+              [
+                "mihai",
+                100,
+                107.7,
+                "Perfect",
+                [
+                  "M",
+                  "IY2",
+                  "HH",
+                  "AY1"
+                ],
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ],
+                [
+                  "M",
+                  "IY2",
+                  "HH",
+                  "AY1"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2,
+                "dict",
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        }
+      ]
+    },
+    "phone/": {
+      "line_cases": 128,
+      "rhyme_cases": 64,
+      "baseline_digest": "1062c8d1d3667ffc421e8716de835301a62862be8150c3ca8809d2181d38ae67",
+      "candidate_digest": "053ce035ca5a6db4c7c8ce0d3264e12090c0e4639bef1563947e1dc97c7496a1",
+      "removed_names": [
+        "albano",
+        "arquette",
+        "bechtel",
+        "brentano",
+        "cantrell",
+        "cassano",
+        "cottrell",
+        "cristiano",
+        "germano",
+        "grinnell",
+        "janette",
+        "mariano",
+        "mihai",
+        "nanette",
+        "pisano",
+        "rocco",
+        "schiavo"
+      ],
+      "named_seen": [
+        "arquette",
+        "bechtel",
+        "cantrell",
+        "cottrell",
+        "grinnell",
+        "janette",
+        "mihai",
+        "nanette"
+      ],
+      "named_not_in_capped_cohort": [
+        "albano",
+        "brentano",
+        "cassano",
+        "cristiano",
+        "germano",
+        "mariano",
+        "pisano",
+        "rocco",
+        "schiavo"
+      ],
+      "effects": [
+        {
+          "kind": "lines",
+          "case": 74,
+          "query": "regret",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              36,
+              {
+                "word": "arquette",
+                "syllables": 2,
+                "freq": 2.53,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "janette",
+                "syllables": 2,
+                "freq": 2.46,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "nanette",
+                "syllables": 2,
+                "freq": 2.46,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "follette",
+              "syllables": 2,
+              "freq": 2.27,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "lisette",
+              "syllables": 2,
+              "freq": 2.23,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "arlette",
+              "syllables": 2,
+              "freq": 2.21,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 75,
+          "query": "regret",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              38,
+              {
+                "word": "arquette",
+                "syllables": 2,
+                "freq": 2.53,
+                "pos": [
+                  "n"
+                ],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "janette",
+                "syllables": 2,
+                "freq": 2.46,
+                "pos": [
+                  "n"
+                ],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "abet",
+              "syllables": 2,
+              "freq": 2.41,
+              "pos": [
+                "v"
+              ],
+              "len": 4,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "beget",
+              "syllables": 2,
+              "freq": 2.39,
+              "pos": [
+                "v"
+              ],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 114,
+          "query": "farewell",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              35,
+              {
+                "word": "grinnell",
+                "syllables": 2,
+                "freq": 2.52,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              36,
+              {
+                "word": "cottrell",
+                "syllables": 2,
+                "freq": 2.51,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              37,
+              {
+                "word": "cantrell",
+                "syllables": 2,
+                "freq": 2.45,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "bechtel",
+                "syllables": 2,
+                "freq": 2.43,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "bracknell",
+              "syllables": 2,
+              "freq": 2.42,
+              "pos": [],
+              "len": 9,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "accel",
+              "syllables": 2,
+              "freq": 2.4,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "atwell",
+              "syllables": 2,
+              "freq": 2.4,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "rachelle",
+              "syllables": 2,
+              "freq": 2.4,
+              "pos": [],
+              "len": 8,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 118,
+          "query": "goodbye",
+          "names": false,
+          "tier": "perfect",
+          "reviewed_before": [
+            [
+              38,
+              {
+                "word": "mihai",
+                "syllables": 2,
+                "freq": 2,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 119,
+          "query": "goodbye",
+          "names": true,
+          "tier": "perfect",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              35,
+              {
+                "word": "mihai",
+                "syllables": 2,
+                "freq": 2,
+                "pos": [
+                  "n"
+                ],
+                "len": 5,
+                "matched_syllables": 1,
+                "score": 1,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": [
+            {
+              "word": "altai",
+              "syllables": 2,
+              "freq": 2.33,
+              "pos": [],
+              "len": 5,
+              "matched_syllables": 1,
+              "score": 1,
+              "conf": "dict",
+              "themed": false
+            }
+          ]
+        },
+        {
+          "kind": "lines",
+          "case": 120,
+          "query": "tomorrow",
+          "names": false,
+          "tier": "slant",
+          "reviewed_before": [
+            [
+              34,
+              {
+                "word": "cristiano",
+                "syllables": 4,
+                "freq": 3.34,
+                "pos": [],
+                "len": 9,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              36,
+              {
+                "word": "rocco",
+                "syllables": 2,
+                "freq": 3.11,
+                "pos": [],
+                "len": 5,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              38,
+              {
+                "word": "mariano",
+                "syllables": 4,
+                "freq": 3.09,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "lago",
+              "syllables": 2,
+              "freq": 3.03,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "sato",
+              "syllables": 2,
+              "freq": 3.02,
+              "pos": [],
+              "len": 4,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "palazzo",
+              "syllables": 3,
+              "freq": 2.99,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "lines",
+          "case": 122,
+          "query": "tomorrow",
+          "names": false,
+          "tier": "slant",
+          "reviewed_before": [
+            [
+              28,
+              {
+                "word": "schiavo",
+                "syllables": 3,
+                "freq": 2.14,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              29,
+              {
+                "word": "pisano",
+                "syllables": 3,
+                "freq": 2.13,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              30,
+              {
+                "word": "germano",
+                "syllables": 3,
+                "freq": 2.1,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              32,
+              {
+                "word": "albano",
+                "syllables": 3,
+                "freq": 2.08,
+                "pos": [],
+                "len": 6,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              34,
+              {
+                "word": "brentano",
+                "syllables": 3,
+                "freq": 2.07,
+                "pos": [],
+                "len": 8,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ],
+            [
+              39,
+              {
+                "word": "cassano",
+                "syllables": 3,
+                "freq": 2.05,
+                "pos": [],
+                "len": 7,
+                "matched_syllables": 0,
+                "score": 0.6,
+                "conf": "dict",
+                "themed": false
+              }
+            ]
+          ],
+          "reviewed_after": [],
+          "new_tail": [
+            {
+              "word": "schiano",
+              "syllables": 3,
+              "freq": 2.05,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "marano",
+              "syllables": 3,
+              "freq": 2.03,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "urbano",
+              "syllables": 3,
+              "freq": 2.02,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "caetano",
+              "syllables": 3,
+              "freq": 2,
+              "pos": [],
+              "len": 7,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            },
+            {
+              "word": "renamo",
+              "syllables": 3,
+              "freq": 2,
+              "pos": [],
+              "len": 6,
+              "matched_syllables": 0,
+              "score": 0.6,
+              "conf": "dict",
+              "themed": false
+            }
+          ],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 37,
+          "query": "regret",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              34,
+              [
+                "janette",
+                100,
+                108.621,
+                "Perfect",
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "JH",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.46,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              35,
+              [
+                "nanette",
+                100,
+                108.621,
+                "Perfect",
+                [
+                  "N",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "N",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.46,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ],
+            [
+              44,
+              [
+                "arquette",
+                100,
+                108.4155,
+                "Perfect",
+                [
+                  "AA0",
+                  "R",
+                  "K",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ],
+                [
+                  "AA0",
+                  "R",
+                  "K",
+                  "EH1",
+                  "T"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.53,
+                "dict",
+                [
+                  "R",
+                  "AH0",
+                  "G",
+                  "R",
+                  "EH1",
+                  "T"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 57,
+          "query": "farewell",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              10,
+              [
+                "bechtel",
+                100,
+                108.5805,
+                "Perfect",
+                [
+                  "B",
+                  "EH2",
+                  "K",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "B",
+                  "EH2",
+                  "K",
+                  "T",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.43,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              18,
+              [
+                "cottrell",
+                100,
+                108.3885,
+                "Perfect",
+                [
+                  "K",
+                  "AA2",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AA2",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.51,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              87,
+              [
+                "grinnell",
+                100,
+                105.402,
+                "Perfect",
+                [
+                  "G",
+                  "R",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "G",
+                  "R",
+                  "IH0",
+                  "N",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.52,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ],
+            [
+              88,
+              [
+                "cantrell",
+                100,
+                105.3075,
+                "Perfect",
+                [
+                  "K",
+                  "AE0",
+                  "N",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ],
+                [
+                  "K",
+                  "AE0",
+                  "N",
+                  "T",
+                  "R",
+                  "EH1",
+                  "L"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2.45,
+                "dict",
+                [
+                  "F",
+                  "EH2",
+                  "R",
+                  "W",
+                  "EH1",
+                  "L"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        },
+        {
+          "kind": "rhymes",
+          "case": 59,
+          "query": "goodbye",
+          "names": true,
+          "tier": "rows",
+          "reviewed_before": [],
+          "reviewed_after": [
+            [
+              39,
+              [
+                "mihai",
+                100,
+                107.7,
+                "Perfect",
+                [
+                  "M",
+                  "IY2",
+                  "HH",
+                  "AY1"
+                ],
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ],
+                [
+                  "M",
+                  "IY2",
+                  "HH",
+                  "AY1"
+                ],
+                2,
+                1,
+                [
+                  "n"
+                ],
+                2,
+                "dict",
+                [
+                  "G",
+                  "UH2",
+                  "D",
+                  "B",
+                  "AY1"
+                ]
+              ]
+            ]
+          ],
+          "new_tail": [],
+          "displaced_tail": []
+        }
+      ]
+    }
+  },
+  "python_default_lines_exact": 64,
+  "data_assets": {
+    "primary": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    },
+    "phone/": {
+      "unchanged": 115,
+      "changed": [
+        "lex.json",
+        "manifest.json",
+        "words-0.json",
+        "words-1.json",
+        "words-2.json",
+        "words-3.json"
+      ]
+    }
+  }
+}

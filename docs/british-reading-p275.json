@@ -1,0 +1,219 @@
+[
+  {
+    "word": "organising",
+    "counterpart": "organizing",
+    "prior": [
+      "AO1 R G AH0 N AY2 Z IH0 NG"
+    ],
+    "phones": [
+      "AO1 R G AH0 N AY2 Z IH0 NG"
+    ],
+    "freq": 3.49,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/organizing"
+  },
+  {
+    "word": "analysed",
+    "counterpart": "analyzed",
+    "prior": [
+      "AE1 N AH0 L AY2 Z D"
+    ],
+    "phones": [
+      "AE1 N AH0 L AY2 Z D"
+    ],
+    "freq": 3.48,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/analysed"
+  },
+  {
+    "word": "analyse",
+    "counterpart": "analyze",
+    "prior": [
+      "AE1 N AH0 L AY2 Z"
+    ],
+    "phones": [
+      "AE1 N AH0 L AY2 Z"
+    ],
+    "freq": 3.47,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/analyse"
+  },
+  {
+    "word": "specialised",
+    "counterpart": "specialized",
+    "prior": [
+      "S P EH1 SH AH0 L AH0 S T"
+    ],
+    "phones": [
+      "S P EH1 SH AH0 L AY2 Z D"
+    ],
+    "freq": 3.45,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/specialized"
+  },
+  {
+    "word": "characterised",
+    "counterpart": "characterized",
+    "prior": [
+      "CH EH1 R AH0 K T ER0 AY2 Z D"
+    ],
+    "phones": [
+      "K EH1 R AH0 K T ER0 AY2 Z D"
+    ],
+    "freq": 3.4,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/characterized"
+  },
+  {
+    "word": "tumour",
+    "counterpart": "tumor",
+    "prior": [
+      "T UW1 M AW0 R"
+    ],
+    "phones": [
+      "T UW1 M ER0"
+    ],
+    "freq": 3.39,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/tumour"
+  },
+  {
+    "word": "flavours",
+    "counterpart": "flavors",
+    "prior": [
+      "F L AE1 V ER0 Z"
+    ],
+    "phones": [
+      "F L EY1 V ER0 Z"
+    ],
+    "freq": 3.38,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/flavour"
+  },
+  {
+    "word": "civilisation",
+    "counterpart": "civilization",
+    "prior": [
+      "S IH2 V AH0 L IH0 S EY1 SH AH0 N"
+    ],
+    "phones": [
+      "S IH2 V AH0 L IH0 Z EY1 SH AH0 N"
+    ],
+    "freq": 3.37,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/civilization"
+  },
+  {
+    "word": "saviour",
+    "counterpart": "savior",
+    "prior": [
+      "S AE1 V IY0 ER0"
+    ],
+    "phones": [
+      "S EY1 V Y ER0"
+    ],
+    "freq": 3.33,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/saviour"
+  },
+  {
+    "word": "behavioural",
+    "counterpart": "behavioral",
+    "prior": [
+      "B IH0 HH EY1 V Y ER0 AH0 L"
+    ],
+    "phones": [
+      "B IH0 HH EY1 V Y ER0 AH0 L",
+      "B IY0 HH EY1 V Y ER0 AH0 L"
+    ],
+    "freq": 3.32,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/behavioural"
+  },
+  {
+    "word": "chilli",
+    "counterpart": "chili",
+    "prior": [
+      "CH IH1 L IY0"
+    ],
+    "phones": [
+      "CH IH1 L IY0"
+    ],
+    "freq": 3.29,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/chilli"
+  },
+  {
+    "word": "analysing",
+    "counterpart": "analyzing",
+    "prior": [
+      "AH0 N AE1 L AY0 Z IH0 NG"
+    ],
+    "phones": [
+      "AE1 N AH0 L AY2 Z IH0 NG"
+    ],
+    "freq": 3.22,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/analysing"
+  },
+  {
+    "word": "litres",
+    "counterpart": "liters",
+    "prior": [
+      "L AY1 T R AH0 S"
+    ],
+    "phones": [
+      "L IY1 T ER0 Z"
+    ],
+    "freq": 3.22,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/litre"
+  },
+  {
+    "word": "calibre",
+    "counterpart": "caliber",
+    "prior": [
+      "K AA1 L AH0 B R AH0"
+    ],
+    "phones": [
+      "K AE1 L AH0 B ER0"
+    ],
+    "freq": 3.21,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/calibre"
+  },
+  {
+    "word": "organisers",
+    "counterpart": "organizers",
+    "prior": [
+      "AO1 R G AH0 N AY2 Z ER0 Z"
+    ],
+    "phones": [
+      "AO1 R G AH0 N AY2 Z ER0 Z"
+    ],
+    "freq": 3.21,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/organizer"
+  },
+  {
+    "word": "criticise",
+    "counterpart": "criticize",
+    "prior": [
+      "K R IH1 T AH0 S AY2 Z"
+    ],
+    "phones": [
+      "K R IH1 T IH0 S AY2 Z"
+    ],
+    "freq": 3.2,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/criticize"
+  },
+  {
+    "word": "organisational",
+    "counterpart": "organizational",
+    "prior": [
+      "AO2 R G AH0 N AH0 S IH0 SH EY1 N Y AH0 L"
+    ],
+    "phones": [
+      "AO2 R G AH0 N AH0 Z EY1 SH AH0 N AH0 L"
+    ],
+    "freq": 3.2,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/organizational"
+  },
+  {
+    "word": "labourers",
+    "counterpart": "laborers",
+    "prior": [
+      "L EY1 B ER0 AW0 Z"
+    ],
+    "phones": [
+      "L EY1 B ER0 ER0 Z"
+    ],
+    "freq": 3.19,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/labourer"
+  }
+]

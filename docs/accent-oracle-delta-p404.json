@@ -1,0 +1,655 @@
+{
+  "parent": "afaff8164603eb19991c7bbf0ef115b32bfd6953",
+  "formats": {
+    "primary": {
+      "cases": 24,
+      "baseline_rows": 14133,
+      "candidate_rows": 14145,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1729,
+          "after": 1731,
+          "added": [
+            {
+              "index": 1544,
+              "row": [
+                "premier's",
+                70,
+                73.375,
+                [
+                  "P",
+                  "R",
+                  "EH0",
+                  "M",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1564,
+              "row": [
+                "cashier's",
+                70,
+                73.159,
+                [
+                  "K",
+                  "AE0",
+                  "SH",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a",
+          "new_js": "67c40d5d5ec32479d2e103257e7a40e93f229f07e760d9f0c46bbb3866af0631"
+        },
+        {
+          "index": 1,
+          "before": 1729,
+          "after": 1731,
+          "added": [
+            {
+              "index": 1544,
+              "row": [
+                "premier's",
+                70,
+                73.375,
+                [
+                  "P",
+                  "R",
+                  "EH0",
+                  "M",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1564,
+              "row": [
+                "cashier's",
+                70,
+                73.159,
+                [
+                  "K",
+                  "AE0",
+                  "SH",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a",
+          "new_js": "67c40d5d5ec32479d2e103257e7a40e93f229f07e760d9f0c46bbb3866af0631"
+        },
+        {
+          "index": 4,
+          "before": 1975,
+          "after": 1979,
+          "added": [
+            {
+              "index": 1664,
+              "row": [
+                "baseball's",
+                70,
+                73.7665,
+                [
+                  "B",
+                  "EY1",
+                  "S",
+                  "B",
+                  "AO1",
+                  "L",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1717,
+              "row": [
+                "report's",
+                70,
+                73.6315,
+                [
+                  "R",
+                  "IY0",
+                  "P",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1753,
+              "row": [
+                "resort's",
+                70,
+                73.375,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1978,
+              "row": [
+                "resorts'",
+                70,
+                65.0625,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a",
+          "new_js": "dfb5313192b1a03da4ebd73d9a7d8064d6d239ee5fa6647cb06b2d2953d499b3"
+        },
+        {
+          "index": 5,
+          "before": 1975,
+          "after": 1979,
+          "added": [
+            {
+              "index": 1664,
+              "row": [
+                "baseball's",
+                70,
+                73.7665,
+                [
+                  "B",
+                  "EY1",
+                  "S",
+                  "B",
+                  "AO1",
+                  "L",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1717,
+              "row": [
+                "report's",
+                70,
+                73.6315,
+                [
+                  "R",
+                  "IY0",
+                  "P",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1753,
+              "row": [
+                "resort's",
+                70,
+                73.375,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1978,
+              "row": [
+                "resorts'",
+                70,
+                65.0625,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a",
+          "new_js": "dfb5313192b1a03da4ebd73d9a7d8064d6d239ee5fa6647cb06b2d2953d499b3"
+        }
+      ]
+    },
+    "phone": {
+      "cases": 24,
+      "baseline_rows": 14133,
+      "candidate_rows": 14145,
+      "changed": [
+        {
+          "index": 0,
+          "before": 1729,
+          "after": 1731,
+          "added": [
+            {
+              "index": 1544,
+              "row": [
+                "premier's",
+                70,
+                73.375,
+                [
+                  "P",
+                  "R",
+                  "EH0",
+                  "M",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1564,
+              "row": [
+                "cashier's",
+                70,
+                73.159,
+                [
+                  "K",
+                  "AE0",
+                  "SH",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a",
+          "new_js": "67c40d5d5ec32479d2e103257e7a40e93f229f07e760d9f0c46bbb3866af0631"
+        },
+        {
+          "index": 1,
+          "before": 1729,
+          "after": 1731,
+          "added": [
+            {
+              "index": 1544,
+              "row": [
+                "premier's",
+                70,
+                73.375,
+                [
+                  "P",
+                  "R",
+                  "EH0",
+                  "M",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1564,
+              "row": [
+                "cashier's",
+                70,
+                73.159,
+                [
+                  "K",
+                  "AE0",
+                  "SH",
+                  "IH1",
+                  "R",
+                  "Z"
+                ],
+                [
+                  "P",
+                  "IH1",
+                  "N"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "c6ace13855625cc8408e541611aed69402f7a934c9411a3a67b25ba571481d1a",
+          "new_js": "67c40d5d5ec32479d2e103257e7a40e93f229f07e760d9f0c46bbb3866af0631"
+        },
+        {
+          "index": 4,
+          "before": 1975,
+          "after": 1979,
+          "added": [
+            {
+              "index": 1664,
+              "row": [
+                "baseball's",
+                70,
+                73.7665,
+                [
+                  "B",
+                  "EY1",
+                  "S",
+                  "B",
+                  "AO1",
+                  "L",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1717,
+              "row": [
+                "report's",
+                70,
+                73.6315,
+                [
+                  "R",
+                  "IY0",
+                  "P",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1753,
+              "row": [
+                "resort's",
+                70,
+                73.375,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1978,
+              "row": [
+                "resorts'",
+                70,
+                65.0625,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a",
+          "new_js": "dfb5313192b1a03da4ebd73d9a7d8064d6d239ee5fa6647cb06b2d2953d499b3"
+        },
+        {
+          "index": 5,
+          "before": 1975,
+          "after": 1979,
+          "added": [
+            {
+              "index": 1664,
+              "row": [
+                "baseball's",
+                70,
+                73.7665,
+                [
+                  "B",
+                  "EY1",
+                  "S",
+                  "B",
+                  "AO1",
+                  "L",
+                  "Z"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1717,
+              "row": [
+                "report's",
+                70,
+                73.6315,
+                [
+                  "R",
+                  "IY0",
+                  "P",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1753,
+              "row": [
+                "resort's",
+                70,
+                73.375,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            },
+            {
+              "index": 1978,
+              "row": [
+                "resorts'",
+                70,
+                65.0625,
+                [
+                  "R",
+                  "IH0",
+                  "Z",
+                  "AO1",
+                  "R",
+                  "T",
+                  "S"
+                ],
+                [
+                  "K",
+                  "AA1",
+                  "T"
+                ],
+                "Assonance"
+              ]
+            }
+          ],
+          "removed": [],
+          "modified": [],
+          "old_js": "1fc4bfe99d00dc91498d8d3461c8b43f243643ad960fbc6b2590143ee604a65a",
+          "new_js": "dfb5313192b1a03da4ebd73d9a7d8064d6d239ee5fa6647cb06b2d2953d499b3"
+        }
+      ]
+    }
+  }
+}

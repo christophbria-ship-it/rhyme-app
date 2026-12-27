@@ -1,0 +1,60 @@
+diff --git a/phone/static/api-shim.js b/phone/static/api-shim.js
+index 0cbd59f..ae64d1a 100644
+--- a/phone/static/api-shim.js
++++ b/phone/static/api-shim.js
+@@ -331,7 +331,17 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
+ const SORTS={score:(a,b)=>(a.conf!=="dict")-(b.conf!=="dict")||b.matched_syllables-a.matched_syllables||b.score-a.score||b.freq-a.freq||cmp(a.word,b.word),
+   freq:(a,b)=>b.freq-a.freq||cmp(a.word,b.word),alpha:(a,b)=>cmp(a.word,b.word),length:(a,b)=>a.len-b.len||cmp(a.word,b.word),
+   syllables:(a,b)=>a.syllables-b.syllables||b.freq-a.freq};
+-const verifiedResultWord=w=>{const inf=W.info.get(w);const eligible=(inf.pos.length>0&&["dict","derived"].includes(inf.conf))||(inf.conf==="dict"&&(Object.hasOwn(W.lex.contractions.forms,w)||W.lex.lyricSpellings.has(w)||W.lex.reviewedWords.get(w)?.register==="Pronoun"))||(["dict","derived"].includes(inf.conf)&&(W.lex.informalWords.has(w)||W.lex.reviewedWords.has(w)));return eligible&&!W.lex.caseOnly.has(w)};
++// A search candidate already carries its exact dictionary record. Avoid
++// looking it up again and allocate no two-string confidence array per row.
++function verifiedResultRecord(w,inf){
++  const dictionary=inf.conf==="dict";
++  if(!dictionary&&inf.conf!=="derived")return false;
++  const lex=W.lex;
++  if(lex.caseOnly.has(w))return false;
++  return inf.pos.length>0||(dictionary&&(Object.hasOwn(lex.contractions.forms,w)||lex.lyricSpellings.has(w)||lex.reviewedWords.get(w)?.register==="Pronoun"))||
++    lex.informalWords.has(w)||lex.reviewedWords.has(w);
++}
++const verifiedResultWord=w=>verifiedResultRecord(w,W.info.get(w));
+ function verifiedCloseCandidates(cd,w){
+   const seen=new Set([w,...cd.perfect.map(c=>c[0])]),scores=new Map();
+   for(const phones of cd.prons){
+@@ -363,7 +373,7 @@ function rhymes(q,lineNames=null){const raw=(q.get("word")||"").trim();if(!raw)r
+     if(verified&&(tier==="slant"||!["dict","derived"].includes(res.confidence))){res[tier+"_total"]=0;continue}
+     const pool=verified&&tier==="near"?verifiedCloseCandidates(cd,w):cd[tier];
+     for(const[c,m,sc]of pool){const inf=W.info.get(c);
+-      if(verified&&!verifiedResultWord(c))continue;
++      if(verified&&!verifiedResultRecord(c,inf))continue;
+       if(lineNames!==null&&(!["dict","derived"].includes(inf.conf)||!/[aeiouy]/.test(c)||(!lineNames&&W.lex.caseOnly.has(c))))continue;
+       if(syl&&syl.length&&!syl.includes(inf.syl))continue;if(pos&&!inf.pos.some(p=>pos.includes(p)))continue;
+       if(minl&&inf.len<minl)continue;if(maxl&&inf.len>maxl)continue;if(minf!=null&&inf.freq<minf)continue;if(minM&&m<minM)continue;
+@@ -1038,5 +1048,5 @@ function chosenSpans(text, readings) {
+   }
+   return spans;
+ }
+-window.soundData=()=>({W,phraseTimeout:normal=>transferTimeout(normal,W?phoneManifest.bytes["data/expressions.json"]*3:coreBytes),selectableReadings,caseKey,optionalData,phraseIntegrity:integrityFor("data/expressions.json"),chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,relatedSet,assocEnsure,relatedCore,tail});
++window.soundData=()=>({W,phraseTimeout:normal=>transferTimeout(normal,W?phoneManifest.bytes["data/expressions.json"]*3:coreBytes),selectableReadings,caseKey,optionalData,phraseIntegrity:integrityFor("data/expressions.json"),chosenSpans,performedText,quoteTitles,expandNumbers,heldReading,keys,strip,isV,segments,closeCodaScore,consSim,matched,verifiedResultWord,verifiedResultRecord,relatedSet,assocEnsure,relatedCore,tail});
+ })();
+diff --git a/phone/static/sounds.js b/phone/static/sounds.js
+index 27152a5..60c7ed3 100644
+--- a/phone/static/sounds.js
++++ b/phone/static/sounds.js
+@@ -554,6 +554,7 @@ window.SoundSearch = (() => {
+       consSim,
+       matched,
+       verifiedResultWord,
++      verifiedResultRecord,
+       relatedSet,
+       assocEnsure,
+       relatedCore,
+@@ -855,7 +856,7 @@ window.SoundSearch = (() => {
+         const parts = record.tokens || word.split(" ");
+         if (
+           !phrase &&
+-          !verifiedResultWord(word) &&
++          !verifiedResultRecord(word,record) &&
+           !(
+             record.conf === "dict" &&
+             record.freq >= 4.5 &&

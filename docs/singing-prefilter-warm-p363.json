@@ -1,0 +1,1481 @@
+{
+  "protocol": "Actual 360px 4x host-relative CPU warm offline Singing mode; flexibility set to 46 before selecting Singing, not physical-device equivalence.",
+  "order": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ]
+  ],
+  "queries": [
+    {
+      "word": "night",
+      "kind": "typical"
+    },
+    {
+      "word": "fire",
+      "kind": "typical"
+    },
+    {
+      "word": "love",
+      "kind": "typical"
+    },
+    {
+      "word": "around",
+      "kind": "typical"
+    },
+    {
+      "word": "choir",
+      "kind": "typical"
+    },
+    {
+      "word": "banjo",
+      "kind": "typical"
+    },
+    {
+      "word": "didgeridoo",
+      "kind": "typical"
+    },
+    {
+      "word": "read",
+      "kind": "typical"
+    },
+    {
+      "word": "singing",
+      "kind": "typical"
+    },
+    {
+      "word": "heart",
+      "kind": "typical"
+    }
+  ],
+  "rows": [
+    {
+      "pair": 1,
+      "variant": "baseline",
+      "browser": "158.0.8127.0",
+      "trials": [
+        {
+          "format": "static",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 548.3,
+              "visible_rows": 32,
+              "frame_ms": 592.4
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 817.3,
+              "visible_rows": 32,
+              "frame_ms": 835.7
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 457,
+              "visible_rows": 32,
+              "frame_ms": 510.8
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 717.3,
+              "visible_rows": 32,
+              "frame_ms": 776.5
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 252.3,
+              "visible_rows": 32,
+              "frame_ms": 342.7
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 421.7,
+              "visible_rows": 32,
+              "frame_ms": 469.8
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 862.4,
+              "visible_rows": 32,
+              "frame_ms": 945.4
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 791.4,
+              "visible_rows": 32,
+              "frame_ms": 826.4
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 476.8,
+              "visible_rows": 32,
+              "frame_ms": 525.7
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 431,
+              "visible_rows": 32,
+              "frame_ms": 525.6
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 512.55,
+              "p95_ms": 862.4,
+              "max_ms": 862.4,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 945.4
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 512.55,
+              "p95_ms": 862.4,
+              "max_ms": 862.4,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 945.4
+            }
+          }
+        },
+        {
+          "format": "phone/",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 973,
+              "visible_rows": 32,
+              "frame_ms": 1004.5
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1332.6,
+              "visible_rows": 32,
+              "frame_ms": 1354.2
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 914.7,
+              "visible_rows": 32,
+              "frame_ms": 935.6
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1225.4,
+              "visible_rows": 32,
+              "frame_ms": 1249.6
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1084.9,
+              "visible_rows": 32,
+              "frame_ms": 1107.1
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1011.6,
+              "visible_rows": 32,
+              "frame_ms": 1031.8
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1302.1,
+              "visible_rows": 32,
+              "frame_ms": 1315.5
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1740.2,
+              "visible_rows": 32,
+              "frame_ms": 1754.8
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 825,
+              "visible_rows": 32,
+              "frame_ms": 844.2
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 953.8,
+              "visible_rows": 32,
+              "frame_ms": 968.8
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 1048.25,
+              "p95_ms": 1740.2,
+              "max_ms": 1740.2,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1754.8
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 1048.25,
+              "p95_ms": 1740.2,
+              "max_ms": 1740.2,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1754.8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "variant": "candidate",
+      "browser": "158.0.8127.0",
+      "trials": [
+        {
+          "format": "static",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 464.7,
+              "visible_rows": 32,
+              "frame_ms": 516.1
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 890.5,
+              "visible_rows": 32,
+              "frame_ms": 931.2
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 297.1,
+              "visible_rows": 32,
+              "frame_ms": 371.7
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 685.8,
+              "visible_rows": 32,
+              "frame_ms": 778
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 491.1,
+              "visible_rows": 32,
+              "frame_ms": 562.9
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 831.7,
+              "visible_rows": 32,
+              "frame_ms": 917.5
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 889.7,
+              "visible_rows": 32,
+              "frame_ms": 953.2
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 859.9,
+              "visible_rows": 32,
+              "frame_ms": 948.3
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 576.6,
+              "visible_rows": 32,
+              "frame_ms": 626.8
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 505.5,
+              "visible_rows": 32,
+              "frame_ms": 618.6
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 631.2,
+              "p95_ms": 890.5,
+              "max_ms": 890.5,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 953.2
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 631.2,
+              "p95_ms": 890.5,
+              "max_ms": 890.5,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 953.2
+            }
+          }
+        },
+        {
+          "format": "phone/",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 596.3,
+              "visible_rows": 32,
+              "frame_ms": 622.8
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 732.5,
+              "visible_rows": 32,
+              "frame_ms": 751.2
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 458.4,
+              "visible_rows": 32,
+              "frame_ms": 488.1
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 730.5,
+              "visible_rows": 32,
+              "frame_ms": 754.2
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 453.9,
+              "visible_rows": 32,
+              "frame_ms": 482.4
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1078.3,
+              "visible_rows": 32,
+              "frame_ms": 1109.6
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 901,
+              "visible_rows": 32,
+              "frame_ms": 923.1
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1240.6,
+              "visible_rows": 32,
+              "frame_ms": 1271.7
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 493.3,
+              "visible_rows": 32,
+              "frame_ms": 532.2
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 405.8,
+              "visible_rows": 32,
+              "frame_ms": 417.7
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 663.4,
+              "p95_ms": 1240.6,
+              "max_ms": 1240.6,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1271.7
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 663.4,
+              "p95_ms": 1240.6,
+              "max_ms": 1240.6,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1271.7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "variant": "candidate",
+      "browser": "158.0.8127.0",
+      "trials": [
+        {
+          "format": "static",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 646.4,
+              "visible_rows": 32,
+              "frame_ms": 765.1
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 915.1,
+              "visible_rows": 32,
+              "frame_ms": 952.5
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 415.3,
+              "visible_rows": 32,
+              "frame_ms": 469.8
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 738.4,
+              "visible_rows": 32,
+              "frame_ms": 783.4
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 724.5,
+              "visible_rows": 32,
+              "frame_ms": 809.7
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 567.5,
+              "visible_rows": 32,
+              "frame_ms": 635
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 876.6,
+              "visible_rows": 32,
+              "frame_ms": 935
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1053.4,
+              "visible_rows": 32,
+              "frame_ms": 1135.1
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 648,
+              "visible_rows": 32,
+              "frame_ms": 697
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 570,
+              "visible_rows": 32,
+              "frame_ms": 624
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 686.25,
+              "p95_ms": 1053.4,
+              "max_ms": 1053.4,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1135.1
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 686.25,
+              "p95_ms": 1053.4,
+              "max_ms": 1053.4,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1135.1
+            }
+          }
+        },
+        {
+          "format": "phone/",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 547.5,
+              "visible_rows": 32,
+              "frame_ms": 567.9
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 833.6,
+              "visible_rows": 32,
+              "frame_ms": 848.8
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 376.5,
+              "visible_rows": 32,
+              "frame_ms": 403.3
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 849.5,
+              "visible_rows": 32,
+              "frame_ms": 866.4
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 545.3,
+              "visible_rows": 32,
+              "frame_ms": 575.3
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 694.7,
+              "visible_rows": 32,
+              "frame_ms": 711.7
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1199.2,
+              "visible_rows": 32,
+              "frame_ms": 1216
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1173.5,
+              "visible_rows": 32,
+              "frame_ms": 1236.6
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 673.1,
+              "visible_rows": 32,
+              "frame_ms": 696.3
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 808.7,
+              "visible_rows": 32,
+              "frame_ms": 827.6
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 751.7,
+              "p95_ms": 1199.2,
+              "max_ms": 1199.2,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1236.6
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 751.7,
+              "p95_ms": 1199.2,
+              "max_ms": 1199.2,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1236.6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "variant": "baseline",
+      "browser": "158.0.8127.0",
+      "trials": [
+        {
+          "format": "static",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 649.4,
+              "visible_rows": 32,
+              "frame_ms": 733.7
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 922.6,
+              "visible_rows": 32,
+              "frame_ms": 1071.9
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 517.8,
+              "visible_rows": 32,
+              "frame_ms": 624.4
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 852.7,
+              "visible_rows": 32,
+              "frame_ms": 1028.9
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 417.1,
+              "visible_rows": 32,
+              "frame_ms": 517.3
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 595.7,
+              "visible_rows": 32,
+              "frame_ms": 650
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 939.4,
+              "visible_rows": 32,
+              "frame_ms": 1013.1
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1352.5,
+              "visible_rows": 32,
+              "frame_ms": 1412.4
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 583.2,
+              "visible_rows": 32,
+              "frame_ms": 637.8
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 844.3,
+              "visible_rows": 32,
+              "frame_ms": 903.1
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 746.85,
+              "p95_ms": 1352.5,
+              "max_ms": 1352.5,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1412.4
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 746.85,
+              "p95_ms": 1352.5,
+              "max_ms": 1352.5,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1412.4
+            }
+          }
+        },
+        {
+          "format": "phone/",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 806.1,
+              "visible_rows": 32,
+              "frame_ms": 840.6
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1150.6,
+              "visible_rows": 32,
+              "frame_ms": 1200.2
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 771,
+              "visible_rows": 32,
+              "frame_ms": 799.6
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1132.6,
+              "visible_rows": 32,
+              "frame_ms": 1167.3
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 933.7,
+              "visible_rows": 32,
+              "frame_ms": 956
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 981.3,
+              "visible_rows": 32,
+              "frame_ms": 1001.7
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1458,
+              "visible_rows": 32,
+              "frame_ms": 1475.7
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1796.3,
+              "visible_rows": 32,
+              "frame_ms": 1818
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 882.9,
+              "visible_rows": 32,
+              "frame_ms": 901.4
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 858.1,
+              "visible_rows": 32,
+              "frame_ms": 905.2
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 957.5,
+              "p95_ms": 1796.3,
+              "max_ms": 1796.3,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1818
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 957.5,
+              "p95_ms": 1796.3,
+              "max_ms": 1796.3,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1818
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "variant": "baseline",
+      "browser": "158.0.8127.0",
+      "trials": [
+        {
+          "format": "static",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 643.3,
+              "visible_rows": 32,
+              "frame_ms": 719.4
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1360.4,
+              "visible_rows": 32,
+              "frame_ms": 1407.3
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 393.1,
+              "visible_rows": 32,
+              "frame_ms": 437.6
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 646.2,
+              "visible_rows": 32,
+              "frame_ms": 713
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 555.7,
+              "visible_rows": 32,
+              "frame_ms": 673.2
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 718.1,
+              "visible_rows": 32,
+              "frame_ms": 781.7
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1649.5,
+              "visible_rows": 32,
+              "frame_ms": 1733.6
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1704.1,
+              "visible_rows": 32,
+              "frame_ms": 1781.6
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 891.9,
+              "visible_rows": 32,
+              "frame_ms": 981.7
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 519.9,
+              "visible_rows": 32,
+              "frame_ms": 589.8
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 682.15,
+              "p95_ms": 1704.1,
+              "max_ms": 1704.1,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1781.6
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 682.15,
+              "p95_ms": 1704.1,
+              "max_ms": 1704.1,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1781.6
+            }
+          }
+        },
+        {
+          "format": "phone/",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1533.3,
+              "visible_rows": 32,
+              "frame_ms": 1576.5
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 2726.9,
+              "visible_rows": 32,
+              "frame_ms": 2741.5
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 735.3,
+              "visible_rows": 32,
+              "frame_ms": 758.1
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1291.1,
+              "visible_rows": 32,
+              "frame_ms": 1319.1
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 833.1,
+              "visible_rows": 32,
+              "frame_ms": 856.6
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 778,
+              "visible_rows": 32,
+              "frame_ms": 793.9
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1621.9,
+              "visible_rows": 32,
+              "frame_ms": 1639.4
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1573,
+              "visible_rows": 32,
+              "frame_ms": 1589.5
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 814.5,
+              "visible_rows": 32,
+              "frame_ms": 839
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 694,
+              "visible_rows": 32,
+              "frame_ms": 706.6
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 1062.1,
+              "p95_ms": 2726.9,
+              "max_ms": 2726.9,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 2741.5
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 1062.1,
+              "p95_ms": 2726.9,
+              "max_ms": 2726.9,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 2741.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "variant": "candidate",
+      "browser": "158.0.8127.0",
+      "trials": [
+        {
+          "format": "static",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 509.5,
+              "visible_rows": 32,
+              "frame_ms": 570.7
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 993.8,
+              "visible_rows": 32,
+              "frame_ms": 1076.4
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 387.7,
+              "visible_rows": 32,
+              "frame_ms": 494.4
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 748.5,
+              "visible_rows": 32,
+              "frame_ms": 809.5
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 419.7,
+              "visible_rows": 32,
+              "frame_ms": 516.3
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 561.1,
+              "visible_rows": 32,
+              "frame_ms": 644.5
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1275.7,
+              "visible_rows": 32,
+              "frame_ms": 1351.2
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 1113,
+              "visible_rows": 32,
+              "frame_ms": 1176.3
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 698.4,
+              "visible_rows": 32,
+              "frame_ms": 724.6
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 511.9,
+              "visible_rows": 32,
+              "frame_ms": 577.6
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 629.75,
+              "p95_ms": 1275.7,
+              "max_ms": 1275.7,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1351.2
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 629.75,
+              "p95_ms": 1275.7,
+              "max_ms": 1275.7,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 1351.2
+            }
+          }
+        },
+        {
+          "format": "phone/",
+          "samples": [
+            {
+              "word": "night",
+              "kind": "typical",
+              "state": "done",
+              "ms": 424.3,
+              "visible_rows": 32,
+              "frame_ms": 440.2
+            },
+            {
+              "word": "fire",
+              "kind": "typical",
+              "state": "done",
+              "ms": 591.9,
+              "visible_rows": 32,
+              "frame_ms": 605.3
+            },
+            {
+              "word": "love",
+              "kind": "typical",
+              "state": "done",
+              "ms": 372.2,
+              "visible_rows": 32,
+              "frame_ms": 396.9
+            },
+            {
+              "word": "around",
+              "kind": "typical",
+              "state": "done",
+              "ms": 670.4,
+              "visible_rows": 32,
+              "frame_ms": 693.9
+            },
+            {
+              "word": "choir",
+              "kind": "typical",
+              "state": "done",
+              "ms": 471.8,
+              "visible_rows": 32,
+              "frame_ms": 491.5
+            },
+            {
+              "word": "banjo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 938.9,
+              "visible_rows": 32,
+              "frame_ms": 957.2
+            },
+            {
+              "word": "didgeridoo",
+              "kind": "typical",
+              "state": "done",
+              "ms": 899.3,
+              "visible_rows": 32,
+              "frame_ms": 947.7
+            },
+            {
+              "word": "read",
+              "kind": "typical",
+              "state": "done",
+              "ms": 893.5,
+              "visible_rows": 32,
+              "frame_ms": 918.6
+            },
+            {
+              "word": "singing",
+              "kind": "typical",
+              "state": "done",
+              "ms": 518.3,
+              "visible_rows": 32,
+              "frame_ms": 531.1
+            },
+            {
+              "word": "heart",
+              "kind": "typical",
+              "state": "done",
+              "ms": 780.4,
+              "visible_rows": 32,
+              "frame_ms": 810.3
+            }
+          ],
+          "summary": {
+            "total": 10,
+            "completed": 10,
+            "errors_or_timeouts": [],
+            "empty": [],
+            "typical_nonempty": {
+              "count": 10,
+              "median_ms": 631.15,
+              "p95_ms": 938.9,
+              "max_ms": 938.9,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 957.2
+            },
+            "all_completed": {
+              "count": 10,
+              "median_ms": 631.15,
+              "p95_ms": 938.9,
+              "max_ms": 938.9,
+              "over_100_ms": 10,
+              "frame_proxy_p95_ms": 957.2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "baseline": {
+      "static": {
+        "total": 30,
+        "completed": 30,
+        "errors_or_timeouts": [],
+        "empty": [],
+        "typical_nonempty": {
+          "count": 30,
+          "median_ms": 647.8,
+          "p95_ms": 1649.5,
+          "max_ms": 1704.1,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1733.6
+        },
+        "all_completed": {
+          "count": 30,
+          "median_ms": 647.8,
+          "p95_ms": 1649.5,
+          "max_ms": 1704.1,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1733.6
+        }
+      },
+      "phone/": {
+        "total": 30,
+        "completed": 30,
+        "errors_or_timeouts": [],
+        "empty": [],
+        "typical_nonempty": {
+          "count": 30,
+          "median_ms": 996.45,
+          "p95_ms": 1796.3,
+          "max_ms": 2726.9,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1818
+        },
+        "all_completed": {
+          "count": 30,
+          "median_ms": 996.45,
+          "p95_ms": 1796.3,
+          "max_ms": 2726.9,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1818
+        }
+      }
+    },
+    "candidate": {
+      "static": {
+        "total": 30,
+        "completed": 30,
+        "errors_or_timeouts": [],
+        "empty": [],
+        "typical_nonempty": {
+          "count": 30,
+          "median_ms": 666.9,
+          "p95_ms": 1113,
+          "max_ms": 1275.7,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1176.3
+        },
+        "all_completed": {
+          "count": 30,
+          "median_ms": 666.9,
+          "p95_ms": 1113,
+          "max_ms": 1275.7,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1176.3
+        }
+      },
+      "phone/": {
+        "total": 30,
+        "completed": 30,
+        "errors_or_timeouts": [],
+        "empty": [],
+        "typical_nonempty": {
+          "count": 30,
+          "median_ms": 683.9,
+          "p95_ms": 1199.2,
+          "max_ms": 1240.6,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1236.6
+        },
+        "all_completed": {
+          "count": 30,
+          "median_ms": 683.9,
+          "p95_ms": 1199.2,
+          "max_ms": 1240.6,
+          "over_100_ms": 30,
+          "frame_proxy_p95_ms": 1236.6
+        }
+      }
+    }
+  }
+}
