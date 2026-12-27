@@ -1,5 +1,7 @@
 # Words That Kind of Sound Similar . Com
 
+**Public beta — made by the Gooch.** This is a usable preview release, not a final acceptance declaration. The documented remaining requirements stay open.
+
 A sound-first rhyming dictionary and songwriting workspace, formerly Rhymer. The existing URL, installed-app identity, and on-device storage keys are retained for compatible saved lyrics, settings, and favorites. Physical device migration acceptance remains open.
 Search supports exact, near, slant and multi-syllable modes, with syllable / part-of-speech / popularity / length filters. The legacy dictionary includes recorded, rule-derived and estimated entries; verified-result filtering and labelled query estimates distinguish recorded or reviewed readings from estimates. Entry counts are not a count of available exact rhymes.
 Data: CMU Pronouncing Dictionary, wordfreq 'large' English list + zipf frequencies, g2p_en (neural grapheme-to-phoneme), WordNet 3.0 (POS; inflected forms mapped to base forms). See [data-source notices](static/data-sources.html) and the [P251 provenance and redistribution audit](docs/source-provenance-p251.md). Historical raw input revisions and generation dependencies were not fully pinned; regenerating source data is not guaranteed to reproduce the existing inventory.

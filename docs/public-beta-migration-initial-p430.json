@@ -1,0 +1,59 @@
+[
+  {
+    "scope": "root",
+    "trial": 1,
+    "old_version": "78a1848e0e27",
+    "new_version": "36b9726ef05b",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": false,
+        "error": "Locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#versions summary\")\n",
+        "workers": {
+          "caches": [
+            "rhymer-78a1848e0e27"
+          ],
+          "active": "activated",
+          "waiting": null,
+          "installing": null
+        }
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "afb75258f94944cb5872ad03ea3e87a0158807632bb9c5a507a518712cd70c62"
+  },
+  {
+    "scope": "phone/",
+    "trial": 1,
+    "old_version": "fbaa98febdc5",
+    "new_version": "5cf7755f7066",
+    "steps": [
+      {
+        "step": "seed old browser state",
+        "ok": true
+      },
+      {
+        "step": "old offline reload and Suno copy",
+        "ok": true
+      },
+      {
+        "step": "activate same-origin candidate",
+        "ok": false,
+        "error": "Verified cached definition was not retained",
+        "workers": {
+          "caches": [
+            "phone-rhymer-fbaa98febdc5",
+            "phone-rhymer-5cf7755f7066"
+          ],
+          "active": "activating",
+          "waiting": null,
+          "installing": null
+        }
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "afb75258f94944cb5872ad03ea3e87a0158807632bb9c5a507a518712cd70c62",
+    "definition_after": "afb75258f94944cb5872ad03ea3e87a0158807632bb9c5a507a518712cd70c62",
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  }
+]

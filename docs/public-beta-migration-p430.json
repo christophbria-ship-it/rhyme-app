@@ -1,0 +1,58 @@
+[
+  {
+    "scope": "root",
+    "old_version": "78a1848e0e27",
+    "new_version": "36b9726ef05b",
+    "steps": [
+      {
+        "step": "seed actual prior public state",
+        "ok": true
+      },
+      {
+        "step": "old offline draft and copy",
+        "ok": true
+      },
+      {
+        "step": "activate beta, preserve draft and bank, refresh definition",
+        "ok": true
+      },
+      {
+        "step": "beta offline draft, bank, search, definition and copy",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "afb75258f94944cb5872ad03ea3e87a0158807632bb9c5a507a518712cd70c62",
+    "old_snapshot_supported": false,
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  },
+  {
+    "scope": "phone/",
+    "old_version": "fbaa98febdc5",
+    "new_version": "5cf7755f7066",
+    "steps": [
+      {
+        "step": "seed actual prior public state",
+        "ok": true
+      },
+      {
+        "step": "old offline draft and copy",
+        "ok": true
+      },
+      {
+        "step": "activate beta, preserve draft and bank, refresh definition",
+        "ok": true
+      },
+      {
+        "step": "beta offline draft, bank, search, definition and copy",
+        "ok": true
+      }
+    ],
+    "page_errors": [],
+    "definition_before": "afb75258f94944cb5872ad03ea3e87a0158807632bb9c5a507a518712cd70c62",
+    "old_snapshot_supported": true,
+    "expected_definition": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa",
+    "definition_after": "fa190da36378c68fcfe2d2986b3802b31ed596147fa9e997e5fe4ed21bdb02aa"
+  }
+]

@@ -46,6 +46,8 @@ body.night .b-near{background:var(--chip-hover)}body.night .b-slant{background:v
 .w sup{color:var(--copper);font-size:.65rem;margin-left:3px;font-weight:700}
 .meta{font-size:.88rem;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px;border-top:1px solid var(--line);margin-top:20px}
+@font-face{font-family:GoochSignature;src:url("fonts/gooch-signature.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+.creator-credit{display:inline-block;margin:0 0 12px;padding:5px 18px 3px;color:#000;background:#f1e5d2;border-radius:4px;font:400 2.1rem/1.35 GoochSignature,"Brush Script MT",Georgia,serif;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .fgrid select,.fgrid input,#theme,.planlab input{max-width:100%;min-width:0}
 @media (max-width:600px){.hero{padding:28px 12px 12px}h1{font-size:2rem}.logo{width:34px;height:34px}main{padding:4px 12px 32px}#go{padding:10px 14px}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid select,.fgrid input{width:100%}.tier{padding:14px}.tabs{max-width:calc(100% - 16px)}}
 @media (prefers-reduced-motion:reduce){

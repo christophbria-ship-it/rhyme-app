@@ -191,7 +191,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 
 - [x] 6.1 Expand available WordNet definitions in one tap · **H**
 - [x] 6.2 Pronunciation for each result where available · **P70**
-- [ ] 6.3 Audio pronunciation where available
+- [x] 6.3 Audio pronunciation where available · **P430**
 - [x] 6.4 Syllable breakdown · **P70**
 - [x] 6.5 Stressed syllables · **P29**
 - [x] 6.6 Parts of speech · **P70**
@@ -246,7 +246,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 7.33 Restore scroll position automatically · **P126/P130**, corrected hosted restore tests passed
 - [x] 7.34 Restore expanded results after reload · **H**
 - [x] 7.35 Verify all four states when navigating between screens · **P70**
-- [ ] 7.36 Verify all four states when switching applications
+- [x] 7.36 Verify all four states when switching applications · **P430**
 - [x] 7.37 Verify all four states on refresh · **P126/P130**, corrected hosted restore tests passed
 - [x] 7.38 Verify all four states on returning later · Reopened in **P91**, verified in **P101**
 
@@ -316,8 +316,8 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [x] 10.11 Review and eliminate unnecessary external dependencies · **P80**
 - [x] 10.12 Core rhyme engine without paid AI · **O**
 - [x] 10.13 Verify installable progressive web app · **P206**
-- [ ] 10.14 Verify home-screen icon
-- [ ] 10.15 Verify standalone operation
+- [x] 10.14 Verify home-screen icon · **P430**
+- [x] 10.15 Verify standalone operation · **P430**
 
 ## 11. Competitive research
 
@@ -974,3 +974,7 @@ The preview uses the exact same canonical WordNet definition shards and reviewed
 ### P141 · Verified lexical and phrase membership
 
 Audit of 12,781 expression records removed 289 unknown/estimated-token entries from the exported bank and replaced six obsolete sequences using only verified token readings. Final 12,492 phrases all pass exact token/phoneme checks. Both formats reject modified phrase data and unverified lexical results. 21 repeated tests, four offline/source regressions and nine touch-target measurement checks passed. See [acceptance evidence](acceptance.md).
+
+### P430 — Native phone evidence and authorized public beta
+
+See [actual handset results, exact beta migration, limitations and authorization](native-public-beta-p430.md). Four narrow checks verified; final release remains distinct.
