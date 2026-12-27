@@ -394,7 +394,7 @@ Keep each ID stable. Append newly discovered requirements without deleting earli
 - [ ] 13.11 Deliver the working product beyond plans, mockups, prototypes and partial implementations
 - [x] 13.12 Handle routine technical decisions without repeated interruptions · **P321**
 - [x] 13.13 Commit meaningful verified improvements to the connected development branch · **P75**
-- [ ] 13.14 Deploy to the live application only if later authorized
+- [x] 13.14 Deploy to the live application only if later authorized · **P431**
 - [x] 13.15 Maintain version history · **P172**
 - [x] 13.16 Maintain backups · **P173**
 - [x] 13.17 Verify rollback capability · **P88**
@@ -978,3 +978,7 @@ Audit of 12,781 expression records removed 289 unknown/estimated-token entries f
 ### P430 — Native phone evidence and authorized public beta
 
 See [actual handset results, exact beta migration, limitations and authorization](native-public-beta-p430.md). Four narrow checks verified; final release remains distinct.
+
+### P431 — Owner-authorized public beta deployed and independently verified
+
+See [exact public deployment, live checks and adverse parallel test evidence](public-beta-release-p431.md). This authorizes and verifies the beta; final acceptance remains open.
